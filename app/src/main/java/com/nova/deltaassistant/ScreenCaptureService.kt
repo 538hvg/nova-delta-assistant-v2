@@ -176,9 +176,13 @@ object ScreenFrameState {
 
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
+        // Ignore the assistant's own overlay text to avoid self-confirming the selected map.
+        val evidence = text.lines()
+            .filterNot { it.contains("地图") || it.contains("NOVA", ignoreCase = true) || it.contains("导航助手") }
+            .joinToString(" ")
         val mapNames = listOf("零号大坝", "长弓溪谷", "航天基地", "巴克什", "潮汐监狱", "超临界", "AZ3")
         recognizedMapName = mapNames.firstOrNull { name ->
-            text.contains(name, ignoreCase = true)
+            evidence.contains(name, ignoreCase = true)
         }
         analysisStatus = when {
             recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
