@@ -65,10 +65,17 @@ class OverlayService : Service() {
             .takeIf { it.contains("候选") && !it.contains("未发现") }
             ?: "玩家方向未确认"
         val activePlan = NavigationPlanStore.load(this)
+        val legacyPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+        val legacyTargets = legacyPrefs.getString("target_list", "").orEmpty()
+            .lineSequence().filter { it.isNotBlank() }.toList()
+        val legacyIndex = legacyPrefs.getInt("target_index", 0)
+        val legacyTarget = legacyTargets.getOrNull(legacyIndex)?.split("|")
         val route = activePlan?.let { plan ->
             val stop = plan.currentStop
             if (stop == null) "路线目标已全部完成"
             else "路线：${plan.mapName} · ${plan.currentIndex + 1}/${plan.stops.size} · ${stop.name}（${stop.floor}）"
+        } ?: legacyTarget?.let { fields ->
+            "检查目标：${fields.getOrNull(0).orEmpty()} · ${fields.getOrNull(1).orEmpty()}（${legacyIndex + 1}/${legacyTargets.size}）"
         } ?: if (ScreenFrameState.recognizedMapName != null) "地图已识别；精确点位/路网尚未导入"
             else "等待确认地图；当前无可用自动路线"
         val navStatus = ScreenFrameState.navigationBearingDegrees?.let { "箭头：${it.toInt()}°（校准置信度 ${ScreenFrameState.navigationConfidence}%）" }
