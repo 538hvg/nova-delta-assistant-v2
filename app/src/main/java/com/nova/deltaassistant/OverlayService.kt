@@ -260,7 +260,16 @@ class OverlayService : Service() {
             y = dp(160)
         }
         layoutParams = params
-        windowManager?.addView(container, params)
+        runCatching {
+            windowManager?.addView(container, params)
+        }.onFailure { error ->
+            // A revoked or force-granted overlay permission must not crash the service.
+            ScreenFrameState.analysisStatus =
+                "控制面板悬浮窗不可用：${error.javaClass.simpleName}；请检查系统悬浮窗授权"
+            root = null
+            body = null
+            mapStatus = null
+        }
     }
 
     private fun openCurrentMapRouteTool() {
