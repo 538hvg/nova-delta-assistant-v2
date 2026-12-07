@@ -9,17 +9,17 @@
 
 ## Current data inventory
 
-The specialty guide contains 181 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
+The specialty guide contains 182 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
 
 | Map | Specialty-guide records |
 |---|---:|
 | 零号大坝 | 21 |
 | 长弓溪谷 | 32 |
 | 巴克什 | 25 |
-| 航天基地 | 31 |
+| 航天基地 | 32 |
 | 潮汐监狱 | 41 (33 specialty/keycard + 8 non-exclusive loot checks) |
 | AZ3 / 超临界 | 31 |
-| **Total** | **181** |
+| **Total** | **182** |
 
 The built-in `assets/maps/catalog.json` currently has six map records, and every map has empty `points` and `connections` arrays. Therefore the built-in route graph currently contains:
 
@@ -27,7 +27,7 @@ The built-in `assets/maps/catalog.json` currently has six map records, and every
 - 0 verified road/door connections
 - 0 routes that can be honestly presented as turn-by-turn routes
 
-The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
+The Aerospace Base guide now cross-references 12 rocket-fuel candidate check locations and 7 satellite-antenna candidate check locations across multiple public guides. They are labelled as fixed-position probability checks (not guaranteed per-match spawns); the second-floor Jail-2 password room is marked access-gated. The selection list displays each entry's check type before users add it to a checklist. The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
 
 ## What can be used now
 
