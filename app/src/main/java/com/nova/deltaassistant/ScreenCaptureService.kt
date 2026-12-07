@@ -79,6 +79,7 @@ class ScreenCaptureService : Service() {
         }
 
         ScreenFrameState.reset()
+        ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
         ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
         ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
@@ -179,6 +180,7 @@ object ScreenFrameState {
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
+    @Volatile var minimapPreferredRegion: String = "自动"
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
@@ -217,6 +219,7 @@ object ScreenFrameState {
             "场景：$sceneName（证据评分 $sceneConfidence/100）",
             "场景线索：$sceneEvidenceSummary",
             "区域：$detectedRegionSummary",
+            "小地图区域设置：$minimapPreferredRegion",
             "小地图候选：$minimapCandidateSummary",
             "玩家标记候选：$playerMarkerSummary",
             "采集：${if (captureActive) "运行中" else "未启动"}",
