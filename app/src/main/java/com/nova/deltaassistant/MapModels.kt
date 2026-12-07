@@ -33,5 +33,7 @@ data class DeltaMap(
     val points: List<MapPoint>,
     val connections: List<MapConnection>,
     val variants: List<String> = emptyList(),
-    val dataStatus: String = "POINTS_PENDING"
+    val dataStatus: String = "POINTS_PENDING",
+    val regions: List<String> = emptyList(),
+    val extractionReferences: List<String> = emptyList()
 )
