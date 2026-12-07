@@ -16,11 +16,18 @@ Android companion app for Delta Force Operations navigation.
 - Dijkstra route planner that refuses unverified points and unverified connections.
 - GitHub Actions build, unit tests, and debug APK artifact.
 
+## Latest development changes — V2.54.0
+
+- Longbow Valley now lists 15 documented Ayul coffee-machine candidate checks inside Diamond Queen Hotel and 8 currently documented fish-moon scepter checks; the latter's unconfirmed test-server points are excluded.
+- Seven S10-era AZ3 item leads are available as historical references but explicitly marked `NEEDS_VERIFICATION`, not as confirmed S12 drops.
+- Verified imported route points and edges now require HTTPS provenance, map revision, and confidence metadata; a graph mixing map revisions is rejected.
+- Explicit sample saving/JPEG encoding runs off the service main thread, and OCR shutdown defers bitmap/recognizer cleanup until an in-flight ML Kit task completes.
+
 ## Current limitations — this is not yet the finished automatic navigation product
 
 - OCR is a first-stage screen-text recognizer, not a trained game HUD/minimap classifier.
 - Random spawn-point recognition, minimap localization, high-value loot/red-item recognition, keycard recognition, and live turn-by-turn guidance are not complete.
-- The local map catalog has region and extraction-condition references, but **no verified map coordinates, map images, spawn points, loot points, keycard points, or route edges have been imported yet**.
+- The built-in map catalog has region/extraction text references but **no verified map coordinates, map images, spawn points, loot coordinates, keycard coordinates, or walkable route edges**. A separate six-map text guide contains 205 item/room-level candidate checks; those entries are not coordinate nodes and cannot drive turn-by-turn routing.
 - Region OCR results are candidates only. They do not prove the player's exact position.
 - Extraction references are text-only; actual exit availability and conditions must be checked in the current match.
 - The embedded community map viewer is an online reference, not a locally cached coordinate database. It opens each of the six current map pages directly and exposes their floor/layer filters.
@@ -135,11 +142,11 @@ A successful GitHub Actions run publishes the debug APK as the `NOVA-Delta-Assis
 - AZ3 新增“天然红珊瑚雕件”4 组容器型高价值检查区域：RBMK 主楼、辐射深坑、仿星地下研究室金卡房、老科学院三楼控制室。
 - 明确标记为容器路线，不冒充露天固定刷新点；门卡、模式与实际掉落以当局为准。
 
-## V2.50.0：补齐长弓专属大红线索
+## V2.50.0：补齐长弓专属大红线索（后续已扩充）
 
-- 长弓新增专属大红“阿尤尔咖啡机”：录入酒店主楼鸟窝喷泉、联排房笔记本桌两个有文字描述的固定概率检查位。
-- 来源称酒店内共有 17 个候选位，但公开文字只明确两个；其余位置单独标为待核对，不伪造 15 个坐标。
-- 新增“鱼月徽权杖首”4 个河岸区域级候选：变电站、坠机之地、村庄、小镇下方；明确为区域线索，不冒充精准点位。
+- 最初录入咖啡机两个有文字描述的位置和四条权杖河岸区域线索。
+- V2.54.0 已将咖啡机扩充到 15 个酒店候选检查位、权杖扩充到 8 个有公开文字描述的候选检查位。
+- 所有位置仍为文字级检查线索，不冒充精准坐标；物资刷新以当局为准。
 
 ## V2.49.0：修正多目标路线成本的单向与门禁判断
 
