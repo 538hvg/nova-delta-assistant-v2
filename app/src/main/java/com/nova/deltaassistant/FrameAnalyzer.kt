@@ -187,18 +187,17 @@ class FrameAnalyzer {
     fun close() {
         if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
-        synchronized(sampleLock) {
-            val sample = latestSample
-            latestSample = null
-            // ML Kit may still be reading the bitmap. The in-flight completion owns
-            // final release when processing is active.
-            if (!processing.get() && sample != null && !sample.isRecycled) sample.recycle()
-        }
+        // Keep the sample reference until the in-flight analysis completes. It may
+        // still be the previous frame while the next frame is being converted.
         closeRecognizerIfNeeded()
     }
 
     private fun closeRecognizerIfNeeded() {
         if (closed.get() && !processing.get() && recognizerClosed.compareAndSet(false, true)) {
+            synchronized(sampleLock) {
+                latestSample?.let { if (!it.isRecycled) it.recycle() }
+                latestSample = null
+            }
             recognizer.close()
         }
     }
