@@ -54,6 +54,7 @@ class ScreenCaptureService : Service() {
                     sampleSaveExecutor.execute {
                         try {
                             ScreenFrameState.sampleSaveStatus = analyzer.saveLatestSample(applicationContext)
+                            ScreenFrameState.lastSavedSampleUri = analyzer.lastSavedSampleUri
                         } finally {
                             sampleSaveInProgress.set(false)
                         }
@@ -66,7 +67,7 @@ class ScreenCaptureService : Service() {
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_SHARE_SAMPLE) {
-            val uri = frameAnalyzer?.lastSavedSampleUri
+            val uri = ScreenFrameState.lastSavedSampleUri
             if (uri.isNullOrBlank()) {
                 ScreenFrameState.sampleSaveStatus = "暂时无法一键分享：请先保存样本；旧版 Android 请从应用专属目录手动取出"
             } else {
@@ -128,7 +129,7 @@ class ScreenCaptureService : Service() {
         }
 
         // OCR and HUD probing do not need native display resolution. Cap the capture
-        // surface at 1600px on its long edge to reduce pixel copies, bitmap churn and
+        // surface at 1280px on its long edge to reduce pixel copies, bitmap churn and
         // memory bandwidth on mid-range phones while preserving the original aspect ratio.
         val captureSize = CaptureSizing.fitWithin(displayMetrics.widthPixels, displayMetrics.heightPixels)
         val captureWidth = captureSize.width
@@ -251,6 +252,8 @@ object ScreenFrameState {
         private set
     @Volatile private var latestMinimapCandidate: MinimapCandidate? = null
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
+    // Keep the shareable MediaStore URI beyond the capture service/analyzer lifecycle.
+    @Volatile var lastSavedSampleUri: String? = null
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
     fun reset() {
