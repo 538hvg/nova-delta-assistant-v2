@@ -24,18 +24,19 @@ class MapReferenceActivity : Activity() {
         val id: String,
         val label: String,
         val lootUrl: String,
-        val regionUrl: String
+        val routeUrl: String,
+        val regionUrl
     )
     private val mapShortcuts = listOf(
-        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero", "https://www.deltagamehub.com/maps/zero-dam-starter-route"),
-        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali", "https://www.deltagamehub.com/maps/longbow-valley-loot-route"),
-        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian", "https://www.deltagamehub.com/maps/space-base-high-risk-route"),
-        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh", "https://www.deltagamehub.com/maps/brakkesh-extraction-route"),
-        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity"),
-        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route")
+        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero", "https://www.deltagamehub.com/maps/zero-dam-loot-route", "https://www.deltagamehub.com/maps/zero-dam-starter-route"),
+        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali", "https://www.deltagamehub.com/maps/longbow-loot-route", "https://www.deltagamehub.com/maps/longbow-valley-loot-route"),
+        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian", "https://www.deltagamehub.com/maps/space-base-loot-route", "https://www.deltagamehub.com/maps/space-base-high-risk-route"),
+        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh", "https://www.deltagamehub.com/maps/brakkesh-loot-route", "https://www.deltagamehub.com/maps/brakkesh-extraction-route"),
+        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity"),
+        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route")
     )
     private var selectedMap: MapShortcut? = null
-    private var useRegionSource = false
+    private var sourceMode = 0
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
     private lateinit var status: TextView
@@ -75,23 +76,23 @@ class MapReferenceActivity : Activity() {
         mapPicker.addView(mapButtons)
         root.addView(mapPicker)
 
-        val sourcePicker = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        sourcePicker.addView(Button(this).apply {
-            text = "物资/容器/楼层"
-            textSize = 11f
-            setOnClickListener {
-                useRegionSource = false
-                openCurrentMap()
-            }
-        }, LinearLayout.LayoutParams(0, dp(40), 1f))
-        sourcePicker.addView(Button(this).apply {
-            text = "区域/出生点/撤离"
-            textSize = 11f
-            setOnClickListener {
-                useRegionSource = true
-                openCurrentMap()
-            }
-        }, LinearLayout.LayoutParams(0, dp(40), 1f))
+        val sourcePicker = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
+        val sourceButtons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf(
+            "物资互动图" to 0,
+            "官方容器路线工具" to 1,
+            "区域/出生/撤离" to 2
+        ).forEach { (label, mode) ->
+            sourceButtons.addView(Button(this).apply {
+                text = label
+                textSize = 10f
+                setOnClickListener {
+                    sourceMode = mode
+                    openCurrentMap()
+                }
+            }, LinearLayout.LayoutParams(-2, dp(40)).apply { marginEnd = dp(6) })
+        }
+        sourcePicker.addView(sourceButtons)
         root.addView(sourcePicker)
 
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
@@ -145,14 +146,19 @@ class MapReferenceActivity : Activity() {
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                status.text = if (url.contains("deltagamehub.com")) {
-                    if (url.contains("longbow-valley")) {
-                        "区域/出生/撤离参考 · 长弓坐标为 S11 前历史基线，2.0 后不可直接套用"
-                    } else {
+                status.text = when {
+                    url.contains("dfloadout.gg") ->
+                        "物资互动图 · 可切换容器图层与楼层，物资刷新以当局为准"
+                    url.contains("longbow") ->
+                        "长弓物资坐标为 S11 前历史基线，2.0 后不可直接套用"
+                    url.contains("az3-nuclear") ->
+                        "AZ3 社区分层图 · 点位与楼层供参考，入口连通需当局确认"
+                    url.contains("tide-prison") ->
+                        "潮汐监狱撤离容量参考 · 规则和开放状态以本局为准"
+                    sourceMode == 1 ->
+                        "官方容器区域统计 · 出生距离序为直线锚点，不代表实际步行路线"
+                    else ->
                         "区域/出生/撤离参考 · 坐标锚点不代表实际安全步行路线"
-                    }
-                } else {
-                    "物资/容器互动图 · 可切换物资图层与楼层，刷新以当局为准"
                 }
                 progress.visibility = View.GONE
             }
@@ -179,8 +185,17 @@ class MapReferenceActivity : Activity() {
 
     private fun openCurrentMap() {
         val map = selectedMap ?: return
-        status.text = if (useRegionSource) "正在打开区域与出生/撤离参考…" else "正在打开物资互动地图…"
-        webView.loadUrl(if (useRegionSource) map.regionUrl else map.lootUrl)
+        status.text = when (sourceMode) {
+            0 -> "正在打开物资互动地图…"
+            1 -> "正在打开官方容器路线工具…"
+            else -> "正在打开区域与出生/撤离参考…"
+        }
+        val url = when (sourceMode) {
+            0 -> map.lootUrl
+            1 -> map.routeUrl
+            else -> map.regionUrl
+        }
+        webView.loadUrl(url)
     }
 
     @Deprecated("Deprecated by Android; retained for compatibility")
