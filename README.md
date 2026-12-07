@@ -109,6 +109,11 @@ A successful GitHub Actions run publishes the debug APK as the `NOVA-Delta-Assis
 - 当前内置地图目录仍未导入真实点位坐标和道路连接，因此需要先完成公开地图数据整理与坐标/路网校准，功能才会生成可用实战路线。
 
 
+## V2.34.0：从目标清单直达容器路线工具
+
+- 修正地图资料源模型的区域 URL 类型声明。
+- 从多目标清单打开地图时，默认直达当前地图的官方容器路线/点位工具；仍可在页面顶部切换到 DFLoadout 或区域/撤离图。
+
 ## V2.33.0：三类地图资料源
 
 - 六张地图均可在 DFLoadout 物资互动图、Delta Game Hub 官方容器区域工具、区域/出生/撤离参考之间切换。

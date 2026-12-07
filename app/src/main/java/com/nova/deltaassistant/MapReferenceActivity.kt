@@ -18,14 +18,17 @@ import android.widget.ProgressBar
 import android.widget.TextView
 
 class MapReferenceActivity : Activity() {
-    companion object { const val EXTRA_MAP_ID = "extra_map_id" }
+    companion object {
+        const val EXTRA_MAP_ID = "extra_map_id"
+        const val EXTRA_SOURCE_MODE = "extra_source_mode"
+    }
 
     private data class MapShortcut(
         val id: String,
         val label: String,
         val lootUrl: String,
         val routeUrl: String,
-        val regionUrl
+        val regionUrl: String
     )
     private val mapShortcuts = listOf(
         MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero", "https://www.deltagamehub.com/maps/zero-dam-loot-route", "https://www.deltagamehub.com/maps/zero-dam-starter-route"),
@@ -172,6 +175,7 @@ class MapReferenceActivity : Activity() {
         root.addView(webView, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
+        sourceMode = intent.getIntExtra(EXTRA_SOURCE_MODE, 0).coerceIn(0, 2)
         val requestedMap = intent.getStringExtra(EXTRA_MAP_ID)
         selectedMap = mapShortcuts.firstOrNull { it.id == requestedMap }
         if (selectedMap != null) openCurrentMap()
