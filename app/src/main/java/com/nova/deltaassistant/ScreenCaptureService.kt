@@ -18,6 +18,8 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 class ScreenCaptureService : Service() {
     companion object {
@@ -35,11 +37,32 @@ class ScreenCaptureService : Service() {
     private var worker: HandlerThread? = null
     private var workerHandler: Handler? = null
     private var frameAnalyzer: FrameAnalyzer? = null
+    // Bitmap copying and JPEG encoding must never run on the service main thread.
+    private val sampleSaveExecutor = Executors.newSingleThreadExecutor()
+    private val sampleSaveInProgress = AtomicBoolean(false)
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
-            ScreenFrameState.sampleSaveStatus = frameAnalyzer?.saveLatestSample(this)
-                ?: "保存失败：屏幕识别尚未启动"
+            val analyzer = frameAnalyzer
+            if (analyzer == null) {
+                ScreenFrameState.sampleSaveStatus = "保存失败：屏幕识别尚未启动"
+            } else if (!sampleSaveInProgress.compareAndSet(false, true)) {
+                ScreenFrameState.sampleSaveStatus = "正在保存上一份样本，请稍候"
+            } else {
+                ScreenFrameState.sampleSaveStatus = "正在后台保存最近一帧识别画面…"
+                runCatching {
+                    sampleSaveExecutor.execute {
+                        try {
+                            ScreenFrameState.sampleSaveStatus = analyzer.saveLatestSample(applicationContext)
+                        } finally {
+                            sampleSaveInProgress.set(false)
+                        }
+                    }
+                }.onFailure { error ->
+                    sampleSaveInProgress.set(false)
+                    ScreenFrameState.sampleSaveStatus = "保存任务启动失败：${error.message ?: error.javaClass.simpleName}"
+                }
+            }
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_SHARE_SAMPLE) {
@@ -187,6 +210,7 @@ class ScreenCaptureService : Service() {
 
     override fun onDestroy() {
         releaseCapture()
+        sampleSaveExecutor.shutdown()
         stopForeground(STOP_FOREGROUND_REMOVE)
         super.onDestroy()
     }
