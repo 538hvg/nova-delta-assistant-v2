@@ -21,6 +21,33 @@ class MinimapCropProfileTest {
     }
 
     @Test
+    fun convertsSquareCropSafelyOnLandscapeCapture() {
+        val rect = MinimapCropProfile(left = 0.62, top = 0.58, size = 0.32)
+            .toPixelRect(1280, 576)
+        assertEquals(793, rect.left)
+        assertEquals(334, rect.top)
+        assertEquals(977, rect.right)
+        assertEquals(518, rect.bottom)
+    }
+
+    @Test
+    fun convertsSquareCropSafelyOnPortraitCapture() {
+        val rect = MinimapCropProfile(left = 0.58, top = 0.62, size = 0.32)
+            .toPixelRect(576, 1280)
+        assertEquals(334, rect.left)
+        assertEquals(793, rect.top)
+        assertEquals(518, rect.right)
+        assertEquals(977, rect.bottom)
+    }
+
+    @Test
+    fun rejectsInvalidCaptureDimensions() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MinimapCropProfile(0.1, 0.1, 0.3).toPixelRect(0, 1080)
+        }
+    }
+
+    @Test
     fun rejectsUnsupportedCropSize() {
         assertThrows(IllegalArgumentException::class.java) {
             MinimapCropProfile(left = 0.0, top = 0.0, size = 0.1)
