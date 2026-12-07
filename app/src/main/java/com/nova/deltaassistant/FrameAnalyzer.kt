@@ -22,9 +22,14 @@ import java.util.concurrent.atomic.AtomicBoolean
  * or map coordinate from an uncertain frame.
  */
 class FrameAnalyzer {
+    companion object { private const val MIN_ANALYSIS_INTERVAL_MS = 1800L; private const val MAX_ANALYSIS_WIDTH = 960 }
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val processing = AtomicBoolean(false)
+    private val closed = AtomicBoolean(false)
+    private val recognizerClosed = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
+    private val headingTracker = HeadingStabilityTracker()
+    private val headingCalibrationTracker = LiveHeadingCalibrationTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
     private var latestSample: Bitmap? = null
@@ -32,48 +37,129 @@ class FrameAnalyzer {
         private set
 
     fun analyze(image: Image) {
+        if (closed.get()) return
         val now = SystemClock.elapsedRealtime()
-        if (now - lastStartedAt < 1200L || !processing.compareAndSet(false, true)) return
+        if (now - lastStartedAt < MIN_ANALYSIS_INTERVAL_MS || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
+        ScreenFrameState.record(image.width, image.height)
 
-        val bitmap = runCatching { imageToBitmap(image) }.getOrNull()
-        if (bitmap == null) {
-            processing.set(false)
-            ScreenFrameState.analysisStatus = "画面转换失败"
-            return
-        }
+        var sourceBitmap: Bitmap? = null
+        var analysisBitmap: Bitmap? = null
+        try {
+            val source = imageToBitmap(image)
+            sourceBitmap = source
+            val analysisFrame = if (source.width > MAX_ANALYSIS_WIDTH) {
+                val height = (source.height * (MAX_ANALYSIS_WIDTH.toFloat() / source.width))
+                    .toInt().coerceAtLeast(1)
+                Bitmap.createScaledBitmap(source, MAX_ANALYSIS_WIDTH, height, false)
+                    .also { if (it !== source && !source.isRecycled) source.recycle() }
+            } else source
+            analysisBitmap = analysisFrame
 
-        val scaled = if (bitmap.width > 1280) {
-            val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
-            Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
-        } else bitmap
-
-        synchronized(sampleLock) {
-            val previous = latestSample
-            latestSample = runCatching { scaled.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-            if (previous != null && !previous.isRecycled) previous.recycle()
-        }
-
-        val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
-        ScreenFrameState.recordMinimapCandidate(minimapCandidate)
-        val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
-        val markerCandidate = markerTracker.update(rawMarkerCandidate)
-        ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
-
-        recognizer.process(InputImage.fromBitmap(scaled, 0))
-            .addOnSuccessListener { result ->
-                val text = result.textBlocks.joinToString("\n") { it.text }
-                    .replace(Regex("[\t ]+"), " ")
-                    .trim()
-                ScreenFrameState.recordOcr(text)
+            // Keep one reduced-size snapshot only; replace and recycle the previous one.
+            val sampleCopy = runCatching {
+                analysisFrame.copy(Bitmap.Config.ARGB_8888, false)
+            }.getOrNull()
+            synchronized(sampleLock) {
+                val previous = latestSample
+                latestSample = sampleCopy
+                if (previous != null && !previous.isRecycled) previous.recycle()
             }
-            .addOnFailureListener {
-                ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+
+            val minimapCandidate = MinimapProbe.detect(
+                analysisFrame,
+                ScreenFrameState.minimapPreferredRegion,
+                ScreenFrameState.minimapCropProfile
+            )
+            ScreenFrameState.recordMinimapCandidate(minimapCandidate)
+            val markerCandidate = minimapCandidate?.let {
+                PlayerMarkerProbe.detect(analysisFrame, it)
             }
-            .addOnCompleteListener {
-                if (!scaled.isRecycled) scaled.recycle()
+            val stableMarker = markerTracker.update(markerCandidate)
+            ScreenFrameState.recordPlayerMarkerCandidate(stableMarker)
+
+            if (closed.get()) {
+                if (!analysisFrame.isRecycled) analysisFrame.recycle()
+                if (source !== analysisFrame && !source.isRecycled) source.recycle()
                 processing.set(false)
+                closeRecognizerIfIdle()
+                return
             }
+            val frameForOcr = analysisFrame
+            recognizer.process(InputImage.fromBitmap(frameForOcr, 0))
+                .addOnSuccessListener { result ->
+                    val blocks = result.textBlocks
+                    val text = blocks.joinToString("\n") { it.text }
+                        .replace(Regex("[\\t ]+"), " ")
+                        .trim()
+                    val detectedMap = MapNameMatcher.detect(text)
+                    val previousMap = ScreenFrameState.selectedMapName
+                        .takeIf { it != "尚未选择地图" }
+                        ?: ScreenFrameState.recognizedMapName
+                    // A unique map name in the captured game frame may indicate a new
+                    // in-game selection/loading transition. Reset all temporal HUD tracks
+                    // before accepting observations from the newly detected map.
+                    val mapChanged = detectedMap != null && previousMap != null &&
+                        detectedMap != previousMap
+                    if (mapChanged) {
+                        // A map transition invalidates every temporal observation derived
+                        // from the previous minimap/HUD. Do not pair this frame's compass
+                        // with the previous map's stable marker.
+                        markerTracker.reset()
+                        headingTracker.reset()
+                        headingCalibrationTracker.reset()
+                        ScreenFrameState.recordPlayerMarkerCandidate(null)
+                        ScreenFrameState.recordCompass(null, null)
+                        ScreenFrameState.recordHeadingCalibration(null)
+                    }
+                    val compassTokens = blocks.mapNotNull { block ->
+                        val bounds = block.boundingBox ?: return@mapNotNull null
+                        CompassTextToken(
+                            text = block.text,
+                            centerX = ((bounds.centerX().toDouble() / frameForOcr.width).coerceIn(0.0, 1.0)),
+                            centerY = ((bounds.centerY().toDouble() / frameForOcr.height).coerceIn(0.0, 1.0))
+                        )
+                    }
+                    val rawCompass = CompassHudProbe.detect(compassTokens)
+                    val stableCompass = headingTracker.update(rawCompass)
+                    ScreenFrameState.recordCompass(rawCompass, stableCompass)
+                    ScreenFrameState.recordHeadingCalibration(
+                        headingCalibrationTracker.update(if (mapChanged) null else stableMarker, stableCompass)
+                    )
+                    ScreenFrameState.recordOcr(text)
+                }
+                .addOnFailureListener {
+                    // A failed OCR frame is a missing compass observation. Clear the
+                    // previous heading immediately so downstream code cannot treat it
+                    // as current evidence.
+                    headingTracker.update(null)
+                    headingCalibrationTracker.reset()
+                    ScreenFrameState.recordCompass(null, null)
+                    ScreenFrameState.recordHeadingCalibration(null)
+                    ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+                }
+                .addOnCompleteListener {
+                    if (frameForOcr !== sourceBitmap && !frameForOcr.isRecycled) frameForOcr.recycle()
+                    if (source !== frameForOcr && !source.isRecycled) source.recycle()
+                    processing.set(false)
+                    closeRecognizerIfIdle()
+                }
+        } catch (error: Throwable) {
+            if (analysisBitmap != null && analysisBitmap !== sourceBitmap && !analysisBitmap.isRecycled) {
+                analysisBitmap.recycle()
+            }
+            if (sourceBitmap != null && !sourceBitmap.isRecycled) sourceBitmap.recycle()
+            processing.set(false)
+            headingTracker.update(null)
+            headingCalibrationTracker.reset()
+            ScreenFrameState.recordCompass(null, null)
+            ScreenFrameState.recordHeadingCalibration(null)
+            closeRecognizerIfIdle()
+            ScreenFrameState.analysisStatus = when (error) {
+                is OutOfMemoryError -> "内存不足：本次识别已跳过并释放资源"
+                else -> "本次识别异常，已释放资源：${error.javaClass.simpleName}"
+            }
+        }
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
@@ -82,13 +168,18 @@ class FrameAnalyzer {
         val rowStride = plane.rowStride
         val paddedWidth = (rowStride / pixelStride).coerceAtLeast(image.width)
         val padded = Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)
-        val buffer = plane.buffer.duplicate()
-        buffer.rewind()
-        padded.copyPixelsFromBuffer(buffer)
-        val crop = Rect(0, 0, image.width, image.height)
-        val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
-        if (result !== padded) padded.recycle()
-        return result
+        try {
+            val buffer = plane.buffer.duplicate()
+            buffer.rewind()
+            padded.copyPixelsFromBuffer(buffer)
+            val crop = Rect(0, 0, image.width, image.height)
+            val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
+            if (result !== padded) padded.recycle()
+            return result
+        } catch (error: Throwable) {
+            if (!padded.isRecycled) padded.recycle()
+            throw error
+        }
     }
 
     /**
@@ -147,12 +238,22 @@ class FrameAnalyzer {
         }.also { ScreenFrameState.sampleSaveStatus = it }
     }
 
+    private fun closeRecognizerIfIdle() {
+        if (closed.get() && !processing.get() && recognizerClosed.compareAndSet(false, true)) {
+            runCatching { recognizer.close() }
+        }
+    }
+
     fun close() {
+        if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
+        headingTracker.reset()
+        headingCalibrationTracker.reset()
         synchronized(sampleLock) {
             latestSample?.let { if (!it.isRecycled) it.recycle() }
             latestSample = null
         }
-        recognizer.close()
+        // ML Kit may still be reading the in-flight bitmap. Defer close until its task completes.
+        closeRecognizerIfIdle()
     }
 }

@@ -52,6 +52,21 @@ class MultiStopRoutePlannerTest {
         assertEquals(listOf("S", "B", "A"), result.expandedPath.map { it.id })
     }
 
+    @Test fun totalCostUsesCheapestEligibleParallelEdgeRegardlessOfDeclarationOrder() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(
+                MapConnection("S", "A", 0.1, Verification.VERIFIED, requiresAccess = true),
+                MapConnection("S", "A", 2.0, Verification.VERIFIED, requiresAccess = false),
+                MapConnection("S", "A", 3.0, Verification.VERIFIED, requiresAccess = false)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(2.0, result.totalCost, 0.0001)
+    }
+
     @Test fun allowsRestrictedEdgesOnlyWhenExplicitlyEnabled() {
         val map = DeltaMap(
             "m", "M", null,
@@ -63,6 +78,21 @@ class MultiStopRoutePlannerTest {
         assertTrue(!MultiStopRoutePlanner().plan(map, "S", listOf("A")).isComplete)
         assertTrue(MultiStopRoutePlanner(allowRestrictedConnections = true)
             .plan(map, "S", listOf("A")).isComplete)
+    }
+
+    @Test fun rejectsExcessiveTargetCountBeforeBuildingPairwisePaths() {
+        val points = (0..MultiStopRoutePlanner.MAX_TARGETS + 1).map { p("P$it") }
+        val edges = points.zipWithNext().map { (a, b) -> e(a.id, b.id, 1.0) }
+        val map = DeltaMap("m", "M", null, points, edges)
+        val result = MultiStopRoutePlanner().plan(
+            map,
+            "P0",
+            (1..MultiStopRoutePlanner.MAX_TARGETS + 1).map { "P$it" }
+        )
+        assertTrue(!result.isComplete)
+        assertTrue(result.expandedPath.isEmpty())
+        assertEquals(MultiStopRoutePlanner.MAX_TARGETS + 1, result.unreachableTargets.size)
+        assertTrue(result.unreachableTargets.all { it.note.contains("拆分路线") })
     }
 
     @Test fun reportsTargetsWithoutVerifiedConnections() {

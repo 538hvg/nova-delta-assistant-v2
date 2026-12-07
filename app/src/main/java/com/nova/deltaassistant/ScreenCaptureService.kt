@@ -19,6 +19,17 @@ import android.os.IBinder
 import android.util.DisplayMetrics
 import android.view.WindowManager
 
+internal data class CaptureDimensions(val width: Int, val height: Int)
+
+internal fun calculateCaptureDimensions(width: Int, height: Int, maxEdge: Int = 1280): CaptureDimensions {
+    require(width > 0 && height > 0 && maxEdge > 0)
+    val scale = minOf(1f, maxEdge.toFloat() / maxOf(width, height))
+    return CaptureDimensions(
+        width = (width * scale).toInt().coerceAtLeast(1),
+        height = (height * scale).toInt().coerceAtLeast(1)
+    )
+}
+
 class ScreenCaptureService : Service() {
     companion object {
         const val EXTRA_RESULT_CODE = "capture_result_code"
@@ -27,6 +38,7 @@ class ScreenCaptureService : Service() {
         const val ACTION_SHARE_SAMPLE = "com.nova.deltaassistant.action.SHARE_SAMPLE"
         private const val CHANNEL_ID = "nova_screen_capture"
         private const val NOTIFICATION_ID = 4104
+        private const val MAX_CAPTURE_WIDTH = 1280
     }
 
     private var projection: MediaProjection? = null
@@ -73,7 +85,7 @@ class ScreenCaptureService : Service() {
         createNotificationChannel()
         val notification = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("NOVA 屏幕识别")
-            .setContentText("屏幕采集中；本地 OCR 分析已启用")
+            .setContentText("屏幕采集中；低分辨率本地分析已启用")
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .setOngoing(true)
             .build()
@@ -104,22 +116,35 @@ class ScreenCaptureService : Service() {
             return
         }
 
+        val captureSize = calculateCaptureDimensions(metrics.widthPixels, metrics.heightPixels, MAX_CAPTURE_WIDTH)
+        val captureWidth = captureSize.width
+        val captureHeight = captureSize.height
+
         ScreenFrameState.reset()
-        ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
+        val minimapPrefs = getSharedPreferences("nova_settings", MODE_PRIVATE)
+        ScreenFrameState.minimapPreferredRegion = minimapPrefs.getString("minimap_region", "自动") ?: "自动"
+        ScreenFrameState.minimapCropProfile = if (minimapPrefs.getBoolean("minimap_custom_enabled", false)) {
+            runCatching {
+                MinimapCropProfile(
+                    left = minimapPrefs.getInt("minimap_custom_left", 2) / 100.0,
+                    top = minimapPrefs.getInt("minimap_custom_top", 2) / 100.0,
+                    size = minimapPrefs.getInt("minimap_custom_size", 32).coerceIn(28, 45) / 100.0
+                )
+            }.getOrNull()
+        } else null
         ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
         ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
         frameAnalyzer = FrameAnalyzer()
         val reader = ImageReader.newInstance(
-            metrics.widthPixels, metrics.heightPixels,
+            captureWidth, captureHeight,
             android.graphics.PixelFormat.RGBA_8888, 2
         )
         imageReader = reader
         reader.setOnImageAvailableListener({ source ->
             val image = source.acquireLatestImage() ?: return@setOnImageAvailableListener
             try {
-                ScreenFrameState.record(image.width, image.height)
                 frameAnalyzer?.analyze(image)
             } finally {
                 image.close()
@@ -135,8 +160,8 @@ class ScreenCaptureService : Service() {
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
-            metrics.widthPixels,
-            metrics.heightPixels,
+            captureWidth,
+            captureHeight,
             metrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             reader.surface,
@@ -158,6 +183,8 @@ class ScreenCaptureService : Service() {
 
     private fun releaseCapture(stopProjection: Boolean = true) {
         ScreenFrameState.captureActive = false
+        // Never leave a previously calibrated arrow visible after capture stops.
+        ScreenFrameState.clearNavigationHint()
         ScreenFrameState.analysisStatus = "屏幕采集已停止"
         virtualDisplay?.release()
         virtualDisplay = null
@@ -205,12 +232,65 @@ object ScreenFrameState {
         private set
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
+
+    /** The user's map selection is authoritative; OCR is supporting evidence only. */
+    fun selectMap(name: String) {
+        val next = name.trim().takeIf { it.isNotEmpty() } ?: "尚未选择地图"
+        if (selectedMapName == next) return
+        selectedMapName = next
+        recognizedMapName = null
+        detectedRegionSummary = "等待所选地图的区域线索"
+        spawnRegionSummary = "等待部署界面区域线索"
+        clearNavigationHint()
+    }
     @Volatile var spawnRegionSummary: String = "等待部署界面区域线索"
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
+    @Volatile var minimapCropProfile: MinimapCropProfile? = null
+    @Volatile var compassSummary: String = "尚未识别到罗盘角度"
+    @Volatile var compassRawSummary: String = "暂无原始罗盘读数"
+    @Volatile var compassHeadingDegrees: Int? = null
+        private set
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
+    @Volatile var headingCalibrationSummary: String = "尚未获得同步的小地图方向与罗盘样本"
+        private set
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
+    @Volatile var navigationBearingDegrees: Double? = null
+        private set
+    @Volatile var navigationTargetLabel: String = ""
+        private set
+    @Volatile var navigationConfidence: Int = 0
+        private set
+    @Volatile var navigationReadinessSummary: String = "未通过定位安全检查"
+        private set
+
+    /**
+     * Publishes only after the fail-closed readiness gate confirms a unique map,
+     * verified target, calibrated player map position, stable heading and fresh pose.
+     */
+    fun publishNavigationHint(
+        bearingDegrees: Double?,
+        targetLabel: String,
+        confidence: Int,
+        readinessInput: NavigationReadinessInput
+    ) {
+        val readiness = NavigationReadinessGate.evaluate(readinessInput)
+        navigationReadinessSummary = readiness.reason.name
+        val valid = bearingDegrees?.takeIf {
+            it.isFinite() && confidence >= 80 && readiness.ready
+        }
+        navigationBearingDegrees = valid?.let { ((it % 360.0) + 360.0) % 360.0 }
+        navigationTargetLabel = if (valid != null) targetLabel.take(24) else ""
+        navigationConfidence = if (valid != null) confidence.coerceIn(0, 100) else 0
+    }
+
+    fun clearNavigationHint() {
+        navigationBearingDegrees = null
+        navigationTargetLabel = ""
+        navigationConfidence = 0
+        navigationReadinessSummary = "未通过定位安全检查"
+    }
 
     fun reset() {
         frameCount = 0
@@ -226,7 +306,12 @@ object ScreenFrameState {
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
+        headingCalibrationSummary = "尚未获得同步的小地图方向与罗盘样本"
+        compassSummary = "尚未识别到罗盘角度"
+        compassRawSummary = "暂无原始罗盘读数"
+        compassHeadingDegrees = null
         sampleSaveStatus = "尚未保存识别样本"
+        clearNavigationHint()
         analysisStatus = "屏幕采集启动中"
     }
 
@@ -239,7 +324,7 @@ object ScreenFrameState {
     }
 
     fun buildDiagnosticReport(): String {
-        val map = recognizedMapName ?: selectedMapName
+        val map = selectedMapName.takeIf { it != "尚未选择地图" } ?: recognizedMapName ?: selectedMapName
         return listOf(
             "NOVA 识别诊断报告",
             "时间：${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())}",
@@ -251,8 +336,14 @@ object ScreenFrameState {
             "区域：$detectedRegionSummary",
             "出生区域：$spawnRegionSummary",
             "小地图区域设置：$minimapPreferredRegion",
+            "小地图精确裁剪：${minimapCropProfile?.let { "左 ${it.left} / 上 ${it.top} / 边长 ${it.size}" } ?: "自动检测"}",
             "小地图候选：$minimapCandidateSummary",
+            "罗盘原始证据：$compassRawSummary",
+            "罗盘稳定读数：$compassSummary",
             "玩家标记候选：$playerMarkerSummary",
+            "方向映射校准：$headingCalibrationSummary",
+            "导航箭头：${navigationBearingDegrees?.let { "${it.toInt()}° / $navigationConfidence%" } ?: "等待校准"}",
+            "导航安全门：$navigationReadinessSummary",
             "样本保存：$sampleSaveStatus",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
@@ -261,6 +352,17 @@ object ScreenFrameState {
             "OCR 文字：",
             lastOcrText.ifBlank { "（无）" }
         ).joinToString("\n")
+    }
+
+    fun recordCompass(raw: CompassHudReading?, stable: CompassHudReading?) {
+        compassRawSummary = raw?.let { "顶部 HUD 候选 ${it.headingDegrees}°（规则分 ${it.confidence}，文字 ${it.sourceText}）" }
+            ?: "顶部 HUD 未发现明确的度数标记"
+        compassHeadingDegrees = stable?.headingDegrees
+        compassSummary = stable?.let {
+            "连续帧确认方向 ${it.headingDegrees}°（规则分 ${it.confidence}；仅作方向证据，尚未用于导航）"
+        } ?: "等待连续多帧确认"
+        // A missing/unstable heading invalidates any previously rendered direction.
+        if (stable == null) clearNavigationHint()
     }
 
     fun recordMinimapCandidate(candidate: MinimapCandidate?) {
@@ -275,23 +377,38 @@ object ScreenFrameState {
         } ?: "小地图中心未发现可信亮色标记候选"
     }
 
+    fun recordHeadingCalibration(calibration: HeadingCalibration?) {
+        headingCalibrationSummary = calibration?.let {
+            "已建立小地图图标方向→罗盘方向映射：偏移 ${it.offsetDegrees.toInt()}°，一致性 ${(it.resultantLength * 100).toInt()}%，样本 ${it.sampleCount} 组；尚不代表玩家全局坐标"
+        } ?: "同步样本不足或方向不一致；不用于导航"
+    }
+
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
-        recognizedMapName = MapNameMatcher.detect(text)
+        val detectedMap = MapNameMatcher.detect(text)
+        val previousSelection = selectedMapName.takeIf { it != "尚未选择地图" }
+        // A unique map name visible in the captured game frame is the strongest
+        // evidence for the current match. This lets the app follow the map chosen
+        // in-game without asking the player to select it twice.
+        if (detectedMap != null) selectMap(detectedMap)
+        recognizedMapName = detectedMap
         val sceneEvidence = ScreenSceneClassifier.analyze(text)
         sceneName = sceneEvidence.scene
         sceneConfidence = sceneEvidence.confidence
         sceneEvidenceSummary = sceneEvidence.matchedSignals.joinToString("、").ifBlank { "暂无明确线索" }
-        val mapForRegions = mapCatalog.firstOrNull { it.name == (recognizedMapName ?: selectedMapName) }
-        val matchedRegions = MapRegionMatcher.detect(text, mapForRegions?.regions.orEmpty())
-        detectedRegionSummary = when (matchedRegions.size) {
-            0 -> "未检测到区域文字"
-            1 -> "区域文字候选：${matchedRegions.first()}"
-            else -> "多个区域候选：${matchedRegions.joinToString("、")}"
+        val activeMapName = detectedMap ?: previousSelection ?: selectedMapName.takeIf { it != "尚未选择地图" }
+        val mapForRegions = mapCatalog.firstOrNull { it.name == activeMapName }
+        val regionEvidence = MapRegionMatcher.detectEvidence(text, mapForRegions?.regions.orEmpty())
+        val matchedRegions = regionEvidence.map { it.region }
+        detectedRegionSummary = when (regionEvidence.size) {
+            0 -> "未检测到可信区域文字"
+            1 -> "区域线索：${regionEvidence.first().region}（文字匹配 ${regionEvidence.first().confidence}%）"
+            else -> "区域候选：${regionEvidence.take(3).joinToString("、") { "${it.region} ${it.confidence}%" }}"
         }
         spawnRegionSummary = SpawnRegionMatcher.detect(sceneEvidence.scene, matchedRegions)
         analysisStatus = when {
-            recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
+            detectedMap != null -> "已从录屏画面确认本局地图：$detectedMap"
+            activeMapName != null -> "当前地图沿用已确认选择：$activeMapName；继续读取区域线索"
             text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
             else -> "OCR 已运行，当前画面未检测到文字"
         }

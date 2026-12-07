@@ -23,14 +23,17 @@ class OverlayService : Service() {
     private var root: LinearLayout? = null
     private var body: LinearLayout? = null
     private var mapStatus: TextView? = null
+    private var navigationOverlay: NavigationOverlayView? = null
+    private var navigationLayoutParams: WindowManager.LayoutParams? = null
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
     private var selectedMapName = "尚未选择地图"
+    private var lastRenderedStatus = ""
     private val uiHandler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
             refreshStatus()
-            uiHandler.postDelayed(this, 1000L)
+            uiHandler.postDelayed(this, 2000L)
         }
     }
 
@@ -38,35 +41,93 @@ class OverlayService : Service() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         buildPanel()
+        buildNavigationOverlay()
         uiHandler.post(refresh)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
-        ScreenFrameState.selectedMapName = selectedMapName
+        ScreenFrameState.selectMap(selectedMapName)
         refreshStatus()
         return START_STICKY
     }
 
     private fun refreshStatus() {
-        val map = ScreenFrameState.recognizedMapName
-        val activeMap = map ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" } ?: selectedMapName
-        val targetPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val targetRows = targetPrefs.getString("target_list", "").orEmpty()
-            .lineSequence().filter { it.isNotBlank() }.toList()
-        val targetIndex = targetPrefs.getInt("target_index", 0).coerceIn(0, targetRows.size)
-        val targetStatus = when {
-            targetRows.isEmpty() -> "未设置"
-            targetIndex >= targetRows.size -> "全部完成（${targetRows.size} 项）"
-            else -> OverlayTargetFormatter.format(
-                targetRows[targetIndex], targetIndex + 1, targetRows.size
-            )
+        val map = ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: ScreenFrameState.recognizedMapName
+            ?: selectedMapName
+        val capture = if (ScreenFrameState.captureActive) {
+            if (ScreenFrameState.frameCount > 0) "采集正常 · ${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight}"
+            else "采集中，等待首帧"
+        } else "屏幕采集未启动"
+        val ocr = ScreenFrameState.lastOcrText.replace(Regex("\\s+"), " ").take(52).ifBlank { "尚未识别到文字" }
+        val marker = ScreenFrameState.playerMarkerSummary
+            .takeIf { it.contains("候选") && !it.contains("未发现") }
+            ?: "玩家方向未确认"
+        // Never display a saved route from another map after the game/map selection changes.
+        val activePlan = NavigationPlanStore.load(this)?.takeIf { it.mapName == map }
+        val legacyPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+        val legacyTargetMap = legacyPrefs.getString("target_map", null)
+        val legacyTargets = if (legacyTargetMap == map) {
+            legacyPrefs.getString("target_list", "").orEmpty()
+                .lineSequence().filter { it.isNotBlank() }.toList()
+        } else emptyList()
+        val legacyIndex = legacyPrefs.getInt("target_index", 0)
+        val legacyTarget = legacyTargets.getOrNull(legacyIndex)?.split("|")
+        val route = activePlan?.let { plan ->
+            val stop = plan.currentStop
+            if (stop == null) "路线目标已全部完成"
+            else "路线：${plan.mapName} · ${plan.currentIndex + 1}/${plan.stops.size} · ${stop.name}（${stop.floor}）"
+        } ?: legacyTarget?.let { fields ->
+            "检查目标：${fields.getOrNull(0).orEmpty()} · ${fields.getOrNull(1).orEmpty()}（${legacyIndex + 1}/${legacyTargets.size}）"
+        } ?: if (legacyTargets.isNotEmpty() && legacyIndex >= legacyTargets.size) {
+            "本局检查目标已全部完成"
+        } else if (ScreenFrameState.recognizedMapName != null) {
+            "地图已识别；精确点位/路网尚未导入"
+        } else {
+            "等待确认地图；当前无可用自动路线"
         }
-        val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
-        val frame = if (ScreenFrameState.frameCount > 0) {
-            "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
-        } else "等待屏幕授权"
-        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        val navStatus = ScreenFrameState.navigationBearingDegrees?.let { "箭头：${it.toInt()}°（校准置信度 ${ScreenFrameState.navigationConfidence}%）" }
+            ?: "箭头：暂不显示（安全门：${ScreenFrameState.navigationReadinessSummary}）"
+        val position = "当前位置：尚未完成小地图全局定位（不会猜位置）"
+        val status = "NOVA · $map\n" +
+            "$capture · ${ScreenFrameState.analysisStatus}\n" +
+            "$position\n" +
+            "区域线索：${ScreenFrameState.detectedRegionSummary.take(34)}\n" +
+            "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\n" +
+            "方向：$marker\n" +
+            "画面：$ocr\n" +
+            "导航：$route\n" + navStatus
+        if (status != lastRenderedStatus) {
+            mapStatus?.text = status
+            lastRenderedStatus = status
+        }
+        navigationOverlay?.setNavigationHint(
+            ScreenFrameState.navigationBearingDegrees,
+            ScreenFrameState.navigationTargetLabel,
+            ScreenFrameState.navigationConfidence
+        )
+    }
+
+    private fun buildNavigationOverlay() {
+        val view = NavigationOverlayView(this)
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            overlayWindowType(),
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT
+        ).apply { gravity = Gravity.TOP or Gravity.START }
+        runCatching {
+            windowManager?.addView(view, params)
+            navigationOverlay = view
+            navigationLayoutParams = params
+        }.onFailure {
+            ScreenFrameState.analysisStatus = "导航透明层创建失败：${it.javaClass.simpleName}"
+        }
     }
 
     private fun buildPanel() {
@@ -103,17 +164,19 @@ class OverlayService : Service() {
         header.setOnTouchListener(DragTouchListener())
         container.addView(header)
 
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(4), dp(8), dp(4), dp(4))
-        }
         mapStatus = TextView(this).apply {
-            text = "地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
+            text = "NOVA · $selectedMapName\n等待屏幕采集与画面识别"
             textSize = 11f
             setTextColor(Color.WHITE)
             maxWidth = dp(300)
+            maxLines = 10
+            setPadding(dp(8), dp(6), dp(8), dp(8))
         }
-        content.addView(mapStatus)
+        container.addView(mapStatus)
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(4), dp(4), dp(4), dp(4))
+        }
         content.addView(Button(this).apply {
             text = "保存当前识别样本"
             textSize = 10f
@@ -181,6 +244,9 @@ class OverlayService : Service() {
             setPadding(0, dp(6), 0, 0)
         })
         body = content
+        collapsed = true
+        content.visibility = View.GONE
+        fold.text = "展开"
         container.addView(content)
         root = container
 
@@ -196,11 +262,21 @@ class OverlayService : Service() {
             y = dp(160)
         }
         layoutParams = params
-        windowManager?.addView(container, params)
+        runCatching {
+            windowManager?.addView(container, params)
+        }.onFailure { error ->
+            // A revoked or force-granted overlay permission must not crash the service.
+            ScreenFrameState.analysisStatus =
+                "控制面板悬浮窗不可用：${error.javaClass.simpleName}；请检查系统悬浮窗授权"
+            root = null
+            body = null
+            mapStatus = null
+        }
     }
 
     private fun openCurrentMapRouteTool() {
-        val mapName = ScreenFrameState.recognizedMapName
+        val mapName = ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: ScreenFrameState.recognizedMapName
             ?: ScreenFrameState.selectedMapName
         val mapId = AllMapSpecialtyGuide.entries.firstOrNull { it.mapName == mapName }?.mapId
         val intent = Intent(this, MapReferenceActivity::class.java).apply {
@@ -223,24 +299,44 @@ class OverlayService : Service() {
         startActivity(intent)
     }
 
+    private fun activeMapName(): String =
+        ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: ScreenFrameState.recognizedMapName
+            ?: ScreenFrameState.selectedMapName
+
     private fun advanceTarget() {
-        val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
-        val current = prefs.getInt("target_index", 0)
-        if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
+        val currentMap = activeMapName()
+        val plan = NavigationPlanStore.load(this)?.takeIf { it.mapName == currentMap }
+        if (plan != null) {
+            NavigationPlanStore.advance(this)
+        } else {
+            val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+            if (prefs.getString("target_map", null) != currentMap) return
+            val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
+            val current = prefs.getInt("target_index", 0)
+            if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
+        }
         refreshStatus()
     }
 
     private fun previousTarget() {
-        val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val current = prefs.getInt("target_index", 0)
-        prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
+        val currentMap = activeMapName()
+        val plan = NavigationPlanStore.load(this)?.takeIf { it.mapName == currentMap }
+        if (plan != null) {
+            NavigationPlanStore.previous(this)
+        } else {
+            val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+            if (prefs.getString("target_map", null) != currentMap) return
+            val current = prefs.getInt("target_index", 0)
+            prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
+        }
         refreshStatus()
     }
 
     private fun clearTargets() {
+        NavigationPlanStore.clear(this)
         getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
-            .remove("target_list").putInt("target_index", 0).apply()
+            .remove("target_list").remove("target_map").putInt("target_index", 0).apply()
         refreshStatus()
     }
 
@@ -289,6 +385,9 @@ class OverlayService : Service() {
     override fun onDestroy() {
         uiHandler.removeCallbacks(refresh)
         root?.let { view -> runCatching { windowManager?.removeView(view) } }
+        navigationOverlay?.let { view -> runCatching { windowManager?.removeView(view) } }
+        navigationOverlay = null
+        navigationLayoutParams = null
         root = null
         body = null
         layoutParams = null

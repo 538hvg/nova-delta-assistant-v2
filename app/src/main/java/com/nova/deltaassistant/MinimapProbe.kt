@@ -9,6 +9,40 @@ import kotlin.math.sin
  * Conservative visual probe for a circular minimap-like HUD element.
  * It reports a candidate crop only; it never claims player coordinates.
  */
+data class MinimapPixelRect(
+    val left: Int,
+    val top: Int,
+    val right: Int,
+    val bottom: Int
+) {
+    val width: Int get() = right - left
+    val height: Int get() = bottom - top
+}
+
+data class MinimapCropProfile(
+    val left: Double,
+    val top: Double,
+    val size: Double
+) {
+    init {
+        require(left.isFinite() && top.isFinite() && size.isFinite())
+        require(size in 0.28..0.45)
+        require(left >= 0.0 && top >= 0.0 && left + size <= 1.0 && top + size <= 1.0)
+    }
+
+    /** Converts the normalized square profile to bounded pixels on any screen aspect ratio. */
+    fun toPixelRect(bitmapWidth: Int, bitmapHeight: Int): MinimapPixelRect {
+        require(bitmapWidth > 0 && bitmapHeight > 0)
+        val side = (size * minOf(bitmapWidth, bitmapHeight)).toInt().coerceAtLeast(1)
+        val x = (left * bitmapWidth).toInt()
+        val y = (top * bitmapHeight).toInt()
+        require(x >= 0 && y >= 0 && x + side <= bitmapWidth && y + side <= bitmapHeight) {
+            "Calibrated minimap crop exceeds the captured frame"
+        }
+        return MinimapPixelRect(x, y, x + side, y + side)
+    }
+}
+
 data class MinimapCandidate(
     val corner: String,
     val left: Double,
@@ -19,27 +53,44 @@ data class MinimapCandidate(
 )
 
 object MinimapProbe {
-    private data class Region(val name: String, val left: Double, val top: Double)
+    internal data class SearchRegion(val name: String, val left: Int, val top: Int, val side: Int)
 
-    fun detect(bitmap: Bitmap, preferredRegion: String = "自动"): MinimapCandidate? {
-        if (bitmap.width < 240 || bitmap.height < 240) return null
-        val size = 0.34
-        val starts = listOf(0.0, 0.33, 1.0 - size)
-        val labels = listOf("左", "中", "右")
-        val rows = listOf("上", "中", "下")
-        val regions = buildList {
-            for (row in starts.indices) for (column in starts.indices) {
-                val label = if (row == 1 && column == 1) "屏幕中央" else rows[row] + labels[column]
-                add(Region(label, starts[column], starts[row]))
+    /** Builds nine square search windows without stretching them on non-square screens. */
+    internal fun searchRegions(bitmapWidth: Int, bitmapHeight: Int, fraction: Double = 0.34): List<SearchRegion> {
+        require(bitmapWidth > 0 && bitmapHeight > 0 && fraction in 0.1..0.8)
+        val side = (fraction * minOf(bitmapWidth, bitmapHeight)).toInt().coerceAtLeast(1)
+        val maxLeft = (bitmapWidth - side).coerceAtLeast(0)
+        val maxTop = (bitmapHeight - side).coerceAtLeast(0)
+        val xs = listOf(0, maxLeft / 2, maxLeft).distinct()
+        val ys = listOf(0, maxTop / 2, maxTop).distinct()
+        val xLabels = listOf("左", "中", "右")
+        val yLabels = listOf("上", "中", "下")
+        return buildList {
+            ys.forEachIndexed { row, y ->
+                xs.forEachIndexed { column, x ->
+                    val name = if (row == 1 && column == 1) "屏幕中央" else yLabels[row] + xLabels[column]
+                    add(SearchRegion(name, x, y, side))
+                }
             }
         }
+    }
+
+    fun detect(
+        bitmap: Bitmap,
+        preferredRegion: String = "自动",
+        customCrop: MinimapCropProfile? = null
+    ): MinimapCandidate? {
+        if (bitmap.width < 240 || bitmap.height < 240) return null
+        customCrop?.let { crop ->
+            val rect = runCatching { crop.toPixelRect(bitmap.width, bitmap.height) }.getOrNull()
+                ?: return null
+            return score(bitmap, "手动校准", rect.left, rect.top, rect.width, rect.height)
+                ?.takeIf { it.confidence >= 18 }
+        }
+        val regions = searchRegions(bitmap.width, bitmap.height)
         val candidates = if (preferredRegion == "自动") regions else regions.filter { it.name == preferredRegion }
         return candidates.mapNotNull { region ->
-            val left = (region.left * bitmap.width).toInt()
-            val top = (region.top * bitmap.height).toInt()
-            val width = (size * bitmap.width).toInt()
-            val height = (size * bitmap.height).toInt()
-            score(bitmap, region.name, left, top, width, height)
+            score(bitmap, region.name, region.left, region.top, region.side, region.side)
         }.maxByOrNull { it.confidence }?.takeIf { it.confidence >= 18 }
     }
 

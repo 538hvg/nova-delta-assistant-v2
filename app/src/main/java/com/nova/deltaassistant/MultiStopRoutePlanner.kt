@@ -19,6 +19,13 @@ data class MultiStopRouteResult(
 class MultiStopRoutePlanner(
     private val allowRestrictedConnections: Boolean = false
 ) {
+    companion object {
+        // Pairwise shortest paths are computed before stop-order optimization.
+        // Bound user-selected targets so a malformed/imported selection cannot
+        // trigger an unbounded amount of graph work on the phone.
+        const val MAX_TARGETS = 32
+    }
+
     private val routePlanner = RoutePlanner(allowRestrictedConnections)
     private data class State(val cost: Double, val order: List<Int>)
 
@@ -58,6 +65,19 @@ class MultiStopRoutePlanner(
         val requestedInvalid = invalid + missing
         if (requestedInvalid.isNotEmpty()) {
             return MultiStopRouteResult(emptyList(), emptyList(), 0.0, requestedInvalid, false)
+        }
+
+        if (targets.size > MAX_TARGETS) {
+            val limited = targets.map {
+                it.copy(note = "单次路线最多支持 $MAX_TARGETS 个目标，请拆分路线")
+            }
+            return MultiStopRouteResult(
+                orderedStops = emptyList(),
+                expandedPath = emptyList(),
+                totalCost = 0.0,
+                unreachableTargets = limited,
+                isOptimal = false
+            )
         }
 
         val nodes = listOf(start) + targets + listOfNotNull(finish)
@@ -155,12 +175,14 @@ class MultiStopRoutePlanner(
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
         return path.zipWithNext().sumOf { (a, b) ->
-            map.connections.firstOrNull {
-                it.verification == Verification.VERIFIED &&
-                    (allowRestrictedConnections || !it.requiresAccess) &&
-                    ((it.from == a.id && it.to == b.id) ||
-                        (it.bidirectional && it.from == b.id && it.to == a.id))
-            }?.cost ?: Double.POSITIVE_INFINITY
+            map.connections.asSequence()
+                .filter {
+                    it.verification == Verification.VERIFIED &&
+                        (allowRestrictedConnections || !it.requiresAccess) &&
+                        ((it.from == a.id && it.to == b.id) ||
+                            (it.bidirectional && it.from == b.id && it.to == a.id))
+                }
+                .minOfOrNull { it.cost } ?: Double.POSITIVE_INFINITY
         }
     }
 }

@@ -23,6 +23,35 @@ object PlayerMarkerProbe {
     internal fun headingDegrees(dx: Double, dy: Double): Double =
         (Math.toDegrees(atan2(dy, dx)) + 360.0) % 360.0
 
+    /** Rejects bright blobs that do not resemble a compact, centered direction marker. */
+    internal fun markerShapeConfidence(
+        area: Int,
+        boundsWidth: Int,
+        boundsHeight: Int,
+        centerDistance: Double,
+        searchRadius: Double
+    ): Int? {
+        if (area !in 4..90 || boundsWidth <= 0 || boundsHeight <= 0 ||
+            !centerDistance.isFinite() || !searchRadius.isFinite() || searchRadius <= 0.0
+        ) return null
+        val shortSide = min(boundsWidth, boundsHeight)
+        val elongation = max(boundsWidth, boundsHeight).toDouble() / shortSide
+        val fillRatio = area.toDouble() / (boundsWidth * boundsHeight)
+        if (elongation < 1.12 || elongation > 4.5) return null
+        if (fillRatio !in 0.12..0.92) return null
+        if (centerDistance > searchRadius * 0.72) return null
+
+        val centerPenalty = (centerDistance / searchRadius * 30.0).toInt()
+        val shapeScore = ((elongation - 1.0) * 35.0).toInt().coerceAtMost(45)
+        val fillScore = when {
+            fillRatio in 0.28..0.68 -> 20
+            fillRatio in 0.20..0.80 -> 12
+            else -> 4
+        }
+        val areaScore = if (area in 8..45) 30 else 15
+        return (shapeScore + fillScore + areaScore - centerPenalty).coerceIn(0, 100)
+    }
+
     fun detect(bitmap: Bitmap, crop: MinimapCandidate): PlayerMarkerCandidate? {
         val left = (crop.left * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
         val top = (crop.top * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
@@ -66,7 +95,6 @@ object PlayerMarkerProbe {
             visited[start] = true
             var sumX = 0.0
             var sumY = 0.0
-            val points = ArrayList<Int>()
             var minX = gridW
             var maxX = 0
             var minY = gridH
@@ -75,7 +103,6 @@ object PlayerMarkerProbe {
                 val index = queue[head++]
                 val x = index % gridW
                 val y = index / gridW
-                points.add(index)
                 sumX += x
                 sumY += y
                 minX = min(minX, x); maxX = max(maxX, x)
@@ -92,30 +119,32 @@ object PlayerMarkerProbe {
                     }
                 }
             }
-            val area = points.size
+            val area = tail
             if (area !in 4..90) continue
             val cx = sumX / area
             val cy = sumY / area
             val width = maxX - minX + 1
             val height = maxY - minY + 1
-            val elongation = max(width, height).toDouble() / max(1, min(width, height))
-            if (elongation < 1.12) continue
+            val centerDistance = sqrt((cx - centerX) * (cx - centerX) + (cy - centerY) * (cy - centerY))
+            val confidence = markerShapeConfidence(area, width, height, centerDistance, searchRadius)
+                ?: continue
 
-            val tip = points.maxByOrNull { index ->
-                val x = index % gridW
-                val y = index / gridW
-                val dx = x - cx
-                val dy = y - cy
-                dx * dx + dy * dy
-            } ?: continue
+            var tip = -1
+            var maxTipDistance = -1.0
+            for (i in 0 until tail) {
+                val index = queue[i]
+                val dx = (index % gridW) - cx
+                val dy = (index / gridW) - cy
+                val distance = dx * dx + dy * dy
+                if (distance > maxTipDistance) {
+                    maxTipDistance = distance
+                    tip = index
+                }
+            }
+            if (tip < 0) continue
             val tipX = (tip % gridW) - cx
             val tipY = (tip / gridW) - cy
             val heading = headingDegrees(tipX, tipY)
-            val centerDistance = sqrt((cx - centerX) * (cx - centerX) + (cy - centerY) * (cy - centerY))
-            val centerPenalty = (centerDistance / searchRadius * 25.0).toInt()
-            val shapeScore = ((elongation - 1.0) * 35.0).toInt().coerceAtMost(45)
-            val areaScore = if (area in 8..45) 30 else 15
-            val confidence = (shapeScore + areaScore - centerPenalty).coerceIn(0, 100)
             val candidate = PlayerMarkerCandidate(
                 x = (left + cx * step) / bitmap.width,
                 y = (top + cy * step) / bitmap.height,

@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 
@@ -86,7 +87,7 @@ class MainActivity : Activity() {
                 text = "选择此地图"
                 setOnClickListener {
                     selectedMap = map
-                    ScreenFrameState.selectedMapName = map.name
+                    ScreenFrameState.selectMap(map.name)
                     selectionStatus.text = buildString {
                         append("当前地图：${map.name}\n")
                         append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\n")
@@ -219,6 +220,7 @@ class MainActivity : Activity() {
                                 }
                                 getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
                                     .putString("target_list", targetPayload)
+                                    .putString("target_map", mapName)
                                     .putInt("target_index", 0)
                                     .apply()
                                 ScreenFrameState.selectedMapName = mapName
@@ -243,21 +245,108 @@ class MainActivity : Activity() {
     }
 
     private fun showMinimapRegionDialog() {
-        val regions = arrayOf("自动", "上左", "上中", "上右", "中左", "屏幕中央", "中右", "下左", "下中", "下右")
         val prefs = getSharedPreferences("nova_settings", MODE_PRIVATE)
-        val current = prefs.getString("minimap_region", "自动") ?: "自动"
-        val selected = regions.indexOf(current).coerceAtLeast(0)
-        AlertDialog.Builder(this)
-            .setTitle("选择小地图所在区域")
-            .setSingleChoiceItems(regions, selected) { dialog, which ->
-                val region = regions[which]
-                prefs.edit().putString("minimap_region", region).apply()
-                ScreenFrameState.minimapPreferredRegion = region
-                Toast.makeText(this, "小地图搜索区域：$region", Toast.LENGTH_SHORT).show()
+        var size = prefs.getInt("minimap_custom_size", 32).coerceIn(28, 45)
+        var left = prefs.getInt("minimap_custom_left", 2).coerceIn(0, 100 - size)
+        var top = prefs.getInt("minimap_custom_top", 2).coerceIn(0, 100 - size)
+
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), dp(4))
+        }
+        val summary = TextView(this).apply {
+            textSize = 13f
+            setPadding(0, 0, 0, dp(8))
+        }
+        content.addView(summary)
+
+        fun refreshSummary() {
+            val right = (left + size).coerceAtMost(100)
+            val bottom = (top + size).coerceAtMost(100)
+            summary.text = "识别区域：左边 ${left}% · 顶边 ${top}% · 正方形边长 ${size}%\n" +
+                "右边 ${right}% · 底边 ${bottom}%\n" +
+                "请让方框完整覆盖游戏小地图，尽量不要包含大块无关画面。"
+        }
+
+        fun addSlider(title: String, max: Int, initial: Int, onChange: (Int) -> Unit): SeekBar {
+            content.addView(TextView(this).apply {
+                text = title
+                textSize = 13f
+                setPadding(0, dp(8), 0, 0)
+            })
+            return SeekBar(this).apply {
+                this.max = max
+                progress = initial.coerceIn(0, max)
+                setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                        onChange(progress)
+                        refreshSummary()
+                    }
+                    override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
+                    override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
+                })
+                content.addView(this)
+            }
+        }
+
+        val sizeBar = addSlider("小地图区域大小", 17, size - 28) { size = it + 28 }
+        val leftBar = addSlider("小地图区域左边距", 100 - size, left) { left = it }
+        val topBar = addSlider("小地图区域上边距", 100 - size, top) { top = it }
+        sizeBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                size = progress + 28
+                leftBar.max = 100 - size
+                topBar.max = 100 - size
+                left = left.coerceAtMost(leftBar.max)
+                top = top.coerceAtMost(topBar.max)
+                leftBar.progress = left
+                topBar.progress = top
+                refreshSummary()
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) = Unit
+            override fun onStopTrackingTouch(seekBar: SeekBar?) = Unit
+        })
+        refreshSummary()
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("精确校准小地图区域")
+            .setView(content)
+            .setPositiveButton("保存校准", null)
+            .setNeutralButton("恢复自动检测", null)
+            .setNegativeButton("取消", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                prefs.edit()
+                    .putBoolean("minimap_custom_enabled", true)
+                    .putInt("minimap_custom_left", left)
+                    .putInt("minimap_custom_top", top)
+                    .putInt("minimap_custom_size", size)
+                    .apply()
+                ScreenFrameState.minimapCropProfile = MinimapCropProfile(
+                    left / 100.0, top / 100.0, size / 100.0
+                )
+                val applyMessage = if (ScreenFrameState.captureActive) {
+                    "小地图区域校准已保存，正在使用新区域"
+                } else {
+                    "小地图区域校准已保存，下次开启屏幕识别时生效"
+                }
+                Toast.makeText(this, applyMessage, Toast.LENGTH_LONG).show()
                 dialog.dismiss()
             }
-            .setNegativeButton("取消", null)
-            .show()
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                prefs.edit().putBoolean("minimap_custom_enabled", false).apply()
+                ScreenFrameState.minimapCropProfile = null
+                val applyMessage = if (ScreenFrameState.captureActive) {
+                    "已恢复自动检测，正在使用自动区域"
+                } else {
+                    "已恢复自动检测，下次开启屏幕识别时生效"
+                }
+                Toast.makeText(this, applyMessage, Toast.LENGTH_LONG).show()
+                dialog.dismiss()
+            }
+        }
+        dialog.show()
     }
 
     private fun showRoutePlanner(map: DeltaMap) {
@@ -288,6 +377,14 @@ class MainActivity : Activity() {
                             Toast.makeText(this, "至少选择一个目标点", Toast.LENGTH_SHORT).show()
                             return@setPositiveButton
                         }
+                        if (selectedTargets.size > MultiStopRoutePlanner.MAX_TARGETS) {
+                            Toast.makeText(
+                                this,
+                                "单次最多选择 ${MultiStopRoutePlanner.MAX_TARGETS} 个目标，请拆分路线",
+                                Toast.LENGTH_LONG
+                            ).show()
+                            return@setPositiveButton
+                        }
                         val exits = verified.filter { it.type == PointType.EXTRACTION }
                         val finishLabels = arrayOf("不指定终点") + exits.map { it.name }.toTypedArray()
                         var finishIndex = 0
@@ -314,6 +411,11 @@ class MainActivity : Activity() {
                                         .setPositiveButton("知道了", null)
                                         .show()
                                 } else {
+                                    NavigationPlanStore.save(
+                                        this@MainActivity,
+                                        map.name,
+                                        result.orderedStops + listOfNotNull(finish)
+                                    )
                                     val stops = result.orderedStops.mapIndexed { index, point ->
                                         "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
                                     }
