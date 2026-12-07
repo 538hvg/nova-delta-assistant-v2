@@ -3,8 +3,8 @@ package com.nova.deltaassistant
 import java.util.PriorityQueue
 
 /**
- * Dijkstra route planner over explicitly authored map connections.
- * It never invents paths between map points; only verified graph edges are traversed.
+ * Dijkstra route planner over explicitly authored, VERIFIED map connections.
+ * Provisional or unknown paths are deliberately excluded from navigation.
  */
 class RoutePlanner {
     fun shortestPath(map: DeltaMap, startPointId: String, targetPointId: String): List<MapPoint> {
@@ -14,7 +14,8 @@ class RoutePlanner {
 
         val adjacency = mutableMapOf<String, MutableList<Pair<String, Double>>>()
         map.connections.forEach { edge ->
-            if (edge.cost > 0.0 && edge.from in points && edge.to in points) {
+            if (edge.verification == Verification.VERIFIED &&
+                edge.from in points && edge.to in points) {
                 adjacency.getOrPut(edge.from) { mutableListOf() }.add(edge.to to edge.cost)
                 adjacency.getOrPut(edge.to) { mutableListOf() }.add(edge.from to edge.cost)
             }
