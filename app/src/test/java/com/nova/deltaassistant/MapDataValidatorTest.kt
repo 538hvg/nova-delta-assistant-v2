@@ -160,6 +160,19 @@ class MapDataValidatorTest {
     }
 
     @Test
+    fun rejectsVerifiedPointsAndEdgesFromDifferentMapRevisions() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(
+                    listOf(point("A"), point("B").copy(coordinateMapVersion = "test-map-v2")),
+                    listOf(edge("A", "B", 1.0))
+                )),
+                base
+            )
+        }
+    }
+
+    @Test
     fun rejectsVerifiedConnectionToUnverifiedPoint() {
         assertThrows(IllegalArgumentException::class.java) {
             MapDataValidator.validate(
