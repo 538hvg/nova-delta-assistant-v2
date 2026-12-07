@@ -111,8 +111,14 @@ class ScreenCaptureService : Service() {
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
         frameAnalyzer = FrameAnalyzer()
+        // Cap mirrored frames at 960px wide to avoid full-resolution RGBA buffers.
+        val captureWidth = minOf(metrics.widthPixels, 960)
+        val captureHeight = (metrics.heightPixels * (captureWidth.toFloat() / metrics.widthPixels))
+            .toInt().coerceAtLeast(1)
+        val captureDensity = (metrics.densityDpi * (captureWidth.toFloat() / metrics.widthPixels))
+            .toInt().coerceAtLeast(1)
         val reader = ImageReader.newInstance(
-            metrics.widthPixels, metrics.heightPixels,
+            captureWidth, captureHeight,
             android.graphics.PixelFormat.RGBA_8888, 2
         )
         imageReader = reader
@@ -135,9 +141,9 @@ class ScreenCaptureService : Service() {
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
-            metrics.widthPixels,
-            metrics.heightPixels,
-            metrics.densityDpi,
+            captureWidth,
+            captureHeight,
+            captureDensity,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             reader.surface,
             null,
