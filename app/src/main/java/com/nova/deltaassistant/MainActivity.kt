@@ -324,7 +324,7 @@ class MainActivity : Activity() {
                                         )
                                         .putString(
                                             "route_targets",
-                                            result.orderedStops.joinToString("、") { it.name }
+                                            result.orderedStops.joinToString("、") { "${it.name}（${pointTypeLabel(it.type)}）" }
                                         )
                                         .putInt("route_index", 0)
                                         .apply()
