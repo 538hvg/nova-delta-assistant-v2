@@ -1,0 +1,1 @@
+# NOVA release rules. Add keep rules only when required by reflection or serialization.
