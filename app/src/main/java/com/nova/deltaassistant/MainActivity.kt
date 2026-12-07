@@ -203,7 +203,7 @@ class MainActivity : Activity() {
                         GuidePositionType.AREA_HINT -> "区域线索"
                     }
                     "${it.itemName}｜${it.area}｜${it.floor}（${positionLabel}）" +
-                        if (it.requiresAccess) "（门禁/钥匙）" else ""
+                        if (it.requiresAccess) "（需门禁/钥匙/任务条件）" else ""
                 }.toTypedArray()
                 val checked = BooleanArray(entries.size)
                 AlertDialog.Builder(this)
@@ -225,7 +225,7 @@ class MainActivity : Activity() {
                                 GuideEvidence.CONTAINER_ROUTE -> "容器路线"
                                 GuideEvidence.NEEDS_VERIFICATION -> "待核对"
                             }
-                            val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙" else ""
+                            val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙/任务条件" else ""
                             val kind = when (entry.positionType) {
                                 GuidePositionType.FIXED_SPOT -> "固定检查线索"
                                 GuidePositionType.FIXED_PROBABILITY_SPOT -> "固定位置（概率刷新）"
