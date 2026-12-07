@@ -9,7 +9,17 @@
 
 ## Current data inventory
 
-The specialty guide contains 174 `MapSpecialtyEntry` records across the six Operations map families. These records are human-readable leads, not 174 calibrated navigation points.
+The specialty guide contains 173 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
+
+| Map | Specialty-guide records |
+|---|---:|
+| 零号大坝 | 21 |
+| 长弓溪谷 | 32 |
+| 巴克什 | 25 |
+| 航天基地 | 31 |
+| 潮汐监狱 | 33 |
+| AZ3 / 超临界 | 31 |
+| **Total** | **173** |
 
 The built-in `assets/maps/catalog.json` currently has six map records, and every map has empty `points` and `connections` arrays. Therefore the built-in route graph currently contains:
 
