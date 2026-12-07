@@ -2,6 +2,13 @@ package com.nova.deltaassistant
 
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.content.ContentValues
+import android.content.Context
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import java.io.File
+import java.io.FileOutputStream
 import android.media.Image
 import android.os.SystemClock
 import com.google.mlkit.vision.common.InputImage
@@ -19,6 +26,8 @@ class FrameAnalyzer {
     private val processing = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
     @Volatile private var lastStartedAt = 0L
+    private val sampleLock = Any()
+    private var latestSample: Bitmap? = null
 
     fun analyze(image: Image) {
         val now = SystemClock.elapsedRealtime()
@@ -36,6 +45,12 @@ class FrameAnalyzer {
             val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
             Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
         } else bitmap
+
+        synchronized(sampleLock) {
+            val previous = latestSample
+            latestSample = runCatching { scaled.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
+            if (previous != null && !previous.isRecycled) previous.recycle()
+        }
 
         val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
         ScreenFrameState.recordMinimapCandidate(minimapCandidate)
@@ -74,8 +89,65 @@ class FrameAnalyzer {
         return result
     }
 
+    /**
+     * Saves only the most recently analyzed frame, and only when explicitly requested
+     * by the user. No background or automatic sample persistence is performed.
+     */
+    fun saveLatestSample(context: Context): String {
+        val snapshot = synchronized(sampleLock) {
+            latestSample?.takeIf { !it.isRecycled }?.copy(Bitmap.Config.ARGB_8888, false)
+        } ?: return "保存失败：尚无可用识别画面"
+
+        val fileName = "NOVA_sample_${System.currentTimeMillis()}.jpg"
+        return try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val values = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/NOVA")
+                    put(MediaStore.Images.Media.IS_PENDING, 1)
+                }
+                val uri = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                    ?: throw IllegalStateException("无法创建媒体文件")
+                try {
+                    context.contentResolver.openOutputStream(uri)?.use { output ->
+                        if (!snapshot.compress(Bitmap.CompressFormat.JPEG, 92, output)) {
+                            throw IllegalStateException("JPEG 编码失败")
+                        }
+                    } ?: throw IllegalStateException("无法写入媒体文件")
+                    val ready = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
+                    context.contentResolver.update(uri, ready, null, null)
+                    "样本已保存：Pictures/NOVA/$fileName"
+                } catch (error: Exception) {
+                    context.contentResolver.delete(uri, null, null)
+                    throw error
+                }
+            } else {
+                val directory = File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "NOVA")
+                if (!directory.exists() && !directory.mkdirs()) {
+                    throw IllegalStateException("无法创建样本目录")
+                }
+                val file = File(directory, fileName)
+                FileOutputStream(file).use { output ->
+                    if (!snapshot.compress(Bitmap.CompressFormat.JPEG, 92, output)) {
+                        throw IllegalStateException("JPEG 编码失败")
+                    }
+                }
+                "样本已保存：应用专属 Pictures/NOVA/$fileName"
+            }
+        } catch (error: Exception) {
+            "保存失败：${error.message ?: error.javaClass.simpleName}"
+        } finally {
+            if (!snapshot.isRecycled) snapshot.recycle()
+        }.also { ScreenFrameState.sampleSaveStatus = it }
+    }
+
     fun close() {
         markerTracker.reset()
+        synchronized(sampleLock) {
+            latestSample?.let { if (!it.isRecycled) it.recycle() }
+            latestSample = null
+        }
         recognizer.close()
     }
 }
