@@ -33,6 +33,16 @@ class MapCoordinateCalibratorTest {
         assertNull(MapCoordinateCalibrator.fit(anchors))
     }
 
+    @Test fun rejectsNearlyCollinearAnchorGeometry() {
+        val anchors = listOf(
+            CalibrationAnchor(0.1, 0.500000, 0.2, 0.2),
+            CalibrationAnchor(0.5, 0.500001, 0.6, 0.2),
+            CalibrationAnchor(0.9, 0.500002, 0.9, 0.8),
+            CalibrationAnchor(0.3, 0.500001, 0.4, 0.3)
+        )
+        assertNull(MapCoordinateCalibrator.fit(anchors))
+    }
+
     @Test fun rejectsInsufficientAnchors() {
         assertNull(MapCoordinateCalibrator.fit(listOf(
             CalibrationAnchor(0.1, 0.1, 0.2, 0.2),
