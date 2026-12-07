@@ -17,8 +17,9 @@ data class MultiStopRouteResult(
 }
 
 class MultiStopRoutePlanner(
-    private val routePlanner: RoutePlanner = RoutePlanner()
+    private val allowRestrictedConnections: Boolean = false
 ) {
+    private val routePlanner = RoutePlanner(allowRestrictedConnections)
     private data class State(val cost: Double, val order: List<Int>)
 
     fun plan(
@@ -156,7 +157,9 @@ class MultiStopRoutePlanner(
         return path.zipWithNext().sumOf { (a, b) ->
             map.connections.firstOrNull {
                 it.verification == Verification.VERIFIED &&
-                    ((it.from == a.id && it.to == b.id) || (it.from == b.id && it.to == a.id))
+                    (allowRestrictedConnections || !it.requiresAccess) &&
+                    ((it.from == a.id && it.to == b.id) ||
+                        (it.bidirectional && it.from == b.id && it.to == a.id))
             }?.cost ?: Double.POSITIVE_INFINITY
         }
     }

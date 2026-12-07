@@ -20,6 +20,51 @@ class MultiStopRoutePlannerTest {
         assertEquals(listOf("S", "A", "B", "C", "X"), result.expandedPath.map { it.id })
     }
 
+    @Test fun pathCostRespectsOneWayDirection() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A"), p("B")),
+            listOf(
+                MapConnection("S", "A", 1.0, Verification.VERIFIED, bidirectional = false),
+                MapConnection("B", "A", 0.1, Verification.VERIFIED, bidirectional = false),
+                MapConnection("A", "B", 2.0, Verification.VERIFIED, bidirectional = false)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("B"))
+        assertTrue(result.isComplete)
+        assertEquals(3.0, result.totalCost, 0.0001)
+        assertEquals(listOf("S", "A", "B"), result.expandedPath.map { it.id })
+    }
+
+    @Test fun pathCostIgnoresRestrictedParallelConnectionsByDefault() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A"), p("B")),
+            listOf(
+                e("S", "B", 1.0),
+                MapConnection("A", "B", 0.1, Verification.VERIFIED, requiresAccess = true),
+                e("B", "A", 1.0)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(2.0, result.totalCost, 0.0001)
+        assertEquals(listOf("S", "B", "A"), result.expandedPath.map { it.id })
+    }
+
+    @Test fun allowsRestrictedEdgesOnlyWhenExplicitlyEnabled() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(MapConnection(
+                "S", "A", 1.0, Verification.VERIFIED, requiresAccess = true
+            ))
+        )
+        assertTrue(!MultiStopRoutePlanner().plan(map, "S", listOf("A")).isComplete)
+        assertTrue(MultiStopRoutePlanner(allowRestrictedConnections = true)
+            .plan(map, "S", listOf("A")).isComplete)
+    }
+
     @Test fun reportsTargetsWithoutVerifiedConnections() {
         val map = DeltaMap("m", "M", null, listOf(p("S"), p("A"), p("B")),
             listOf(e("S", "A", 1.0)))
