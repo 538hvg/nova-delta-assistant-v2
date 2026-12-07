@@ -203,7 +203,7 @@ class MainActivity : Activity() {
                         GuidePositionType.AREA_HINT -> "区域线索"
                     }
                     "${it.itemName}｜${it.area}｜${it.floor}（${positionLabel}）" +
-                        if (it.requiresAccess) "（需门禁/钥匙/任务条件）" else ""
+                        if (it.requiresAccess) "（有特殊进入/事件条件）" else ""
                 }.toTypedArray()
                 val checked = BooleanArray(entries.size)
                 AlertDialog.Builder(this)
