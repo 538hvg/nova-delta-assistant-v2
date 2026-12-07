@@ -45,7 +45,7 @@ class OverlayService : Service() {
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
         ScreenFrameState.selectedMapName = selectedMapName
         refreshStatus()
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     private fun refreshStatus() {
