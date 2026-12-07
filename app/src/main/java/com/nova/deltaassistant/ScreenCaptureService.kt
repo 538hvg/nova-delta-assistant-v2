@@ -205,6 +205,7 @@ object ScreenFrameState {
         private set
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
+    @Volatile var spawnRegionSummary: String = "等待部署界面区域线索"
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
@@ -222,6 +223,7 @@ object ScreenFrameState {
         sceneConfidence = 0
         sceneEvidenceSummary = "暂无画面证据"
         detectedRegionSummary = "等待区域文字"
+        spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
         sampleSaveStatus = "尚未保存识别样本"
@@ -247,6 +249,7 @@ object ScreenFrameState {
             "场景：$sceneName（证据评分 $sceneConfidence/100）",
             "场景线索：$sceneEvidenceSummary",
             "区域：$detectedRegionSummary",
+            "出生区域：$spawnRegionSummary",
             "小地图区域设置：$minimapPreferredRegion",
             "小地图候选：$minimapCandidateSummary",
             "玩家标记候选：$playerMarkerSummary",
@@ -286,6 +289,7 @@ object ScreenFrameState {
             1 -> "区域文字候选：${matchedRegions.first()}"
             else -> "多个区域候选：${matchedRegions.joinToString("、")}"
         }
+        spawnRegionSummary = SpawnRegionMatcher.detect(sceneEvidence.scene, matchedRegions)
         analysisStatus = when {
             recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
             text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
