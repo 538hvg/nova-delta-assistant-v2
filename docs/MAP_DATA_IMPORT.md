@@ -20,7 +20,7 @@ NOVA V2 can import a JSON file from Android's document picker. Imported data is 
 - `verification`: `UNKNOWN`, `PROVISIONAL`, or `VERIFIED`.
 - `note`: evidence, game mode, map variant, source, and last checked date.
 
-Connection costs must be positive. Both endpoint IDs must exist in the same map. Route planning uses only `VERIFIED` points and `VERIFIED` connections.
+Map imports are rejected if map IDs are unknown or duplicated, point IDs are blank or duplicated, enum values are missing or invalid, coordinates fall outside [0, 1], connection costs are not finite and positive, or a connection references a missing point. Invalid imports leave the previous imported catalog intact. Connection costs must be positive. Both endpoint IDs must exist in the same map. Route planning uses only `VERIFIED` points and `VERIFIED` connections.
 
 ## Accuracy rules
 
