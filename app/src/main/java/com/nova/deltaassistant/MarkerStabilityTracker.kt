@@ -43,6 +43,13 @@ class MarkerStabilityTracker(private val windowSize: Int = 5) {
         // Require several temporally consistent observations before exposing a stable candidate.
         if (samples.size < 3) return null
         val count = samples.size.toDouble()
+        // Adjacent-frame checks alone allow a slowly drifting false blob to accumulate.
+        // Bound the entire track around its centroid before exposing a stable candidate.
+        val meanX = samples.sumOf { it.x } / count
+        val meanY = samples.sumOf { it.y } / count
+        val maxSpread = samples.maxOf { hypot(it.x - meanX, it.y - meanY) }
+        if (maxSpread > 0.008) return null
+
         val sinSum = samples.sumOf { sin(Math.toRadians(it.headingDegrees)) }
         val cosSum = samples.sumOf { cos(Math.toRadians(it.headingDegrees)) }
         val directionalConsistency = hypot(sinSum, cosSum) / count
@@ -50,8 +57,8 @@ class MarkerStabilityTracker(private val windowSize: Int = 5) {
         val rawHeading = (Math.toDegrees(atan2(sinSum, cosSum)) + 360.0) % 360.0
         val heading = if (rawHeading > 359.999) 0.0 else rawHeading
         return PlayerMarkerCandidate(
-            x = samples.sumOf { it.x } / count,
-            y = samples.sumOf { it.y } / count,
+            x = meanX,
+            y = meanY,
             headingDegrees = heading,
             confidence = samples.sumOf { it.confidence } / samples.size,
             area = samples.sumOf { it.area } / samples.size
