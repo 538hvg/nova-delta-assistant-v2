@@ -301,6 +301,7 @@ object ScreenFrameState {
             "区域：$detectedRegionSummary",
             "出生区域：$spawnRegionSummary",
             "小地图区域设置：$minimapPreferredRegion",
+            "小地图精确裁剪：${minimapCropProfile?.let { "左 ${it.left} / 上 ${it.top} / 边长 ${it.size}" } ?: "自动检测"}",
             "小地图候选：$minimapCandidateSummary",
             "玩家标记候选：$playerMarkerSummary",
             "导航箭头：${navigationBearingDegrees?.let { "${it.toInt()}° / $navigationConfidence%" } ?: "等待校准"}",
