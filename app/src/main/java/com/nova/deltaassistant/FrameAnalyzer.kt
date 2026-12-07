@@ -28,6 +28,8 @@ class FrameAnalyzer {
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
     private var latestSample: Bitmap? = null
+    @Volatile var lastSavedSampleUri: String? = null
+        private set
 
     fun analyze(image: Image) {
         val now = SystemClock.elapsedRealtime()
@@ -117,6 +119,7 @@ class FrameAnalyzer {
                     } ?: throw IllegalStateException("无法写入媒体文件")
                     val ready = ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }
                     context.contentResolver.update(uri, ready, null, null)
+                    lastSavedSampleUri = uri.toString()
                     "样本已保存：Pictures/NOVA/$fileName"
                 } catch (error: Exception) {
                     context.contentResolver.delete(uri, null, null)
@@ -133,9 +136,11 @@ class FrameAnalyzer {
                         throw IllegalStateException("JPEG 编码失败")
                     }
                 }
-                "样本已保存：应用专属 Pictures/NOVA/$fileName"
+                lastSavedSampleUri = null
+                "样本已保存：应用专属 Pictures/NOVA/$fileName（此 Android 版本暂不支持一键分享）"
             }
         } catch (error: Exception) {
+            lastSavedSampleUri = null
             "保存失败：${error.message ?: error.javaClass.simpleName}"
         } finally {
             if (!snapshot.isRecycled) snapshot.recycle()
