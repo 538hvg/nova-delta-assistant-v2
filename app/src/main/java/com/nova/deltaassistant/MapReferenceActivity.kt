@@ -28,15 +28,16 @@ class MapReferenceActivity : Activity() {
         val label: String,
         val lootUrl: String,
         val routeUrl: String,
-        val regionUrl: String
+        val regionUrl: String,
+        val specialtyMapUrl: String
     )
     private val mapShortcuts = listOf(
-        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero", "https://www.deltagamehub.com/maps/zero-dam-loot-route", "https://www.deltagamehub.com/maps/zero-dam-starter-route"),
-        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali", "https://www.deltagamehub.com/maps/longbow-loot-route", "https://www.deltagamehub.com/maps/longbow-valley-loot-route"),
-        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian", "https://www.deltagamehub.com/maps/space-base-loot-route", "https://www.deltagamehub.com/maps/space-base-high-risk-route"),
-        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh", "https://www.deltagamehub.com/maps/brakkesh-loot-route", "https://www.deltagamehub.com/maps/brakkesh-extraction-route"),
-        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity"),
-        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route")
+        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero", "https://www.deltagamehub.com/maps/zero-dam-loot-route", "https://www.deltagamehub.com/maps/zero-dam-starter-route", "https://www.3839.com/hykb/hykb_tools/sjz/shijie/index.html"),
+        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali", "https://www.deltagamehub.com/maps/longbow-loot-route", "https://www.deltagamehub.com/maps/longbow-valley-loot-route", "https://www.3839.com/hykb/hykb_tools/sjz/cgxg/index.html"),
+        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian", "https://www.deltagamehub.com/maps/space-base-loot-route", "https://www.deltagamehub.com/maps/space-base-high-risk-route", "https://www.3839.com/hykb/hykb_tools/sjz/htjd/index.html"),
+        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh", "https://www.deltagamehub.com/maps/brakkesh-loot-route", "https://www.deltagamehub.com/maps/brakkesh-extraction-route", "https://www.3839.com/hykb/hykb_tools/sjz/baksh/index.html"),
+        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity", "https://www.3839.com/hykb/hykb_tools/sjz/cxjy/index.html"),
+        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route", "https://www.3839.com/hykb/hykb_tools/sjz/kdz/index.html")
     )
     private var selectedMap: MapShortcut? = null
     private var sourceMode = 0
@@ -85,7 +86,8 @@ class MapReferenceActivity : Activity() {
             "物资互动图" to 0,
             "官方容器路线工具" to 1,
             "区域/出生/撤离" to 2,
-            "六图分层点位总图" to 3
+            "六图分层点位总图" to 3,
+            "露天刷红/高价值资源图" to 4
         ).forEach { (label, mode) ->
             sourceButtons.addView(Button(this).apply {
                 text = label
@@ -124,7 +126,8 @@ class MapReferenceActivity : Activity() {
                 if (uri.scheme == "https" && (
                     host == "dfloadout.gg" || host.endsWith(".dfloadout.gg") ||
                     host == "deltagamehub.com" || host.endsWith(".deltagamehub.com") ||
-                    host == "yunmaku.com" || host.endsWith(".yunmaku.com")
+                    host == "yunmaku.com" || host.endsWith(".yunmaku.com") ||
+                    host == "3839.com" || host.endsWith(".3839.com")
                 )) {
                     return false
                 }
@@ -152,6 +155,8 @@ class MapReferenceActivity : Activity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 status.text = when {
+                    url.contains("3839.com") ->
+                        "露天刷红/高价值资源图 · 可查特产、卡房与楼层；部分功能需好游快爆登录，版本以页面更新为准"
                     url.contains("yunmaku.com") ->
                         "六图分层点位总图 · 可切换地图、难度、楼层和点位类别；特产物资刷新仍以当局为准"
                     url.contains("dfloadout.gg") ->
@@ -197,13 +202,15 @@ class MapReferenceActivity : Activity() {
             0 -> "正在打开物资互动地图…"
             1 -> "正在打开官方容器路线工具…"
             2 -> "正在打开区域与出生/撤离参考…"
-            else -> "正在打开六图分层点位总图…"
+            3 -> "正在打开六图分层点位总图…"
+            else -> "正在打开露天刷红/高价值资源图…"
         }
         val url = when (sourceMode) {
             0 -> map.lootUrl
             1 -> map.routeUrl
             2 -> map.regionUrl
-            else -> "https://www.yunmaku.com/map"
+            3 -> "https://www.yunmaku.com/map"
+            else -> map.specialtyMapUrl
         }
         webView.loadUrl(url)
     }
