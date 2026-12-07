@@ -53,6 +53,7 @@ class AllMapSpecialtyGuideTest {
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "brakkesh" && it.itemName == "测距仪" } >= 10)
         assertEquals(15, AllMapSpecialtyGuide.entries.count { it.mapId == "az3" && it.itemName == "浓缩铀样本 / 反应堆冷却核心" })
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "space_city" && it.itemName == "卫星天线" } >= 5)
+        assertEquals(12, AllMapSpecialtyGuide.entries.count { it.mapId == "space_city" && it.itemName == "火箭燃料" })
         assertEquals(3, AllMapSpecialtyGuide.entries.count { it.mapId == "zero_dam" && it.itemName == "非洲之心" })
         assertEquals(8, AllMapSpecialtyGuide.entries.count { it.mapId == "brakkesh" && it.itemName == "非洲之心" })
         assertEquals(8, AllMapSpecialtyGuide.entries.count { it.mapId == "space_city" && it.itemName == "非洲之心" })
