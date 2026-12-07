@@ -19,11 +19,16 @@ class NavigationOverlayView(context: Context) : View(context) {
         style = Paint.Style.FILL
     }
     private val outlinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.argb(220, 25, 12, 12)
+        color = Color.argb(235, 18, 8, 8)
         style = Paint.Style.STROKE
-        strokeWidth = dp(4f)
+        strokeWidth = dp(6f)
         strokeJoin = Paint.Join.ROUND
         strokeCap = Paint.Cap.ROUND
+    }
+    private val ghostPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.argb(78, 255, 20, 20)
+        style = Paint.Style.FILL
+        setShadowLayer(dp(14f), 0f, 0f, Color.RED)
     }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
@@ -54,10 +59,10 @@ class NavigationOverlayView(context: Context) : View(context) {
 
         // Keep the indicator in the lower HUD area, away from the central reticle.
         val centerX = width * 0.5f
-        val centerY = height * 0.78f
-        val scale = (min(width, height) / dp(900f)).coerceIn(0.8f, 1.4f)
-        val halfWidth = dp(19f) * scale
-        val arrowHeight = dp(43f) * scale
+        val centerY = height * 0.72f
+        val scale = (min(width, height) / dp(760f)).coerceIn(0.9f, 1.55f)
+        val halfWidth = dp(34f) * scale
+        val arrowHeight = dp(78f) * scale
         val path = Path().apply {
             moveTo(centerX, centerY - arrowHeight)
             lineTo(centerX + halfWidth, centerY + arrowHeight * 0.62f)
@@ -68,12 +73,16 @@ class NavigationOverlayView(context: Context) : View(context) {
 
         canvas.save()
         canvas.rotate(bearing, centerX, centerY)
+        canvas.save()
+        canvas.scale(1.22f, 1.22f, centerX, centerY)
+        canvas.drawPath(path, ghostPaint)
+        canvas.restore()
         canvas.drawPath(path, outlinePaint)
         canvas.drawPath(path, fillPaint)
         canvas.restore()
 
         if (targetLabel.isNotBlank()) {
-            canvas.drawText(targetLabel, centerX, centerY + dp(64f) * scale, textPaint)
+            canvas.drawText(targetLabel, centerX, centerY + dp(112f) * scale, textPaint)
         }
     }
 
