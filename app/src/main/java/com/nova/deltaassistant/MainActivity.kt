@@ -60,7 +60,7 @@ class MainActivity : Activity() {
             }
         })
         root.addView(TextView(this).apply {
-            text = "可导入你核对过的出生点、红色物资、房卡、撤离点和路线数据；不会自动生成或猜测坐标。"
+            text = "可导入核对过的出生点、红色物资、房卡、撤离点和路线数据；不会自动生成或猜测坐标。\n已核实点位/路线必须附 HTTPS 来源、底图版本和置信度；同一张地图不能混用不同版本。"
             textSize = 11f
             setPadding(0, dp(4), 0, dp(8))
         })
