@@ -269,16 +269,22 @@ object ScreenFrameState {
         ).joinToString("\n")
     }
 
-    fun recordMinimapCandidate(candidate: MinimapCandidate?) {
+    fun recordMinimapCandidate(candidate: MinimapCandidate?, stable: Boolean = false) {
         minimapCandidateSummary = candidate?.let {
-            "区域 ${it.corner} 有圆形 HUD 候选，视觉评分 ${it.confidence}/100（尚未确认小地图）"
+            if (stable) {
+                "连续帧确认区域 ${it.corner}，视觉评分 ${it.confidence}/100（仍是 HUD 候选）"
+            } else {
+                "区域 ${it.corner} 有圆形 HUD 候选，评分 ${it.confidence}/100，等待下一帧复核"
+            }
         } ?: "未发现足够明显的圆形小地图候选区域"
     }
 
-    fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?) {
-        playerMarkerSummary = candidate?.let {
-            "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
-        } ?: "小地图中心未发现可信亮色标记候选"
+    fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?, minimapReady: Boolean = true) {
+        playerMarkerSummary = when {
+            !minimapReady -> "小地图区域尚未连续确认，暂不分析方向，避免误报"
+            candidate != null -> "连续帧发现亮色形状候选，评分 ${candidate.confidence}/100，方向角约 ${candidate.headingDegrees.toInt()}°（仍未确认真实玩家箭头）"
+            else -> "已确认候选区域，但中心未发现可信亮色标记"
+        }
     }
 
     fun recordOcr(text: String) {
