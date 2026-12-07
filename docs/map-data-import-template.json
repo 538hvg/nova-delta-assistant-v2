@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "maps": [
+    {
+      "id": "zero_dam",
+      "name": "零号大坝",
+      "points": [
+        {
+          "id": "zero_dam_spawn_01",
+          "name": "出生点名称",
+          "type": "SPAWN",
+          "x": 0.0,
+          "y": 0.0,
+          "verification": "UNKNOWN",
+          "note": "填写依据、地图版本与核对日期"
+        }
+      ],
+      "connections": [
+        {
+          "from": "zero_dam_spawn_01",
+          "to": "zero_dam_landmark_01",
+          "cost": 1.0,
+          "verification": "UNKNOWN"
+        }
+      ]
+    }
+  ]
+}
