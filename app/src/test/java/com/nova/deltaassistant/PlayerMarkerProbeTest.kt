@@ -15,4 +15,24 @@ class PlayerMarkerProbeTest {
         assertEquals(45.0, PlayerMarkerProbe.headingDegrees(1.0, 1.0), 0.001)
         assertEquals(315.0, PlayerMarkerProbe.headingDegrees(1.0, -1.0), 0.001)
     }
+    @Test fun rejectsThinLinesAndSolidHudBlocks() {
+        assertEquals(null, PlayerMarkerProbe.shapeConfidence(area = 8, width = 8, height = 1, centerPenalty = 0))
+        assertEquals(null, PlayerMarkerProbe.shapeConfidence(area = 90, width = 10, height = 10, centerPenalty = 0))
+    }
+
+    @Test fun acceptsCompactElongatedFilledArrowLikeCandidate() {
+        val score = PlayerMarkerProbe.shapeConfidence(
+            area = 24,
+            width = 9,
+            height = 5,
+            centerPenalty = 0
+        )
+        assertEquals(true, score != null && score >= 40)
+    }
+
+    @Test fun rejectsInvalidShapeMeasurements() {
+        assertEquals(null, PlayerMarkerProbe.shapeConfidence(area = 0, width = 5, height = 3, centerPenalty = 0))
+        assertEquals(null, PlayerMarkerProbe.shapeConfidence(area = 12, width = 5, height = 3, centerPenalty = -1))
+    }
+
 }
