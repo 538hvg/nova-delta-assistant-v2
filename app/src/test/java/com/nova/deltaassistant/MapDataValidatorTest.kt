@@ -57,4 +57,33 @@ class MapDataValidatorTest {
             MapDataValidator.validate(listOf(map(listOf(point(" ").copy(name = "")))), base)
         }
     }
+
+    @Test
+    fun rejectsNonFiniteOrOutOfRangePointCoordinates() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapPoint("nan", "NaN", PointType.LANDMARK, Double.NaN, 0.5, Verification.VERIFIED)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapPoint("infinity", "Infinity", PointType.LANDMARK, Double.POSITIVE_INFINITY, 0.5, Verification.VERIFIED)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapPoint("outside", "Outside", PointType.LANDMARK, 1.01, 0.5, Verification.VERIFIED)
+        }
+    }
+
+    @Test
+    fun rejectsNonFiniteOrNonPositiveConnectionCosts() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapConnection("A", "B", Double.NaN, Verification.VERIFIED)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapConnection("A", "B", Double.POSITIVE_INFINITY, Verification.VERIFIED)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapConnection("A", "B", 0.0, Verification.VERIFIED)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapConnection("A", "B", -1.0, Verification.VERIFIED)
+        }
+    }
 }
