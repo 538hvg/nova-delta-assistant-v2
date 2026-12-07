@@ -37,6 +37,9 @@ Map imports are rejected if map IDs are unknown or duplicated, point IDs are bla
 - The `status` field must be nonblank and at most 64 characters.
 - Variant, region, and extraction-reference labels must be nonblank, at most 160 characters, and unique within their own list.
 - Route access-condition notes are limited to 256 characters.
+- Map IDs are limited to 128 characters and map names to 160 characters.
+- Point IDs are limited to 128 characters, point names to 160, notes to 512, and floor labels to 64 characters.
+- If a save operation fails after the previous catalog has been moved aside, the importer attempts to restore it. If restoration itself fails, the `.bak` file is deliberately retained for recovery; incomplete temporary files are cleaned up.
 - The app rejects self-loop connections, duplicate edges, and VERIFIED edges whose endpoints are not both VERIFIED.
 - A bidirectional edge is treated as the same edge regardless of endpoint order. Directed edges retain direction.
 - A rejected import does not replace the previously saved catalog.
