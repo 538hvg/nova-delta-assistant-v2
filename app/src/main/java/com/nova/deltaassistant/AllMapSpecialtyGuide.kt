@@ -936,4 +936,5 @@ object AllMapSpecialtyGuide {
 
     fun entriesForMap(mapName: String): List<MapSpecialtyEntry> =
         entries.filter { it.mapName == mapName }
+            .sortedBy { if (it.itemName.contains("联动纸箱")) 0 else 1 }
 }
