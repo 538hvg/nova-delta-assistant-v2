@@ -32,7 +32,7 @@ object MapDataValidator {
             }
             val pointsById = map.points.associateBy { it.id }
             val pointIds = pointsById.keys
-            val edgeKeys = mutableSetOf<String>()
+            val edgeKeys = mutableSetOf<Triple<Boolean, String, String>>()
             map.connections.forEach { edge ->
                 require(edge.from.isNotBlank() && edge.to.isNotBlank()) {
                     "${map.name} 的路线端点不能为空"
@@ -51,7 +51,7 @@ object MapDataValidator {
                     else listOf(edge.from, edge.to)
                 // Structured keys avoid collisions when imported IDs contain separators.
                 val key = Triple(edge.bidirectional, endpoints[0], endpoints[1])
-                require(edgeKeys.add(key.toString())) {
+                require(edgeKeys.add(key)) {
                     "${map.name} 存在重复路线边：${edge.from} → ${edge.to}"
                 }
                 require(edge.accessCondition.length <= 256) {
