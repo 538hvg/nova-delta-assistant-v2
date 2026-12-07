@@ -13,13 +13,21 @@ class MapDataValidatorTest {
         DeltaMap("zero_dam", "零号大坝", null, points, edges)
 
     private fun point(id: String) = MapPoint(
-        id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED
+        id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED,
+        coordinateMapVersion = "test-map-v1",
+        coordinateSource = "https://example.com/map",
+        coordinateConfidence = 0.99
+    )
+
+    private fun edge(from: String, to: String, cost: Double) = MapConnection(
+        from, to, cost, Verification.VERIFIED,
+        mapVersion = "test-map-v1", source = "https://example.com/route", confidence = 0.99
     )
 
     @Test
     fun acceptsKnownMapWithValidReferences() {
         MapDataValidator.validate(listOf(map(listOf(point("A"), point("B")),
-            listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))), base)
+            listOf(edge("A", "B", 1.0)))), base)
     }
 
     @Test
@@ -88,6 +96,26 @@ class MapDataValidatorTest {
     }
 
     @Test
+    fun rejectsVerifiedPointWithoutCoordinateProvenance() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(MapPoint("A", "A", PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED)))),
+                base
+            )
+        }
+    }
+
+    @Test
+    fun rejectsVerifiedRouteWithoutRouteProvenance() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A"), point("B")), listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))),
+                base
+            )
+        }
+    }
+
+    @Test
     fun rejectsSelfLoopConnections() {
         assertThrows(IllegalArgumentException::class.java) {
             MapDataValidator.validate(
@@ -119,7 +147,7 @@ class MapDataValidatorTest {
             MapDataValidator.validate(
                 listOf(map(
                     listOf(point("A"), point("B").copy(verification = Verification.PROVISIONAL)),
-                    listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED))
+                    listOf(edge("A", "B", 1.0))
                 )),
                 base
             )
