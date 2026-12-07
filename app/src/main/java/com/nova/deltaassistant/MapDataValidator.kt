@@ -23,7 +23,7 @@ object MapDataValidator {
             }
             map.points.filter { it.verification == Verification.VERIFIED }.forEach { point ->
                 require(!point.coordinateMapVersion.isNullOrBlank() &&
-                    !point.coordinateSource.isNullOrBlank() && point.coordinateConfidence != null) {
+                    point.coordinateSource?.startsWith("https://") == true && point.coordinateConfidence != null) {
                     "${map.name} 的已核实点位 ${point.name} 缺少底图版本、坐标来源或置信度"
                 }
             }
@@ -49,7 +49,7 @@ object MapDataValidator {
                     "${map.name} 存在重复路线：${edge.from} → ${edge.to}"
                 }
                 if (edge.verification == Verification.VERIFIED) {
-                    require(!edge.mapVersion.isNullOrBlank() && !edge.source.isNullOrBlank() &&
+                    require(!edge.mapVersion.isNullOrBlank() && edge.source?.startsWith("https://") == true &&
                         edge.confidence != null) {
                         "${map.name} 的已核实路线 ${edge.from} → ${edge.to} 缺少底图版本、路线来源或置信度"
                     }
