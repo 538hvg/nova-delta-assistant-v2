@@ -630,7 +630,7 @@ object AllMapSpecialtyGuide {
             "https://ol.3dmgame.com/gl/314885.html"),
         MapSpecialtyEntry("tide_prison", "潮汐监狱", "房卡点", "西北图书馆手提箱旁桌面",
             "进入监狱西北侧图书馆，检查放有手提箱的桌面。", GuideEvidence.SINGLE_SOURCE,
-            "https://ol.3dmgame.com/gl/314885.html")
+            "https://ol.3dmgame.com/gl/314885.html"),
 
         // 浮力补偿设备不是潮汐监狱专属大红，但有 8 个公开露天概率检查位；单独标注避免混淆特产归属。
         MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "直升机撤离平台收纳盒旁",
