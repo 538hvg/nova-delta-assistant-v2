@@ -9,7 +9,7 @@
 
 ## Current data inventory
 
-The specialty guide contains 173 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
+The specialty guide contains 181 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
 
 | Map | Specialty-guide records |
 |---|---:|
@@ -17,9 +17,9 @@ The specialty guide contains 173 actual `MapSpecialtyEntry` records across the s
 | 长弓溪谷 | 32 |
 | 巴克什 | 25 |
 | 航天基地 | 31 |
-| 潮汐监狱 | 33 |
+| 潮汐监狱 | 41 (33 specialty/keycard + 8 non-exclusive loot checks) |
 | AZ3 / 超临界 | 31 |
-| **Total** | **173** |
+| **Total** | **181** |
 
 The built-in `assets/maps/catalog.json` currently has six map records, and every map has empty `points` and `connections` arrays. Therefore the built-in route graph currently contains:
 
@@ -27,7 +27,7 @@ The built-in `assets/maps/catalog.json` currently has six map records, and every
 - 0 verified road/door connections
 - 0 routes that can be honestly presented as turn-by-turn routes
 
-The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
+The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
 
 ## What can be used now
 
