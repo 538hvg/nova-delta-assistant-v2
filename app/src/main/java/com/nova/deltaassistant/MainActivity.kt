@@ -314,6 +314,20 @@ class MainActivity : Activity() {
                                         .setPositiveButton("知道了", null)
                                         .show()
                                 } else {
+                                    getSharedPreferences("nova_route", MODE_PRIVATE).edit()
+                                        .putString("route_map", map.name)
+                                        .putString(
+                                            "route_path",
+                                            result.expandedPath.joinToString("\\n") {
+                                                it.name.replace("\\r", " ").replace("\\n", " ")
+                                            }
+                                        )
+                                        .putString(
+                                            "route_targets",
+                                            result.orderedStops.joinToString("、") { it.name }
+                                        )
+                                        .putInt("route_index", 0)
+                                        .apply()
                                     val stops = result.orderedStops.mapIndexed { index, point ->
                                         "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
                                     }
