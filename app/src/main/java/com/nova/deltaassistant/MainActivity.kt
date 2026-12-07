@@ -245,7 +245,7 @@ class MainActivity : Activity() {
 
     private fun showMinimapRegionDialog() {
         val prefs = getSharedPreferences("nova_settings", MODE_PRIVATE)
-        var size = prefs.getInt("minimap_custom_size", 32).coerceIn(22, 45)
+        var size = prefs.getInt("minimap_custom_size", 32).coerceIn(28, 45)
         var left = prefs.getInt("minimap_custom_left", 2).coerceIn(0, 100 - size)
         var top = prefs.getInt("minimap_custom_top", 2).coerceIn(0, 100 - size)
 
@@ -288,12 +288,12 @@ class MainActivity : Activity() {
             }
         }
 
-        val sizeBar = addSlider("小地图区域大小", 23, size - 22) { size = it + 22 }
+        val sizeBar = addSlider("小地图区域大小", 17, size - 28) { size = it + 28 }
         val leftBar = addSlider("小地图区域左边距", 100 - size, left) { left = it }
         val topBar = addSlider("小地图区域上边距", 100 - size, top) { top = it }
         sizeBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                size = progress + 22
+                size = progress + 28
                 leftBar.max = 100 - size
                 topBar.max = 100 - size
                 left = left.coerceAtMost(leftBar.max)
