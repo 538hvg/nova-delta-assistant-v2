@@ -1,13 +1,58 @@
 package com.nova.deltaassistant
 
 import android.content.Context
+import android.net.Uri
 import org.json.JSONObject
+import java.io.File
 
 class MapCatalogRepository(private val context: Context) {
+    private val importedFile: File
+        get() = File(File(context.filesDir, "maps").apply { mkdirs() }, "imported_catalog.json")
+
     fun load(): List<DeltaMap> {
-        val raw = context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() }
+        val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
+        if (!importedFile.isFile) return base
+        val imported = runCatching {
+            parseCatalog(importedFile.readText()).also { validateImported(it, base) }
+        }.getOrElse { return base }
+        val importedById = imported.associateBy { it.id }
+        return base.map { importedById[it.id] ?: it }
+    }
+
+    fun importFrom(uri: Uri): Int {
+        val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            ?: error("无法读取所选文件")
+        val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
+        val imported = parseCatalog(raw)
+        validateImported(imported, base)
+        require(imported.isNotEmpty()) { "文件中没有地图数据" }
+        val merged = JSONObject(raw).toString(2)
+        importedFile.parentFile?.mkdirs()
+        val temp = File(importedFile.parentFile, "imported_catalog.tmp")
+        temp.writeText(merged)
+        if (importedFile.exists()) importedFile.delete()
+        check(temp.renameTo(importedFile)) { "保存地图数据失败" }
+        return imported.sumOf { it.points.size }
+    }
+
+    private fun validateImported(imported: List<DeltaMap>, base: List<DeltaMap>) {
+        val allowedMapIds = base.map { it.id }.toSet()
+        require(imported.map { it.id }.toSet().size == imported.size) { "地图 ID 重复" }
+        imported.forEach { map ->
+            require(map.id in allowedMapIds) { "未知地图 ID：${map.id}" }
+            require(map.points.map { it.id }.toSet().size == map.points.size) { "${map.name} 存在重复点位 ID" }
+            val pointIds = map.points.map { it.id }.toSet()
+            map.connections.forEach { edge ->
+                require(edge.from in pointIds && edge.to in pointIds) {
+                    "${map.name} 的路线引用了不存在的点位：${edge.from} → ${edge.to}"
+                }
+            }
+        }
+    }
+
+    private fun parseCatalog(raw: String): List<DeltaMap> {
         val root = JSONObject(raw)
-        require(root.optInt("schema_version") == 1) { "Unsupported map catalog schema" }
+        require(root.optInt("schema_version") == 1) { "不支持的地图数据版本" }
         val maps = root.optJSONArray("maps") ?: return emptyList()
         return buildList {
             for (i in 0 until maps.length()) {
