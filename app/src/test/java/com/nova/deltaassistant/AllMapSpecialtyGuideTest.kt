@@ -71,11 +71,11 @@ class AllMapSpecialtyGuideTest {
     @Test
     fun sixMapGuideInventoryMatchesAuditedCounts() {
         val entries = AllMapSpecialtyGuide.entries
-        assertEquals(212, entries.size)
+        assertEquals(227, entries.size)
         assertEquals(
             mapOf(
                 "zero_dam" to 21,
-                "layali_grove" to 48,
+                "layali_grove" to 63,
                 "brakkesh" to 32,
                 "space_city" to 32,
                 "tide_prison" to 41,
@@ -83,6 +83,16 @@ class AllMapSpecialtyGuideTest {
             ),
             entries.groupingBy { it.mapId }.eachCount()
         )
+    }
+
+    @Test
+    fun longbowFishMoonScepterS11LocationsStayMarkedHistorical() {
+        val historical = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "layali_grove" && it.itemName == "鱼月权杖"
+        }
+        assertEquals(15, historical.size)
+        assertTrue(historical.all { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
+        assertEquals(3, historical.count { it.requiresAccess })
     }
 
     @Test
