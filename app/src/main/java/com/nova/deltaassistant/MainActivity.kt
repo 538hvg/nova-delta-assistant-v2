@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
     private val overlayRequest = 4102
@@ -21,6 +22,7 @@ class MainActivity : Activity() {
     private val mapImportRequest = 4104
     private var selectedMap: DeltaMap? = null
     private lateinit var selectionStatus: TextView
+    private val ioExecutor = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,50 +65,13 @@ class MainActivity : Activity() {
             setPadding(0, dp(4), 0, dp(8))
         })
 
-        val maps = runCatching { MapCatalogRepository(this).load() }.getOrElse {
-            Toast.makeText(this, "地图目录读取失败：${it.message}", Toast.LENGTH_LONG).show()
-            emptyList()
-        }
         val scroll = ScrollView(this)
         val mapList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        maps.forEach { map ->
-            val item = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(12), dp(8), dp(12), dp(8))
-            }
-            item.addView(TextView(this).apply {
-                text = map.name
-                textSize = 17f
-            })
-            item.addView(TextView(this).apply {
-                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
-                textSize = 12f
-            })
-            item.addView(Button(this).apply {
-                text = "选择此地图"
-                setOnClickListener {
-                    selectedMap = map
-                    ScreenFrameState.selectedMapName = map.name
-                    selectionStatus.text = buildString {
-                        append("当前地图：${map.name}\n")
-                        append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\n")
-                        append("区域索引：${map.regions.joinToString("、").ifBlank { "暂无" }}\n\n")
-                        append("撤离参考：\n")
-                        append(map.extractionReferences.joinToString("\n").ifBlank { "暂无资料" })
-                        append("\n\n注意：以上为区域与条件文字参考，不代表地图精确坐标或本局出口已开放。")
-                    }
-                    Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
-                }
-            })
-            item.addView(Button(this).apply {
-                text = "多目标顺路规划"
-                setOnClickListener { showRoutePlanner(map) }
-            })
-            mapList.addView(item)
-            mapList.addView(android.view.View(this).apply {
-                setBackgroundColor(0x22000000)
-            }, ViewGroup.LayoutParams(-1, dp(1)))
-        }
+        mapList.addView(TextView(this).apply {
+            text = "正在加载地图数据…"
+            textSize = 13f
+            setPadding(dp(12), dp(16), dp(12), dp(16))
+        })
         scroll.addView(mapList)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
@@ -152,6 +117,69 @@ class MainActivity : Activity() {
             }
         })
         setContentView(root)
+        loadMapsAsync(mapList)
+    }
+
+    private fun loadMapsAsync(mapList: LinearLayout) {
+        ioExecutor.execute {
+            val result = runCatching { MapCatalogRepository(this).load() }
+            runOnUiThread {
+                if (isFinishing) return@runOnUiThread
+                mapList.removeAllViews()
+                result.onSuccess { maps ->
+                    if (maps.isEmpty()) {
+                        mapList.addView(TextView(this).apply {
+                            text = "暂无地图数据"
+                            setPadding(dp(12), dp(16), dp(12), dp(16))
+                        })
+                    } else {
+                        maps.forEach { map ->
+                            val item = LinearLayout(this).apply {
+                                orientation = LinearLayout.VERTICAL
+                                setPadding(dp(12), dp(8), dp(12), dp(8))
+                            }
+                            item.addView(TextView(this).apply {
+                                text = map.name
+                                textSize = 17f
+                            })
+                            item.addView(TextView(this).apply {
+                                text = "版本：${map.variants.joinToString(" / ")}\\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
+                                textSize = 12f
+                            })
+                            item.addView(Button(this).apply {
+                                text = "选择此地图"
+                                setOnClickListener {
+                                    selectedMap = map
+                                    ScreenFrameState.selectedMapName = map.name
+                                    selectionStatus.text = buildString {
+                                        append("当前地图：${map.name}\\n")
+                                        append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\\n")
+                                        append("区域索引：${map.regions.joinToString("、").ifBlank { "暂无" }}\\n\\n")
+                                        append("撤离参考：\\n")
+                                        append(map.extractionReferences.joinToString("\\n").ifBlank { "暂无资料" })
+                                        append("\\n\\n注意：以上为区域与条件文字参考，不代表地图精确坐标或本局出口已开放。")
+                                    }
+                                    Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
+                                }
+                            })
+                            item.addView(Button(this).apply {
+                                text = "多目标顺路规划"
+                                setOnClickListener { showRoutePlanner(map) }
+                            })
+                            mapList.addView(item)
+                            mapList.addView(android.view.View(this).apply {
+                                setBackgroundColor(0x22000000)
+                            }, ViewGroup.LayoutParams(-1, dp(1)))
+                        }
+                    }
+                }.onFailure { error ->
+                    mapList.addView(TextView(this).apply {
+                        text = "地图目录读取失败：${error.message}"
+                        setPadding(dp(12), dp(16), dp(12), dp(16))
+                    })
+                }
+            }
+        }
     }
 
 
@@ -377,14 +405,20 @@ class MainActivity : Activity() {
             overlayRequest -> if (Settings.canDrawOverlays(this)) startOverlay()
             mapImportRequest -> {
                 if (resultCode == RESULT_OK && data?.data != null) {
-                    runCatching { MapCatalogRepository(this).importFrom(data.data!!) }
-                        .onSuccess { count ->
-                            Toast.makeText(this, "地图数据已导入：$count 个点位", Toast.LENGTH_LONG).show()
-                            render()
+                    val uri = data.data!!
+                    Toast.makeText(this, "正在后台校验并导入地图数据…", Toast.LENGTH_SHORT).show()
+                    ioExecutor.execute {
+                        val result = runCatching { MapCatalogRepository(this).importFrom(uri) }
+                        runOnUiThread {
+                            if (isFinishing) return@runOnUiThread
+                            result.onSuccess { count ->
+                                Toast.makeText(this, "地图数据已导入：$count 个点位", Toast.LENGTH_LONG).show()
+                                render()
+                            }.onFailure { error ->
+                                Toast.makeText(this, "导入失败：${error.message}", Toast.LENGTH_LONG).show()
+                            }
                         }
-                        .onFailure {
-                            Toast.makeText(this, "导入失败：${it.message}", Toast.LENGTH_LONG).show()
-                        }
+                    }
                 }
             }
             screenCaptureRequest -> {
