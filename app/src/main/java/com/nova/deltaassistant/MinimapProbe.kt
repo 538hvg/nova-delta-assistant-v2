@@ -87,3 +87,55 @@ object MinimapProbe {
     private fun luma(color: Int): Int =
         (((color shr 16) and 0xff) * 299 + ((color shr 8) and 0xff) * 587 + (color and 0xff) * 114) / 1000
 }
+
+
+/**
+ * Requires the same minimap crop to be observed repeatedly before it is used
+ * for marker detection. A one-frame circular HUD false positive is not enough.
+ */
+class MinimapStabilityTracker(
+    private val confirmationsRequired: Int = 2,
+    private val minimumConfidence: Int = 28
+) {
+    private val samples = ArrayDeque<MinimapCandidate>()
+
+    init {
+        require(confirmationsRequired in 2..5)
+        require(minimumConfidence in 1..100)
+    }
+
+    @Synchronized
+    fun update(candidate: MinimapCandidate?): MinimapCandidate? {
+        if (candidate == null || candidate.confidence < minimumConfidence) {
+            samples.clear()
+            return null
+        }
+        val previous = samples.lastOrNull()
+        if (previous != null &&
+            (previous.corner != candidate.corner ||
+                kotlin.math.abs(previous.left - candidate.left) > 0.025 ||
+                kotlin.math.abs(previous.top - candidate.top) > 0.025 ||
+                kotlin.math.abs(previous.right - candidate.right) > 0.025 ||
+                kotlin.math.abs(previous.bottom - candidate.bottom) > 0.025)
+        ) {
+            samples.clear()
+        }
+        samples.addLast(candidate)
+        while (samples.size > confirmationsRequired) samples.removeFirst()
+        if (samples.size < confirmationsRequired) return null
+        val count = samples.size.toDouble()
+        return MinimapCandidate(
+            corner = candidate.corner,
+            left = samples.sumOf { it.left } / count,
+            top = samples.sumOf { it.top } / count,
+            right = samples.sumOf { it.right } / count,
+            bottom = samples.sumOf { it.bottom } / count,
+            confidence = samples.sumOf { it.confidence } / samples.size
+        )
+    }
+
+    @Synchronized
+    fun reset() {
+        samples.clear()
+    }
+}
