@@ -7,6 +7,10 @@ enum class GuideNavigationReadiness {
 
 object GuideEntryFormatter {
     fun readiness(entry: MapSpecialtyEntry): GuideNavigationReadiness {
+        // Review-only leads must never look like actionable fixed check points.
+        if (entry.evidence == GuideEvidence.NEEDS_VERIFICATION) {
+            return GuideNavigationReadiness.NEEDS_REVIEW
+        }
         if (entry.coordinateStatus == GuideCoordinateStatus.MAP_CALIBRATED &&
             entry.normalizedX != null && entry.normalizedY != null &&
             !entry.coordinateMapVersion.isNullOrBlank()
