@@ -62,11 +62,17 @@ class OverlayService : Service() {
                 targetRows[targetIndex], targetIndex + 1, targetRows.size
             )
         }
+        val routePrefs = getSharedPreferences("nova_route", MODE_PRIVATE)
+        val routeRows = routePrefs.getString("route_path", "").orEmpty()
+            .lineSequence().filter { it.isNotBlank() }.toList()
+        val routeIndex = routePrefs.getInt("route_index", 0).coerceIn(0, routeRows.size)
+        val routeMap = routePrefs.getString("route_map", activeMap) ?: activeMap
+        val routeStatus = OverlayRouteFormatter.format(routeMap, routeRows, routeIndex)
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：$routeStatus"
     }
 
     private fun buildPanel() {
@@ -147,6 +153,21 @@ class OverlayService : Service() {
             text = "上一个目标"
             textSize = 10f
             setOnClickListener { previousTarget() }
+        })
+        content.addView(Button(this).apply {
+            text = "路线下一站"
+            textSize = 10f
+            setOnClickListener { advanceRouteStep() }
+        })
+        content.addView(Button(this).apply {
+            text = "路线上一站"
+            textSize = 10f
+            setOnClickListener { previousRouteStep() }
+        })
+        content.addView(Button(this).apply {
+            text = "清除当前路线"
+            textSize = 10f
+            setOnClickListener { clearRoute() }
         })
         content.addView(Button(this).apply {
             text = "清空本局目标"
@@ -245,6 +266,29 @@ class OverlayService : Service() {
     private fun clearTargets() {
         getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
             .remove("target_list").putInt("target_index", 0).apply()
+        refreshStatus()
+    }
+
+    private fun advanceRouteStep() {
+        val prefs = getSharedPreferences("nova_route", MODE_PRIVATE)
+        val rows = prefs.getString("route_path", "").orEmpty()
+            .lineSequence().filter { it.isNotBlank() }.count()
+        if (rows > 0) {
+            val current = prefs.getInt("route_index", 0).coerceIn(0, rows)
+            prefs.edit().putInt("route_index", (current + 1).coerceAtMost(rows)).apply()
+        }
+        refreshStatus()
+    }
+
+    private fun previousRouteStep() {
+        val prefs = getSharedPreferences("nova_route", MODE_PRIVATE)
+        val current = prefs.getInt("route_index", 0)
+        prefs.edit().putInt("route_index", (current - 1).coerceAtLeast(0)).apply()
+        refreshStatus()
+    }
+
+    private fun clearRoute() {
+        getSharedPreferences("nova_route", MODE_PRIVATE).edit().clear().apply()
         refreshStatus()
     }
 
