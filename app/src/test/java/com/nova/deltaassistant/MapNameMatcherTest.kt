@@ -25,4 +25,9 @@ class MapNameMatcherTest {
     fun returnsNullWhenNoMapNameIsVisible() {
         assertNull(MapNameMatcher.detect("弹药不足\n撤离倒计时"))
     }
+
+    @Test
+    fun rejectsConflictingMapNamesInFullScreenOcr() {
+        assertNull(MapNameMatcher.detect("零号大坝\\n航天基地"))
+    }
 }
