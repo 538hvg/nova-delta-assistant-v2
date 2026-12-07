@@ -4,7 +4,7 @@ package com.nova.deltaassistant
 data class CaptureSize(val width: Int, val height: Int)
 
 object CaptureSizing {
-    const val MAX_LONG_EDGE = 1600
+    const val MAX_LONG_EDGE = 1280
 
     fun fitWithin(width: Int, height: Int, maxLongEdge: Int = MAX_LONG_EDGE): CaptureSize {
         require(width > 0 && height > 0) { "Display dimensions must be positive" }
