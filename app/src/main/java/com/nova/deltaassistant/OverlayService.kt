@@ -47,14 +47,14 @@ class OverlayService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
-        ScreenFrameState.selectedMapName = selectedMapName
+        ScreenFrameState.selectMap(selectedMapName)
         refreshStatus()
         return START_STICKY
     }
 
     private fun refreshStatus() {
-        val map = ScreenFrameState.recognizedMapName
-            ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+        val map = ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: ScreenFrameState.recognizedMapName
             ?: selectedMapName
         val capture = if (ScreenFrameState.captureActive) {
             if (ScreenFrameState.frameCount > 0) "采集正常 · ${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight}"
@@ -89,9 +89,11 @@ class OverlayService : Service() {
         }
         val navStatus = ScreenFrameState.navigationBearingDegrees?.let { "箭头：${it.toInt()}°（校准置信度 ${ScreenFrameState.navigationConfidence}%）" }
             ?: "箭头：暂不显示（安全门：${ScreenFrameState.navigationReadinessSummary}）"
+        val position = "当前位置：尚未完成小地图全局定位（不会猜位置）"
         val status = "NOVA · $map\n" +
             "$capture · ${ScreenFrameState.analysisStatus}\n" +
-            "场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}%）\n" +
+            "$position\n" +
+            "区域线索：${ScreenFrameState.detectedRegionSummary.take(34)}\n" +
             "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\n" +
             "方向：$marker\n" +
             "画面：$ocr\n" +
@@ -273,7 +275,8 @@ class OverlayService : Service() {
     }
 
     private fun openCurrentMapRouteTool() {
-        val mapName = ScreenFrameState.recognizedMapName
+        val mapName = ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: ScreenFrameState.recognizedMapName
             ?: ScreenFrameState.selectedMapName
         val mapId = AllMapSpecialtyGuide.entries.firstOrNull { it.mapName == mapName }?.mapId
         val intent = Intent(this, MapReferenceActivity::class.java).apply {
@@ -301,7 +304,8 @@ class OverlayService : Service() {
             NavigationPlanStore.advance(this)
         } else {
             val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-            val currentMap = ScreenFrameState.recognizedMapName ?: ScreenFrameState.selectedMapName
+            val currentMap = ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+                ?: ScreenFrameState.recognizedMapName ?: ScreenFrameState.selectedMapName
             if (prefs.getString("target_map", null) != currentMap) return
             val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
             val current = prefs.getInt("target_index", 0)
