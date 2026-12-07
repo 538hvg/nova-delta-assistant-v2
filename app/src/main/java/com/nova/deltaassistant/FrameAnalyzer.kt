@@ -38,53 +38,65 @@ class FrameAnalyzer {
         lastStartedAt = now
         ScreenFrameState.record(image.width, image.height)
 
-        val bitmap = runCatching { imageToBitmap(image) }.getOrElse { error ->
-            processing.set(false)
-            ScreenFrameState.analysisStatus = if (error is OutOfMemoryError) "内存不足：本次识别已跳过" else "画面转换失败：${error.javaClass.simpleName}"
-            return
-        }
-        if (bitmap == null) {
-            processing.set(false)
-            ScreenFrameState.analysisStatus = "画面转换失败"
-            return
-        }
-
-        val scaled = if (bitmap.width > MAX_ANALYSIS_WIDTH) {
-            val height = (bitmap.height * (MAX_ANALYSIS_WIDTH.toFloat() / bitmap.width)).toInt().coerceAtLeast(1)
-            Bitmap.createScaledBitmap(bitmap, MAX_ANALYSIS_WIDTH, height, false).also { if (it !== bitmap) bitmap.recycle() }
-        } else bitmap
-
-        synchronized(sampleLock) {
-            val previous = latestSample
-            latestSample = runCatching { scaled.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-            if (previous != null && !previous.isRecycled) previous.recycle()
-        }
-
-        val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
-        ScreenFrameState.recordMinimapCandidate(minimapCandidate)
-        val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
-        val markerCandidate = markerTracker.update(rawMarkerCandidate)
-        ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
-
+        var sourceBitmap: Bitmap? = null
+        var analysisBitmap: Bitmap? = null
         try {
-            recognizer.process(InputImage.fromBitmap(scaled, 0))
-            .addOnSuccessListener { result ->
-                val text = result.textBlocks.joinToString("\n") { it.text }
-                    .replace(Regex("[\t ]+"), " ")
-                    .trim()
-                ScreenFrameState.recordOcr(text)
+            sourceBitmap = imageToBitmap(image)
+            analysisBitmap = if (sourceBitmap.width > MAX_ANALYSIS_WIDTH) {
+                val height = (sourceBitmap.height * (MAX_ANALYSIS_WIDTH.toFloat() / sourceBitmap.width))
+                    .toInt().coerceAtLeast(1)
+                Bitmap.createScaledBitmap(sourceBitmap, MAX_ANALYSIS_WIDTH, height, false)
+                    .also { if (it !== sourceBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle() }
+            } else sourceBitmap
+
+            // Keep one reduced-size snapshot only; replace and recycle the previous one.
+            val sampleCopy = runCatching {
+                analysisBitmap.copy(Bitmap.Config.ARGB_8888, false)
+            }.getOrNull()
+            synchronized(sampleLock) {
+                val previous = latestSample
+                latestSample = sampleCopy
+                if (previous != null && !previous.isRecycled) previous.recycle()
             }
-            .addOnFailureListener {
-                ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+
+            val minimapCandidate = MinimapProbe.detect(
+                analysisBitmap,
+                ScreenFrameState.minimapPreferredRegion
+            )
+            ScreenFrameState.recordMinimapCandidate(minimapCandidate)
+            val markerCandidate = minimapCandidate?.let {
+                PlayerMarkerProbe.detect(analysisBitmap, it)
             }
-            .addOnCompleteListener {
-                if (!scaled.isRecycled) scaled.recycle()
-                processing.set(false)
-            }
+            ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(markerCandidate))
+
+            val frameForOcr = analysisBitmap
+            recognizer.process(InputImage.fromBitmap(frameForOcr, 0))
+                .addOnSuccessListener { result ->
+                    val text = result.textBlocks.joinToString("\n") { it.text }
+                        .replace(Regex("[\\t ]+"), " ")
+                        .trim()
+                    ScreenFrameState.recordOcr(text)
+                }
+                .addOnFailureListener {
+                    ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+                }
+                .addOnCompleteListener {
+                    if (frameForOcr !== sourceBitmap && !frameForOcr.isRecycled) frameForOcr.recycle()
+                    if (sourceBitmap !== frameForOcr && sourceBitmap != null && !sourceBitmap.isRecycled) {
+                        sourceBitmap.recycle()
+                    }
+                    processing.set(false)
+                }
         } catch (error: Throwable) {
-            if (!scaled.isRecycled) scaled.recycle()
+            if (analysisBitmap != null && analysisBitmap !== sourceBitmap && !analysisBitmap.isRecycled) {
+                analysisBitmap.recycle()
+            }
+            if (sourceBitmap != null && !sourceBitmap.isRecycled) sourceBitmap.recycle()
             processing.set(false)
-            ScreenFrameState.analysisStatus = if (error is OutOfMemoryError) "内存不足：识别已跳过并释放资源" else "OCR 启动失败：${error.javaClass.simpleName}"
+            ScreenFrameState.analysisStatus = when (error) {
+                is OutOfMemoryError -> "内存不足：本次识别已跳过并释放资源"
+                else -> "本次识别异常，已释放资源：${error.javaClass.simpleName}"
+            }
         }
     }
 
