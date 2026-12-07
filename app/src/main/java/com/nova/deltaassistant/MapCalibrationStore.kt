@@ -14,6 +14,7 @@ class MapCalibrationStore(context: Context) {
         private const val PREFS = "nova_map_calibrations_v1"
         private const val SCHEMA_VERSION = 1
         private const val MIN_ANCHORS = 4
+        private const val MAX_ANCHORS = 64
         private const val MAX_RMS_ERROR = 0.01
     }
 
@@ -34,7 +35,7 @@ class MapCalibrationStore(context: Context) {
         anchors: List<CalibrationAnchor>
     ): LoadedCalibration? {
         val key = storageKey(mapId, variant) ?: return null
-        if (anchors.size < MIN_ANCHORS) return null
+        if (anchors.size !in MIN_ANCHORS..MAX_ANCHORS) return null
         val stableAnchors = anchors.toList()
         val transform = MapCoordinateCalibrator.fit(stableAnchors, MAX_RMS_ERROR) ?: return null
 
@@ -67,7 +68,7 @@ class MapCalibrationStore(context: Context) {
             require(payload.optString("map_id") == mapId)
             require(payload.optString("variant") == variant)
             val array = payload.getJSONArray("anchors")
-            require(array.length() in MIN_ANCHORS..64)
+            require(array.length() in MIN_ANCHORS..MAX_ANCHORS)
             val anchors = (0 until array.length()).map { index ->
                 val item = array.getJSONObject(index)
                 CalibrationAnchor(
