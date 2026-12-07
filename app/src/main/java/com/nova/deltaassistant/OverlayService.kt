@@ -67,8 +67,11 @@ class OverlayService : Service() {
         // Never display a saved route from another map after the game/map selection changes.
         val activePlan = NavigationPlanStore.load(this)?.takeIf { it.mapName == map }
         val legacyPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val legacyTargets = legacyPrefs.getString("target_list", "").orEmpty()
-            .lineSequence().filter { it.isNotBlank() }.toList()
+        val legacyTargetMap = legacyPrefs.getString("target_map", null)
+        val legacyTargets = if (legacyTargetMap == map) {
+            legacyPrefs.getString("target_list", "").orEmpty()
+                .lineSequence().filter { it.isNotBlank() }.toList()
+        } else emptyList()
         val legacyIndex = legacyPrefs.getInt("target_index", 0)
         val legacyTarget = legacyTargets.getOrNull(legacyIndex)?.split("|")
         val route = activePlan?.let { plan ->
@@ -289,6 +292,8 @@ class OverlayService : Service() {
             NavigationPlanStore.advance(this)
         } else {
             val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+            val currentMap = ScreenFrameState.recognizedMapName ?: ScreenFrameState.selectedMapName
+            if (prefs.getString("target_map", null) != currentMap) return
             val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
             val current = prefs.getInt("target_index", 0)
             if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
@@ -301,6 +306,8 @@ class OverlayService : Service() {
             NavigationPlanStore.previous(this)
         } else {
             val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+            val currentMap = ScreenFrameState.recognizedMapName ?: ScreenFrameState.selectedMapName
+            if (prefs.getString("target_map", null) != currentMap) return
             val current = prefs.getInt("target_index", 0)
             prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
         }
@@ -310,7 +317,7 @@ class OverlayService : Service() {
     private fun clearTargets() {
         NavigationPlanStore.clear(this)
         getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
-            .remove("target_list").putInt("target_index", 0).apply()
+            .remove("target_list").remove("target_map").putInt("target_index", 0).apply()
         refreshStatus()
     }
 
