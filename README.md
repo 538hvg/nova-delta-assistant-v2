@@ -18,7 +18,7 @@ Android companion app for Delta Force Operations navigation.
 
 ## Latest development changes — V2.54.0
 
-- Brakkesh now includes seven Babel Tower checks for the shared three-collectible pool (万金泪冠 / 纵横 / 天圆地方). Longbow Valley lists 15 documented Ayul coffee-machine checks, 8 fish-moon badge-scepter (鱼月徽权杖首) checks, and 15 S11 fish-moon scepter (鱼月权杖) historical leads explicitly marked for current-season rechecking.
+- Brakkesh includes seven older-season Babel Tower checks for the shared three-collectible pool (万金泪冠 / 纵横 / 天圆地方), all marked NEEDS_VERIFICATION for S12. Longbow Valley includes 15 S11 Ayul coffee-machine checks, 8 S11 fish-moon badge-scepter (鱼月徽权杖首) checks, and 15 S11 fish-moon scepter (鱼月权杖) leads; all 38 are marked NEEDS_VERIFICATION for S12.
 - Seven S10-era AZ3 item leads are available as historical references but explicitly marked `NEEDS_VERIFICATION`, not as confirmed S12 drops.
 - Verified imported route points and edges now require HTTPS provenance, map revision, and confidence metadata; a graph mixing map revisions is rejected.
 - Explicit sample saving/JPEG encoding runs off the service main thread, and OCR shutdown defers bitmap/recognizer cleanup until an in-flight ML Kit task completes.
