@@ -241,6 +241,8 @@ object ScreenFrameState {
     @Volatile var compassHeadingDegrees: Int? = null
         private set
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
+    @Volatile var headingCalibrationSummary: String = "尚未获得同步的小地图方向与罗盘样本"
+        private set
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
     @Volatile var navigationBearingDegrees: Double? = null
@@ -293,6 +295,7 @@ object ScreenFrameState {
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
+        headingCalibrationSummary = "尚未获得同步的小地图方向与罗盘样本"
         compassSummary = "尚未识别到罗盘角度"
         compassRawSummary = "暂无原始罗盘读数"
         compassHeadingDegrees = null
@@ -327,6 +330,7 @@ object ScreenFrameState {
             "罗盘原始证据：$compassRawSummary",
             "罗盘稳定读数：$compassSummary",
             "玩家标记候选：$playerMarkerSummary",
+            "方向映射校准：$headingCalibrationSummary",
             "导航箭头：${navigationBearingDegrees?.let { "${it.toInt()}° / $navigationConfidence%" } ?: "等待校准"}",
             "导航安全门：$navigationReadinessSummary",
             "样本保存：$sampleSaveStatus",
@@ -360,6 +364,12 @@ object ScreenFrameState {
         playerMarkerSummary = candidate?.let {
             "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
         } ?: "小地图中心未发现可信亮色标记候选"
+    }
+
+    fun recordHeadingCalibration(calibration: HeadingCalibration?) {
+        headingCalibrationSummary = calibration?.let {
+            "已建立小地图图标方向→罗盘方向映射：偏移 ${it.offsetDegrees.toInt()}°，一致性 ${(it.resultantLength * 100).toInt()}%，样本 ${it.sampleCount} 组；尚不代表玩家全局坐标"
+        } ?: "同步样本不足或方向不一致；不用于导航"
     }
 
     fun recordOcr(text: String) {
