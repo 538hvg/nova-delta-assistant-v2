@@ -29,6 +29,7 @@ class FrameAnalyzer {
     private val recognizerClosed = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
     private val headingTracker = HeadingStabilityTracker()
+    private val headingCalibrationTracker = LiveHeadingCalibrationTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
     private var latestSample: Bitmap? = null
@@ -74,7 +75,8 @@ class FrameAnalyzer {
             val markerCandidate = minimapCandidate?.let {
                 PlayerMarkerProbe.detect(analysisFrame, it)
             }
-            ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(markerCandidate))
+            val stableMarker = markerTracker.update(markerCandidate)
+            ScreenFrameState.recordPlayerMarkerCandidate(stableMarker)
 
             if (closed.get()) {
                 if (!analysisFrame.isRecycled) analysisFrame.recycle()
@@ -99,7 +101,11 @@ class FrameAnalyzer {
                         )
                     }
                     val rawCompass = CompassHudProbe.detect(compassTokens)
-                    ScreenFrameState.recordCompass(rawCompass, headingTracker.update(rawCompass))
+                    val stableCompass = headingTracker.update(rawCompass)
+                    ScreenFrameState.recordCompass(rawCompass, stableCompass)
+                    ScreenFrameState.recordHeadingCalibration(
+                        headingCalibrationTracker.update(stableMarker, stableCompass)
+                    )
                     ScreenFrameState.recordOcr(text)
                 }
                 .addOnFailureListener {
@@ -107,7 +113,9 @@ class FrameAnalyzer {
                     // previous heading immediately so downstream code cannot treat it
                     // as current evidence.
                     headingTracker.update(null)
+                    headingCalibrationTracker.reset()
                     ScreenFrameState.recordCompass(null, null)
+                    ScreenFrameState.recordHeadingCalibration(null)
                     ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
                 }
                 .addOnCompleteListener {
@@ -123,7 +131,9 @@ class FrameAnalyzer {
             if (sourceBitmap != null && !sourceBitmap.isRecycled) sourceBitmap.recycle()
             processing.set(false)
             headingTracker.update(null)
+            headingCalibrationTracker.reset()
             ScreenFrameState.recordCompass(null, null)
+            ScreenFrameState.recordHeadingCalibration(null)
             closeRecognizerIfIdle()
             ScreenFrameState.analysisStatus = when (error) {
                 is OutOfMemoryError -> "内存不足：本次识别已跳过并释放资源"
@@ -218,6 +228,7 @@ class FrameAnalyzer {
         if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
         headingTracker.reset()
+        headingCalibrationTracker.reset()
         synchronized(sampleLock) {
             latestSample?.let { if (!it.isRecycled) it.recycle() }
             latestSample = null
