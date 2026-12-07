@@ -13,7 +13,7 @@ data class MultiStopRouteResult(
     val unreachableTargets: List<MapPoint>,
     val isOptimal: Boolean
 ) {
-    val isComplete: Boolean get() = unreachableTargets.isEmpty()
+    val isComplete: Boolean get() = expandedPath.isNotEmpty() && unreachableTargets.isEmpty()
 }
 
 class MultiStopRoutePlanner(
@@ -29,13 +29,20 @@ class MultiStopRoutePlanner(
     ): MultiStopRouteResult {
         val points = map.points.associateBy { it.id }
         val start = points[startPointId]
-            ?: return MultiStopRouteResult(emptyList(), emptyList(), 0.0, emptyList(), false)
-        if (start.verification != Verification.VERIFIED) {
-            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, emptyList(), false)
+        if (start == null || start.verification != Verification.VERIFIED) {
+            val invalidStart = start ?: MapPoint(
+                startPointId, startPointId, PointType.SPAWN, 0.5, 0.5,
+                Verification.UNKNOWN, "起点不存在或未核实"
+            )
+            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, listOf(invalidStart), false)
         }
         val finish = finishPointId?.let(points::get)
         if (finishPointId != null && (finish == null || finish.verification != Verification.VERIFIED)) {
-            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, emptyList(), false)
+            val invalidFinish = finish ?: MapPoint(
+                finishPointId, finishPointId, PointType.EXTRACTION, 0.5, 0.5,
+                Verification.UNKNOWN, "终点不存在或未核实"
+            )
+            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, listOf(invalidFinish), false)
         }
 
         val targets = targetPointIds.distinct()
