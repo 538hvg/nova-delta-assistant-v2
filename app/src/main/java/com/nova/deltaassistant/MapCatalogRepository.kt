@@ -7,6 +7,7 @@ class MapCatalogRepository(private val context: Context) {
     fun load(): List<DeltaMap> {
         val raw = context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() }
         val root = JSONObject(raw)
+        require(root.optInt("schema_version") == 1) { "Unsupported map catalog schema" }
         val maps = root.optJSONArray("maps") ?: return emptyList()
         return buildList {
             for (i in 0 until maps.length()) {
@@ -38,12 +39,18 @@ class MapCatalogRepository(private val context: Context) {
                         add(MapConnection(edge.getString("from"), edge.getString("to"), edge.getDouble("cost")))
                     }
                 }
+                val variantsJson = map.optJSONArray("variants")
+                val variants = buildList {
+                    if (variantsJson != null) for (j in 0 until variantsJson.length()) add(variantsJson.getString(j))
+                }
                 add(DeltaMap(
                     id = map.getString("id"),
                     name = map.getString("name"),
                     imageAsset = map.optString("image_asset").takeIf { it.isNotBlank() },
                     points = points,
-                    connections = edges
+                    connections = edges,
+                    variants = variants,
+                    dataStatus = map.optString("status", "POINTS_PENDING")
                 ))
             }
         }
