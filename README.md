@@ -18,7 +18,7 @@ Android companion app for Delta Force Operations navigation.
 
 ## Latest development changes — V2.54.0
 
-- Brakkesh now includes seven Babel Tower checks for the shared three-collectible pool (万金泪冠 / 纵横 / 天圆地方). Longbow Valley lists 15 documented Ayul coffee-machine checks and 8 currently documented fish-moon scepter checks; unconfirmed test-server points are excluded.
+- Brakkesh now includes seven Babel Tower checks for the shared three-collectible pool (万金泪冠 / 纵横 / 天圆地方). Longbow Valley lists 15 documented Ayul coffee-machine checks, 8 fish-moon badge-scepter (鱼月徽权杖首) checks, and 15 S11 fish-moon scepter (鱼月权杖) historical leads explicitly marked for current-season rechecking.
 - Seven S10-era AZ3 item leads are available as historical references but explicitly marked `NEEDS_VERIFICATION`, not as confirmed S12 drops.
 - Verified imported route points and edges now require HTTPS provenance, map revision, and confidence metadata; a graph mixing map revisions is rejected.
 - Explicit sample saving/JPEG encoding runs off the service main thread, and OCR shutdown defers bitmap/recognizer cleanup until an in-flight ML Kit task completes.
@@ -27,7 +27,7 @@ Android companion app for Delta Force Operations navigation.
 
 - OCR is a first-stage screen-text recognizer, not a trained game HUD/minimap classifier.
 - Random spawn-point recognition, minimap localization, high-value loot/red-item recognition, keycard recognition, and live turn-by-turn guidance are not complete.
-- The built-in map catalog has region/extraction text references but **no verified map coordinates, map images, spawn points, loot coordinates, keycard coordinates, or walkable route edges**. A separate six-map text guide contains 212 item/room-level candidate checks; those entries are not coordinate nodes and cannot drive turn-by-turn routing.
+- The built-in map catalog has region/extraction text references but **no verified map coordinates, map images, spawn points, loot coordinates, keycard coordinates, or walkable route edges**. A separate six-map text guide contains 227 item/room-level candidate checks; those entries are not coordinate nodes and cannot drive turn-by-turn routing.
 - Region OCR results are candidates only. They do not prove the player's exact position.
 - Extraction references are text-only; actual exit availability and conditions must be checked in the current match.
 - The embedded community map viewer is an online reference, not a locally cached coordinate database. It opens each of the six current map pages directly and exposes their floor/layer filters.
