@@ -58,7 +58,13 @@ class OverlayService : Service() {
         val targetStatus = when {
             targetRows.isEmpty() -> "未设置"
             targetIndex >= targetRows.size -> "全部完成（${targetRows.size} 项）"
-            else -> "${targetIndex + 1}/${targetRows.size} · ${targetRows[targetIndex].replace('|', ' ')}"
+            else -> {
+                val parts = targetRows[targetIndex].split('|', limit = 5)
+                val title = parts.take(3).joinToString(" · ")
+                val access = if (parts.getOrNull(3) == "1") " · 需钥匙/门禁" else ""
+                val detail = parts.getOrNull(4).orEmpty().take(150)
+                "${targetIndex + 1}/${targetRows.size} · $title$access\n提示：$detail"
+            }
         }
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val frame = if (ScreenFrameState.frameCount > 0) {
@@ -125,9 +131,14 @@ class OverlayService : Service() {
             }
         })
         content.addView(Button(this).apply {
-            text = "下一个目标"
+            text = "完成当前目标 → 下一个"
             textSize = 10f
             setOnClickListener { advanceTarget() }
+        })
+        content.addView(Button(this).apply {
+            text = "上一个目标"
+            textSize = 10f
+            setOnClickListener { previousTarget() }
         })
         content.addView(Button(this).apply {
             text = "清空本局目标"
@@ -187,6 +198,13 @@ class OverlayService : Service() {
         val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
         val current = prefs.getInt("target_index", 0)
         if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
+        refreshStatus()
+    }
+
+    private fun previousTarget() {
+        val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+        val current = prefs.getInt("target_index", 0)
+        prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
         refreshStatus()
     }
 
