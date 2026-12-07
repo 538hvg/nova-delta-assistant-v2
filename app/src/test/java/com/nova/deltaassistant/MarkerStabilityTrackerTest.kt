@@ -43,4 +43,22 @@ class MarkerStabilityTrackerTest {
         assertNull(tracker.update(marker(90.0, x = 0.7, y = 0.7)))
         assertNotNull(tracker.update(marker(90.0, x = 0.7, y = 0.7)))
     }
+    @Test fun suddenHeadingJumpRequiresFreshConfirmation() {
+        val tracker = MarkerStabilityTracker()
+        tracker.update(marker(10.0))
+        tracker.update(marker(10.0))
+        assertNull(tracker.update(marker(100.0)))
+        assertNull(tracker.update(marker(100.0)))
+        assertNotNull(tracker.update(marker(100.0)))
+    }
+
+    @Test fun malformedCoordinatesOrHeadingClearTheTrack() {
+        val tracker = MarkerStabilityTracker()
+        tracker.update(marker(30.0))
+        tracker.update(marker(30.0))
+        assertNull(tracker.update(PlayerMarkerCandidate(Double.NaN, 0.5, 30.0, 90, 20)))
+        assertNull(tracker.update(marker(30.0)))
+        assertNull(tracker.update(PlayerMarkerCandidate(0.5, 0.5, Double.POSITIVE_INFINITY, 90, 20)))
+    }
+
 }
