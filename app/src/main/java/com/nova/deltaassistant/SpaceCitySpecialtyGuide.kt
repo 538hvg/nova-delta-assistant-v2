@@ -15,8 +15,8 @@ object SpaceCitySpecialtyGuide {
     val sections = listOf(
         SpecialtyGuideSection(
             "火箭燃料｜牢区·组装室",
-            "优先检查：\n• 组装室入口左侧墙角地面\n• 大圆筒火箭舱内部\n• 舱体外黄色地板\n• 货架中间、箱子顶部\n• 服务器机房地面",
-            "社区攻略交叉整理：https://post.smzdm.com/p/avg836l4/ ；https://www.njeis.cn/news/5637.html"
+            "【优先固定检查位置】组装室轨道的黄色轨道处，社区点位攻略明确标注可见火箭燃料。\n\n【扩展检查】再看组装室入口附近、火箭舱内部/外侧黄色地板、货架与服务器机房地面；这些属于攻略补充搜索区域，不能与轨道点位视为同等精度。\n\n建议路线顺序：先经过黄色轨道点，再视情况检查舱体和周边。",
+            "明确点位参考：https://www.gamersky.com/handbook/202409/1822263.shtml ；扩展搜索参考：https://post.smzdm.com/p/avg836l4/ ；https://www.njeis.cn/news/5637.html"
         ),
         SpecialtyGuideSection(
             "火箭燃料｜牢区·打印室",
@@ -50,8 +50,8 @@ object SpaceCitySpecialtyGuide {
         ),
         SpecialtyGuideSection(
             "卫星天线｜浮力室",
-            "重点检查二楼医务室及相连小房间：\n• 两间房内的桌面/台面\n• 沙发及水台附近\n• 梯子下方与沙地门附近地面",
-            "社区攻略参考：https://m.ali213.net/news/gl2511/1716183.html"
+            "【优先固定检查位置】浮力室医务间免费房，进门后右手边角落；社区点位攻略明确标注卫星天线位置。\n\n【扩展检查】再看二楼医务室相连小房间的桌面/台面、沙发、水台、梯子下方及沙地门附近地面；这些是补充搜索区域，不代表每处都有固定刷新。\n\n建议路线顺序：先经过免费房右侧角落，再检查相连房间。",
+            "明确点位参考：https://www.gamersky.com/handbook/202409/1822263.shtml ；扩展搜索参考：https://m.ali213.net/news/gl2511/1716183.html"
         ),
         SpecialtyGuideSection(
             "卫星天线｜水平试车场",
