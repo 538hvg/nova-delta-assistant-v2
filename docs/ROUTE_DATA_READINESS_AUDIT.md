@@ -9,17 +9,17 @@
 
 ## Current data inventory
 
-The specialty guide contains 182 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
+The specialty guide contains 198 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
 
 | Map | Specialty-guide records |
 |---|---:|
 | 零号大坝 | 21 |
-| 长弓溪谷 | 32 |
+| 长弓溪谷 | 48 |
 | 巴克什 | 25 |
 | 航天基地 | 32 |
 | 潮汐监狱 | 41 (33 specialty/keycard + 8 non-exclusive loot checks) |
 | AZ3 / 超临界 | 31 |
-| **Total** | **182** |
+| **Total** | **198** |
 
 The built-in `assets/maps/catalog.json` currently has six map records, and every map has empty `points` and `connections` arrays. Therefore the built-in route graph currently contains:
 
@@ -27,7 +27,7 @@ The built-in `assets/maps/catalog.json` currently has six map records, and every
 - 0 verified road/door connections
 - 0 routes that can be honestly presented as turn-by-turn routes
 
-The Aerospace Base guide now cross-references 12 rocket-fuel candidate check locations and 7 satellite-antenna candidate check locations across multiple public guides. They are labelled as fixed-position probability checks (not guaranteed per-match spawns); the second-floor Jail-2 password room is marked access-gated. The selection list displays each entry's check type before users add it to a checklist. The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
+The Longbow Valley guide now lists 15 Ayul coffee-machine candidate positions inside Diamond Queen Hotel and 8 currently documented fish-moon scepter candidate positions; unconfirmed test-server-only scepter positions are excluded. The zero-dam S12 plasma cutter guide cross-references four open-air candidate checks. The Aerospace Base guide now cross-references 12 rocket-fuel candidate check locations and 7 satellite-antenna candidate check locations across multiple public guides. They are labelled as fixed-position probability checks (not guaranteed per-match spawns); the second-floor Jail-2 password room is marked access-gated. The selection list displays each entry's check type before users add it to a checklist. The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
 
 ## What can be used now
 
@@ -71,7 +71,8 @@ The game's official rules prohibit unauthorized software/plugins and software or
 
 - Screen analysis uses a bounded virtual-display surface: the longer edge is capped at 1600 px, with aspect ratio preserved and no upscaling on smaller displays. This reduces the pixel count entering ImageReader, bitmap conversion, HUD probing, and OCR on high-resolution phones.
 - The sizing policy is isolated in `CaptureSizing` and covered by portrait, landscape, no-upscale, and invalid-dimension unit tests.
-- The analyzer retains its current analyzed bitmap as the optional sample instead of allocating a second full-size copy on every OCR cycle; it releases the prior sample when the next frame is accepted. The bitmap conversion also skips a crop copy when the ImageReader row stride has no horizontal padding.
+- The analyzer retains its current analyzed bitmap as the optional sample instead of allocating a second full-size copy on every OCR cycle; it releases the prior sample when the next frame is accepted. OCR shutdown now defers bitmap/recognizer cleanup until any in-flight ML Kit task completes, avoiding a recycle-while-reading race.
+- Explicit sample saving copies and JPEG-encodes the bitmap on a dedicated background executor rather than the service main thread; repeated taps are coalesced while a save is active. The bitmap conversion also skips a crop copy when the ImageReader row stride has no horizontal padding.
 - The main screen loads map catalogs asynchronously; JSON import, parsing, and validation run on a background executor rather than blocking the UI thread. Screen-capture startup also queues imported-catalog parsing on its worker before processing the first frame.
 - The floating panel polls status every 2 seconds instead of every second and only assigns new TextView content when the rendered status actually changes, avoiding unnecessary text layout and redraw work.
 - Frame analysis remains throttled and single-flight; OCR runs asynchronously through ML Kit and frames are closed after processing.
