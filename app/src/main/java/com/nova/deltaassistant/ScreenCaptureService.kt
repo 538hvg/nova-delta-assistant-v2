@@ -105,7 +105,7 @@ class ScreenCaptureService : Service() {
         }
 
         // OCR and HUD probing do not need native display resolution. Cap the capture
-        // surface at 1280px on its long edge to reduce pixel copies, bitmap churn and
+        // surface at 1600px on its long edge to reduce pixel copies, bitmap churn and
         // memory bandwidth on mid-range phones while preserving the original aspect ratio.
         val captureSize = CaptureSizing.fitWithin(displayMetrics.widthPixels, displayMetrics.heightPixels)
         val captureWidth = captureSize.width
