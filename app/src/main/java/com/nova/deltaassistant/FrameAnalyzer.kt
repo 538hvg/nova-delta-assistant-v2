@@ -38,6 +38,8 @@ class FrameAnalyzer {
 
         val minimapCandidate = MinimapProbe.detect(scaled)
         ScreenFrameState.recordMinimapCandidate(minimapCandidate)
+        val markerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
+        ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
 
         recognizer.process(InputImage.fromBitmap(scaled, 0))
             .addOnSuccessListener { result ->
