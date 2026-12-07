@@ -165,6 +165,8 @@ class ScreenCaptureService : Service() {
     private fun releaseCapture(stopProjection: Boolean = true) {
         ScreenFrameState.captureActive = false
         ScreenFrameState.analysisStatus = "屏幕采集已停止"
+        ScreenFrameState.minimapCandidateSummary = "采集已停止，小地图候选已清除"
+        ScreenFrameState.playerMarkerSummary = "采集已停止，方向候选已清除"
         virtualDisplay?.release()
         virtualDisplay = null
         imageReader?.setOnImageAvailableListener(null, null)
