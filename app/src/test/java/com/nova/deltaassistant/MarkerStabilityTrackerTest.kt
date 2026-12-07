@@ -34,4 +34,12 @@ class MarkerStabilityTrackerTest {
         assertNotNull(tracker.update(null))
         assertEquals(null, tracker.update(null))
     }
+
+    @Test fun gradualPositionDriftDoesNotBecomeAStableMarker() {
+        val tracker = MarkerStabilityTracker(5)
+        tracker.update(PlayerMarkerCandidate(0.480, 0.5, 90.0, 80, 20))
+        tracker.update(PlayerMarkerCandidate(0.500, 0.5, 90.0, 80, 20))
+        val result = tracker.update(PlayerMarkerCandidate(0.520, 0.5, 90.0, 80, 20))
+        assertEquals(null, result)
+    }
 }
