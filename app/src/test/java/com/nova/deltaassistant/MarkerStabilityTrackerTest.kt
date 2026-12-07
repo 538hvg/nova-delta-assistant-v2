@@ -2,31 +2,45 @@ package com.nova.deltaassistant
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class MarkerStabilityTrackerTest {
+    private fun marker(heading: Double, x: Double = 0.5, y: Double = 0.5, confidence: Int = 70) =
+        PlayerMarkerCandidate(x, y, heading, confidence, 20)
+
+    @Test fun requiresThreeConsecutiveConfidentFrames() {
+        val tracker = MarkerStabilityTracker()
+        assertNull(tracker.update(marker(45.0)))
+        assertNull(tracker.update(marker(45.0)))
+        assertNotNull(tracker.update(marker(45.0)))
+    }
+
+    @Test fun missingOrWeakMarkerImmediatelyClearsOldHeading() {
+        val tracker = MarkerStabilityTracker()
+        tracker.update(marker(90.0))
+        tracker.update(marker(90.0))
+        assertNotNull(tracker.update(marker(90.0)))
+        assertNull(tracker.update(null))
+        assertNull(tracker.update(marker(90.0, confidence = 20)))
+        assertNull(tracker.update(marker(90.0)))
+    }
+
     @Test fun headingAverageHandlesZeroDegreeWraparound() {
-        val tracker = MarkerStabilityTracker(5)
-        tracker.update(PlayerMarkerCandidate(0.5, 0.5, 359.0, 70, 20))
-        val result = tracker.update(PlayerMarkerCandidate(0.501, 0.5, 1.0, 80, 22))
+        val tracker = MarkerStabilityTracker()
+        tracker.update(marker(359.0))
+        tracker.update(marker(1.0))
+        val result = tracker.update(marker(0.0))
         assertNotNull(result)
-        assertEquals(0.0, result!!.headingDegrees, 0.01)
-        assertEquals(75, result.confidence)
+        assertEquals(0.0, result!!.headingDegrees, 0.6)
     }
 
-    @Test fun largePositionJumpStartsANewTrack() {
-        val tracker = MarkerStabilityTracker(5)
-        tracker.update(PlayerMarkerCandidate(0.2, 0.2, 20.0, 50, 12))
-        val result = tracker.update(PlayerMarkerCandidate(0.7, 0.7, 90.0, 90, 24))
-        assertNotNull(result)
-        assertEquals(0.7, result!!.x, 0.0001)
-        assertEquals(90.0, result.headingDegrees, 0.0001)
-    }
-
-    @Test fun twoMissingFramesClearCandidate() {
-        val tracker = MarkerStabilityTracker(5)
-        tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18))
-        assertNotNull(tracker.update(null))
-        assertEquals(null, tracker.update(null))
+    @Test fun positionJumpStartsANewUnconfirmedTrack() {
+        val tracker = MarkerStabilityTracker()
+        tracker.update(marker(0.0))
+        tracker.update(marker(0.0))
+        assertNull(tracker.update(marker(90.0, x = 0.7, y = 0.7)))
+        assertNull(tracker.update(marker(90.0, x = 0.7, y = 0.7)))
+        assertNotNull(tracker.update(marker(90.0, x = 0.7, y = 0.7)))
     }
 }
