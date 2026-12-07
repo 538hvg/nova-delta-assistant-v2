@@ -115,6 +115,10 @@ class MainActivity : Activity() {
             setOnClickListener { startOverlay() }
         })
         root.addView(Button(this).apply {
+            text = "校准小地图所在区域"
+            setOnClickListener { showMinimapRegionDialog() }
+        })
+        root.addView(Button(this).apply {
             text = "开启屏幕识别（需系统授权）"
             setOnClickListener {
                 val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
@@ -144,6 +148,24 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
+
+    private fun showMinimapRegionDialog() {
+        val regions = arrayOf("自动", "上左", "上中", "上右", "中左", "屏幕中央", "中右", "下左", "下中", "下右")
+        val prefs = getSharedPreferences("nova_settings", MODE_PRIVATE)
+        val current = prefs.getString("minimap_region", "自动") ?: "自动"
+        val selected = regions.indexOf(current).coerceAtLeast(0)
+        AlertDialog.Builder(this)
+            .setTitle("选择小地图所在区域")
+            .setSingleChoiceItems(regions, selected) { dialog, which ->
+                val region = regions[which]
+                prefs.edit().putString("minimap_region", region).apply()
+                ScreenFrameState.minimapPreferredRegion = region
+                Toast.makeText(this, "小地图搜索区域：$region", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
 
     private fun showRoutePlanner(map: DeltaMap) {
         val verified = map.points.filter { it.verification == Verification.VERIFIED }
