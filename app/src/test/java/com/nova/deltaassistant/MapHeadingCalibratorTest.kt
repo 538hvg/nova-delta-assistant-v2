@@ -14,7 +14,7 @@ class MapHeadingCalibratorTest {
         ))
         assertNotNull(calibration)
         assertEquals(4.0, calibration!!.offsetDegrees, 0.01)
-        assertEquals(8.0, calibration.toWorldHeading(356.0)!!, 0.01)
+        assertEquals(0.0, calibration.toWorldHeading(356.0)!!, 0.01)
     }
 
     @Test fun rejectsTooFewSamples() {
