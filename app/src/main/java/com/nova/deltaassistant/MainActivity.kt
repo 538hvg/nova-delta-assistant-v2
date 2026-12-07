@@ -245,9 +245,9 @@ class MainActivity : Activity() {
 
     private fun showMinimapRegionDialog() {
         val prefs = getSharedPreferences("nova_settings", MODE_PRIVATE)
-        var left = prefs.getInt("minimap_custom_left", 2).coerceIn(0, 85)
-        var top = prefs.getInt("minimap_custom_top", 2).coerceIn(0, 85)
         var size = prefs.getInt("minimap_custom_size", 32).coerceIn(15, 45)
+        var left = prefs.getInt("minimap_custom_left", 2).coerceIn(0, 100 - size)
+        var top = prefs.getInt("minimap_custom_top", 2).coerceIn(0, 100 - size)
 
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
