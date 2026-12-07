@@ -151,4 +151,20 @@ class MapDataValidatorTest {
             )
         }
     }
+
+    @Test
+    fun rejectsReversedDuplicateBidirectionalConnections() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(
+                    listOf(point("A"), point("B")),
+                    listOf(
+                        MapConnection("A", "B", 1.0, bidirectional = true),
+                        MapConnection("B", "A", 1.0, bidirectional = true)
+                    )
+                )),
+                base
+            )
+        }
+    }
 }
