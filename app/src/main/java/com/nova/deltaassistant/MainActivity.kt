@@ -2,10 +2,11 @@ package com.nova.deltaassistant
 
 import android.app.Activity
 import android.content.Intent
+import android.media.projection.MediaProjectionManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
@@ -15,6 +16,7 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
     private val overlayRequest = 4102
+    private val screenCaptureRequest = 4103
     private var selectedMap: DeltaMap? = null
     private lateinit var selectionStatus: TextView
 
@@ -60,7 +62,7 @@ class MainActivity : Activity() {
                 textSize = 17f
             })
             item.addView(TextView(this).apply {
-                text = "模式：${map.variants.joinToString(" / ")}\n已录入点位：${map.points.size}  |  状态：${if (map.points.isEmpty()) "点位待校验" else map.dataStatus}"
+                text = "版本：${map.variants.joinToString(" / ")}\n已录入点位：${map.points.size}  |  状态：${if (map.points.isEmpty()) "点位待校验" else map.dataStatus}"
                 textSize = 12f
             })
             item.addView(Button(this).apply {
@@ -72,27 +74,27 @@ class MainActivity : Activity() {
                 }
             })
             mapList.addView(item)
-            val divider = android.view.View(this).apply { setBackgroundColor(0x22000000) }
-            mapList.addView(divider, ViewGroup.LayoutParams(-1, dp(1)))
+            mapList.addView(android.view.View(this).apply {
+                setBackgroundColor(0x22000000)
+            }, ViewGroup.LayoutParams(-1, dp(1)))
         }
         scroll.addView(mapList)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         root.addView(Button(this).apply {
             text = "开启悬浮导航"
+            setOnClickListener { startOverlay() }
+        })
+        root.addView(Button(this).apply {
+            text = "开启屏幕识别（需系统授权）"
             setOnClickListener {
-                if (Settings.canDrawOverlays(this@MainActivity)) {
-                    val intent = Intent(this@MainActivity, OverlayService::class.java)
-                    intent.putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
-                    startService(intent)
-                    Toast.makeText(this@MainActivity, "NOVA 悬浮窗已启动", Toast.LENGTH_SHORT).show()
-                } else {
-                    startActivityForResult(
-                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
-                        overlayRequest
-                    )
-                }
+                val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+                startActivityForResult(manager.createScreenCaptureIntent(), screenCaptureRequest)
             }
+        })
+        root.addView(Button(this).apply {
+            text = "停止屏幕识别"
+            setOnClickListener { stopService(Intent(this@MainActivity, ScreenCaptureService::class.java)) }
         })
         root.addView(Button(this).apply {
             text = "停止悬浮窗"
@@ -101,11 +103,40 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
+    private fun startOverlay() {
+        if (Settings.canDrawOverlays(this)) {
+            val intent = Intent(this, OverlayService::class.java)
+            intent.putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
+            startService(intent)
+            Toast.makeText(this, "NOVA 悬浮窗已启动", Toast.LENGTH_SHORT).show()
+        } else {
+            startActivityForResult(
+                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
+                overlayRequest
+            )
+        }
+    }
+
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     @Deprecated("Deprecated by Android; retained for compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == overlayRequest && Settings.canDrawOverlays(this)) render()
+        when (requestCode) {
+            overlayRequest -> if (Settings.canDrawOverlays(this)) startOverlay()
+            screenCaptureRequest -> {
+                if (resultCode == RESULT_OK && data != null) {
+                    val serviceIntent = Intent(this, ScreenCaptureService::class.java).apply {
+                        putExtra(ScreenCaptureService.EXTRA_RESULT_CODE, resultCode)
+                        putExtra(ScreenCaptureService.EXTRA_RESULT_DATA, data)
+                    }
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(serviceIntent)
+                    else startService(serviceIntent)
+                    Toast.makeText(this, "屏幕采集已获授权，正在启动", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "未授权屏幕采集", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 }
