@@ -19,6 +19,17 @@ class MapModelsValidationTest {
     }
 
     @Test
+    fun preservesOneWayAndAccessMetadata() {
+        val edge = MapConnection(
+            "A", "B", 2.0, Verification.VERIFIED,
+            bidirectional = false, requiresAccess = true, accessCondition = "需要门卡"
+        )
+        assert(!edge.bidirectional)
+        assert(edge.requiresAccess)
+        assert(edge.accessCondition == "需要门卡")
+    }
+
+    @Test
     fun rejectsZeroOrNegativeConnectionCost() {
         assertThrows(IllegalArgumentException::class.java) {
             MapConnection("A", "B", 0.0)

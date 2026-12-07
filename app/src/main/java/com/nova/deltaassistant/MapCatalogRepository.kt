@@ -71,7 +71,8 @@ class MapCatalogRepository(private val context: Context) {
                             x = p.getDouble("x"),
                             y = p.getDouble("y"),
                             verification = enumValue(p.optString("verification")),
-                            note = p.optString("note")
+                            note = p.optString("note"),
+                            floor = p.optString("floor", "UNKNOWN")
                         ))
                     }
                 }
@@ -83,7 +84,10 @@ class MapCatalogRepository(private val context: Context) {
                             from = edge.getString("from"),
                             to = edge.getString("to"),
                             cost = edge.getDouble("cost"),
-                            verification = enumValue(edge.optString("verification"))
+                            verification = enumValue(edge.optString("verification")),
+                            bidirectional = edge.optBoolean("bidirectional", true),
+                            requiresAccess = edge.optBoolean("requires_access", false),
+                            accessCondition = edge.optString("access_condition")
                         ))
                     }
                 }

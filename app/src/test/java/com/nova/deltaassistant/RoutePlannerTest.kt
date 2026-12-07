@@ -44,6 +44,33 @@ class RoutePlannerTest {
     }
 
     @Test
+    fun respectsOneWayConnections() {
+        val map = DeltaMap(
+            id = "test", name = "Test", imageAsset = null,
+            points = listOf(point("A"), point("B")),
+            connections = listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED, bidirectional = false))
+        )
+        val planner = RoutePlanner()
+        assertEquals(listOf("A", "B"), planner.shortestPath(map, "A", "B").map { it.id })
+        assertTrue(planner.shortestPath(map, "B", "A").isEmpty())
+    }
+
+    @Test
+    fun avoidsLockedConnectionsUnlessExplicitlyAllowed() {
+        val map = DeltaMap(
+            id = "test", name = "Test", imageAsset = null,
+            points = listOf(point("A"), point("B")),
+            connections = listOf(MapConnection(
+                "A", "B", 1.0, Verification.VERIFIED,
+                requiresAccess = true, accessCondition = "需要东楼经理室钥匙"
+            ))
+        )
+        assertTrue(RoutePlanner().shortestPath(map, "A", "B").isEmpty())
+        assertEquals(listOf("A", "B"),
+            RoutePlanner(allowRestrictedConnections = true).shortestPath(map, "A", "B").map { it.id })
+    }
+
+    @Test
     fun ignoresUnverifiedPoints() {
         val unverified = point("B").copy(verification = Verification.PROVISIONAL)
         val map = DeltaMap(

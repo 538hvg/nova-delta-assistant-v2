@@ -6,7 +6,7 @@ import java.util.PriorityQueue
  * Dijkstra route planner over explicitly authored, VERIFIED map points and connections.
  * Provisional or unknown data is deliberately excluded from navigation.
  */
-class RoutePlanner {
+class RoutePlanner(private val allowRestrictedConnections: Boolean = false) {
     fun shortestPath(map: DeltaMap, startPointId: String, targetPointId: String): List<MapPoint> {
         val points = map.points.associateBy { it.id }
         val start = points[startPointId] ?: return emptyList()
@@ -20,10 +20,13 @@ class RoutePlanner {
             val from = points[edge.from]
             val to = points[edge.to]
             if (edge.verification == Verification.VERIFIED &&
+                (allowRestrictedConnections || !edge.requiresAccess) &&
                 from?.verification == Verification.VERIFIED &&
                 to?.verification == Verification.VERIFIED) {
                 adjacency.getOrPut(edge.from) { mutableListOf() }.add(edge.to to edge.cost)
-                adjacency.getOrPut(edge.to) { mutableListOf() }.add(edge.from to edge.cost)
+                if (edge.bidirectional) {
+                    adjacency.getOrPut(edge.to) { mutableListOf() }.add(edge.from to edge.cost)
+                }
             }
         }
 

@@ -10,7 +10,9 @@ data class MapPoint(
     val x: Double,
     val y: Double,
     val verification: Verification,
-    val note: String = ""
+    val note: String = "",
+    /** 楼层标识；未校准时保持 UNKNOWN。 */
+    val floor: String = "UNKNOWN"
 ) {
     init {
         require(x in 0.0..1.0 && y in 0.0..1.0) { "Map coordinates must be normalized to [0, 1]" }
@@ -21,7 +23,12 @@ data class MapConnection(
     val from: String,
     val to: String,
     val cost: Double,
-    val verification: Verification = Verification.UNKNOWN
+    val verification: Verification = Verification.UNKNOWN,
+    /** false 表示只能 from → to 通行。 */
+    val bidirectional: Boolean = true,
+    /** 需要钥匙、门禁或任务条件时，默认路线不擅自穿越。 */
+    val requiresAccess: Boolean = false,
+    val accessCondition: String = ""
 ) {
     init { require(cost.isFinite() && cost > 0.0) { "Connection cost must be finite and positive" } }
 }
