@@ -31,7 +31,7 @@ class MarkerStabilityTrackerTest {
         tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18))
         tracker.update(PlayerMarkerCandidate(0.501, 0.5, 45.0, 60, 18))
         tracker.update(PlayerMarkerCandidate(0.502, 0.5, 45.0, 60, 18))
-        assertNotNull(tracker.update(null))
+        assertEquals(null, tracker.update(null))
         assertEquals(null, tracker.update(null))
     }
 
@@ -42,4 +42,20 @@ class MarkerStabilityTrackerTest {
         val result = tracker.update(PlayerMarkerCandidate(0.520, 0.5, 90.0, 80, 20))
         assertEquals(null, result)
     }
+    @Test fun invalidMarkerDataClearsTheTrack() {
+        val tracker = MarkerStabilityTracker(5)
+        tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18))
+        tracker.update(PlayerMarkerCandidate(0.501, 0.5, 45.0, 60, 18))
+        tracker.update(PlayerMarkerCandidate(0.502, 0.5, 45.0, 60, 18))
+        assertEquals(null, tracker.update(PlayerMarkerCandidate(Double.NaN, 0.5, 45.0, 60, 18)))
+        assertEquals(null, tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18)))
+        assertEquals(null, tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18)))
+        assertNotNull(tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18)))
+    }
+
+    @Test fun markerOutsideNormalizedFrameIsRejected() {
+        val tracker = MarkerStabilityTracker(5)
+        assertEquals(null, tracker.update(PlayerMarkerCandidate(1.2, 0.5, 45.0, 60, 18)))
+    }
+
 }
