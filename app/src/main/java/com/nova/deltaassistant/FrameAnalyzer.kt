@@ -92,11 +92,13 @@ class FrameAnalyzer {
         } catch (error: Exception) {
             ownedBitmap?.let { if (!it.isRecycled) it.recycle() }
             processing.set(false)
+            closeRecognizerIfIdle()
             ScreenFrameState.analysisStatus =
                 "本帧分析已安全中止：${error.javaClass.simpleName}"
         } catch (error: OutOfMemoryError) {
             ownedBitmap?.let { if (!it.isRecycled) it.recycle() }
             processing.set(false)
+            closeRecognizerIfIdle()
             ScreenFrameState.analysisStatus = "内存不足，已跳过本帧分析"
         }
     }
