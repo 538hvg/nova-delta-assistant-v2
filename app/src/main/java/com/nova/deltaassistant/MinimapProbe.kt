@@ -9,6 +9,16 @@ import kotlin.math.sin
  * Conservative visual probe for a circular minimap-like HUD element.
  * It reports a candidate crop only; it never claims player coordinates.
  */
+data class MinimapPixelRect(
+    val left: Int,
+    val top: Int,
+    val right: Int,
+    val bottom: Int
+) {
+    val width: Int get() = right - left
+    val height: Int get() = bottom - top
+}
+
 data class MinimapCropProfile(
     val left: Double,
     val top: Double,
@@ -18,6 +28,18 @@ data class MinimapCropProfile(
         require(left.isFinite() && top.isFinite() && size.isFinite())
         require(size in 0.15..0.45)
         require(left >= 0.0 && top >= 0.0 && left + size <= 1.0 && top + size <= 1.0)
+    }
+
+    /** Converts the normalized square profile to bounded pixels on any screen aspect ratio. */
+    fun toPixelRect(bitmapWidth: Int, bitmapHeight: Int): MinimapPixelRect {
+        require(bitmapWidth > 0 && bitmapHeight > 0)
+        val side = (size * minOf(bitmapWidth, bitmapHeight)).toInt().coerceAtLeast(1)
+        val x = (left * bitmapWidth).toInt()
+        val y = (top * bitmapHeight).toInt()
+        require(x >= 0 && y >= 0 && x + side <= bitmapWidth && y + side <= bitmapHeight) {
+            "Calibrated minimap crop exceeds the captured frame"
+        }
+        return MinimapPixelRect(x, y, x + side, y + side)
     }
 }
 
@@ -40,10 +62,9 @@ object MinimapProbe {
     ): MinimapCandidate? {
         if (bitmap.width < 240 || bitmap.height < 240) return null
         customCrop?.let { crop ->
-            val left = (crop.left * bitmap.width).toInt()
-            val top = (crop.top * bitmap.height).toInt()
-            val sizePx = (crop.size * minOf(bitmap.width, bitmap.height)).toInt()
-            return score(bitmap, "手动校准", left, top, sizePx, sizePx)
+            val rect = runCatching { crop.toPixelRect(bitmap.width, bitmap.height) }.getOrNull()
+                ?: return null
+            return score(bitmap, "手动校准", rect.left, rect.top, rect.width, rect.height)
                 ?.takeIf { it.confidence >= 18 }
         }
         val size = 0.34
