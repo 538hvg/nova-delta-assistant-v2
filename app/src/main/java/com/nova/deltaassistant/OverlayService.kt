@@ -299,13 +299,18 @@ class OverlayService : Service() {
         startActivity(intent)
     }
 
+    private fun activeMapName(): String =
+        ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: ScreenFrameState.recognizedMapName
+            ?: ScreenFrameState.selectedMapName
+
     private fun advanceTarget() {
-        if (NavigationPlanStore.load(this) != null) {
+        val currentMap = activeMapName()
+        val plan = NavigationPlanStore.load(this)?.takeIf { it.mapName == currentMap }
+        if (plan != null) {
             NavigationPlanStore.advance(this)
         } else {
             val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-            val currentMap = ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
-                ?: ScreenFrameState.recognizedMapName ?: ScreenFrameState.selectedMapName
             if (prefs.getString("target_map", null) != currentMap) return
             val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
             val current = prefs.getInt("target_index", 0)
@@ -315,11 +320,12 @@ class OverlayService : Service() {
     }
 
     private fun previousTarget() {
-        if (NavigationPlanStore.load(this) != null) {
+        val currentMap = activeMapName()
+        val plan = NavigationPlanStore.load(this)?.takeIf { it.mapName == currentMap }
+        if (plan != null) {
             NavigationPlanStore.previous(this)
         } else {
             val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-            val currentMap = ScreenFrameState.recognizedMapName ?: ScreenFrameState.selectedMapName
             if (prefs.getString("target_map", null) != currentMap) return
             val current = prefs.getInt("target_index", 0)
             prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
