@@ -79,6 +79,7 @@ class ScreenCaptureService : Service() {
         }
 
         ScreenFrameState.reset()
+        ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
         ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
@@ -171,6 +172,9 @@ object ScreenFrameState {
     @Volatile var analysisStatus: String = "等待屏幕授权"
     @Volatile var captureActive: Boolean = false
     @Volatile var sceneName: String = "场景未确认"
+    @Volatile var selectedMapName: String = "尚未选择地图"
+    @Volatile var detectedRegionSummary: String = "等待区域文字"
+    @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
     fun reset() {
         frameCount = 0
@@ -180,6 +184,7 @@ object ScreenFrameState {
         lastOcrText = ""
         recognizedMapName = null
         sceneName = "场景未确认"
+        detectedRegionSummary = "等待区域文字"
         analysisStatus = "屏幕采集启动中"
     }
 
@@ -195,6 +200,13 @@ object ScreenFrameState {
         lastOcrText = text.take(500)
         recognizedMapName = MapNameMatcher.detect(text)
         sceneName = ScreenSceneClassifier.detect(text)
+        val mapForRegions = mapCatalog.firstOrNull { it.name == (recognizedMapName ?: selectedMapName) }
+        val matchedRegions = MapRegionMatcher.detect(text, mapForRegions?.regions.orEmpty())
+        detectedRegionSummary = when (matchedRegions.size) {
+            0 -> "未检测到区域文字"
+            1 -> "区域文字候选：${matchedRegions.first()}"
+            else -> "多个区域候选：${matchedRegions.joinToString("、")}"
+        }
         analysisStatus = when {
             recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
             text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
