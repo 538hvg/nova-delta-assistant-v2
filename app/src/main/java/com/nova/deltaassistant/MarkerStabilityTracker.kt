@@ -6,20 +6,27 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /** Smooths short-lived visible marker candidates without turning them into confirmed player data. */
-class MarkerStabilityTracker(private val windowSize: Int = 5) {
+class MarkerStabilityTracker(
+    private val windowSize: Int = 5,
+    private val confirmationsRequired: Int = 3,
+    private val minimumConfidence: Int = 40
+) {
     private val samples = ArrayDeque<PlayerMarkerCandidate>()
     private var misses = 0
 
     init {
-        require(windowSize in 1..15)
+        require(windowSize in 3..15)
+        require(confirmationsRequired in 2..windowSize)
+        require(minimumConfidence in 1..100)
     }
 
     @Synchronized
     fun update(candidate: PlayerMarkerCandidate?): PlayerMarkerCandidate? {
-        if (candidate == null) {
+        if (candidate == null || candidate.confidence < minimumConfidence) {
+            // Never keep showing an old heading after the marker disappears.
             misses++
-            if (misses >= 2) samples.clear()
-            return snapshot()
+            samples.clear()
+            return null
         }
         misses = 0
         val previous = samples.lastOrNull()
@@ -38,7 +45,7 @@ class MarkerStabilityTracker(private val windowSize: Int = 5) {
     }
 
     private fun snapshot(): PlayerMarkerCandidate? {
-        if (samples.isEmpty()) return null
+        if (samples.size < confirmationsRequired) return null
         val count = samples.size.toDouble()
         val sinSum = samples.sumOf { sin(Math.toRadians(it.headingDegrees)) }
         val cosSum = samples.sumOf { cos(Math.toRadians(it.headingDegrees)) }
