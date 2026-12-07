@@ -1,26 +1,23 @@
-# Screen capture and recognition pipeline
+# Screen capture and first-stage OCR
 
-## Current stage: capture foundation
+## Data flow
 
-1. The user taps 开启屏幕识别.
-2. Android displays its own MediaProjection consent dialog.
-3. Only after explicit approval does NOVA start a foreground service.
-4. The service creates one virtual display and receives screen frames through ImageReader.
-5. The current implementation records frame dimensions and capture count, then closes each frame promptly.
+1. The user explicitly approves Android MediaProjection.
+2. `ScreenCaptureService` runs as a media-projection foreground service.
+3. Frames arrive through an `ImageReader`.
+4. The app converts selected RGBA frames to a downscaled bitmap.
+5. ML Kit Chinese text recognition runs locally, with a throttle of approximately 1.2 seconds and one OCR task at a time.
+6. Recognized text is stored in process memory and shown in the floating panel.
 
-## Not yet implemented
+## Current scope
 
-- Cropping and detecting the in-game minimap.
-- Map/floor classification.
-- Spawn-point recognition.
-- Matching the recognized spawn to verified map coordinates.
-- Live route recalculation and guidance.
+The current OCR stage can surface visible text and match a map name if the name appears in the game UI. The app filters its own overlay label before map-name matching to reduce false positives.
 
-These are separate milestones. Capture permission alone does not mean the app can already recognize the game map. Recognition requires current-version reference map images and a verified training/template set.
+This is **not** yet a game-specific visual classifier. It does not recognize the minimap, player arrow, random spawn point, high-value loot icons, keycard icons, or route geometry. OCR text matching alone must never be treated as proof of a spawn location.
 
-## Android behavior
+## Privacy and lifecycle
 
-- Capture can be stopped by the user from NOVA.
-- Android's MediaProjection consent is required for each new capture session.
-- A persistent foreground notification indicates screen capture is active.
-- No screen frames are uploaded to a server by this implementation.
+- Frames are processed on-device.
+- No frame upload or remote inference is implemented.
+- The user can stop capture from the app or Android's system capture controls.
+- MediaProjection is released with the service.
