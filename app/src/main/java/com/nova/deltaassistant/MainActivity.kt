@@ -6,13 +6,17 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 
 class MainActivity : Activity() {
     private val overlayRequest = 4102
+    private var selectedMap: DeltaMap? = null
+    private lateinit var selectionStatus: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,22 +26,65 @@ class MainActivity : Activity() {
     private fun render() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(28, 36, 28, 24)
-            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(20), dp(28), dp(20), dp(20))
         }
         root.addView(TextView(this).apply {
             text = "NOVA  /  DELTA ASSISTANT"
             textSize = 22f
         })
         root.addView(TextView(this).apply {
-            text = "\nV2 导航助手\n\n• 悬浮导航面板\n• 本地地图数据引擎\n• 出生点与资源点路线规划\n\n当前地图数据正在整理，未核实的位置不会显示为真实点位。"
+            text = "V2 烽火地带导航助手"
             textSize = 16f
+            setPadding(0, dp(8), 0, dp(12))
         })
+        selectionStatus = TextView(this).apply {
+            text = "请选择本局地图"
+            textSize = 14f
+            setPadding(0, 0, 0, dp(10))
+        }
+        root.addView(selectionStatus)
+
+        val maps = runCatching { MapCatalogRepository(this).load() }.getOrElse {
+            Toast.makeText(this, "地图目录读取失败：${it.message}", Toast.LENGTH_LONG).show()
+            emptyList()
+        }
+        val scroll = ScrollView(this)
+        val mapList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        maps.forEach { map ->
+            val item = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+            }
+            item.addView(TextView(this).apply {
+                text = map.name
+                textSize = 17f
+            })
+            item.addView(TextView(this).apply {
+                text = "模式：${map.variants.joinToString(" / ")}\n已录入点位：${map.points.size}  |  状态：${if (map.points.isEmpty()) "点位待校验" else map.dataStatus}"
+                textSize = 12f
+            })
+            item.addView(Button(this).apply {
+                text = "选择此地图"
+                setOnClickListener {
+                    selectedMap = map
+                    selectionStatus.text = "当前地图：${map.name}（${map.points.size} 个点位已录入）"
+                    Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
+                }
+            })
+            mapList.addView(item)
+            val divider = android.view.View(this).apply { setBackgroundColor(0x22000000) }
+            mapList.addView(divider, ViewGroup.LayoutParams(-1, dp(1)))
+        }
+        scroll.addView(mapList)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
         root.addView(Button(this).apply {
-            text = "开启悬浮窗"
+            text = "开启悬浮导航"
             setOnClickListener {
                 if (Settings.canDrawOverlays(this@MainActivity)) {
-                    startService(Intent(this@MainActivity, OverlayService::class.java))
+                    val intent = Intent(this@MainActivity, OverlayService::class.java)
+                    intent.putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
+                    startService(intent)
                     Toast.makeText(this@MainActivity, "NOVA 悬浮窗已启动", Toast.LENGTH_SHORT).show()
                 } else {
                     startActivityForResult(
@@ -53,6 +100,8 @@ class MainActivity : Activity() {
         })
         setContentView(root)
     }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     @Deprecated("Deprecated by Android; retained for compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
