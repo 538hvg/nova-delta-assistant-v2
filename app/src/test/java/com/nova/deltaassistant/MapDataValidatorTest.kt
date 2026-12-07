@@ -160,8 +160,7 @@ class MapDataValidatorTest {
             MapDataValidator.validate(
                 listOf(map(
                     listOf(point("A"), point("B")),
-                    listOf(MapConnection(
-                        "A", "B", 1.0, Verification.VERIFIED,
+                    listOf(edge("A", "B", 1.0).copy(
                         requiresAccess = true, accessCondition = " "
                     ))
                 )),
