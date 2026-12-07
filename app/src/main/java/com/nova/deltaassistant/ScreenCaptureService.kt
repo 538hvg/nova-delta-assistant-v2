@@ -121,7 +121,17 @@ class ScreenCaptureService : Service() {
         val captureHeight = captureSize.height
 
         ScreenFrameState.reset()
-        ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
+        val minimapPrefs = getSharedPreferences("nova_settings", MODE_PRIVATE)
+        ScreenFrameState.minimapPreferredRegion = minimapPrefs.getString("minimap_region", "自动") ?: "自动"
+        ScreenFrameState.minimapCropProfile = if (minimapPrefs.getBoolean("minimap_custom_enabled", false)) {
+            runCatching {
+                MinimapCropProfile(
+                    left = minimapPrefs.getInt("minimap_custom_left", 2) / 100.0,
+                    top = minimapPrefs.getInt("minimap_custom_top", 2) / 100.0,
+                    size = minimapPrefs.getInt("minimap_custom_size", 32) / 100.0
+                )
+            }.getOrNull()
+        } else null
         ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
         ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
@@ -223,6 +233,7 @@ object ScreenFrameState {
     @Volatile var spawnRegionSummary: String = "等待部署界面区域线索"
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
+    @Volatile var minimapCropProfile: MinimapCropProfile? = null
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
