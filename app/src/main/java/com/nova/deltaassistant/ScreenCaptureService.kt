@@ -1,0 +1,157 @@
+package com.nova.deltaassistant
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.hardware.display.DisplayManager
+import android.hardware.display.VirtualDisplay
+import android.media.ImageReader
+import android.media.projection.MediaProjection
+import android.media.projection.MediaProjectionManager
+import android.os.Build
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.IBinder
+import android.util.DisplayMetrics
+import android.view.WindowManager
+
+class ScreenCaptureService : Service() {
+    companion object {
+        const val EXTRA_RESULT_CODE = "capture_result_code"
+        const val EXTRA_RESULT_DATA = "capture_result_data"
+        private const val CHANNEL_ID = "nova_screen_capture"
+        private const val NOTIFICATION_ID = 4104
+    }
+
+    private var projection: MediaProjection? = null
+    private var virtualDisplay: VirtualDisplay? = null
+    private var imageReader: ImageReader? = null
+    private var worker: HandlerThread? = null
+    private var workerHandler: Handler? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (projection != null) return START_NOT_STICKY
+        val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
+        @Suppress("DEPRECATION")
+        val resultData = intent?.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
+        if (resultCode != RESULT_OK || resultData == null) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
+        createNotificationChannel()
+        val notification = Notification.Builder(this, CHANNEL_ID)
+            .setContentTitle("NOVA 屏幕识别")
+            .setContentText("屏幕采集中；识别结果尚未启用")
+            .setSmallIcon(android.R.drawable.ic_menu_view)
+            .setOngoing(true)
+            .build()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+
+        return try {
+            val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+            projection = manager.getMediaProjection(resultCode, resultData)
+            startCapture()
+            START_NOT_STICKY
+        } catch (_: Exception) {
+            stopSelf()
+            START_NOT_STICKY
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun startCapture() {
+        val metrics = DisplayMetrics()
+        (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(metrics)
+        if (metrics.widthPixels <= 0 || metrics.heightPixels <= 0) {
+            stopSelf()
+            return
+        }
+
+        worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
+        workerHandler = Handler(worker!!.looper)
+        val reader = ImageReader.newInstance(metrics.widthPixels, metrics.heightPixels, android.graphics.PixelFormat.RGBA_8888, 2)
+        imageReader = reader
+        reader.setOnImageAvailableListener({ source ->
+            val image = source.acquireLatestImage() ?: return@setOnImageAvailableListener
+            ScreenFrameState.record(image.width, image.height)
+            image.close()
+        }, workerHandler)
+
+        projection?.registerCallback(object : MediaProjection.Callback() {
+            override fun onStop() {
+                releaseCapture()
+                stopSelf()
+            }
+        }, workerHandler)
+
+        virtualDisplay = projection?.createVirtualDisplay(
+            "NOVA-screen-capture",
+            metrics.widthPixels,
+            metrics.heightPixels,
+            metrics.densityDpi,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+            reader.surface,
+            null,
+            workerHandler
+        )
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "NOVA 屏幕采集",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
+        }
+    }
+
+    private fun releaseCapture() {
+        virtualDisplay?.release()
+        virtualDisplay = null
+        imageReader?.setOnImageAvailableListener(null, null)
+        imageReader?.close()
+        imageReader = null
+        projection?.stop()
+        projection = null
+        worker?.quitSafely()
+        worker = null
+        workerHandler = null
+    }
+
+    override fun onDestroy() {
+        releaseCapture()
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+}
+
+object ScreenFrameState {
+    @Volatile var frameCount: Long = 0
+        private set
+    @Volatile var lastWidth: Int = 0
+        private set
+    @Volatile var lastHeight: Int = 0
+        private set
+    @Volatile var lastFrameAt: Long = 0
+        private set
+
+    fun record(width: Int, height: Int) {
+        lastWidth = width
+        lastHeight = height
+        frameCount += 1
+        lastFrameAt = System.currentTimeMillis()
+    }
+}
