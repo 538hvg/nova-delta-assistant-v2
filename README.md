@@ -8,29 +8,35 @@ Android companion app for Delta Force Operations navigation.
 - Draggable floating panel with collapse, expand, close, and live capture/OCR status.
 - User-authorized Android MediaProjection capture.
 - On-device Chinese ML Kit OCR, throttled to approximately one frame analysis per 1.2 seconds.
-- OCR text evidence can identify a map name when that name appears in the visible game UI. The app filters its own overlay label to reduce self-identification.
-- Region and extraction-condition text references for all six maps, with a source URL stored in the catalog.
-- Local JSON map catalog, typed point models, and verification metadata.
+- OCR text evidence can identify a map name when the name appears in visible game UI.
+- Conservative OCR scene labels: deployment, in-match, extraction, or unconfirmed.
+- Region-name text candidates are shown only when the OCR actually contains those names; multiple matches remain candidates and are not treated as a confirmed player position.
+- Region and extraction-condition text references for all six maps.
+- Embedded community interactive map viewer, plus shortcuts to the official map tool.
 - Dijkstra route planner that refuses unverified points and unverified connections.
 - GitHub Actions build, unit tests, and debug APK artifact.
 
-## Current limitations — do not treat this as a finished navigation product yet
+## Current limitations — this is not yet the finished automatic navigation product
 
-- OCR is a first-stage screen-text recognizer, not a trained game HUD/map classifier.
+- OCR is a first-stage screen-text recognizer, not a trained game HUD/minimap classifier.
 - Random spawn-point recognition, minimap localization, high-value loot/red-item recognition, keycard recognition, and live turn-by-turn guidance are not complete.
-- The current map catalog has region and extraction-condition references, but **no verified map coordinates, map images, spawn points, loot points, or route edges have been imported yet**.
-- Extraction references are text-only; the actual exit availability and conditions must be checked in the current match.
-- The reference page's region/extraction descriptions are not a substitute for exact map coordinates. The app intentionally refuses to invent coordinates.
+- The local map catalog has region and extraction-condition references, but **no verified map coordinates, map images, spawn points, loot points, keycard points, or route edges have been imported yet**.
+- Region OCR results are candidates only. They do not prove the player's exact position.
+- Extraction references are text-only; actual exit availability and conditions must be checked in the current match.
+- The embedded community map viewer is an online reference, not a locally cached coordinate database.
 
 ## Data provenance
 
-The catalog's region and extraction text references were transcribed from:
+Region and extraction text references were transcribed from:
 https://cn.nbtesportsclub.online/games/Delta/maps
 
-That page states that its map base images, floor plans, icons, and points come from the official Delta Force map tool. The current app does not redistribute those map images or claim that text-only references are exact coordinate data.
+Community interactive map reference:
+https://dfloadout.gg/zh/ban-do
 
-Official map tool entry:
+Official map tool:
 https://df.qq.com/cp/a20240729directory/
+
+The app does not redistribute third-party map images or claim that text-only references are exact coordinates.
 
 ## Safety and accuracy
 
