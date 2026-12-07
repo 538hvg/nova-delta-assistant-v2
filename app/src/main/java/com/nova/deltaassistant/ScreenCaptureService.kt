@@ -234,6 +234,9 @@ object ScreenFrameState {
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
     @Volatile var minimapCropProfile: MinimapCropProfile? = null
+    @Volatile var compassSummary: String = "尚未识别到罗盘角度"
+    @Volatile var compassHeadingDegrees: Int? = null
+        private set
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
@@ -275,6 +278,8 @@ object ScreenFrameState {
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
+        compassSummary = "尚未识别到罗盘角度"
+        compassHeadingDegrees = null
         sampleSaveStatus = "尚未保存识别样本"
         clearNavigationHint()
         analysisStatus = "屏幕采集启动中"
@@ -303,6 +308,7 @@ object ScreenFrameState {
             "小地图区域设置：$minimapPreferredRegion",
             "小地图精确裁剪：${minimapCropProfile?.let { "左 ${it.left} / 上 ${it.top} / 边长 ${it.size}" } ?: "自动检测"}",
             "小地图候选：$minimapCandidateSummary",
+            "罗盘证据：$compassSummary",
             "玩家标记候选：$playerMarkerSummary",
             "导航箭头：${navigationBearingDegrees?.let { "${it.toInt()}° / $navigationConfidence%" } ?: "等待校准"}",
             "样本保存：$sampleSaveStatus",
@@ -313,6 +319,13 @@ object ScreenFrameState {
             "OCR 文字：",
             lastOcrText.ifBlank { "（无）" }
         ).joinToString("\n")
+    }
+
+    fun recordCompass(reading: CompassHudReading?) {
+        compassHeadingDegrees = reading?.headingDegrees
+        compassSummary = reading?.let {
+            "顶部 HUD 角度 ${it.headingDegrees}°（OCR 置信度 ${it.confidence}，文字 ${it.sourceText}；尚未用于导航）"
+        } ?: "顶部 HUD 未发现明确的度数标记"
     }
 
     fun recordMinimapCandidate(candidate: MinimapCandidate?) {
