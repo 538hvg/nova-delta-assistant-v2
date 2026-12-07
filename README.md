@@ -41,7 +41,7 @@ Community interactive map reference:
 https://dfloadout.gg/zh/ban-do
 
 Official map tool:
-https://df.qq.com/cp/a20240729directory/
+https://www.playdeltaforce.com/events/mapswiki/ja/index.html
 
 The app does not redistribute third-party map images or claim that text-only references are exact coordinates.
 
