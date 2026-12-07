@@ -58,13 +58,9 @@ class OverlayService : Service() {
         val targetStatus = when {
             targetRows.isEmpty() -> "未设置"
             targetIndex >= targetRows.size -> "全部完成（${targetRows.size} 项）"
-            else -> {
-                val parts = targetRows[targetIndex].split('|', limit = 5)
-                val title = parts.take(3).joinToString(" · ")
-                val access = if (parts.getOrNull(3) == "1") " · 需钥匙/门禁" else ""
-                val detail = parts.getOrNull(4).orEmpty().take(150)
-                "${targetIndex + 1}/${targetRows.size} · $title$access\n提示：$detail"
-            }
+            else -> OverlayTargetFormatter.format(
+                targetRows[targetIndex], targetIndex + 1, targetRows.size
+            )
         }
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val frame = if (ScreenFrameState.frameCount > 0) {

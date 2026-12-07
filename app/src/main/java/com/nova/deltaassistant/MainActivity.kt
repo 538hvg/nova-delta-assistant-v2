@@ -205,7 +205,7 @@ class MainActivity : Activity() {
                             .setMessage(summary + "\n\n注意：这是按资料列出的检查清单，不代表已计算实际道路顺序；精准地图坐标和可通行路网仍需校准。")
                             .setPositiveButton("保存到悬浮窗") { _, _ ->
                                 val targetPayload = selected.joinToString("\n") {
-                                    "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.details}"
+                                    "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.positionType.name}|${it.details}|${it.evidence.name}"
                                 }
                                 getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
                                     .putString("target_list", targetPayload)
