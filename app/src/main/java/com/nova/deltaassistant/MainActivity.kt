@@ -134,7 +134,7 @@ class MainActivity : Activity() {
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
         root.addView(Button(this).apply {
-            text = "航天基地特产大红点位手册"
+            text = "全地图特产大红点位手册"
             setOnClickListener { showSpaceCitySpecialtyGuide() }
         })
         root.addView(Button(this).apply {
@@ -154,19 +154,39 @@ class MainActivity : Activity() {
 
 
     private fun showSpaceCitySpecialtyGuide() {
-        val sections = SpaceCitySpecialtyGuide.sections
-        val labels = sections.map { it.title }.toTypedArray()
+        val maps = AllMapSpecialtyGuide.mapNames
         AlertDialog.Builder(this)
-            .setTitle("航天基地 · 地图特产大红")
-            .setItems(labels) { _, which ->
-                val section = sections[which]
+            .setTitle("烽火地带 · 全地图特产大红")
+            .setItems(maps.toTypedArray()) { _, mapIndex ->
+                val mapName = maps[mapIndex]
+                val entries = AllMapSpecialtyGuide.entriesForMap(mapName)
+                if (entries.isEmpty()) {
+                    Toast.makeText(this, "$mapName 暂无已整理条目，后续继续补充", Toast.LENGTH_LONG).show()
+                    return@setItems
+                }
+                val labels = entries.map { "${it.itemName}｜${it.area}" }.toTypedArray()
                 AlertDialog.Builder(this)
-                    .setTitle(section.title)
-                    .setMessage(
-                        section.details + "\n\n刷新说明：这些是社区整理的概率检查位置，不代表每局必刷；你只需按路线经过检查，是否刷出由你在游戏里确认。\n\n" +
-                            "数据状态：区域/房间级参考，尚未完成地图像素坐标校准，不能冒充精确地图导航点。\n\n来源：${section.source}"
-                    )
-                    .setPositiveButton("返回点位列表", null)
+                    .setTitle("$mapName · 特产大红")
+                    .setItems(labels) { _, entryIndex ->
+                        val entry = entries[entryIndex]
+                        val evidenceLabel = when (entry.evidence) {
+                            GuideEvidence.MULTI_SOURCE -> "资料等级：多来源交叉参考"
+                            GuideEvidence.SINGLE_SOURCE -> "资料等级：单来源攻略线索"
+                            GuideEvidence.CONTAINER_ROUTE -> "资料等级：容器获取路线，不是露天固定点"
+                            GuideEvidence.NEEDS_VERIFICATION -> "资料等级：待核对，暂不作为固定导航点"
+                        }
+                        AlertDialog.Builder(this)
+                            .setTitle("${entry.itemName}｜${entry.area}")
+                            .setMessage(
+                                entry.details + "\\n\\n" + evidenceLabel +
+                                    "\\n\\n说明：刷新概率和本局是否出现由游戏对局决定；NOVA 只负责提示你经过检查，不判断是否刷出。" +
+                                    "\\n\\n当前定位精度：区域/房间级文字资料，尚未全部完成地图坐标校准；不会用猜测坐标生成导航。" +
+                                    "\\n\\n资料来源：${entry.source}"
+                            )
+                            .setPositiveButton("返回点位列表", null)
+                            .show()
+                    }
+                    .setNegativeButton("返回地图列表", null)
                     .show()
             }
             .setNegativeButton("关闭", null)
