@@ -41,6 +41,21 @@ class MinimapCropProfileTest {
     }
 
     @Test
+    fun minimumAllowedCropIsLargeEnoughForWidePhoneAnalysisFrame() {
+        val rect = MinimapCropProfile(left = 0.02, top = 0.02, size = 0.28)
+            .toPixelRect(960, 435)
+        assertEquals(121, rect.width)
+        assertEquals(121, rect.height)
+    }
+
+    @Test
+    fun rejectsCropBelowDetectorMinimum() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MinimapCropProfile(left = 0.02, top = 0.02, size = 0.22)
+        }
+    }
+
+    @Test
     fun rejectsInvalidCaptureDimensions() {
         assertThrows(IllegalArgumentException::class.java) {
             MinimapCropProfile(0.1, 0.1, 0.3).toPixelRect(0, 1080)
