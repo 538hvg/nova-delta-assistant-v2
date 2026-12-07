@@ -24,6 +24,7 @@ class ScreenCaptureService : Service() {
         const val EXTRA_RESULT_CODE = "capture_result_code"
         const val EXTRA_RESULT_DATA = "capture_result_data"
         const val ACTION_SAVE_SAMPLE = "com.nova.deltaassistant.action.SAVE_SAMPLE"
+        const val ACTION_SHARE_SAMPLE = "com.nova.deltaassistant.action.SHARE_SAMPLE"
         private const val CHANNEL_ID = "nova_screen_capture"
         private const val NOTIFICATION_ID = 4104
     }
@@ -39,6 +40,25 @@ class ScreenCaptureService : Service() {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
             ScreenFrameState.sampleSaveStatus = frameAnalyzer?.saveLatestSample(this)
                 ?: "保存失败：屏幕识别尚未启动"
+            return START_NOT_STICKY
+        }
+        if (intent?.action == ACTION_SHARE_SAMPLE) {
+            val uri = frameAnalyzer?.lastSavedSampleUri
+            if (uri.isNullOrBlank()) {
+                ScreenFrameState.sampleSaveStatus = "暂时无法一键分享：请先保存样本；旧版 Android 请从应用专属目录手动取出"
+            } else {
+                try {
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "image/jpeg"
+                        putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri))
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    startActivity(Intent.createChooser(send, "分享 NOVA 游戏画面样本").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    ScreenFrameState.sampleSaveStatus = "已打开系统分享面板"
+                } catch (error: Exception) {
+                    ScreenFrameState.sampleSaveStatus = "分享失败：${error.message ?: error.javaClass.simpleName}"
+                }
+            }
             return START_NOT_STICKY
         }
         if (projection != null) return START_NOT_STICKY
