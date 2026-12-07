@@ -43,9 +43,11 @@ object MapCoordinateCalibrator {
      */
     fun fit(
         anchors: List<CalibrationAnchor>,
-        maxRmsError: Double = 0.015
+        maxRmsError: Double = 0.015,
+        maxAnchorError: Double = maxRmsError * 2.5
     ): MapCoordinateTransform? {
-        if (anchors.size < 3 || !maxRmsError.isFinite() || maxRmsError <= 0.0) return null
+        if (anchors.size < 3 || !maxRmsError.isFinite() || maxRmsError <= 0.0 ||
+            !maxAnchorError.isFinite() || maxAnchorError <= 0.0) return null
         if (anchors.any {
                 !it.sourceX.isFinite() || !it.sourceY.isFinite() ||
                     !it.mapX.isFinite() || !it.mapY.isFinite() ||
@@ -71,17 +73,20 @@ object MapCoordinateCalibrator {
             xCoefficients[2] * yCoefficients[1]
         if (!determinant.isFinite() || kotlin.math.abs(determinant) < 1e-6) return null
 
-        val squaredError = anchors.sumOf { anchor ->
+        val residuals = anchors.map { anchor ->
             val predictedX = xCoefficients[0] + xCoefficients[1] * anchor.sourceX +
                 xCoefficients[2] * anchor.sourceY
             val predictedY = yCoefficients[0] + yCoefficients[1] * anchor.sourceX +
                 yCoefficients[2] * anchor.sourceY
             val dx = predictedX - anchor.mapX
             val dy = predictedY - anchor.mapY
-            dx * dx + dy * dy
+            kotlin.math.sqrt(dx * dx + dy * dy)
         }
-        val rms = kotlin.math.sqrt(squaredError / anchors.size)
-        if (!rms.isFinite() || rms > maxRmsError) return null
+        val rms = kotlin.math.sqrt(residuals.sumOf { it * it } / anchors.size)
+        // RMS alone can hide one badly misplaced landmark in a large anchor set.
+        // Reject any individual outlier before a transform can become a live pose.
+        if (!rms.isFinite() || rms > maxRmsError ||
+            residuals.any { !it.isFinite() || it > maxAnchorError }) return null
 
         return MapCoordinateTransform(xCoefficients, yCoefficients, rms, anchors.size)
     }
