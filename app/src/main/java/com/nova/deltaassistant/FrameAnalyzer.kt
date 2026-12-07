@@ -1,7 +1,7 @@
 package com.nova.deltaassistant
 
 import android.graphics.Bitmap
-import android.graphics.Rect\nimport android.graphics.Bitmap
+import android.graphics.Rect
 import android.media.Image
 import android.os.SystemClock
 import com.google.mlkit.vision.common.InputImage
@@ -36,7 +36,10 @@ class FrameAnalyzer {
             Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
         } else bitmap
 
-        val minimapCandidate = MinimapProbe.detect(scaled)\n        ScreenFrameState.recordMinimapCandidate(minimapCandidate)\n\n        recognizer.process(InputImage.fromBitmap(scaled, 0))
+        val minimapCandidate = MinimapProbe.detect(scaled)
+        ScreenFrameState.recordMinimapCandidate(minimapCandidate)
+
+        recognizer.process(InputImage.fromBitmap(scaled, 0))
             .addOnSuccessListener { result ->
                 val text = result.textBlocks.joinToString("\n") { it.text }
                     .replace(Regex("[\t ]+"), " ")
