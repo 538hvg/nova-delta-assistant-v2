@@ -66,18 +66,48 @@ class OverlayService : Service() {
             ?: "玩家方向未确认"
         val route = if (ScreenFrameState.recognizedMapName != null) "地图已识别；精确点位/路网尚未导入"
             else "等待确认地图；当前无可用自动路线"
+        val navStatus = ScreenFrameState.navigationBearingDegrees?.let { "箭头：${it.toInt()}°（校准置信度 ${ScreenFrameState.navigationConfidence}%）" }
+            ?: "箭头：等待玩家位置与朝向校准"
         val status = "NOVA · $map\n" +
             "$capture · ${ScreenFrameState.analysisStatus}\n" +
             "场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}%）\n" +
             "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\n" +
             "方向：$marker\n" +
             "画面：$ocr\n" +
-            "导航：$route\\n" + navStatus
+            "导航：$route\n" + navStatus
         if (status != lastRenderedStatus) {
             mapStatus?.text = status
             lastRenderedStatus = status
         }
-        navigationOverlay?.setNavigationHint(\n            ScreenFrameState.navigationBearingDegrees,\n            ScreenFrameState.navigationTargetLabel,\n            ScreenFrameState.navigationConfidence\n        )\n    }\n\n    private fun buildNavigationOverlay() {\n        val view = NavigationOverlayView(this)\n        val params = WindowManager.LayoutParams(\n            WindowManager.LayoutParams.MATCH_PARENT,\n            WindowManager.LayoutParams.MATCH_PARENT,\n            overlayWindowType(),\n            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or\n                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or\n                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or\n                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,\n            PixelFormat.TRANSLUCENT\n        ).apply { gravity = Gravity.TOP or Gravity.START }\n        runCatching {\n            windowManager?.addView(view, params)\n            navigationOverlay = view\n            navigationLayoutParams = params\n        }.onFailure {\n            ScreenFrameState.analysisStatus = "导航透明层创建失败：${it.javaClass.simpleName}"\n        }\n    }\n\n    private fun buildPanel() {
+        navigationOverlay?.setNavigationHint(
+            ScreenFrameState.navigationBearingDegrees,
+            ScreenFrameState.navigationTargetLabel,
+            ScreenFrameState.navigationConfidence
+        )
+    }
+
+    private fun buildNavigationOverlay() {
+        val view = NavigationOverlayView(this)
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            overlayWindowType(),
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT
+        ).apply { gravity = Gravity.TOP or Gravity.START }
+        runCatching {
+            windowManager?.addView(view, params)
+            navigationOverlay = view
+            navigationLayoutParams = params
+        }.onFailure {
+            ScreenFrameState.analysisStatus = "导航透明层创建失败：${it.javaClass.simpleName}"
+        }
+    }
+
+    private fun buildPanel() {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(25, 34, 48))
