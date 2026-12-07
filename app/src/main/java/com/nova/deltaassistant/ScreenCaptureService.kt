@@ -128,7 +128,7 @@ class ScreenCaptureService : Service() {
                 MinimapCropProfile(
                     left = minimapPrefs.getInt("minimap_custom_left", 2) / 100.0,
                     top = minimapPrefs.getInt("minimap_custom_top", 2) / 100.0,
-                    size = minimapPrefs.getInt("minimap_custom_size", 32) / 100.0
+                    size = minimapPrefs.getInt("minimap_custom_size", 32).coerceIn(28, 45) / 100.0
                 )
             }.getOrNull()
         } else null
