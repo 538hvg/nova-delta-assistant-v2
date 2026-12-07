@@ -38,13 +38,14 @@ class FrameAnalyzer {
 
         var ownedBitmap: Bitmap? = null
         try {
-            val decoded = imageToBitmap(image)
-            ownedBitmap = if (decoded.width > 960) {
+            ownedBitmap = imageToBitmap(image)
+            val decoded = ownedBitmap ?: throw IllegalStateException("画面转换失败")
+            if (decoded.width > 960) {
                 val height = (decoded.height * (960f / decoded.width)).toInt().coerceAtLeast(1)
-                Bitmap.createScaledBitmap(decoded, 960, height, true).also {
-                    if (it !== decoded && !decoded.isRecycled) decoded.recycle()
-                }
-            } else decoded
+                val scaled = Bitmap.createScaledBitmap(decoded, 960, height, true)
+                if (scaled !== decoded && !decoded.isRecycled) decoded.recycle()
+                ownedBitmap = scaled
+            }
 
             val frame = ownedBitmap ?: throw IllegalStateException("画面转换失败")
             synchronized(sampleLock) {
