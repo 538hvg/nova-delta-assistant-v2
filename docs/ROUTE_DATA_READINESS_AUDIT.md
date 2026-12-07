@@ -3,13 +3,13 @@
 ## Repository snapshot
 
 - Repository: 538hvg/nova-delta-assistant-v2
-- Audited default-branch commit: 563555e48467b480d590bccf05c6df2c133b202c
-- Latest Android Actions run at audit time: run 201, conclusion `success`
-- Debug artifact: `NOVA-Delta-Assistant-debug` (about 22.1 MiB; Actions artifact expires 2027-03-07)
+- Audited development-branch commit: a81221e2e132f023a88b0972b4c5a849438bc869
+- Latest Android Actions run at audit time: run 253, conclusion `success`
+- Debug artifact: `NOVA-Delta-Assistant-debug` (about 22.1 MiB; Actions artifact expires 2027-03-07; artifact ID 16053015917)
 
 ## Current data inventory
 
-The specialty guide contains 198 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
+The specialty guide contains 227 actual `MapSpecialtyEntry` records across the six Operations map families (the `MapSpecialtyEntry` data-class declaration is not a record). These records are human-readable leads, not calibrated navigation points.
 
 | Map | Specialty-guide records |
 |---|---:|
