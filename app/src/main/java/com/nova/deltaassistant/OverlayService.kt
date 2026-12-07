@@ -24,13 +24,13 @@ class OverlayService : Service() {
     private var body: LinearLayout? = null
     private var mapStatus: TextView? = null
     private var layoutParams: WindowManager.LayoutParams? = null
-    private var collapsed = false
+    private var collapsed = true
     private var selectedMapName = "尚未选择地图"
     private val uiHandler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
-            refreshStatus()
-            uiHandler.postDelayed(this, 1000L)
+            if (!collapsed) refreshStatus()
+            uiHandler.postDelayed(this, 2500L)
         }
     }
 
@@ -182,6 +182,7 @@ class OverlayService : Service() {
         })
         body = content
         container.addView(content)
+        content.visibility = View.GONE
         root = container
 
         val params = WindowManager.LayoutParams(
@@ -197,6 +198,7 @@ class OverlayService : Service() {
         }
         layoutParams = params
         windowManager?.addView(container, params)
+        refreshStatus()
     }
 
     private fun openCurrentMapRouteTool() {
