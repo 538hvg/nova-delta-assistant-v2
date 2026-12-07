@@ -52,6 +52,21 @@ class MultiStopRoutePlannerTest {
         assertEquals(listOf("S", "B", "A"), result.expandedPath.map { it.id })
     }
 
+    @Test fun totalCostUsesCheapestEligibleParallelEdgeRegardlessOfDeclarationOrder() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(
+                MapConnection("S", "A", 0.1, Verification.VERIFIED, requiresAccess = true),
+                MapConnection("S", "A", 2.0, Verification.VERIFIED, requiresAccess = false),
+                MapConnection("S", "A", 3.0, Verification.VERIFIED, requiresAccess = false)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(2.0, result.totalCost, 0.0001)
+    }
+
     @Test fun allowsRestrictedEdgesOnlyWhenExplicitlyEnabled() {
         val map = DeltaMap(
             "m", "M", null,
