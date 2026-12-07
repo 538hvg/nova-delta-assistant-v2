@@ -65,3 +65,13 @@ The game's official rules prohibit unauthorized software/plugins and software or
 - Official Delta Force code of conduct: https://deltaforce.garena.com/en/news/announcement/F27QZN
 - Official prohibited / not-recommended software notice: https://deltaforce.garena.com/en/news/all/RD6289
 - Official Delta Force site security notices: https://www.playdeltaforce.com/
+
+
+## Mobile performance guardrails
+
+- Screen analysis uses a bounded virtual-display surface: the longer edge is capped at 1280 px, with aspect ratio preserved and no upscaling on smaller displays. This reduces the pixel count entering ImageReader, bitmap conversion, HUD probing, and OCR on high-resolution phones.
+- The sizing policy is isolated in `CaptureSizing` and covered by portrait, landscape, no-upscale, and invalid-dimension unit tests.
+- The floating panel polls status every 2 seconds instead of every second and only assigns new TextView content when the rendered status actually changes, avoiding unnecessary text layout and redraw work.
+- Frame analysis remains throttled and single-flight; OCR runs asynchronously through ML Kit and frames are closed after processing.
+- These are code-level safeguards, not a claim of measured FPS or memory usage on every handset. Before release, benchmark cold start, overlay-on idle, and capture-on sessions on the target phone with Android Studio Profiler / Perfetto. Target smooth UI frames near 16 ms and avoid main-thread file I/O or CPU-heavy image processing.
+- Reference: Android Developers, [Improve performance](https://developer.android.com/topic/performance/improving-overview?hl=en), [Slow rendering](https://developer.android.google.cn/topic/performance/issues/render?hl=en), and [Startup analysis and optimization](https://developer.android.com/topic/performance/appstartup/analysis-optimization?authuser=6&hl=en).
