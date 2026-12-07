@@ -4,7 +4,6 @@ object MapDataValidator {
     fun validate(imported: List<DeltaMap>, base: List<DeltaMap>) {
         require(imported.isNotEmpty()) { "文件中没有地图数据" }
         val allowedMaps = base.associateBy { it.id }
-        val allowedMapIds = allowedMaps.keys
         require(imported.all { it.id.isNotBlank() && it.name.isNotBlank() }) {
             "地图 ID 和名称不能为空"
         }
@@ -34,7 +33,13 @@ object MapDataValidator {
                 require(edge.from in pointsById && edge.to in pointsById) {
                     "${map.name} 的路线引用了不存在的点位：${edge.from} → ${edge.to}"
                 }
-                require(edgeKeys.add(Triple(edge.from, edge.to, edge.bidirectional))) {
+                val edgeKey = if (edge.bidirectional) {
+                    val endpoints = listOf(edge.from, edge.to).sorted()
+                    Triple(endpoints[0], endpoints[1], true)
+                } else {
+                    Triple(edge.from, edge.to, false)
+                }
+                require(edgeKeys.add(edgeKey)) {
                     "${map.name} 存在重复路线：${edge.from} → ${edge.to}"
                 }
                 if (edge.verification == Verification.VERIFIED) {
