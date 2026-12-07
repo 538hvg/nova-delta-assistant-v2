@@ -19,10 +19,10 @@ class MarkerStabilityTrackerTest {
         val tracker = MarkerStabilityTracker(5)
         tracker.update(PlayerMarkerCandidate(0.2, 0.2, 20.0, 50, 12))
         tracker.update(PlayerMarkerCandidate(0.7, 0.7, 90.0, 90, 24))
-        val result = tracker.update(PlayerMarkerCandidate(0.701, 0.7, 90.0, 90, 24))
-        tracker.update(PlayerMarkerCandidate(0.702, 0.7, 90.0, 90, 24))
+        tracker.update(PlayerMarkerCandidate(0.701, 0.7, 90.0, 90, 24))
+        val result = tracker.update(PlayerMarkerCandidate(0.702, 0.7, 90.0, 90, 24))
         assertNotNull(result)
-        assertEquals(0.7, result!!.x, 0.0001)
+        assertEquals(0.701, result!!.x, 0.0001)
         assertEquals(90.0, result.headingDegrees, 0.0001)
     }
 
