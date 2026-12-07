@@ -23,8 +23,30 @@ data class MapSpecialtyEntry(
     val positionType: GuidePositionType = GuidePositionType.FIXED_SPOT,
     val coordinateStatus: GuideCoordinateStatus = GuideCoordinateStatus.TEXT_ONLY,
     val requiresAccess: Boolean = false,
-    val floor: String = "未注明"
-)
+    val floor: String = "未注明",
+    /** 仅在已对齐到明确底图版本时填写，均为 0..1 归一化坐标。 */
+    val normalizedX: Double? = null,
+    val normalizedY: Double? = null,
+    val coordinateMapVersion: String? = null
+) {
+    init {
+        require((normalizedX == null) == (normalizedY == null)) {
+            "地图坐标必须同时提供 X 与 Y"
+        }
+        require(normalizedX == null || normalizedX in 0.0..1.0) {
+            "normalizedX 必须位于 0..1"
+        }
+        require(normalizedY == null || normalizedY in 0.0..1.0) {
+            "normalizedY 必须位于 0..1"
+        }
+        require(coordinateStatus != GuideCoordinateStatus.MAP_CALIBRATED || normalizedX != null) {
+            "已校准点位必须具有成对坐标"
+        }
+        require(normalizedX == null || !coordinateMapVersion.isNullOrBlank()) {
+            "已填写坐标必须声明底图版本"
+        }
+    }
+}
 
 /**
  * Cross-map specialty high-value loot reference.

@@ -40,6 +40,32 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun calibratedCoordinatesRequirePairAndMapVersion() {
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            MapSpecialtyEntry(
+                "zero_dam", "零号大坝", "测试物资", "测试区域", "测试说明",
+                GuideEvidence.SINGLE_SOURCE, "https://example.com",
+                coordinateStatus = GuideCoordinateStatus.MAP_CALIBRATED
+            )
+        }
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            MapSpecialtyEntry(
+                "zero_dam", "零号大坝", "测试物资", "测试区域", "测试说明",
+                GuideEvidence.SINGLE_SOURCE, "https://example.com",
+                normalizedX = 0.4
+            )
+        }
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            MapSpecialtyEntry(
+                "zero_dam", "零号大坝", "测试物资", "测试区域", "测试说明",
+                GuideEvidence.SINGLE_SOURCE, "https://example.com",
+                coordinateStatus = GuideCoordinateStatus.MAP_CALIBRATED,
+                normalizedX = 0.4, normalizedY = 0.6
+            )
+        }
+    }
+
+    @Test
     fun everyEntryHasAnEvidenceLabelAndSource() {
         AllMapSpecialtyGuide.entries.forEach { entry ->
             assertTrue("Missing item name for ${entry.mapId}", entry.itemName.isNotBlank())
