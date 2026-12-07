@@ -93,9 +93,14 @@ class FrameAnalyzer {
                         .replace(Regex("[\\t ]+"), " ")
                         .trim()
                     val detectedMap = MapNameMatcher.detect(text)
+                    val selectedMap = ScreenFrameState.selectedMapName
+                        .takeIf { it != "尚未选择地图" }
                     val previousMap = ScreenFrameState.recognizedMapName
-                        ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
-                    val mapChanged = detectedMap != null && previousMap != null && detectedMap != previousMap
+                    // If the player selected this match's map in the app, OCR labels
+                    // cannot switch the active map or invalidate its live observations.
+                    // OCR-based transition detection is only a fallback when no map was selected.
+                    val mapChanged = selectedMap == null && detectedMap != null &&
+                        previousMap != null && detectedMap != previousMap
                     if (mapChanged) {
                         // A map transition invalidates every temporal observation derived
                         // from the previous minimap/HUD. Do not pair this frame's compass
