@@ -17,6 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class FrameAnalyzer {
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val processing = AtomicBoolean(false)
+    private val markerTracker = MarkerStabilityTracker()
     @Volatile private var lastStartedAt = 0L
 
     fun analyze(image: Image) {
@@ -38,7 +39,8 @@ class FrameAnalyzer {
 
         val minimapCandidate = MinimapProbe.detect(scaled)
         ScreenFrameState.recordMinimapCandidate(minimapCandidate)
-        val markerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
+        val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
+        val markerCandidate = markerTracker.update(rawMarkerCandidate)
         ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
 
         recognizer.process(InputImage.fromBitmap(scaled, 0))
@@ -73,6 +75,7 @@ class FrameAnalyzer {
     }
 
     fun close() {
+        markerTracker.reset()
         recognizer.close()
     }
 }
