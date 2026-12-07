@@ -16,15 +16,13 @@ class MapCatalogRepository(private val context: Context) {
                 val points = buildList {
                     if (pointsJson != null) for (j in 0 until pointsJson.length()) {
                         val p = pointsJson.getJSONObject(j)
-                        val type = enumValue<PointType>(p.optString("type"), PointType.LANDMARK)
-                        val verification = enumValue<Verification>(p.optString("verification"), Verification.UNKNOWN)
                         add(MapPoint(
                             id = p.getString("id"),
                             name = p.optString("name", p.getString("id")),
-                            type = type,
+                            type = enumValue(p.optString("type"), PointType.LANDMARK),
                             x = p.getDouble("x"),
                             y = p.getDouble("y"),
-                            verification = verification,
+                            verification = enumValue(p.optString("verification"), Verification.UNKNOWN),
                             note = p.optString("note")
                         ))
                     }
@@ -41,21 +39,23 @@ class MapCatalogRepository(private val context: Context) {
                         ))
                     }
                 }
-                val variantsJson = map.optJSONArray("variants")
-                val variants = buildList {
-                    if (variantsJson != null) for (j in 0 until variantsJson.length()) add(variantsJson.getString(j))
-                }
                 add(DeltaMap(
                     id = map.getString("id"),
                     name = map.getString("name"),
                     imageAsset = map.optString("image_asset").takeIf { it.isNotBlank() },
                     points = points,
                     connections = edges,
-                    variants = variants,
-                    dataStatus = map.optString("status", "POINTS_PENDING")
+                    variants = readStrings(map.optJSONArray("variants")),
+                    dataStatus = map.optString("status", "POINTS_PENDING"),
+                    regions = readStrings(map.optJSONArray("regions")),
+                    extractionReferences = readStrings(map.optJSONArray("extraction_references"))
                 ))
             }
         }
+    }
+
+    private fun readStrings(array: org.json.JSONArray?): List<String> = buildList {
+        if (array != null) for (i in 0 until array.length()) add(array.getString(i))
     }
 
     private inline fun <reified T : Enum<T>> enumValue(raw: String, fallback: T): T =
