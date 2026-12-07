@@ -95,9 +95,16 @@ class FrameAnalyzer {
                     val detectedMap = MapNameMatcher.detect(text)
                     val previousMap = ScreenFrameState.recognizedMapName
                         ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
-                    if (detectedMap != null && previousMap != null && detectedMap != previousMap) {
-                        // Never carry a learned HUD orientation offset across map changes.
+                    val mapChanged = detectedMap != null && previousMap != null && detectedMap != previousMap
+                    if (mapChanged) {
+                        // A map transition invalidates every temporal observation derived
+                        // from the previous minimap/HUD. Do not pair this frame's compass
+                        // with the previous map's stable marker.
+                        markerTracker.reset()
+                        headingTracker.reset()
                         headingCalibrationTracker.reset()
+                        ScreenFrameState.recordPlayerMarkerCandidate(null)
+                        ScreenFrameState.recordCompass(null, null)
                         ScreenFrameState.recordHeadingCalibration(null)
                     }
                     val compassTokens = blocks.mapNotNull { block ->
@@ -112,7 +119,7 @@ class FrameAnalyzer {
                     val stableCompass = headingTracker.update(rawCompass)
                     ScreenFrameState.recordCompass(rawCompass, stableCompass)
                     ScreenFrameState.recordHeadingCalibration(
-                        headingCalibrationTracker.update(stableMarker, stableCompass)
+                        headingCalibrationTracker.update(if (mapChanged) null else stableMarker, stableCompass)
                     )
                     ScreenFrameState.recordOcr(text)
                 }
