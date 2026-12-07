@@ -398,11 +398,12 @@ object ScreenFrameState {
         sceneEvidenceSummary = sceneEvidence.matchedSignals.joinToString("、").ifBlank { "暂无明确线索" }
         val activeMapName = detectedMap ?: previousSelection ?: selectedMapName.takeIf { it != "尚未选择地图" }
         val mapForRegions = mapCatalog.firstOrNull { it.name == activeMapName }
-        val matchedRegions = MapRegionMatcher.detect(text, mapForRegions?.regions.orEmpty())
-        detectedRegionSummary = when (matchedRegions.size) {
-            0 -> "未检测到区域文字"
-            1 -> "区域文字候选：${matchedRegions.first()}"
-            else -> "多个区域候选：${matchedRegions.joinToString("、")}"
+        val regionEvidence = MapRegionMatcher.detectEvidence(text, mapForRegions?.regions.orEmpty())
+        val matchedRegions = regionEvidence.map { it.region }
+        detectedRegionSummary = when (regionEvidence.size) {
+            0 -> "未检测到可信区域文字"
+            1 -> "区域线索：${regionEvidence.first().region}（文字匹配 ${regionEvidence.first().confidence}%）"
+            else -> "区域候选：${regionEvidence.take(3).joinToString("、") { "${it.region} ${it.confidence}%" }}"
         }
         spawnRegionSummary = SpawnRegionMatcher.detect(sceneEvidence.scene, matchedRegions)
         analysisStatus = when {
