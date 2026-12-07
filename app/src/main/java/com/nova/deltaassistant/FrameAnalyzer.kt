@@ -103,6 +103,11 @@ class FrameAnalyzer {
                     ScreenFrameState.recordOcr(text)
                 }
                 .addOnFailureListener {
+                    // A failed OCR frame is a missing compass observation. Clear the
+                    // previous heading immediately so downstream code cannot treat it
+                    // as current evidence.
+                    headingTracker.update(null)
+                    ScreenFrameState.recordCompass(null, null)
                     ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
                 }
                 .addOnCompleteListener {
@@ -117,6 +122,8 @@ class FrameAnalyzer {
             }
             if (sourceBitmap != null && !sourceBitmap.isRecycled) sourceBitmap.recycle()
             processing.set(false)
+            headingTracker.update(null)
+            ScreenFrameState.recordCompass(null, null)
             closeRecognizerIfIdle()
             ScreenFrameState.analysisStatus = when (error) {
                 is OutOfMemoryError -> "内存不足：本次识别已跳过并释放资源"
