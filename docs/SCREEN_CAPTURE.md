@@ -7,13 +7,14 @@
 3. Frames arrive through an `ImageReader`.
 4. The app converts selected RGBA frames to a downscaled bitmap.
 5. ML Kit Chinese text recognition runs locally, with a throttle of approximately 1.2 seconds and one OCR task at a time.
-6. Recognized text is stored in process memory and shown in the floating panel.
+6. Recognized text is used for map-name matching, conservative scene labels, and map-region text candidates.
+7. Results are shown in the floating panel.
 
 ## Current scope
 
-The current OCR stage can surface visible text and match a map name if the name appears in the game UI. The app filters its own overlay label before map-name matching to reduce false positives.
+The OCR stage can surface visible text and match a map name if the name appears in the game UI. It can also classify a few obvious UI scenes from visible words and list map-region names found in OCR text.
 
-This is **not** yet a game-specific visual classifier. It does not recognize the minimap, player arrow, random spawn point, high-value loot icons, keycard icons, or route geometry. OCR text matching alone must never be treated as proof of a spawn location.
+These results are evidence from text only. A region-name match is not a confirmed player location, especially when several map labels are visible at once. This is **not** yet a game-specific visual classifier. It does not recognize the minimap, player arrow, random spawn marker, high-value loot icons, keycard icons, or route geometry.
 
 ## Privacy and lifecycle
 
