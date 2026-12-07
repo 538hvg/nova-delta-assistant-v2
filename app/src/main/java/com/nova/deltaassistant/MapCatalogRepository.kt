@@ -37,9 +37,19 @@ class MapCatalogRepository(private val context: Context) {
         val merged = JSONObject(raw).toString(2)
         importedFile.parentFile?.mkdirs()
         val temp = File(importedFile.parentFile, "imported_catalog.tmp")
-        temp.writeText(merged)
-        if (importedFile.exists()) importedFile.delete()
-        check(temp.renameTo(importedFile)) { "保存地图数据失败" }
+        val backup = File(importedFile.parentFile, "imported_catalog.bak")
+        java.io.FileOutputStream(temp).use { output ->
+            output.write(merged.toByteArray(Charsets.UTF_8))
+            output.fd.sync()
+        }
+        if (backup.exists()) backup.delete()
+        val hadPrevious = importedFile.exists()
+        if (hadPrevious) check(importedFile.renameTo(backup)) { "无法备份旧地图数据" }
+        if (!temp.renameTo(importedFile)) {
+            if (hadPrevious) backup.renameTo(importedFile)
+            error("保存地图数据失败，已尝试恢复旧数据")
+        }
+        backup.delete()
         return imported.sumOf { it.points.size }
     }
 
@@ -111,6 +121,8 @@ class MapCatalogRepository(private val context: Context) {
         if (array != null) for (i in 0 until array.length()) add(array.getString(i))
     }
 
-    private inline fun <reified T : Enum<T>> enumValue(raw: String, fallback: T): T =
-        runCatching { enumValueOf<T>(raw.uppercase()) }.getOrDefault(fallback)
+    private inline fun <reified T : Enum<T>> enumValue(raw: String, fallback: T): T {
+        if (raw.isBlank()) return fallback
+        return enumValueOf<T>(raw.uppercase())
+    }
 }
