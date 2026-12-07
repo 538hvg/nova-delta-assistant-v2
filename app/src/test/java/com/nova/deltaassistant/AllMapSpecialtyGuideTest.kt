@@ -86,6 +86,17 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun activeCrossoverChecksAppearFirstInSupportedMapGuides() {
+        listOf("零号大坝", "长弓溪谷", "巴克什", "航天基地", "AZ3 / 超临界").forEach { mapName ->
+            assertTrue(
+                "$mapName should show time-limited event checks first",
+                AllMapSpecialtyGuide.entriesForMap(mapName).first().itemName.contains("联动纸箱")
+            )
+        }
+        assertFalse(AllMapSpecialtyGuide.entriesForMap("潮汐监狱").any { it.itemName.contains("联动纸箱") })
+    }
+
+    @Test
     fun sixMapGuideInventoryMatchesAuditedCounts() {
         val entries = AllMapSpecialtyGuide.entries
         assertEquals(261, entries.size)
