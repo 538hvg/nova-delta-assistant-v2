@@ -50,6 +50,22 @@ class MapCoordinateCalibratorTest {
         assertNull(MapCoordinateCalibrator.fit(anchors, maxRmsError = 0.005))
     }
 
+    @Test fun rejectsSingleBadAnchorEvenWhenAverageErrorCouldBeDiluted() {
+        val anchors = buildList {
+            repeat(16) { index ->
+                val x = if (index % 2 == 0) 0.0 else 1.0
+                val y = if (index / 2 % 2 == 0) 0.0 else 1.0
+                add(CalibrationAnchor(x, y, 0.1 + 0.8 * x, 0.1 + 0.8 * y))
+            }
+            add(CalibrationAnchor(0.5, 0.5, 0.95, 0.95))
+        }
+        assertNull(MapCoordinateCalibrator.fit(
+            anchors,
+            maxRmsError = 0.05,
+            maxAnchorError = 0.08
+        ))
+    }
+
     @Test fun rejectsMappedPointOutsideCanonicalMap() {
         val transform = MapCoordinateCalibrator.fit(listOf(
             CalibrationAnchor(0.0, 0.0, 0.1, 0.1),
