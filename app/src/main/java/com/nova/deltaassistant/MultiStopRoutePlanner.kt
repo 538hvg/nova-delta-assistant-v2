@@ -138,19 +138,52 @@ class MultiStopRoutePlanner(
         }.minByOrNull { it.cost }?.order
     }
 
+    /**
+     * For large target sets, try every reachable first stop instead of committing
+     * to one nearest-neighbour start. This avoids a common directed-route failure:
+     * the closest first stop can strand a later target even when another ordering
+     * completes the whole collection loop.
+     */
     private fun greedyOrder(costs: Array<DoubleArray>, n: Int, hasFinish: Boolean): List<Int>? {
-        val remaining = (0 until n).toMutableSet()
-        val order = mutableListOf<Int>()
-        var current = 0
-        while (remaining.isNotEmpty()) {
-            val next = remaining.filter { costs[current][it + 1].isFinite() }
-                .minByOrNull { costs[current][it + 1] } ?: return null
-            order += next
-            remaining -= next
-            current = next + 1
+        var bestOrder: List<Int>? = null
+        var bestCost = Double.POSITIVE_INFINITY
+
+        for (first in 0 until n) {
+            val firstCost = costs[0][first + 1]
+            if (!firstCost.isFinite()) continue
+
+            val remaining = (0 until n).toMutableSet().apply { remove(first) }
+            val order = mutableListOf(first)
+            var current = first + 1
+            var totalCost = firstCost
+            var complete = true
+
+            while (remaining.isNotEmpty()) {
+                val next = remaining
+                    .filter { costs[current][it + 1].isFinite() }
+                    .minByOrNull { costs[current][it + 1] }
+                if (next == null) {
+                    complete = false
+                    break
+                }
+                totalCost += costs[current][next + 1]
+                order += next
+                remaining -= next
+                current = next + 1
+            }
+
+            if (!complete) continue
+            if (hasFinish) {
+                val tail = costs[current][costs.lastIndex]
+                if (!tail.isFinite()) continue
+                totalCost += tail
+            }
+            if (totalCost < bestCost) {
+                bestCost = totalCost
+                bestOrder = order
+            }
         }
-        if (hasFinish && !costs[current][costs.lastIndex].isFinite()) return null
-        return order
+        return bestOrder
     }
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
