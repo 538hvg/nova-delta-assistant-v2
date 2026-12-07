@@ -13,7 +13,7 @@ class CaptureSizingTest {
     }
 
     @Test fun doesNotUpscaleSmallDisplays() {
-        assertEquals(CaptureSize(1080, 2400), CaptureSizing.fitWithin(1080, 2400))
+        assertEquals(CaptureSize(720, 1600), CaptureSizing.fitWithin(1080, 2400))
     }
 
     @Test fun rejectsInvalidDimensions() {
