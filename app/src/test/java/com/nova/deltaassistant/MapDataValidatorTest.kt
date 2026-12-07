@@ -1,65 +1,61 @@
 package com.nova.deltaassistant
 
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class MapDataValidatorTest {
-    private val base = listOf(
-        DeltaMap("zero_dam", "零号大坝", null, emptyList(), emptyList())
-    )
+    private val base = listOf(DeltaMap("zero_dam", "零号大坝", null, emptyList(), emptyList()))
 
     private fun map(points: List<MapPoint> = emptyList(), edges: List<MapConnection> = emptyList()) =
         DeltaMap("zero_dam", "零号大坝", null, points, edges)
 
-    private fun point(id: String) = MapPoint(
-        id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED
-    )
+    private fun point(id: String) =
+        MapPoint(id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED)
 
-    @Test
-    fun acceptsKnownMapWithValidReferences() {
-        MapDataValidator.validate(listOf(map(listOf(point("A"), point("B")),
-            listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))), base)
+    @Test fun acceptsKnownMapWithValidReferences() {
+        MapDataValidator.validate(
+            listOf(map(listOf(point("A"), point("B")),
+                listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))),
+            base
+        )
     }
 
-    @Test
-    fun rejectsUnknownMap() {
+    @Test fun rejectsUnknownMap() {
         assertThrows(IllegalArgumentException::class.java) {
-            MapDataValidator.validate(listOf(DeltaMap("unknown", "未知", null, emptyList(), emptyList())), base)
+            MapDataValidator.validate(
+                listOf(DeltaMap("unknown", "未知", null, emptyList(), emptyList())), base
+            )
         }
     }
 
-    @Test
-    fun rejectsDuplicateMapIds() {
+    @Test fun rejectsDuplicateMapIds() {
         assertThrows(IllegalArgumentException::class.java) {
             MapDataValidator.validate(listOf(map(), map()), base)
         }
     }
 
-    @Test
-    fun rejectsDuplicatePointIds() {
+    @Test fun rejectsDuplicatePointIds() {
         assertThrows(IllegalArgumentException::class.java) {
             MapDataValidator.validate(listOf(map(listOf(point("A"), point("A")))), base)
         }
     }
 
-    @Test
-    fun rejectsDanglingConnectionEndpoints() {
+    @Test fun rejectsDanglingConnectionEndpoints() {
         assertThrows(IllegalArgumentException::class.java) {
-            MapDataValidator.validate(listOf(map(listOf(point("A")),
-                listOf(MapConnection("A", "missing", 1.0)))), base)
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A")), listOf(MapConnection("A", "missing", 1.0)))),
+                base
+            )
         }
     }
 
-    @Test
-    fun rejectsBlankPointLabels() {
+    @Test fun rejectsBlankPointLabels() {
         assertThrows(IllegalArgumentException::class.java) {
-            MapDataValidator.validate(listOf(map(listOf(point(" ").copy(name = "")))), base)
+            MapDataValidator.validate(listOf(map(listOf(point("A").copy(name = "")))), base)
         }
     }
 
-    @Test
-    fun rejectsNonFiniteOrOutOfRangePointCoordinates() {
+    @Test fun rejectsNonFiniteOrOutOfRangePointCoordinates() {
         assertThrows(IllegalArgumentException::class.java) {
             MapPoint("nan", "NaN", PointType.LANDMARK, Double.NaN, 0.5, Verification.VERIFIED)
         }
@@ -71,8 +67,46 @@ class MapDataValidatorTest {
         }
     }
 
-    @Test
-    fun rejectsNonFiniteOrNonPositiveConnectionCosts() {
+    @Test fun rejectsVerifiedConnectionWithUnverifiedEndpoint() {
+        val provisional = point("B").copy(verification = Verification.PROVISIONAL)
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A"), provisional),
+                    listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))),
+                base
+            )
+        }
+    }
+
+    @Test fun rejectsSelfLoopAndDuplicateOrConflictingEdges() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A")), listOf(MapConnection("A", "A", 1.0)))),
+                base
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A"), point("B")), listOf(
+                    MapConnection("A", "B", 1.0, bidirectional = true),
+                    MapConnection("B", "A", 1.0, bidirectional = false)
+                ))),
+                base
+            )
+        }
+    }
+
+    @Test fun allowsDistinctOneWayEdges() {
+        MapDataValidator.validate(
+            listOf(map(listOf(point("A"), point("B"), point("C")), listOf(
+                MapConnection("A", "B", 1.0, bidirectional = false),
+                MapConnection("B", "C", 1.0, bidirectional = false)
+            ))),
+            base
+        )
+    }
+
+    @Test fun rejectsNonFiniteOrNonPositiveConnectionCosts() {
         assertThrows(IllegalArgumentException::class.java) {
             MapConnection("A", "B", Double.NaN, Verification.VERIFIED)
         }
