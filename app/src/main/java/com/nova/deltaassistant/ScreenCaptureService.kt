@@ -23,6 +23,7 @@ class ScreenCaptureService : Service() {
     companion object {
         const val EXTRA_RESULT_CODE = "capture_result_code"
         const val EXTRA_RESULT_DATA = "capture_result_data"
+        const val ACTION_SAVE_SAMPLE = "com.nova.deltaassistant.action.SAVE_SAMPLE"
         private const val CHANNEL_ID = "nova_screen_capture"
         private const val NOTIFICATION_ID = 4104
     }
@@ -35,6 +36,11 @@ class ScreenCaptureService : Service() {
     private var frameAnalyzer: FrameAnalyzer? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_SAVE_SAMPLE) {
+            ScreenFrameState.sampleSaveStatus = frameAnalyzer?.saveLatestSample(this)
+                ?: "保存失败：屏幕识别尚未启动"
+            return START_NOT_STICKY
+        }
         if (projection != null) return START_NOT_STICKY
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
         @Suppress("DEPRECATION")
@@ -182,6 +188,7 @@ object ScreenFrameState {
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
+    @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
     fun reset() {
@@ -197,6 +204,7 @@ object ScreenFrameState {
         detectedRegionSummary = "等待区域文字"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
+        sampleSaveStatus = "尚未保存识别样本"
         analysisStatus = "屏幕采集启动中"
     }
 
@@ -222,6 +230,7 @@ object ScreenFrameState {
             "小地图区域设置：$minimapPreferredRegion",
             "小地图候选：$minimapCandidateSummary",
             "玩家标记候选：$playerMarkerSummary",
+            "样本保存：$sampleSaveStatus",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
             "累计帧数：$frameCount",
