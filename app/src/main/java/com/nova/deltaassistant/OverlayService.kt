@@ -23,6 +23,8 @@ class OverlayService : Service() {
     private var root: LinearLayout? = null
     private var body: LinearLayout? = null
     private var mapStatus: TextView? = null
+    private var navigationOverlay: NavigationOverlayView? = null
+    private var navigationLayoutParams: WindowManager.LayoutParams? = null
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
     private var selectedMapName = "尚未选择地图"
@@ -39,6 +41,7 @@ class OverlayService : Service() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         buildPanel()
+        buildNavigationOverlay()
         uiHandler.post(refresh)
     }
 
@@ -69,14 +72,12 @@ class OverlayService : Service() {
             "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\n" +
             "方向：$marker\n" +
             "画面：$ocr\n" +
-            "导航：$route"
+            "导航：$route\\n" + navStatus
         if (status != lastRenderedStatus) {
             mapStatus?.text = status
             lastRenderedStatus = status
         }
-    }
-
-    private fun buildPanel() {
+        navigationOverlay?.setNavigationHint(\n            ScreenFrameState.navigationBearingDegrees,\n            ScreenFrameState.navigationTargetLabel,\n            ScreenFrameState.navigationConfidence\n        )\n    }\n\n    private fun buildNavigationOverlay() {\n        val view = NavigationOverlayView(this)\n        val params = WindowManager.LayoutParams(\n            WindowManager.LayoutParams.MATCH_PARENT,\n            WindowManager.LayoutParams.MATCH_PARENT,\n            overlayWindowType(),\n            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or\n                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or\n                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or\n                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,\n            PixelFormat.TRANSLUCENT\n        ).apply { gravity = Gravity.TOP or Gravity.START }\n        runCatching {\n            windowManager?.addView(view, params)\n            navigationOverlay = view\n            navigationLayoutParams = params\n        }.onFailure {\n            ScreenFrameState.analysisStatus = "导航透明层创建失败：${it.javaClass.simpleName}"\n        }\n    }\n\n    private fun buildPanel() {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(25, 34, 48))
