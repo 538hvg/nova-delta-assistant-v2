@@ -21,6 +21,12 @@ object MapDataValidator {
             require(map.points.map { it.id }.toSet().size == map.points.size) {
                 "${map.name} 存在重复点位 ID"
             }
+            map.points.filter { it.verification == Verification.VERIFIED }.forEach { point ->
+                require(!point.coordinateMapVersion.isNullOrBlank() &&
+                    !point.coordinateSource.isNullOrBlank() && point.coordinateConfidence != null) {
+                    "${map.name} 的已核实点位 ${point.name} 缺少底图版本、坐标来源或置信度"
+                }
+            }
             val pointsById = map.points.associateBy { it.id }
             val edgeKeys = mutableSetOf<Triple<String, String, Boolean>>()
             map.connections.forEach { edge ->
@@ -43,6 +49,10 @@ object MapDataValidator {
                     "${map.name} 存在重复路线：${edge.from} → ${edge.to}"
                 }
                 if (edge.verification == Verification.VERIFIED) {
+                    require(!edge.mapVersion.isNullOrBlank() && !edge.source.isNullOrBlank() &&
+                        edge.confidence != null) {
+                        "${map.name} 的已核实路线 ${edge.from} → ${edge.to} 缺少底图版本、路线来源或置信度"
+                    }
                     require(pointsById.getValue(edge.from).verification == Verification.VERIFIED &&
                         pointsById.getValue(edge.to).verification == Verification.VERIFIED) {
                         "${map.name} 的已核实路线连接了未核实点位：${edge.from} → ${edge.to}"
