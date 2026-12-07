@@ -99,7 +99,7 @@ class MainActivity : Activity() {
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
         root.addView(Button(this).apply {
-            text = "全地图目标点位手册（特产大红 / 房卡）"
+            text = "全地图目标点位手册（${AllMapSpecialtyGuide.entries.size}条候选检查位）"
             setOnClickListener { showAllMapTargetGuide() }
         })
         root.addView(Button(this).apply {
@@ -185,9 +185,12 @@ class MainActivity : Activity() {
 
     private fun showAllMapTargetGuide() {
         val maps = AllMapSpecialtyGuide.mapNames
+        val mapLabels = maps.map { mapName ->
+            "$mapName（${AllMapSpecialtyGuide.entriesForMap(mapName).size}条候选检查位）"
+        }
         AlertDialog.Builder(this)
             .setTitle("烽火地带 · 全地图特产大红")
-            .setItems(maps.toTypedArray()) { _, mapIndex ->
+            .setItems(mapLabels.toTypedArray()) { _, mapIndex ->
                 val mapName = maps[mapIndex]
                 val entries = AllMapSpecialtyGuide.entriesForMap(mapName)
                 if (entries.isEmpty()) {
