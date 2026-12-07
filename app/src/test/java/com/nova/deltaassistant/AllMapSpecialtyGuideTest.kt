@@ -69,6 +69,23 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun sixMapGuideInventoryMatchesAuditedCounts() {
+        val entries = AllMapSpecialtyGuide.entries
+        assertEquals(205, entries.size)
+        assertEquals(
+            mapOf(
+                "zero_dam" to 21,
+                "layali_grove" to 48,
+                "brakkesh" to 25,
+                "space_city" to 32,
+                "tide_prison" to 41,
+                "az3" to 38
+            ),
+            entries.groupingBy { it.mapId }.eachCount()
+        )
+    }
+
+    @Test
     fun s12OpenAirSpecialtyItemsHaveExpectedCandidateCounts() {
         val entries = AllMapSpecialtyGuide.entries
         assertEquals(4, entries.count { it.mapId == "zero_dam" && it.itemName == "等离子切割机" })
