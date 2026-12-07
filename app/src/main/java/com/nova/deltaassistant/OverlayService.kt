@@ -169,7 +169,7 @@ class OverlayService : Service() {
             textSize = 11f
             setTextColor(Color.WHITE)
             maxWidth = dp(300)
-            maxLines = 7
+            maxLines = 10
             setPadding(dp(8), dp(6), dp(8), dp(8))
         }
         container.addView(mapStatus)
