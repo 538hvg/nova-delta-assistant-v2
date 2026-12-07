@@ -332,6 +332,9 @@ class OverlayService : Service() {
     override fun onDestroy() {
         uiHandler.removeCallbacks(refresh)
         root?.let { view -> runCatching { windowManager?.removeView(view) } }
+        navigationOverlay?.let { view -> runCatching { windowManager?.removeView(view) } }
+        navigationOverlay = null
+        navigationLayoutParams = null
         root = null
         body = null
         layoutParams = null
