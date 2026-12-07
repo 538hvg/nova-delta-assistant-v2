@@ -94,7 +94,7 @@ class MapReferenceActivity : Activity() {
         val sourceButtons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf(
             "物资互动图" to 0,
-            "官方容器路线工具" to 1,
+            "物资路线参考" to 1,
             "区域/出生/撤离" to 2,
             "六图分层点位总图" to 3,
             "露天刷红/采集路线" to 4
@@ -179,7 +179,7 @@ class MapReferenceActivity : Activity() {
                     url.contains("tide-prison") ->
                         "潮汐监狱撤离容量参考 · 规则和开放状态以本局为准"
                     sourceMode == 1 ->
-                        "官方容器区域统计 · 出生距离序为直线锚点，不代表实际步行路线"
+                        "社区物资路线参考 · 出生距离序按公开坐标锚点排序，不代表实际步行路线"
                     else ->
                         "区域/出生/撤离参考 · 坐标锚点不代表实际安全步行路线"
                 }
@@ -214,7 +214,7 @@ class MapReferenceActivity : Activity() {
         val map = selectedMap ?: return
         status.text = when (sourceMode) {
             0 -> "正在打开物资互动地图…"
-            1 -> "正在打开官方容器路线工具…"
+            1 -> "正在打开物资路线参考…"
             2 -> "正在打开区域与出生/撤离参考…"
             3 -> "正在打开六图分层点位总图…"
             else -> "正在打开露天刷红/采集路线…"
