@@ -64,6 +64,15 @@ object MapDataValidator {
                     }
                 }
             }
+            val verifiedMapVersions = buildSet {
+                map.points.filter { it.verification == Verification.VERIFIED }
+                    .mapNotNullTo(this) { it.coordinateMapVersion }
+                map.connections.filter { it.verification == Verification.VERIFIED }
+                    .mapNotNullTo(this) { it.mapVersion }
+            }
+            require(verifiedMapVersions.size <= 1) {
+                "${map.name} 的已核实点位和路线混用了不同底图版本：${verifiedMapVersions.joinToString()}"
+            }
         }
     }
 }
