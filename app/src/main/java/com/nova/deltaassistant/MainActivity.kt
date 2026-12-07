@@ -87,7 +87,7 @@ class MainActivity : Activity() {
                 text = "选择此地图"
                 setOnClickListener {
                     selectedMap = map
-                    ScreenFrameState.selectedMapName = map.name
+                    ScreenFrameState.selectMap(map.name)
                     selectionStatus.text = buildString {
                         append("当前地图：${map.name}\n")
                         append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\n")
