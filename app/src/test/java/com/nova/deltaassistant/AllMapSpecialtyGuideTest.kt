@@ -30,6 +30,16 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun longbowHasSeparateHighValueOutdoorChecks() {
+        val checks = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "layali_grove" && it.itemName == "露天高价值物资"
+        }
+        assertTrue("Longbow should expose detailed outdoor loot checks", checks.size >= 12)
+        assertTrue(checks.all { it.positionType == GuidePositionType.PROBABILITY_AREA })
+        assertTrue(checks.all { it.coordinateStatus == GuideCoordinateStatus.TEXT_ONLY })
+    }
+
+    @Test
     fun everyEntryHasAnEvidenceLabelAndSource() {
         AllMapSpecialtyGuide.entries.forEach { entry ->
             assertTrue("Missing item name for ${entry.mapId}", entry.itemName.isNotBlank())
