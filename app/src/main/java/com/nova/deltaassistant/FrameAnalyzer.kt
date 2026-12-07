@@ -92,6 +92,13 @@ class FrameAnalyzer {
                     val text = blocks.joinToString("\n") { it.text }
                         .replace(Regex("[\\t ]+"), " ")
                         .trim()
+                    val detectedMap = MapNameMatcher.detect(text)
+                    val previousMap = ScreenFrameState.recognizedMapName
+                    if (detectedMap != null && previousMap != null && detectedMap != previousMap) {
+                        // Never carry a learned HUD orientation offset across map changes.
+                        headingCalibrationTracker.reset()
+                        ScreenFrameState.recordHeadingCalibration(null)
+                    }
                     val compassTokens = blocks.mapNotNull { block ->
                         val bounds = block.boundingBox ?: return@mapNotNull null
                         CompassTextToken(
