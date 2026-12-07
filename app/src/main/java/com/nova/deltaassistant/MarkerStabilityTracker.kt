@@ -25,7 +25,7 @@ class MarkerStabilityTracker(
 
     @Synchronized
     fun update(candidate: PlayerMarkerCandidate?): PlayerMarkerCandidate? {
-        if (!candidate.isValid() || candidate.confidence < minimumConfidence) {
+        if (candidate == null || !candidate.isValid() || candidate.confidence < minimumConfidence) {
             // Never keep showing an old heading after the marker disappears or becomes malformed.
             samples.clear()
             return null
