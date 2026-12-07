@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "game": "Delta Force",
+  "mode": "Warfare / Operations",
+  "coordinate_system": {
+    "type": "normalized",
+    "origin": "top_left",
+    "range": [0.0, 1.0],
+    "note": "Coordinates are relative to the canonical map image. Do not add unverified points."
+  },
+  "maps": []
+}
