@@ -22,6 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * or map coordinate from an uncertain frame.
  */
 class FrameAnalyzer {
+    companion object { private const val MIN_ANALYSIS_INTERVAL_MS = 1800L; private const val MAX_ANALYSIS_WIDTH = 960 }
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val processing = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
@@ -33,19 +34,24 @@ class FrameAnalyzer {
 
     fun analyze(image: Image) {
         val now = SystemClock.elapsedRealtime()
-        if (now - lastStartedAt < 1200L || !processing.compareAndSet(false, true)) return
+        if (now - lastStartedAt < MIN_ANALYSIS_INTERVAL_MS || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
+        ScreenFrameState.record(image.width, image.height)
 
-        val bitmap = runCatching { imageToBitmap(image) }.getOrNull()
+        val bitmap = runCatching { imageToBitmap(image) }.getOrElse { error ->
+            processing.set(false)
+            ScreenFrameState.analysisStatus = if (error is OutOfMemoryError) "内存不足：本次识别已跳过" else "画面转换失败：${error.javaClass.simpleName}"
+            return
+        }
         if (bitmap == null) {
             processing.set(false)
             ScreenFrameState.analysisStatus = "画面转换失败"
             return
         }
 
-        val scaled = if (bitmap.width > 1280) {
-            val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
-            Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
+        val scaled = if (bitmap.width > MAX_ANALYSIS_WIDTH) {
+            val height = (bitmap.height * (MAX_ANALYSIS_WIDTH.toFloat() / bitmap.width)).toInt().coerceAtLeast(1)
+            Bitmap.createScaledBitmap(bitmap, MAX_ANALYSIS_WIDTH, height, false).also { if (it !== bitmap) bitmap.recycle() }
         } else bitmap
 
         synchronized(sampleLock) {
@@ -60,7 +66,8 @@ class FrameAnalyzer {
         val markerCandidate = markerTracker.update(rawMarkerCandidate)
         ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
 
-        recognizer.process(InputImage.fromBitmap(scaled, 0))
+        try {
+            recognizer.process(InputImage.fromBitmap(scaled, 0))
             .addOnSuccessListener { result ->
                 val text = result.textBlocks.joinToString("\n") { it.text }
                     .replace(Regex("[\t ]+"), " ")
@@ -74,6 +81,11 @@ class FrameAnalyzer {
                 if (!scaled.isRecycled) scaled.recycle()
                 processing.set(false)
             }
+        } catch (error: Throwable) {
+            if (!scaled.isRecycled) scaled.recycle()
+            processing.set(false)
+            ScreenFrameState.analysisStatus = if (error is OutOfMemoryError) "内存不足：识别已跳过并释放资源" else "OCR 启动失败：${error.javaClass.simpleName}"
+        }
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
