@@ -41,4 +41,21 @@ class MinimapStabilityTrackerTest {
         assertEquals(0.005, result!!.left, 0.0001)
         assertEquals(60, result.confidence)
     }
+    @Test fun invalidOrOutOfFrameBoundsAreRejected() {
+        val tracker = MinimapStabilityTracker()
+        assertNull(tracker.update(candidate(left = Double.NaN)))
+        assertNull(tracker.update(MinimapCandidate("左上", -0.1, 0.0, 0.3, 0.3, 80)))
+        assertNull(tracker.update(MinimapCandidate("左上", 0.4, 0.0, 0.3, 0.3, 80)))
+        assertNull(tracker.update(candidate()))
+        assertNotNull(tracker.update(candidate()))
+    }
+
+    @Test fun resetRequiresFreshConsecutiveConfirmation() {
+        val tracker = MinimapStabilityTracker()
+        assertNull(tracker.update(candidate()))
+        tracker.reset()
+        assertNull(tracker.update(candidate()))
+        assertNotNull(tracker.update(candidate()))
+    }
+
 }
