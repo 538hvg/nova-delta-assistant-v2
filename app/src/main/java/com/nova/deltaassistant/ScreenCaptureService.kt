@@ -183,6 +183,8 @@ class ScreenCaptureService : Service() {
 
     private fun releaseCapture(stopProjection: Boolean = true) {
         ScreenFrameState.captureActive = false
+        // Never leave a previously calibrated arrow visible after capture stops.
+        ScreenFrameState.clearNavigationHint()
         ScreenFrameState.analysisStatus = "屏幕采集已停止"
         virtualDisplay?.release()
         virtualDisplay = null
@@ -347,7 +349,13 @@ object ScreenFrameState {
 
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
-        recognizedMapName = MapNameMatcher.detect(text)
+        val detectedMap = MapNameMatcher.detect(text)
+        val activeMap = recognizedMapName ?: selectedMapName.takeIf { it != "尚未选择地图" }
+        if (detectedMap != null && activeMap != null && detectedMap != activeMap) {
+            // A bearing calibrated for another map is unsafe; hide it immediately.
+            clearNavigationHint()
+        }
+        recognizedMapName = detectedMap
         val sceneEvidence = ScreenSceneClassifier.analyze(text)
         sceneName = sceneEvidence.scene
         sceneConfidence = sceneEvidence.confidence
