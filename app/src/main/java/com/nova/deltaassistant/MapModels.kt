@@ -24,5 +24,7 @@ data class DeltaMap(
     val name: String,
     val imageAsset: String?,
     val points: List<MapPoint>,
-    val connections: List<MapConnection>
+    val connections: List<MapConnection>,
+    val variants: List<String> = emptyList(),
+    val dataStatus: String = "POINTS_PENDING"
 )
