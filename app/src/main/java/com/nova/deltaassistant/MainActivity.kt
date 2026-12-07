@@ -17,6 +17,7 @@ import android.widget.Toast
 class MainActivity : Activity() {
     private val overlayRequest = 4102
     private val screenCaptureRequest = 4103
+    private val mapImportRequest = 4104
     private var selectedMap: DeltaMap? = null
     private lateinit var selectionStatus: TextView
 
@@ -45,6 +46,21 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, dp(10))
         }
         root.addView(selectionStatus)
+        root.addView(Button(this).apply {
+            text = "导入地图点位 JSON"
+            setOnClickListener {
+                val picker = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "application/json"
+                }
+                startActivityForResult(picker, mapImportRequest)
+            }
+        })
+        root.addView(TextView(this).apply {
+            text = "可导入你核对过的出生点、红色物资、房卡、撤离点和路线数据；不会自动生成或猜测坐标。"
+            textSize = 11f
+            setPadding(0, dp(4), 0, dp(8))
+        })
 
         val maps = runCatching { MapCatalogRepository(this).load() }.getOrElse {
             Toast.makeText(this, "地图目录读取失败：${it.message}", Toast.LENGTH_LONG).show()
@@ -144,6 +160,18 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
             overlayRequest -> if (Settings.canDrawOverlays(this)) startOverlay()
+            mapImportRequest -> {
+                if (resultCode == RESULT_OK && data?.data != null) {
+                    runCatching { MapCatalogRepository(this).importFrom(data.data!!) }
+                        .onSuccess { count ->
+                            Toast.makeText(this, "地图数据已导入：$count 个点位", Toast.LENGTH_LONG).show()
+                            render()
+                        }
+                        .onFailure {
+                            Toast.makeText(this, "导入失败：${it.message}", Toast.LENGTH_LONG).show()
+                        }
+                }
+            }
             screenCaptureRequest -> {
                 if (resultCode == RESULT_OK && data != null) {
                     val serviceIntent = Intent(this, ScreenCaptureService::class.java).apply {
