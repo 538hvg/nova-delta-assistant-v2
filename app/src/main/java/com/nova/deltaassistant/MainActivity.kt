@@ -103,9 +103,9 @@ class MainActivity : Activity() {
             setOnClickListener { showAllMapTargetGuide() }
         })
         root.addView(Button(this).apply {
-            text = "打开官方互动地图（外部浏览器）"
+            text = "打开官方六图互动地图"
             setOnClickListener {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://df.qq.com/cp/a20240729directory/")))
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.playdeltaforce.com/events/mapswiki/ja/index.html")))
             }
         })
         root.addView(Button(this).apply {
