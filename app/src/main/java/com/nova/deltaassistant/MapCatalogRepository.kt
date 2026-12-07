@@ -13,7 +13,7 @@ class MapCatalogRepository(private val context: Context) {
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         if (!importedFile.isFile) return base
         val imported = runCatching {
-            parseCatalog(importedFile.readText()).also { validateImported(it, base) }
+            parseCatalog(importedFile.readText()).also { MapDataValidator.validate(it, base) }
         }.getOrElse { return base }
         val importedById = imported.associateBy { it.id }
         return base.map { original ->
@@ -32,7 +32,7 @@ class MapCatalogRepository(private val context: Context) {
             ?: error("无法读取所选文件")
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         val imported = parseCatalog(raw)
-        validateImported(imported, base)
+        MapDataValidator.validate(imported, base)
         require(imported.isNotEmpty()) { "文件中没有地图数据" }
         val merged = JSONObject(raw).toString(2)
         importedFile.parentFile?.mkdirs()
@@ -53,21 +53,6 @@ class MapCatalogRepository(private val context: Context) {
         return imported.sumOf { it.points.size }
     }
 
-    private fun validateImported(imported: List<DeltaMap>, base: List<DeltaMap>) {
-        val allowedMapIds = base.map { it.id }.toSet()
-        require(imported.map { it.id }.toSet().size == imported.size) { "地图 ID 重复" }
-        imported.forEach { map ->
-            require(map.id in allowedMapIds) { "未知地图 ID：${map.id}" }
-            require(map.points.map { it.id }.toSet().size == map.points.size) { "${map.name} 存在重复点位 ID" }
-            val pointIds = map.points.map { it.id }.toSet()
-            map.connections.forEach { edge ->
-                require(edge.from in pointIds && edge.to in pointIds) {
-                    "${map.name} 的路线引用了不存在的点位：${edge.from} → ${edge.to}"
-                }
-            }
-        }
-    }
-
     private fun parseCatalog(raw: String): List<DeltaMap> {
         val root = JSONObject(raw)
         require(root.optInt("schema_version") == 1) { "不支持的地图数据版本" }
@@ -82,10 +67,10 @@ class MapCatalogRepository(private val context: Context) {
                         add(MapPoint(
                             id = p.getString("id"),
                             name = p.optString("name", p.getString("id")),
-                            type = enumValue(p.optString("type"), PointType.LANDMARK),
+                            type = enumValue(p.optString("type")),
                             x = p.getDouble("x"),
                             y = p.getDouble("y"),
-                            verification = enumValue(p.optString("verification"), Verification.UNKNOWN),
+                            verification = enumValue(p.optString("verification")),
                             note = p.optString("note")
                         ))
                     }
@@ -98,7 +83,7 @@ class MapCatalogRepository(private val context: Context) {
                             from = edge.getString("from"),
                             to = edge.getString("to"),
                             cost = edge.getDouble("cost"),
-                            verification = enumValue(edge.optString("verification"), Verification.UNKNOWN)
+                            verification = enumValue(edge.optString("verification"))
                         ))
                     }
                 }
