@@ -105,8 +105,9 @@ class ScreenCaptureService : Service() {
             return
         }
 
-        val captureWidth = minOf(metrics.widthPixels, MAX_CAPTURE_WIDTH)
-        val captureHeight = (metrics.heightPixels * (captureWidth.toFloat() / metrics.widthPixels)).toInt().coerceAtLeast(1)
+        val scale = minOf(1f, MAX_CAPTURE_WIDTH.toFloat() / maxOf(metrics.widthPixels, metrics.heightPixels))
+        val captureWidth = (metrics.widthPixels * scale).toInt().coerceAtLeast(1)
+        val captureHeight = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
 
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
