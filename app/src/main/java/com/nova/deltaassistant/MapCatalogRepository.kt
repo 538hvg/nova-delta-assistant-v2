@@ -16,7 +16,15 @@ class MapCatalogRepository(private val context: Context) {
             parseCatalog(importedFile.readText()).also { validateImported(it, base) }
         }.getOrElse { return base }
         val importedById = imported.associateBy { it.id }
-        return base.map { importedById[it.id] ?: it }
+        return base.map { original ->
+            val added = importedById[original.id] ?: return@map original
+            added.copy(
+                variants = added.variants.ifEmpty { original.variants },
+                regions = added.regions.ifEmpty { original.regions },
+                extractionReferences = added.extractionReferences.ifEmpty { original.extractionReferences },
+                dataStatus = added.dataStatus.takeIf { it != "POINTS_PENDING" } ?: original.dataStatus
+            )
+        }
     }
 
     fun importFrom(uri: Uri): Int {
