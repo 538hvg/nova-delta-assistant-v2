@@ -3,19 +3,25 @@ package com.nova.deltaassistant
 import java.util.PriorityQueue
 
 /**
- * Dijkstra route planner over explicitly authored, VERIFIED map connections.
- * Provisional or unknown paths are deliberately excluded from navigation.
+ * Dijkstra route planner over explicitly authored, VERIFIED map points and connections.
+ * Provisional or unknown data is deliberately excluded from navigation.
  */
 class RoutePlanner {
     fun shortestPath(map: DeltaMap, startPointId: String, targetPointId: String): List<MapPoint> {
         val points = map.points.associateBy { it.id }
-        if (startPointId !in points || targetPointId !in points) return emptyList()
-        if (startPointId == targetPointId) return listOf(points.getValue(startPointId))
+        val start = points[startPointId] ?: return emptyList()
+        val target = points[targetPointId] ?: return emptyList()
+        if (start.verification != Verification.VERIFIED ||
+            target.verification != Verification.VERIFIED) return emptyList()
+        if (startPointId == targetPointId) return listOf(start)
 
         val adjacency = mutableMapOf<String, MutableList<Pair<String, Double>>>()
         map.connections.forEach { edge ->
+            val from = points[edge.from]
+            val to = points[edge.to]
             if (edge.verification == Verification.VERIFIED &&
-                edge.from in points && edge.to in points) {
+                from?.verification == Verification.VERIFIED &&
+                to?.verification == Verification.VERIFIED) {
                 adjacency.getOrPut(edge.from) { mutableListOf() }.add(edge.to to edge.cost)
                 adjacency.getOrPut(edge.to) { mutableListOf() }.add(edge.from to edge.cost)
             }
