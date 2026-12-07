@@ -127,9 +127,14 @@ class OverlayService : Service() {
             }
         })
         content.addView(Button(this).apply {
-            text = "打开本地图路线/点位工具"
+            text = "打开出生点/物资路线参考"
             textSize = 10f
             setOnClickListener { openCurrentMapRouteTool() }
+        })
+        content.addView(Button(this).apply {
+            text = "打开特产大红/露天刷红地图"
+            textSize = 10f
+            setOnClickListener { openCurrentMapSpecialtyTool() }
         })
         content.addView(Button(this).apply {
             text = "完成当前目标 → 下一个"
@@ -202,6 +207,18 @@ class OverlayService : Service() {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             if (mapId != null) putExtra(MapReferenceActivity.EXTRA_MAP_ID, mapId)
             putExtra(MapReferenceActivity.EXTRA_SOURCE_MODE, 1)
+        }
+        startActivity(intent)
+    }
+
+    private fun openCurrentMapSpecialtyTool() {
+        val mapName = ScreenFrameState.recognizedMapName
+            ?: ScreenFrameState.selectedMapName
+        val mapId = AllMapSpecialtyGuide.entries.firstOrNull { it.mapName == mapName }?.mapId
+        val intent = Intent(this, MapReferenceActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (mapId != null) putExtra(MapReferenceActivity.EXTRA_MAP_ID, mapId)
+            putExtra(MapReferenceActivity.EXTRA_SOURCE_MODE, 4)
         }
         startActivity(intent)
     }
