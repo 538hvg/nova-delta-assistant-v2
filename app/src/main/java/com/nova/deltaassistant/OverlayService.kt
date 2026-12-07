@@ -69,10 +69,10 @@ class OverlayService : Service() {
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val heading = ScreenFrameState.playerMarkerHeadingDegrees
         val headingText = heading?.let {
-            val directions = listOf("东", "东南", "南", "西南", "西", "西北", "北", "东北")
+            val directions = listOf("右", "右下", "下", "左下", "左", "左上", "上", "右上")
             val index = (((it + 22.5) % 360.0) / 45.0).toInt().coerceIn(0, 7)
-            "玩家标记候选朝向：${directions[index]}（${it.toInt()}°）"
-        } ?: "玩家标记朝向：未识别"
+            "玩家箭头屏幕朝向候选：${directions[index]}（${it.toInt()}°）"
+        } ?: "玩家箭头屏幕朝向：未识别"
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
