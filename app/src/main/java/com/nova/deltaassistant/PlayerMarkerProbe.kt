@@ -95,7 +95,6 @@ object PlayerMarkerProbe {
             visited[start] = true
             var sumX = 0.0
             var sumY = 0.0
-            val points = ArrayList<Int>()
             var minX = gridW
             var maxX = 0
             var minY = gridH
@@ -104,7 +103,6 @@ object PlayerMarkerProbe {
                 val index = queue[head++]
                 val x = index % gridW
                 val y = index / gridW
-                points.add(index)
                 sumX += x
                 sumY += y
                 minX = min(minX, x); maxX = max(maxX, x)
@@ -121,7 +119,7 @@ object PlayerMarkerProbe {
                     }
                 }
             }
-            val area = points.size
+            val area = tail
             if (area !in 4..90) continue
             val cx = sumX / area
             val cy = sumY / area
@@ -131,13 +129,19 @@ object PlayerMarkerProbe {
             val confidence = markerShapeConfidence(area, width, height, centerDistance, searchRadius)
                 ?: continue
 
-            val tip = points.maxByOrNull { index ->
-                val x = index % gridW
-                val y = index / gridW
-                val dx = x - cx
-                val dy = y - cy
-                dx * dx + dy * dy
-            } ?: continue
+            var tip = -1
+            var maxTipDistance = -1.0
+            for (i in 0 until tail) {
+                val index = queue[i]
+                val dx = (index % gridW) - cx
+                val dy = (index / gridW) - cy
+                val distance = dx * dx + dy * dy
+                if (distance > maxTipDistance) {
+                    maxTipDistance = distance
+                    tip = index
+                }
+            }
+            if (tip < 0) continue
             val tipX = (tip % gridW) - cx
             val tipY = (tip / gridW) - cy
             val heading = headingDegrees(tipX, tipY)
