@@ -85,9 +85,19 @@ class FrameAnalyzer {
             val frameForOcr = analysisFrame
             recognizer.process(InputImage.fromBitmap(frameForOcr, 0))
                 .addOnSuccessListener { result ->
-                    val text = result.textBlocks.joinToString("\n") { it.text }
+                    val blocks = result.textBlocks
+                    val text = blocks.joinToString("\n") { it.text }
                         .replace(Regex("[\\t ]+"), " ")
                         .trim()
+                    val compassTokens = blocks.mapNotNull { block ->
+                        val bounds = block.boundingBox ?: return@mapNotNull null
+                        CompassTextToken(
+                            text = block.text,
+                            centerX = ((bounds.centerX().toDouble() / frameForOcr.width).coerceIn(0.0, 1.0)),
+                            centerY = ((bounds.centerY().toDouble() / frameForOcr.height).coerceIn(0.0, 1.0))
+                        )
+                    }
+                    ScreenFrameState.recordCompass(CompassHudProbe.detect(compassTokens))
                     ScreenFrameState.recordOcr(text)
                 }
                 .addOnFailureListener {
