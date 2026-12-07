@@ -121,3 +121,10 @@ Example point and connection fields (the surrounding JSON object must still foll
 ```
 
 This schema guardrail does not create map data or certify a source by itself; each coordinate and path still requires human verification against the stated map revision.
+
+
+## Current official-map coordinate caution
+
+The official interactive map tool currently lists all six Operations map families and floor layers, but its own page warns that the coordinate data in the tool are still based on an older Assara-season version and are being updated. Therefore, the app does not bulk-import those coordinates as current S12 verified nodes. Each point and traversable edge must be matched to the correct map revision before it can enter a verified route graph.
+
+Official map tool: https://www.playdeltaforce.com/events/mapswiki/ja/index.html
