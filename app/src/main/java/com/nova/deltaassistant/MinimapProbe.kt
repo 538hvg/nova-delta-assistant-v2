@@ -9,6 +9,18 @@ import kotlin.math.sin
  * Conservative visual probe for a circular minimap-like HUD element.
  * It reports a candidate crop only; it never claims player coordinates.
  */
+data class MinimapCropProfile(
+    val left: Double,
+    val top: Double,
+    val size: Double
+) {
+    init {
+        require(left.isFinite() && top.isFinite() && size.isFinite())
+        require(size in 0.15..0.45)
+        require(left >= 0.0 && top >= 0.0 && left + size <= 1.0 && top + size <= 1.0)
+    }
+}
+
 data class MinimapCandidate(
     val corner: String,
     val left: Double,
@@ -21,8 +33,19 @@ data class MinimapCandidate(
 object MinimapProbe {
     private data class Region(val name: String, val left: Double, val top: Double)
 
-    fun detect(bitmap: Bitmap, preferredRegion: String = "自动"): MinimapCandidate? {
+    fun detect(
+        bitmap: Bitmap,
+        preferredRegion: String = "自动",
+        customCrop: MinimapCropProfile? = null
+    ): MinimapCandidate? {
         if (bitmap.width < 240 || bitmap.height < 240) return null
+        customCrop?.let { crop ->
+            val left = (crop.left * bitmap.width).toInt()
+            val top = (crop.top * bitmap.height).toInt()
+            val sizePx = (crop.size * minOf(bitmap.width, bitmap.height)).toInt()
+            return score(bitmap, "手动校准", left, top, sizePx, sizePx)
+                ?.takeIf { it.confidence >= 18 }
+        }
         val size = 0.34
         val starts = listOf(0.0, 0.33, 1.0 - size)
         val labels = listOf("左", "中", "右")
