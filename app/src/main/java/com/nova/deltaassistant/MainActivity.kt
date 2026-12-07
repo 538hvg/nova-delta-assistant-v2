@@ -220,6 +220,7 @@ class MainActivity : Activity() {
                                 }
                                 getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
                                     .putString("target_list", targetPayload)
+                                    .putString("target_map", mapName)
                                     .putInt("target_index", 0)
                                     .apply()
                                 ScreenFrameState.selectedMapName = mapName
