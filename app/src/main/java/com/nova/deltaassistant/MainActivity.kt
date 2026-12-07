@@ -1,6 +1,7 @@
 package com.nova.deltaassistant
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
@@ -97,6 +98,10 @@ class MainActivity : Activity() {
                     Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
                 }
             })
+            item.addView(Button(this).apply {
+                text = "规划已核实路线"
+                setOnClickListener { showRoutePlanner(map) }
+            })
             mapList.addView(item)
             mapList.addView(android.view.View(this).apply {
                 setBackgroundColor(0x22000000)
@@ -137,6 +142,61 @@ class MainActivity : Activity() {
             }
         })
         setContentView(root)
+    }
+
+
+    private fun showRoutePlanner(map: DeltaMap) {
+        val verified = map.points.filter { it.verification == Verification.VERIFIED }
+        if (verified.size < 2) {
+            Toast.makeText(this, "${map.name} 已核实点位不足，暂时无法规划路线", Toast.LENGTH_LONG).show()
+            return
+        }
+        val labels = verified.map { "${it.name}（${pointTypeLabel(it.type)}）" }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("选择路线起点 · ${map.name}")
+            .setItems(labels) { _, startIndex ->
+                val start = verified[startIndex]
+                AlertDialog.Builder(this)
+                    .setTitle("选择路线目标")
+                    .setItems(labels) { _, targetIndex ->
+                        val target = verified[targetIndex]
+                        val path = RoutePlanner().shortestPath(map, start.id, target.id)
+                        if (path.isEmpty()) {
+                            AlertDialog.Builder(this)
+                                .setTitle("暂时没有可用路线")
+                                .setMessage("起点和目标虽然已核实，但它们之间没有完整的 VERIFIED 路线连接。")
+                                .setPositiveButton("知道了", null)
+                                .show()
+                        } else {
+                            val names = path.mapIndexed { index, point -> "${index + 1}. ${point.name}" }
+                            val totalCost = path.zipWithNext().sumOf { (a, b) ->
+                                map.connections.firstOrNull {
+                                    ((it.from == a.id && it.to == b.id) ||
+                                        (it.from == b.id && it.to == a.id)) &&
+                                        it.verification == Verification.VERIFIED
+                                }?.cost ?: 0.0
+                            }
+                            AlertDialog.Builder(this)
+                                .setTitle("已核实路线 · ${path.size} 个点")
+                                .setMessage(names.joinToString("\\n") + "\\n\\n路线权重合计：$totalCost")
+                                .setPositiveButton("完成", null)
+                                .show()
+                        }
+                    }
+                    .setNegativeButton("取消", null)
+                    .show()
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    private fun pointTypeLabel(type: PointType): String = when (type) {
+        PointType.SPAWN -> "出生点"
+        PointType.HIGH_VALUE_LOOT -> "高价值物资"
+        PointType.KEYCARD -> "房卡"
+        PointType.EXTRACTION -> "撤离点"
+        PointType.LANDMARK -> "地标"
+        PointType.DANGER -> "危险区域"
     }
 
     private fun startOverlay() {
