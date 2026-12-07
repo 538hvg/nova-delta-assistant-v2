@@ -23,6 +23,12 @@ object PlayerMarkerProbe {
     internal fun headingDegrees(dx: Double, dy: Double): Double =
         (Math.toDegrees(atan2(dy, dx)) + 360.0) % 360.0
 
+    internal fun isDirectionalShape(area: Int, width: Int, height: Int): Boolean {
+        if (area <= 0 || width <= 0 || height <= 0) return false
+        val fillRatio = area.toDouble() / (width * height).coerceAtLeast(1)
+        return fillRatio in 0.18..0.82
+    }
+
     fun detect(bitmap: Bitmap, crop: MinimapCandidate): PlayerMarkerCandidate? {
         val left = (crop.left * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
         val top = (crop.top * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
@@ -104,8 +110,7 @@ object PlayerMarkerProbe {
             // Reject broad bright HUD labels/rectangles. A directional player
             // marker should occupy a moderate fraction of its bounding box;
             // this is only a shape heuristic, never proof of player identity.
-            val fillRatio = area.toDouble() / (width * height).coerceAtLeast(1)
-            if (fillRatio !in 0.18..0.82) continue
+            if (!isDirectionalShape(area, width, height)) continue
 
             val tip = points.maxByOrNull { index ->
                 val x = index % gridW
