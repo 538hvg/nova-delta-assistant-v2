@@ -1,0 +1,60 @@
+package com.nova.deltaassistant
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Test
+
+class MapDataValidatorTest {
+    private val base = listOf(
+        DeltaMap("zero_dam", "零号大坝", null, emptyList(), emptyList())
+    )
+
+    private fun map(points: List<MapPoint> = emptyList(), edges: List<MapConnection> = emptyList()) =
+        DeltaMap("zero_dam", "零号大坝", null, points, edges)
+
+    private fun point(id: String) = MapPoint(
+        id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED
+    )
+
+    @Test
+    fun acceptsKnownMapWithValidReferences() {
+        MapDataValidator.validate(listOf(map(listOf(point("A"), point("B")),
+            listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))), base)
+    }
+
+    @Test
+    fun rejectsUnknownMap() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(DeltaMap("unknown", "未知", null, emptyList(), emptyList())), base)
+        }
+    }
+
+    @Test
+    fun rejectsDuplicateMapIds() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(), map()), base)
+        }
+    }
+
+    @Test
+    fun rejectsDuplicatePointIds() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(listOf(point("A"), point("A")))), base)
+        }
+    }
+
+    @Test
+    fun rejectsDanglingConnectionEndpoints() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(listOf(point("A")),
+                listOf(MapConnection("A", "missing", 1.0)))), base)
+        }
+    }
+
+    @Test
+    fun rejectsBlankPointLabels() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(listOf(point(" ").copy(name = "")))), base)
+        }
+    }
+}
