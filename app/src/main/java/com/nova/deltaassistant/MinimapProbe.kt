@@ -23,13 +23,16 @@ object MinimapProbe {
 
     fun detect(bitmap: Bitmap): MinimapCandidate? {
         if (bitmap.width < 240 || bitmap.height < 240) return null
-        val size = 0.30
-        val regions = listOf(
-            Region("左上", 0.0, 0.0),
-            Region("右上", 1.0 - size, 0.0),
-            Region("左下", 0.0, 1.0 - size),
-            Region("右下", 1.0 - size, 1.0 - size)
-        )
+        val size = 0.34
+        val starts = listOf(0.0, 0.33, 1.0 - size)
+        val labels = listOf("左", "中", "右")
+        val rows = listOf("上", "中", "下")
+        val regions = buildList {
+            for (row in starts.indices) for (column in starts.indices) {
+                val label = if (row == 1 && column == 1) "屏幕中央" else rows[row] + labels[column]
+                add(Region(label, starts[column], starts[row]))
+            }
+        }
         return regions.mapNotNull { region ->
             val left = (region.left * bitmap.width).toInt()
             val top = (region.top * bitmap.height).toInt()
