@@ -139,51 +139,65 @@ class MultiStopRoutePlanner(
     }
 
     /**
-     * For large target sets, try every reachable first stop instead of committing
-     * to one nearest-neighbour start. This avoids a common directed-route failure:
-     * the closest first stop can strand a later target even when another ordering
-     * completes the whole collection loop.
+     * For large target sets, use a bounded beam rather than a single greedy
+     * continuation. A locally cheapest next stop can strand the remaining
+     * targets even when a slightly longer partial route completes the tour.
+     * The beam keeps several alternatives while bounding memory and CPU work.
      */
     private fun greedyOrder(costs: Array<DoubleArray>, n: Int, hasFinish: Boolean): List<Int>? {
-        var bestOrder: List<Int>? = null
-        var bestCost = Double.POSITIVE_INFINITY
+        data class BeamState(
+            val current: Int,
+            val remaining: Set<Int>,
+            val order: List<Int>,
+            val cost: Double
+        )
 
-        for (first in 0 until n) {
-            val firstCost = costs[0][first + 1]
-            if (!firstCost.isFinite()) continue
-
-            val remaining = (0 until n).toMutableSet().apply { remove(first) }
-            val order = mutableListOf(first)
-            var current = first + 1
-            var totalCost = firstCost
-            var complete = true
-
-            while (remaining.isNotEmpty()) {
-                val next = remaining
-                    .filter { costs[current][it + 1].isFinite() }
-                    .minByOrNull { costs[current][it + 1] }
-                if (next == null) {
-                    complete = false
-                    break
-                }
-                totalCost += costs[current][next + 1]
-                order += next
-                remaining -= next
-                current = next + 1
-            }
-
-            if (!complete) continue
-            if (hasFinish) {
-                val tail = costs[current][costs.lastIndex]
-                if (!tail.isFinite()) continue
-                totalCost += tail
-            }
-            if (totalCost < bestCost) {
-                bestCost = totalCost
-                bestOrder = order
-            }
+        val beamWidth = 256
+        var beam = (0 until n).mapNotNull { first ->
+            val cost = costs[0][first + 1]
+            if (!cost.isFinite()) null else BeamState(
+                current = first,
+                remaining = (0 until n).toSet() - first,
+                order = listOf(first),
+                cost = cost
+            )
         }
-        return bestOrder
+        if (beam.isEmpty()) return null
+
+        while (beam.any { it.remaining.isNotEmpty() }) {
+            val expanded = ArrayList<BeamState>()
+            for (state in beam) {
+                if (state.remaining.isEmpty()) {
+                    expanded += state
+                    continue
+                }
+                for (next in state.remaining) {
+                    val leg = costs[state.current + 1][next + 1]
+                    if (!leg.isFinite()) continue
+                    expanded += BeamState(
+                        current = next,
+                        remaining = state.remaining - next,
+                        order = state.order + next,
+                        cost = state.cost + leg
+                    )
+                }
+            }
+            if (expanded.isEmpty()) return null
+            beam = expanded.sortedBy { candidate ->
+                val finishCost = if (hasFinish && candidate.remaining.isEmpty()) {
+                    costs[candidate.current + 1][costs.lastIndex]
+                } else 0.0
+                candidate.cost + finishCost
+            }.take(beamWidth)
+        }
+
+        return beam.asSequence()
+            .filter { state ->
+                !hasFinish || costs[state.current + 1][costs.lastIndex].isFinite()
+            }
+            .minByOrNull { state ->
+                state.cost + if (hasFinish) costs[state.current + 1][costs.lastIndex] else 0.0
+            }?.order
     }
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
