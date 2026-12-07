@@ -177,7 +177,7 @@ object ScreenFrameState {
     @Volatile var sceneEvidenceSummary: String = "暂无画面证据"
         private set
     @Volatile var selectedMapName: String = "尚未选择地图"
-    @Volatile var detectedRegionSummary: String = "等待区域文字"
+    @Volatile var detectedRegionSummary: String = "等待区域文字"\n    @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
     fun reset() {
@@ -190,7 +190,7 @@ object ScreenFrameState {
         sceneName = "场景未确认"
         sceneConfidence = 0
         sceneEvidenceSummary = "暂无画面证据"
-        detectedRegionSummary = "等待区域文字"
+        detectedRegionSummary = "等待区域文字"\n        minimapCandidateSummary = "尚未发现小地图候选区域"
         analysisStatus = "屏幕采集启动中"
     }
 
@@ -212,7 +212,7 @@ object ScreenFrameState {
             "地图：$map",
             "场景：$sceneName（证据评分 $sceneConfidence/100）",
             "场景线索：$sceneEvidenceSummary",
-            "区域：$detectedRegionSummary",
+            "区域：$detectedRegionSummary",\n            "小地图候选：$minimapCandidateSummary",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
             "累计帧数：$frameCount",
@@ -222,7 +222,7 @@ object ScreenFrameState {
         ).joinToString("\n")
     }
 
-    fun recordOcr(text: String) {
+    fun recordMinimapCandidate(candidate: MinimapCandidate?) {\n        minimapCandidateSummary = candidate?.let {\n            "${it.corner}角候选区域，视觉评分 ${it.confidence}/100（仅候选，尚未定位玩家）"\n        } ?: "未发现足够明显的圆形小地图候选区域"\n    }\n\n    fun recordOcr(text: String) {
         lastOcrText = text.take(500)
         recognizedMapName = MapNameMatcher.detect(text)
         val sceneEvidence = ScreenSceneClassifier.analyze(text)
