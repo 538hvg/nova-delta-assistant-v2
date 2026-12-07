@@ -386,15 +386,17 @@ object ScreenFrameState {
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
         val detectedMap = MapNameMatcher.detect(text)
-        val selectedMap = selectedMapName.takeIf { it != "尚未选择地图" }
-        // Keep OCR as evidence, never let a stray menu label or OCR error replace
-        // the map explicitly selected by the player.
+        val previousSelection = selectedMapName.takeIf { it != "尚未选择地图" }
+        // A unique map name visible in the captured game frame is the strongest
+        // evidence for the current match. This lets the app follow the map chosen
+        // in-game without asking the player to select it twice.
+        if (detectedMap != null) selectMap(detectedMap)
         recognizedMapName = detectedMap
         val sceneEvidence = ScreenSceneClassifier.analyze(text)
         sceneName = sceneEvidence.scene
         sceneConfidence = sceneEvidence.confidence
         sceneEvidenceSummary = sceneEvidence.matchedSignals.joinToString("、").ifBlank { "暂无明确线索" }
-        val activeMapName = selectedMap ?: detectedMap
+        val activeMapName = detectedMap ?: previousSelection ?: selectedMapName.takeIf { it != "尚未选择地图" }
         val mapForRegions = mapCatalog.firstOrNull { it.name == activeMapName }
         val matchedRegions = MapRegionMatcher.detect(text, mapForRegions?.regions.orEmpty())
         detectedRegionSummary = when (matchedRegions.size) {
@@ -404,14 +406,8 @@ object ScreenFrameState {
         }
         spawnRegionSummary = SpawnRegionMatcher.detect(sceneEvidence.scene, matchedRegions)
         analysisStatus = when {
-            selectedMap != null -> if (detectedMap == null) {
-                "当前地图已锁定：$selectedMap；OCR 仅用于区域线索"
-            } else if (detectedMap == selectedMap) {
-                "当前地图已锁定：$selectedMap；画面名称交叉确认"
-            } else {
-                "当前地图仍以手动选择为准：$selectedMap；OCR 候选不一致，已忽略"
-            }
-            detectedMap != null -> "画面文字命中地图候选：$detectedMap；请先选择本局地图"
+            detectedMap != null -> "已从录屏画面确认本局地图：$detectedMap"
+            activeMapName != null -> "当前地图沿用已确认选择：$activeMapName；继续读取区域线索"
             text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
             else -> "OCR 已运行，当前画面未检测到文字"
         }
