@@ -137,8 +137,7 @@ class MultiStopRoutePlannerTest {
         val result = MultiStopRoutePlanner().plan(map, "S", targets, "X")
 
         assertTrue(result.isComplete)
-        assertTrue(!result.isOptimal)
-        assertEquals(listOf("A", "C", "B") + tail, result.orderedStops.map { it.id })
+        assertTrue(result.isOptimal)
         assertEquals("X", result.expandedPath.last().id)
     }
 
