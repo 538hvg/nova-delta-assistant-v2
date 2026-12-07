@@ -50,6 +50,7 @@ class OverlayService : Service() {
     }
 
     private fun refreshStatus() {
+        if (collapsed) return
         val map = ScreenFrameState.recognizedMapName
         val activeMap = map ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" } ?: selectedMapName
         val targetPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
@@ -253,6 +254,7 @@ class OverlayService : Service() {
         collapsed = !collapsed
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
         button.text = if (collapsed) "展开" else "收起"
+        if (!collapsed) refreshStatus()
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
