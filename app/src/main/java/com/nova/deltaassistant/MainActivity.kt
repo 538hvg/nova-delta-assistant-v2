@@ -114,6 +114,12 @@ class MainActivity : Activity() {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://df.qq.com/cp/a20240729directory/")))
             }
         })
+        root.addView(Button(this).apply {
+            text = "打开社区互动地图（出生点/物资/撤离）"
+            setOnClickListener {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://dfloadout.gg/zh/ban-do")))
+            }
+        })
         setContentView(root)
     }
 
