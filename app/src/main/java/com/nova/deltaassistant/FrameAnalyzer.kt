@@ -36,44 +36,57 @@ class FrameAnalyzer {
         if (now - lastStartedAt < 3000L || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
 
-        val bitmap = runCatching { imageToBitmap(image) }.getOrNull()
-        if (bitmap == null) {
-            processing.set(false)
-            ScreenFrameState.analysisStatus = "画面转换失败"
-            return
-        }
+        var ownedBitmap: Bitmap? = null
+        try {
+            val decoded = imageToBitmap(image)
+            ownedBitmap = if (decoded.width > 960) {
+                val height = (decoded.height * (960f / decoded.width)).toInt().coerceAtLeast(1)
+                Bitmap.createScaledBitmap(decoded, 960, height, true).also {
+                    if (it !== decoded && !decoded.isRecycled) decoded.recycle()
+                }
+            } else decoded
 
-        val scaled = if (bitmap.width > 1280) {
-            val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
-            Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
-        } else bitmap
+            val frame = ownedBitmap ?: throw IllegalStateException("画面转换失败")
+            synchronized(sampleLock) {
+                val previous = latestSample
+                latestSample = runCatching { frame.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
+                if (previous != null && !previous.isRecycled) previous.recycle()
+            }
 
-        synchronized(sampleLock) {
-            val previous = latestSample
-            latestSample = runCatching { scaled.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-            if (previous != null && !previous.isRecycled) previous.recycle()
-        }
+            // A failed heuristic probe must not prevent OCR cleanup or wedge the worker.
+            val minimapCandidate = runCatching {
+                MinimapProbe.detect(frame, ScreenFrameState.minimapPreferredRegion)
+            }.getOrNull()
+            ScreenFrameState.recordMinimapCandidate(minimapCandidate)
+            val rawMarkerCandidate = minimapCandidate?.let {
+                runCatching { PlayerMarkerProbe.detect(frame, it) }.getOrNull()
+            }
+            ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(rawMarkerCandidate))
 
-        val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
-        ScreenFrameState.recordMinimapCandidate(minimapCandidate)
-        val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
-        val markerCandidate = markerTracker.update(rawMarkerCandidate)
-        ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
-
-        recognizer.process(InputImage.fromBitmap(scaled, 0))
-            .addOnSuccessListener { result ->
+            val task = recognizer.process(InputImage.fromBitmap(frame, 0))
+            task.addOnSuccessListener { result ->
                 val text = result.textBlocks.joinToString("\n") { it.text }
-                    .replace(Regex("[\t ]+"), " ")
+                    .replace(Regex("[\\t ]+"), " ")
                     .trim()
                 ScreenFrameState.recordOcr(text)
-            }
-            .addOnFailureListener {
+            }.addOnFailureListener {
                 ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
-            }
-            .addOnCompleteListener {
-                if (!scaled.isRecycled) scaled.recycle()
+            }.addOnCompleteListener {
+                if (!frame.isRecycled) frame.recycle()
                 processing.set(false)
             }
+            // Ownership moves to the asynchronous ML Kit completion callback.
+            ownedBitmap = null
+        } catch (error: Exception) {
+            ownedBitmap?.let { if (!it.isRecycled) it.recycle() }
+            processing.set(false)
+            ScreenFrameState.analysisStatus =
+                "本帧分析已安全中止：${error.javaClass.simpleName}"
+        } catch (error: OutOfMemoryError) {
+            ownedBitmap?.let { if (!it.isRecycled) it.recycle() }
+            processing.set(false)
+            ScreenFrameState.analysisStatus = "内存不足，已跳过本帧分析"
+        }
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
