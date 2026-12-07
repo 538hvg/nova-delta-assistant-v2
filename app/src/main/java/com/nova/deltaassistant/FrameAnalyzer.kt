@@ -48,10 +48,13 @@ class FrameAnalyzer {
             Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
         } else bitmap
 
+        // Keep the analyzed bitmap as the latest sample instead of copying a second
+        // full-size bitmap on every OCR cycle. The previous sample is safe to release
+        // because processing is single-flight and its OCR callback has already finished.
         synchronized(sampleLock) {
             val previous = latestSample
-            latestSample = runCatching { scaled.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-            if (previous != null && !previous.isRecycled) previous.recycle()
+            latestSample = scaled
+            if (previous != null && previous !== scaled && !previous.isRecycled) previous.recycle()
         }
 
         val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
@@ -71,7 +74,8 @@ class FrameAnalyzer {
                 ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
             }
             .addOnCompleteListener {
-                if (!scaled.isRecycled) scaled.recycle()
+                val isRetainedSample = synchronized(sampleLock) { latestSample === scaled }
+                if (!isRetainedSample && !scaled.isRecycled) scaled.recycle()
                 processing.set(false)
             }
     }
@@ -86,6 +90,7 @@ class FrameAnalyzer {
         buffer.rewind()
         padded.copyPixelsFromBuffer(buffer)
         val crop = Rect(0, 0, image.width, image.height)
+        if (paddedWidth == image.width) return padded
         val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
         if (result !== padded) padded.recycle()
         return result
