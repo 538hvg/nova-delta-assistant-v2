@@ -54,7 +54,7 @@ class OverlayService : Service() {
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        mapStatus?.text = "地图：$activeMap\n识别：${ScreenFrameState.analysisStatus}\n采集：$frame\n画面文字：$ocr\n出生点：尚未定位\n路线：等待已核实地图数据"
+        mapStatus?.text = "地图：$activeMap\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n出生点：尚未定位\n路线：等待已核实地图数据"
     }
 
     private fun buildPanel() {
