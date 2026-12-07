@@ -2,19 +2,236 @@
   "schema_version": 1,
   "game": "Delta Force",
   "mode": "Warfare / Operations",
-  "catalog_status": "MAP_NAMES_CONFIRMED_POINTS_NOT_YET_VERIFIED",
+  "catalog_status": "REGION_AND_EXTRACTION_REFERENCES_ADDED_COORDINATES_PENDING",
+  "data_source": "https://cn.nbtesportsclub.online/games/Delta/maps",
+  "data_source_note": "区域与撤离文字参考；页面注明底图、楼层图、图标与点位来自《三角洲行动》官方地图工具。此处未导入任何未经核实的坐标。",
   "coordinate_system": {
     "type": "normalized",
     "origin": "top_left",
-    "range": [0.0, 1.0],
+    "range": [
+      0,
+      1
+    ],
     "note": "Coordinates are relative to a verified canonical map image. Never add guessed coordinates."
   },
   "maps": [
-    {"id":"zero_dam","name":"零号大坝","status":"POINTS_PENDING","variants":["常规","机密","绝密","特殊夜间模式"],"points":[],"connections":[]},
-    {"id":"layali_grove","name":"长弓溪谷","status":"POINTS_PENDING","variants":["常规","机密","2.0版本"],"points":[],"connections":[]},
-    {"id":"space_city","name":"航天基地","status":"POINTS_PENDING","variants":["机密","绝密"],"points":[],"connections":[]},
-    {"id":"brakkesh","name":"巴克什","status":"POINTS_PENDING","variants":["常规","机密","绝密"],"points":[],"connections":[]},
-    {"id":"tide_prison","name":"潮汐监狱","status":"POINTS_PENDING","variants":["常规","机密"],"points":[],"connections":[]},
-    {"id":"az3","name":"AZ3 / 超临界","status":"POINTS_PENDING","variants":["常规","机密"],"points":[],"connections":[]}
+    {
+      "id": "zero_dam",
+      "name": "零号大坝",
+      "status": "REGION_AND_EXTRACTION_REFERENCE",
+      "variants": [
+        "常规",
+        "机密",
+        "终夜",
+        "永夜"
+      ],
+      "regions": [
+        "行政辖区",
+        "军营",
+        "水泥厂",
+        "主变电站",
+        "游客中心",
+        "管道区域",
+        "大坝河滩"
+      ],
+      "extraction_references": [
+        "付费撤离点：近大坝河滩",
+        "常规撤离点：近游客中心",
+        "概率撤离点：近游客中心",
+        "条件撤离点：近主变电站；负重限制（仅常规、机密、永夜）",
+        "常规撤离点：近水泥厂",
+        "概率撤离点：近水泥厂",
+        "条件撤离点：近管道区域；丢弃背包",
+        "电梯撤离点：近行政辖区 2F（仅常规、永夜）",
+        "电梯撤离点：近主变电站；工业电梯开关（仅常规、永夜）",
+        "电梯撤离点：近行政辖区；开启工业电梯、2F",
+        "电梯撤离点：近行政辖区（仅机密、终夜）",
+        "电梯撤离点：近主变电站；开启工业电梯（仅机密、终夜）"
+      ],
+      "points": [],
+      "connections": []
+    },
+    {
+      "id": "layali_grove",
+      "name": "长弓溪谷",
+      "status": "REGION_AND_EXTRACTION_REFERENCE",
+      "variants": [
+        "常规",
+        "机密",
+        "2.0版本待核对"
+      ],
+      "regions": [
+        "钻石皇后酒店",
+        "储藏站",
+        "加尔比旧址",
+        "变电站",
+        "哈夫克雷达站",
+        "坠机之地",
+        "小型庄园",
+        "小火车站",
+        "检查站",
+        "沙径牧场",
+        "荒废村庄",
+        "蓝港码头",
+        "超星车站",
+        "阿米亚小镇",
+        "溪谷运河",
+        "溪谷水道",
+        "溪谷岩洞（地下）",
+        "储藏站码头",
+        "溪谷静水湾"
+      ],
+      "extraction_references": [
+        "付费撤离点：近溪谷运河",
+        "常规撤离点：近加尔比旧址",
+        "概率撤离点：近变电站",
+        "概率撤离点：近阿米亚小镇",
+        "常规撤离点：近沙径牧场（仅常规；常规坠机事件）",
+        "常规撤离点：近荒废村庄",
+        "条件撤离点：近阿米亚小镇（仅常规）",
+        "列车撤离点：近超星车站",
+        "条件撤离点：近沙径牧场；丢弃背包（仅机密；机密坠机事件）"
+      ],
+      "points": [],
+      "connections": []
+    },
+    {
+      "id": "space_city",
+      "name": "航天基地",
+      "status": "REGION_AND_EXTRACTION_REFERENCE",
+      "variants": [
+        "机密",
+        "绝密"
+      ],
+      "regions": [
+        "宿舍区",
+        "中控区",
+        "中控桥",
+        "工业区",
+        "罐装区",
+        "离心机室",
+        "浮力室",
+        "蓝室",
+        "黑室",
+        "总裁室",
+        "中心花园",
+        "水平试车场",
+        "发射区"
+      ],
+      "extraction_references": [
+        "拉闸撤离点：近中心花园",
+        "丢包撤离点：近水平试车场；丢弃背包",
+        "行动撤离点：近发射区"
+      ],
+      "points": [],
+      "connections": []
+    },
+    {
+      "id": "brakkesh",
+      "name": "巴克什",
+      "status": "REGION_AND_EXTRACTION_REFERENCE",
+      "variants": [
+        "常规",
+        "机密",
+        "绝密"
+      ],
+      "regions": [
+        "皇家博物馆",
+        "阿萨拉营地",
+        "樱桃小镇",
+        "巴克什集市",
+        "蓝调山城",
+        "巴克什大浴场",
+        "蓝汀旅馆",
+        "停车场",
+        "阿坦亚遗址"
+      ],
+      "extraction_references": [
+        "拉闸撤离点：近巴克什大浴场（仅常规）",
+        "拉闸撤离点：近皇家博物馆",
+        "条件撤离点：近巴克什大浴场；丢弃背包",
+        "条件撤离点：近皇家博物馆；上交 2 个身份牌",
+        "行动撤离点：近阿坦亚遗址；护送博士"
+      ],
+      "points": [],
+      "connections": []
+    },
+    {
+      "id": "tide_prison",
+      "name": "潮汐监狱",
+      "status": "REGION_AND_EXTRACTION_REFERENCE",
+      "variants": [
+        "常规",
+        "机密"
+      ],
+      "regions": [
+        "行政区",
+        "卸货区",
+        "东侧上层入口",
+        "西侧上层入口",
+        "电梯井",
+        "医疗实验区",
+        "禁闭区",
+        "牢房",
+        "施工区",
+        "潮汐控制室",
+        "东侧小岛",
+        "东瞭望台区",
+        "西瞭望台区",
+        "蓄水区",
+        "囚犯活动区",
+        "水动力渠"
+      ],
+      "extraction_references": [
+        "延迟撤离点：近蓄水区",
+        "丢包撤离点：近施工区",
+        "拉闸撤离点：近水动力渠",
+        "拉闸撤离点：近潮汐控制室",
+        "拉闸撤离点：近牢房"
+      ],
+      "points": [],
+      "connections": []
+    },
+    {
+      "id": "az3",
+      "name": "AZ3 / 超临界",
+      "status": "REGION_AND_EXTRACTION_REFERENCE",
+      "variants": [
+        "常规",
+        "机密"
+      ],
+      "regions": [
+        "RBMK反应堆",
+        "应急火电站",
+        "老科学院",
+        "乏燃料处理厂",
+        "后处理厂",
+        "运输仓库",
+        "海水处理区",
+        "海边办公楼",
+        "仿星器研究所",
+        "压水堆",
+        "废水堆放区",
+        "石棺",
+        "核电站水道",
+        "核电站外海"
+      ],
+      "extraction_references": [
+        "条件撤离点：近 RBMK 反应堆；标杆行动开启",
+        "概率撤离点：近应急火电站（仅常规）",
+        "条件撤离点：近运输仓库；丢弃背包",
+        "常规撤离点：近乏燃料处理厂",
+        "常规撤离点：近后处理厂（仅常规）",
+        "条件撤离点：近海边办公楼；丢弃背包",
+        "常规撤离点：近海水处理区",
+        "常规撤离点：近废水堆放区；丢弃背包（仅常规）",
+        "付费撤离点：近石棺 2F",
+        "概率撤离点：近核电站水道 2F（仅常规）",
+        "概率撤离点：近后处理厂（仅机密）",
+        "概率撤离点：近废水堆放区（仅机密）"
+      ],
+      "points": [],
+      "connections": []
+    }
   ]
 }
