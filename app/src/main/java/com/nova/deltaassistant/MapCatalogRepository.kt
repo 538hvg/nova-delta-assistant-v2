@@ -3,9 +3,15 @@ package com.nova.deltaassistant
 import android.content.Context
 import android.net.Uri
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.InputStream
 
 class MapCatalogRepository(private val context: Context) {
+    companion object {
+        private const val MAX_CATALOG_BYTES = 2 * 1024 * 1024
+    }
+
     private val importedFile: File
         get() = File(File(context.filesDir, "maps").apply { mkdirs() }, "imported_catalog.json")
 
@@ -13,6 +19,9 @@ class MapCatalogRepository(private val context: Context) {
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         if (!importedFile.isFile) return base
         val imported = runCatching {
+            require(importedFile.length() in 1..MAX_CATALOG_BYTES.toLong()) {
+                "本地地图数据文件过大或为空"
+            }
             parseCatalog(importedFile.readText()).also { MapDataValidator.validate(it, base) }
         }.getOrElse { return base }
         val importedById = imported.associateBy { it.id }
@@ -28,8 +37,9 @@ class MapCatalogRepository(private val context: Context) {
     }
 
     fun importFrom(uri: Uri): Int {
-        val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            ?: error("无法读取所选文件")
+        val raw = context.contentResolver.openInputStream(uri)?.use {
+            readUtf8Limited(it, MAX_CATALOG_BYTES)
+        } ?: error("无法读取所选文件")
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         val imported = parseCatalog(raw)
         MapDataValidator.validate(imported, base)
@@ -51,6 +61,20 @@ class MapCatalogRepository(private val context: Context) {
         }
         backup.delete()
         return imported.sumOf { it.points.size }
+    }
+
+    private fun readUtf8Limited(input: InputStream, maxBytes: Int): String {
+        val output = ByteArrayOutputStream()
+        val buffer = ByteArray(8 * 1024)
+        var total = 0
+        while (true) {
+            val count = input.read(buffer)
+            if (count < 0) break
+            total += count
+            require(total <= maxBytes) { "地图数据超过 2 MB，已拒绝导入以保护手机性能" }
+            output.write(buffer, 0, count)
+        }
+        return output.toString(Charsets.UTF_8.name())
     }
 
     private fun parseCatalog(raw: String): List<DeltaMap> {
