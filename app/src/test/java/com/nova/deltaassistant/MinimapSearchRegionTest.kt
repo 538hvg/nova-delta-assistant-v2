@@ -9,7 +9,6 @@ class MinimapSearchRegionTest {
         val regions = MinimapProbe.searchRegions(1280, 720)
         assertEquals(9, regions.size)
         regions.forEach { region ->
-            assertEquals(region.side, region.side)
             assertTrue(region.left >= 0 && region.top >= 0)
             assertTrue(region.left + region.side <= 1280)
             assertTrue(region.top + region.side <= 720)
@@ -23,7 +22,6 @@ class MinimapSearchRegionTest {
         regions.forEach { region ->
             assertTrue(region.left + region.side <= 720)
             assertTrue(region.top + region.side <= 1280)
-            assertEquals(region.side, region.side)
         }
     }
 }
