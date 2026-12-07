@@ -13,7 +13,9 @@ class MapCatalogRepository(private val context: Context) {
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         if (!importedFile.isFile) return base
         val imported = runCatching {
-            parseCatalog(importedFile.readText()).also { MapDataValidator.validate(it, base) }
+            importedFile.inputStream().use { input ->
+                parseCatalog(BoundedJsonReader.read(input)).also { MapDataValidator.validate(it, base) }
+            }
         }.getOrElse { return base }
         val importedById = imported.associateBy { it.id }
         return base.map { original ->
@@ -28,8 +30,9 @@ class MapCatalogRepository(private val context: Context) {
     }
 
     fun importFrom(uri: Uri): Int {
-        val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            ?: error("无法读取所选文件")
+        val raw = context.contentResolver.openInputStream(uri)?.use { input ->
+            BoundedJsonReader.read(input)
+        } ?: error("无法读取所选文件")
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         val imported = parseCatalog(raw)
         MapDataValidator.validate(imported, base)
