@@ -23,7 +23,7 @@ Android companion app for Delta Force Operations navigation.
 - The local map catalog has region and extraction-condition references, but **no verified map coordinates, map images, spawn points, loot points, keycard points, or route edges have been imported yet**.
 - Region OCR results are candidates only. They do not prove the player's exact position.
 - Extraction references are text-only; actual exit availability and conditions must be checked in the current match.
-- The embedded community map viewer is an online reference, not a locally cached coordinate database.
+- The embedded community map viewer is an online reference, not a locally cached coordinate database. It opens each of the six current map pages directly and exposes their floor/layer filters.
 
 ## Data provenance
 
@@ -108,6 +108,14 @@ A successful GitHub Actions run publishes the debug APK as the `NOVA-Delta-Assis
 - 物资刷新状态不参与规划：地图点代表“值得检查的位置”，是否实际刷出由玩家自行判断。
 - 当前内置地图目录仍未导入真实点位坐标和道路连接，因此需要先完成公开地图数据整理与坐标/路网校准，功能才会生成可用实战路线。
 
+
+## V2.21.0：六图直达与专属大红点位细化
+
+- 社区互动地图新增六张地图直达按钮；若已在主界面选择地图，会直接打开对应地图页面。
+- 潮汐监狱海洋之泪拆分为 10 条独立检查线索；雷明顿打字机拆分为 8 条独立检查线索（供电房两张沙发分别列项）。
+- 巴克什测距仪拆分为 10 条独立位置线索，补充楼层、房间入口与室内地标说明。
+- 以上为公开攻略描述级点位；尚未从地图底图逐个标定像素坐标，因此仍不进入 VERIFIED 路线图，不会生成伪精确导航。
+- DFLoadout 地图页面在 2026-12-05 更新了标记位置和室内楼层组织；NOVA 通过在线地图提供核对入口，不复制第三方地图底图数据。
 
 ## V2.18.0：烽火地带全地图特产大红手册
 

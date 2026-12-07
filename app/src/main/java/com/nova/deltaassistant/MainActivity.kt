@@ -144,9 +144,11 @@ class MainActivity : Activity() {
             }
         })
         root.addView(Button(this).apply {
-            text = "打开社区互动地图（出生点/物资/撤离）"
+            text = "打开六图互动地图（物资/出生点/撤离/楼层）"
             setOnClickListener {
-                startActivity(Intent(this@MainActivity, MapReferenceActivity::class.java))
+                startActivity(Intent(this@MainActivity, MapReferenceActivity::class.java).apply {
+                    putExtra(MapReferenceActivity.EXTRA_MAP_ID, selectedMap?.id)
+                })
             }
         })
         setContentView(root)

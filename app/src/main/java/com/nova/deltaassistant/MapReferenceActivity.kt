@@ -13,10 +13,22 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.HorizontalScrollView
 import android.widget.ProgressBar
 import android.widget.TextView
 
 class MapReferenceActivity : Activity() {
+    companion object { const val EXTRA_MAP_ID = "extra_map_id" }
+
+    private data class MapShortcut(val id: String, val label: String, val url: String)
+    private val mapShortcuts = listOf(
+        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero"),
+        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali"),
+        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian"),
+        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh"),
+        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu"),
+        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3")
+    )
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
     private lateinit var status: TextView
@@ -43,6 +55,18 @@ class MapReferenceActivity : Activity() {
         }
         header.addView(status, LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(header)
+
+        val mapPicker = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
+        val mapButtons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        mapShortcuts.forEach { shortcut ->
+            mapButtons.addView(Button(this).apply {
+                text = shortcut.label
+                textSize = 12f
+                setOnClickListener { openMap(shortcut) }
+            }, LinearLayout.LayoutParams(-2, dp(42)).apply { marginEnd = dp(6) })
+        }
+        mapPicker.addView(mapButtons)
+        root.addView(mapPicker)
 
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
@@ -94,7 +118,15 @@ class MapReferenceActivity : Activity() {
         root.addView(webView, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
-        webView.loadUrl("https://dfloadout.gg/zh/ban-do")
+        val requestedMap = intent.getStringExtra(EXTRA_MAP_ID)
+        val initialMap = mapShortcuts.firstOrNull { it.id == requestedMap }
+        if (initialMap != null) openMap(initialMap)
+        else webView.loadUrl("https://dfloadout.gg/zh/ban-do")
+    }
+
+    private fun openMap(map: MapShortcut) {
+        status.text = "正在打开地图互动页面…"
+        webView.loadUrl(map.url)
     }
 
     @Deprecated("Deprecated by Android; retained for compatibility")
