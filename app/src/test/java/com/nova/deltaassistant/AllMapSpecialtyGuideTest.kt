@@ -63,8 +63,9 @@ class AllMapSpecialtyGuideTest {
         }
         assertEquals(15, coffee.size)
         assertEquals(8, scepter.size)
+        assertTrue(scepter.all { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
         assertEquals(15, coffee.count { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
-        assertTrue(coffee.all { it.evidence == GuideEvidence.SINGLE_SOURCE })
+        assertTrue(coffee.all { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
         assertTrue(scepter.all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
     }
 
@@ -101,7 +102,7 @@ class AllMapSpecialtyGuideTest {
             it.mapId == "brakkesh" && it.itemName == "万金泪冠 / 纵横 / 天圆地方（三幻神共享池）"
         }
         assertEquals(7, shared.size)
-        assertEquals(2, shared.count { it.evidence == GuideEvidence.MULTI_SOURCE })
+        assertTrue(shared.all { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
         assertTrue(shared.all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
     }
 
