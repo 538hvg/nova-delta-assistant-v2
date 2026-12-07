@@ -15,7 +15,6 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.activity.OnBackPressedCallback
 
 class MapReferenceActivity : Activity() {
     private lateinit var webView: WebView
@@ -95,12 +94,12 @@ class MapReferenceActivity : Activity() {
         root.addView(webView, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
-            }
-        })
         webView.loadUrl("https://dfloadout.gg/zh/ban-do")
+    }
+
+    @Deprecated("Deprecated by Android; retained for compatibility")
+    override fun onBackPressed() {
+        if (::webView.isInitialized && webView.canGoBack()) webView.goBack() else super.onBackPressed()
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
