@@ -206,7 +206,7 @@ class MainActivity : Activity() {
                         GuidePositionType.AREA_HINT -> "区域线索"
                     }
                     val verificationLabel = if (it.evidence == GuideEvidence.NEEDS_VERIFICATION) "·待核对" else ""
-                    val timeLabel = if (it.itemName.contains("联动纸箱")) "·限时至12/17" else ""
+                    val timeLabel = if (it.itemName.contains("联动纸箱")) { if (AllMapSpecialtyGuide.isMetalGearEventActive()) "·限时至12/17" else "·活动已结束" } else ""
                     "${it.itemName}${timeLabel}｜${it.area}｜${it.floor}（${positionLabel}${verificationLabel}）" +
                         if (it.requiresAccess) "（有特殊进入/事件条件）" else ""
                 }.toTypedArray()
