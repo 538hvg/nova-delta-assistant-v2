@@ -178,7 +178,7 @@ class MainActivity : Activity() {
                             }
                             AlertDialog.Builder(this)
                                 .setTitle("已核实路线 · ${path.size} 个点")
-                                .setMessage(names.joinToString("\\n") + "\\n\\n路线权重合计：$totalCost")
+                                .setMessage(names.joinToString("\n") + "\n\n路线权重合计：$totalCost")
                                 .setPositiveButton("完成", null)
                                 .show()
                         }
