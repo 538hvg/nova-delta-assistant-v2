@@ -23,9 +23,11 @@ class HeadingStabilityTracker(
     @Synchronized
     fun update(reading: CompassHudReading?): CompassHudReading? {
         if (reading == null) {
+            // A missing OCR observation invalidates the live heading immediately.
+            // Do not reuse the last stable compass value for a later navigation frame.
             misses++
-            if (misses >= 2) samples.clear()
-            return snapshot()
+            samples.clear()
+            return null
         }
         misses = 0
         val previous = samples.lastOrNull()
