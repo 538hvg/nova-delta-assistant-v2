@@ -17,7 +17,14 @@ data class MapPoint(
     }
 }
 
-data class MapConnection(val from: String, val to: String, val cost: Double)
+data class MapConnection(
+    val from: String,
+    val to: String,
+    val cost: Double,
+    val verification: Verification = Verification.UNKNOWN
+) {
+    init { require(cost > 0.0) { "Connection cost must be positive" } }
+}
 
 data class DeltaMap(
     val id: String,
