@@ -38,8 +38,8 @@ class FrameAnalyzer {
 
         recognizer.process(InputImage.fromBitmap(scaled, 0))
             .addOnSuccessListener { result ->
-                val text = result.textBlocks.joinToString(" ") { it.text }
-                    .replace(Regex("\\s+"), " ")
+                val text = result.textBlocks.joinToString("\n") { it.text }
+                    .replace(Regex("[\t ]+"), " ")
                     .trim()
                 ScreenFrameState.recordOcr(text)
             }
