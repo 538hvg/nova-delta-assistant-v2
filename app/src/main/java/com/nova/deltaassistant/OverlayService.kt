@@ -131,6 +131,11 @@ class OverlayService : Service() {
             }
         })
         content.addView(Button(this).apply {
+            text = "打开本地图路线/点位工具"
+            textSize = 10f
+            setOnClickListener { openCurrentMapRouteTool() }
+        })
+        content.addView(Button(this).apply {
             text = "完成当前目标 → 下一个"
             textSize = 10f
             setOnClickListener { advanceTarget() }
@@ -191,6 +196,18 @@ class OverlayService : Service() {
         }
         layoutParams = params
         windowManager?.addView(container, params)
+    }
+
+    private fun openCurrentMapRouteTool() {
+        val mapName = ScreenFrameState.recognizedMapName
+            ?: ScreenFrameState.selectedMapName
+        val mapId = AllMapSpecialtyGuide.entries.firstOrNull { it.mapName == mapName }?.mapId
+        val intent = Intent(this, MapReferenceActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (mapId != null) putExtra(MapReferenceActivity.EXTRA_MAP_ID, mapId)
+            putExtra(MapReferenceActivity.EXTRA_SOURCE_MODE, 1)
+        }
+        startActivity(intent)
     }
 
     private fun advanceTarget() {

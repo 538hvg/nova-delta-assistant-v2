@@ -325,14 +325,15 @@ object AllMapSpecialtyGuide {
         MapSpecialtyEntry("az3", "AZ3 / 超临界", "浓缩铀样本 / 反应堆冷却核心", "核心反应堆左前方台子后",
             "在 14 号位置左前方进入建筑，检查台子后方位置。", GuideEvidence.MULTI_SOURCE,
             "https://gl.ali213.net/html/2026-7/1787667.html ；https://www.18183.com/gonglue/202608/nkl131eg.html", floor = "1F", requiresAccess = true),
-        MapSpecialtyEntry(
-            "az3", "AZ3 / 超临界", "等离子切割机", "乏燃料处理厂 / 应急火电站 / 仿星器研究所",
-            "S12 攻略称该物品可从各类容器随机掉落，也有露天概率点；列出的 AZ3 位置包括乏燃料处理厂旁红房一层、应急火电站复活点右侧房间、仿星器研究所下方仓库二层。属于概率点，不是必刷承诺。",
-            GuideEvidence.SINGLE_SOURCE,
-            "https://www.yangtuoyou.com/article/9283.html",
-            positionType = GuidePositionType.PROBABILITY_AREA
-        )
-,
+        MapSpecialtyEntry("az3", "AZ3 / 超临界", "等离子切割机", "乏燃料处理厂旁红房一层",
+            "进入乏燃料处理厂旁的红房一层，检查室内概率点；容器也可能随机出现，不保证本局刷新。", GuideEvidence.SINGLE_SOURCE,
+            "https://www.yangtuoyou.com/article/9283.html", positionType = GuidePositionType.PROBABILITY_AREA, floor = "1F"),
+        MapSpecialtyEntry("az3", "AZ3 / 超临界", "等离子切割机", "应急火电站复活点右侧房间",
+            "从应急火电站复活点进入右侧房间，检查室内概率点。", GuideEvidence.SINGLE_SOURCE,
+            "https://www.yangtuoyou.com/article/9283.html", positionType = GuidePositionType.PROBABILITY_AREA),
+        MapSpecialtyEntry("az3", "AZ3 / 超临界", "等离子切割机", "仿星器研究所下方仓库二楼",
+            "到仿星器研究所下方仓库，上二楼检查室内概率点。", GuideEvidence.SINGLE_SOURCE,
+            "https://www.yangtuoyou.com/article/9283.html", positionType = GuidePositionType.PROBABILITY_AREA, floor = "2F"),
         MapSpecialtyEntry("zero_dam", "零号大坝", "房卡点", "游客中心二楼右侧房间",
             "检查两个沙发中间的茶几；这是公开攻略反复提及的高优先级露天刷卡位置。", GuideEvidence.MULTI_SOURCE,
             "https://www.18183.com/gonglue/202607/5pt524ms.html ；https://www.taptap.cn/moment/730841324894293028", floor = "2F"),
