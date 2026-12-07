@@ -26,7 +26,6 @@ class MarkerStabilityTrackerTest {
     @Test fun twoMissingFramesClearCandidate() {
         val tracker = MarkerStabilityTracker(5)
         tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18))
-        tracker.update(null)
         assertNotNull(tracker.update(null))
         assertEquals(null, tracker.update(null))
     }
