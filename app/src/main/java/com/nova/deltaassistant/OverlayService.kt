@@ -30,8 +30,10 @@ class OverlayService : Service() {
     private val uiHandler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
-            refreshStatus()
-            uiHandler.postDelayed(this, 2000L)
+            if (!collapsed) {
+                refreshStatus()
+                uiHandler.postDelayed(this, 2000L)
+            }
         }
     }
 
@@ -254,7 +256,13 @@ class OverlayService : Service() {
         collapsed = !collapsed
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
         button.text = if (collapsed) "展开" else "收起"
-        if (!collapsed) refreshStatus()
+        if (!collapsed) {
+            refreshStatus()
+            uiHandler.removeCallbacks(refresh)
+            uiHandler.post(refresh)
+        } else {
+            uiHandler.removeCallbacks(refresh)
+        }
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
