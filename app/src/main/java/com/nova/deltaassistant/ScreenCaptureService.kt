@@ -172,6 +172,10 @@ object ScreenFrameState {
     @Volatile var analysisStatus: String = "等待屏幕授权"
     @Volatile var captureActive: Boolean = false
     @Volatile var sceneName: String = "场景未确认"
+    @Volatile var sceneConfidence: Int = 0
+        private set
+    @Volatile var sceneEvidenceSummary: String = "暂无画面证据"
+        private set
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
@@ -184,6 +188,8 @@ object ScreenFrameState {
         lastOcrText = ""
         recognizedMapName = null
         sceneName = "场景未确认"
+        sceneConfidence = 0
+        sceneEvidenceSummary = "暂无画面证据"
         detectedRegionSummary = "等待区域文字"
         analysisStatus = "屏幕采集启动中"
     }
@@ -196,10 +202,33 @@ object ScreenFrameState {
         analysisStatus = "屏幕帧已接收，正在分析"
     }
 
+    fun buildDiagnosticReport(): String {
+        val map = recognizedMapName ?: selectedMapName
+        return listOf(
+            "NOVA 识别诊断报告",
+            "时间：${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())}",
+            "设备：${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}",
+            "Android：${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})",
+            "地图：$map",
+            "场景：$sceneName（证据评分 $sceneConfidence/100）",
+            "场景线索：$sceneEvidenceSummary",
+            "区域：$detectedRegionSummary",
+            "采集：${if (captureActive) "运行中" else "未启动"}",
+            "画面尺寸：${lastWidth}×${lastHeight}",
+            "累计帧数：$frameCount",
+            "识别状态：$analysisStatus",
+            "OCR 文字：",
+            lastOcrText.ifBlank { "（无）" }
+        ).joinToString("\n")
+    }
+
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
         recognizedMapName = MapNameMatcher.detect(text)
-        sceneName = ScreenSceneClassifier.detect(text)
+        val sceneEvidence = ScreenSceneClassifier.analyze(text)
+        sceneName = sceneEvidence.scene
+        sceneConfidence = sceneEvidence.confidence
+        sceneEvidenceSummary = sceneEvidence.matchedSignals.joinToString("、").ifBlank { "暂无明确线索" }
         val mapForRegions = mapCatalog.firstOrNull { it.name == (recognizedMapName ?: selectedMapName) }
         val matchedRegions = MapRegionMatcher.detect(text, mapForRegions?.regions.orEmpty())
         detectedRegionSummary = when (matchedRegions.size) {
