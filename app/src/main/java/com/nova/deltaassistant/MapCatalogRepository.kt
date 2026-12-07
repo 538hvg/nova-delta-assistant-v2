@@ -72,7 +72,10 @@ class MapCatalogRepository(private val context: Context) {
                             y = p.getDouble("y"),
                             verification = enumValue(p.optString("verification")),
                             note = p.optString("note"),
-                            floor = p.optString("floor", "UNKNOWN")
+                            floor = p.optString("floor", "UNKNOWN"),
+                            coordinateMapVersion = p.optString("coordinate_map_version").takeIf { it.isNotBlank() },
+                            coordinateSource = p.optString("coordinate_source").takeIf { it.isNotBlank() },
+                            coordinateConfidence = if (p.has("coordinate_confidence") && !p.isNull("coordinate_confidence")) p.getDouble("coordinate_confidence") else null
                         ))
                     }
                 }
@@ -87,7 +90,10 @@ class MapCatalogRepository(private val context: Context) {
                             verification = enumValue(edge.optString("verification")),
                             bidirectional = edge.optBoolean("bidirectional", true),
                             requiresAccess = edge.optBoolean("requires_access", false),
-                            accessCondition = edge.optString("access_condition")
+                            accessCondition = edge.optString("access_condition"),
+                            mapVersion = edge.optString("map_version").takeIf { it.isNotBlank() },
+                            source = edge.optString("source").takeIf { it.isNotBlank() },
+                            confidence = if (edge.has("confidence") && !edge.isNull("confidence")) edge.getDouble("confidence") else null
                         ))
                     }
                 }
