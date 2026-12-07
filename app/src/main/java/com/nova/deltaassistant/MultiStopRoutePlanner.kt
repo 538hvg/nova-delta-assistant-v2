@@ -1,0 +1,156 @@
+package com.nova.deltaassistant
+
+/**
+ * Builds a multi-stop collection route over the VERIFIED walking graph.
+ *
+ * Target order is optimized independently of whether an item actually spawned.
+ * The planner only routes to map locations; it never predicts loot contents.
+ */
+data class MultiStopRouteResult(
+    val orderedStops: List<MapPoint>,
+    val expandedPath: List<MapPoint>,
+    val totalCost: Double,
+    val unreachableTargets: List<MapPoint>,
+    val isOptimal: Boolean
+) {
+    val isComplete: Boolean get() = unreachableTargets.isEmpty()
+}
+
+class MultiStopRoutePlanner(
+    private val routePlanner: RoutePlanner = RoutePlanner()
+) {
+    private data class State(val cost: Double, val order: List<Int>)
+
+    fun plan(
+        map: DeltaMap,
+        startPointId: String,
+        targetPointIds: List<String>,
+        finishPointId: String? = null
+    ): MultiStopRouteResult {
+        val points = map.points.associateBy { it.id }
+        val start = points[startPointId]
+            ?: return MultiStopRouteResult(emptyList(), emptyList(), 0.0, emptyList(), false)
+        if (start.verification != Verification.VERIFIED) {
+            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, emptyList(), false)
+        }
+        val finish = finishPointId?.let(points::get)
+        if (finishPointId != null && (finish == null || finish.verification != Verification.VERIFIED)) {
+            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, emptyList(), false)
+        }
+
+        val targets = targetPointIds.distinct()
+            .filter { it != startPointId && it != finishPointId }
+            .mapNotNull(points::get)
+        val invalid = targetPointIds.distinct()
+            .filter { it != startPointId && it != finishPointId }
+            .mapNotNull { id -> points[id]?.takeIf { it.verification != Verification.VERIFIED } }
+        val missing = targetPointIds.distinct()
+            .filter { it != startPointId && it != finishPointId && points[it] == null }
+            .map { MapPoint(it, it, PointType.LANDMARK, 0.5, 0.5, Verification.UNKNOWN, "目标点不存在") }
+        val requestedInvalid = invalid + missing
+        if (requestedInvalid.isNotEmpty()) {
+            return MultiStopRouteResult(emptyList(), emptyList(), 0.0, requestedInvalid, false)
+        }
+
+        val nodes = listOf(start) + targets + listOfNotNull(finish)
+        val paths = Array(nodes.size) { arrayOfNulls<List<MapPoint>>(nodes.size) }
+        val costs = Array(nodes.size) { DoubleArray(nodes.size) { Double.POSITIVE_INFINITY } }
+        for (i in nodes.indices) {
+            for (j in nodes.indices) {
+                if (i == j) {
+                    paths[i][j] = listOf(nodes[i])
+                    costs[i][j] = 0.0
+                } else {
+                    val path = routePlanner.shortestPath(map, nodes[i].id, nodes[j].id)
+                    if (path.isNotEmpty()) {
+                        paths[i][j] = path
+                        costs[i][j] = pathCost(map, path)
+                    }
+                }
+            }
+        }
+
+        val n = targets.size
+        if (n == 0) {
+            val endPath = if (finish != null) paths[0][nodes.lastIndex] else listOf(start)
+            if (endPath == null) return MultiStopRouteResult(emptyList(), emptyList(), 0.0, listOfNotNull(finish), false)
+            return MultiStopRouteResult(emptyList(), endPath, pathCost(map, endPath), emptyList(), true)
+        }
+
+        val optimal = n <= 12
+        val order = if (optimal) {
+            exactOrder(costs, n, finish != null)
+        } else {
+            greedyOrder(costs, n, finish != null)
+        } ?: return MultiStopRouteResult(emptyList(), emptyList(), 0.0, targets, optimal)
+
+        val routeIndices = listOf(0) + order.map { it + 1 } + if (finish != null) listOf(nodes.lastIndex) else emptyList()
+        val expanded = mutableListOf<MapPoint>()
+        for ((from, to) in routeIndices.zipWithNext()) {
+            val leg = paths[from][to]
+                ?: return MultiStopRouteResult(emptyList(), emptyList(), 0.0, targets, optimal)
+            expanded += if (expanded.isEmpty()) leg else leg.drop(1)
+        }
+        val orderedStops = order.map { targets[it] }
+        return MultiStopRouteResult(
+            orderedStops = orderedStops,
+            expandedPath = expanded,
+            totalCost = routeIndices.zipWithNext().sumOf { (a, b) -> costs[a][b] },
+            unreachableTargets = emptyList(),
+            isOptimal = optimal
+        )
+    }
+
+    private fun exactOrder(costs: Array<DoubleArray>, n: Int, hasFinish: Boolean): List<Int>? {
+        val states = mutableMapOf<Pair<Int, Int>, State>()
+        for (i in 0 until n) {
+            val cost = costs[0][i + 1]
+            if (cost.isFinite()) states[1 shl i to i] = State(cost, listOf(i))
+        }
+        val full = (1 shl n) - 1
+        for (mask in 1..full) {
+            for (last in 0 until n) {
+                val state = states[mask to last] ?: continue
+                for (next in 0 until n) {
+                    if (mask and (1 shl next) != 0) continue
+                    val leg = costs[last + 1][next + 1]
+                    if (!leg.isFinite()) continue
+                    val nextMask = mask or (1 shl next)
+                    val candidate = State(state.cost + leg, state.order + next)
+                    val key = nextMask to next
+                    if (candidate.cost < (states[key]?.cost ?: Double.POSITIVE_INFINITY)) states[key] = candidate
+                }
+            }
+        }
+        return (0 until n).mapNotNull { last ->
+            states[full to last]?.let { state ->
+                val tail = if (hasFinish) costs[last + 1][costs.lastIndex] else 0.0
+                if (tail.isFinite()) State(state.cost + tail, state.order) else null
+            }
+        }.minByOrNull { it.cost }?.order
+    }
+
+    private fun greedyOrder(costs: Array<DoubleArray>, n: Int, hasFinish: Boolean): List<Int>? {
+        val remaining = (0 until n).toMutableSet()
+        val order = mutableListOf<Int>()
+        var current = 0
+        while (remaining.isNotEmpty()) {
+            val next = remaining.filter { costs[current][it + 1].isFinite() }
+                .minByOrNull { costs[current][it + 1] } ?: return null
+            order += next
+            remaining -= next
+            current = next + 1
+        }
+        if (hasFinish && !costs[current][costs.lastIndex].isFinite()) return null
+        return order
+    }
+
+    private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
+        return path.zipWithNext().sumOf { (a, b) ->
+            map.connections.firstOrNull {
+                it.verification == Verification.VERIFIED &&
+                    ((it.from == a.id && it.to == b.id) || (it.from == b.id && it.to == a.id))
+            }?.cost ?: Double.POSITIVE_INFINITY
+        }
+    }
+}
