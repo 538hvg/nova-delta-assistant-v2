@@ -15,16 +15,26 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 class OverlayService : Service() {
+    companion object { const val EXTRA_MAP_NAME = "extra_map_name" }
+
     private var windowManager: WindowManager? = null
     private var root: LinearLayout? = null
     private var body: LinearLayout? = null
+    private var mapStatus: TextView? = null
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
+    private var selectedMapName = "尚未选择地图"
 
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         buildPanel()
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
+        mapStatus?.text = "当前地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
+        return START_STICKY
     }
 
     private fun buildPanel() {
@@ -65,21 +75,17 @@ class OverlayService : Service() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(4), dp(8), dp(4), dp(4))
         }
-        content.addView(TextView(this).apply {
-            text = "当前状态：待识别地图"
-            textSize = 12f
-            setTextColor(Color.WHITE)
-        })
-        content.addView(TextView(this).apply {
-            text = "地图资料：待载入\n出生点：等待识别\n路线：等待选择目标"
+        mapStatus = TextView(this).apply {
+            text = "当前地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
             textSize = 11f
-            setTextColor(Color.LTGRAY)
-            setPadding(0, dp(6), 0, dp(4))
-        })
+            setTextColor(Color.WHITE)
+        }
+        content.addView(mapStatus)
         content.addView(TextView(this).apply {
-            text = "提示：悬浮窗可拖动；地图点位仅显示已核实资料。"
+            text = "面板可拖动和收起。地图点位与路线仅使用已核实资料。"
             textSize = 10f
             setTextColor(Color.rgb(180, 195, 215))
+            setPadding(0, dp(6), 0, 0)
         })
         body = content
         container.addView(content)
