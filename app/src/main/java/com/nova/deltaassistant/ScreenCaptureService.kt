@@ -113,10 +113,14 @@ class ScreenCaptureService : Service() {
 
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
-        ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
         ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
+        // Imported map JSON can grow as users add calibrated points. Parse it on the
+        // capture worker, not the service main thread, before the first frame callback.
+        workerHandler?.post {
+            ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
+        }
         frameAnalyzer = FrameAnalyzer()
         val reader = ImageReader.newInstance(
             captureWidth, captureHeight,
