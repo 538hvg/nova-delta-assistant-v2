@@ -67,7 +67,10 @@ class FrameAnalyzer {
             val rawMarkerCandidate = stableMinimap?.let {
                 runCatching { PlayerMarkerProbe.detect(frame, it) }.getOrNull()
             }
-            ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(rawMarkerCandidate))
+            ScreenFrameState.recordPlayerMarkerCandidate(
+                markerTracker.update(rawMarkerCandidate),
+                minimapReady = stableMinimap != null
+            )
 
             if (closed.get()) {
                 if (!frame.isRecycled) frame.recycle()
