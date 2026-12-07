@@ -133,9 +133,24 @@ class MapReferenceActivity : Activity() {
                 progress.visibility = View.VISIBLE
             }
 
+            override fun onReceivedError(
+                view: WebView,
+                request: WebResourceRequest,
+                error: android.webkit.WebResourceError
+            ) {
+                if (request.isForMainFrame) {
+                    status.text = "地图加载失败 · 检查网络后重新选择资料源"
+                    progress.visibility = View.GONE
+                }
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 status.text = if (url.contains("deltagamehub.com")) {
-                    "区域/出生/撤离参考 · 不代表安全步行路线；长弓页标记为旧版基线"
+                    if (url.contains("longbow-valley")) {
+                        "区域/出生/撤离参考 · 长弓坐标为 S11 前历史基线，2.0 后不可直接套用"
+                    } else {
+                        "区域/出生/撤离参考 · 坐标锚点不代表实际安全步行路线"
+                    }
                 } else {
                     "物资/容器互动图 · 可切换物资图层与楼层，刷新以当局为准"
                 }
