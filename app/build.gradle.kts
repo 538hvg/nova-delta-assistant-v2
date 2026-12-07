@@ -11,8 +11,8 @@ android {
         applicationId = "com.nova.deltaassistant"
         minSdk = 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "2.14.0"
+        versionCode = 17
+        versionName = "2.15.0"
     }
 
     buildTypes {
