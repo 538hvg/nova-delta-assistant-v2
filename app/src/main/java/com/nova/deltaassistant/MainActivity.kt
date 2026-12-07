@@ -266,7 +266,7 @@ class MainActivity : Activity() {
                             .setView(detailScroll)
                             .setPositiveButton("保存到悬浮窗") { _, _ ->
                                 val targetPayload = selected.joinToString("\n") {
-                                    "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.positionType.name}|${it.details}|${it.evidence.name}"
+                                    "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.positionType.name}|${it.details}|${it.evidence.name}|${it.coordinateStatus.name}"
                                 }
                                 getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
                                     .putString("target_list", targetPayload)
