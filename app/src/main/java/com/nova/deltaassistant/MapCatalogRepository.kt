@@ -106,8 +106,8 @@ class MapCatalogRepository(private val context: Context) {
         if (array != null) for (i in 0 until array.length()) add(array.getString(i))
     }
 
-    private inline fun <reified T : Enum<T>> enumValue(raw: String, fallback: T): T {
-        if (raw.isBlank()) return fallback
+    private inline fun <reified T : Enum<T>> enumValue(raw: String): T {
+        require(raw.isNotBlank()) { "枚举字段不能为空" }
         return enumValueOf<T>(raw.uppercase())
     }
 }
