@@ -24,6 +24,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 class FrameAnalyzer {
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val processing = AtomicBoolean(false)
+    private val closed = AtomicBoolean(false)
+    private val recognizerClosed = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
@@ -33,13 +35,14 @@ class FrameAnalyzer {
 
     fun analyze(image: Image) {
         val now = SystemClock.elapsedRealtime()
-        if (now - lastStartedAt < 1200L || !processing.compareAndSet(false, true)) return
+        if (closed.get() || now - lastStartedAt < 1200L || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
 
         val bitmap = runCatching { imageToBitmap(image) }.getOrNull()
         if (bitmap == null) {
             processing.set(false)
             ScreenFrameState.analysisStatus = "画面转换失败"
+            closeRecognizerIfNeeded()
             return
         }
 
@@ -53,10 +56,21 @@ class FrameAnalyzer {
         // Keep the analyzed bitmap as the latest sample instead of copying a second
         // full-size bitmap on every OCR cycle. The previous sample is safe to release
         // because processing is single-flight and its OCR callback has already finished.
-        synchronized(sampleLock) {
-            val previous = latestSample
-            latestSample = scaled
-            if (previous != null && previous !== scaled && !previous.isRecycled) previous.recycle()
+        val retained = synchronized(sampleLock) {
+            if (closed.get()) {
+                false
+            } else {
+                val previous = latestSample
+                latestSample = scaled
+                if (previous != null && previous !== scaled && !previous.isRecycled) previous.recycle()
+                true
+            }
+        }
+        if (!retained) {
+            if (!scaled.isRecycled) scaled.recycle()
+            processing.set(false)
+            closeRecognizerIfNeeded()
+            return
         }
 
         val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
@@ -64,6 +78,19 @@ class FrameAnalyzer {
         val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
         val markerCandidate = markerTracker.update(rawMarkerCandidate)
         ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
+
+        // If shutdown began during HUD probing, do not submit new OCR work. If it
+        // begins just after this check, close() defers recognizer/bitmap release until
+        // this in-flight task completes.
+        if (closed.get()) {
+            synchronized(sampleLock) {
+                if (latestSample === scaled) latestSample = null
+            }
+            if (!scaled.isRecycled) scaled.recycle()
+            processing.set(false)
+            closeRecognizerIfNeeded()
+            return
+        }
 
         recognizer.process(InputImage.fromBitmap(scaled, 0))
             .addOnSuccessListener { result ->
@@ -76,9 +103,12 @@ class FrameAnalyzer {
                 ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
             }
             .addOnCompleteListener {
-                val isRetainedSample = synchronized(sampleLock) { latestSample === scaled }
+                val isRetainedSample = synchronized(sampleLock) {
+                    !closed.get() && latestSample === scaled
+                }
                 if (!isRetainedSample && !scaled.isRecycled) scaled.recycle()
                 processing.set(false)
+                closeRecognizerIfNeeded()
             }
     }
 
@@ -155,11 +185,21 @@ class FrameAnalyzer {
     }
 
     fun close() {
+        if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
         synchronized(sampleLock) {
-            latestSample?.let { if (!it.isRecycled) it.recycle() }
+            val sample = latestSample
             latestSample = null
+            // ML Kit may still be reading the bitmap. The in-flight completion owns
+            // final release when processing is active.
+            if (!processing.get() && sample != null && !sample.isRecycled) sample.recycle()
         }
-        recognizer.close()
+        closeRecognizerIfNeeded()
+    }
+
+    private fun closeRecognizerIfNeeded() {
+        if (closed.get() && !processing.get() && recognizerClosed.compareAndSet(false, true)) {
+            recognizer.close()
+        }
     }
 }
