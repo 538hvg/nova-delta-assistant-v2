@@ -19,6 +19,17 @@ import android.os.IBinder
 import android.util.DisplayMetrics
 import android.view.WindowManager
 
+internal data class CaptureDimensions(val width: Int, val height: Int)
+
+internal fun calculateCaptureDimensions(width: Int, height: Int, maxEdge: Int = 1280): CaptureDimensions {
+    require(width > 0 && height > 0 && maxEdge > 0)
+    val scale = minOf(1f, maxEdge.toFloat() / maxOf(width, height))
+    return CaptureDimensions(
+        width = (width * scale).toInt().coerceAtLeast(1),
+        height = (height * scale).toInt().coerceAtLeast(1)
+    )
+}
+
 class ScreenCaptureService : Service() {
     companion object {
         const val EXTRA_RESULT_CODE = "capture_result_code"
@@ -105,9 +116,9 @@ class ScreenCaptureService : Service() {
             return
         }
 
-        val scale = minOf(1f, MAX_CAPTURE_WIDTH.toFloat() / maxOf(metrics.widthPixels, metrics.heightPixels))
-        val captureWidth = (metrics.widthPixels * scale).toInt().coerceAtLeast(1)
-        val captureHeight = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
+        val captureSize = calculateCaptureDimensions(metrics.widthPixels, metrics.heightPixels, MAX_CAPTURE_WIDTH)
+        val captureWidth = captureSize.width
+        val captureHeight = captureSize.height
 
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
