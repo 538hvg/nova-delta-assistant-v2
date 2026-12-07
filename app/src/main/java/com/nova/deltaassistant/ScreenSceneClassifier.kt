@@ -1,8 +1,16 @@
 package com.nova.deltaassistant
 
+data class SceneEvidence(
+    val scene: String,
+    val confidence: Int,
+    val matchedSignals: List<String>
+)
+
 /** Conservative scene classification from visible OCR text only. */
 object ScreenSceneClassifier {
-    fun detect(text: String): String {
+    fun detect(text: String): String = analyze(text).scene
+
+    fun analyze(text: String): SceneEvidence {
         val evidence = text.lines()
             .filterNot {
                 it.contains("NOVA", ignoreCase = true) ||
@@ -11,17 +19,23 @@ object ScreenSceneClassifier {
                     it.contains("路线：")
             }
             .joinToString(" ")
+            .replace(Regex("[\\s，。:：|丨]+"), "")
+
+        val deploymentSignals = listOf("选择出生点", "行动准备", "部署倒计时", "确认部署")
+        val extractionSignals = listOf("撤离倒计时", "正在撤离", "撤离成功")
+        val matchSignals = listOf("背包", "生命值", "战备", "弹药")
+
+        fun matches(signals: List<String>) = signals.filter { evidence.contains(it) }
+
+        val deployment = matches(deploymentSignals)
+        val extraction = matches(extractionSignals)
+        val inMatch = matches(matchSignals)
 
         return when {
-            evidence.contains("选择出生点") ||
-                evidence.contains("行动准备") ||
-                evidence.contains("部署倒计时") -> "部署界面"
-            evidence.contains("撤离倒计时") ||
-                evidence.contains("正在撤离") -> "撤离阶段"
-            evidence.contains("背包") ||
-                evidence.contains("生命值") ||
-                evidence.contains("战备") -> "对局界面"
-            else -> "场景未确认"
+            deployment.isNotEmpty() -> SceneEvidence("部署界面", (55 + deployment.size * 15).coerceAtMost(95), deployment)
+            extraction.isNotEmpty() -> SceneEvidence("撤离阶段", (60 + extraction.size * 20).coerceAtMost(95), extraction)
+            inMatch.isNotEmpty() -> SceneEvidence("对局界面", (45 + inMatch.size * 15).coerceAtMost(90), inMatch)
+            else -> SceneEvidence("场景未确认", 0, emptyList())
         }
     }
 }
