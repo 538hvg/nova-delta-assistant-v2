@@ -5,11 +5,11 @@ import org.junit.Test
 
 class CaptureSizingTest {
     @Test fun capsLandscapeCaptureWithoutChangingOrientation() {
-        assertEquals(CaptureSize(1280, 720), CaptureSizing.fitWithin(2560, 1440))
+        assertEquals(CaptureSize(1600, 900), CaptureSizing.fitWithin(2560, 1440))
     }
 
     @Test fun capsPortraitCaptureWithoutChangingOrientation() {
-        assertEquals(CaptureSize(720, 1280), CaptureSizing.fitWithin(1440, 2560))
+        assertEquals(CaptureSize(900, 1600), CaptureSizing.fitWithin(1440, 2560))
     }
 
     @Test fun doesNotUpscaleSmallDisplays() {
