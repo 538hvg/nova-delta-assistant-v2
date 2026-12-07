@@ -318,8 +318,8 @@ class MainActivity : Activity() {
                                         .putString("route_map", map.name)
                                         .putString(
                                             "route_path",
-                                            result.expandedPath.joinToString("\\n") {
-                                                it.name.replace("\\r", " ").replace("\\n", " ")
+                                            result.expandedPath.joinToString("\n") {
+                                                it.name.replace("\r", " ").replace("\n", " ")
                                             }
                                         )
                                         .putString(
