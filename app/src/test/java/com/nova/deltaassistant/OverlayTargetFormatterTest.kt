@@ -24,7 +24,7 @@ class OverlayTargetFormatterTest {
             1,
             3
         )
-        assertTrue(result.contains("需门禁/钥匙/任务条件"))
+        assertTrue(result.contains("有特殊进入/事件条件"))
         assertTrue(result.contains("检查舱体旁地面"))
     }
 }
