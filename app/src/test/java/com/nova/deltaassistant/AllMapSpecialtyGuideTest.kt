@@ -1,0 +1,50 @@
+package com.nova.deltaassistant
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class AllMapSpecialtyGuideTest {
+    private val expectedMapIds = setOf(
+        "zero_dam",
+        "layali_grove",
+        "brakkesh",
+        "space_city",
+        "tide_prison",
+        "az3"
+    )
+
+    @Test
+    fun guideCoversAllSixOperationsMaps() {
+        assertEquals(6, AllMapSpecialtyGuide.mapNames.size)
+        assertEquals(6, AllMapSpecialtyGuide.mapNames.toSet().size)
+        assertEquals(expectedMapIds, AllMapSpecialtyGuide.entries.map { it.mapId }.toSet())
+    }
+
+    @Test
+    fun everyMapHasAtLeastOneGuideEntry() {
+        AllMapSpecialtyGuide.mapNames.forEach { mapName ->
+            assertFalse("$mapName should have guide entries", AllMapSpecialtyGuide.entriesForMap(mapName).isEmpty())
+        }
+    }
+
+    @Test
+    fun everyEntryHasAnEvidenceLabelAndSource() {
+        AllMapSpecialtyGuide.entries.forEach { entry ->
+            assertTrue("Missing item name for ${entry.mapId}", entry.itemName.isNotBlank())
+            assertTrue("Missing area for ${entry.itemName}", entry.area.isNotBlank())
+            assertTrue("Missing details for ${entry.itemName}", entry.details.isNotBlank())
+            assertTrue("Missing source for ${entry.itemName}", entry.source.startsWith("https://"))
+            assertTrue("Unknown map label: ${entry.mapName}", entry.mapName in AllMapSpecialtyGuide.mapNames)
+        }
+    }
+
+    @Test
+    fun mapLabelsMatchCatalogDisplayNames() {
+        assertEquals(
+            listOf("零号大坝", "长弓溪谷", "巴克什", "航天基地", "潮汐监狱", "AZ3 / 超临界"),
+            AllMapSpecialtyGuide.mapNames
+        )
+    }
+}

@@ -21,13 +21,13 @@ data class MapSpecialtyEntry(
  */
 object AllMapSpecialtyGuide {
     val mapNames = listOf(
-        "零号大坝", "长弓溪谷", "巴克什", "航天基地", "潮汐监狱", "AZ3 核电站"
+        "零号大坝", "长弓溪谷", "巴克什", "航天基地", "潮汐监狱", "AZ3 / 超临界"
     )
 
     val entries = listOf(
         MapSpecialtyEntry(
             "zero_dam", "零号大坝", "非洲之心", "行政楼东楼·经理室",
-            "目前公开攻略集中指向经理室内 3 个露天检查位置：\\n1. 进门右手边地面\\n2. 里屋办公桌桌面\\n3. 左侧大保险箱后方柜子隔间。\\n建议按进门→办公桌→保险箱后侧顺序检查；经理室有门禁条件。",
+            "目前公开攻略集中指向经理室内 3 个露天检查位置：\n1. 进门右手边地面\n2. 里屋办公桌桌面\n3. 左侧大保险箱后方柜子隔间。\n建议按进门→办公桌→保险箱后侧顺序检查；经理室有门禁条件。",
             GuideEvidence.MULTI_SOURCE,
             "https://www.18183.com/gonglue/202608/caubfvc2.html ；https://www.gc.com.cn/game/sjzxdfeizhouzhixin.htm"
         ),
@@ -122,13 +122,13 @@ object AllMapSpecialtyGuide {
             "https://www.taptap.cn/moment/790620711700925117 ；https://shouyou.3dmgame.com/gl/617195.html"
         ),
         MapSpecialtyEntry(
-            "az3", "AZ3 核电站", "浓缩铀样本 / 反应堆冷却核心", "西区 / 核心中区 / 东区",
+            "az3", "AZ3 / 超临界", "浓缩铀样本 / 反应堆冷却核心", "西区 / 核心中区 / 东区",
             "社区攻略整理了 15 个露天专属大红检查位，西区 6 个、中区 3 个、东区 6 个。优先路线线索包括应急火电站西侧仓库货架、老科学院二楼设备房等；其余点位需对照攻略地图图示逐一落图。",
             GuideEvidence.SINGLE_SOURCE,
             "https://www.gc.com.cn/game/sjzxdaz3hdzdahongsxd.htm ；https://www.18183.com/gonglue/202607/vgof7ka2.html"
         ),
         MapSpecialtyEntry(
-            "az3", "AZ3 核电站", "等离子切割机", "乏燃料处理厂 / 应急火电站 / 仿星器研究所",
+            "az3", "AZ3 / 超临界", "等离子切割机", "乏燃料处理厂 / 应急火电站 / 仿星器研究所",
             "S12 攻略称该物品可从各类容器随机掉落，也有露天概率点；列出的 AZ3 位置包括乏燃料处理厂旁红房一层、应急火电站复活点右侧房间、仿星器研究所下方仓库二层。属于概率点，不是必刷承诺。",
             GuideEvidence.SINGLE_SOURCE,
             "https://www.yangtuoyou.com/article/9283.html"

@@ -178,10 +178,10 @@ class MainActivity : Activity() {
                         AlertDialog.Builder(this)
                             .setTitle("${entry.itemName}｜${entry.area}")
                             .setMessage(
-                                entry.details + "\\n\\n" + evidenceLabel +
-                                    "\\n\\n说明：刷新概率和本局是否出现由游戏对局决定；NOVA 只负责提示你经过检查，不判断是否刷出。" +
-                                    "\\n\\n当前定位精度：区域/房间级文字资料，尚未全部完成地图坐标校准；不会用猜测坐标生成导航。" +
-                                    "\\n\\n资料来源：${entry.source}"
+                                entry.details + "\n\n" + evidenceLabel +
+                                    "\n\n说明：刷新概率和本局是否出现由游戏对局决定；NOVA 只负责提示你经过检查，不判断是否刷出。" +
+                                    "\n\n当前定位精度：区域/房间级文字资料，尚未全部完成地图坐标校准；不会用猜测坐标生成导航。" +
+                                    "\n\n资料来源：${entry.source}"
                             )
                             .setPositiveButton("返回点位列表", null)
                             .show()
