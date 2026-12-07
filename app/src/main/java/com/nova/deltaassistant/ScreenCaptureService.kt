@@ -249,13 +249,23 @@ object ScreenFrameState {
         private set
     @Volatile var navigationConfidence: Int = 0
         private set
+    @Volatile var navigationReadinessSummary: String = "未通过定位安全检查"
+        private set
 
     /**
-     * Publishes only a calibrated relative bearing. Candidate marker guesses must
-     * never be passed here; confidence below 70 clears the visible arrow.
+     * Publishes only after the fail-closed readiness gate confirms a unique map,
+     * verified target, calibrated player map position, stable heading and fresh pose.
      */
-    fun publishNavigationHint(bearingDegrees: Double?, targetLabel: String, confidence: Int) {
-        val valid = bearingDegrees?.takeIf { it.isFinite() && confidence >= 70 }
+    fun publishNavigationHint(
+        bearingDegrees: Double?,
+        targetLabel: String,
+        confidence: Int,
+        readiness: NavigationReadinessDecision
+    ) {
+        navigationReadinessSummary = readiness.reason.name
+        val valid = bearingDegrees?.takeIf {
+            it.isFinite() && confidence >= 80 && readiness.ready
+        }
         navigationBearingDegrees = valid?.let { ((it % 360.0) + 360.0) % 360.0 }
         navigationTargetLabel = if (valid != null) targetLabel.take(24) else ""
         navigationConfidence = if (valid != null) confidence.coerceIn(0, 100) else 0
@@ -265,6 +275,7 @@ object ScreenFrameState {
         navigationBearingDegrees = null
         navigationTargetLabel = ""
         navigationConfidence = 0
+        navigationReadinessSummary = "未通过定位安全检查"
     }
 
     fun reset() {
@@ -316,6 +327,7 @@ object ScreenFrameState {
             "罗盘稳定读数：$compassSummary",
             "玩家标记候选：$playerMarkerSummary",
             "导航箭头：${navigationBearingDegrees?.let { "${it.toInt()}° / $navigationConfidence%" } ?: "等待校准"}",
+            "导航安全门：$navigationReadinessSummary",
             "样本保存：$sampleSaveStatus",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
