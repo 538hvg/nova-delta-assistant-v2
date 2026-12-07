@@ -200,9 +200,19 @@ class MainActivity : Activity() {
                             }
                             "${index + 1}. ${entry.itemName}｜${entry.area}\n楼层：${entry.floor}｜类型：${kind}｜资料：${evidence}${access}\n${entry.details}\n来源：${entry.source}"
                         }.joinToString("\n\n")
+                        val detailText = TextView(this).apply {
+                            text = summary + "\n\n注意：这是按资料列出的检查清单，不代表已计算实际道路顺序；精准地图坐标和可通行路网仍需校准。"
+                            textSize = 14f
+                            setPadding(dp(18), dp(12), dp(18), dp(12))
+                            autoLinkMask = android.text.util.Linkify.WEB_URLS
+                            movementMethod = android.text.method.LinkMovementMethod.getInstance()
+                        }
+                        val detailScroll = ScrollView(this).apply {
+                            addView(detailText)
+                        }
                         AlertDialog.Builder(this)
                             .setTitle("多目标检查清单 · $mapName")
-                            .setMessage(summary + "\n\n注意：这是按资料列出的检查清单，不代表已计算实际道路顺序；精准地图坐标和可通行路网仍需校准。")
+                            .setView(detailScroll)
                             .setPositiveButton("保存到悬浮窗") { _, _ ->
                                 val targetPayload = selected.joinToString("\n") {
                                     "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.positionType.name}|${it.details}|${it.evidence.name}"
