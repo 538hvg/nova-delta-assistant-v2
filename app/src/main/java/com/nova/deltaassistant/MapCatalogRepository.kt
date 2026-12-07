@@ -19,9 +19,11 @@ class MapCatalogRepository(private val context: Context) {
     fun load(): List<DeltaMap> {
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         if (!importedFile.isFile) return base
-        val imported = runCatching {
-            parseCatalog(importedFile.readText()).also { MapDataValidator.validate(it, base) }
-        }.getOrElse { return base }
+        // Never silently discard a user's imported route database. Surface corruption
+        // to the caller so the UI can explain the problem instead of showing an empty catalog.
+        val imported = parseCatalog(importedFile.readText()).also {
+            MapDataValidator.validate(it, base)
+        }
         val importedById = imported.associateBy { it.id }
         return base.map { original ->
             val added = importedById[original.id] ?: return@map original
