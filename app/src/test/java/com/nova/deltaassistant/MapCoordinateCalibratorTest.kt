@@ -53,8 +53,8 @@ class MapCoordinateCalibratorTest {
     @Test fun rejectsMappedPointOutsideCanonicalMap() {
         val transform = MapCoordinateCalibrator.fit(listOf(
             CalibrationAnchor(0.0, 0.0, 0.1, 0.1),
-            CalibrationAnchor(1.0, 0.0, 1.0, 0.1),
-            CalibrationAnchor(0.0, 1.0, 0.1, 1.0)
+            CalibrationAnchor(1.0, 0.0, 0.9, 0.1),
+            CalibrationAnchor(0.0, 1.0, 0.9, 1.0)
         ))!!
         assertNull(transform.map(1.0, 1.0))
     }
