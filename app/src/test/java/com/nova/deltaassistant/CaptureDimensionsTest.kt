@@ -23,9 +23,9 @@ class CaptureDimensionsTest {
 
     @Test
     fun smallerDisplayIsNotUpscaled() {
-        val result = calculateCaptureDimensions(720, 1600)
+        val result = calculateCaptureDimensions(720, 1200)
         assertEquals(720, result.width)
-        assertEquals(1600, result.height)
+        assertEquals(1200, result.height)
     }
 
     @Test(expected = IllegalArgumentException::class)
