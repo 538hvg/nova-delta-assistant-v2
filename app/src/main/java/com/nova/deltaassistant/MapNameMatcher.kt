@@ -20,8 +20,11 @@ object MapNameMatcher {
                     it.contains("导航助手")
             }
             .joinToString(" ")
-        return maps.firstOrNull { map ->
+        // Full-screen OCR may contain loading tips or stale labels from another map.
+        // Accept a map only when the visible evidence points to exactly one canonical map.
+        val matches = maps.filter { map ->
             map.aliases.any { alias -> evidence.contains(alias, ignoreCase = true) }
-        }?.canonicalName
+        }.map { it.canonicalName }.distinct()
+        return matches.singleOrNull()
     }
 }
