@@ -27,10 +27,10 @@ object OverlayTargetFormatter {
         val typeLine = if (kind.isBlank()) "" else "\n类型：$kind"
         val evidenceLine = if (evidence.isBlank()) "" else " · 资料：$evidence"
         val coordinateLine = when (parts.getOrNull(7)) {
-            "MAP_CALIBRATED" -> "\\n坐标：已校准"
-            "TEXT_ONLY" -> "\\n坐标：未校准（仅文字指引）"
+            "MAP_CALIBRATED" -> "\n坐标：已校准"
+            "TEXT_ONLY" -> "\n坐标：未校准（仅文字指引）"
             else -> ""
         }
-        return "$index/$total · $title$access$typeLine$coordinateLine\\n提示：$detail$evidenceLine"
+        return "$index/$total · $title$access$typeLine$coordinateLine\n提示：$detail$evidenceLine"
     }
 }
