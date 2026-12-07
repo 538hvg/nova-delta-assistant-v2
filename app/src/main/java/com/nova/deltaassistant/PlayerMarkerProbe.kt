@@ -20,6 +20,9 @@ data class PlayerMarkerCandidate(
  * The result is explicitly a visual candidate, not a confirmed player icon.
  */
 object PlayerMarkerProbe {
+    internal fun headingDegrees(dx: Double, dy: Double): Double =
+        (Math.toDegrees(atan2(dy, dx)) + 360.0) % 360.0
+
     fun detect(bitmap: Bitmap, crop: MinimapCandidate): PlayerMarkerCandidate? {
         val left = (crop.left * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
         val top = (crop.top * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
@@ -107,7 +110,7 @@ object PlayerMarkerProbe {
             } ?: continue
             val tipX = (tip % gridW) - cx
             val tipY = (tip / gridW) - cy
-            val heading = (Math.toDegrees(atan2(tipY, tipX)) + 360.0) % 360.0
+            val heading = headingDegrees(tipX, tipY)
             val centerDistance = sqrt((cx - centerX) * (cx - centerX) + (cy - centerY) * (cy - centerY))
             val centerPenalty = (centerDistance / searchRadius * 25.0).toInt()
             val shapeScore = ((elongation - 1.0) * 35.0).toInt().coerceAtMost(45)
