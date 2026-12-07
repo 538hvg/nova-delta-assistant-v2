@@ -23,7 +23,7 @@ data class MapConnection(
     val cost: Double,
     val verification: Verification = Verification.UNKNOWN
 ) {
-    init { require(cost > 0.0) { "Connection cost must be positive" } }
+    init { require(cost.isFinite() && cost > 0.0) { "Connection cost must be finite and positive" } }
 }
 
 data class DeltaMap(
