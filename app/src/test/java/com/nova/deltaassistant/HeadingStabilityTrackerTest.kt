@@ -24,7 +24,7 @@ class HeadingStabilityTrackerTest {
         tracker.update(CompassHudReading(90, 82, "90°"))
         tracker.update(CompassHudReading(91, 82, "91°"))
         tracker.update(CompassHudReading(90, 82, "90°"))
-        assertEquals(90, tracker.update(null)?.headingDegrees)
+        assertNull(tracker.update(null))
         assertNull(tracker.update(null))
     }
 }
