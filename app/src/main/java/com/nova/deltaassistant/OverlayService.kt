@@ -87,7 +87,7 @@ class OverlayService : Service() {
         }
         header.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
         val fold = Button(this).apply {
-            text = "收起"
+            text = "展开"
             textSize = 10f
             setPadding(dp(4), 0, dp(4), 0)
             setOnClickListener { toggleBody(this) }
