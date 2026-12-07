@@ -79,7 +79,7 @@ class MainActivity : Activity() {
                 textSize = 17f
             })
             item.addView(TextView(this).apply {
-                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 大红 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
+                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
                 textSize = 12f
             })
             item.addView(Button(this).apply {
@@ -99,7 +99,7 @@ class MainActivity : Activity() {
                 }
             })
             item.addView(Button(this).apply {
-                text = "规划已核实路线"
+                text = "多目标顺路规划"
                 setOnClickListener { showRoutePlanner(map) }
             })
             mapList.addView(item)
@@ -175,37 +175,76 @@ class MainActivity : Activity() {
         }
         val labels = verified.map { "${it.name}（${pointTypeLabel(it.type)}）" }.toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle("选择路线起点 · ${map.name}")
+            .setTitle("选择本局起点 · ${map.name}")
             .setItems(labels) { _, startIndex ->
                 val start = verified[startIndex]
+                val candidates = verified.filter { it.id != start.id }
+                val candidateLabels = candidates.map {
+                    "${it.name}（${pointTypeLabel(it.type)}）"
+                }.toTypedArray()
+                val checked = BooleanArray(candidates.size)
                 AlertDialog.Builder(this)
-                    .setTitle("选择路线目标")
-                    .setItems(labels) { _, targetIndex ->
-                        val target = verified[targetIndex]
-                        val path = RoutePlanner().shortestPath(map, start.id, target.id)
-                        if (path.isEmpty()) {
-                            AlertDialog.Builder(this)
-                                .setTitle("暂时没有可用路线")
-                                .setMessage("起点和目标虽然已核实，但它们之间没有完整的 VERIFIED 路线连接。")
-                                .setPositiveButton("知道了", null)
-                                .show()
-                        } else {
-                            val names = path.mapIndexed { index, point -> "${index + 1}. ${point.name}" }
-                            val totalCost = path.zipWithNext().sumOf { (a, b) ->
-                                map.connections.firstOrNull {
-                                    ((it.from == a.id && it.to == b.id) ||
-                                        (it.from == b.id && it.to == a.id)) &&
-                                        it.verification == Verification.VERIFIED
-                                }?.cost ?: 0.0
-                            }
-                            AlertDialog.Builder(this)
-                                .setTitle("已核实路线 · ${path.size} 个点")
-                                .setMessage(names.joinToString("\n") + "\n\n路线权重合计：$totalCost")
-                                .setPositiveButton("完成", null)
-                                .show()
-                        }
+                    .setTitle("勾选多个顺路目标")
+                    .setMultiChoiceItems(candidateLabels, checked) { _, which, isChecked ->
+                        checked[which] = isChecked
                     }
                     .setNegativeButton("取消", null)
+                    .setPositiveButton("下一步") { _, _ ->
+                        val selectedTargets = candidates.filterIndexed { index, _ -> checked[index] }
+                        if (selectedTargets.isEmpty()) {
+                            Toast.makeText(this, "至少选择一个目标点", Toast.LENGTH_SHORT).show()
+                            return@setPositiveButton
+                        }
+                        val exits = verified.filter { it.type == PointType.EXTRACTION }
+                        val finishLabels = arrayOf("不指定终点") + exits.map { it.name }.toTypedArray()
+                        var finishIndex = 0
+                        AlertDialog.Builder(this)
+                            .setTitle("是否指定最终撤离点？")
+                            .setSingleChoiceItems(finishLabels, 0) { _, which -> finishIndex = which }
+                            .setNegativeButton("返回", null)
+                            .setPositiveButton("规划路线") { _, _ ->
+                                val finish = exits.getOrNull(finishIndex - 1)
+                                val result = MultiStopRoutePlanner().plan(
+                                    map = map,
+                                    startPointId = start.id,
+                                    targetPointIds = selectedTargets.map { it.id },
+                                    finishPointId = finish?.id
+                                )
+                                if (!result.isComplete || result.expandedPath.isEmpty()) {
+                                    val missing = result.unreachableTargets.joinToString("、") { it.name }
+                                    AlertDialog.Builder(this)
+                                        .setTitle("路线暂不完整")
+                                        .setMessage(
+                                            "以下目标没有完整的已核实路线连接：${missing.ifBlank { "所选目标" }}\n\n" +
+                                                "当前地图路网数据不足，不能用直线或猜测路线代替真实道路。"
+                                        )
+                                        .setPositiveButton("知道了", null)
+                                        .show()
+                                } else {
+                                    val stops = result.orderedStops.mapIndexed { index, point ->
+                                        "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
+                                    }
+                                    val path = result.expandedPath.mapIndexed { index, point ->
+                                        "${index + 1}. ${point.name}"
+                                    }
+                                    val summary = buildString {
+                                        append("顺路目标（${stops.size} 个）：\n")
+                                        append(stops.joinToString("\n"))
+                                        if (finish != null) append("\n\n最终撤离：${finish.name}")
+                                        append("\n\n完整路径：\n")
+                                        append(path.joinToString("\n"))
+                                        append("\n\n路线权重：${"%.1f".format(result.totalCost)}")
+                                        append(if (result.isOptimal) "\n已计算最优目标顺序" else "\n目标较多，使用快速近似排序")
+                                    }
+                                    AlertDialog.Builder(this)
+                                        .setTitle("多目标路线 · ${map.name}")
+                                        .setMessage(summary)
+                                        .setPositiveButton("完成", null)
+                                        .show()
+                                }
+                            }
+                            .show()
+                    }
                     .show()
             }
             .setNegativeButton("取消", null)
