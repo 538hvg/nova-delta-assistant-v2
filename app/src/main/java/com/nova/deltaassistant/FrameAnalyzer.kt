@@ -66,7 +66,8 @@ class FrameAnalyzer {
 
             val minimapCandidate = MinimapProbe.detect(
                 analysisFrame,
-                ScreenFrameState.minimapPreferredRegion
+                ScreenFrameState.minimapPreferredRegion,
+                ScreenFrameState.minimapCropProfile
             )
             ScreenFrameState.recordMinimapCandidate(minimapCandidate)
             val markerCandidate = minimapCandidate?.let {
