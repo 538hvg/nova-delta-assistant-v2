@@ -16,7 +16,7 @@ Android companion app for Delta Force Operations navigation.
 - Dijkstra route planner that refuses unverified points and unverified connections.
 - GitHub Actions build, unit tests, and debug APK artifact.
 
-## Latest development changes — V2.54.0
+## Latest development changes — V2.55.0
 
 - Added 34 time-limited Metal Gear Δ crossover cardboard-box candidate checks across five maps (Dam 6, Longbow 8, Brakkesh 6, Space City 6, AZ3 8); the event ends 2026-12-17. Tide Prison and Dam Night Ops are excluded; box drops are probabilistic, and all exact location entries are visibly marked NEEDS_VERIFICATION because public guides differ on some positions.
 - Brakkesh includes seven older-season Babel Tower checks for the shared three-collectible pool (万金泪冠 / 纵横 / 天圆地方), all marked NEEDS_VERIFICATION for S12. Longbow Valley includes 15 S11 Ayul coffee-machine checks, 8 S11 fish-moon badge-scepter (鱼月徽权杖首) checks, and 15 S11 fish-moon scepter (鱼月权杖) leads; all 38 are marked NEEDS_VERIFICATION for S12.
