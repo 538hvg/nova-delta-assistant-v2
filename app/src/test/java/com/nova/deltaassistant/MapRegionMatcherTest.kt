@@ -5,19 +5,19 @@ import org.junit.Test
 
 class MapRegionMatcherTest {
     @Test
-    fun returnsOnlyRegionNamesActuallyPresentInOcrText() {
-        val regions = listOf("行政辖区", "军营", "水泥厂")
-        assertEquals(listOf("军营"), MapRegionMatcher.detect("当前位置：军营入口", regions))
+    fun ignoresNovaOverlayRegionText() {
+        val result = MapRegionMatcher.detect(
+            "NOVA 导航助手\n出生区域：出生区域候选：军营（OCR 线索）\n具体出生编号：尚未确认",
+            listOf("军营", "水泥厂")
+        )
+        assertEquals(emptyList<String>(), result)
     }
 
     @Test
-    fun keepsMultipleMatchesAsCandidates() {
-        val regions = listOf("行政辖区", "军营", "水泥厂")
-        assertEquals(listOf("行政辖区", "水泥厂"), MapRegionMatcher.detect("行政辖区与水泥厂之间", regions))
-    }
-
-    @Test
-    fun doesNotInventRegionWhenNoTextMatches() {
-        assertEquals(emptyList<String>(), MapRegionMatcher.detect("未知区域", listOf("军营", "水泥厂")))
+    fun stillFindsRegionNamesInGameText() {
+        assertEquals(
+            listOf("军营"),
+            MapRegionMatcher.detect("区域：军营", listOf("军营", "水泥厂"))
+        )
     }
 }

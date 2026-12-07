@@ -16,6 +16,8 @@ object ScreenSceneClassifier {
                 it.contains("NOVA", ignoreCase = true) ||
                     it.contains("导航助手") ||
                     it.contains("出生点：") ||
+                    it.contains("出生区域：") ||
+                    it.contains("具体出生编号：") ||
                     it.contains("路线：")
             }
             .joinToString(" ")

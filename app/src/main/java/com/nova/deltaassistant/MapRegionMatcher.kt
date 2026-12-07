@@ -4,6 +4,15 @@ package com.nova.deltaassistant
 object MapRegionMatcher {
     fun detect(text: String, regions: List<String>): List<String> {
         if (regions.isEmpty()) return emptyList()
-        return regions.filter { region -> text.contains(region, ignoreCase = true) }
+        val evidence = text.lines()
+            .filterNot { line ->
+                line.contains("NOVA", ignoreCase = true) ||
+                    line.contains("导航助手") ||
+                    line.contains("出生区域：") ||
+                    line.contains("具体出生编号：") ||
+                    line.contains("路线：")
+            }
+            .joinToString(" ")
+        return regions.filter { region -> evidence.contains(region, ignoreCase = true) }
     }
 }
