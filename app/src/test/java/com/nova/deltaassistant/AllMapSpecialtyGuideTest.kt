@@ -58,6 +58,8 @@ class AllMapSpecialtyGuideTest {
         assertEquals(8, AllMapSpecialtyGuide.entries.count { it.mapId == "space_city" && it.itemName == "非洲之心" })
         assertEquals(9, AllMapSpecialtyGuide.entries.count { it.mapId == "tide_prison" && it.itemName == "非洲之心" })
         assertFalse(AllMapSpecialtyGuide.entries.any { it.mapId == "layali_grove" && it.itemName == "非洲之心" && it.positionType == GuidePositionType.FIXED_SPOT })
+        assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "zero_dam" && it.itemName == "房卡点" } >= 8)
+        assertEquals(6, AllMapSpecialtyGuide.entries.count { it.mapId == "az3" && it.itemName == "房卡点" })
         assertTrue(AllMapSpecialtyGuide.entries.filter { it.floor != "未注明" }.all { it.floor.isNotBlank() })
     }
 

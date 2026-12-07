@@ -134,8 +134,8 @@ class MainActivity : Activity() {
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
         root.addView(Button(this).apply {
-            text = "全地图特产大红点位手册"
-            setOnClickListener { showSpaceCitySpecialtyGuide() }
+            text = "全地图目标点位手册（特产大红 / 房卡）"
+            setOnClickListener { showAllMapTargetGuide() }
         })
         root.addView(Button(this).apply {
             text = "打开官方互动地图（外部浏览器）"
@@ -155,7 +155,7 @@ class MainActivity : Activity() {
     }
 
 
-    private fun showSpaceCitySpecialtyGuide() {
+    private fun showAllMapTargetGuide() {
         val maps = AllMapSpecialtyGuide.mapNames
         AlertDialog.Builder(this)
             .setTitle("烽火地带 · 全地图特产大红")
@@ -169,7 +169,7 @@ class MainActivity : Activity() {
                 val labels = entries.map { "${it.itemName}｜${it.area}" }.toTypedArray()
                 val checked = BooleanArray(entries.size)
                 AlertDialog.Builder(this)
-                    .setTitle("$mapName · 勾选多个检查目标")
+                    .setTitle("$mapName · 勾选多个目标（特产大红 / 房卡）")
                     .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
                         checked[which] = isChecked
                     }
@@ -188,7 +188,13 @@ class MainActivity : Activity() {
                                 GuideEvidence.NEEDS_VERIFICATION -> "待核对"
                             }
                             val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙" else ""
-                            "${index + 1}. ${entry.itemName}｜${entry.area}\n楼层：${entry.floor}｜${evidence}${access}\n${entry.details}"
+                            val kind = when (entry.positionType) {
+                                GuidePositionType.FIXED_SPOT -> "固定检查线索"
+                                GuidePositionType.CONTAINER_ROUTE -> "容器路线"
+                                GuidePositionType.PROBABILITY_AREA -> "概率区域"
+                                GuidePositionType.AREA_HINT -> "区域线索"
+                            }
+                            "${index + 1}. ${entry.itemName}｜${entry.area}\n楼层：${entry.floor}｜类型：${kind}｜资料：${evidence}${access}\n${entry.details}\n来源：${entry.source}"
                         }.joinToString("\n\n")
                         AlertDialog.Builder(this)
                             .setTitle("多目标检查清单 · $mapName")
