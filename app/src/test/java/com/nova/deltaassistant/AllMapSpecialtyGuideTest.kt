@@ -71,18 +71,28 @@ class AllMapSpecialtyGuideTest {
     @Test
     fun sixMapGuideInventoryMatchesAuditedCounts() {
         val entries = AllMapSpecialtyGuide.entries
-        assertEquals(205, entries.size)
+        assertEquals(212, entries.size)
         assertEquals(
             mapOf(
                 "zero_dam" to 21,
                 "layali_grove" to 48,
-                "brakkesh" to 25,
+                "brakkesh" to 32,
                 "space_city" to 32,
                 "tide_prison" to 41,
                 "az3" to 38
             ),
             entries.groupingBy { it.mapId }.eachCount()
         )
+    }
+
+    @Test
+    fun brakkeshBabelTowerThreeMythicalCollectiblesShareSevenChecks() {
+        val shared = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "brakkesh" && it.itemName == "万金泪冠 / 纵横 / 天圆地方（三幻神共享池）"
+        }
+        assertEquals(7, shared.size)
+        assertEquals(2, shared.count { it.evidence == GuideEvidence.MULTI_SOURCE })
+        assertTrue(shared.all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
     }
 
     @Test
