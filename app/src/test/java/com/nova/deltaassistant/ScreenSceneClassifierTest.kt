@@ -23,4 +23,19 @@ class ScreenSceneClassifierTest {
     fun doesNotInferSceneFromAssistantOverlay() {
         assertEquals("场景未确认", ScreenSceneClassifier.detect("NOVA 导航助手\n出生点：尚未定位\n路线：等待目标"))
     }
+
+    @Test
+    fun reportsEvidenceAndHigherConfidenceForMultipleSignals() {
+        val result = ScreenSceneClassifier.analyze("选择出生点\\n部署倒计时\\n确认部署")
+        assertEquals("部署界面", result.scene)
+        assertEquals(95, result.confidence)
+        assertEquals(3, result.matchedSignals.size)
+    }
+
+    @Test
+    fun doesNotUseAssistantOverlayAsSceneEvidence() {
+        val result = ScreenSceneClassifier.analyze("NOVA 导航助手\\n出生点：尚未定位\\n路线：等待目标")
+        assertEquals("场景未确认", result.scene)
+        assertEquals(0, result.confidence)
+    }
 }
