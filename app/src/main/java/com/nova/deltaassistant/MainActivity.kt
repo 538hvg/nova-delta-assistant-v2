@@ -107,6 +107,12 @@ class MainActivity : Activity() {
             text = "停止悬浮窗"
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
+        root.addView(Button(this).apply {
+            text = "打开官方互动地图（外部浏览器）"
+            setOnClickListener {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://df.qq.com/cp/a20240729directory/")))
+            }
+        })
         setContentView(root)
     }
 
