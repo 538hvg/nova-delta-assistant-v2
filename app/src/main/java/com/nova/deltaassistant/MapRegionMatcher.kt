@@ -36,6 +36,10 @@ object MapRegionMatcher {
         return regions.mapNotNull { region ->
             if (region.isBlank()) return@mapNotNull null
             lines.mapNotNull { line ->
+                // A line listing several map areas is a menu/reference, not a
+                // player's current location. Keep only a single-region HUD line.
+                val mentionedRegions = regions.count { line.contains(it, ignoreCase = true) }
+                if (mentionedRegions > 1) return@mapNotNull null
                 val compact = line.replace(Regex("[：:，,。.!！?？()（）【】\\[\\]·•]"), "").trim()
                 val confidence = when {
                     compact == region -> 100
