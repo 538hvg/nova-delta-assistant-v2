@@ -3,6 +3,7 @@ package com.nova.deltaassistant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import java.time.LocalDate
 import org.junit.Test
 
 class AllMapSpecialtyGuideTest {
@@ -90,10 +91,19 @@ class AllMapSpecialtyGuideTest {
         listOf("零号大坝", "长弓溪谷", "巴克什", "航天基地", "AZ3 / 超临界").forEach { mapName ->
             assertTrue(
                 "$mapName should show time-limited event checks first",
-                AllMapSpecialtyGuide.entriesForMap(mapName).first().itemName.contains("联动纸箱")
+                AllMapSpecialtyGuide.entriesForMap(mapName, LocalDate.of(2026, 12, 7)).first().itemName.contains("联动纸箱")
             )
         }
-        assertFalse(AllMapSpecialtyGuide.entriesForMap("潮汐监狱").any { it.itemName.contains("联动纸箱") })
+        assertFalse(AllMapSpecialtyGuide.entriesForMap("潮汐监狱", LocalDate.of(2026, 12, 7)).any { it.itemName.contains("联动纸箱") })
+    }
+
+    @Test
+    fun crossoverChecksStopBeingPrioritizedAfterEventEnds() {
+        assertTrue(AllMapSpecialtyGuide.isMetalGearEventActive(LocalDate.of(2026, 12, 17)))
+        assertFalse(AllMapSpecialtyGuide.isMetalGearEventActive(LocalDate.of(2026, 12, 18)))
+        val afterExpiry = AllMapSpecialtyGuide.entriesForMap("零号大坝", LocalDate.of(2026, 12, 18))
+        assertFalse(afterExpiry.first().itemName.contains("联动纸箱"))
+        assertTrue(afterExpiry.any { it.itemName.contains("联动纸箱") })
     }
 
     @Test
