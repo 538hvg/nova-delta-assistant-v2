@@ -179,6 +179,7 @@ object ScreenFrameState {
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
+    @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
     fun reset() {
@@ -193,6 +194,7 @@ object ScreenFrameState {
         sceneEvidenceSummary = "暂无画面证据"
         detectedRegionSummary = "等待区域文字"
         minimapCandidateSummary = "尚未发现小地图候选区域"
+        playerMarkerSummary = "尚未发现玩家标记候选"
         analysisStatus = "屏幕采集启动中"
     }
 
@@ -216,6 +218,7 @@ object ScreenFrameState {
             "场景线索：$sceneEvidenceSummary",
             "区域：$detectedRegionSummary",
             "小地图候选：$minimapCandidateSummary",
+            "玩家标记候选：$playerMarkerSummary",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
             "累计帧数：$frameCount",
@@ -229,6 +232,12 @@ object ScreenFrameState {
         minimapCandidateSummary = candidate?.let {
             "${it.corner}角候选区域，视觉评分 ${it.confidence}/100（仅候选，尚未定位玩家）"
         } ?: "未发现足够明显的圆形小地图候选区域"
+    }
+
+    fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?) {
+        playerMarkerSummary = candidate?.let {
+            "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
+        } ?: "小地图中心未发现可信亮色标记候选"
     }
 
     fun recordOcr(text: String) {
