@@ -345,3 +345,8 @@ A successful GitHub Actions run publishes the debug APK as the `NOVA-Delta-Assis
 - 修复起点不存在、起点未核实或最终撤离点未核实时，规划结果可能被错误标记为完整的问题。
 - 现在无有效路径时 `isComplete` 必定为 false，并将无效起点/终点列入不可达目标，避免界面误报路线可用。
 - 增加单元测试覆盖缺失起点与未核实终点场景。
+
+
+## Route data readiness and safety audit
+
+See [`docs/ROUTE_DATA_READINESS_AUDIT.md`](docs/ROUTE_DATA_READINESS_AUDIT.md) for the 2026-12-07 inventory of specialty-guide records, the current zero-coordinate/zero-road-graph limitation, the data-verification gates required before enabling turn-by-turn routes, and the anti-cheat safety boundary.
