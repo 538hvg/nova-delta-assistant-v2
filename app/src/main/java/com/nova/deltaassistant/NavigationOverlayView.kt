@@ -55,9 +55,9 @@ class NavigationOverlayView(context: Context) : View(context) {
         // Keep the indicator in the lower HUD area, away from the central reticle.
         val centerX = width * 0.5f
         val centerY = height * 0.78f
-        val scale = min(width, height).coerceAtMost(dp(900f)) / 900f
-        val halfWidth = dp(19f) * scale.coerceAtLeast(0.72f)
-        val arrowHeight = dp(43f) * scale.coerceAtLeast(0.72f)
+        val scale = (min(width, height) / dp(900f)).coerceIn(0.8f, 1.4f)
+        val halfWidth = dp(19f) * scale
+        val arrowHeight = dp(43f) * scale
         val path = Path().apply {
             moveTo(centerX, centerY - arrowHeight)
             lineTo(centerX + halfWidth, centerY + arrowHeight * 0.62f)
@@ -73,7 +73,7 @@ class NavigationOverlayView(context: Context) : View(context) {
         canvas.restore()
 
         if (targetLabel.isNotBlank()) {
-            canvas.drawText(targetLabel, centerX, centerY + dp(64f) * scale.coerceAtLeast(0.72f), textPaint)
+            canvas.drawText(targetLabel, centerX, centerY + dp(64f) * scale, textPaint)
         }
     }
 
