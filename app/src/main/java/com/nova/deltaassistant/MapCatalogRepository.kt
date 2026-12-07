@@ -16,11 +16,8 @@ class MapCatalogRepository(private val context: Context) {
                 val points = buildList {
                     if (pointsJson != null) for (j in 0 until pointsJson.length()) {
                         val p = pointsJson.getJSONObject(j)
-                        val type = runCatching { PointType.valueOf(p.optString("type").uppercase()) }
-                            .getOrDefault(PointType.LANDMARK)
-                        val verification = runCatching {
-                            Verification.valueOf(p.optString("verification", "UNKNOWN").uppercase())
-                        }.getOrDefault(Verification.UNKNOWN)
+                        val type = enumValue<PointType>(p.optString("type"), PointType.LANDMARK)
+                        val verification = enumValue<Verification>(p.optString("verification"), Verification.UNKNOWN)
                         add(MapPoint(
                             id = p.getString("id"),
                             name = p.optString("name", p.getString("id")),
@@ -36,7 +33,12 @@ class MapCatalogRepository(private val context: Context) {
                 val edges = buildList {
                     if (edgesJson != null) for (j in 0 until edgesJson.length()) {
                         val edge = edgesJson.getJSONObject(j)
-                        add(MapConnection(edge.getString("from"), edge.getString("to"), edge.getDouble("cost")))
+                        add(MapConnection(
+                            from = edge.getString("from"),
+                            to = edge.getString("to"),
+                            cost = edge.getDouble("cost"),
+                            verification = enumValue(edge.optString("verification"), Verification.UNKNOWN)
+                        ))
                     }
                 }
                 val variantsJson = map.optJSONArray("variants")
@@ -55,4 +57,7 @@ class MapCatalogRepository(private val context: Context) {
             }
         }
     }
+
+    private inline fun <reified T : Enum<T>> enumValue(raw: String, fallback: T): T =
+        runCatching { enumValueOf<T>(raw.uppercase()) }.getOrDefault(fallback)
 }
