@@ -2,11 +2,19 @@
   "schema_version": 1,
   "game": "Delta Force",
   "mode": "Warfare / Operations",
+  "catalog_status": "MAP_NAMES_CONFIRMED_POINTS_NOT_YET_VERIFIED",
   "coordinate_system": {
     "type": "normalized",
     "origin": "top_left",
     "range": [0.0, 1.0],
-    "note": "Coordinates are relative to the canonical map image. Only verified map locations and traversable connections should be added."
+    "note": "Coordinates are relative to a verified canonical map image. Never add guessed coordinates."
   },
-  "maps": []
+  "maps": [
+    {"id":"zero_dam","name":"零号大坝","status":"POINTS_PENDING","variants":["常规","机密","绝密","特殊夜间模式"],"points":[],"connections":[]},
+    {"id":"layali_grove","name":"长弓溪谷","status":"POINTS_PENDING","variants":["常规","机密","2.0版本"],"points":[],"connections":[]},
+    {"id":"space_city","name":"航天基地","status":"POINTS_PENDING","variants":["机密","绝密"],"points":[],"connections":[]},
+    {"id":"brakkesh","name":"巴克什","status":"POINTS_PENDING","variants":["常规","机密","绝密"],"points":[],"connections":[]},
+    {"id":"tide_prison","name":"潮汐监狱","status":"POINTS_PENDING","variants":["常规","机密"],"points":[],"connections":[]},
+    {"id":"az3","name":"AZ3 / 超临界","status":"POINTS_PENDING","variants":["常规","机密"],"points":[],"connections":[]}
+  ]
 }
