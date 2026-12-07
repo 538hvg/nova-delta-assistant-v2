@@ -4,8 +4,15 @@ import android.content.Context
 import android.net.Uri
 import org.json.JSONObject
 import java.io.File
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 
 class MapCatalogRepository(private val context: Context) {
+    companion object {
+        // Bound untrusted document-provider imports on memory-constrained phones.
+        private const val MAX_IMPORT_BYTES = 2 * 1024 * 1024
+    }
+
     private val importedFile: File
         get() = File(File(context.filesDir, "maps").apply { mkdirs() }, "imported_catalog.json")
 
@@ -28,8 +35,9 @@ class MapCatalogRepository(private val context: Context) {
     }
 
     fun importFrom(uri: Uri): Int {
-        val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            ?: error("无法读取所选文件")
+        val raw = context.contentResolver.openInputStream(uri)?.use { input ->
+            readImportText(input)
+        } ?: error("无法读取所选文件")
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         val imported = parseCatalog(raw)
         MapDataValidator.validate(imported, base)
@@ -51,6 +59,26 @@ class MapCatalogRepository(private val context: Context) {
         }
         backup.delete()
         return imported.sumOf { it.points.size }
+    }
+
+    /**
+     * Read imported content with a hard byte ceiling. Document providers may be
+     * backed by cloud storage, so a reported file size is not a safe bound.
+     */
+    private fun readImportText(input: InputStream): String {
+        val output = ByteArrayOutputStream()
+        val buffer = ByteArray(8 * 1024)
+        var total = 0
+        while (true) {
+            val count = input.read(buffer)
+            if (count < 0) break
+            total += count
+            require(total <= MAX_IMPORT_BYTES) {
+                "地图 JSON 超过 2 MB，请删除无关内容后重新导入"
+            }
+            output.write(buffer, 0, count)
+        }
+        return output.toString(Charsets.UTF_8.name())
     }
 
     private fun parseCatalog(raw: String): List<DeltaMap> {
