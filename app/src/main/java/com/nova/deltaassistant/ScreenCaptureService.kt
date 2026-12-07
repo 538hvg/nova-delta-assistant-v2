@@ -233,7 +233,7 @@ object ScreenFrameState {
 
     fun recordMinimapCandidate(candidate: MinimapCandidate?) {
         minimapCandidateSummary = candidate?.let {
-            "${it.corner}角候选区域，视觉评分 ${it.confidence}/100（仅候选，尚未定位玩家）"
+            "区域 ${it.corner} 有圆形 HUD 候选，视觉评分 ${it.confidence}/100（尚未确认小地图）"
         } ?: "未发现足够明显的圆形小地图候选区域"
     }
 
