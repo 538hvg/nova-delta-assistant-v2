@@ -166,13 +166,10 @@ class MainActivity : Activity() {
                     Toast.makeText(this, "$mapName 暂无已整理条目，后续继续补充", Toast.LENGTH_LONG).show()
                     return@setItems
                 }
-                val labels = entries.map {
-                    "${it.itemName}｜${it.area}｜${it.floor}" +
-                        if (it.requiresAccess) "（门禁/钥匙）" else ""
-                }.toTypedArray()
+                val labels = entries.map { GuideEntryFormatter.selectionLabel(it) }.toTypedArray()
                 val checked = BooleanArray(entries.size)
                 AlertDialog.Builder(this)
-                    .setTitle("$mapName · 勾选多个目标（特产大红 / 房卡）")
+                    .setTitle("$mapName · 多目标检查清单（非实时导航）")
                     .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
                         checked[which] = isChecked
                     }
