@@ -5,7 +5,9 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -24,17 +26,35 @@ class OverlayService : Service() {
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
     private var selectedMapName = "尚未选择地图"
+    private val uiHandler = Handler(Looper.getMainLooper())
+    private val refresh = object : Runnable {
+        override fun run() {
+            refreshStatus()
+            uiHandler.postDelayed(this, 1000L)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         buildPanel()
+        uiHandler.post(refresh)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
-        mapStatus?.text = "当前地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
+        refreshStatus()
         return START_STICKY
+    }
+
+    private fun refreshStatus() {
+        val map = ScreenFrameState.recognizedMapName
+        val activeMap = map ?: selectedMapName
+        val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
+        val frame = if (ScreenFrameState.frameCount > 0) {
+            "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
+        } else "等待屏幕授权"
+        mapStatus?.text = "地图：$activeMap\n识别：${ScreenFrameState.analysisStatus}\n采集：$frame\n画面文字：$ocr\n出生点：尚未定位\n路线：等待已核实地图数据"
     }
 
     private fun buildPanel() {
@@ -76,13 +96,14 @@ class OverlayService : Service() {
             setPadding(dp(4), dp(8), dp(4), dp(4))
         }
         mapStatus = TextView(this).apply {
-            text = "当前地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
+            text = "地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
             textSize = 11f
             setTextColor(Color.WHITE)
+            maxWidth = dp(300)
         }
         content.addView(mapStatus)
         content.addView(TextView(this).apply {
-            text = "面板可拖动和收起。地图点位与路线仅使用已核实资料。"
+            text = "本地屏幕 OCR；不读取游戏内存、不上传画面。"
             textSize = 10f
             setTextColor(Color.rgb(180, 195, 215))
             setPadding(0, dp(6), 0, 0)
@@ -149,6 +170,7 @@ class OverlayService : Service() {
     }
 
     override fun onDestroy() {
+        uiHandler.removeCallbacks(refresh)
         root?.let { view -> runCatching { windowManager?.removeView(view) } }
         root = null
         body = null
