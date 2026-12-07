@@ -43,9 +43,11 @@ class FrameAnalyzer {
             return
         }
 
-        val scaled = if (bitmap.width > 1280) {
-            val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
-            Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
+        val scaled = if (maxOf(bitmap.width, bitmap.height) > CaptureSizing.MAX_LONG_EDGE) {
+            val scale = CaptureSizing.MAX_LONG_EDGE.toFloat() / maxOf(bitmap.width, bitmap.height)
+            val width = (bitmap.width * scale).toInt().coerceAtLeast(1)
+            val height = (bitmap.height * scale).toInt().coerceAtLeast(1)
+            Bitmap.createScaledBitmap(bitmap, width, height, true).also { if (it !== bitmap) bitmap.recycle() }
         } else bitmap
 
         // Keep the analyzed bitmap as the latest sample instead of copying a second
