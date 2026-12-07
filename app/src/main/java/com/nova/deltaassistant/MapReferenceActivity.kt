@@ -84,7 +84,8 @@ class MapReferenceActivity : Activity() {
         listOf(
             "物资互动图" to 0,
             "官方容器路线工具" to 1,
-            "区域/出生/撤离" to 2
+            "区域/出生/撤离" to 2,
+            "六图分层点位总图" to 3
         ).forEach { (label, mode) ->
             sourceButtons.addView(Button(this).apply {
                 text = label
@@ -122,7 +123,8 @@ class MapReferenceActivity : Activity() {
                 val host = uri.host.orEmpty()
                 if (uri.scheme == "https" && (
                     host == "dfloadout.gg" || host.endsWith(".dfloadout.gg") ||
-                    host == "deltagamehub.com" || host.endsWith(".deltagamehub.com")
+                    host == "deltagamehub.com" || host.endsWith(".deltagamehub.com") ||
+                    host == "yunmaku.com" || host.endsWith(".yunmaku.com")
                 )) {
                     return false
                 }
@@ -150,6 +152,8 @@ class MapReferenceActivity : Activity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 status.text = when {
+                    url.contains("yunmaku.com") ->
+                        "六图分层点位总图 · 可切换地图、难度、楼层和点位类别；特产物资刷新仍以当局为准"
                     url.contains("dfloadout.gg") ->
                         "物资互动图 · 可切换容器图层与楼层，物资刷新以当局为准"
                     url.contains("longbow") ->
@@ -192,12 +196,14 @@ class MapReferenceActivity : Activity() {
         status.text = when (sourceMode) {
             0 -> "正在打开物资互动地图…"
             1 -> "正在打开官方容器路线工具…"
-            else -> "正在打开区域与出生/撤离参考…"
+            2 -> "正在打开区域与出生/撤离参考…"
+            else -> "正在打开六图分层点位总图…"
         }
         val url = when (sourceMode) {
             0 -> map.lootUrl
             1 -> map.routeUrl
-            else -> map.regionUrl
+            2 -> map.regionUrl
+            else -> "https://www.yunmaku.com/map"
         }
         webView.loadUrl(url)
     }
