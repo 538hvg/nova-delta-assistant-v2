@@ -134,6 +134,12 @@ class ScreenCaptureService : Service() {
         val captureWidth = captureSize.width
         val captureHeight = captureSize.height
 
+        // Bound the mirrored surface to 1280px on its long edge; full-resolution
+        // RGBA buffers are wasteful because OCR analyzes a downscaled frame anyway.
+        val scale = minOf(1f, 1280f / maxOf(metrics.widthPixels, metrics.heightPixels).toFloat())
+        val captureWidth = (metrics.widthPixels * scale).toInt().coerceAtLeast(1)
+        val captureHeight = (metrics.heightPixels * scale).toInt().coerceAtLeast(1)
+
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
         ScreenFrameState.captureActive = true
