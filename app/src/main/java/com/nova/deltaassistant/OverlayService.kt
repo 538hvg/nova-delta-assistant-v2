@@ -30,7 +30,7 @@ class OverlayService : Service() {
     private val refresh = object : Runnable {
         override fun run() {
             refreshStatus()
-            uiHandler.postDelayed(this, 1000L)
+            uiHandler.postDelayed(this, 2000L)
         }
     }
 
