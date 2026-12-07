@@ -80,6 +80,21 @@ class MultiStopRoutePlannerTest {
             .plan(map, "S", listOf("A")).isComplete)
     }
 
+    @Test fun rejectsExcessiveTargetCountBeforeBuildingPairwisePaths() {
+        val points = (0..MultiStopRoutePlanner.MAX_TARGETS).map { p("P$it") }
+        val edges = points.zipWithNext().map { (a, b) -> e(a.id, b.id, 1.0) }
+        val map = DeltaMap("m", "M", null, points, edges)
+        val result = MultiStopRoutePlanner().plan(
+            map,
+            "P0",
+            (1..MultiStopRoutePlanner.MAX_TARGETS).map { "P$it" }
+        )
+        assertTrue(!result.isComplete)
+        assertTrue(result.expandedPath.isEmpty())
+        assertEquals(MultiStopRoutePlanner.MAX_TARGETS, result.unreachableTargets.size)
+        assertTrue(result.unreachableTargets.all { it.note.contains("拆分路线") })
+    }
+
     @Test fun reportsTargetsWithoutVerifiedConnections() {
         val map = DeltaMap("m", "M", null, listOf(p("S"), p("A"), p("B")),
             listOf(e("S", "A", 1.0)))
