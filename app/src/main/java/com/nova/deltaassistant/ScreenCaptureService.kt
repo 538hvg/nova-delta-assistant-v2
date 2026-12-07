@@ -260,8 +260,9 @@ object ScreenFrameState {
         bearingDegrees: Double?,
         targetLabel: String,
         confidence: Int,
-        readiness: NavigationReadinessDecision
+        readinessInput: NavigationReadinessInput
     ) {
+        val readiness = NavigationReadinessGate.evaluate(readinessInput)
         navigationReadinessSummary = readiness.reason.name
         val valid = bearingDegrees?.takeIf {
             it.isFinite() && confidence >= 80 && readiness.ready
