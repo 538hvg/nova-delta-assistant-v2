@@ -1,5 +1,7 @@
 package com.nova.deltaassistant
 
+import java.time.LocalDate
+
 enum class GuideEvidence {
     MULTI_SOURCE, SINGLE_SOURCE, CONTAINER_ROUTE, NEEDS_VERIFICATION
 }
@@ -934,7 +936,17 @@ object AllMapSpecialtyGuide {
             floor = "3F")
     )
 
-    fun entriesForMap(mapName: String): List<MapSpecialtyEntry> =
+    private val metalGearEventEndDate = LocalDate.of(2026, 12, 17)
+
+    fun isMetalGearEventActive(onDate: LocalDate = LocalDate.now()): Boolean =
+        !onDate.isAfter(metalGearEventEndDate)
+
+    fun entriesForMap(
+        mapName: String,
+        onDate: LocalDate = LocalDate.now()
+    ): List<MapSpecialtyEntry> =
         entries.filter { it.mapName == mapName }
-            .sortedBy { if (it.itemName.contains("联动纸箱")) 0 else 1 }
+            .sortedBy {
+                if (isMetalGearEventActive(onDate) && it.itemName.contains("联动纸箱")) 0 else 1
+            }
 }
