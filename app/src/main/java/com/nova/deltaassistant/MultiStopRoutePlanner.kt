@@ -85,7 +85,7 @@ class MultiStopRoutePlanner(
             return MultiStopRouteResult(emptyList(), endPath, pathCost(map, endPath), emptyList(), true)
         }
 
-        val optimal = n <= 12
+        val optimal = n <= 14
         val order = if (optimal) {
             exactOrder(costs, n, finish != null)
         } else {
@@ -138,29 +138,126 @@ class MultiStopRoutePlanner(
         }.minByOrNull { it.cost }?.order
     }
 
+    /**
+     * For large target sets, use a bounded beam rather than a single greedy
+     * continuation. A locally cheapest next stop can strand the remaining
+     * targets even when a slightly longer partial route completes the tour.
+     * The beam keeps several alternatives while bounding memory and CPU work.
+     */
     private fun greedyOrder(costs: Array<DoubleArray>, n: Int, hasFinish: Boolean): List<Int>? {
-        val remaining = (0 until n).toMutableSet()
-        val order = mutableListOf<Int>()
-        var current = 0
-        while (remaining.isNotEmpty()) {
-            val next = remaining.filter { costs[current][it + 1].isFinite() }
-                .minByOrNull { costs[current][it + 1] } ?: return null
-            order += next
-            remaining -= next
-            current = next + 1
+        data class BeamState(
+            val current: Int,
+            val remaining: Set<Int>,
+            val order: List<Int>,
+            val cost: Double
+        )
+
+        val beamWidth = 256
+        var beam = (0 until n).mapNotNull { first ->
+            val cost = costs[0][first + 1]
+            if (!cost.isFinite()) null else BeamState(
+                current = first,
+                remaining = (0 until n).toSet() - first,
+                order = listOf(first),
+                cost = cost
+            )
         }
-        if (hasFinish && !costs[current][costs.lastIndex].isFinite()) return null
-        return order
+        if (beam.isEmpty()) return null
+
+        while (beam.any { it.remaining.isNotEmpty() }) {
+            val expanded = ArrayList<BeamState>()
+            for (state in beam) {
+                if (state.remaining.isEmpty()) {
+                    expanded += state
+                    continue
+                }
+                for (next in state.remaining) {
+                    val leg = costs[state.current + 1][next + 1]
+                    if (!leg.isFinite()) continue
+                    expanded += BeamState(
+                        current = next,
+                        remaining = state.remaining - next,
+                        order = state.order + next,
+                        cost = state.cost + leg
+                    )
+                }
+            }
+            if (expanded.isEmpty()) return null
+            beam = expanded.sortedBy { candidate ->
+                candidate.cost + remainingLowerBound(
+                    costs, candidate.current, candidate.remaining, hasFinish
+                )
+            }.take(beamWidth)
+        }
+
+        return beam.asSequence()
+            .filter { state ->
+                !hasFinish || costs[state.current + 1][costs.lastIndex].isFinite()
+            }
+            .minByOrNull { state ->
+                state.cost + if (hasFinish) costs[state.current + 1][costs.lastIndex] else 0.0
+            }?.order
+    }
+
+    /**
+     * Admissible lower bound for the unfinished part of a route. The MST uses
+     * the cheaper direction for each pair, so it can only underestimate a
+     * directed route and helps the beam retain detours that connect all stops.
+     */
+    private fun remainingLowerBound(
+        costs: Array<DoubleArray>,
+        current: Int,
+        remaining: Set<Int>,
+        hasFinish: Boolean
+    ): Double {
+        val required = remaining.map { it + 1 }.toMutableList()
+        if (hasFinish) required += costs.lastIndex
+        if (required.isEmpty()) return 0.0
+
+        val currentNode = current + 1
+        val firstLeg = required.minOfOrNull { node ->
+            minOf(costs[currentNode][node], costs[node][currentNode])
+        } ?: 0.0
+        if (!firstLeg.isFinite()) return Double.POSITIVE_INFINITY
+        if (required.size == 1) {
+            return if (hasFinish && remaining.isEmpty()) {
+                costs[currentNode][required[0]]
+            } else firstLeg
+        }
+
+        val inTree = BooleanArray(required.size)
+        val best = DoubleArray(required.size) { Double.POSITIVE_INFINITY }
+        best[0] = 0.0
+        var treeCost = 0.0
+        repeat(required.size) {
+            var chosen = -1
+            for (i in required.indices) {
+                if (!inTree[i] && (chosen < 0 || best[i] < best[chosen])) chosen = i
+            }
+            if (chosen < 0 || !best[chosen].isFinite()) return Double.POSITIVE_INFINITY
+            inTree[chosen] = true
+            treeCost += best[chosen]
+            for (i in required.indices) {
+                if (inTree[i]) continue
+                val a = required[chosen]
+                val b = required[i]
+                val edge = minOf(costs[a][b], costs[b][a])
+                if (edge < best[i]) best[i] = edge
+            }
+        }
+        return firstLeg + treeCost
     }
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
         return path.zipWithNext().sumOf { (a, b) ->
-            map.connections.firstOrNull {
-                it.verification == Verification.VERIFIED &&
-                    (allowRestrictedConnections || !it.requiresAccess) &&
-                    ((it.from == a.id && it.to == b.id) ||
-                        (it.bidirectional && it.from == b.id && it.to == a.id))
-            }?.cost ?: Double.POSITIVE_INFINITY
+            map.connections.asSequence()
+                .filter {
+                    it.verification == Verification.VERIFIED &&
+                        (allowRestrictedConnections || !it.requiresAccess) &&
+                        ((it.from == a.id && it.to == b.id) ||
+                            (it.bidirectional && it.from == b.id && it.to == a.id))
+                }
+                .minOfOrNull { it.cost } ?: Double.POSITIVE_INFINITY
         }
     }
 }

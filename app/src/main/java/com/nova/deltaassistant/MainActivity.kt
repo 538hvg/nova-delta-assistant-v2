@@ -14,13 +14,17 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
     private val overlayRequest = 4102
     private val screenCaptureRequest = 4103
     private val mapImportRequest = 4104
     private var selectedMap: DeltaMap? = null
+    private var pendingOverlayStart = false
     private lateinit var selectionStatus: TextView
+    private lateinit var overlayPermissionStatus: TextView
+    private val ioExecutor = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +51,15 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, dp(10))
         }
         root.addView(selectionStatus)
+        overlayPermissionStatus = TextView(this).apply {
+            textSize = 12f
+            setPadding(0, 0, 0, dp(8))
+        }
+        root.addView(overlayPermissionStatus)
+        root.addView(Button(this).apply {
+            text = "检查/授予悬浮窗权限"
+            setOnClickListener { requestOverlayPermission() }
+        })
         root.addView(Button(this).apply {
             text = "导入地图点位 JSON"
             setOnClickListener {
@@ -58,55 +71,18 @@ class MainActivity : Activity() {
             }
         })
         root.addView(TextView(this).apply {
-            text = "可导入你核对过的出生点、红色物资、房卡、撤离点和路线数据；不会自动生成或猜测坐标。"
+            text = "可导入核对过的出生点、红色物资、房卡、撤离点和路线数据（JSON 单文件不超过 2 MB）；不会自动生成或猜测坐标。\n已核实点位/路线必须附 HTTPS 来源、底图版本和置信度；同一张地图不能混用不同版本。导入数据损坏时会明确报错，不会静默丢弃。"
             textSize = 11f
             setPadding(0, dp(4), 0, dp(8))
         })
 
-        val maps = runCatching { MapCatalogRepository(this).load() }.getOrElse {
-            Toast.makeText(this, "地图目录读取失败：${it.message}", Toast.LENGTH_LONG).show()
-            emptyList()
-        }
         val scroll = ScrollView(this)
         val mapList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        maps.forEach { map ->
-            val item = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(12), dp(8), dp(12), dp(8))
-            }
-            item.addView(TextView(this).apply {
-                text = map.name
-                textSize = 17f
-            })
-            item.addView(TextView(this).apply {
-                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
-                textSize = 12f
-            })
-            item.addView(Button(this).apply {
-                text = "选择此地图"
-                setOnClickListener {
-                    selectedMap = map
-                    ScreenFrameState.selectedMapName = map.name
-                    selectionStatus.text = buildString {
-                        append("当前地图：${map.name}\n")
-                        append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\n")
-                        append("区域索引：${map.regions.joinToString("、").ifBlank { "暂无" }}\n\n")
-                        append("撤离参考：\n")
-                        append(map.extractionReferences.joinToString("\n").ifBlank { "暂无资料" })
-                        append("\n\n注意：以上为区域与条件文字参考，不代表地图精确坐标或本局出口已开放。")
-                    }
-                    Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
-                }
-            })
-            item.addView(Button(this).apply {
-                text = "多目标顺路规划"
-                setOnClickListener { showRoutePlanner(map) }
-            })
-            mapList.addView(item)
-            mapList.addView(android.view.View(this).apply {
-                setBackgroundColor(0x22000000)
-            }, ViewGroup.LayoutParams(-1, dp(1)))
-        }
+        mapList.addView(TextView(this).apply {
+            text = "正在加载地图数据…"
+            textSize = 13f
+            setPadding(dp(12), dp(16), dp(12), dp(16))
+        })
         scroll.addView(mapList)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
@@ -126,6 +102,36 @@ class MainActivity : Activity() {
             }
         })
         root.addView(Button(this).apply {
+            text = "保存最近一帧游戏画面（定位诊断）"
+            setOnClickListener {
+                val intent = Intent(this@MainActivity, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SAVE_SAMPLE
+                }
+                startService(intent)
+                Toast.makeText(this@MainActivity, "已请求保存最近一帧；请稍后查看诊断状态", Toast.LENGTH_SHORT).show()
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "分享最近一帧游戏画面"
+            setOnClickListener {
+                val intent = Intent(this@MainActivity, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SHARE_SAMPLE
+                }
+                startService(intent)
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "分享定位诊断报告"
+            setOnClickListener {
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "NOVA 定位诊断报告")
+                    putExtra(Intent.EXTRA_TEXT, ScreenFrameState.buildDiagnosticReport())
+                }
+                startActivity(Intent.createChooser(send, "分享 NOVA 定位诊断报告"))
+            }
+        })
+        root.addView(Button(this).apply {
             text = "停止屏幕识别"
             setOnClickListener { stopService(Intent(this@MainActivity, ScreenCaptureService::class.java)) }
         })
@@ -134,13 +140,13 @@ class MainActivity : Activity() {
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
         root.addView(Button(this).apply {
-            text = "全地图目标点位手册（特产大红 / 房卡）"
+            text = "全地图目标点位手册（${AllMapSpecialtyGuide.entries.size}条候选检查位）"
             setOnClickListener { showAllMapTargetGuide() }
         })
         root.addView(Button(this).apply {
-            text = "打开官方互动地图（外部浏览器）"
+            text = "打开官方六图互动地图"
             setOnClickListener {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://df.qq.com/cp/a20240729directory/")))
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.playdeltaforce.com/events/mapswiki/ja/index.html")))
             }
         })
         root.addView(Button(this).apply {
@@ -152,14 +158,80 @@ class MainActivity : Activity() {
             }
         })
         setContentView(root)
+        loadMapsAsync(mapList)
+    }
+
+    private fun loadMapsAsync(mapList: LinearLayout) {
+        ioExecutor.execute {
+            val result = runCatching { MapCatalogRepository(applicationContext).load() }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                mapList.removeAllViews()
+                result.onSuccess { maps ->
+                    if (maps.isEmpty()) {
+                        mapList.addView(TextView(this).apply {
+                            text = "暂无地图数据"
+                            setPadding(dp(12), dp(16), dp(12), dp(16))
+                        })
+                    } else {
+                        maps.forEach { map ->
+                            val item = LinearLayout(this).apply {
+                                orientation = LinearLayout.VERTICAL
+                                setPadding(dp(12), dp(8), dp(12), dp(8))
+                            }
+                            item.addView(TextView(this).apply {
+                                text = map.name
+                                textSize = 17f
+                            })
+                            item.addView(TextView(this).apply {
+                                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
+                                textSize = 12f
+                            })
+                            item.addView(Button(this).apply {
+                                text = "选择此地图"
+                                setOnClickListener {
+                                    selectedMap = map
+                                    ScreenFrameState.selectedMapName = map.name
+                                    selectionStatus.text = buildString {
+                                        append("当前地图：${map.name}\n")
+                                        append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\n")
+                                        append("区域索引：${map.regions.joinToString("、").ifBlank { "暂无" }}\n\n")
+                                        append("撤离参考：\n")
+                                        append(map.extractionReferences.joinToString("\n").ifBlank { "暂无资料" })
+                                        append("\n\n注意：以上为区域与条件文字参考，不代表地图精确坐标或本局出口已开放。")
+                                    }
+                                    Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
+                                }
+                            })
+                            item.addView(Button(this).apply {
+                                text = "多目标顺路规划"
+                                setOnClickListener { showRoutePlanner(map) }
+                            })
+                            mapList.addView(item)
+                            mapList.addView(android.view.View(this).apply {
+                                setBackgroundColor(0x22000000)
+                            }, ViewGroup.LayoutParams(-1, dp(1)))
+                        }
+                    }
+                }.onFailure { error ->
+                    mapList.addView(TextView(this).apply {
+                        text = "地图目录读取失败：${error.message}"
+                        setPadding(dp(12), dp(16), dp(12), dp(16))
+                    })
+                }
+            }
+        }
     }
 
 
     private fun showAllMapTargetGuide() {
         val maps = AllMapSpecialtyGuide.mapNames
+        val mapLabels = maps.map { mapName ->
+            "$mapName（${AllMapSpecialtyGuide.entriesForMap(mapName).size}条候选检查位）"
+        }
         AlertDialog.Builder(this)
             .setTitle("烽火地带 · 全地图特产大红")
-            .setItems(maps.toTypedArray()) { _, mapIndex ->
+            .setItems(mapLabels.toTypedArray()) { _, mapIndex ->
                 val mapName = maps[mapIndex]
                 val entries = AllMapSpecialtyGuide.entriesForMap(mapName)
                 if (entries.isEmpty()) {
@@ -167,8 +239,17 @@ class MainActivity : Activity() {
                     return@setItems
                 }
                 val labels = entries.map {
-                    "${it.itemName}｜${it.area}｜${it.floor}" +
-                        if (it.requiresAccess) "（门禁/钥匙）" else ""
+                    val positionLabel = when (it.positionType) {
+                        GuidePositionType.FIXED_SPOT -> "固定检查"
+                        GuidePositionType.FIXED_PROBABILITY_SPOT -> "固定位置·概率刷新"
+                        GuidePositionType.CONTAINER_ROUTE -> "容器路线"
+                        GuidePositionType.PROBABILITY_AREA -> "概率区域"
+                        GuidePositionType.AREA_HINT -> "区域线索"
+                    }
+                    val verificationLabel = if (it.evidence == GuideEvidence.NEEDS_VERIFICATION) "·待核对" else ""
+                    val timeLabel = if (it.itemName.contains("联动纸箱")) { if (AllMapSpecialtyGuide.isMetalGearEventActive()) "·限时至12/17" else "·活动已结束" } else ""
+                    "${it.itemName}${timeLabel}｜${it.area}｜${it.floor}（${positionLabel}${verificationLabel}）" +
+                        if (it.requiresAccess) "（有特殊进入/事件条件）" else ""
                 }.toTypedArray()
                 val checked = BooleanArray(entries.size)
                 AlertDialog.Builder(this)
@@ -190,7 +271,7 @@ class MainActivity : Activity() {
                                 GuideEvidence.CONTAINER_ROUTE -> "容器路线"
                                 GuideEvidence.NEEDS_VERIFICATION -> "待核对"
                             }
-                            val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙" else ""
+                            val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙/任务条件" else ""
                             val kind = when (entry.positionType) {
                                 GuidePositionType.FIXED_SPOT -> "固定检查线索"
                                 GuidePositionType.FIXED_PROBABILITY_SPOT -> "固定位置（概率刷新）"
@@ -215,7 +296,7 @@ class MainActivity : Activity() {
                             .setView(detailScroll)
                             .setPositiveButton("保存到悬浮窗") { _, _ ->
                                 val targetPayload = selected.joinToString("\n") {
-                                    "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.positionType.name}|${it.details}|${it.evidence.name}"
+                                    "${it.itemName}|${it.area}|${it.floor}|${if (it.requiresAccess) "1" else "0"}|${it.positionType.name}|${it.details}|${it.evidence.name}|${it.coordinateStatus.name}"
                                 }
                                 getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
                                     .putString("target_list", targetPayload)
@@ -297,43 +378,70 @@ class MainActivity : Activity() {
                             .setNegativeButton("返回", null)
                             .setPositiveButton("规划路线") { _, _ ->
                                 val finish = exits.getOrNull(finishIndex - 1)
-                                val result = MultiStopRoutePlanner().plan(
-                                    map = map,
-                                    startPointId = start.id,
-                                    targetPointIds = selectedTargets.map { it.id },
-                                    finishPointId = finish?.id
-                                )
-                                if (!result.isComplete || result.expandedPath.isEmpty()) {
-                                    val missing = result.unreachableTargets.joinToString("、") { it.name }
-                                    AlertDialog.Builder(this)
-                                        .setTitle("路线暂不完整")
-                                        .setMessage(
-                                            "以下目标没有完整的已核实路线连接：${missing.ifBlank { "所选目标" }}\n\n" +
-                                                "当前地图路网数据不足，不能用直线或猜测路线代替真实道路。"
+                                val targetIds = selectedTargets.map { it.id }
+                                val loading = AlertDialog.Builder(this)
+                                    .setTitle("多目标路线")
+                                    .setMessage("正在后台计算路线，请稍候…")
+                                    .setCancelable(false)
+                                    .create()
+                                loading.show()
+
+                                // Shortest-path expansion and target-order optimization can grow
+                                // with the selected graph. Keep the UI thread free for touch and
+                                // rendering; only present the completed result on the main thread.
+                                ioExecutor.execute {
+                                    val planned = runCatching {
+                                        MultiStopRoutePlanner().plan(
+                                            map = map,
+                                            startPointId = start.id,
+                                            targetPointIds = targetIds,
+                                            finishPointId = finish?.id
                                         )
-                                        .setPositiveButton("知道了", null)
-                                        .show()
-                                } else {
-                                    val stops = result.orderedStops.mapIndexed { index, point ->
-                                        "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
                                     }
-                                    val path = result.expandedPath.mapIndexed { index, point ->
-                                        "${index + 1}. ${point.name}"
+                                    runOnUiThread {
+                                        loading.dismiss()
+                                        if (isFinishing || isDestroyed) return@runOnUiThread
+                                        planned.onFailure { error ->
+                                            Toast.makeText(
+                                                this,
+                                                "路线计算失败：${error.message ?: error.javaClass.simpleName}",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }.onSuccess { result ->
+                                            if (!result.isComplete || result.expandedPath.isEmpty()) {
+                                                val missing = result.unreachableTargets.joinToString("、") { it.name }
+                                                AlertDialog.Builder(this)
+                                                    .setTitle("路线暂不完整")
+                                                    .setMessage(
+                                                        "以下目标没有完整的已核实路线连接：${missing.ifBlank { "所选目标" }}\n\n" +
+                                                            "当前地图路网数据不足，不能用直线或猜测路线代替真实道路。"
+                                                    )
+                                                    .setPositiveButton("知道了", null)
+                                                    .show()
+                                            } else {
+                                                val stops = result.orderedStops.mapIndexed { index, point ->
+                                                    "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
+                                                }
+                                                val path = result.expandedPath.mapIndexed { index, point ->
+                                                    "${index + 1}. ${point.name}"
+                                                }
+                                                val summary = buildString {
+                                                    append("顺路目标（${stops.size} 个）：\n")
+                                                    append(stops.joinToString("\n"))
+                                                    if (finish != null) append("\n\n最终撤离：${finish.name}")
+                                                    append("\n\n完整路径：\n")
+                                                    append(path.joinToString("\n"))
+                                                    append("\n\n路线权重：${"%.1f".format(result.totalCost)}")
+                                                    append(if (result.isOptimal) "\n已计算最优目标顺序" else "\n目标较多，使用快速近似排序")
+                                                }
+                                                AlertDialog.Builder(this)
+                                                    .setTitle("多目标路线 · ${map.name}")
+                                                    .setMessage(summary)
+                                                    .setPositiveButton("完成", null)
+                                                    .show()
+                                            }
+                                        }
                                     }
-                                    val summary = buildString {
-                                        append("顺路目标（${stops.size} 个）：\n")
-                                        append(stops.joinToString("\n"))
-                                        if (finish != null) append("\n\n最终撤离：${finish.name}")
-                                        append("\n\n完整路径：\n")
-                                        append(path.joinToString("\n"))
-                                        append("\n\n路线权重：${"%.1f".format(result.totalCost)}")
-                                        append(if (result.isOptimal) "\n已计算最优目标顺序" else "\n目标较多，使用快速近似排序")
-                                    }
-                                    AlertDialog.Builder(this)
-                                        .setTitle("多目标路线 · ${map.name}")
-                                        .setMessage(summary)
-                                        .setPositiveButton("完成", null)
-                                        .show()
                                 }
                             }
                             .show()
@@ -356,19 +464,65 @@ class MainActivity : Activity() {
 
     private fun startOverlay() {
         if (Settings.canDrawOverlays(this)) {
-            val intent = Intent(this, OverlayService::class.java)
-            intent.putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
-            startService(intent)
-            Toast.makeText(this, "NOVA 悬浮窗已启动", Toast.LENGTH_SHORT).show()
+            pendingOverlayStart = false
+            startOverlayService()
         } else {
-            startActivityForResult(
-                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
-                overlayRequest
-            )
+            pendingOverlayStart = true
+            requestOverlayPermission()
+        }
+    }
+
+    private fun startOverlayService() {
+        if (!Settings.canDrawOverlays(this)) {
+            overlayPermissionStatus.text = "悬浮窗权限：未授权，无法启动"
+            Toast.makeText(this, "系统尚未授予悬浮窗权限", Toast.LENGTH_LONG).show()
+            return
+        }
+        pendingOverlayStart = false
+        val intent = Intent(this, OverlayService::class.java).apply {
+            putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
+        }
+        runCatching { startService(intent) }
+            .onSuccess { Toast.makeText(this, "NOVA 悬浮窗启动请求已发送", Toast.LENGTH_SHORT).show() }
+            .onFailure { error ->
+                Toast.makeText(this, "悬浮窗启动失败：${error.message ?: error.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun requestOverlayPermission() {
+        if (Settings.canDrawOverlays(this)) {
+            overlayPermissionStatus.text = "悬浮窗权限：已授权"
+            if (pendingOverlayStart) startOverlayService()
+            return
+        }
+        val packageIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+        try {
+            startActivityForResult(packageIntent, overlayRequest)
+        } catch (_: Exception) {
+            try {
+                startActivityForResult(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION), overlayRequest)
+            } catch (_: Exception) {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+        }
+        overlayPermissionStatus.text = "悬浮窗权限：未授权。请在系统设置中允许 NOVA 显示在其他应用上层，然后返回本应用。"
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::overlayPermissionStatus.isInitialized) {
+            val granted = Settings.canDrawOverlays(this)
+            overlayPermissionStatus.text = if (granted) "悬浮窗权限：已授权" else "悬浮窗权限：未授权（需要在系统设置中手动允许）"
+            if (granted && pendingOverlayStart) startOverlayService()
         }
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    override fun onDestroy() {
+        ioExecutor.shutdown()
+        super.onDestroy()
+    }
 
     @Deprecated("Deprecated by Android; retained for compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -377,14 +531,20 @@ class MainActivity : Activity() {
             overlayRequest -> if (Settings.canDrawOverlays(this)) startOverlay()
             mapImportRequest -> {
                 if (resultCode == RESULT_OK && data?.data != null) {
-                    runCatching { MapCatalogRepository(this).importFrom(data.data!!) }
-                        .onSuccess { count ->
-                            Toast.makeText(this, "地图数据已导入：$count 个点位", Toast.LENGTH_LONG).show()
-                            render()
+                    val uri = data.data!!
+                    Toast.makeText(this, "正在后台校验并导入地图数据…", Toast.LENGTH_SHORT).show()
+                    ioExecutor.execute {
+                        val result = runCatching { MapCatalogRepository(applicationContext).importFrom(uri) }
+                        runOnUiThread {
+                            if (isFinishing) return@runOnUiThread
+                            result.onSuccess { count ->
+                                Toast.makeText(this, "地图数据已导入：$count 个点位", Toast.LENGTH_LONG).show()
+                                render()
+                            }.onFailure { error ->
+                                Toast.makeText(this, "导入失败：${error.message}", Toast.LENGTH_LONG).show()
+                            }
                         }
-                        .onFailure {
-                            Toast.makeText(this, "导入失败：${it.message}", Toast.LENGTH_LONG).show()
-                        }
+                    }
                 }
             }
             screenCaptureRequest -> {

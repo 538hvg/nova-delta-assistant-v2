@@ -18,6 +18,8 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 class ScreenCaptureService : Service() {
     companion object {
@@ -35,15 +37,37 @@ class ScreenCaptureService : Service() {
     private var worker: HandlerThread? = null
     private var workerHandler: Handler? = null
     private var frameAnalyzer: FrameAnalyzer? = null
+    // Bitmap copying and JPEG encoding must never run on the service main thread.
+    private val sampleSaveExecutor = Executors.newSingleThreadExecutor()
+    private val sampleSaveInProgress = AtomicBoolean(false)
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
-            ScreenFrameState.sampleSaveStatus = frameAnalyzer?.saveLatestSample(this)
-                ?: "保存失败：屏幕识别尚未启动"
+            val analyzer = frameAnalyzer
+            if (analyzer == null) {
+                ScreenFrameState.sampleSaveStatus = "保存失败：屏幕识别尚未启动"
+            } else if (!sampleSaveInProgress.compareAndSet(false, true)) {
+                ScreenFrameState.sampleSaveStatus = "正在保存上一份样本，请稍候"
+            } else {
+                ScreenFrameState.sampleSaveStatus = "正在后台保存最近一帧识别画面…"
+                runCatching {
+                    sampleSaveExecutor.execute {
+                        try {
+                            ScreenFrameState.sampleSaveStatus = analyzer.saveLatestSample(applicationContext)
+                            ScreenFrameState.lastSavedSampleUri = analyzer.lastSavedSampleUri
+                        } finally {
+                            sampleSaveInProgress.set(false)
+                        }
+                    }
+                }.onFailure { error ->
+                    sampleSaveInProgress.set(false)
+                    ScreenFrameState.sampleSaveStatus = "保存任务启动失败：${error.message ?: error.javaClass.simpleName}"
+                }
+            }
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_SHARE_SAMPLE) {
-            val uri = frameAnalyzer?.lastSavedSampleUri
+            val uri = ScreenFrameState.lastSavedSampleUri
             if (uri.isNullOrBlank()) {
                 ScreenFrameState.sampleSaveStatus = "暂时无法一键分享：请先保存样本；旧版 Android 请从应用专属目录手动取出"
             } else {
@@ -97,22 +121,34 @@ class ScreenCaptureService : Service() {
 
     @Suppress("DEPRECATION")
     private fun startCapture() {
-        val metrics = DisplayMetrics()
-        (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(metrics)
-        if (metrics.widthPixels <= 0 || metrics.heightPixels <= 0) {
+        val displayMetrics = DisplayMetrics()
+        (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(displayMetrics)
+        if (displayMetrics.widthPixels <= 0 || displayMetrics.heightPixels <= 0) {
             stopSelf()
             return
         }
 
+        // OCR and HUD probing do not need native display resolution. Cap the capture
+        // surface at 1280px on its long edge to reduce pixel copies, bitmap churn and
+        // memory bandwidth on mid-range phones while preserving the original aspect ratio.
+        val captureSize = CaptureSizing.fitWithin(displayMetrics.widthPixels, displayMetrics.heightPixels)
+        val captureWidth = captureSize.width
+        val captureHeight = captureSize.height
+
+
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
-        ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
         ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
+        // Imported map JSON can grow as users add calibrated points. Parse it on the
+        // capture worker, not the service main thread, before the first frame callback.
+        workerHandler?.post {
+            ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
+        }
         frameAnalyzer = FrameAnalyzer()
         val reader = ImageReader.newInstance(
-            metrics.widthPixels, metrics.heightPixels,
+            captureWidth, captureHeight,
             android.graphics.PixelFormat.RGBA_8888, 2
         )
         imageReader = reader
@@ -135,9 +171,9 @@ class ScreenCaptureService : Service() {
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
-            metrics.widthPixels,
-            metrics.heightPixels,
-            metrics.densityDpi,
+            captureWidth,
+            captureHeight,
+            displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             reader.surface,
             null,
@@ -176,6 +212,7 @@ class ScreenCaptureService : Service() {
 
     override fun onDestroy() {
         releaseCapture()
+        sampleSaveExecutor.shutdown()
         stopForeground(STOP_FOREGROUND_REMOVE)
         super.onDestroy()
     }
@@ -209,7 +246,14 @@ object ScreenFrameState {
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
+    @Volatile var playerMarkerHeadingDegrees: Double? = null
+        private set
+    @Volatile var playerMarkerMinimapPosition: String = "未知"
+        private set
+    @Volatile private var latestMinimapCandidate: MinimapCandidate? = null
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
+    // Keep the shareable MediaStore URI beyond the capture service/analyzer lifecycle.
+    @Volatile var lastSavedSampleUri: String? = null
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
     fun reset() {
@@ -226,6 +270,9 @@ object ScreenFrameState {
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
+        playerMarkerHeadingDegrees = null
+        playerMarkerMinimapPosition = "未知"
+        latestMinimapCandidate = null
         sampleSaveStatus = "尚未保存识别样本"
         analysisStatus = "屏幕采集启动中"
     }
@@ -253,6 +300,7 @@ object ScreenFrameState {
             "小地图区域设置：$minimapPreferredRegion",
             "小地图候选：$minimapCandidateSummary",
             "玩家标记候选：$playerMarkerSummary",
+            "玩家标记框内位置：$playerMarkerMinimapPosition",
             "样本保存：$sampleSaveStatus",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
@@ -263,16 +311,27 @@ object ScreenFrameState {
         ).joinToString("\n")
     }
 
+    @Synchronized
     fun recordMinimapCandidate(candidate: MinimapCandidate?) {
+        latestMinimapCandidate = candidate
         minimapCandidateSummary = candidate?.let {
             "区域 ${it.corner} 有圆形 HUD 候选，视觉评分 ${it.confidence}/100（尚未确认小地图）"
         } ?: "未发现足够明显的圆形小地图候选区域"
+        if (candidate == null) playerMarkerMinimapPosition = "未知"
     }
 
+    @Synchronized
     fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?) {
+        playerMarkerHeadingDegrees = candidate?.headingDegrees
+        val minimap = latestMinimapCandidate
+        playerMarkerMinimapPosition = if (candidate != null && minimap != null) {
+            val localX = ((candidate.x - minimap.left) / (minimap.right - minimap.left)).coerceIn(0.0, 1.0)
+            val localY = ((candidate.y - minimap.top) / (minimap.bottom - minimap.top)).coerceIn(0.0, 1.0)
+            "小地图框内约 ${(localX * 100).toInt()}%, ${(localY * 100).toInt()}%"
+        } else "未知"
         playerMarkerSummary = candidate?.let {
-            "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
-        } ?: "小地图中心未发现可信亮色标记候选"
+            "亮色形状候选评分 ${it.confidence}/100；框内位置 ${playerMarkerMinimapPosition}（尚未确认是玩家图标）"
+        } ?: "小地图框内未发现可信亮色标记候选"
     }
 
     fun recordOcr(text: String) {

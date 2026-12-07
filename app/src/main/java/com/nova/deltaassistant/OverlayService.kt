@@ -12,6 +12,8 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.provider.Settings
+import android.widget.Toast
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -26,22 +28,34 @@ class OverlayService : Service() {
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
     private var selectedMapName = "尚未选择地图"
+    private var lastRenderedStatus: String? = null
     private val uiHandler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
-            refreshStatus()
-            uiHandler.postDelayed(this, 1000L)
+            if (!collapsed) {
+                refreshStatus()
+                uiHandler.postDelayed(this, 2000L)
+            }
         }
     }
 
     override fun onCreate() {
         super.onCreate()
+        if (!Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "NOVA 缺少悬浮窗权限，请先到系统设置允许‘显示在其他应用上层’", Toast.LENGTH_LONG).show()
+            stopSelf()
+            return
+        }
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        buildPanel()
-        uiHandler.post(refresh)
+        runCatching { buildPanel() }.onFailure { error ->
+            Toast.makeText(this, "悬浮窗创建失败：${error.message ?: error.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+            stopSelf()
+        }
+        if (root != null) uiHandler.post(refresh)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!Settings.canDrawOverlays(this) || root == null) return START_NOT_STICKY
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
         ScreenFrameState.selectedMapName = selectedMapName
         refreshStatus()
@@ -49,6 +63,7 @@ class OverlayService : Service() {
     }
 
     private fun refreshStatus() {
+        if (collapsed) return
         val map = ScreenFrameState.recognizedMapName
         val activeMap = map ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" } ?: selectedMapName
         val targetPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
@@ -63,10 +78,21 @@ class OverlayService : Service() {
             )
         }
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
+        val markerCandidate = ScreenFrameState.playerMarkerHeadingDegrees
+        val positionText = "未定位（尚未把小地图标记映射到整张地图坐标）"
+        val markerDebugText = if (markerCandidate != null) {
+            "疑似标记：小地图框内 ${ScreenFrameState.playerMarkerMinimapPosition}；屏幕角度约 ${markerCandidate.toInt()}°（不是罗盘方向）"
+        } else {
+            "尚未检测到可靠的玩家标记；框内位置：${ScreenFrameState.playerMarkerMinimapPosition}"
+        }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        val statusText = "NOVA地图：$activeMap\n玩家位置：$positionText\n标记检测：$markerDebugText\n目标导航：暂不可计算（缺少已核实玩家坐标/目标坐标）\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        if (statusText != lastRenderedStatus) {
+            lastRenderedStatus = statusText
+            mapStatus?.text = statusText
+        }
     }
 
     private fun buildPanel() {
@@ -155,10 +181,18 @@ class OverlayService : Service() {
             text = "分享最近保存的样本"
             textSize = 10f
             setOnClickListener {
-                val shareIntent = Intent(this@OverlayService, ScreenCaptureService::class.java).apply {
-                    action = ScreenCaptureService.ACTION_SHARE_SAMPLE
+                val uri = ScreenFrameState.lastSavedSampleUri
+                if (uri.isNullOrBlank()) {
+                    Toast.makeText(this@OverlayService, "暂无可分享样本；请先保存一帧识别画面", Toast.LENGTH_LONG).show()
+                } else {
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "image/jpeg"
+                        putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri))
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    startActivity(Intent.createChooser(send, "分享 NOVA 游戏画面样本")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
-                startService(shareIntent)
             }
         })
         content.addView(Button(this).apply {
@@ -248,6 +282,13 @@ class OverlayService : Service() {
         collapsed = !collapsed
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
         button.text = if (collapsed) "展开" else "收起"
+        if (!collapsed) {
+            refreshStatus()
+            uiHandler.removeCallbacks(refresh)
+            uiHandler.post(refresh)
+        } else {
+            uiHandler.removeCallbacks(refresh)
+        }
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
