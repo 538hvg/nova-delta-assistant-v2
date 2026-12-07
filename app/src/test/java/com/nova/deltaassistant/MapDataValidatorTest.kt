@@ -86,4 +86,69 @@ class MapDataValidatorTest {
             MapConnection("A", "B", -1.0, Verification.VERIFIED)
         }
     }
+
+    @Test
+    fun rejectsSelfLoopConnections() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A")), listOf(MapConnection("A", "A", 1.0)))),
+                base
+            )
+        }
+    }
+
+    @Test
+    fun rejectsDuplicateConnections() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(
+                    listOf(point("A"), point("B")),
+                    listOf(
+                        MapConnection("A", "B", 1.0),
+                        MapConnection("A", "B", 2.0)
+                    )
+                )),
+                base
+            )
+        }
+    }
+
+    @Test
+    fun rejectsVerifiedConnectionToUnverifiedPoint() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(
+                    listOf(point("A"), point("B").copy(verification = Verification.PROVISIONAL)),
+                    listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED))
+                )),
+                base
+            )
+        }
+    }
+
+    @Test
+    fun rejectsAccessGateWithoutCondition() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(
+                    listOf(point("A"), point("B")),
+                    listOf(MapConnection(
+                        "A", "B", 1.0, Verification.VERIFIED,
+                        requiresAccess = true, accessCondition = " "
+                    ))
+                )),
+                base
+            )
+        }
+    }
+
+    @Test
+    fun rejectsMapNameThatDoesNotMatchCanonicalMapId() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(DeltaMap("zero_dam", "航天基地", null, emptyList(), emptyList())),
+                base
+            )
+        }
+    }
 }
