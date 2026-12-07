@@ -106,6 +106,24 @@ class MapDataValidatorTest {
     }
 
     @Test
+    fun rejectsInsecureSourceForVerifiedCoordinateAndRoute() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A").copy(coordinateSource = "http://example.com/map")))),
+                base
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A"), point("B")), listOf(
+                    edge("A", "B", 1.0).copy(source = "http://example.com/route")
+                ))),
+                base
+            )
+        }
+    }
+
+    @Test
     fun rejectsVerifiedRouteWithoutRouteProvenance() {
         assertThrows(IllegalArgumentException::class.java) {
             MapDataValidator.validate(
