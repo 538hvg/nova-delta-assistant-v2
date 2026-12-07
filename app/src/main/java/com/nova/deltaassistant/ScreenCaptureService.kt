@@ -107,9 +107,9 @@ class ScreenCaptureService : Service() {
         // OCR and HUD probing do not need native display resolution. Cap the capture
         // surface at 1280px on its long edge to reduce pixel copies, bitmap churn and
         // memory bandwidth on mid-range phones while preserving the original aspect ratio.
-        val scale = minOf(1f, 1280f / maxOf(displayMetrics.widthPixels, displayMetrics.heightPixels))
-        val captureWidth = (displayMetrics.widthPixels * scale).toInt().coerceAtLeast(1)
-        val captureHeight = (displayMetrics.heightPixels * scale).toInt().coerceAtLeast(1)
+        val captureSize = CaptureSizing.fitWithin(displayMetrics.widthPixels, displayMetrics.heightPixels)
+        val captureWidth = captureSize.width
+        val captureHeight = captureSize.height
 
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
