@@ -134,6 +134,10 @@ class MainActivity : Activity() {
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
         root.addView(Button(this).apply {
+            text = "航天基地特产大红点位手册"
+            setOnClickListener { showSpaceCitySpecialtyGuide() }
+        })
+        root.addView(Button(this).apply {
             text = "打开官方互动地图（外部浏览器）"
             setOnClickListener {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://df.qq.com/cp/a20240729directory/")))
@@ -148,6 +152,26 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
+
+    private fun showSpaceCitySpecialtyGuide() {
+        val sections = SpaceCitySpecialtyGuide.sections
+        val labels = sections.map { it.title }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle("航天基地 · 地图特产大红")
+            .setItems(labels) { _, which ->
+                val section = sections[which]
+                AlertDialog.Builder(this)
+                    .setTitle(section.title)
+                    .setMessage(
+                        section.details + "\n\n刷新说明：这些是社区整理的概率检查位置，不代表每局必刷；你只需按路线经过检查，是否刷出由你在游戏里确认。\n\n" +
+                            "数据状态：区域/房间级参考，尚未完成地图像素坐标校准，不能冒充精确地图导航点。\n\n来源：${section.source}"
+                    )
+                    .setPositiveButton("返回点位列表", null)
+                    .show()
+            }
+            .setNegativeButton("关闭", null)
+            .show()
+    }
 
     private fun showMinimapRegionDialog() {
         val regions = arrayOf("自动", "上左", "上中", "上右", "中左", "屏幕中央", "中右", "下左", "下中", "下右")
