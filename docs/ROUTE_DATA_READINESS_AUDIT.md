@@ -77,3 +77,46 @@ The game's official rules prohibit unauthorized software/plugins and software or
 - Frame analysis remains throttled and single-flight; OCR runs asynchronously through ML Kit and frames are closed after processing.
 - These are code-level safeguards, not a claim of measured FPS or memory usage on every handset. Before release, benchmark cold start, overlay-on idle, and capture-on sessions on the target phone with Android Studio Profiler / Perfetto. Target smooth UI frames near 16 ms and avoid main-thread file I/O or CPU-heavy image processing.
 - Reference: Android Developers, [Improve performance](https://developer.android.com/topic/performance/improving-overview?hl=en), [Slow rendering](https://developer.android.google.cn/topic/performance/issues/render?hl=en), and [Startup analysis and optimization](https://developer.android.com/topic/performance/appstartup/analysis-optimization?authuser=6&hl=en).
+
+
+## Verified map-data import contract
+
+Imported points and walkable connections are not eligible for navigation merely because their verification flag says `VERIFIED`. The validator now requires provenance for every verified graph element:
+
+- A verified point must include `coordinate_map_version`, an HTTPS `coordinate_source`, and numeric `coordinate_confidence` in the range 0..1.
+- A verified connection must include `map_version`, an HTTPS `source`, and numeric `confidence` in the range 0..1.
+- A verified connection must still join two verified points. Restricted edges must declare their access condition.
+- Provisional or unknown records may omit provenance, but they remain excluded from verified route planning.
+
+Example point and connection fields (the surrounding JSON object must still follow the app's schema):
+
+```json
+{
+  "id": "point_a",
+  "name": "核对后的地标",
+  "type": "LANDMARK",
+  "x": 0.42,
+  "y": 0.68,
+  "verification": "VERIFIED",
+  "coordinate_map_version": "official-map-2026-12",
+  "coordinate_source": "https://example.com/verified-map-reference",
+  "coordinate_confidence": 0.98,
+  "floor": "1F"
+}
+```
+
+```json
+{
+  "from": "point_a",
+  "to": "point_b",
+  "cost": 12.5,
+  "verification": "VERIFIED",
+  "bidirectional": true,
+  "requires_access": false,
+  "map_version": "official-map-2026-12",
+  "source": "https://example.com/verified-route-reference",
+  "confidence": 0.95
+}
+```
+
+This schema guardrail does not create map data or certify a source by itself; each coordinate and path still requires human verification against the stated map revision.
