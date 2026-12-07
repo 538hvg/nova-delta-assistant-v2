@@ -29,6 +29,42 @@ object PlayerMarkerProbe {
         return fillRatio in 0.18..0.82
     }
 
+    /**
+     * Estimate the arrow tip from a small cluster of farthest pixels rather than
+     * trusting one noisy pixel. Coordinates are in the probe's down-positive grid.
+     */
+    internal fun tipDirection(
+        points: List<Int>,
+        gridWidth: Int,
+        centerX: Double,
+        centerY: Double
+    ): Pair<Double, Double>? {
+        if (points.isEmpty() || gridWidth <= 0) return null
+        val maxDistanceSquared = points.maxOf { index ->
+            val dx = index % gridWidth - centerX
+            val dy = index / gridWidth - centerY
+            dx * dx + dy * dy
+        }
+        if (maxDistanceSquared <= 0.0) return null
+        val threshold = maxDistanceSquared * 0.82
+        var sumX = 0.0
+        var sumY = 0.0
+        var count = 0
+        for (index in points) {
+            val dx = index % gridWidth - centerX
+            val dy = index / gridWidth - centerY
+            if (dx * dx + dy * dy >= threshold) {
+                sumX += dx
+                sumY += dy
+                count++
+            }
+        }
+        if (count == 0) return null
+        val tipX = sumX / count
+        val tipY = sumY / count
+        return if (hypot(tipX, tipY) < 0.5) null else tipX to tipY
+    }
+
     fun detect(bitmap: Bitmap, crop: MinimapCandidate): PlayerMarkerCandidate? {
         val left = (crop.left * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
         val top = (crop.top * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
@@ -112,16 +148,8 @@ object PlayerMarkerProbe {
             // this is only a shape heuristic, never proof of player identity.
             if (!isDirectionalShape(area, width, height)) continue
 
-            val tip = points.maxByOrNull { index ->
-                val x = index % gridW
-                val y = index / gridW
-                val dx = x - cx
-                val dy = y - cy
-                dx * dx + dy * dy
-            } ?: continue
-            val tipX = (tip % gridW) - cx
-            val tipY = (tip / gridW) - cy
-            val heading = headingDegrees(tipX, tipY)
+            val tipDirection = tipDirection(points, gridW, cx, cy) ?: continue
+            val heading = headingDegrees(tipDirection.first, tipDirection.second)
             val centerDistance = sqrt((cx - centerX) * (cx - centerX) + (cy - centerY) * (cy - centerY))
             val centerPenalty = (centerDistance / searchRadius * 25.0).toInt()
             val shapeScore = ((elongation - 1.0) * 35.0).toInt().coerceAtMost(45)
