@@ -1,6 +1,6 @@
 package com.nova.deltaassistant
 
-enum class PointType { SPAWN, HIGH_VALUE_LOOT, KEYCARD, EXTRACTION, LANDMARK, DANGER }
+enum class PointType { SPAWN, HIGH_VALUE_LOOT, SPECIALTY_LOOT, KEYCARD, EXTRACTION, LANDMARK, DANGER }
 enum class Verification { VERIFIED, PROVISIONAL, UNKNOWN }
 
 data class MapPoint(
