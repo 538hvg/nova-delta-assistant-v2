@@ -346,6 +346,8 @@ object ScreenFrameState {
         compassSummary = stable?.let {
             "连续帧确认方向 ${it.headingDegrees}°（规则分 ${it.confidence}；仅作方向证据，尚未用于导航）"
         } ?: "等待连续多帧确认"
+        // A missing/unstable heading invalidates any previously rendered direction.
+        if (stable == null) clearNavigationHint()
     }
 
     fun recordMinimapCandidate(candidate: MinimapCandidate?) {
