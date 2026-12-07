@@ -325,13 +325,23 @@ class MainActivity : Activity() {
                 ScreenFrameState.minimapCropProfile = MinimapCropProfile(
                     left / 100.0, top / 100.0, size / 100.0
                 )
-                Toast.makeText(this, "小地图区域校准已保存；重新开启屏幕识别后生效", Toast.LENGTH_LONG).show()
+                val applyMessage = if (ScreenFrameState.captureActive) {
+                    "小地图区域校准已保存，正在使用新区域"
+                } else {
+                    "小地图区域校准已保存，下次开启屏幕识别时生效"
+                }
+                Toast.makeText(this, applyMessage, Toast.LENGTH_LONG).show()
                 dialog.dismiss()
             }
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
                 prefs.edit().putBoolean("minimap_custom_enabled", false).apply()
                 ScreenFrameState.minimapCropProfile = null
-                Toast.makeText(this, "已恢复自动检测；重新开启屏幕识别后生效", Toast.LENGTH_LONG).show()
+                val applyMessage = if (ScreenFrameState.captureActive) {
+                    "已恢复自动检测，正在使用自动区域"
+                } else {
+                    "已恢复自动检测，下次开启屏幕识别时生效"
+                }
+                Toast.makeText(this, applyMessage, Toast.LENGTH_LONG).show()
                 dialog.dismiss()
             }
         }
