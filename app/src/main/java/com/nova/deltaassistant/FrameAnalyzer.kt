@@ -28,6 +28,7 @@ class FrameAnalyzer {
     private val closed = AtomicBoolean(false)
     private val recognizerClosed = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
+    private val headingTracker = HeadingStabilityTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
     private var latestSample: Bitmap? = null
@@ -97,7 +98,8 @@ class FrameAnalyzer {
                             centerY = ((bounds.centerY().toDouble() / frameForOcr.height).coerceIn(0.0, 1.0))
                         )
                     }
-                    ScreenFrameState.recordCompass(CompassHudProbe.detect(compassTokens))
+                    val rawCompass = CompassHudProbe.detect(compassTokens)
+                    ScreenFrameState.recordCompass(rawCompass, headingTracker.update(rawCompass))
                     ScreenFrameState.recordOcr(text)
                 }
                 .addOnFailureListener {
@@ -208,6 +210,7 @@ class FrameAnalyzer {
     fun close() {
         if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
+        headingTracker.reset()
         synchronized(sampleLock) {
             latestSample?.let { if (!it.isRecycled) it.recycle() }
             latestSample = null
