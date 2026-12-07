@@ -1,16 +1,17 @@
 # NOVA Delta Assistant V2
 
-NOVA is an Android companion for **Delta Force / Warfare & Operations**. It provides lawful, on-screen navigation assistance using user-visible game information. It does not modify the game, inject code, read game memory, automate combat, or provide wallhacks.
+Android companion app for Delta Force Operations navigation.
 
-## Current status
-This repository starts as a clean Android application scaffold. The first milestone is a buildable Android app with a permission-gated floating panel and a data-driven map/navigation foundation.
+## Current implementation
+- Permission-gated Android overlay service with draggable panel.
+- Data-driven map catalog stored in app assets.
+- Normalized map-point model with verification status.
+- Local JSON catalog loader.
+- Dijkstra route planner that only follows explicitly authored map connections.
+- GitHub Actions debug APK build.
+
+## Safety and accuracy
+NOVA is an external companion. It does not inject into the game, read process memory, alter game files, automate combat, or provide hidden-information overlays. Map locations and route connections must be verified before being marked verified. Empty map data is intentional; the app must not fabricate coordinates.
 
 ## Build
-Open this repository in Android Studio (Jellyfish or newer), use JDK 17, and let Gradle sync. Build the `app` configuration.
-
-## Architecture
-- `app/src/main/java/com/nova/deltaassistant/`: Android app and overlay service.
-- `app/src/main/assets/maps/`: versioned map metadata and point datasets.
-- `docs/`: data format, map coverage and development notes.
-
-Map points must be verified against legitimate in-game observations or reliable public references. Unknown coordinates are not fabricated.
+Requires JDK 17, Android SDK Platform 35, and Gradle 8.9. Open the repository in Android Studio or run `gradle :app:assembleDebug`.
