@@ -30,7 +30,7 @@ class MainActivity : Activity() {
             textSize = 22f
         })
         root.addView(TextView(this).apply {
-            text = "\nV2 基础框架已启动\n\n当前阶段：悬浮面板 + 地图数据架构\n\n不会读取游戏内存、修改游戏或自动执行操作。"
+            text = "\nV2 导航助手\n\n• 悬浮导航面板\n• 本地地图数据引擎\n• 出生点与资源点路线规划\n\n当前地图数据正在整理，未核实的位置不会显示为真实点位。"
             textSize = 16f
         })
         root.addView(Button(this).apply {
@@ -41,8 +41,8 @@ class MainActivity : Activity() {
                     Toast.makeText(this@MainActivity, "NOVA 悬浮窗已启动", Toast.LENGTH_SHORT).show()
                 } else {
                     startActivityForResult(
-                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:$packageName")), overlayRequest
+                        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
+                        overlayRequest
                     )
                 }
             }
@@ -54,7 +54,7 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
-    @Deprecated("Deprecated in Android API; retained for broad device compatibility")
+    @Deprecated("Deprecated by Android; retained for compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == overlayRequest && Settings.canDrawOverlays(this)) render()
