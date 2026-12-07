@@ -52,10 +52,22 @@ class FrameAnalyzer {
             }
 
             val frame = ownedBitmap ?: throw IllegalStateException("画面转换失败")
+            var abortBecauseClosed = false
             synchronized(sampleLock) {
-                val previous = latestSample
-                latestSample = runCatching { frame.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-                if (previous != null && !previous.isRecycled) previous.recycle()
+                if (closed.get()) {
+                    abortBecauseClosed = true
+                } else {
+                    val previous = latestSample
+                    latestSample = runCatching { frame.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
+                    if (previous != null && !previous.isRecycled) previous.recycle()
+                }
+            }
+            if (abortBecauseClosed) {
+                if (!frame.isRecycled) frame.recycle()
+                ownedBitmap = null
+                processing.set(false)
+                closeRecognizerIfIdle()
+                return
             }
 
             // A failed heuristic probe must not prevent OCR cleanup or wedge the worker.
