@@ -25,6 +25,15 @@ class GuideEntryFormatterTest {
     }
 
     @Test
+    fun entriesMarkedForVerificationAreNeverShownAsActionableFixedHints() {
+        val entry = AllMapSpecialtyGuide.entries.first {
+            it.evidence == GuideEvidence.NEEDS_VERIFICATION
+        }
+        assertEquals(GuideNavigationReadiness.NEEDS_REVIEW, GuideEntryFormatter.readiness(entry))
+        assertTrue(GuideEntryFormatter.selectionLabel(entry).contains("待核对"))
+    }
+
+    @Test
     fun everyCurrentGuideEntryIsExplicitlyTextOnly() {
         assertTrue(AllMapSpecialtyGuide.entries.isNotEmpty())
         assertTrue(AllMapSpecialtyGuide.entries.all {
