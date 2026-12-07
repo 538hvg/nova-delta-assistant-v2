@@ -34,4 +34,26 @@ class MultiStopRoutePlannerTest {
         assertEquals(listOf("A"), result.orderedStops.map { it.id })
         assertEquals(listOf("S", "A"), result.expandedPath.map { it.id })
     }
+
+    @Test fun invalidStartIsReportedAsUnreachableAndNeverComplete() {
+        val map = DeltaMap("m", "M", null, listOf(p("A")), emptyList())
+        val result = MultiStopRoutePlanner().plan(map, "missing-start", listOf("A"))
+        assertTrue(!result.isComplete)
+        assertTrue(result.expandedPath.isEmpty())
+        assertEquals(listOf("missing-start"), result.unreachableTargets.map { it.id })
+    }
+
+    @Test fun unverifiedFinishIsReportedAsUnreachableAndNeverComplete() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A"), p("X").copy(verification = Verification.PROVISIONAL)),
+            listOf(e("S", "A", 1.0), e("A", "X", 1.0))
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"), "X")
+        assertTrue(!result.isComplete)
+        assertTrue(result.expandedPath.isEmpty())
+        assertEquals(listOf("X"), result.unreachableTargets.map { it.id })
+    }
+
+
 }
