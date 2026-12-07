@@ -62,7 +62,7 @@ class MainActivity : Activity() {
                 textSize = 17f
             })
             item.addView(TextView(this).apply {
-                text = "版本：${map.variants.joinToString(" / ")}\n已录入点位：${map.points.size}  |  状态：${if (map.points.isEmpty()) "点位待校验" else map.dataStatus}"
+                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n精确坐标：${map.points.size}  |  状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
                 textSize = 12f
             })
             item.addView(Button(this).apply {
