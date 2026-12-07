@@ -67,7 +67,9 @@ class OverlayService : Service() {
             .lineSequence().filter { it.isNotBlank() }.toList()
         val routeIndex = routePrefs.getInt("route_index", 0).coerceIn(0, routeRows.size)
         val routeMap = routePrefs.getString("route_map", activeMap) ?: activeMap
-        val routeStatus = OverlayRouteFormatter.format(routeMap, routeRows, routeIndex)
+        val routeTargets = routePrefs.getString("route_targets", "").orEmpty()
+            .split('、').map { it.trim() }.filter { it.isNotEmpty() }
+        val routeStatus = OverlayRouteFormatter.format(routeMap, routeRows, routeIndex, routeTargets)
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
