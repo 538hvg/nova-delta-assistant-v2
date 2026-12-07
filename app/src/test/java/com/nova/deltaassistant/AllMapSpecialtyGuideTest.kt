@@ -41,6 +41,16 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun everyEntryDeclaresCoordinateStatusAndPositionKind() {
+        AllMapSpecialtyGuide.entries.forEach { entry ->
+            assertEquals(GuideCoordinateStatus.TEXT_ONLY, entry.coordinateStatus)
+        }
+        assertTrue(AllMapSpecialtyGuide.entries.any { it.positionType == GuidePositionType.CONTAINER_ROUTE })
+        assertTrue(AllMapSpecialtyGuide.entries.any { it.positionType == GuidePositionType.AREA_HINT })
+        assertTrue(AllMapSpecialtyGuide.entries.any { it.positionType == GuidePositionType.PROBABILITY_AREA })
+    }
+
+    @Test
     fun mapLabelsMatchCatalogDisplayNames() {
         assertEquals(
             listOf("零号大坝", "长弓溪谷", "巴克什", "航天基地", "潮汐监狱", "AZ3 / 超临界"),

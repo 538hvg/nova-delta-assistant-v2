@@ -4,6 +4,14 @@ enum class GuideEvidence {
     MULTI_SOURCE, SINGLE_SOURCE, CONTAINER_ROUTE, NEEDS_VERIFICATION
 }
 
+enum class GuidePositionType {
+    FIXED_SPOT, CONTAINER_ROUTE, PROBABILITY_AREA, AREA_HINT
+}
+
+enum class GuideCoordinateStatus {
+    TEXT_ONLY, MAP_CALIBRATED
+}
+
 data class MapSpecialtyEntry(
     val mapId: String,
     val mapName: String,
@@ -11,7 +19,10 @@ data class MapSpecialtyEntry(
     val area: String,
     val details: String,
     val evidence: GuideEvidence,
-    val source: String
+    val source: String,
+    val positionType: GuidePositionType = GuidePositionType.FIXED_SPOT,
+    val coordinateStatus: GuideCoordinateStatus = GuideCoordinateStatus.TEXT_ONLY,
+    val requiresAccess: Boolean = false
 )
 
 /**
@@ -29,25 +40,29 @@ object AllMapSpecialtyGuide {
             "zero_dam", "零号大坝", "非洲之心", "行政楼东楼·经理室",
             "目前公开攻略集中指向经理室内 3 个露天检查位置：\n1. 进门右手边地面\n2. 里屋办公桌桌面\n3. 左侧大保险箱后方柜子隔间。\n建议按进门→办公桌→保险箱后侧顺序检查；经理室有门禁条件。",
             GuideEvidence.MULTI_SOURCE,
-            "https://www.18183.com/gonglue/202608/caubfvc2.html ；https://www.gc.com.cn/game/sjzxdfeizhouzhixin.htm"
+            "https://www.18183.com/gonglue/202608/caubfvc2.html ；https://www.gc.com.cn/game/sjzxdfeizhouzhixin.htm",
+            requiresAccess = true
         ),
         MapSpecialtyEntry(
             "zero_dam", "零号大坝", "其他高价值露天物资", "游客中心 / 变电站 / 军营 / 水泥厂 / 行政楼",
             "社区攻略还整理了刀片服务器、燃料电池、军用终端、金条、军用炸药等固定检查位置。这些是高价值物资点，不应全部误标为地图专属大红。",
             GuideEvidence.SINGLE_SOURCE,
-            "https://www.bulexiu.com/n/33262.html"
+            "https://www.bulexiu.com/n/33262.html",
+            positionType = GuidePositionType.AREA_HINT
         ),
         MapSpecialtyEntry(
             "layali_grove", "长弓溪谷", "非洲之心", "全图容器搜寻",
             "公开攻略称长弓溪谷没有非洲之心露天固定点位，主要通过容器获取。不要把网上未经核实的“21 个稳定出红点”直接当成固定特产点。",
             GuideEvidence.CONTAINER_ROUTE,
-            "https://www.gc.com.cn/game/sjzxdfeizhouzhixin.htm"
+            "https://www.gc.com.cn/game/sjzxdfeizhouzhixin.htm",
+            positionType = GuidePositionType.CONTAINER_ROUTE
         ),
         MapSpecialtyEntry(
             "layali_grove", "长弓溪谷", "其他红色收藏品", "古堡 / 密室 / 高价值容器",
             "目前先作为高价值容器与密室路线线索，不将普通容器坐标冒充某件大红的固定刷新点。后续需要逐项核对物品名称、房间和楼层。",
             GuideEvidence.NEEDS_VERIFICATION,
-            "https://www.18183.com/gonglue/202606/oc6etirj.html"
+            "https://www.18183.com/gonglue/202606/oc6etirj.html",
+            positionType = GuidePositionType.AREA_HINT
         ),
         MapSpecialtyEntry(
             "brakkesh", "巴克什", "测距仪", "蓝调山城东城民宅二楼",
@@ -113,13 +128,15 @@ object AllMapSpecialtyGuide {
             "tide_prison", "潮汐监狱", "海洋之泪", "生活区 / 电梯井 / 三级监狱卡房 / 医疗区 / 办公区",
             "攻略列出 10 个露天检查点：生活区澡堂柜子下、电梯井下小台子、三级监狱卡房内两处、格赫罗斯审判卡房、三监楼下医疗推车、医疗区供电闸旁桌子、办公区深处小桌、顶层办公间、典狱长办公室大保险右侧花盆。部分点位需要权限卡。",
             GuideEvidence.SINGLE_SOURCE,
-            "https://www.18183.com/gonglue/202607/5sbgtvva.html"
+            "https://www.18183.com/gonglue/202607/5sbgtvva.html",
+            requiresAccess = true
         ),
         MapSpecialtyEntry(
             "tide_prison", "潮汐监狱", "雷明顿打字机", "办公室暗门 / 典狱长收藏室 / 行政区 / 中控区 / 牢房C区 / 洗衣房",
             "专属大红公开攻略整理 8 个固定刷新区域。重点检查典狱长办公室电脑解锁的暗门、收藏室、办公室负一层、行政区一楼、中控区供电房、牢房 C 区二楼和洗衣房淋浴池等。",
             GuideEvidence.MULTI_SOURCE,
-            "https://www.taptap.cn/moment/790620711700925117 ；https://shouyou.3dmgame.com/gl/617195.html"
+            "https://www.taptap.cn/moment/790620711700925117 ；https://shouyou.3dmgame.com/gl/617195.html",
+            requiresAccess = true
         ),
         MapSpecialtyEntry(
             "az3", "AZ3 / 超临界", "浓缩铀样本 / 反应堆冷却核心", "西区 / 核心中区 / 东区",
@@ -131,7 +148,8 @@ object AllMapSpecialtyGuide {
             "az3", "AZ3 / 超临界", "等离子切割机", "乏燃料处理厂 / 应急火电站 / 仿星器研究所",
             "S12 攻略称该物品可从各类容器随机掉落，也有露天概率点；列出的 AZ3 位置包括乏燃料处理厂旁红房一层、应急火电站复活点右侧房间、仿星器研究所下方仓库二层。属于概率点，不是必刷承诺。",
             GuideEvidence.SINGLE_SOURCE,
-            "https://www.yangtuoyou.com/article/9283.html"
+            "https://www.yangtuoyou.com/article/9283.html",
+            positionType = GuidePositionType.PROBABILITY_AREA
         )
     )
 
