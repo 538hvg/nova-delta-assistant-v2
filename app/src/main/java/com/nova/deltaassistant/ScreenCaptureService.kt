@@ -78,6 +78,8 @@ class ScreenCaptureService : Service() {
             return
         }
 
+        ScreenFrameState.reset()
+        ScreenFrameState.captureActive = true
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
         frameAnalyzer = FrameAnalyzer()
@@ -127,6 +129,8 @@ class ScreenCaptureService : Service() {
     }
 
     private fun releaseCapture(stopProjection: Boolean = true) {
+        ScreenFrameState.captureActive = false
+        ScreenFrameState.analysisStatus = "屏幕采集已停止"
         virtualDisplay?.release()
         virtualDisplay = null
         imageReader?.setOnImageAvailableListener(null, null)
@@ -165,6 +169,17 @@ object ScreenFrameState {
     @Volatile var recognizedMapName: String? = null
         private set
     @Volatile var analysisStatus: String = "等待屏幕授权"
+    @Volatile var captureActive: Boolean = false
+
+    fun reset() {
+        frameCount = 0
+        lastWidth = 0
+        lastHeight = 0
+        lastFrameAt = 0
+        lastOcrText = ""
+        recognizedMapName = null
+        analysisStatus = "屏幕采集启动中"
+    }
 
     fun record(width: Int, height: Int) {
         lastWidth = width
