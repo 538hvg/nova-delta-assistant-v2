@@ -53,7 +53,27 @@ data class MinimapCandidate(
 )
 
 object MinimapProbe {
-    private data class Region(val name: String, val left: Double, val top: Double)
+    internal data class SearchRegion(val name: String, val left: Int, val top: Int, val side: Int)
+
+    /** Builds nine square search windows without stretching them on non-square screens. */
+    internal fun searchRegions(bitmapWidth: Int, bitmapHeight: Int, fraction: Double = 0.34): List<SearchRegion> {
+        require(bitmapWidth > 0 && bitmapHeight > 0 && fraction in 0.1..0.8)
+        val side = (fraction * minOf(bitmapWidth, bitmapHeight)).toInt().coerceAtLeast(1)
+        val maxLeft = (bitmapWidth - side).coerceAtLeast(0)
+        val maxTop = (bitmapHeight - side).coerceAtLeast(0)
+        val xs = listOf(0, maxLeft / 2, maxLeft).distinct()
+        val ys = listOf(0, maxTop / 2, maxTop).distinct()
+        val xLabels = listOf("左", "中", "右")
+        val yLabels = listOf("上", "中", "下")
+        return buildList {
+            ys.forEachIndexed { row, y ->
+                xs.forEachIndexed { column, x ->
+                    val name = if (row == 1 && column == 1) "屏幕中央" else yLabels[row] + xLabels[column]
+                    add(SearchRegion(name, x, y, side))
+                }
+            }
+        }
+    }
 
     fun detect(
         bitmap: Bitmap,
@@ -67,23 +87,10 @@ object MinimapProbe {
             return score(bitmap, "手动校准", rect.left, rect.top, rect.width, rect.height)
                 ?.takeIf { it.confidence >= 18 }
         }
-        val size = 0.34
-        val starts = listOf(0.0, 0.33, 1.0 - size)
-        val labels = listOf("左", "中", "右")
-        val rows = listOf("上", "中", "下")
-        val regions = buildList {
-            for (row in starts.indices) for (column in starts.indices) {
-                val label = if (row == 1 && column == 1) "屏幕中央" else rows[row] + labels[column]
-                add(Region(label, starts[column], starts[row]))
-            }
-        }
+        val regions = searchRegions(bitmap.width, bitmap.height)
         val candidates = if (preferredRegion == "自动") regions else regions.filter { it.name == preferredRegion }
         return candidates.mapNotNull { region ->
-            val left = (region.left * bitmap.width).toInt()
-            val top = (region.top * bitmap.height).toInt()
-            val width = (size * bitmap.width).toInt()
-            val height = (size * bitmap.height).toInt()
-            score(bitmap, region.name, left, top, width, height)
+            score(bitmap, region.name, region.left, region.top, region.side, region.side)
         }.maxByOrNull { it.confidence }?.takeIf { it.confidence >= 18 }
     }
 
