@@ -184,7 +184,7 @@ class MultiStopRoutePlannerTest {
         )
 
         assertTrue(result.isComplete)
-        assertTrue(!result.isOptimal)
+        assertTrue(result.isOptimal)
         assertEquals("B", result.orderedStops.first().id)
         assertEquals("X", result.expandedPath.last().id)
     }
