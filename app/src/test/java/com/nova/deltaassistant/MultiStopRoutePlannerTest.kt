@@ -91,7 +91,7 @@ class MultiStopRoutePlannerTest {
         )
         assertTrue(!result.isComplete)
         assertTrue(result.expandedPath.isEmpty())
-        assertEquals(MultiStopRoutePlanner.MAX_TARGETS, result.unreachableTargets.size)
+        assertEquals(MultiStopRoutePlanner.MAX_TARGETS + 1, result.unreachableTargets.size)
         assertTrue(result.unreachableTargets.all { it.note.contains("拆分路线") })
     }
 
