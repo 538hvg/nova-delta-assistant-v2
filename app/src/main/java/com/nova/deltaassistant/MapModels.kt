@@ -1,0 +1,28 @@
+package com.nova.deltaassistant
+
+enum class PointType { SPAWN, HIGH_VALUE_LOOT, KEYCARD, EXTRACTION, LANDMARK, DANGER }
+enum class Verification { VERIFIED, PROVISIONAL, UNKNOWN }
+
+data class MapPoint(
+    val id: String,
+    val name: String,
+    val type: PointType,
+    val x: Double,
+    val y: Double,
+    val verification: Verification,
+    val note: String = ""
+) {
+    init {
+        require(x in 0.0..1.0 && y in 0.0..1.0) { "Map coordinates must be normalized to [0, 1]" }
+    }
+}
+
+data class MapConnection(val from: String, val to: String, val cost: Double)
+
+data class DeltaMap(
+    val id: String,
+    val name: String,
+    val imageAsset: String?,
+    val points: List<MapPoint>,
+    val connections: List<MapConnection>
+)
