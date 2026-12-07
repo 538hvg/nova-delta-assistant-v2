@@ -70,17 +70,33 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun metalGearCrossoverHasThirtyFourTimeLimitedCandidateChecks() {
+        val event = AllMapSpecialtyGuide.entries.filter {
+            it.itemName == "合金装备Δ联动纸箱（裸蛇 / 夏娃手办）"
+        }
+        assertEquals(34, event.size)
+        assertEquals(
+            mapOf("zero_dam" to 6, "layali_grove" to 8, "brakkesh" to 6, "space_city" to 6, "az3" to 8),
+            event.groupingBy { it.mapId }.eachCount()
+        )
+        assertTrue(event.all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
+        assertTrue(event.all { it.evidence == GuideEvidence.SINGLE_SOURCE })
+        assertFalse(event.any { it.mapId == "tide_prison" })
+        assertTrue(event.any { it.requiresAccess })
+    }
+
+    @Test
     fun sixMapGuideInventoryMatchesAuditedCounts() {
         val entries = AllMapSpecialtyGuide.entries
-        assertEquals(227, entries.size)
+        assertEquals(261, entries.size)
         assertEquals(
             mapOf(
-                "zero_dam" to 21,
-                "layali_grove" to 63,
-                "brakkesh" to 32,
-                "space_city" to 32,
+                "zero_dam" to 27,
+                "layali_grove" to 71,
+                "brakkesh" to 38,
+                "space_city" to 38,
                 "tide_prison" to 41,
-                "az3" to 38
+                "az3" to 46
             ),
             entries.groupingBy { it.mapId }.eachCount()
         )
