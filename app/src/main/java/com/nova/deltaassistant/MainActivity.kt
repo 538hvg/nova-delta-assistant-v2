@@ -214,7 +214,8 @@ class MainActivity : Activity() {
 
     private fun pointTypeLabel(type: PointType): String = when (type) {
         PointType.SPAWN -> "出生点"
-        PointType.HIGH_VALUE_LOOT -> "高价值物资"
+        PointType.HIGH_VALUE_LOOT -> "普通高价值物资"
+        PointType.SPECIALTY_LOOT -> "地图特产大红"
         PointType.KEYCARD -> "房卡"
         PointType.EXTRACTION -> "撤离点"
         PointType.LANDMARK -> "地标"
