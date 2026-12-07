@@ -232,6 +232,17 @@ object ScreenFrameState {
         private set
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
+
+    /** The user's map selection is authoritative; OCR is supporting evidence only. */
+    fun selectMap(name: String) {
+        val next = name.trim().takeIf { it.isNotEmpty() } ?: "尚未选择地图"
+        if (selectedMapName == next) return
+        selectedMapName = next
+        recognizedMapName = null
+        detectedRegionSummary = "等待所选地图的区域线索"
+        spawnRegionSummary = "等待部署界面区域线索"
+        clearNavigationHint()
+    }
     @Volatile var spawnRegionSummary: String = "等待部署界面区域线索"
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
@@ -313,7 +324,7 @@ object ScreenFrameState {
     }
 
     fun buildDiagnosticReport(): String {
-        val map = recognizedMapName ?: selectedMapName
+        val map = selectedMapName.takeIf { it != "尚未选择地图" } ?: recognizedMapName ?: selectedMapName
         return listOf(
             "NOVA 识别诊断报告",
             "时间：${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())}",
@@ -375,17 +386,16 @@ object ScreenFrameState {
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
         val detectedMap = MapNameMatcher.detect(text)
-        val activeMap = recognizedMapName ?: selectedMapName.takeIf { it != "尚未选择地图" }
-        if (detectedMap != null && activeMap != null && detectedMap != activeMap) {
-            // A bearing calibrated for another map is unsafe; hide it immediately.
-            clearNavigationHint()
-        }
+        val selectedMap = selectedMapName.takeIf { it != "尚未选择地图" }
+        // Keep OCR as evidence, never let a stray menu label or OCR error replace
+        // the map explicitly selected by the player.
         recognizedMapName = detectedMap
         val sceneEvidence = ScreenSceneClassifier.analyze(text)
         sceneName = sceneEvidence.scene
         sceneConfidence = sceneEvidence.confidence
         sceneEvidenceSummary = sceneEvidence.matchedSignals.joinToString("、").ifBlank { "暂无明确线索" }
-        val mapForRegions = mapCatalog.firstOrNull { it.name == (recognizedMapName ?: selectedMapName) }
+        val activeMapName = selectedMap ?: detectedMap
+        val mapForRegions = mapCatalog.firstOrNull { it.name == activeMapName }
         val matchedRegions = MapRegionMatcher.detect(text, mapForRegions?.regions.orEmpty())
         detectedRegionSummary = when (matchedRegions.size) {
             0 -> "未检测到区域文字"
@@ -394,7 +404,14 @@ object ScreenFrameState {
         }
         spawnRegionSummary = SpawnRegionMatcher.detect(sceneEvidence.scene, matchedRegions)
         analysisStatus = when {
-            recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
+            selectedMap != null -> if (detectedMap == null) {
+                "当前地图已锁定：$selectedMap；OCR 仅用于区域线索"
+            } else if (detectedMap == selectedMap) {
+                "当前地图已锁定：$selectedMap；画面名称交叉确认"
+            } else {
+                "当前地图仍以手动选择为准：$selectedMap；OCR 候选不一致，已忽略"
+            }
+            detectedMap != null -> "画面文字命中地图候选：$detectedMap；请先选择本局地图"
             text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
             else -> "OCR 已运行，当前画面未检测到文字"
         }
