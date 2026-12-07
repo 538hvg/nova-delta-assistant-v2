@@ -61,11 +61,11 @@ class AllMapSpecialtyGuideTest {
         val scepter = AllMapSpecialtyGuide.entries.filter {
             it.mapId == "layali_grove" && it.itemName == "鱼月徽权杖首"
         }
-        assertEquals(3, coffee.size)
-        assertEquals(4, scepter.size)
-        assertEquals(2, coffee.count { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
-        assertTrue(coffee.any { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
-        assertTrue(scepter.all { it.positionType == GuidePositionType.AREA_HINT })
+        assertEquals(15, coffee.size)
+        assertEquals(8, scepter.size)
+        assertEquals(15, coffee.count { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
+        assertTrue(coffee.all { it.evidence == GuideEvidence.SINGLE_SOURCE })
+        assertTrue(scepter.all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
     }
 
     @Test
