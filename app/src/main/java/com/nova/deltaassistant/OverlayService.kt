@@ -116,6 +116,16 @@ class OverlayService : Service() {
             }
         })
         content.addView(Button(this).apply {
+            text = "分享最近保存的样本"
+            textSize = 10f
+            setOnClickListener {
+                val shareIntent = Intent(this@OverlayService, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SHARE_SAMPLE
+                }
+                startService(shareIntent)
+            }
+        })
+        content.addView(Button(this).apply {
             text = "分享识别诊断报告"
             textSize = 10f
             setOnClickListener {
