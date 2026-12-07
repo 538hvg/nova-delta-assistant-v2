@@ -117,7 +117,7 @@ class MainActivity : Activity() {
         root.addView(Button(this).apply {
             text = "打开社区互动地图（出生点/物资/撤离）"
             setOnClickListener {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://dfloadout.gg/zh/ban-do")))
+                startActivity(Intent(this@MainActivity, MapReferenceActivity::class.java))
             }
         })
         setContentView(root)
