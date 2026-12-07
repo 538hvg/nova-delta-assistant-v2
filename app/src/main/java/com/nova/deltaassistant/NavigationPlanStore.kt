@@ -29,7 +29,7 @@ object NavigationPlanStore {
     private const val MAX_STOPS = MultiStopRoutePlanner.MAX_TARGETS + 1
 
     fun save(context: Context, mapName: String, stops: List<MapPoint>) {
-        require(mapName.isNotBlank())
+        require(mapName.isNotBlank() && mapName.length <= 80)
         require(stops.isNotEmpty() && stops.size <= MAX_STOPS)
         require(stops.map { it.id }.toSet().size == stops.size)
         require(stops.all {
