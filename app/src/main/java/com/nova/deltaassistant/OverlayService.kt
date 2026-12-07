@@ -63,12 +63,12 @@ class OverlayService : Service() {
             ?: "玩家方向未确认"
         val route = if (ScreenFrameState.recognizedMapName != null) "地图已识别；精确点位/路网尚未导入"
             else "等待确认地图；当前无可用自动路线"
-        val status = "NOVA · $map\\n" +
-            "$capture · ${ScreenFrameState.analysisStatus}\\n" +
-            "场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}%）\\n" +
-            "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\\n" +
-            "方向：$marker\\n" +
-            "画面：$ocr\\n" +
+        val status = "NOVA · $map\n" +
+            "$capture · ${ScreenFrameState.analysisStatus}\n" +
+            "场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}%）\n" +
+            "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\n" +
+            "方向：$marker\n" +
+            "画面：$ocr\n" +
             "导航：$route"
         if (status != lastRenderedStatus) {
             mapStatus?.text = status
