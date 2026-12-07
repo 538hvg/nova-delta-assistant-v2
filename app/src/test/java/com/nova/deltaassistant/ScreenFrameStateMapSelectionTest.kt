@@ -47,7 +47,7 @@ class ScreenFrameStateMapSelectionTest {
         ScreenFrameState.recordOcr("零号大坝\n航天基地\n背包")
 
         assertEquals("零号大坝", ScreenFrameState.selectedMapName)
-        assertEquals("未检测到区域文字", ScreenFrameState.detectedRegionSummary)
+        assertEquals("未检测到可信区域文字", ScreenFrameState.detectedRegionSummary)
     }
 
     @Test
