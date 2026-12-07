@@ -199,7 +199,18 @@ class MainActivity : Activity() {
                         AlertDialog.Builder(this)
                             .setTitle("多目标检查清单 · $mapName")
                             .setMessage(summary + "\n\n注意：这是按资料列出的检查清单，不代表已计算实际道路顺序；精准地图坐标和可通行路网仍需校准。")
-                            .setPositiveButton("完成", null)
+                            .setPositiveButton("保存到悬浮窗") { _, _ ->
+                                val targetPayload = selected.joinToString("\n") {
+                                    "${it.itemName}|${it.area}|${it.floor}"
+                                }
+                                getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
+                                    .putString("target_list", targetPayload)
+                                    .putInt("target_index", 0)
+                                    .apply()
+                                ScreenFrameState.selectedMapName = mapName
+                                Toast.makeText(this@MainActivity, "已保存 ${selected.size} 个本局目标到悬浮窗", Toast.LENGTH_SHORT).show()
+                            }
+                            .setNegativeButton("关闭", null)
                             .setNeutralButton("打开互动地图") { _, _ ->
                                 val mapId = selected.firstOrNull()?.mapId
                                 if (mapId != null) {

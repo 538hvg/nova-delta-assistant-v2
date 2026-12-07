@@ -50,12 +50,21 @@ class OverlayService : Service() {
 
     private fun refreshStatus() {
         val map = ScreenFrameState.recognizedMapName
-        val activeMap = map ?: selectedMapName
+        val activeMap = map ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" } ?: selectedMapName
+        val targetPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+        val targetRows = targetPrefs.getString("target_list", "").orEmpty()
+            .lineSequence().filter { it.isNotBlank() }.toList()
+        val targetIndex = targetPrefs.getInt("target_index", 0).coerceIn(0, targetRows.size)
+        val targetStatus = when {
+            targetRows.isEmpty() -> "未设置"
+            targetIndex >= targetRows.size -> "全部完成（${targetRows.size} 项）"
+            else -> "${targetIndex + 1}/${targetRows.size} · ${targetRows[targetIndex].replace('|', ' ')}"
+        }
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        mapStatus?.text = "地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n出生点：尚未定位\n路线：等待已核实地图数据"
+        mapStatus?.text = "地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生点：尚未定位\n路线：等待已核实地图数据"
     }
 
     private fun buildPanel() {
@@ -116,6 +125,16 @@ class OverlayService : Service() {
             }
         })
         content.addView(Button(this).apply {
+            text = "下一个目标"
+            textSize = 10f
+            setOnClickListener { advanceTarget() }
+        })
+        content.addView(Button(this).apply {
+            text = "清空本局目标"
+            textSize = 10f
+            setOnClickListener { clearTargets() }
+        })
+        content.addView(Button(this).apply {
             text = "分享最近保存的样本"
             textSize = 10f
             setOnClickListener {
@@ -161,6 +180,20 @@ class OverlayService : Service() {
         }
         layoutParams = params
         windowManager?.addView(container, params)
+    }
+
+    private fun advanceTarget() {
+        val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+        val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
+        val current = prefs.getInt("target_index", 0)
+        if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
+        refreshStatus()
+    }
+
+    private fun clearTargets() {
+        getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
+            .remove("target_list").putInt("target_index", 0).apply()
+        refreshStatus()
     }
 
     private fun toggleBody(button: Button) {
