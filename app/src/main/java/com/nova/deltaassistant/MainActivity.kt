@@ -377,6 +377,14 @@ class MainActivity : Activity() {
                             Toast.makeText(this, "至少选择一个目标点", Toast.LENGTH_SHORT).show()
                             return@setPositiveButton
                         }
+                        if (selectedTargets.size > MultiStopRoutePlanner.MAX_TARGETS) {
+                            Toast.makeText(
+                                this,
+                                "单次最多选择 ${MultiStopRoutePlanner.MAX_TARGETS} 个目标，请拆分路线",
+                                Toast.LENGTH_LONG
+                            ).show()
+                            return@setPositiveButton
+                        }
                         val exits = verified.filter { it.type == PointType.EXTRACTION }
                         val finishLabels = arrayOf("不指定终点") + exits.map { it.name }.toTypedArray()
                         var finishIndex = 0
