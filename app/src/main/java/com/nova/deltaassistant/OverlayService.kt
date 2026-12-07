@@ -78,16 +78,17 @@ class OverlayService : Service() {
             )
         }
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
-        val heading = ScreenFrameState.playerMarkerHeadingDegrees
-        val headingText = heading?.let {
-            val directions = listOf("右", "右下", "下", "左下", "左", "左上", "上", "右上")
-            val index = (((it + 22.5) % 360.0) / 45.0).toInt().coerceIn(0, 7)
-            "玩家箭头屏幕朝向候选：${directions[index]}（${it.toInt()}°）"
-        } ?: "玩家箭头屏幕朝向：未识别"
+        val markerCandidate = ScreenFrameState.playerMarkerHeadingDegrees
+        val positionText = "未定位（尚未把小地图标记映射到整张地图坐标）"
+        val markerDebugText = if (markerCandidate != null) {
+            "检测到疑似标记形状，屏幕内角度约 ${markerCandidate.toInt()}°；不能作为玩家位置或罗盘方向"
+        } else {
+            "尚未检测到可靠的玩家标记"
+        }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        val statusText = "NOVA地图：$activeMap\n方向提示：$headingText\n目标导航：暂不可计算（缺少已核实玩家坐标/目标坐标）\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        val statusText = "NOVA地图：$activeMap\n玩家位置：$positionText\n标记检测：$markerDebugText\n目标导航：暂不可计算（缺少已核实玩家坐标/目标坐标）\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
         if (statusText != lastRenderedStatus) {
             lastRenderedStatus = statusText
             mapStatus?.text = statusText
