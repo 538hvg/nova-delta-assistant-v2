@@ -17,9 +17,20 @@ class MarkerStabilityTracker(private val windowSize: Int = 5) {
     @Synchronized
     fun update(candidate: PlayerMarkerCandidate?): PlayerMarkerCandidate? {
         if (candidate == null) {
+            // A missing current-frame observation must not keep an old marker alive.
+            // The UI may show not detected, but stale pixels must never look current.
             misses++
-            if (misses >= 2) samples.clear()
-            return snapshot()
+            samples.clear()
+            return null
+        }
+        if (!candidate.x.isFinite() || !candidate.y.isFinite() ||
+            candidate.x !in 0.0..1.0 || candidate.y !in 0.0..1.0 ||
+            !candidate.headingDegrees.isFinite() || candidate.headingDegrees !in 0.0..360.0 ||
+            candidate.confidence !in 25..100 || candidate.area !in 4..90
+        ) {
+            samples.clear()
+            misses++
+            return null
         }
         misses = 0
         val previous = samples.lastOrNull()
