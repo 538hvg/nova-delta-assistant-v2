@@ -200,6 +200,14 @@ class MainActivity : Activity() {
                             .setTitle("多目标检查清单 · $mapName")
                             .setMessage(summary + "\n\n注意：这是按资料列出的检查清单，不代表已计算实际道路顺序；精准地图坐标和可通行路网仍需校准。")
                             .setPositiveButton("完成", null)
+                            .setNeutralButton("打开互动地图") { _, _ ->
+                                val mapId = selected.firstOrNull()?.mapId
+                                if (mapId != null) {
+                                    startActivity(Intent(this@MainActivity, MapReferenceActivity::class.java).apply {
+                                        putExtra(MapReferenceActivity.EXTRA_MAP_ID, mapId)
+                                    })
+                                }
+                            }
                             .show()
                     }
                     .show()

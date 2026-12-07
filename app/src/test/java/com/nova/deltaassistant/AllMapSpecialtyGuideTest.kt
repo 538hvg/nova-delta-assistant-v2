@@ -64,6 +64,10 @@ class AllMapSpecialtyGuideTest {
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "brakkesh" && it.itemName == "房卡点" } >= 7)
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "space_city" && it.itemName == "房卡点" } >= 5)
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "tide_prison" && it.itemName == "房卡点" } >= 6)
+        AllMapSpecialtyGuide.mapNames.forEach { mapName ->
+            assertTrue("$mapName should expose at least one keycard target",
+                AllMapSpecialtyGuide.entriesForMap(mapName).any { it.itemName == "房卡点" })
+        }
         assertTrue(AllMapSpecialtyGuide.entries.filter { it.floor != "未注明" }.all { it.floor.isNotBlank() })
     }
 

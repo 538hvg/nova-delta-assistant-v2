@@ -105,7 +105,7 @@ class MapReferenceActivity : Activity() {
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                status.text = "互动地图已打开 · 点位与版本以网页资料和游戏内为准"
+                status.text = "互动地图已打开 · 可切换物资图层、楼层、出生点与撤离点"
                 progress.visibility = View.GONE
             }
         }
