@@ -170,6 +170,7 @@ object ScreenFrameState {
         private set
     @Volatile var analysisStatus: String = "等待屏幕授权"
     @Volatile var captureActive: Boolean = false
+    @Volatile var sceneName: String = "场景未确认"
 
     fun reset() {
         frameCount = 0
@@ -178,6 +179,7 @@ object ScreenFrameState {
         lastFrameAt = 0
         lastOcrText = ""
         recognizedMapName = null
+        sceneName = "场景未确认"
         analysisStatus = "屏幕采集启动中"
     }
 
@@ -192,6 +194,7 @@ object ScreenFrameState {
     fun recordOcr(text: String) {
         lastOcrText = text.take(500)
         recognizedMapName = MapNameMatcher.detect(text)
+        sceneName = ScreenSceneClassifier.detect(text)
         analysisStatus = when {
             recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
             text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
