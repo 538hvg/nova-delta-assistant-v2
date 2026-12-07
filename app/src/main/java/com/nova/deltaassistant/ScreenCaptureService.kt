@@ -226,6 +226,29 @@ object ScreenFrameState {
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
+    @Volatile var navigationBearingDegrees: Double? = null
+        private set
+    @Volatile var navigationTargetLabel: String = ""
+        private set
+    @Volatile var navigationConfidence: Int = 0
+        private set
+
+    /**
+     * Publishes only a calibrated relative bearing. Candidate marker guesses must
+     * never be passed here; confidence below 70 clears the visible arrow.
+     */
+    fun publishNavigationHint(bearingDegrees: Double?, targetLabel: String, confidence: Int) {
+        val valid = bearingDegrees?.takeIf { it.isFinite() && confidence >= 70 }
+        navigationBearingDegrees = valid?.let { ((it % 360.0) + 360.0) % 360.0 }
+        navigationTargetLabel = if (valid != null) targetLabel.take(24) else ""
+        navigationConfidence = if (valid != null) confidence.coerceIn(0, 100) else 0
+    }
+
+    fun clearNavigationHint() {
+        navigationBearingDegrees = null
+        navigationTargetLabel = ""
+        navigationConfidence = 0
+    }
 
     fun reset() {
         frameCount = 0
@@ -267,7 +290,7 @@ object ScreenFrameState {
             "出生区域：$spawnRegionSummary",
             "小地图区域设置：$minimapPreferredRegion",
             "小地图候选：$minimapCandidateSummary",
-            "玩家标记候选：$playerMarkerSummary",
+            "玩家标记候选：$playerMarkerSummary",\n            "导航箭头：${navigationBearingDegrees?.let { "${it.toInt()}° / $navigationConfidence%" } ?: "等待校准"}",
             "样本保存：$sampleSaveStatus",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
