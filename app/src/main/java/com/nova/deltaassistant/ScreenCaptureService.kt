@@ -27,6 +27,7 @@ class ScreenCaptureService : Service() {
         const val ACTION_SHARE_SAMPLE = "com.nova.deltaassistant.action.SHARE_SAMPLE"
         private const val CHANNEL_ID = "nova_screen_capture"
         private const val NOTIFICATION_ID = 4104
+        private const val MAX_CAPTURE_WIDTH = 1280
     }
 
     private var projection: MediaProjection? = null
@@ -73,7 +74,7 @@ class ScreenCaptureService : Service() {
         createNotificationChannel()
         val notification = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("NOVA 屏幕识别")
-            .setContentText("屏幕采集中；本地 OCR 分析已启用")
+            .setContentText("屏幕采集中；低分辨率本地分析已启用")
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .setOngoing(true)
             .build()
@@ -104,6 +105,9 @@ class ScreenCaptureService : Service() {
             return
         }
 
+        val captureWidth = minOf(metrics.widthPixels, MAX_CAPTURE_WIDTH)
+        val captureHeight = (metrics.heightPixels * (captureWidth.toFloat() / metrics.widthPixels)).toInt().coerceAtLeast(1)
+
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
         ScreenFrameState.mapCatalog = runCatching { MapCatalogRepository(this).load() }.getOrDefault(emptyList())
@@ -112,14 +116,13 @@ class ScreenCaptureService : Service() {
         workerHandler = Handler(worker!!.looper)
         frameAnalyzer = FrameAnalyzer()
         val reader = ImageReader.newInstance(
-            metrics.widthPixels, metrics.heightPixels,
+            captureWidth, captureHeight,
             android.graphics.PixelFormat.RGBA_8888, 2
         )
         imageReader = reader
         reader.setOnImageAvailableListener({ source ->
             val image = source.acquireLatestImage() ?: return@setOnImageAvailableListener
             try {
-                ScreenFrameState.record(image.width, image.height)
                 frameAnalyzer?.analyze(image)
             } finally {
                 image.close()
@@ -135,8 +138,8 @@ class ScreenCaptureService : Service() {
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
-            metrics.widthPixels,
-            metrics.heightPixels,
+            captureWidth,
+            captureHeight,
             metrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             reader.surface,
