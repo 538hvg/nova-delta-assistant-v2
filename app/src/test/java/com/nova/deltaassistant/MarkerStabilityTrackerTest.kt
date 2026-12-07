@@ -1,0 +1,33 @@
+package com.nova.deltaassistant
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+
+class MarkerStabilityTrackerTest {
+    @Test fun headingAverageHandlesZeroDegreeWraparound() {
+        val tracker = MarkerStabilityTracker(5)
+        tracker.update(PlayerMarkerCandidate(0.5, 0.5, 359.0, 70, 20))
+        val result = tracker.update(PlayerMarkerCandidate(0.501, 0.5, 1.0, 80, 22))
+        assertNotNull(result)
+        assertEquals(0.0, result!!.headingDegrees, 0.01)
+        assertEquals(75, result.confidence)
+    }
+
+    @Test fun largePositionJumpStartsANewTrack() {
+        val tracker = MarkerStabilityTracker(5)
+        tracker.update(PlayerMarkerCandidate(0.2, 0.2, 20.0, 50, 12))
+        val result = tracker.update(PlayerMarkerCandidate(0.7, 0.7, 90.0, 90, 24))
+        assertNotNull(result)
+        assertEquals(0.7, result!!.x, 0.0001)
+        assertEquals(90.0, result.headingDegrees, 0.0001)
+    }
+
+    @Test fun twoMissingFramesClearCandidate() {
+        val tracker = MarkerStabilityTracker(5)
+        tracker.update(PlayerMarkerCandidate(0.5, 0.5, 45.0, 60, 18))
+        tracker.update(null)
+        assertNotNull(tracker.update(null))
+        assertEquals(null, tracker.update(null))
+    }
+}
