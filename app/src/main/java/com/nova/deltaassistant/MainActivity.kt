@@ -143,7 +143,7 @@ class MainActivity : Activity() {
                                 textSize = 17f
                             })
                             item.addView(TextView(this).apply {
-                                text = "版本：${map.variants.joinToString(" / ")}\\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
+                                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
                                 textSize = 12f
                             })
                             item.addView(Button(this).apply {
@@ -152,12 +152,12 @@ class MainActivity : Activity() {
                                     selectedMap = map
                                     ScreenFrameState.selectedMapName = map.name
                                     selectionStatus.text = buildString {
-                                        append("当前地图：${map.name}\\n")
-                                        append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\\n")
-                                        append("区域索引：${map.regions.joinToString("、").ifBlank { "暂无" }}\\n\\n")
-                                        append("撤离参考：\\n")
-                                        append(map.extractionReferences.joinToString("\\n").ifBlank { "暂无资料" })
-                                        append("\\n\\n注意：以上为区域与条件文字参考，不代表地图精确坐标或本局出口已开放。")
+                                        append("当前地图：${map.name}\n")
+                                        append("已录入精确坐标：${map.points.size}（仅 VERIFIED 点位可用于导航）\n")
+                                        append("区域索引：${map.regions.joinToString("、").ifBlank { "暂无" }}\n\n")
+                                        append("撤离参考：\n")
+                                        append(map.extractionReferences.joinToString("\n").ifBlank { "暂无资料" })
+                                        append("\n\n注意：以上为区域与条件文字参考，不代表地图精确坐标或本局出口已开放。")
                                     }
                                     Toast.makeText(this@MainActivity, "已选择 ${map.name}", Toast.LENGTH_SHORT).show()
                                 }
@@ -397,6 +397,11 @@ class MainActivity : Activity() {
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    override fun onDestroy() {
+        ioExecutor.shutdown()
+        super.onDestroy()
+    }
 
     @Deprecated("Deprecated by Android; retained for compatibility")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
