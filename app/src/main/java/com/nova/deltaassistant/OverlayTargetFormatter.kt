@@ -5,7 +5,7 @@ object OverlayTargetFormatter {
     fun format(row: String, index: Int, total: Int): String {
         val parts = row.split('|', limit = 7)
         val title = parts.take(3).joinToString(" · ")
-        val access = if (parts.getOrNull(3) == "1") " · 需门禁/钥匙/任务条件" else ""
+        val access = if (parts.getOrNull(3) == "1") " · 有特殊进入/事件条件" else ""
         val kind = when (parts.getOrNull(4)) {
             "FIXED_SPOT" -> "固定检查点"
             "FIXED_PROBABILITY_SPOT" -> "固定位置 · 概率刷新"
