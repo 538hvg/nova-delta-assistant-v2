@@ -85,7 +85,7 @@ class MultiStopRoutePlanner(
             return MultiStopRouteResult(emptyList(), endPath, pathCost(map, endPath), emptyList(), true)
         }
 
-        val optimal = n <= 12
+        val optimal = n <= 14
         val order = if (optimal) {
             exactOrder(costs, n, finish != null)
         } else {
