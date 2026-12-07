@@ -87,7 +87,7 @@ class MapReferenceActivity : Activity() {
             "官方容器路线工具" to 1,
             "区域/出生/撤离" to 2,
             "六图分层点位总图" to 3,
-            "露天刷红/高价值资源图" to 4
+            "露天刷红/采集路线" to 4
         ).forEach { (label, mode) ->
             sourceButtons.addView(Button(this).apply {
                 text = label
@@ -156,7 +156,7 @@ class MapReferenceActivity : Activity() {
             override fun onPageFinished(view: WebView, url: String) {
                 status.text = when {
                     url.contains("3839.com") ->
-                        "露天刷红/高价值资源图 · 可查特产、卡房与楼层；部分功能需好游快爆登录，版本以页面更新为准"
+                        "露天刷红/采集路线 · 可筛特产大红、卡房与楼层，并查看资源采集路线；部分功能需好游快爆登录"
                     url.contains("yunmaku.com") ->
                         "六图分层点位总图 · 可切换地图、难度、楼层和点位类别；特产物资刷新仍以当局为准"
                     url.contains("dfloadout.gg") ->
@@ -203,7 +203,7 @@ class MapReferenceActivity : Activity() {
             1 -> "正在打开官方容器路线工具…"
             2 -> "正在打开区域与出生/撤离参考…"
             3 -> "正在打开六图分层点位总图…"
-            else -> "正在打开露天刷红/高价值资源图…"
+            else -> "正在打开露天刷红/采集路线…"
         }
         val url = when (sourceMode) {
             0 -> map.lootUrl

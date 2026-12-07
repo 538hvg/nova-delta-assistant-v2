@@ -215,7 +215,7 @@ class MainActivity : Activity() {
                                 Toast.makeText(this@MainActivity, "已保存 ${selected.size} 个本局目标到悬浮窗", Toast.LENGTH_SHORT).show()
                             }
                             .setNegativeButton("关闭", null)
-                            .setNeutralButton("打开特产大红点位图") { _, _ ->
+                            .setNeutralButton("打开露天刷红/采集路线") { _, _ ->
                                 val mapId = selected.firstOrNull()?.mapId
                                 if (mapId != null) {
                                     startActivity(Intent(this@MainActivity, MapReferenceActivity::class.java).apply {
