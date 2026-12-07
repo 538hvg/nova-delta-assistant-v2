@@ -42,7 +42,8 @@ class MarkerStabilityTracker(private val windowSize: Int = 5) {
         val count = samples.size.toDouble()
         val sinSum = samples.sumOf { sin(Math.toRadians(it.headingDegrees)) }
         val cosSum = samples.sumOf { cos(Math.toRadians(it.headingDegrees)) }
-        val heading = (Math.toDegrees(atan2(sinSum, cosSum)) + 360.0) % 360.0
+        val rawHeading = (Math.toDegrees(atan2(sinSum, cosSum)) + 360.0) % 360.0
+        val heading = if (rawHeading > 359.999) 0.0 else rawHeading
         return PlayerMarkerCandidate(
             x = samples.sumOf { it.x } / count,
             y = samples.sumOf { it.y } / count,
