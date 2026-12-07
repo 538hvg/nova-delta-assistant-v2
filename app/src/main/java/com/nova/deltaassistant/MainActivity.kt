@@ -122,9 +122,9 @@ class MainActivity : Activity() {
 
     private fun loadMapsAsync(mapList: LinearLayout) {
         ioExecutor.execute {
-            val result = runCatching { MapCatalogRepository(this).load() }
+            val result = runCatching { MapCatalogRepository(applicationContext).load() }
             runOnUiThread {
-                if (isFinishing) return@runOnUiThread
+                if (isFinishing || isDestroyed) return@runOnUiThread
                 mapList.removeAllViews()
                 result.onSuccess { maps ->
                     if (maps.isEmpty()) {
@@ -325,43 +325,70 @@ class MainActivity : Activity() {
                             .setNegativeButton("返回", null)
                             .setPositiveButton("规划路线") { _, _ ->
                                 val finish = exits.getOrNull(finishIndex - 1)
-                                val result = MultiStopRoutePlanner().plan(
-                                    map = map,
-                                    startPointId = start.id,
-                                    targetPointIds = selectedTargets.map { it.id },
-                                    finishPointId = finish?.id
-                                )
-                                if (!result.isComplete || result.expandedPath.isEmpty()) {
-                                    val missing = result.unreachableTargets.joinToString("、") { it.name }
-                                    AlertDialog.Builder(this)
-                                        .setTitle("路线暂不完整")
-                                        .setMessage(
-                                            "以下目标没有完整的已核实路线连接：${missing.ifBlank { "所选目标" }}\n\n" +
-                                                "当前地图路网数据不足，不能用直线或猜测路线代替真实道路。"
+                                val targetIds = selectedTargets.map { it.id }
+                                val loading = AlertDialog.Builder(this)
+                                    .setTitle("多目标路线")
+                                    .setMessage("正在后台计算路线，请稍候…")
+                                    .setCancelable(false)
+                                    .create()
+                                loading.show()
+
+                                // Shortest-path expansion and target-order optimization can grow
+                                // with the selected graph. Keep the UI thread free for touch and
+                                // rendering; only present the completed result on the main thread.
+                                ioExecutor.execute {
+                                    val planned = runCatching {
+                                        MultiStopRoutePlanner().plan(
+                                            map = map,
+                                            startPointId = start.id,
+                                            targetPointIds = targetIds,
+                                            finishPointId = finish?.id
                                         )
-                                        .setPositiveButton("知道了", null)
-                                        .show()
-                                } else {
-                                    val stops = result.orderedStops.mapIndexed { index, point ->
-                                        "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
                                     }
-                                    val path = result.expandedPath.mapIndexed { index, point ->
-                                        "${index + 1}. ${point.name}"
+                                    runOnUiThread {
+                                        loading.dismiss()
+                                        if (isFinishing || isDestroyed) return@runOnUiThread
+                                        planned.onFailure { error ->
+                                            Toast.makeText(
+                                                this,
+                                                "路线计算失败：${error.message ?: error.javaClass.simpleName}",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }.onSuccess { result ->
+                                            if (!result.isComplete || result.expandedPath.isEmpty()) {
+                                                val missing = result.unreachableTargets.joinToString("、") { it.name }
+                                                AlertDialog.Builder(this)
+                                                    .setTitle("路线暂不完整")
+                                                    .setMessage(
+                                                        "以下目标没有完整的已核实路线连接：${missing.ifBlank { "所选目标" }}\n\n" +
+                                                            "当前地图路网数据不足，不能用直线或猜测路线代替真实道路。"
+                                                    )
+                                                    .setPositiveButton("知道了", null)
+                                                    .show()
+                                            } else {
+                                                val stops = result.orderedStops.mapIndexed { index, point ->
+                                                    "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
+                                                }
+                                                val path = result.expandedPath.mapIndexed { index, point ->
+                                                    "${index + 1}. ${point.name}"
+                                                }
+                                                val summary = buildString {
+                                                    append("顺路目标（${stops.size} 个）：\n")
+                                                    append(stops.joinToString("\n"))
+                                                    if (finish != null) append("\n\n最终撤离：${finish.name}")
+                                                    append("\n\n完整路径：\n")
+                                                    append(path.joinToString("\n"))
+                                                    append("\n\n路线权重：${"%.1f".format(result.totalCost)}")
+                                                    append(if (result.isOptimal) "\n已计算最优目标顺序" else "\n目标较多，使用快速近似排序")
+                                                }
+                                                AlertDialog.Builder(this)
+                                                    .setTitle("多目标路线 · ${map.name}")
+                                                    .setMessage(summary)
+                                                    .setPositiveButton("完成", null)
+                                                    .show()
+                                            }
+                                        }
                                     }
-                                    val summary = buildString {
-                                        append("顺路目标（${stops.size} 个）：\n")
-                                        append(stops.joinToString("\n"))
-                                        if (finish != null) append("\n\n最终撤离：${finish.name}")
-                                        append("\n\n完整路径：\n")
-                                        append(path.joinToString("\n"))
-                                        append("\n\n路线权重：${"%.1f".format(result.totalCost)}")
-                                        append(if (result.isOptimal) "\n已计算最优目标顺序" else "\n目标较多，使用快速近似排序")
-                                    }
-                                    AlertDialog.Builder(this)
-                                        .setTitle("多目标路线 · ${map.name}")
-                                        .setMessage(summary)
-                                        .setPositiveButton("完成", null)
-                                        .show()
                                 }
                             }
                             .show()
@@ -413,7 +440,7 @@ class MainActivity : Activity() {
                     val uri = data.data!!
                     Toast.makeText(this, "正在后台校验并导入地图数据…", Toast.LENGTH_SHORT).show()
                     ioExecutor.execute {
-                        val result = runCatching { MapCatalogRepository(this).importFrom(uri) }
+                        val result = runCatching { MapCatalogRepository(applicationContext).importFrom(uri) }
                         runOnUiThread {
                             if (isFinishing) return@runOnUiThread
                             result.onSuccess { count ->
