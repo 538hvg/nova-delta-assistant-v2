@@ -32,6 +32,7 @@ class ScreenCaptureService : Service() {
     private var imageReader: ImageReader? = null
     private var worker: HandlerThread? = null
     private var workerHandler: Handler? = null
+    private var frameAnalyzer: FrameAnalyzer? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (projection != null) return START_NOT_STICKY
@@ -46,7 +47,7 @@ class ScreenCaptureService : Service() {
         createNotificationChannel()
         val notification = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("NOVA 屏幕识别")
-            .setContentText("屏幕采集中；识别结果尚未启用")
+            .setContentText("屏幕采集中；本地 OCR 分析已启用")
             .setSmallIcon(android.R.drawable.ic_menu_view)
             .setOngoing(true)
             .build()
@@ -61,7 +62,8 @@ class ScreenCaptureService : Service() {
             projection = manager.getMediaProjection(resultCode, resultData)
             startCapture()
             START_NOT_STICKY
-        } catch (_: Exception) {
+        } catch (error: Exception) {
+            ScreenFrameState.analysisStatus = "采集启动失败：${error.javaClass.simpleName}"
             stopSelf()
             START_NOT_STICKY
         }
@@ -78,12 +80,20 @@ class ScreenCaptureService : Service() {
 
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
-        val reader = ImageReader.newInstance(metrics.widthPixels, metrics.heightPixels, android.graphics.PixelFormat.RGBA_8888, 2)
+        frameAnalyzer = FrameAnalyzer()
+        val reader = ImageReader.newInstance(
+            metrics.widthPixels, metrics.heightPixels,
+            android.graphics.PixelFormat.RGBA_8888, 2
+        )
         imageReader = reader
         reader.setOnImageAvailableListener({ source ->
             val image = source.acquireLatestImage() ?: return@setOnImageAvailableListener
-            ScreenFrameState.record(image.width, image.height)
-            image.close()
+            try {
+                ScreenFrameState.record(image.width, image.height)
+                frameAnalyzer?.analyze(image)
+            } finally {
+                image.close()
+            }
         }, workerHandler)
 
         projection?.registerCallback(object : MediaProjection.Callback() {
@@ -122,6 +132,8 @@ class ScreenCaptureService : Service() {
         imageReader?.setOnImageAvailableListener(null, null)
         imageReader?.close()
         imageReader = null
+        frameAnalyzer?.close()
+        frameAnalyzer = null
         val activeProjection = projection
         projection = null
         if (stopProjection) activeProjection?.stop()
@@ -148,11 +160,30 @@ object ScreenFrameState {
         private set
     @Volatile var lastFrameAt: Long = 0
         private set
+    @Volatile var lastOcrText: String = ""
+        private set
+    @Volatile var recognizedMapName: String? = null
+        private set
+    @Volatile var analysisStatus: String = "等待屏幕授权"
 
     fun record(width: Int, height: Int) {
         lastWidth = width
         lastHeight = height
         frameCount += 1
         lastFrameAt = System.currentTimeMillis()
+        analysisStatus = "屏幕帧已接收，正在分析"
+    }
+
+    fun recordOcr(text: String) {
+        lastOcrText = text.take(500)
+        val mapNames = listOf("零号大坝", "长弓溪谷", "航天基地", "巴克什", "潮汐监狱", "超临界", "AZ3")
+        recognizedMapName = mapNames.firstOrNull { name ->
+            text.contains(name, ignoreCase = true)
+        }
+        analysisStatus = when {
+            recognizedMapName != null -> "画面文字命中地图名称：$recognizedMapName"
+            text.isNotBlank() -> "OCR 已运行，尚未识别到明确地图名"
+            else -> "OCR 已运行，当前画面未检测到文字"
+        }
     }
 }
