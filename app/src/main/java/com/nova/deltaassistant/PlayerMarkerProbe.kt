@@ -101,6 +101,12 @@ object PlayerMarkerProbe {
             val elongation = max(width, height).toDouble() / max(1, min(width, height))
             if (elongation < 1.12) continue
 
+            // Reject broad bright HUD labels/rectangles. A directional player
+            // marker should occupy a moderate fraction of its bounding box;
+            // this is only a shape heuristic, never proof of player identity.
+            val fillRatio = area.toDouble() / (width * height).coerceAtLeast(1)
+            if (fillRatio !in 0.18..0.82) continue
+
             val tip = points.maxByOrNull { index ->
                 val x = index % gridW
                 val y = index / gridW
