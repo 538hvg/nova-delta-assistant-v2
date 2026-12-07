@@ -12,6 +12,33 @@ class MapDataValidatorTest {
     private fun point(id: String) =
         MapPoint(id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED)
 
+    @Test fun rejectsPointCatalogAboveSafeLimit() {
+        val points = (0..2_500).map { index ->
+            point("P$index")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(points)), base)
+        }
+    }
+
+    @Test fun rejectsTooManyMaps() {
+        val extraBase = listOf(
+            DeltaMap("zero_dam", "零号大坝", null, emptyList(), emptyList())
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(), map().copy(id = "zero_dam_2")), extraBase)
+        }
+    }
+
+    @Test fun rejectsOversizedPointTextFields() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A").copy(name = "N".repeat(121))))),
+                base
+            )
+        }
+    }
+
     @Test fun acceptsKnownMapWithValidReferences() {
         MapDataValidator.validate(
             listOf(map(listOf(point("A"), point("B")),
