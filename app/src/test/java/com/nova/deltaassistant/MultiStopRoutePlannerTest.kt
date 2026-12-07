@@ -141,6 +141,21 @@ class MultiStopRoutePlannerTest {
         assertEquals("X", result.expandedPath.last().id)
     }
 
+    @Test fun beamSearchCompletesDirectedRouteWithMoreThanFourteenTargets() {
+        val targets = (1..15).map { "P$it" }
+        val chain = listOf("S") + targets + "X"
+        val points = chain.map(::p)
+        val edges = chain.zipWithNext().map { (from, to) -> e(from, to, 1.0) }
+        val map = DeltaMap("m", "M", null, points, edges)
+
+        val result = MultiStopRoutePlanner().plan(map, "S", targets, "X")
+
+        assertTrue(result.isComplete)
+        assertTrue(!result.isOptimal)
+        assertEquals(targets, result.orderedStops.map { it.id })
+        assertEquals("X", result.expandedPath.last().id)
+    }
+
     @Test fun largeTargetSetTriesAlternativeFirstStopsBeforeGivingUp() {
         val targetTail = (2..12).map { "T$it" }
         val points = listOf(p("S"), p("A"), p("B")) + targetTail.map(::p) + p("X")
