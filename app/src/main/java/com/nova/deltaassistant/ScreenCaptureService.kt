@@ -265,6 +265,7 @@ object ScreenFrameState {
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
         sampleSaveStatus = "尚未保存识别样本"
+        clearNavigationHint()
         analysisStatus = "屏幕采集启动中"
     }
 
