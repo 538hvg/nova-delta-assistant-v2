@@ -245,6 +245,8 @@ object ScreenFrameState {
     @Volatile var minimapCandidateSummary: String = "尚未发现小地图候选区域"
     @Volatile var minimapPreferredRegion: String = "自动"
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
+    @Volatile var playerMarkerHeadingDegrees: Double? = null
+        private set
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
@@ -262,6 +264,7 @@ object ScreenFrameState {
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
+        playerMarkerHeadingDegrees = null
         sampleSaveStatus = "尚未保存识别样本"
         analysisStatus = "屏幕采集启动中"
     }
@@ -306,6 +309,7 @@ object ScreenFrameState {
     }
 
     fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?) {
+        playerMarkerHeadingDegrees = candidate?.headingDegrees
         playerMarkerSummary = candidate?.let {
             "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
         } ?: "小地图中心未发现可信亮色标记候选"
