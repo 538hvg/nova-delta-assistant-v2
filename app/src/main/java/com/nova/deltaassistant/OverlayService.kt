@@ -12,6 +12,8 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.provider.Settings
+import android.widget.Toast
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -39,12 +41,21 @@ class OverlayService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        if (!Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "NOVA 缺少悬浮窗权限，请先到系统设置允许‘显示在其他应用上层’", Toast.LENGTH_LONG).show()
+            stopSelf()
+            return
+        }
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        buildPanel()
-        uiHandler.post(refresh)
+        runCatching { buildPanel() }.onFailure { error ->
+            Toast.makeText(this, "悬浮窗创建失败：${error.message ?: error.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+            stopSelf()
+        }
+        if (root != null) uiHandler.post(refresh)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!Settings.canDrawOverlays(this) || root == null) return START_NOT_STICKY
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
         ScreenFrameState.selectedMapName = selectedMapName
         refreshStatus()
