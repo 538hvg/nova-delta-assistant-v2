@@ -102,6 +102,36 @@ class MainActivity : Activity() {
             }
         })
         root.addView(Button(this).apply {
+            text = "保存最近一帧游戏画面（定位诊断）"
+            setOnClickListener {
+                val intent = Intent(this@MainActivity, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SAVE_SAMPLE
+                }
+                startService(intent)
+                Toast.makeText(this@MainActivity, "已请求保存最近一帧；请稍后查看诊断状态", Toast.LENGTH_SHORT).show()
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "分享最近一帧游戏画面"
+            setOnClickListener {
+                val intent = Intent(this@MainActivity, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SHARE_SAMPLE
+                }
+                startService(intent)
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "分享定位诊断报告"
+            setOnClickListener {
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "NOVA 定位诊断报告")
+                    putExtra(Intent.EXTRA_TEXT, ScreenFrameState.buildDiagnosticReport())
+                }
+                startActivity(Intent.createChooser(send, "分享 NOVA 定位诊断报告"))
+            }
+        })
+        root.addView(Button(this).apply {
             text = "停止屏幕识别"
             setOnClickListener { stopService(Intent(this@MainActivity, ScreenCaptureService::class.java)) }
         })
