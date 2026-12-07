@@ -81,9 +81,9 @@ class OverlayService : Service() {
         val markerCandidate = ScreenFrameState.playerMarkerHeadingDegrees
         val positionText = "未定位（尚未把小地图标记映射到整张地图坐标）"
         val markerDebugText = if (markerCandidate != null) {
-            "检测到疑似标记形状，屏幕内角度约 ${markerCandidate.toInt()}°；不能作为玩家位置或罗盘方向"
+            "疑似标记：小地图框内 ${ScreenFrameState.playerMarkerMinimapPosition}；屏幕角度约 ${markerCandidate.toInt()}°（不是罗盘方向）"
         } else {
-            "尚未检测到可靠的玩家标记"
+            "尚未检测到可靠的玩家标记；框内位置：${ScreenFrameState.playerMarkerMinimapPosition}"
         }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
