@@ -43,11 +43,11 @@ object MapRegionMatcher {
                 val compact = line.replace(Regex("[：:，,。.!！?？()（）【】\\[\\]·•]"), "").trim()
                 val confidence = when {
                     compact == region -> 100
-                    compact.startsWith(region) || compact.endsWith(region) ->
-                        if (compact.length <= region.length + 8) 92 else 0
                     line.contains(region) && listOf("区域", "地点", "出生点", "部署").any {
                         line.contains(it)
                     } -> 88
+                    compact.startsWith(region) || compact.endsWith(region) ->
+                        if (compact.length <= region.length + 8) 92 else 0
                     line.contains(region) && compact.length <= region.length + 10 -> 78
                     else -> 0
                 }
