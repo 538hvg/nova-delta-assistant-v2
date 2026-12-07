@@ -181,10 +181,18 @@ class OverlayService : Service() {
             text = "分享最近保存的样本"
             textSize = 10f
             setOnClickListener {
-                val shareIntent = Intent(this@OverlayService, ScreenCaptureService::class.java).apply {
-                    action = ScreenCaptureService.ACTION_SHARE_SAMPLE
+                val uri = ScreenFrameState.lastSavedSampleUri
+                if (uri.isNullOrBlank()) {
+                    Toast.makeText(this@OverlayService, "暂无可分享样本；请先保存一帧识别画面", Toast.LENGTH_LONG).show()
+                } else {
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "image/jpeg"
+                        putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(uri))
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                    startActivity(Intent.createChooser(send, "分享 NOVA 游戏画面样本")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
-                startService(shareIntent)
             }
         })
         content.addView(Button(this).apply {
