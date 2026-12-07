@@ -33,7 +33,7 @@ class FrameAnalyzer {
 
     fun analyze(image: Image) {
         val now = SystemClock.elapsedRealtime()
-        if (now - lastStartedAt < 1200L || !processing.compareAndSet(false, true)) return
+        if (now - lastStartedAt < 3000L || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
 
         val bitmap = runCatching { imageToBitmap(image) }.getOrNull()
