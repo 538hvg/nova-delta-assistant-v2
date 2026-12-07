@@ -26,7 +26,7 @@ data class MinimapCropProfile(
 ) {
     init {
         require(left.isFinite() && top.isFinite() && size.isFinite())
-        require(size in 0.22..0.45)
+        require(size in 0.28..0.45)
         require(left >= 0.0 && top >= 0.0 && left + size <= 1.0 && top + size <= 1.0)
     }
 
