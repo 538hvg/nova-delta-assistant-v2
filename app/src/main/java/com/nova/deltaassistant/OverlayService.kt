@@ -103,6 +103,19 @@ class OverlayService : Service() {
             maxWidth = dp(300)
         }
         content.addView(mapStatus)
+        content.addView(Button(this).apply {
+            text = "分享识别诊断报告"
+            textSize = 10f
+            setOnClickListener {
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, "NOVA 识别诊断报告")
+                    putExtra(Intent.EXTRA_TEXT, ScreenFrameState.buildDiagnosticReport())
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(Intent.createChooser(send, "分享 NOVA 识别诊断报告").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        })
         content.addView(TextView(this).apply {
             text = "本地屏幕 OCR；不读取游戏内存、不上传画面。"
             textSize = 10f
