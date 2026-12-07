@@ -96,13 +96,18 @@ class FrameAnalyzer {
         val rowStride = plane.rowStride
         val paddedWidth = (rowStride / pixelStride).coerceAtLeast(image.width)
         val padded = Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)
-        val buffer = plane.buffer.duplicate()
-        buffer.rewind()
-        padded.copyPixelsFromBuffer(buffer)
-        val crop = Rect(0, 0, image.width, image.height)
-        val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
-        if (result !== padded) padded.recycle()
-        return result
+        try {
+            val buffer = plane.buffer.duplicate()
+            buffer.rewind()
+            padded.copyPixelsFromBuffer(buffer)
+            val crop = Rect(0, 0, image.width, image.height)
+            val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
+            if (result !== padded && !padded.isRecycled) padded.recycle()
+            return result
+        } catch (error: Throwable) {
+            if (!padded.isRecycled) padded.recycle()
+            throw error
+        }
     }
 
     /**
