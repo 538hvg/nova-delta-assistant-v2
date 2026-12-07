@@ -21,7 +21,9 @@ class MainActivity : Activity() {
     private val screenCaptureRequest = 4103
     private val mapImportRequest = 4104
     private var selectedMap: DeltaMap? = null
+    private var pendingOverlayStart = false
     private lateinit var selectionStatus: TextView
+    private lateinit var overlayPermissionStatus: TextView
     private val ioExecutor = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,6 +51,15 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, dp(10))
         }
         root.addView(selectionStatus)
+        overlayPermissionStatus = TextView(this).apply {
+            textSize = 12f
+            setPadding(0, 0, 0, dp(8))
+        }
+        root.addView(overlayPermissionStatus)
+        root.addView(Button(this).apply {
+            text = "检查/授予悬浮窗权限"
+            setOnClickListener { requestOverlayPermission() }
+        })
         root.addView(Button(this).apply {
             text = "导入地图点位 JSON"
             setOnClickListener {
@@ -423,15 +434,55 @@ class MainActivity : Activity() {
 
     private fun startOverlay() {
         if (Settings.canDrawOverlays(this)) {
-            val intent = Intent(this, OverlayService::class.java)
-            intent.putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
-            startService(intent)
-            Toast.makeText(this, "NOVA 悬浮窗已启动", Toast.LENGTH_SHORT).show()
+            pendingOverlayStart = false
+            startOverlayService()
         } else {
-            startActivityForResult(
-                Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")),
-                overlayRequest
-            )
+            pendingOverlayStart = true
+            requestOverlayPermission()
+        }
+    }
+
+    private fun startOverlayService() {
+        if (!Settings.canDrawOverlays(this)) {
+            overlayPermissionStatus.text = "悬浮窗权限：未授权，无法启动"
+            Toast.makeText(this, "系统尚未授予悬浮窗权限", Toast.LENGTH_LONG).show()
+            return
+        }
+        val intent = Intent(this, OverlayService::class.java).apply {
+            putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
+        }
+        runCatching { startService(intent) }
+            .onSuccess { Toast.makeText(this, "NOVA 悬浮窗启动请求已发送", Toast.LENGTH_SHORT).show() }
+            .onFailure { error ->
+                Toast.makeText(this, "悬浮窗启动失败：${error.message ?: error.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun requestOverlayPermission() {
+        if (Settings.canDrawOverlays(this)) {
+            overlayPermissionStatus.text = "悬浮窗权限：已授权"
+            if (pendingOverlayStart) startOverlayService()
+            return
+        }
+        val packageIntent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+        try {
+            startActivityForResult(packageIntent, overlayRequest)
+        } catch (_: Exception) {
+            try {
+                startActivityForResult(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION), overlayRequest)
+            } catch (_: Exception) {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+        }
+        overlayPermissionStatus.text = "悬浮窗权限：未授权。请在系统设置中允许 NOVA 显示在其他应用上层，然后返回本应用。"
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::overlayPermissionStatus.isInitialized) {
+            val granted = Settings.canDrawOverlays(this)
+            overlayPermissionStatus.text = if (granted) "悬浮窗权限：已授权" else "悬浮窗权限：未授权（需要在系统设置中手动允许）"
+            if (granted && pendingOverlayStart) startOverlayService()
         }
     }
 
