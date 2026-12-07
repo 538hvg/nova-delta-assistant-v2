@@ -101,4 +101,33 @@ class MultiStopRoutePlannerTest {
     }
 
 
+
+    @Test fun usesCheapestEligibleParallelConnectionForReportedCost() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(
+                e("S", "A", 9.0),
+                e("S", "A", 2.0),
+                MapConnection("S", "A", 0.1, Verification.VERIFIED, requiresAccess = true)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(2.0, result.totalCost, 0.0001)
+    }
+
+    @Test fun reverseTraversalUsesOnlyEligibleBidirectionalEdges() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(
+                MapConnection("A", "S", 3.0, Verification.VERIFIED, bidirectional = true),
+                MapConnection("A", "S", 0.2, Verification.VERIFIED, bidirectional = false)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(3.0, result.totalCost, 0.0001)
+    }
 }
