@@ -20,15 +20,22 @@ import android.widget.TextView
 class MapReferenceActivity : Activity() {
     companion object { const val EXTRA_MAP_ID = "extra_map_id" }
 
-    private data class MapShortcut(val id: String, val label: String, val url: String)
-    private val mapShortcuts = listOf(
-        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero"),
-        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali"),
-        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian"),
-        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh"),
-        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu"),
-        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3")
+    private data class MapShortcut(
+        val id: String,
+        val label: String,
+        val lootUrl: String,
+        val regionUrl: String
     )
+    private val mapShortcuts = listOf(
+        MapShortcut("zero_dam", "零号大坝", "https://dfloadout.gg/zh/ban-do/dap-nuoc-zero", "https://www.deltagamehub.com/maps/zero-dam-starter-route"),
+        MapShortcut("layali_grove", "长弓溪谷", "https://dfloadout.gg/zh/ban-do/thung-lung-layali", "https://www.deltagamehub.com/maps/longbow-valley-loot-route"),
+        MapShortcut("space_city", "航天基地", "https://dfloadout.gg/zh/ban-do/tram-khong-gian", "https://www.deltagamehub.com/maps/space-base-high-risk-route"),
+        MapShortcut("brakkesh", "巴克什", "https://dfloadout.gg/zh/ban-do/brakkesh", "https://www.deltagamehub.com/maps/brakkesh-extraction-route"),
+        MapShortcut("tide_prison", "潮汐监狱", "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu", "https://www.deltagamehub.com/maps/tide-prison-extraction-capacity"),
+        MapShortcut("az3", "AZ3", "https://dfloadout.gg/zh/ban-do/az3", "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route")
+    )
+    private var selectedMap: MapShortcut? = null
+    private var useRegionSource = false
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
     private lateinit var status: TextView
@@ -68,6 +75,25 @@ class MapReferenceActivity : Activity() {
         mapPicker.addView(mapButtons)
         root.addView(mapPicker)
 
+        val sourcePicker = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        sourcePicker.addView(Button(this).apply {
+            text = "物资/容器/楼层"
+            textSize = 11f
+            setOnClickListener {
+                useRegionSource = false
+                openCurrentMap()
+            }
+        }, LinearLayout.LayoutParams(0, dp(40), 1f))
+        sourcePicker.addView(Button(this).apply {
+            text = "区域/出生点/撤离"
+            textSize = 11f
+            setOnClickListener {
+                useRegionSource = true
+                openCurrentMap()
+            }
+        }, LinearLayout.LayoutParams(0, dp(40), 1f))
+        root.addView(sourcePicker)
+
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
             visibility = View.VISIBLE
@@ -90,7 +116,10 @@ class MapReferenceActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val host = uri.host.orEmpty()
-                if (uri.scheme == "https" && (host == "dfloadout.gg" || host.endsWith(".dfloadout.gg"))) {
+                if (uri.scheme == "https" && (
+                    host == "dfloadout.gg" || host.endsWith(".dfloadout.gg") ||
+                    host == "deltagamehub.com" || host.endsWith(".deltagamehub.com")
+                )) {
                     return false
                 }
                 if (uri.scheme == "https") {
@@ -105,7 +134,11 @@ class MapReferenceActivity : Activity() {
             }
 
             override fun onPageFinished(view: WebView, url: String) {
-                status.text = "互动地图已打开 · 可切换物资图层、楼层、出生点与撤离点"
+                status.text = if (url.contains("deltagamehub.com")) {
+                    "区域/出生/撤离参考 · 不代表安全步行路线；长弓页标记为旧版基线"
+                } else {
+                    "物资/容器互动图 · 可切换物资图层与楼层，刷新以当局为准"
+                }
                 progress.visibility = View.GONE
             }
         }
@@ -119,14 +152,20 @@ class MapReferenceActivity : Activity() {
         setContentView(root)
 
         val requestedMap = intent.getStringExtra(EXTRA_MAP_ID)
-        val initialMap = mapShortcuts.firstOrNull { it.id == requestedMap }
-        if (initialMap != null) openMap(initialMap)
+        selectedMap = mapShortcuts.firstOrNull { it.id == requestedMap }
+        if (selectedMap != null) openCurrentMap()
         else webView.loadUrl("https://dfloadout.gg/zh/ban-do")
     }
 
     private fun openMap(map: MapShortcut) {
-        status.text = "正在打开地图互动页面…"
-        webView.loadUrl(map.url)
+        selectedMap = map
+        openCurrentMap()
+    }
+
+    private fun openCurrentMap() {
+        val map = selectedMap ?: return
+        status.text = if (useRegionSource) "正在打开区域与出生/撤离参考…" else "正在打开物资互动地图…"
+        webView.loadUrl(if (useRegionSource) map.regionUrl else map.lootUrl)
     }
 
     @Deprecated("Deprecated by Android; retained for compatibility")
