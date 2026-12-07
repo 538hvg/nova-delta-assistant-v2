@@ -247,6 +247,9 @@ object ScreenFrameState {
     @Volatile var playerMarkerSummary: String = "尚未发现玩家标记候选"
     @Volatile var playerMarkerHeadingDegrees: Double? = null
         private set
+    @Volatile var playerMarkerMinimapPosition: String = "未知"
+        private set
+    @Volatile private var latestMinimapCandidate: MinimapCandidate? = null
     @Volatile var sampleSaveStatus: String = "尚未保存识别样本"
     @Volatile var mapCatalog: List<DeltaMap> = emptyList()
 
@@ -265,6 +268,8 @@ object ScreenFrameState {
         minimapCandidateSummary = "尚未发现小地图候选区域"
         playerMarkerSummary = "尚未发现玩家标记候选"
         playerMarkerHeadingDegrees = null
+        playerMarkerMinimapPosition = "未知"
+        latestMinimapCandidate = null
         sampleSaveStatus = "尚未保存识别样本"
         analysisStatus = "屏幕采集启动中"
     }
@@ -292,6 +297,7 @@ object ScreenFrameState {
             "小地图区域设置：$minimapPreferredRegion",
             "小地图候选：$minimapCandidateSummary",
             "玩家标记候选：$playerMarkerSummary",
+            "玩家标记框内位置：$playerMarkerMinimapPosition",
             "样本保存：$sampleSaveStatus",
             "采集：${if (captureActive) "运行中" else "未启动"}",
             "画面尺寸：${lastWidth}×${lastHeight}",
@@ -302,17 +308,27 @@ object ScreenFrameState {
         ).joinToString("\n")
     }
 
+    @Synchronized
     fun recordMinimapCandidate(candidate: MinimapCandidate?) {
+        latestMinimapCandidate = candidate
         minimapCandidateSummary = candidate?.let {
             "区域 ${it.corner} 有圆形 HUD 候选，视觉评分 ${it.confidence}/100（尚未确认小地图）"
         } ?: "未发现足够明显的圆形小地图候选区域"
+        if (candidate == null) playerMarkerMinimapPosition = "未知"
     }
 
+    @Synchronized
     fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?) {
         playerMarkerHeadingDegrees = candidate?.headingDegrees
+        val minimap = latestMinimapCandidate
+        playerMarkerMinimapPosition = if (candidate != null && minimap != null) {
+            val localX = ((candidate.x - minimap.left) / (minimap.right - minimap.left)).coerceIn(0.0, 1.0)
+            val localY = ((candidate.y - minimap.top) / (minimap.bottom - minimap.top)).coerceIn(0.0, 1.0)
+            "小地图框内约 ${(localX * 100).toInt()}%, ${(localY * 100).toInt()}%"
+        } else "未知"
         playerMarkerSummary = candidate?.let {
-            "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
-        } ?: "小地图中心未发现可信亮色标记候选"
+            "亮色形状候选评分 ${it.confidence}/100；框内位置 ${playerMarkerMinimapPosition}（尚未确认是玩家图标）"
+        } ?: "小地图框内未发现可信亮色标记候选"
     }
 
     fun recordOcr(text: String) {
