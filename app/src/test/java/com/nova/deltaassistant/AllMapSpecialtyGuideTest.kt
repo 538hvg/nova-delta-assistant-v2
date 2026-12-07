@@ -30,6 +30,16 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun az3HasContainerRouteForExclusiveRedCoral() {
+        val coral = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "az3" && it.itemName == "天然红珊瑚雕件"
+        }
+        assertEquals(4, coral.size)
+        assertTrue(coral.all { it.positionType == GuidePositionType.CONTAINER_ROUTE })
+        assertTrue(coral.all { it.coordinateStatus == GuideCoordinateStatus.TEXT_ONLY })
+    }
+
+    @Test
     fun s12SpecialtyRedItemsHaveMapSpecificCheckLists() {
         val damPlasma = AllMapSpecialtyGuide.entries.filter {
             it.mapId == "zero_dam" && it.itemName == "等离子切割机"
