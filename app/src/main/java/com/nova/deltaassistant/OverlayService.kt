@@ -64,7 +64,8 @@ class OverlayService : Service() {
         val marker = ScreenFrameState.playerMarkerSummary
             .takeIf { it.contains("候选") && !it.contains("未发现") }
             ?: "玩家方向未确认"
-        val activePlan = NavigationPlanStore.load(this)
+        // Never display a saved route from another map after the game/map selection changes.
+        val activePlan = NavigationPlanStore.load(this)?.takeIf { it.mapName == map }
         val legacyPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
         val legacyTargets = legacyPrefs.getString("target_list", "").orEmpty()
             .lineSequence().filter { it.isNotBlank() }.toList()
