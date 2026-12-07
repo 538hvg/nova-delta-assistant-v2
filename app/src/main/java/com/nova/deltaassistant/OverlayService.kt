@@ -2,6 +2,7 @@ package com.nova.deltaassistant
 
 import android.app.Service
 import android.content.Intent
+import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
@@ -9,25 +10,81 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
+import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 
 class OverlayService : Service() {
     private var windowManager: WindowManager? = null
-    private var panel: TextView? = null
+    private var root: LinearLayout? = null
+    private var body: LinearLayout? = null
     private var layoutParams: WindowManager.LayoutParams? = null
+    private var collapsed = false
 
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        val view = TextView(this).apply {
-            text = "NOVA  •  导航助手\n等待选择地图 / 出生点"
-            textSize = 13f
-            setTextColor(0xFFFFFFFF.toInt())
-            setBackgroundColor(0xE6202938.toInt())
-            setPadding(18, 14, 18, 14)
-            setOnTouchListener(DragTouchListener())
+        buildPanel()
+    }
+
+    private fun buildPanel() {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.rgb(25, 34, 48))
+            setPadding(dp(10), dp(8), dp(10), dp(8))
         }
-        panel = view
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val title = TextView(this).apply {
+            text = "NOVA  •  导航助手"
+            textSize = 13f
+            setTextColor(Color.WHITE)
+            setPadding(dp(4), dp(8), dp(8), dp(8))
+        }
+        header.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
+        val fold = Button(this).apply {
+            text = "收起"
+            textSize = 10f
+            setPadding(dp(4), 0, dp(4), 0)
+            setOnClickListener { toggleBody(this) }
+        }
+        val close = Button(this).apply {
+            text = "×"
+            textSize = 13f
+            setPadding(dp(4), 0, dp(4), 0)
+            setOnClickListener { stopSelf() }
+        }
+        header.addView(fold)
+        header.addView(close)
+        header.setOnTouchListener(DragTouchListener())
+        container.addView(header)
+
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(4), dp(8), dp(4), dp(4))
+        }
+        content.addView(TextView(this).apply {
+            text = "当前状态：待识别地图"
+            textSize = 12f
+            setTextColor(Color.WHITE)
+        })
+        content.addView(TextView(this).apply {
+            text = "地图资料：待载入\n出生点：等待识别\n路线：等待选择目标"
+            textSize = 11f
+            setTextColor(Color.LTGRAY)
+            setPadding(0, dp(6), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
+            text = "提示：悬浮窗可拖动；地图点位仅显示已核实资料。"
+            textSize = 10f
+            setTextColor(Color.rgb(180, 195, 215))
+        })
+        body = content
+        container.addView(content)
+        root = container
+
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -36,12 +93,20 @@ class OverlayService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.END
-            x = 24
-            y = 180
+            x = dp(16)
+            y = dp(160)
         }
         layoutParams = params
-        windowManager?.addView(view, params)
+        windowManager?.addView(container, params)
     }
+
+    private fun toggleBody(button: Button) {
+        collapsed = !collapsed
+        body?.visibility = if (collapsed) View.GONE else View.VISIBLE
+        button.text = if (collapsed) "展开" else "收起"
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     @Suppress("DEPRECATION")
     private fun overlayWindowType(): Int =
@@ -68,17 +133,19 @@ class OverlayService : Service() {
                 MotionEvent.ACTION_MOVE -> {
                     params.x = startX - (event.rawX - touchX).toInt()
                     params.y = startY + (event.rawY - touchY).toInt()
-                    windowManager?.updateViewLayout(view, params)
+                    root?.let { windowManager?.updateViewLayout(it, params) }
                     return true
                 }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> return true
             }
-            return event.action == MotionEvent.ACTION_UP
+            return false
         }
     }
 
     override fun onDestroy() {
-        panel?.let { windowManager?.removeView(it) }
-        panel = null
+        root?.let { view -> runCatching { windowManager?.removeView(view) } }
+        root = null
+        body = null
         layoutParams = null
         super.onDestroy()
     }
