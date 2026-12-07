@@ -64,7 +64,12 @@ class OverlayService : Service() {
         val marker = ScreenFrameState.playerMarkerSummary
             .takeIf { it.contains("候选") && !it.contains("未发现") }
             ?: "玩家方向未确认"
-        val route = if (ScreenFrameState.recognizedMapName != null) "地图已识别；精确点位/路网尚未导入"
+        val activePlan = NavigationPlanStore.load(this)
+        val route = activePlan?.let { plan ->
+            val stop = plan.currentStop
+            if (stop == null) "路线目标已全部完成"
+            else "路线：${plan.mapName} · ${plan.currentIndex + 1}/${plan.stops.size} · ${stop.name}（${stop.floor}）"
+        } ?: if (ScreenFrameState.recognizedMapName != null) "地图已识别；精确点位/路网尚未导入"
             else "等待确认地图；当前无可用自动路线"
         val navStatus = ScreenFrameState.navigationBearingDegrees?.let { "箭头：${it.toInt()}°（校准置信度 ${ScreenFrameState.navigationConfidence}%）" }
             ?: "箭头：等待玩家位置与朝向校准"
@@ -267,21 +272,30 @@ class OverlayService : Service() {
     }
 
     private fun advanceTarget() {
-        val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
-        val current = prefs.getInt("target_index", 0)
-        if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
+        if (NavigationPlanStore.load(this) != null) {
+            NavigationPlanStore.advance(this)
+        } else {
+            val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+            val rows = prefs.getString("target_list", "").orEmpty().lineSequence().filter { it.isNotBlank() }.count()
+            val current = prefs.getInt("target_index", 0)
+            if (rows > 0) prefs.edit().putInt("target_index", (current + 1).coerceAtMost(rows)).apply()
+        }
         refreshStatus()
     }
 
     private fun previousTarget() {
-        val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val current = prefs.getInt("target_index", 0)
-        prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
+        if (NavigationPlanStore.load(this) != null) {
+            NavigationPlanStore.previous(this)
+        } else {
+            val prefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
+            val current = prefs.getInt("target_index", 0)
+            prefs.edit().putInt("target_index", (current - 1).coerceAtLeast(0)).apply()
+        }
         refreshStatus()
     }
 
     private fun clearTargets() {
+        NavigationPlanStore.clear(this)
         getSharedPreferences("nova_targets", MODE_PRIVATE).edit()
             .remove("target_list").putInt("target_index", 0).apply()
         refreshStatus()
