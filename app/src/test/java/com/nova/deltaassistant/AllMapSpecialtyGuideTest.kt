@@ -44,6 +44,21 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun longbowHasItsExclusiveRedCollectibles() {
+        val coffee = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "layali_grove" && it.itemName == "阿尤尔咖啡机"
+        }
+        val scepter = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "layali_grove" && it.itemName == "鱼月徽权杖首"
+        }
+        assertEquals(3, coffee.size)
+        assertEquals(4, scepter.size)
+        assertEquals(2, coffee.count { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
+        assertTrue(coffee.any { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
+        assertTrue(scepter.all { it.positionType == GuidePositionType.AREA_HINT })
+    }
+
+    @Test
     fun longbowHasSeparateHighValueOutdoorChecks() {
         val checks = AllMapSpecialtyGuide.entries.filter {
             it.mapId == "layali_grove" && it.itemName == "露天高价值物资"
