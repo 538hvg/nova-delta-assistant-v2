@@ -97,12 +97,19 @@ class ScreenCaptureService : Service() {
 
     @Suppress("DEPRECATION")
     private fun startCapture() {
-        val metrics = DisplayMetrics()
-        (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(metrics)
-        if (metrics.widthPixels <= 0 || metrics.heightPixels <= 0) {
+        val displayMetrics = DisplayMetrics()
+        (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(displayMetrics)
+        if (displayMetrics.widthPixels <= 0 || displayMetrics.heightPixels <= 0) {
             stopSelf()
             return
         }
+
+        // OCR and HUD probing do not need native display resolution. Cap the capture
+        // surface at 1280px on its long edge to reduce pixel copies, bitmap churn and
+        // memory bandwidth on mid-range phones while preserving the original aspect ratio.
+        val scale = minOf(1f, 1280f / maxOf(displayMetrics.widthPixels, displayMetrics.heightPixels))
+        val captureWidth = (displayMetrics.widthPixels * scale).toInt().coerceAtLeast(1)
+        val captureHeight = (displayMetrics.heightPixels * scale).toInt().coerceAtLeast(1)
 
         ScreenFrameState.reset()
         ScreenFrameState.minimapPreferredRegion = getSharedPreferences("nova_settings", MODE_PRIVATE).getString("minimap_region", "自动") ?: "自动"
@@ -112,7 +119,7 @@ class ScreenCaptureService : Service() {
         workerHandler = Handler(worker!!.looper)
         frameAnalyzer = FrameAnalyzer()
         val reader = ImageReader.newInstance(
-            metrics.widthPixels, metrics.heightPixels,
+            captureWidth, captureHeight,
             android.graphics.PixelFormat.RGBA_8888, 2
         )
         imageReader = reader
@@ -135,9 +142,9 @@ class ScreenCaptureService : Service() {
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
-            metrics.widthPixels,
-            metrics.heightPixels,
-            metrics.densityDpi,
+            captureWidth,
+            captureHeight,
+            displayMetrics.densityDpi,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             reader.surface,
             null,
