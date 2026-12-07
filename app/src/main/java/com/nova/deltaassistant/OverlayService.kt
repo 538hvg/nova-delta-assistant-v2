@@ -80,10 +80,12 @@ class OverlayService : Service() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val title = TextView(this).apply {
-            text = "NOVA  •  导航助手"
-            textSize = 13f
+            text = "N"
+            textSize = 15f
+            gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            setPadding(dp(4), dp(8), dp(8), dp(8))
+            setBackgroundColor(Color.rgb(190, 35, 45))
+            setPadding(dp(8), dp(5), dp(8), dp(5))
         }
         header.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
         val fold = Button(this).apply {
@@ -193,8 +195,8 @@ class OverlayService : Service() {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.END
-            x = dp(16)
-            y = dp(160)
+            x = getSharedPreferences("nova_overlay", MODE_PRIVATE).getInt("x", dp(8))
+            y = getSharedPreferences("nova_overlay", MODE_PRIVATE).getInt("y", dp(120))
         }
         layoutParams = params
         windowManager?.addView(container, params)
@@ -282,7 +284,11 @@ class OverlayService : Service() {
                     root?.let { windowManager?.updateViewLayout(it, params) }
                     return true
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> return true
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    getSharedPreferences("nova_overlay", MODE_PRIVATE).edit()
+                        .putInt("x", params.x).putInt("y", params.y).apply()
+                    return true
+                }
             }
             return false
         }
