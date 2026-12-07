@@ -41,17 +41,19 @@ class FrameAnalyzer {
         var sourceBitmap: Bitmap? = null
         var analysisBitmap: Bitmap? = null
         try {
-            sourceBitmap = imageToBitmap(image)
-            analysisBitmap = if (sourceBitmap.width > MAX_ANALYSIS_WIDTH) {
-                val height = (sourceBitmap.height * (MAX_ANALYSIS_WIDTH.toFloat() / sourceBitmap.width))
+            val source = imageToBitmap(image)
+            sourceBitmap = source
+            val analysisFrame = if (source.width > MAX_ANALYSIS_WIDTH) {
+                val height = (source.height * (MAX_ANALYSIS_WIDTH.toFloat() / source.width))
                     .toInt().coerceAtLeast(1)
-                Bitmap.createScaledBitmap(sourceBitmap, MAX_ANALYSIS_WIDTH, height, false)
-                    .also { if (it !== sourceBitmap && !sourceBitmap.isRecycled) sourceBitmap.recycle() }
-            } else sourceBitmap
+                Bitmap.createScaledBitmap(source, MAX_ANALYSIS_WIDTH, height, false)
+                    .also { if (it !== source && !source.isRecycled) source.recycle() }
+            } else source
+            analysisBitmap = analysisFrame
 
             // Keep one reduced-size snapshot only; replace and recycle the previous one.
             val sampleCopy = runCatching {
-                analysisBitmap.copy(Bitmap.Config.ARGB_8888, false)
+                analysisFrame.copy(Bitmap.Config.ARGB_8888, false)
             }.getOrNull()
             synchronized(sampleLock) {
                 val previous = latestSample
@@ -60,16 +62,16 @@ class FrameAnalyzer {
             }
 
             val minimapCandidate = MinimapProbe.detect(
-                analysisBitmap,
+                analysisFrame,
                 ScreenFrameState.minimapPreferredRegion
             )
             ScreenFrameState.recordMinimapCandidate(minimapCandidate)
             val markerCandidate = minimapCandidate?.let {
-                PlayerMarkerProbe.detect(analysisBitmap, it)
+                PlayerMarkerProbe.detect(analysisFrame, it)
             }
             ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(markerCandidate))
 
-            val frameForOcr = analysisBitmap
+            val frameForOcr = analysisFrame
             recognizer.process(InputImage.fromBitmap(frameForOcr, 0))
                 .addOnSuccessListener { result ->
                     val text = result.textBlocks.joinToString("\n") { it.text }
@@ -82,9 +84,7 @@ class FrameAnalyzer {
                 }
                 .addOnCompleteListener {
                     if (frameForOcr !== sourceBitmap && !frameForOcr.isRecycled) frameForOcr.recycle()
-                    if (sourceBitmap !== frameForOcr && sourceBitmap != null && !sourceBitmap.isRecycled) {
-                        sourceBitmap.recycle()
-                    }
+                    if (source !== frameForOcr && !source.isRecycled) source.recycle()
                     processing.set(false)
                 }
         } catch (error: Throwable) {
