@@ -1,0 +1,37 @@
+package com.nova.deltaassistant
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MultiStopRoutePlannerTest {
+    private fun p(id: String) = MapPoint(id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED)
+    private fun e(a: String, b: String, c: Double) = MapConnection(a, b, c, Verification.VERIFIED)
+
+    @Test fun optimizesOrderAcrossMultipleTargets() {
+        val map = DeltaMap("m", "M", null, listOf(p("S"), p("A"), p("B"), p("C"), p("X")),
+            listOf(e("S", "A", 2.0), e("S", "B", 3.0), e("S", "C", 8.0),
+                e("A", "B", 2.0), e("A", "C", 7.0), e("B", "C", 2.0),
+                e("A", "X", 4.0), e("B", "X", 3.0), e("C", "X", 1.0)))
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A", "B", "C"), "X")
+        assertTrue(result.isComplete)
+        assertTrue(result.isOptimal)
+        assertEquals(listOf("A", "B", "C"), result.orderedStops.map { it.id })
+        assertEquals(listOf("S", "A", "B", "C", "X"), result.expandedPath.map { it.id })
+    }
+
+    @Test fun reportsTargetsWithoutVerifiedConnections() {
+        val map = DeltaMap("m", "M", null, listOf(p("S"), p("A"), p("B")),
+            listOf(e("S", "A", 1.0)))
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A", "B"))
+        assertTrue(result.unreachableTargets.any { it.id == "B" })
+        assertTrue(result.expandedPath.isEmpty())
+    }
+
+    @Test fun selectedStartIsNotRepeatedAsAStop() {
+        val map = DeltaMap("m", "M", null, listOf(p("S"), p("A")), listOf(e("S", "A", 1.0)))
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("S", "A"))
+        assertEquals(listOf("A"), result.orderedStops.map { it.id })
+        assertEquals(listOf("S", "A"), result.expandedPath.map { it.id })
+    }
+}
