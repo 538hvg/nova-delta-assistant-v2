@@ -19,15 +19,24 @@ class MarkerStabilityTracker(
         require(minimumConfidence in 1..100)
     }
 
+    private companion object {
+        const val MAX_HEADING_STEP_DEGREES = 60.0
+    }
+
     @Synchronized
     fun update(candidate: PlayerMarkerCandidate?): PlayerMarkerCandidate? {
-        if (candidate == null || candidate.confidence < minimumConfidence) {
-            // Never keep showing an old heading after the marker disappears.
+        if (!candidate.isValid() || candidate.confidence < minimumConfidence) {
+            // Never keep showing an old heading after the marker disappears or becomes malformed.
             samples.clear()
             return null
         }
         val previous = samples.lastOrNull()
-        if (previous != null && hypot(candidate.x - previous.x, candidate.y - previous.y) > 0.035) {
+        if (previous != null &&
+            (hypot(candidate.x - previous.x, candidate.y - previous.y) > 0.035 ||
+                angularDistance(candidate.headingDegrees, previous.headingDegrees) > MAX_HEADING_STEP_DEGREES)
+        ) {
+            // A sudden orientation jump is more likely a different bright HUD element
+            // or an unstable tip estimate than a trustworthy continuation of this track.
             samples.clear()
         }
         samples.addLast(candidate)
@@ -38,6 +47,17 @@ class MarkerStabilityTracker(
     @Synchronized
     fun reset() {
         samples.clear()
+    }
+
+    private fun PlayerMarkerCandidate.isValid(): Boolean =
+        x.isFinite() && y.isFinite() &&
+            x in 0.0..1.0 && y in 0.0..1.0 &&
+            headingDegrees.isFinite() && headingDegrees in 0.0..360.0 &&
+            confidence in 1..100 && area > 0
+
+    private fun angularDistance(first: Double, second: Double): Double {
+        val difference = kotlin.math.abs((first - second) % 360.0)
+        return minOf(difference, 360.0 - difference)
     }
 
     private fun snapshot(): PlayerMarkerCandidate? {
