@@ -26,6 +26,7 @@ class FrameAnalyzer {
     private val processing = AtomicBoolean(false)
     private val closed = AtomicBoolean(false)
     private val recognizerClosed = AtomicBoolean(false)
+    private val minimapTracker = MinimapStabilityTracker()
     private val markerTracker = MarkerStabilityTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
@@ -61,8 +62,9 @@ class FrameAnalyzer {
             val minimapCandidate = runCatching {
                 MinimapProbe.detect(frame, ScreenFrameState.minimapPreferredRegion)
             }.getOrNull()
-            ScreenFrameState.recordMinimapCandidate(minimapCandidate)
-            val rawMarkerCandidate = minimapCandidate?.let {
+            val stableMinimap = minimapTracker.update(minimapCandidate)
+            ScreenFrameState.recordMinimapCandidate(minimapCandidate, stableMinimap != null)
+            val rawMarkerCandidate = stableMinimap?.let {
                 runCatching { PlayerMarkerProbe.detect(frame, it) }.getOrNull()
             }
             ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(rawMarkerCandidate))
@@ -181,6 +183,7 @@ class FrameAnalyzer {
 
     fun close() {
         if (!closed.compareAndSet(false, true)) return
+        minimapTracker.reset()
         markerTracker.reset()
         synchronized(sampleLock) {
             latestSample?.let { if (!it.isRecycled) it.recycle() }
