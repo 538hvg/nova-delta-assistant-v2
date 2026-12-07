@@ -69,6 +69,19 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun az3HistoricalSeasonLootLeadsStayMarkedForReverification() {
+        val historical = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "az3" && it.itemName in setOf(
+                "陨石切片标本", "核级超导芯片", "反应堆主控晶核",
+                "耐压密封合金罐", "辐射校准仪", "老式核频记录仪"
+            )
+        }
+        assertEquals(7, historical.size)
+        assertTrue(historical.all { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
+        assertTrue(historical.all { it.coordinateStatus == GuideCoordinateStatus.TEXT_ONLY })
+    }
+
+    @Test
     fun longbowHasSeparateHighValueOutdoorChecks() {
         val checks = AllMapSpecialtyGuide.entries.filter {
             it.mapId == "layali_grove" && it.itemName == "露天高价值物资"
