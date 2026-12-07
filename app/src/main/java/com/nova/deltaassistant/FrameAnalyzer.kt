@@ -24,6 +24,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 class FrameAnalyzer {
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val processing = AtomicBoolean(false)
+    private val closed = AtomicBoolean(false)
+    private val recognizerClosed = AtomicBoolean(false)
     private val markerTracker = MarkerStabilityTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
@@ -32,6 +34,7 @@ class FrameAnalyzer {
         private set
 
     fun analyze(image: Image) {
+        if (closed.get()) return
         val now = SystemClock.elapsedRealtime()
         if (now - lastStartedAt < 3000L || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
@@ -64,6 +67,13 @@ class FrameAnalyzer {
             }
             ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(rawMarkerCandidate))
 
+            if (closed.get()) {
+                if (!frame.isRecycled) frame.recycle()
+                processing.set(false)
+                closeRecognizerIfIdle()
+                ownedBitmap = null
+                return
+            }
             val task = recognizer.process(InputImage.fromBitmap(frame, 0))
             task.addOnSuccessListener { result ->
                 val text = result.textBlocks.joinToString("\n") { it.text }
@@ -75,6 +85,7 @@ class FrameAnalyzer {
             }.addOnCompleteListener {
                 if (!frame.isRecycled) frame.recycle()
                 processing.set(false)
+                closeRecognizerIfIdle()
             }
             // Ownership moves to the asynchronous ML Kit completion callback.
             ownedBitmap = null
@@ -167,11 +178,22 @@ class FrameAnalyzer {
     }
 
     fun close() {
+        if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
         synchronized(sampleLock) {
             latestSample?.let { if (!it.isRecycled) it.recycle() }
             latestSample = null
         }
-        recognizer.close()
+        // ML Kit may still be reading the in-flight bitmap. Defer recognizer.close()
+        // until its completion callback has recycled that bitmap and released the worker.
+        closeRecognizerIfIdle()
+    }
+
+    private fun closeRecognizerIfIdle() {
+        if (closed.get() && !processing.get() &&
+            recognizerClosed.compareAndSet(false, true)
+        ) {
+            recognizer.close()
+        }
     }
 }
