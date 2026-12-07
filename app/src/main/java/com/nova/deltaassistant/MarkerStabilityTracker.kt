@@ -12,7 +12,6 @@ class MarkerStabilityTracker(
     private val minimumConfidence: Int = 40
 ) {
     private val samples = ArrayDeque<PlayerMarkerCandidate>()
-    private var misses = 0
 
     init {
         require(windowSize in 3..15)
@@ -24,11 +23,9 @@ class MarkerStabilityTracker(
     fun update(candidate: PlayerMarkerCandidate?): PlayerMarkerCandidate? {
         if (candidate == null || candidate.confidence < minimumConfidence) {
             // Never keep showing an old heading after the marker disappears.
-            misses++
             samples.clear()
             return null
         }
-        misses = 0
         val previous = samples.lastOrNull()
         if (previous != null && hypot(candidate.x - previous.x, candidate.y - previous.y) > 0.035) {
             samples.clear()
@@ -41,7 +38,6 @@ class MarkerStabilityTracker(
     @Synchronized
     fun reset() {
         samples.clear()
-        misses = 0
     }
 
     private fun snapshot(): PlayerMarkerCandidate? {
