@@ -41,6 +41,7 @@ class MapReferenceActivity : Activity() {
     )
     private var selectedMap: MapShortcut? = null
     private var sourceMode = 0
+    private var currentUrl = ""
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
     private lateinit var status: TextView
@@ -59,6 +60,15 @@ class MapReferenceActivity : Activity() {
         header.addView(Button(this).apply {
             text = "返回"
             setOnClickListener { finish() }
+        })
+        header.addView(Button(this).apply {
+            text = "浏览器打开"
+            textSize = 11f
+            setOnClickListener {
+                if (currentUrl.startsWith("https://")) {
+                    startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(currentUrl)))
+                }
+            }
         })
         status = TextView(this).apply {
             text = "正在加载社区互动地图…"
@@ -138,6 +148,7 @@ class MapReferenceActivity : Activity() {
             }
 
             override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
+                currentUrl = url
                 status.text = "正在加载地图资料…"
                 progress.visibility = View.VISIBLE
             }
@@ -156,7 +167,7 @@ class MapReferenceActivity : Activity() {
             override fun onPageFinished(view: WebView, url: String) {
                 status.text = when {
                     url.contains("3839.com") ->
-                        "露天刷红/采集路线 · 可筛特产大红、卡房与楼层，并查看资源采集路线；部分功能需好游快爆登录"
+                        "露天刷红/高价值资源图 · 可查特产、卡房与楼层；采集路线主要覆盖突破素材/门卡，部分功能受好游快爆/微信登录限制"
                     url.contains("yunmaku.com") ->
                         "六图分层点位总图 · 可切换地图、难度、楼层和点位类别；特产物资刷新仍以当局为准"
                     url.contains("dfloadout.gg") ->
@@ -188,7 +199,10 @@ class MapReferenceActivity : Activity() {
         val requestedMap = intent.getStringExtra(EXTRA_MAP_ID)
         selectedMap = mapShortcuts.firstOrNull { it.id == requestedMap }
         if (selectedMap != null) openCurrentMap()
-        else webView.loadUrl("https://dfloadout.gg/zh/ban-do")
+        else {
+            currentUrl = "https://dfloadout.gg/zh/ban-do"
+            webView.loadUrl(currentUrl)
+        }
     }
 
     private fun openMap(map: MapShortcut) {
@@ -212,6 +226,7 @@ class MapReferenceActivity : Activity() {
             3 -> "https://www.yunmaku.com/map"
             else -> map.specialtyMapUrl
         }
+        currentUrl = url
         webView.loadUrl(url)
     }
 
