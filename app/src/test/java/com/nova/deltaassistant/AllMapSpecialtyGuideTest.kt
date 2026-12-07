@@ -69,6 +69,18 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun s12OpenAirSpecialtyItemsHaveExpectedCandidateCounts() {
+        val entries = AllMapSpecialtyGuide.entries
+        assertEquals(4, entries.count { it.mapId == "zero_dam" && it.itemName == "等离子切割机" })
+        assertEquals(3, entries.count { it.mapId == "az3" && it.itemName == "等离子切割机" })
+        assertEquals(4, entries.count { it.mapId == "zero_dam" && it.itemName == "中子探测器" })
+        assertEquals(3, entries.count { it.mapId == "az3" && it.itemName == "中子探测器" })
+        assertEquals(7, entries.count { it.itemName == "中子探测器" })
+        assertTrue(entries.filter { it.itemName == "中子探测器" || it.itemName == "等离子切割机" }
+            .all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
+    }
+
+    @Test
     fun az3HistoricalSeasonLootLeadsStayMarkedForReverification() {
         val historical = AllMapSpecialtyGuide.entries.filter {
             it.mapId == "az3" && it.itemName in setOf(
