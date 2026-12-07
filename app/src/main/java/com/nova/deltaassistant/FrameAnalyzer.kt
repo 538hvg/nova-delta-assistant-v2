@@ -94,6 +94,7 @@ class FrameAnalyzer {
                         .trim()
                     val detectedMap = MapNameMatcher.detect(text)
                     val previousMap = ScreenFrameState.recognizedMapName
+                        ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
                     if (detectedMap != null && previousMap != null && detectedMap != previousMap) {
                         // Never carry a learned HUD orientation offset across map changes.
                         headingCalibrationTracker.reset()
