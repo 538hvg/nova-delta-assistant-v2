@@ -37,7 +37,7 @@ class MarkerStabilityTrackerTest {
         assertNull(tracker.update(PlayerMarkerCandidate(0.701, 0.7, 90.0, 90, 24)))
         val result = tracker.update(PlayerMarkerCandidate(0.7, 0.701, 90.0, 90, 24))
         assertNotNull(result)
-        assertEquals(0.7007, result!!.x, 0.001)
+        assertEquals(0.7003, result!!.x, 0.0001)
         assertEquals(90.0, result.headingDegrees, 0.0001)
     }
 
