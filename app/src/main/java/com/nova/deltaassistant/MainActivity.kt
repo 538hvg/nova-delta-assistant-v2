@@ -195,7 +195,14 @@ class MainActivity : Activity() {
                     return@setItems
                 }
                 val labels = entries.map {
-                    "${it.itemName}｜${it.area}｜${it.floor}" +
+                    val positionLabel = when (it.positionType) {
+                        GuidePositionType.FIXED_SPOT -> "固定检查"
+                        GuidePositionType.FIXED_PROBABILITY_SPOT -> "固定位置·概率刷新"
+                        GuidePositionType.CONTAINER_ROUTE -> "容器路线"
+                        GuidePositionType.PROBABILITY_AREA -> "概率区域"
+                        GuidePositionType.AREA_HINT -> "区域线索"
+                    }
+                    "${it.itemName}｜${it.area}｜${it.floor}（${positionLabel}）" +
                         if (it.requiresAccess) "（门禁/钥匙）" else ""
                 }.toTypedArray()
                 val checked = BooleanArray(entries.size)
