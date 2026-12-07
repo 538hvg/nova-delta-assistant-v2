@@ -19,7 +19,16 @@ object BoundedJsonReader {
         while (true) {
             val count = input.read(buffer)
             if (count < 0) break
-            if (count == 0) continue
+            if (count == 0) {
+                // InputStream implementations may legally make no progress on a bulk read.
+                // Fall back to a single-byte read so a broken stream cannot spin forever.
+                val single = input.read()
+                if (single < 0) break
+                require(total < maxBytes) { "地图 JSON 文件过大（最大 5 MiB）" }
+                output.write(single)
+                total++
+                continue
+            }
             require(count <= maxBytes - total) { "地图 JSON 文件过大（最大 5 MiB）" }
             output.write(buffer, 0, count)
             total += count
