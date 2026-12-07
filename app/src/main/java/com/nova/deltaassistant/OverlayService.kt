@@ -26,11 +26,12 @@ class OverlayService : Service() {
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
     private var selectedMapName = "尚未选择地图"
+    private var lastRenderedStatus = ""
     private val uiHandler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
             refreshStatus()
-            uiHandler.postDelayed(this, 2000L)
+            uiHandler.postDelayed(this, 1200L)
         }
     }
 
@@ -50,23 +51,29 @@ class OverlayService : Service() {
 
     private fun refreshStatus() {
         val map = ScreenFrameState.recognizedMapName
-        val activeMap = map ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" } ?: selectedMapName
-        val targetPrefs = getSharedPreferences("nova_targets", MODE_PRIVATE)
-        val targetRows = targetPrefs.getString("target_list", "").orEmpty()
-            .lineSequence().filter { it.isNotBlank() }.toList()
-        val targetIndex = targetPrefs.getInt("target_index", 0).coerceIn(0, targetRows.size)
-        val targetStatus = when {
-            targetRows.isEmpty() -> "未设置"
-            targetIndex >= targetRows.size -> "全部完成（${targetRows.size} 项）"
-            else -> OverlayTargetFormatter.format(
-                targetRows[targetIndex], targetIndex + 1, targetRows.size
-            )
+            ?: ScreenFrameState.selectedMapName.takeIf { it != "尚未选择地图" }
+            ?: selectedMapName
+        val capture = if (ScreenFrameState.captureActive) {
+            if (ScreenFrameState.frameCount > 0) "采集正常 · ${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight}"
+            else "采集中，等待首帧"
+        } else "屏幕采集未启动"
+        val ocr = ScreenFrameState.lastOcrText.replace(Regex("\\s+"), " ").take(52).ifBlank { "尚未识别到文字" }
+        val marker = ScreenFrameState.playerMarkerSummary
+            .takeIf { it.contains("候选") && !it.contains("未发现") }
+            ?: "玩家方向未确认"
+        val route = if (ScreenFrameState.recognizedMapName != null) "地图已识别；精确点位/路网尚未导入"
+            else "等待确认地图；当前无可用自动路线"
+        val status = "NOVA · $map\\n" +
+            "$capture · ${ScreenFrameState.analysisStatus}\\n" +
+            "场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}%）\\n" +
+            "小地图：${ScreenFrameState.minimapCandidateSummary.take(34)}\\n" +
+            "方向：$marker\\n" +
+            "画面：$ocr\\n" +
+            "导航：$route"
+        if (status != lastRenderedStatus) {
+            mapStatus?.text = status
+            lastRenderedStatus = status
         }
-        val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
-        val frame = if (ScreenFrameState.frameCount > 0) {
-            "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
-        } else "等待屏幕授权"
-        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
     }
 
     private fun buildPanel() {
@@ -103,17 +110,19 @@ class OverlayService : Service() {
         header.setOnTouchListener(DragTouchListener())
         container.addView(header)
 
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(4), dp(8), dp(4), dp(4))
-        }
         mapStatus = TextView(this).apply {
-            text = "地图：$selectedMapName\n出生点：等待识别\n路线：等待目标选择"
+            text = "NOVA · $selectedMapName\n等待屏幕采集与画面识别"
             textSize = 11f
             setTextColor(Color.WHITE)
             maxWidth = dp(300)
+            maxLines = 7
+            setPadding(dp(8), dp(6), dp(8), dp(8))
         }
-        content.addView(mapStatus)
+        container.addView(mapStatus)
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(4), dp(4), dp(4), dp(4))
+        }
         content.addView(Button(this).apply {
             text = "保存当前识别样本"
             textSize = 10f
@@ -181,6 +190,9 @@ class OverlayService : Service() {
             setPadding(0, dp(6), 0, 0)
         })
         body = content
+        collapsed = true
+        content.visibility = View.GONE
+        fold.text = "展开"
         container.addView(content)
         root = container
 
