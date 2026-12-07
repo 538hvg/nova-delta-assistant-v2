@@ -30,6 +30,20 @@ class AllMapSpecialtyGuideTest {
     }
 
     @Test
+    fun s12SpecialtyRedItemsHaveMapSpecificCheckLists() {
+        val damPlasma = AllMapSpecialtyGuide.entries.filter {
+            it.mapId == "zero_dam" && it.itemName == "等离子切割机"
+        }
+        val neutron = AllMapSpecialtyGuide.entries.filter { it.itemName == "中子探测器" }
+        assertEquals(4, damPlasma.size)
+        assertEquals(7, neutron.size)
+        assertTrue((damPlasma + neutron).all {
+            it.positionType == GuidePositionType.PROBABILITY_AREA &&
+                it.coordinateStatus == GuideCoordinateStatus.TEXT_ONLY
+        })
+    }
+
+    @Test
     fun longbowHasSeparateHighValueOutdoorChecks() {
         val checks = AllMapSpecialtyGuide.entries.filter {
             it.mapId == "layali_grove" && it.itemName == "露天高价值物资"
