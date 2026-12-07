@@ -448,6 +448,7 @@ class MainActivity : Activity() {
             Toast.makeText(this, "系统尚未授予悬浮窗权限", Toast.LENGTH_LONG).show()
             return
         }
+        pendingOverlayStart = false
         val intent = Intent(this, OverlayService::class.java).apply {
             putExtra(OverlayService.EXTRA_MAP_NAME, selectedMap?.name ?: "尚未选择地图")
         }
