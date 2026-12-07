@@ -101,4 +101,28 @@ class MultiStopRoutePlannerTest {
     }
 
 
+    @Test fun largeTargetSetTriesAlternativeFirstStopsBeforeGivingUp() {
+        val targetTail = (2..12).map { "T$it" }
+        val points = listOf(p("S"), p("A"), p("B")) + targetTail.map(::p) + p("X")
+        val edges = mutableListOf(
+            MapConnection("S", "A", 1.0, Verification.VERIFIED, bidirectional = false),
+            MapConnection("S", "B", 2.0, Verification.VERIFIED, bidirectional = false),
+            MapConnection("B", "A", 1.0, Verification.VERIFIED, bidirectional = false)
+        )
+        val chain = listOf("A") + targetTail + "X"
+        chain.zipWithNext().forEach { (from, to) ->
+            edges += MapConnection(from, to, 1.0, Verification.VERIFIED, bidirectional = false)
+        }
+        val map = DeltaMap("m", "M", null, points, edges)
+
+        val result = MultiStopRoutePlanner().plan(
+            map, "S", listOf("A", "B") + targetTail, "X"
+        )
+
+        assertTrue(result.isComplete)
+        assertTrue(!result.isOptimal)
+        assertEquals("B", result.orderedStops.first().id)
+        assertEquals("X", result.expandedPath.last().id)
+    }
+
 }
