@@ -21,7 +21,7 @@ data class MinimapCandidate(
 object MinimapProbe {
     private data class Region(val name: String, val left: Double, val top: Double)
 
-    fun detect(bitmap: Bitmap): MinimapCandidate? {
+    fun detect(bitmap: Bitmap, preferredRegion: String = "自动"): MinimapCandidate? {
         if (bitmap.width < 240 || bitmap.height < 240) return null
         val size = 0.34
         val starts = listOf(0.0, 0.33, 1.0 - size)
@@ -33,7 +33,8 @@ object MinimapProbe {
                 add(Region(label, starts[column], starts[row]))
             }
         }
-        return regions.mapNotNull { region ->
+        val candidates = if (preferredRegion == "自动") regions else regions.filter { it.name == preferredRegion }
+        return candidates.mapNotNull { region ->
             val left = (region.left * bitmap.width).toInt()
             val top = (region.top * bitmap.height).toInt()
             val width = (size * bitmap.width).toInt()
