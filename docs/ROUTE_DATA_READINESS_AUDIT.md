@@ -15,11 +15,11 @@ The specialty guide contains 198 actual `MapSpecialtyEntry` records across the s
 |---|---:|
 | 零号大坝 | 21 |
 | 长弓溪谷 | 48 |
-| 巴克什 | 25 |
+| 巴克什 | 32 |
 | 航天基地 | 32 |
 | 潮汐监狱 | 41 (33 specialty/keycard + 8 non-exclusive loot checks) |
 | AZ3 / 超临界 | 38 (31 current guide + 7 S10 historical leads pending recheck) |
-| **Total** | **205** |
+| **Total** | **212** |
 
 The built-in `assets/maps/catalog.json` currently has six map records, and every map has empty `points` and `connections` arrays. Therefore the built-in route graph currently contains:
 
@@ -27,7 +27,7 @@ The built-in `assets/maps/catalog.json` currently has six map records, and every
 - 0 verified road/door connections
 - 0 routes that can be honestly presented as turn-by-turn routes
 
-The Longbow Valley guide now lists 15 Ayul coffee-machine candidate positions inside Diamond Queen Hotel and 8 currently documented fish-moon scepter candidate positions; unconfirmed test-server-only scepter positions are excluded. AZ3 also exposes seven S10-era high-value item leads, all explicitly marked NEEDS_VERIFICATION rather than presented as current-season confirmed drops. The S12 open-air guide contains four zero-dam plasma-cutter checks, three AZ3 plasma-cutter checks, and seven neutron-detector checks (four on zero-dam, three on AZ3); all are fixed candidate locations with probability-based refresh, not guaranteed spawns. The Aerospace Base guide now cross-references 12 rocket-fuel candidate check locations and 7 satellite-antenna candidate check locations across multiple public guides. They are labelled as fixed-position probability checks (not guaranteed per-match spawns); the second-floor Jail-2 password room is marked access-gated. The selection list displays each entry's check type before users add it to a checklist. The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
+The Brakkesh guide now includes seven Babel Tower checks for the shared three-collectible pool (万金泪冠 / 纵横 / 天圆地方); one of the three may spawn at a candidate location, or none may spawn. The Longbow Valley guide lists 15 Ayul coffee-machine candidate positions inside Diamond Queen Hotel and 8 currently documented fish-moon scepter candidate positions; unconfirmed test-server-only scepter positions are excluded. AZ3 also exposes seven S10-era high-value item leads, all explicitly marked NEEDS_VERIFICATION rather than presented as current-season confirmed drops. The S12 open-air guide contains four zero-dam plasma-cutter checks, three AZ3 plasma-cutter checks, and seven neutron-detector checks (four on zero-dam, three on AZ3); all are fixed candidate locations with probability-based refresh, not guaranteed spawns. The Aerospace Base guide now cross-references 12 rocket-fuel candidate check locations and 7 satellite-antenna candidate check locations across multiple public guides. They are labelled as fixed-position probability checks (not guaranteed per-match spawns); the second-floor Jail-2 password room is marked access-gated. The selection list displays each entry's check type before users add it to a checklist. The guide also includes eight single-source buoyancy-compensator probability checks on Tide Prison. This item is explicitly marked non-exclusive (it can drop on other maps); these are supplementary loot checks, not Tide Prison specialty loot. The guide's coordinate audit also found 0 entries marked `MAP_CALIBRATED` at this snapshot.
 
 ## What can be used now
 
