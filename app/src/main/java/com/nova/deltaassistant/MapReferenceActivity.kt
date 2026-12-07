@@ -184,7 +184,7 @@ class MapReferenceActivity : Activity() {
         root.addView(webView, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
 
-        sourceMode = intent.getIntExtra(EXTRA_SOURCE_MODE, 0).coerceIn(0, 2)
+        sourceMode = intent.getIntExtra(EXTRA_SOURCE_MODE, 0).coerceIn(0, 4)
         val requestedMap = intent.getStringExtra(EXTRA_MAP_ID)
         selectedMap = mapShortcuts.firstOrNull { it.id == requestedMap }
         if (selectedMap != null) openCurrentMap()
