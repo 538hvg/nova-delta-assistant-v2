@@ -69,7 +69,7 @@ The game's official rules prohibit unauthorized software/plugins and software or
 
 ## Mobile performance guardrails
 
-- Screen analysis uses a bounded virtual-display surface: the longer edge is capped at 1280 px, with aspect ratio preserved and no upscaling on smaller displays. This reduces the pixel count entering ImageReader, bitmap conversion, HUD probing, and OCR on high-resolution phones.
+- Screen analysis uses a bounded virtual-display surface: the longer edge is capped at 1600 px, with aspect ratio preserved and no upscaling on smaller displays. This reduces the pixel count entering ImageReader, bitmap conversion, HUD probing, and OCR on high-resolution phones.
 - The sizing policy is isolated in `CaptureSizing` and covered by portrait, landscape, no-upscale, and invalid-dimension unit tests.
 - The analyzer retains its current analyzed bitmap as the optional sample instead of allocating a second full-size copy on every OCR cycle; it releases the prior sample when the next frame is accepted. The bitmap conversion also skips a crop copy when the ImageReader row stride has no horizontal padding.\n- The floating panel polls status every 2 seconds instead of every second and only assigns new TextView content when the rendered status actually changes, avoiding unnecessary text layout and redraw work.
 - Frame analysis remains throttled and single-flight; OCR runs asynchronously through ML Kit and frames are closed after processing.
