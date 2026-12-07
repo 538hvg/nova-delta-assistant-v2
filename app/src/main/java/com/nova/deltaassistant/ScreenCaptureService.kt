@@ -148,7 +148,7 @@ class ScreenCaptureService : Service() {
             reader.surface,
             null,
             workerHandler
-        )
+        ) ?: throw IllegalStateException("系统未能创建屏幕镜像")
     }
 
     private fun createNotificationChannel() {
