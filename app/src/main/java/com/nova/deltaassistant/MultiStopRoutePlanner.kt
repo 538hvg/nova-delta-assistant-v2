@@ -184,10 +184,9 @@ class MultiStopRoutePlanner(
             }
             if (expanded.isEmpty()) return null
             beam = expanded.sortedBy { candidate ->
-                val finishCost = if (hasFinish && candidate.remaining.isEmpty()) {
-                    costs[candidate.current + 1][costs.lastIndex]
-                } else 0.0
-                candidate.cost + finishCost
+                candidate.cost + remainingLowerBound(
+                    costs, candidate.current, candidate.remaining, hasFinish
+                )
             }.take(beamWidth)
         }
 
@@ -198,6 +197,55 @@ class MultiStopRoutePlanner(
             .minByOrNull { state ->
                 state.cost + if (hasFinish) costs[state.current + 1][costs.lastIndex] else 0.0
             }?.order
+    }
+
+    /**
+     * Admissible lower bound for the unfinished part of a route. The MST uses
+     * the cheaper direction for each pair, so it can only underestimate a
+     * directed route and helps the beam retain detours that connect all stops.
+     */
+    private fun remainingLowerBound(
+        costs: Array<DoubleArray>,
+        current: Int,
+        remaining: Set<Int>,
+        hasFinish: Boolean
+    ): Double {
+        val required = remaining.map { it + 1 }.toMutableList()
+        if (hasFinish) required += costs.lastIndex
+        if (required.isEmpty()) return 0.0
+
+        val currentNode = current + 1
+        val firstLeg = required.minOfOrNull { node ->
+            minOf(costs[currentNode][node], costs[node][currentNode])
+        } ?: 0.0
+        if (!firstLeg.isFinite()) return Double.POSITIVE_INFINITY
+        if (required.size == 1) {
+            return if (hasFinish && remaining.isEmpty()) {
+                costs[currentNode][required[0]]
+            } else firstLeg
+        }
+
+        val inTree = BooleanArray(required.size)
+        val best = DoubleArray(required.size) { Double.POSITIVE_INFINITY }
+        best[0] = 0.0
+        var treeCost = 0.0
+        repeat(required.size) {
+            var chosen = -1
+            for (i in required.indices) {
+                if (!inTree[i] && (chosen < 0 || best[i] < best[chosen])) chosen = i
+            }
+            if (chosen < 0 || !best[chosen].isFinite()) return Double.POSITIVE_INFINITY
+            inTree[chosen] = true
+            treeCost += best[chosen]
+            for (i in required.indices) {
+                if (inTree[i]) continue
+                val a = required[chosen]
+                val b = required[i]
+                val edge = minOf(costs[a][b], costs[b][a])
+                if (edge < best[i]) best[i] = edge
+            }
+        }
+        return firstLeg + treeCost
     }
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
