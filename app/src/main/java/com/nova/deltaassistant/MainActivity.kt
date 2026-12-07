@@ -314,6 +314,11 @@ class MainActivity : Activity() {
                                         .setPositiveButton("知道了", null)
                                         .show()
                                 } else {
+                                    NavigationPlanStore.save(
+                                        this@MainActivity,
+                                        map.name,
+                                        result.orderedStops + listOfNotNull(finish)
+                                    )
                                     val stops = result.orderedStops.mapIndexed { index, point ->
                                         "${index + 1}. ${point.name}（${pointTypeLabel(point.type)}）"
                                     }
