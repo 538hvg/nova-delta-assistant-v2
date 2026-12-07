@@ -38,7 +38,7 @@ class ScreenCaptureService : Service() {
         val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, 0) ?: 0
         @Suppress("DEPRECATION")
         val resultData = intent?.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
-        if (resultCode != RESULT_OK || resultData == null) {
+        if (resultCode != android.app.Activity.RESULT_OK || resultData == null) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -88,7 +88,7 @@ class ScreenCaptureService : Service() {
 
         projection?.registerCallback(object : MediaProjection.Callback() {
             override fun onStop() {
-                releaseCapture()
+                releaseCapture(stopProjection = false)
                 stopSelf()
             }
         }, workerHandler)
@@ -116,14 +116,15 @@ class ScreenCaptureService : Service() {
         }
     }
 
-    private fun releaseCapture() {
+    private fun releaseCapture(stopProjection: Boolean = true) {
         virtualDisplay?.release()
         virtualDisplay = null
         imageReader?.setOnImageAvailableListener(null, null)
         imageReader?.close()
         imageReader = null
-        projection?.stop()
+        val activeProjection = projection
         projection = null
+        if (stopProjection) activeProjection?.stop()
         worker?.quitSafely()
         worker = null
         workerHandler = null
