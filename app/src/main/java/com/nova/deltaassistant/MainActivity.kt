@@ -193,6 +193,7 @@ class MainActivity : Activity() {
                             val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙" else ""
                             val kind = when (entry.positionType) {
                                 GuidePositionType.FIXED_SPOT -> "固定检查线索"
+                                GuidePositionType.FIXED_PROBABILITY_SPOT -> "固定位置（概率刷新）"
                                 GuidePositionType.CONTAINER_ROUTE -> "容器路线"
                                 GuidePositionType.PROBABILITY_AREA -> "概率区域"
                                 GuidePositionType.AREA_HINT -> "区域线索"

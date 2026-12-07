@@ -38,7 +38,7 @@ class AllMapSpecialtyGuideTest {
         assertEquals(4, damPlasma.size)
         assertEquals(7, neutron.size)
         assertTrue((damPlasma + neutron).all {
-            it.positionType == GuidePositionType.PROBABILITY_AREA &&
+            it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT &&
                 it.coordinateStatus == GuideCoordinateStatus.TEXT_ONLY
         })
     }
