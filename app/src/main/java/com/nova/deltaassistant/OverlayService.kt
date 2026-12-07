@@ -26,11 +26,12 @@ class OverlayService : Service() {
     private var layoutParams: WindowManager.LayoutParams? = null
     private var collapsed = false
     private var selectedMapName = "尚未选择地图"
+    private var lastRenderedStatus: String? = null
     private val uiHandler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
             refreshStatus()
-            uiHandler.postDelayed(this, 1000L)
+            uiHandler.postDelayed(this, 2000L)
         }
     }
 
@@ -66,7 +67,11 @@ class OverlayService : Service() {
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        val statusText = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        if (statusText != lastRenderedStatus) {
+            lastRenderedStatus = statusText
+            mapStatus?.text = statusText
+        }
     }
 
     private fun buildPanel() {
