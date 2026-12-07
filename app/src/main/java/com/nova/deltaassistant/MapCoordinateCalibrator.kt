@@ -67,6 +67,15 @@ object MapCoordinateCalibrator {
             }
         }
 
+        // Reject numerically fragile anchor layouts (for example, landmarks
+        // almost on one line). A mathematically solvable affine fit is not
+        // necessarily stable enough to drive an on-screen navigation arrow.
+        val gramDeterminant =
+            normal[0][0] * (normal[1][1] * normal[2][2] - normal[1][2] * normal[2][1]) -
+            normal[0][1] * (normal[1][0] * normal[2][2] - normal[1][2] * normal[2][0]) +
+            normal[0][2] * (normal[1][0] * normal[2][1] - normal[1][1] * normal[2][0])
+        if (!gramDeterminant.isFinite() || gramDeterminant < 1e-8) return null
+
         val xCoefficients = solve(normal, rhsX) ?: return null
         val yCoefficients = solve(normal, rhsY) ?: return null
         val determinant = xCoefficients[1] * yCoefficients[2] -
