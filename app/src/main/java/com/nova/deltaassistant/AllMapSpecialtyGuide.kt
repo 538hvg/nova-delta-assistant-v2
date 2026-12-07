@@ -631,6 +631,40 @@ object AllMapSpecialtyGuide {
         MapSpecialtyEntry("tide_prison", "潮汐监狱", "房卡点", "西北图书馆手提箱旁桌面",
             "进入监狱西北侧图书馆，检查放有手提箱的桌面。", GuideEvidence.SINGLE_SOURCE,
             "https://ol.3dmgame.com/gl/314885.html")
+
+        // 浮力补偿设备不是潮汐监狱专属大红，但有 8 个公开露天概率检查位；单独标注避免混淆特产归属。
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "直升机撤离平台收纳盒旁",
+            "检查平台收纳盒旁地面。该物资并非潮汐监狱专属，属于露天概率检查位，不保证本局刷新。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "丢包撤离点岸边",
+            "从高处观察丢包撤离点附近岸边地面；属于概率检查位。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "行政区一楼西侧房间桌面",
+            "进入行政区一楼西侧房间，检查桌面；属于概率检查位。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT, floor = "1F"),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "电梯井底层西侧平台箱子",
+            "下到电梯井底层，向西到平台，检查右侧箱子上方；注意水下路径风险。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT, floor = "地下"),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "潮汐控制室铁皮柜旁",
+            "检查潮汐控制室角落铁皮柜旁地面；属于概率检查位。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "水动力渠撤离点滑索旁箱子",
+            "检查水动力渠撤离点附近滑索旁的箱子上方；撤离区域需注意交火风险。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "水动力渠撤离点下方天桥箱子",
+            "检查上一个点位正下方天桥下方箱子；可在转场/撤离时顺路查看。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT),
+        MapSpecialtyEntry("tide_prison", "潮汐监狱", "浮力补偿设备（非地图专属）", "卸货区南侧门口收纳盒旁",
+            "检查卸货区南侧门口收纳盒旁箱子上方；属于概率检查位。",
+            GuideEvidence.SINGLE_SOURCE, "https://news.17173.com/content/07162025/103603983.shtml",
+            positionType = GuidePositionType.FIXED_PROBABILITY_SPOT)
     )
 
     fun entriesForMap(mapName: String): List<MapSpecialtyEntry> =
