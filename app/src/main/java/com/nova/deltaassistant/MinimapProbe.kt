@@ -106,7 +106,7 @@ class MinimapStabilityTracker(
 
     @Synchronized
     fun update(candidate: MinimapCandidate?): MinimapCandidate? {
-        if (candidate == null || candidate.confidence < minimumConfidence) {
+        if (candidate == null || !candidate.isValid() || candidate.confidence < minimumConfidence) {
             samples.clear()
             return null
         }
@@ -133,6 +133,13 @@ class MinimapStabilityTracker(
             confidence = samples.sumOf { it.confidence } / samples.size
         )
     }
+
+    private fun MinimapCandidate.isValid(): Boolean =
+        corner.isNotBlank() &&
+            left.isFinite() && top.isFinite() && right.isFinite() && bottom.isFinite() &&
+            left >= 0.0 && top >= 0.0 && right <= 1.0 && bottom <= 1.0 &&
+            left < right && top < bottom &&
+            confidence in 1..100
 
     @Synchronized
     fun reset() {
