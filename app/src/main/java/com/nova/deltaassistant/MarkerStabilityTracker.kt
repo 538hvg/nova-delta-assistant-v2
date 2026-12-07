@@ -39,9 +39,14 @@ class MarkerStabilityTracker(private val windowSize: Int = 5) {
 
     private fun snapshot(): PlayerMarkerCandidate? {
         if (samples.isEmpty()) return null
+        // A single bright shape is too easy to confuse with map decoration.
+        // Require several temporally consistent observations before exposing a stable candidate.
+        if (samples.size < 3) return null
         val count = samples.size.toDouble()
         val sinSum = samples.sumOf { sin(Math.toRadians(it.headingDegrees)) }
         val cosSum = samples.sumOf { cos(Math.toRadians(it.headingDegrees)) }
+        val directionalConsistency = hypot(sinSum, cosSum) / count
+        if (directionalConsistency < 0.75) return null
         val rawHeading = (Math.toDegrees(atan2(sinSum, cosSum)) + 360.0) % 360.0
         val heading = if (rawHeading > 359.999) 0.0 else rawHeading
         return PlayerMarkerCandidate(
