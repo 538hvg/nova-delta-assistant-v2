@@ -62,7 +62,7 @@ object PlayerMarkerProbe {
         if (count == 0) return null
         val tipX = sumX / count
         val tipY = sumY / count
-        return if (hypot(tipX, tipY) < 0.5) null else tipX to tipY
+        return if (sqrt(tipX * tipX + tipY * tipY) < 0.5) null else tipX to tipY
     }
 
     fun detect(bitmap: Bitmap, crop: MinimapCandidate): PlayerMarkerCandidate? {
