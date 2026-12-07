@@ -88,7 +88,7 @@ class OverlayService : Service() {
             "等待确认地图；当前无可用自动路线"
         }
         val navStatus = ScreenFrameState.navigationBearingDegrees?.let { "箭头：${it.toInt()}°（校准置信度 ${ScreenFrameState.navigationConfidence}%）" }
-            ?: "箭头：等待玩家位置与朝向校准"
+            ?: "箭头：暂不显示（安全门：${ScreenFrameState.navigationReadinessSummary}）"
         val status = "NOVA · $map\n" +
             "$capture · ${ScreenFrameState.analysisStatus}\n" +
             "场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}%）\n" +
