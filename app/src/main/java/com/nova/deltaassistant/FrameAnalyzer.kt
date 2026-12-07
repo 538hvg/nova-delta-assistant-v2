@@ -37,7 +37,7 @@ class FrameAnalyzer {
             Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
         } else bitmap
 
-        val minimapCandidate = MinimapProbe.detect(scaled)
+        val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
         ScreenFrameState.recordMinimapCandidate(minimapCandidate)
         val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
         val markerCandidate = markerTracker.update(rawMarkerCandidate)
