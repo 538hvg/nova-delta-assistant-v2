@@ -28,6 +28,6 @@ class MapNameMatcherTest {
 
     @Test
     fun rejectsConflictingMapNamesInFullScreenOcr() {
-        assertNull(MapNameMatcher.detect("零号大坝\\n航天基地"))
+        assertNull(MapNameMatcher.detect("零号大坝\n航天基地"))
     }
 }
