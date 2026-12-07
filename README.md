@@ -49,3 +49,10 @@ Requires JDK 17, Android SDK Platform 35, and Gradle 8.9.
 Run: `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon`
 
 A successful GitHub Actions run publishes the debug APK as the `NOVA-Delta-Assistant-debug` artifact.
+
+## V2.8.0：小地图候选区域探测
+
+- 屏幕帧在本机分析四角区域的圆形边缘与纹理差异，给出小地图 HUD 候选区域及视觉评分。
+- 结果只代表候选裁剪区域，不代表玩家坐标、朝向或出生点；没有可靠候选时明确显示未发现。
+- 当前尚未完成玩家箭头识别、地图配准和坐标定位。后续必须用真实游戏截图样本校准，不能把候选区域当作导航位置。
+- 图像仅在用户授权的 MediaProjection 会话中处理，不上传。
