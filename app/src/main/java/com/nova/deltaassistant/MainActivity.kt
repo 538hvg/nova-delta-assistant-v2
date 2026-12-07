@@ -167,41 +167,35 @@ class MainActivity : Activity() {
                     return@setItems
                 }
                 val labels = entries.map { "${it.itemName}｜${it.area}" }.toTypedArray()
+                val checked = BooleanArray(entries.size)
                 AlertDialog.Builder(this)
-                    .setTitle("$mapName · 特产大红")
-                    .setItems(labels) { _, entryIndex ->
-                        val entry = entries[entryIndex]
-                        val evidenceLabel = when (entry.evidence) {
-                            GuideEvidence.MULTI_SOURCE -> "资料等级：多来源交叉参考"
-                            GuideEvidence.SINGLE_SOURCE -> "资料等级：单来源攻略线索"
-                            GuideEvidence.CONTAINER_ROUTE -> "资料等级：容器获取路线，不是露天固定点"
-                            GuideEvidence.NEEDS_VERIFICATION -> "资料等级：待核对，暂不作为固定导航点"
-                        }
-                        val positionTypeLabel = when (entry.positionType) {
-                            GuidePositionType.FIXED_SPOT -> "固定检查位置线索"
-                            GuidePositionType.CONTAINER_ROUTE -> "容器搜寻路线，不是露天固定点"
-                            GuidePositionType.PROBABILITY_AREA -> "概率区域，不保证出现"
-                            GuidePositionType.AREA_HINT -> "区域级线索，不能当作精准点位"
-                        }
-                        val coordinateStatusLabel = when (entry.coordinateStatus) {
-                            GuideCoordinateStatus.TEXT_ONLY -> "文字资料，尚未完成地图坐标标定"
-                            GuideCoordinateStatus.MAP_CALIBRATED -> "已完成地图坐标标定"
-                        }
-                        val accessLabel = if (entry.requiresAccess) "\n进入条件：可能需要门禁卡、钥匙或特殊权限，请按本局规则确认" else ""
-                        AlertDialog.Builder(this)
-                            .setTitle("${entry.itemName}｜${entry.area}")
-                            .setMessage(
-                                entry.details + "\n\n" + evidenceLabel +
-                                    "\n点位类型：$positionTypeLabel" +
-                                    "\n坐标状态：$coordinateStatusLabel" + accessLabel +
-                                    "\n\n说明：刷新概率和本局是否出现由游戏对局决定；NOVA 只负责提示你经过检查，不判断是否刷出。" +
-                                    "\n\n当前定位精度：区域/房间级文字资料，尚未全部完成地图坐标校准；不会用猜测坐标生成导航。" +
-                                    "\n\n资料来源：${entry.source}"
-                            )
-                            .setPositiveButton("返回点位列表", null)
-                            .show()
+                    .setTitle("$mapName · 勾选多个检查目标")
+                    .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                        checked[which] = isChecked
                     }
                     .setNegativeButton("返回地图列表", null)
+                    .setPositiveButton("生成多目标检查清单") { _, _ ->
+                        val selected = entries.filterIndexed { index, _ -> checked[index] }
+                        if (selected.isEmpty()) {
+                            Toast.makeText(this, "至少勾选一个检查目标", Toast.LENGTH_SHORT).show()
+                            return@setPositiveButton
+                        }
+                        val summary = selected.mapIndexed { index, entry ->
+                            val evidence = when (entry.evidence) {
+                                GuideEvidence.MULTI_SOURCE -> "多来源参考"
+                                GuideEvidence.SINGLE_SOURCE -> "单来源线索"
+                                GuideEvidence.CONTAINER_ROUTE -> "容器路线"
+                                GuideEvidence.NEEDS_VERIFICATION -> "待核对"
+                            }
+                            val access = if (entry.requiresAccess) "｜可能需要门禁/钥匙" else ""
+                            "${index + 1}. ${entry.itemName}｜${entry.area}\n楼层：${entry.floor}｜${evidence}${access}\n${entry.details}"
+                        }.joinToString("\n\n")
+                        AlertDialog.Builder(this)
+                            .setTitle("多目标检查清单 · $mapName")
+                            .setMessage(summary + "\n\n注意：这是按资料列出的检查清单，不代表已计算实际道路顺序；精准地图坐标和可通行路网仍需校准。")
+                            .setPositiveButton("完成", null)
+                            .show()
+                    }
                     .show()
             }
             .setNegativeButton("关闭", null)

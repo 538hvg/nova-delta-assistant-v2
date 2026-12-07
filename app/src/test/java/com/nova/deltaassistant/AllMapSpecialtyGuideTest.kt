@@ -51,6 +51,8 @@ class AllMapSpecialtyGuideTest {
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "tide_prison" && it.itemName == "海洋之泪" } >= 10)
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "tide_prison" && it.itemName == "雷明顿打字机" } >= 8)
         assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "brakkesh" && it.itemName == "测距仪" } >= 10)
+        assertEquals(15, AllMapSpecialtyGuide.entries.count { it.mapId == "az3" && it.itemName == "浓缩铀样本 / 反应堆冷却核心" })
+        assertTrue(AllMapSpecialtyGuide.entries.count { it.mapId == "space_city" && it.itemName == "卫星天线" } >= 5)
         assertTrue(AllMapSpecialtyGuide.entries.filter { it.floor != "未注明" }.all { it.floor.isNotBlank() })
     }
 
