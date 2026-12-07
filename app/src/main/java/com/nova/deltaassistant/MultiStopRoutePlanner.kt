@@ -155,12 +155,12 @@ class MultiStopRoutePlanner(
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
         return path.zipWithNext().sumOf { (a, b) ->
-            map.connections.firstOrNull {
+            map.connections.asSequence().filter {
                 it.verification == Verification.VERIFIED &&
                     (allowRestrictedConnections || !it.requiresAccess) &&
                     ((it.from == a.id && it.to == b.id) ||
                         (it.bidirectional && it.from == b.id && it.to == a.id))
-            }?.cost ?: Double.POSITIVE_INFINITY
+            }.minOfOrNull { it.cost } ?: Double.POSITIVE_INFINITY
         }
     }
 }
