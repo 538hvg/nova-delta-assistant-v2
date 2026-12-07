@@ -80,7 +80,7 @@ class AllMapSpecialtyGuideTest {
             event.groupingBy { it.mapId }.eachCount()
         )
         assertTrue(event.all { it.positionType == GuidePositionType.FIXED_PROBABILITY_SPOT })
-        assertTrue(event.all { it.evidence == GuideEvidence.SINGLE_SOURCE })
+        assertTrue(event.all { it.evidence == GuideEvidence.NEEDS_VERIFICATION })
         assertFalse(event.any { it.mapId == "tide_prison" })
         assertTrue(event.any { it.requiresAccess })
     }
