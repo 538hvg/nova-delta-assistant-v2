@@ -38,22 +38,53 @@ class MapCatalogRepository(private val context: Context) {
         MapDataValidator.validate(imported, base)
         require(imported.isNotEmpty()) { "文件中没有地图数据" }
         val merged = JSONObject(raw).toString(2)
-        importedFile.parentFile?.mkdirs()
-        val temp = File(importedFile.parentFile, "imported_catalog.tmp")
-        val backup = File(importedFile.parentFile, "imported_catalog.bak")
-        java.io.FileOutputStream(temp).use { output ->
-            output.write(merged.toByteArray(Charsets.UTF_8))
-            output.fd.sync()
+
+        val parent = checkNotNull(importedFile.parentFile) { "地图数据目录无效" }
+        if (!parent.isDirectory && !parent.mkdirs() && !parent.isDirectory) {
+            error("无法创建地图数据目录")
         }
-        if (backup.exists()) backup.delete()
-        val hadPrevious = importedFile.exists()
-        if (hadPrevious) check(importedFile.renameTo(backup)) { "无法备份旧地图数据" }
-        if (!temp.renameTo(importedFile)) {
-            if (hadPrevious) backup.renameTo(importedFile)
-            error("保存地图数据失败，已尝试恢复旧数据")
+        val temp = File(parent, "imported_catalog.tmp")
+        val backup = File(parent, "imported_catalog.bak")
+
+        try {
+            if (temp.exists()) check(temp.delete()) { "无法清理上次导入留下的临时文件" }
+            java.io.FileOutputStream(temp).use { output ->
+                output.write(merged.toByteArray(Charsets.UTF_8))
+                output.fd.sync()
+            }
+
+            // Do not discard the previous backup unless it can actually be removed.
+            if (backup.exists()) check(backup.delete()) { "无法清理旧地图数据备份" }
+
+            val hadPrevious = importedFile.exists()
+            var previousMoved = false
+            try {
+                if (hadPrevious) {
+                    check(importedFile.renameTo(backup)) { "无法备份旧地图数据" }
+                    previousMoved = true
+                }
+                check(temp.renameTo(importedFile)) { "无法将新地图数据写入正式文件" }
+            } catch (failure: Throwable) {
+                if (previousMoved) {
+                    val restored = !importedFile.exists() && backup.renameTo(importedFile)
+                    if (!restored) {
+                        throw IllegalStateException(
+                            "保存失败，自动恢复也失败；旧数据备份仍保留在 ${backup.name}",
+                            failure
+                        )
+                    }
+                    throw IllegalStateException("保存地图数据失败，旧数据已恢复", failure)
+                }
+                throw IllegalStateException("保存地图数据失败，原数据未被替换", failure)
+            }
+
+            // A failed backup cleanup must not turn a successful import into a reported failure.
+            if (previousMoved) backup.delete()
+            return imported.sumOf { it.points.size }
+        } finally {
+            // Covers write failures and failed renames without touching the installed catalog.
+            if (temp.exists()) temp.delete()
         }
-        backup.delete()
-        return imported.sumOf { it.points.size }
     }
 
     private fun parseCatalog(raw: String): List<DeltaMap> {
