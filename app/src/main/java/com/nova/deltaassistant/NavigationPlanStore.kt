@@ -26,11 +26,20 @@ data class NavigationPlan(
 object NavigationPlanStore {
     private const val PREFS = "nova_navigation"
     private const val KEY_PLAN = "verified_plan"
+    private const val MAX_STOPS = MultiStopRoutePlanner.MAX_TARGETS + 1
 
     fun save(context: Context, mapName: String, stops: List<MapPoint>) {
         require(mapName.isNotBlank())
-        require(stops.isNotEmpty())
-        require(stops.all { it.verification == Verification.VERIFIED })
+        require(stops.isNotEmpty() && stops.size <= MAX_STOPS)
+        require(stops.map { it.id }.toSet().size == stops.size)
+        require(stops.all {
+            it.verification == Verification.VERIFIED &&
+                it.id.isNotBlank() && it.id.length <= 80 &&
+                it.name.isNotBlank() && it.name.length <= 120 &&
+                it.x.isFinite() && it.y.isFinite() &&
+                it.x in 0.0..1.0 && it.y in 0.0..1.0 &&
+                it.floor.length <= 32
+        })
         val array = JSONArray()
         stops.forEach { point ->
             array.put(JSONObject().apply {
@@ -56,26 +65,37 @@ object NavigationPlanStore {
             ?: return null
         return runCatching {
             val json = JSONObject(raw)
+            val mapName = json.getString("map")
+            require(mapName.isNotBlank() && mapName.length <= 80)
             val array = json.getJSONArray("stops")
+            require(array.length() in 1..MAX_STOPS)
             val stops = buildList {
                 for (i in 0 until array.length()) {
                     val item = array.getJSONObject(i)
                     val x = item.getDouble("x")
                     val y = item.getDouble("y")
+                    val id = item.getString("id")
+                    val name = item.getString("name")
+                    val floor = item.optString("floor", "UNKNOWN")
+                    val type = item.optString("type", "LANDMARK")
+                    require(id.isNotBlank() && id.length <= 80)
+                    require(name.isNotBlank() && name.length <= 120)
+                    require(floor.length <= 32 && type.length <= 32)
                     require(x.isFinite() && y.isFinite() && x in 0.0..1.0 && y in 0.0..1.0)
                     add(PlannedNavigationStop(
-                        item.getString("id"),
-                        item.getString("name"),
+                        id,
+                        name,
                         x,
                         y,
-                        item.optString("floor", "UNKNOWN"),
-                        item.optString("type", "LANDMARK")
+                        floor,
+                        type
                     ))
                 }
             }
             require(stops.isNotEmpty())
+            require(stops.map { it.id }.toSet().size == stops.size)
             NavigationPlan(
-                json.getString("map"),
+                mapName,
                 stops,
                 json.optInt("index", 0).coerceIn(0, stops.size)
             )
