@@ -38,6 +38,51 @@ object PlayerMarkerProbe {
         return (25 + elongationScore + fillScore - centerPenalty).coerceIn(0, 100)
     }
 
+    /**
+     * Finds a pointed end from the component's width profile along its principal axis.
+     * Symmetric blobs, bars and rectangles have no reliable tip and are rejected.
+     */
+    internal fun arrowHeading(points: List<Int>, gridW: Int, cx: Double, cy: Double): Double? {
+        if (points.size < 6 || gridW <= 0) return null
+        var xx = 0.0
+        var yy = 0.0
+        var xy = 0.0
+        for (index in points) {
+            val dx = index % gridW - cx
+            val dy = index / gridW - cy
+            xx += dx * dx
+            yy += dy * dy
+            xy += dx * dy
+        }
+        val axis = 0.5 * atan2(2.0 * xy, xx - yy)
+        val ux = kotlin.math.cos(axis)
+        val uy = kotlin.math.sin(axis)
+        val vx = -uy
+        val vy = ux
+        val projected = points.map { index ->
+            val dx = index % gridW - cx
+            val dy = index / gridW - cy
+            Triple(dx * ux + dy * uy, dx * vx + dy * vy, index)
+        }
+        val minP = projected.minOf { it.first }
+        val maxP = projected.maxOf { it.first }
+        if (maxP - minP < 2.5) return null
+        val bins = Array(5) { mutableListOf<Double>() }
+        for ((along, across, _) in projected) {
+            val bin = (((along - minP) / (maxP - minP)) * 5.0).toInt().coerceIn(0, 4)
+            bins[bin].add(across)
+        }
+        if (bins.any { it.size < 1 }) return null
+        val widths = bins.map { (it.maxOrNull()!! - it.minOrNull()!!) + 1.0 }
+        val leftTip = widths[0] <= widths[1] * 0.72 &&
+            widths[1] <= widths[2] * 1.20 && widths[0] <= widths[4] * 0.62
+        val rightTip = widths[4] <= widths[3] * 0.72 &&
+            widths[3] <= widths[2] * 1.20 && widths[4] <= widths[0] * 0.62
+        if (leftTip == rightTip) return null
+        val sign = if (leftTip) -1.0 else 1.0
+        return headingDegrees(sign * ux, sign * uy)
+    }
+
     fun detect(bitmap: Bitmap, crop: MinimapCandidate): PlayerMarkerCandidate? {
         val left = (crop.left * bitmap.width).toInt().coerceIn(0, bitmap.width - 1)
         val top = (crop.top * bitmap.height).toInt().coerceIn(0, bitmap.height - 1)
@@ -117,16 +162,7 @@ object PlayerMarkerProbe {
             val centerPenalty = (centerDistance / searchRadius * 25.0).toInt()
             val confidence = shapeConfidence(area, width, height, centerPenalty) ?: continue
 
-            val tip = points.maxByOrNull { index ->
-                val x = index % gridW
-                val y = index / gridW
-                val dx = x - cx
-                val dy = y - cy
-                dx * dx + dy * dy
-            } ?: continue
-            val tipX = (tip % gridW) - cx
-            val tipY = (tip / gridW) - cy
-            val heading = headingDegrees(tipX, tipY)
+            val heading = arrowHeading(points, gridW, cx, cy) ?: continue
             val candidate = PlayerMarkerCandidate(
                 x = (left + cx * step) / bitmap.width,
                 y = (top + cy * step) / bitmap.height,
