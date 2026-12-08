@@ -117,7 +117,7 @@ let connectGeneration=0;function connect(){const generation=++connectGeneration;
 function applyRemote(v){if(!v||!v.maps)return;v=window.NovaMinimapVision?.stripLiveTelemetryPlayers(v)||v;remoteApplying=true;state=v;state.map=state.map||'零号大坝';$('mapSelect').value=state.map;syncCurrent();loadImage();list();remoteApplying=false}
 $('pairBtn').onclick=()=>{pin=$('pairInput').value.trim();if(!/^\d{8}$/.test(pin)){alert('请输入 8 位配对码');return}history.replaceState(null,'','?room='+pin);connect()};
 // PC-only screen capture preview and minimap crop selection. No frames leave this browser.
-let captureStream=null,cropRect=null,cropDrag=null,captureStarting=false;
+let captureStream=null,cropRect=null,cropDrag=null,captureStarting=false,captureGeneration=0;
 const pcHost=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='::1';
 if(pcHost){
  $('pcCapturePanel').style.display='block';
@@ -141,9 +141,11 @@ if(pcHost){
  $('captureStart').onclick=async()=>{
   if(captureStarting||captureStream)return;
   if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
-  captureStarting=true;$('captureStart').disabled=true;
+  captureStarting=true;$('captureStart').disabled=true;const generation=++captureGeneration;
   try{
-   captureStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+   const selectedStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+   if(generation!==captureGeneration){selectedStream.getTracks().forEach(t=>t.stop());return}
+   captureStream=selectedStream;
    if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
    const track=captureStream.getVideoTracks()[0];
    track.addEventListener('ended',stopCapture,{once:true});
@@ -167,7 +169,7 @@ if(pcHost){
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop);
   }catch(err){if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}finally{captureStarting=false}
  };
- function stopCapture(){resetTrackingState();if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
+ function stopCapture(){captureGeneration++;resetTrackingState();if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
  $('captureStop').onclick=stopCapture;
  // A tab close/navigation must invalidate the live marker even if the normal stop button was not used.
  window.addEventListener('pagehide',()=>{try{stopCapture()}catch{resetTrackingState()}});
