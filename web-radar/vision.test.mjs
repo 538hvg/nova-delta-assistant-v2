@@ -26,3 +26,23 @@ test('does not mistake a broad centered square for a directional arrow',()=>{
   const img=image();for(let y=56;y<65;y++)for(let x=76;x<85;x++)pixel(img,x,y);
   assert.equal(globalThis.NovaMinimapVision.detectPlayerArrow(img),null);
 });
+
+test('fits affine transform from three non-collinear minimap landmarks',()=>{
+  const pairs=[
+    {sx:0,sy:0,tx:.2,ty:.1},
+    {sx:1,sy:0,tx:.8,ty:.2},
+    {sx:0,sy:1,tx:.1,ty:.9},
+    {sx:1,sy:1,tx:.7,ty:1}
+  ];
+  const transform=globalThis.NovaMinimapVision.fitAffineTransform(pairs);
+  assert.ok(transform);assert.ok(transform.rms<1e-9);
+  const mapped=globalThis.NovaMinimapVision.applyAffineTransform(transform,{x:.5,y:.5});
+  assert.ok(Math.abs(mapped.x-.45)<1e-9);assert.ok(Math.abs(mapped.y-.6)<1e-9);
+});
+test('rejects degenerate affine calibration anchors',()=>{
+  const pairs=[{sx:0,sy:0,tx:0,ty:0},{sx:1,sy:1,tx:1,ty:0},{sx:2,sy:2,tx:2,ty:1}];
+  assert.equal(globalThis.NovaMinimapVision.fitAffineTransform(pairs),null);
+});
+test('rejects invalid affine transform inputs',()=>{
+  assert.equal(globalThis.NovaMinimapVision.applyAffineTransform(null,{x:0,y:0}),null);
+});
