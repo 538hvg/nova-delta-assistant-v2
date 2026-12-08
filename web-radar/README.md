@@ -13,8 +13,8 @@ A responsive browser-based map workspace for desktop and phone. The desktop runs
 1. Install Node.js 18+ if it is not already installed.
 2. Double-click `启动雷达.bat` in this folder. Alternatively, open PowerShell here and run `node server.mjs`.
 3. On the desktop, open `http://localhost:8787`.
-5. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. The desktop page displays the PIN locally. On the phone, enter that PIN in the pairing field.
-6. Keep the PowerShell window open while using phone/desktop sync.
+4. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. The desktop page displays the PIN locally. On the phone, enter that PIN in the pairing field.
+5. Keep the terminal window open while using phone/desktop sync.
 
 If Windows Firewall asks, allow Node.js only on **Private networks**. Do not expose port 8787 to the public internet or configure router port forwarding.
 
