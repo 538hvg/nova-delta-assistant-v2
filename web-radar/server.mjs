@@ -142,7 +142,7 @@ const server = http.createServer(async (req,res)=>{
         sourceId:value.sourceId, capturedAt:Number.isFinite(value.capturedAt) ? value.capturedAt : now,
         receivedAt:now
       };
-      const line = 'id: telemetry-' + now + '\\ndata: ' + JSON.stringify(telemetry) + '\\n\\n';
+      const line = 'id: telemetry-' + now + '\ndata: ' + JSON.stringify(telemetry) + '\n\n';
       for (const client of clients) {
         try { client.write(line); } catch { clients.delete(client); try { client.end(); } catch {} }
       }
