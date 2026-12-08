@@ -72,6 +72,14 @@ assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], x: 1.5 }] }), /坐标必须/, 'catalog coordinate outside normalized map bounds should be rejected');
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
 assert.ok((await readFile(path.join(root, 'index.html'), 'utf8')).includes('/point-catalog.js'), 'radar page should load point catalog module');
+const bundledCatalog = pointCatalog.validateCatalog(JSON.parse(await readFile(path.join(root, 'data/point-catalog.json'), 'utf8')));
+assert.equal(bundledCatalog.records.length, 18, 'bundled Zero Dam community catalog should contain 18 sourced points');
+assert.equal(bundledCatalog.records.filter(point => point.type === 'spawn').length, 14, 'bundled Zero Dam catalog should contain 14 spawn points');
+assert.equal(bundledCatalog.records.filter(point => point.type === 'extract').length, 4, 'bundled Zero Dam catalog should contain 4 extraction points');
+const bundledWorkspace = pointCatalog.mergeCatalog({ map: '零号大坝', maps: {} }, bundledCatalog);
+assert.equal(bundledWorkspace.added, 18, 'all bundled community points should merge into a fresh workspace');
+assert.equal(bundledWorkspace.workspace.maps['零号大坝'].points[0].verification, 'community', 'bundled coordinates must remain labeled as community data');
+assert.equal(pointCatalog.mergeCatalog(bundledWorkspace.workspace, bundledCatalog).added, 0, 'bundled points should be idempotent when loaded again');
 const plannerSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'route-planner.js'), 'utf8'), plannerSandbox);
 const planner = plannerSandbox.NovaRoutePlanner;
