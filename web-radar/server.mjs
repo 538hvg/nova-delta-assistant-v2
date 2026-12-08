@@ -70,6 +70,30 @@ async function persist(value) {
   await fs.promises.writeFile(temp, JSON.stringify(value), { encoding:'utf8', mode:0o600 });
   await fs.promises.rename(temp, STATE_FILE);
 }
+const allowedMaps = new Set(['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
+const allowedPointTypes = new Set(['loot','key','extract','spawn','landmark']);
+function validWorkspace(state) {
+  if (!state || typeof state !== 'object' || Array.isArray(state) ||
+      !allowedMaps.has(state.map || '零号大坝') ||
+      !state.maps || typeof state.maps !== 'object' || Array.isArray(state.maps)) return false;
+  const entries = Object.entries(state.maps);
+  if (entries.length > allowedMaps.size) return false;
+  return entries.every(([name, map]) => {
+    if (!allowedMaps.has(name) || !map || typeof map !== 'object' ||
+        !Array.isArray(map.points) || map.points.length > 2000 ||
+        !Array.isArray(map.route) || map.route.length > 2000) return false;
+    if (!map.points.every(point => point && typeof point.id === 'string' &&
+        point.id.length > 0 && point.id.length <= 128 &&
+        typeof point.name === 'string' && point.name.length <= 160 &&
+        allowedPointTypes.has(point.type) &&
+        Number.isFinite(point.x) && point.x >= 0 && point.x <= 1 &&
+        Number.isFinite(point.y) && point.y >= 0 && point.y <= 1)) return false;
+    if (!map.route.every(id => typeof id === 'string' && id.length <= 128)) return false;
+    if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
+        !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1)) return false;
+    return map.image == null || typeof map.image === 'string';
+  });
+}
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0, tooLarge = false;
@@ -109,9 +133,8 @@ const server = http.createServer(async (req,res)=>{
     try {
       const raw = await readBody(req);
       const value = JSON.parse(raw);
-      if (!value || !value.state || typeof value.state !== 'object' || Array.isArray(value.state) ||
-          typeof value.sourceId !== 'string' || value.sourceId.length < 1 || value.sourceId.length > MAX_SOURCE_ID ||
-          !value.state.maps || typeof value.state.maps !== 'object' || Array.isArray(value.state.maps)) {
+      if (!value || !validWorkspace(value.state) ||
+          typeof value.sourceId !== 'string' || value.sourceId.length < 1 || value.sourceId.length > MAX_SOURCE_ID) {
         return send(res,400,{error:'Invalid state'});
       }
       if (Buffer.byteLength(JSON.stringify(value),'utf8') > MAX_BODY) return send(res,413,{error:'State too large'});
