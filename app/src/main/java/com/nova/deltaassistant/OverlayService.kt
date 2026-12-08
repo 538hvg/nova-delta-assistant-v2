@@ -95,21 +95,9 @@ class OverlayService : Service() {
             setBackgroundColor(Color.rgb(190, 35, 45))
             setPadding(dp(8), dp(5), dp(8), dp(5))
         }
-        header.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
-        val fold = Button(this).apply {
-            text = "展开"
-            textSize = 10f
-            setPadding(dp(4), 0, dp(4), 0)
-            setOnClickListener { toggleBody(this) }
-        }
-        val close = Button(this).apply {
-            text = "×"
-            textSize = 13f
-            setPadding(dp(4), 0, dp(4), 0)
-            setOnClickListener { stopSelf() }
-        }
-        header.addView(fold)
-        header.addView(close)
+        title.layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+        title.setOnClickListener { toggleBody() }
+        header.addView(title)
         header.setOnTouchListener(DragTouchListener())
         container.addView(header)
 
@@ -124,6 +112,11 @@ class OverlayService : Service() {
             maxWidth = dp(300)
         }
         content.addView(mapStatus)
+        content.addView(Button(this).apply {
+            text = "关闭悬浮窗"
+            textSize = 10f
+            setOnClickListener { stopSelf() }
+        })
         content.addView(Button(this).apply {
             text = "保存当前识别样本"
             textSize = 10f
@@ -294,10 +287,14 @@ class OverlayService : Service() {
         refreshStatus()
     }
 
-    private fun toggleBody(button: Button) {
+    private fun toggleBody() {
         collapsed = !collapsed
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
-        button.text = if (collapsed) "展开" else "收起"
+        root?.getChildAt(0)?.let { header ->
+            (header as? LinearLayout)?.getChildAt(0)?.let { title ->
+                (title as? TextView)?.text = if (collapsed) "N" else "NOVA"
+            }
+        }
         uiHandler.removeCallbacks(refresh)
         if (!collapsed) {
             refreshStatus()
