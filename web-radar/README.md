@@ -31,6 +31,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Import a local top-down map image (up to 6 MiB per map; the shared workspace accepts up to 50 MiB total).
 - Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
 - Point records can now store difficulty (normal/confidential/classified), floor/layer, detailed subtype, access condition, source, and verification status; these fields are validated by the LAN server and synchronized with the workspace.
+- Import/export a standalone `nova-point-catalog.json` (`schemaVersion: 1`, normalized 0–1 map-image coordinates, per-record map/type/name/source/verification). Imports preserve provenance, reject out-of-range or source-less records, and skip duplicate IDs; they do not invent coordinates or transform a source map's coordinate system automatically.
 - `data/point-catalog.json` defines the six-map catalog, point taxonomy, source registry, and coordinate/verification policy. Its `records` array is intentionally empty until real source coordinates are imported and checked; the taxonomy is not a claim that those points are already mapped.
 - Zoom and pan the map.
 - Build a multi-target order using nearest-neighbour initialization plus 2-opt straight-line distance improvement. This is a geometric ordering aid, not a walkable in-game route.
