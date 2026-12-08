@@ -159,3 +159,28 @@ test('similarity tracker rejects textureless frames',()=>{
   const api=globalThis.NovaMinimapVision;
   assert.equal(api.trackMinimapSimilarity(image(96,96),image(96,96)),null);
 });
+
+
+test('position filter smooths normal movement and rejects a one-frame jump',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.04,alpha:.5});
+  const first=filter.update({x:.5,y:.5,timestamp:1000});
+  assert.equal(first.accepted,true);
+  const normal=filter.update({x:.54,y:.52,timestamp:1180});
+  assert.equal(normal.accepted,true);
+  assert.ok(normal.x>.5&&normal.x<.54);
+  const jump=filter.update({x:.9,y:.9,timestamp:1360});
+  assert.equal(jump.accepted,false);
+  assert.ok(Math.hypot(jump.x-normal.x,jump.y-normal.y)<1e-9);
+});
+test('position filter confirms a sustained relocation and resets after signal loss',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5});
+  filter.update({x:.2,y:.2,timestamp:1000});
+  assert.equal(filter.update({x:.7,y:.7,timestamp:1180}).accepted,false);
+  const confirmed=filter.update({x:.71,y:.7,timestamp:1360});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+  assert.ok(confirmed.x>.2&&confirmed.x<.71);
+  filter.reset();
+  const fresh=filter.update({x:.95,y:.95,timestamp:1540});
+  assert.equal(fresh.accepted,true);
+});
