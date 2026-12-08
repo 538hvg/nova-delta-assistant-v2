@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA Delta Operations point catalog",
+  "purpose": "Structured point metadata and source registry. This file intentionally contains no fabricated coordinates.",
+  "coordinatePolicy": {
+    "normalizedRange": [
+      0,
+      1
+    ],
+    "requiredForPublishedRecord": [
+      "map",
+      "mode",
+      "type",
+      "name",
+      "x",
+      "y",
+      "source",
+      "verification"
+    ],
+    "verification": [
+      "unverified",
+      "community",
+      "verified"
+    ],
+    "modes": [
+      "all",
+      "normal",
+      "confidential",
+      "classified"
+    ],
+    "rule": "Community-derived records must remain community; verified is reserved for direct in-game confirmation."
+  },
+  "maps": [
+    {
+      "id": "zero-dam",
+      "name": "零号大坝",
+      "status": "source-available; coordinates-not-imported"
+    },
+    {
+      "id": "layali-grove",
+      "name": "长弓溪谷",
+      "status": "source-available; coordinates-not-imported"
+    },
+    {
+      "id": "baksh",
+      "name": "巴克什",
+      "status": "source-available; coordinates-not-imported"
+    },
+    {
+      "id": "space-city",
+      "name": "航天基地",
+      "status": "source-available; coordinates-not-imported"
+    },
+    {
+      "id": "tide-prison",
+      "name": "潮汐监狱",
+      "status": "source-coverage-needs-validation"
+    },
+    {
+      "id": "az3",
+      "name": "AZ3核电站",
+      "status": "source-coverage-needs-validation"
+    }
+  ],
+  "pointTypes": {
+    "loot": [
+      "保险柜",
+      "小保险箱",
+      "高级储物箱",
+      "高级旅行箱",
+      "电脑",
+      "服务器",
+      "电脑机箱",
+      "武器箱",
+      "大武器箱",
+      "弹药箱",
+      "工具柜",
+      "大工具盒",
+      "实验服",
+      "衣服",
+      "医疗包",
+      "医疗物资堆",
+      "旅行袋",
+      "手提箱",
+      "储物柜",
+      "抽屉柜",
+      "登山包",
+      "快递箱",
+      "航空储物箱",
+      "垃圾箱",
+      "水泥车",
+      "野外物资箱",
+      "鸟窝",
+      "藏匿物",
+      "金币堆",
+      "特产大红"
+    ],
+    "key": [
+      "房卡房间",
+      "密码房",
+      "门禁点"
+    ],
+    "extract": [
+      "常规撤离点",
+      "概率撤离点",
+      "条件撤离点",
+      "付费撤离点",
+      "电梯撤离点",
+      "列车撤离点",
+      "行动撤离点"
+    ],
+    "spawn": [
+      "玩家出生点"
+    ],
+    "landmark": [
+      "区域入口",
+      "建筑地标",
+      "楼层连接点",
+      "校准地标"
+    ]
+  },
+  "sources": [
+    {
+      "name": "互动地图资料（社区）",
+      "url": "https://sjzdtz.treedom.cn/test/",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "航天基地",
+        "巴克什"
+      ],
+      "notes": "页面更新日志显示地图点位覆盖与版本变更；导入前需核对当前模式、难度和赛季。"
+    },
+    {
+      "name": "战术沙盘（社区）",
+      "url": "https://cn.nbtesportsclub.online/games/Delta/maps",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "航天基地",
+        "巴克什",
+        "潮汐监狱",
+        "AZ3核电站"
+      ],
+      "notes": "可用于区域、撤离条件和楼层资料交叉核对；不直接等同于实测坐标。"
+    },
+    {
+      "name": "官方地图资料入口",
+      "url": "https://df.qq.com/cp/a20240729directory/",
+      "maps": [
+        "按官方当前页面为准"
+      ],
+      "notes": "优先作为地图版本和官方资料核验入口。"
+    }
+  ],
+  "records": []
+}
