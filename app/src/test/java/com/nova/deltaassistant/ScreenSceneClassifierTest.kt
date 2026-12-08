@@ -20,8 +20,13 @@ class ScreenSceneClassifierTest {
     }
 
     @Test
-    fun requiresTwoIndependentHudSignalsForGameplay() {
-        assertEquals("对局界面", ScreenSceneClassifier.detect("背包\n弹药"))
+    fun genericBackpackAndAmmoLabelsDoNotConfirmGameplayWithoutHealthHud() {
+        assertEquals("场景未确认", ScreenSceneClassifier.detect("背包\n弹药"))
+    }
+
+    @Test
+    fun requiresHealthHudAndAnotherSignalForGameplay() {
+        assertEquals("对局界面", ScreenSceneClassifier.detect("生命值\n弹药"))
     }
 
     @Test
