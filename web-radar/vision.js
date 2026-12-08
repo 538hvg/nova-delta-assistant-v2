@@ -51,5 +51,33 @@
     }
     return best?{detected:best.detected,x:best.x,y:best.y,heading:best.heading,confidence:best.confidence,area:best.area}:null;
   }
-  root.NovaMinimapVision={detectPlayerArrow};
+  // Least-squares affine registration from minimap pixel coordinates to full-map
+  // normalized coordinates. At least three non-collinear landmark correspondences
+  // are required; callers must reject high residuals and stale calibrations.
+  function fitAffineTransform(pairs) {
+    if(!Array.isArray(pairs)||pairs.length<3)return null;
+    const clean=pairs.filter(p=>p&&Number.isFinite(p.sx)&&Number.isFinite(p.sy)&&Number.isFinite(p.tx)&&Number.isFinite(p.ty));
+    if(clean.length<3)return null;
+    const solve=(values)=>{
+      const m=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+      for(const p of clean){const v=[p.sx,p.sy,1],t=values(p);for(let i=0;i<3;i++){for(let j=0;j<3;j++)m[i][j]+=v[i]*v[j];m[i][3]+=v[i]*t}}
+      for(let c=0;c<3;c++){let pivot=c;for(let r=c+1;r<3;r++)if(Math.abs(m[r][c])>Math.abs(m[pivot][c]))pivot=r;
+        if(Math.abs(m[pivot][c])<1e-10)return null;
+        [m[c],m[pivot]]=[m[pivot],m[c]];const d=m[c][c];for(let j=c;j<4;j++)m[c][j]/=d;
+        for(let r=0;r<3;r++){if(r===c)continue;const f=m[r][c];for(let j=c;j<4;j++)m[r][j]-=f*m[c][j]}}
+      return [m[0][3],m[1][3],m[2][3]];
+    };
+    const ax=solve(p=>p.tx),ay=solve(p=>p.ty);if(!ax||!ay)return null;
+    let sum=0;for(const p of clean){const x=ax[0]*p.sx+ax[1]*p.sy+ax[2],y=ay[0]*p.sx+ay[1]*p.sy+ay[2];sum+=(x-p.tx)**2+(y-p.ty)**2}
+    const rms=Math.sqrt(sum/clean.length);
+    return {a:ax[0],b:ax[1],c:ax[2],d:ay[0],e:ay[1],f:ay[2],rms,pairs:clean.length};
+  }
+  function applyAffineTransform(transform, point) {
+    if(!transform||!point||![transform.a,transform.b,transform.c,transform.d,transform.e,transform.f,point.x,point.y].every(Number.isFinite))return null;
+    const x=transform.a*point.x+transform.b*point.y+transform.c;
+    const y=transform.d*point.x+transform.e*point.y+transform.f;
+    if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+    return {x,y};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,applyAffineTransform};
 })(typeof window!=='undefined'?window:globalThis);
