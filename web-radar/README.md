@@ -19,7 +19,7 @@ A responsive browser-based map workspace for desktop and phone. The desktop runs
    ```
 
 4. On the desktop, open `http://localhost:8787`.
-5. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. The page joins the same room automatically; if prompted, enter the PIN.
+5. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. The desktop page displays the PIN locally. On the phone, enter that PIN in the pairing field.
 6. Keep the PowerShell window open while using phone/desktop sync.
 
 If Windows Firewall asks, allow Node.js only on **Private networks**. Do not expose port 8787 to the public internet or configure router port forwarding.
@@ -46,7 +46,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - The project does **not** ship guessed or unverified in-game map coordinates. Import the correct map variant/layer and manually calibrate points against that image.
 - The route order is a straight-line ordering aid. It does not know walls, floors, locked doors, traversal restrictions, or actual in-game walkable paths.
 - This browser MVP does not read the live game screen and does not automatically know the player's spawn or current position. Set the player marker manually. A future phone companion may provide minimap recognition, subject to separate implementation and device testing.
-- LAN pairing is intended for a trusted private network only. The PIN is a room access code, not an internet-grade authentication system. Do not share it publicly.
+- LAN pairing is intended for a trusted private network only. The PIN is shown only to loopback (desktop-local) requests; LAN clients cannot retrieve it from `/api/info`. The PIN is a room access code, not an internet-grade authentication system. Do not share it publicly.
 - The server uses plain HTTP on the local network. Avoid untrusted Wi-Fi. The pairing PIN is sent in the local request URL; use only a trusted LAN and do not expose server logs or URLs publicly.
 
 ## Data and privacy
