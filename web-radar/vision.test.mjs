@@ -95,6 +95,19 @@ test('rejects low-confidence or implausibly large frame motion for calibration r
   assert.equal(api.rebaseAffineTransform(transform,{dx:90,dy:0,confidence:.9}),null);
 });
 
+test('affine calibration rejects collapsed and near-singular map transforms',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const collapsed=[
+    {sx:0,sy:0,tx:0,ty:0},{sx:1,sy:0,tx:1,ty:0},
+    {sx:0,sy:1,tx:2,ty:0},{sx:1,sy:1,tx:3,ty:0}
+  ];
+  assert.equal(api.fitAffineTransform(collapsed),null);
+  const nearlyCollapsed=[
+    {sx:0,sy:0,tx:0,ty:0},{sx:1,sy:0,tx:1,ty:0},
+    {sx:0,sy:1,tx:2,ty:.000001},{sx:1,sy:1,tx:3,ty:.000001}
+  ];
+  assert.equal(api.fitAffineTransform(nearlyCollapsed),null);
+});
 test('robust affine calibration rejects a mis-clicked landmark',()=>{
   const pairs=[
     {sx:0,sy:0,tx:.1,ty:.2},{sx:1,sy:0,tx:.8,ty:.2},
