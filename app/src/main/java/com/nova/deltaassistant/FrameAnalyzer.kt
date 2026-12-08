@@ -69,12 +69,22 @@ class FrameAnalyzer {
             }.getOrNull()
             val stableMinimap = minimapTracker.update(minimapCandidate)
             ScreenFrameState.recordMinimapCandidate(minimapCandidate, stableMinimap != null)
-            val rawMarkerCandidate = stableMinimap?.let {
-                runCatching { PlayerMarkerProbe.detect(frame, it) }.getOrNull()
+            // Do not interpret bright lobby/menu HUD elements as a player marker.
+            // OCR scene evidence is asynchronous, so require a previously confirmed
+            // in-match scene before starting or continuing the marker track.
+            val gameplayReady = ScreenFrameState.sceneName == "对局界面" &&
+                ScreenFrameState.sceneConfidence >= 60
+            val rawMarkerCandidate = if (gameplayReady) {
+                stableMinimap?.let {
+                    runCatching { PlayerMarkerProbe.detect(frame, it) }.getOrNull()
+                }
+            } else {
+                null
             }
             ScreenFrameState.recordPlayerMarkerCandidate(
                 markerTracker.update(rawMarkerCandidate),
-                minimapReady = stableMinimap != null
+                minimapReady = stableMinimap != null,
+                gameplayReady = gameplayReady
             )
 
             if (closed.get()) {
