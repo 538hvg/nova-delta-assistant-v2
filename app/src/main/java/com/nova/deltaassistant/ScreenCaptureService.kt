@@ -35,6 +35,9 @@ class ScreenCaptureService : Service() {
     private var worker: HandlerThread? = null
     private var workerHandler: Handler? = null
     private var frameAnalyzer: FrameAnalyzer? = null
+    // Serializes frame delivery against teardown so ImageReader/FrameAnalyzer are
+    // never closed while a callback is still using them.
+    private val captureLock = Any()
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
@@ -123,25 +126,27 @@ class ScreenCaptureService : Service() {
         )
         imageReader = reader
         reader.setOnImageAvailableListener({ source ->
-            // The projection can be revoked while ImageReader is dispatching a frame.
-            // Treat a concurrently closed reader as a normal shutdown, not a service crash.
-            val image = try {
-                source.acquireLatestImage()
-            } catch (error: IllegalStateException) {
-                ScreenFrameState.analysisStatus = "屏幕采集正在安全停止"
-                null
-            } ?: return@setOnImageAvailableListener
+            synchronized(captureLock) {
+                // The projection can be revoked while ImageReader is dispatching a frame.
+                // Treat a concurrently closed reader as a normal shutdown, not a service crash.
+                val image = try {
+                    source.acquireLatestImage()
+                } catch (error: IllegalStateException) {
+                    ScreenFrameState.analysisStatus = "屏幕采集正在安全停止"
+                    null
+                } ?: return@setOnImageAvailableListener
 
-            try {
-                ScreenFrameState.record(image.width, image.height)
-                frameAnalyzer?.analyze(image)
-            } catch (error: Exception) {
-                ScreenFrameState.analysisStatus =
-                    "画面帧已跳过：${error.javaClass.simpleName}"
-            } catch (error: OutOfMemoryError) {
-                ScreenFrameState.analysisStatus = "内存紧张，已跳过当前画面帧"
-            } finally {
-                image.close()
+                try {
+                    ScreenFrameState.record(image.width, image.height)
+                    frameAnalyzer?.analyze(image)
+                } catch (error: Exception) {
+                    ScreenFrameState.analysisStatus =
+                        "画面帧已跳过：${error.javaClass.simpleName}"
+                } catch (error: OutOfMemoryError) {
+                    ScreenFrameState.analysisStatus = "内存紧张，已跳过当前画面帧"
+                } finally {
+                    image.close()
+                }
             }
         }, workerHandler)
 
@@ -176,23 +181,25 @@ class ScreenCaptureService : Service() {
     }
 
     private fun releaseCapture(stopProjection: Boolean = true) {
-        ScreenFrameState.captureActive = false
-        ScreenFrameState.analysisStatus = "屏幕采集已停止"
-        ScreenFrameState.minimapCandidateSummary = "采集已停止，小地图候选已清除"
-        ScreenFrameState.playerMarkerSummary = "采集已停止，方向候选已清除"
-        virtualDisplay?.release()
-        virtualDisplay = null
-        imageReader?.setOnImageAvailableListener(null, null)
-        imageReader?.close()
-        imageReader = null
-        frameAnalyzer?.close()
-        frameAnalyzer = null
-        val activeProjection = projection
-        projection = null
-        if (stopProjection) activeProjection?.stop()
-        worker?.quitSafely()
-        worker = null
-        workerHandler = null
+        synchronized(captureLock) {
+            ScreenFrameState.captureActive = false
+            ScreenFrameState.analysisStatus = "屏幕采集已停止"
+            ScreenFrameState.minimapCandidateSummary = "采集已停止，小地图候选已清除"
+            ScreenFrameState.playerMarkerSummary = "采集已停止，方向候选已清除"
+            virtualDisplay?.release()
+            virtualDisplay = null
+            imageReader?.setOnImageAvailableListener(null, null)
+            imageReader?.close()
+            imageReader = null
+            frameAnalyzer?.close()
+            frameAnalyzer = null
+            val activeProjection = projection
+            projection = null
+            if (stopProjection) activeProjection?.stop()
+            worker?.quitSafely()
+            worker = null
+            workerHandler = null
+        }
     }
 
     override fun onDestroy() {
