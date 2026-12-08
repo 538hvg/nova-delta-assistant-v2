@@ -42,6 +42,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 </div>
 <div class="small" id="captureStatus" style="margin-top:8px">尚未选择窗口。点击后在系统弹窗中选择《三角洲行动》窗口或游戏所在显示器。</div>
 <div class="small" id="cropStatus">小地图区域：未框选</div>
+<div class="small" id="cropFrameStatus">小地图实时预览：等待框选区域</div><canvas id="minimapPreview" width="320" height="240" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;background:#050a10;border:1px solid #315168;border-radius:8px;margin-top:8px"></canvas>
 <button id="cropReset" style="margin-top:8px" disabled>清除框选</button>
 <div class="notice">浏览器会弹出系统授权窗口，必须由你亲自选择共享窗口。建议先用无边框窗口模式；独占全屏能否捕获取决于系统和显卡驱动。</div>
 </section>
@@ -117,7 +118,9 @@ let captureStream=null,cropRect=null,cropDrag=null;
 const pcHost=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='::1';
 if(pcHost){
  $('pcCapturePanel').style.display='block';
- const video=$('captureVideo'),cropCanvas=$('captureCrop'),cropCtx=cropCanvas.getContext('2d');
+ const video=$('captureVideo'),cropCanvas=$('captureCrop'),cropCtx=cropCanvas.getContext('2d'),preview=$('minimapPreview'),previewCtx=preview.getContext('2d');
+ let previewFramePending=false,previewFrames=0,lastPreviewAt=0;
+ function updateMinimapPreview(){if(!captureStream||!cropRect||video.readyState<2||previewFramePending)return;previewFramePending=true;const now=performance.now();if(now-lastPreviewAt<180){previewFramePending=false;return}lastPreviewAt=now;const sx=Math.round(cropRect.x*video.videoWidth),sy=Math.round(cropRect.y*video.videoHeight),sw=Math.max(1,Math.round(cropRect.w*video.videoWidth)),sh=Math.max(1,Math.round(cropRect.h*video.videoHeight));try{previewCtx.clearRect(0,0,preview.width,preview.height);previewCtx.drawImage(video,sx,sy,sw,sh,0,0,preview.width,preview.height);previewFrames++;$('cropFrameStatus').textContent='本机小地图预览运行中 · '+previewFrames+' 帧 · 原始裁剪 '+sw+'×'+sh+' px（画面不上传）'}catch{}previewFramePending=false;}
  function resizeCropCanvas(){const r=cropCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cropCanvas.width=Math.max(1,Math.round(r.width*d));cropCanvas.height=Math.max(1,Math.round(r.height*d));cropCtx.setTransform(d,0,0,d,0,0);drawCrop()}
  function drawCrop(){const r=cropCanvas.getBoundingClientRect();cropCtx.clearRect(0,0,r.width,r.height);if(cropRect){cropCtx.fillStyle='rgba(0,0,0,.48)';cropCtx.fillRect(0,0,r.width,r.height);cropCtx.clearRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.strokeStyle='#ff4058';cropCtx.lineWidth=2;cropCtx.strokeRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.fillStyle='#ff4058';cropCtx.font='12px system-ui';cropCtx.fillText('小地图区域',cropRect.x*r.width+5,Math.max(14,cropRect.y*r.height-5));}}
  function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
@@ -126,13 +129,17 @@ if(pcHost){
   try{
    captureStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
    video.srcObject=captureStream;await video.play();
+   await new Promise(resolve=>{if(video.videoWidth)resolve();else video.addEventListener('loadedmetadata',resolve,{once:true})});
+   $('captureStage').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
    const track=captureStream.getVideoTracks()[0];try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
    $('captureStage').style.display='block';$('captureStop').disabled=false;$('cropReset').disabled=false;
    $('captureStatus').textContent='已连接：'+(track.label||'屏幕/窗口')+'。拖动鼠标框选小地图区域。';
    track.addEventListener('ended',stopCapture,{once:true});resizeCropCanvas();
+   const previewLoop=()=>{if(!captureStream)return;updateMinimapPreview();if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop)};
+   if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop);
   }catch(err){$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}
  };
- function stopCapture(){if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
+ function stopCapture(){if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
  $('captureStop').onclick=stopCapture;
  $('cropReset').onclick=()=>{cropRect=null;drawCrop();$('cropStatus').textContent='小地图区域：未框选'};
  cropCanvas.addEventListener('pointerdown',e=>{if(!captureStream)return;const p=cropPoint(e);cropDrag={x:p.x,y:p.y};cropRect={x:p.x,y:p.y,w:0,h:0};cropCanvas.setPointerCapture(e.pointerId);drawCrop()});
