@@ -5,6 +5,14 @@ import org.junit.Test
 
 class ScreenSceneClassifierTest {
     @Test
+    fun sceneEvidenceExpiresWhenOcrStopsUpdating() {
+        assertEquals(true, SceneEvidenceFreshness.isFresh(10_000L, 16_000L))
+        assertEquals(false, SceneEvidenceFreshness.isFresh(10_000L, 16_001L))
+        assertEquals(false, SceneEvidenceFreshness.isFresh(0L, 1_000L))
+        assertEquals(false, SceneEvidenceFreshness.isFresh(10_000L, 9_999L))
+    }
+
+    @Test
     fun identifiesDeploymentScreen() {
         assertEquals("部署界面", ScreenSceneClassifier.detect("烽火地带\n选择出生点\n确认部署"))
     }
