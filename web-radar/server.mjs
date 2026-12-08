@@ -32,6 +32,13 @@ function send(res, status, body, type='application/json; charset=utf-8') {
   res.writeHead(status, { 'Content-Type': type, 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' });
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
 }
+function isLoopbackAddress(address) {
+  const normalized = String(address || '').replace(/^::ffff:/i, '');
+  return normalized === '127.0.0.1' || normalized === '::1' || normalized.startsWith('127.');
+}
+function isLocalRequest(req) {
+  return isLoopbackAddress(req.socket.remoteAddress);
+}
 function authorized(req, res, url) {
   const ip = req.socket.remoteAddress || 'unknown';
   const now = Date.now();
@@ -81,7 +88,7 @@ const server = http.createServer(async (req,res)=>{
   try { url = new URL(req.url, 'http://localhost'); }
   catch { return send(res,400,{error:'Invalid URL'}); }
 
-  if (url.pathname === '/api/info' && req.method === 'GET') return send(res,200,{pin:PIN,addresses:lanAddresses()});
+  if (url.pathname === '/api/info' && req.method === 'GET') return send(res,200,{...(isLocalRequest(req) ? {pin:PIN} : {}),addresses:lanAddresses()});
   if (url.pathname === '/api/state' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
     return send(res,200,latest || {state:null,revision});
