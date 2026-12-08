@@ -47,13 +47,14 @@ class FrameAnalyzer {
         var frame: Bitmap? = null
         try {
             val bitmap = imageToBitmap(image)
+            frame = bitmap
             val analyzedFrame = if (bitmap.width > 1280) {
                 val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
-                Bitmap.createScaledBitmap(bitmap, 1280, height, true).also {
-                    if (it !== bitmap && !bitmap.isRecycled) bitmap.recycle()
-                }
+                val scaled = Bitmap.createScaledBitmap(bitmap, 1280, height, true)
+                if (scaled !== bitmap && !bitmap.isRecycled) bitmap.recycle()
+                frame = scaled
+                scaled
             } else bitmap
-            frame = analyzedFrame
 
             synchronized(sampleLock) {
                 if (!closed.get()) {
@@ -106,18 +107,35 @@ class FrameAnalyzer {
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
+        require(image.format == android.graphics.PixelFormat.RGBA_8888) {
+            "不支持的屏幕像素格式：${image.format}"
+        }
+        require(image.planes.isNotEmpty()) { "屏幕帧缺少像素平面" }
         val plane = image.planes[0]
         val pixelStride = plane.pixelStride
         val rowStride = plane.rowStride
+        require(pixelStride == 4 && rowStride >= image.width * pixelStride) {
+            "屏幕帧步长异常：pixel=$pixelStride row=$rowStride width=${image.width}"
+        }
         val paddedWidth = (rowStride / pixelStride).coerceAtLeast(image.width)
-        val padded = Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)
+        val requiredBytes = paddedWidth.toLong() * image.height * 4L
         val buffer = plane.buffer.duplicate()
         buffer.rewind()
-        padded.copyPixelsFromBuffer(buffer)
-        val crop = Rect(0, 0, image.width, image.height)
-        val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
-        if (result !== padded) padded.recycle()
-        return result
+        require(requiredBytes <= Int.MAX_VALUE && buffer.remaining().toLong() >= requiredBytes) {
+            "屏幕帧缓冲区长度不足：需要$requiredBytes，实际${buffer.remaining()}"
+        }
+
+        val padded = Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)
+        try {
+            buffer.limit(buffer.position() + requiredBytes.toInt())
+            padded.copyPixelsFromBuffer(buffer)
+            val result = Bitmap.createBitmap(padded, 0, 0, image.width, image.height)
+            if (result !== padded) padded.recycle()
+            return result
+        } catch (error: Exception) {
+            if (!padded.isRecycled) padded.recycle()
+            throw error
+        }
     }
 
     /**
