@@ -51,8 +51,10 @@
       // Triangle tips have a longer, lower-density tail. The sign of skew selects
       // the forward end of the PCA axis; ambiguous shapes are rejected.
       if(Math.abs(skew)<.12)continue;
-      const sign=skew>0?1:-1;
-      let heading=(Math.atan2(uy*sign,ux*sign)*180/Math.PI+360)%360;
+      const sign=skew>0?-1:1;
+      // PCA's third moment points toward the heavier tail, opposite the arrow tip.
+      // Convert screen-space radians (0=right, 90=down) to radar heading (0=up, 90=right).
+      let heading=(Math.atan2(uy*sign,ux*sign)*180/Math.PI+90+360)%360;
       const shapeQuality=Math.min(1,fill/.48)*Math.min(1,longSide/8);
       const confidence=Math.max(0,Math.min(.94,.30+Math.min(.32,(elongation-1.3)*.17)+Math.min(.18,Math.abs(skew)*.22)+(1-centerDistance)*.10+shapeQuality*.08));
       const score=confidence+Math.min(.08,pts.length/1000);
