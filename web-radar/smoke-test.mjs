@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+import { mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const serverFile = path.join(root, 'server.mjs');
+const dataDir = await mkdtemp(path.join(os.tmpdir(), 'nova-radar-test-'));
+const probe = createServer();
+await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+const port = probe.address().port;
+await new Promise((resolve, reject) => probe.close(err => err ? reject(err) : resolve()));
+const pin = '12345678';
+const base = `http://127.0.0.1:${port}`;
+let child;
+
+async function start() {
+  child = spawn(process.execPath, [serverFile], {
+    cwd: root,
+    env: { ...process.env, PORT: String(port), NOVA_RADAR_PIN: pin, NOVA_RADAR_DATA_DIR: dataDir },
+    stdio: ['ignore', 'ignore', 'pipe']
+  });
+  let stderr = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  for (let i = 0; i < 60; i++) {
+    if (child.exitCode !== null) throw new Error(`Radar server exited: ${stderr}`);
+    try {
+      const response = await fetch(base + '/api/info');
+      if (response.ok) return;
+    } catch {}
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  child.kill('SIGKILL');
+  throw new Error(`Radar server did not start: ${stderr}`);
+}
+async function stop() {
+  if (!child || child.exitCode !== null) return;
+  child.kill('SIGTERM');
+  await Promise.race([
+    new Promise(resolve => child.once('exit', resolve)),
+    new Promise(resolve => setTimeout(resolve, 2000))
+  ]);
+}
+
+try {
+  await start();
+  const info = await (await fetch(base + '/api/info')).json();
+  assert.equal(info.pin, pin, 'server should expose configured pairing PIN');
+
+  const denied = await fetch(base + '/api/state?pin=00000000');
+  assert.equal(denied.status, 403, 'invalid PIN must be rejected');
+
+  const payload = {
+    sourceId: 'smoke-test-device',
+    state: { map: '零号大坝', maps: { '零号大坝': { image: null, points: [], route: [], player: null } } }
+  };
+  const saved = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  assert.equal(saved.status, 200, 'valid workspace should save');
+  assert.equal((await saved.json()).revision, 1, 'first write should create revision 1');
+
+  const loaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(loaded.sourceId, payload.sourceId, 'saved workspace should be readable');
+  assert.equal(loaded.state.map, '零号大坝');
+
+  const badJson = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: '{'
+  });
+  assert.equal(badJson.status, 400, 'malformed JSON should return 400');
+
+  const controller = new AbortController();
+  const stream = await fetch(base + '/events?pin=' + pin, { signal: controller.signal });
+  assert.equal(stream.status, 200, 'authorized SSE connection should open');
+  const reader = stream.body.getReader();
+  let eventText = '';
+  for (let i = 0; i < 5 && !eventText.includes('smoke-test-device'); i++) {
+    const part = await reader.read();
+    if (part.done) break;
+    eventText += new TextDecoder().decode(part.value);
+  }
+  controller.abort();
+  assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
+
+  await stop();
+  await start();
+  const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(restored.revision, 1, 'workspace revision should survive server restart');
+  assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
+
+  console.log('NOVA Web Radar smoke tests passed: pairing, validation, POST/GET, SSE snapshot, persistence.');
+} finally {
+  await stop();
+  await rm(dataDir, { recursive: true, force: true });
+}
