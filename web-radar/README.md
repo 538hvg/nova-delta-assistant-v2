@@ -11,14 +11,8 @@ A responsive browser-based map workspace for desktop and phone. The desktop runs
 ## Start on Windows
 
 1. Install Node.js 18+ if it is not already installed.
-2. Open PowerShell in this `web-radar` folder.
-3. Run:
-
-   ```powershell
-   node server.mjs
-   ```
-
-4. On the desktop, open `http://localhost:8787`.
+2. Double-click `启动雷达.bat` in this folder. Alternatively, open PowerShell here and run `node server.mjs`.
+3. On the desktop, open `http://localhost:8787`.
 5. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. The desktop page displays the PIN locally. On the phone, enter that PIN in the pairing field.
 6. Keep the PowerShell window open while using phone/desktop sync.
 
@@ -36,7 +30,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Import a local top-down map image (up to 6 MiB per map; the shared workspace accepts up to 50 MiB total).
 - Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
 - Zoom and pan the map.
-- Build a multi-target order using nearest-neighbour straight-line distance.
+- Build a multi-target order using nearest-neighbour initialization plus 2-opt straight-line distance improvement.
 - Export/import map data as JSON.
 - Real-time LAN synchronization of map selection, map image, markers, player position, and route state.\n- Automatic full-state snapshot on every SSE connection/reconnection, plus keepalive heartbeats.\n- Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
 - Server persists the latest shared workspace in `data/radar-state.json`.
