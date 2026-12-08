@@ -136,6 +136,8 @@ if(pcHost){
  function resizeCropCanvas(){const r=cropCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cropCanvas.width=Math.max(1,Math.round(r.width*d));cropCanvas.height=Math.max(1,Math.round(r.height*d));cropCtx.setTransform(d,0,0,d,0,0);drawCrop()}
  function drawCrop(){const r=cropCanvas.getBoundingClientRect();cropCtx.clearRect(0,0,r.width,r.height);if(cropRect){cropCtx.fillStyle='rgba(0,0,0,.48)';cropCtx.fillRect(0,0,r.width,r.height);cropCtx.clearRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.strokeStyle='#ff4058';cropCtx.lineWidth=2;cropCtx.strokeRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.fillStyle='#ff4058';cropCtx.font='12px system-ui';cropCtx.fillText('小地图区域',cropRect.x*r.width+5,Math.max(14,cropRect.y*r.height-5));}}
  function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+ function invalidateCalibration(reason){const m=calibrationData();m.calibration=null;m.calibrationPairs=[];previousMinimapFrame=null;pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;refreshCalibrationStatus();calibrationStatus(reason+'；旧校准已清除，请重新校准');scheduleSync()}
+ video.addEventListener('resize',()=>{if(!captureStream)return;invalidateCalibration('游戏窗口分辨率/采集尺寸发生变化')});
  $('captureStart').onclick=async()=>{
   if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
   try{
@@ -153,10 +155,10 @@ if(pcHost){
  };
  function stopCapture(){if(pin&&lastGoodTelemetryAt&&!lostSent){fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:state.map,sourceId,capturedAt:Date.now()})}).catch(()=>{});lostSent=true}if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previousMinimapFrame=null;previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
  $('captureStop').onclick=stopCapture;
- $('cropReset').onclick=()=>{cropRect=null;previousMinimapFrame=null;drawCrop();$('cropStatus').textContent='小地图区域：未框选'};
+ $('cropReset').onclick=()=>{cropRect=null;invalidateCalibration('小地图框选已重置');drawCrop();$('cropStatus').textContent='小地图区域：未框选'};
  cropCanvas.addEventListener('pointerdown',e=>{if(!captureStream)return;const p=cropPoint(e);cropDrag={x:p.x,y:p.y};cropRect={x:p.x,y:p.y,w:0,h:0};cropCanvas.setPointerCapture(e.pointerId);drawCrop()});
  cropCanvas.addEventListener('pointermove',e=>{if(!cropDrag)return;const p=cropPoint(e);cropRect={x:Math.min(cropDrag.x,p.x),y:Math.min(cropDrag.y,p.y),w:Math.abs(p.x-cropDrag.x),h:Math.abs(p.y-cropDrag.y)};previousMinimapFrame=null;drawCrop()});
- cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。目前仅完成预览和区域选择，尚未识别玩家位置。'});
+ cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}invalidateCalibration('小地图框选区域已改变');$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。目前仅完成预览和区域选择，尚未识别玩家位置。'});
  window.addEventListener('resize',resizeCropCanvas);
 }
 async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
