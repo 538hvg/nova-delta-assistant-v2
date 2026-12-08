@@ -45,18 +45,27 @@
       const major=(trace+disc)/2,minor=(trace-disc)/2,elongation=major/Math.max(.01,minor);
       if(elongation<1.35)continue;
       const angle=.5*Math.atan2(2*xy,xx-yy),ux=Math.cos(angle),uy=Math.sin(angle);
-      let third=0,low=Infinity,high=-Infinity;
-      for(const p of pts){const projection=(p[0]-mx)*ux+(p[1]-my)*uy;third+=projection*projection*projection;low=Math.min(low,projection);high=Math.max(high,projection)}
-      third/=pts.length;const skew=third/Math.pow(Math.max(.01,major),1.5);
-      // Triangle tips have a longer, lower-density tail. The sign of skew selects
-      // the forward end of the PCA axis; ambiguous shapes are rejected.
-      if(Math.abs(skew)<.12)continue;
-      const sign=skew>0?-1:1;
-      // PCA's third moment points toward the heavier tail, opposite the arrow tip.
-      // Convert screen-space radians (0=right, 90=down) to radar heading (0=up, 90=right).
-      let heading=(Math.atan2(uy*sign,ux*sign)*180/Math.PI+90+360)%360;
+      let low=Infinity,high=-Infinity;
+      for(const p of pts){const projection=(p[0]-mx)*ux+(p[1]-my)*uy;low=Math.min(low,projection);high=Math.max(high,projection)}
+      // PCA axis direction is arbitrary, so skew sign alone is not a stable compass.
+      // A triangular arrow tip is the narrow end; compare perpendicular spread at
+      // both ends and point toward the end with less cross-axis width.
+      let lowSpread=0,highSpread=0,lowCount=0,highCount=0;
+      const span=Math.max(.01,high-low),perpX=-uy,perpY=ux;
+      for(const p of pts){
+        const dx=p[0]-mx,dy=p[1]-my,projection=dx*ux+dy*uy,perp=Math.abs(dx*perpX+dy*perpY);
+        if(projection<=low+span*.30){lowSpread+=perp;lowCount++}
+        if(projection>=high-span*.30){highSpread+=perp;highCount++}
+      }
+      if(!lowCount||!highCount)continue;
+      lowSpread/=lowCount;highSpread/=highCount;
+      const taper=Math.abs(lowSpread-highSpread)/Math.max(.5,lowSpread,highSpread);
+      if(taper<.16)continue;
+      const sign=lowSpread<highSpread?-1:1;
+      // Screen-space vector (0°=right, 90°=down) -> radar heading (0°=up, 90°=right).
+      const heading=(Math.atan2(uy*sign,ux*sign)*180/Math.PI+90+360)%360;
       const shapeQuality=Math.min(1,fill/.48)*Math.min(1,longSide/8);
-      const confidence=Math.max(0,Math.min(.94,.30+Math.min(.32,(elongation-1.3)*.17)+Math.min(.18,Math.abs(skew)*.22)+(1-centerDistance)*.10+shapeQuality*.08));
+      const confidence=Math.max(0,Math.min(.94,.30+Math.min(.32,(elongation-1.3)*.17)+Math.min(.18,taper*.22)+(1-centerDistance)*.10+shapeQuality*.08));
       const score=confidence+Math.min(.08,pts.length/1000);
       if(!best||score>best.score)best={score,detected:confidence>=.55,x:mx/w,y:my/h,heading,confidence,area:pts.length,elongation,skew};
     }
