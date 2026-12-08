@@ -75,3 +75,15 @@ The existing 174 specialty-guide entries remain text-level leads. They are not u
 - The Treedom interactive viewer exposes map, difficulty, floor/layer, spawn, extraction, boss, and container-category controls: https://sjzdtz.treedom.cn/test/
 - Treedom's public page records coverage additions for selected variants (including Baksh and underground Zero Dam) but also labels the coordinate set season-specific and continuously updated. The page's searchable text does not provide a direct coordinate export.
 - These are useful manual source indexes. They do not currently provide a validated, directly importable set of all six maps' specialty-item coordinates plus walkable road/door graph.
+
+
+## Additional open-source map-tool review — 2026-12-08
+
+A public six-map 3D/2D viewer (MapleEve/DF3dMapTool) was reviewed as a possible calibration lead. Its README describes six map packages, POI layers, floor metadata, world-to-image projection, and route playback. However, the repository explicitly states that its map data is for viewing within that program and prohibits redistribution or extraction of its assets without permission. Its DMAP packages are encrypted and the repository states all rights reserved. Therefore:
+
+- Do not copy, decrypt, extract, or redistribute its DMAP/GLB/map-image/POI assets into NOVA without explicit permission from the rights holder.
+- The public README may inform high-level architectural research (e.g. normalized projections and floor-aware graph design), but it is not a source of importable licensed map data.
+- Continue seeking official/publicly reusable map references or obtain explicit permission before importing third-party map datasets.
+- No NOVA map point or connection is promoted to VERIFIED by this review.
+
+Reference reviewed: https://github.com/MapleEve/DF3dMapTool (README and data-package notes checked 2026-12-08).
