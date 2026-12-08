@@ -27,7 +27,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 ## Current MVP capabilities
 
 - Responsive desktop and mobile radar interface.
-- Six map tabs.
+- Six map tabs: Zero Dam, Layali Grove, Baksh, Space City, Tide Prison, and AZ3 Nuclear Plant.
 - Import a local top-down map image (up to 6 MiB per map; the shared workspace accepts up to 50 MiB total).
 - Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
 - Zoom and pan the map.
