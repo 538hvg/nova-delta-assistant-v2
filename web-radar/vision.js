@@ -343,7 +343,8 @@
     function reset(){last=null;pending=null}
     function update(point){
       if(!point||![point.x,point.y,point.timestamp].every(Number.isFinite)||point.x<0||point.x>1||point.y<0||point.y>1)return null;
-      if(!last||point.timestamp-last.timestamp>maxGapMs||point.timestamp<last.timestamp){
+      if(last&&point.timestamp<last.timestamp)return null;
+      if(!last||point.timestamp-last.timestamp>maxGapMs){
         last={x:point.x,y:point.y,timestamp:point.timestamp};pending=null;
         return {...last,accepted:true,confirmed:false};
       }
