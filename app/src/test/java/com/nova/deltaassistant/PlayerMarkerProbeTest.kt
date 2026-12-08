@@ -44,12 +44,14 @@ class PlayerMarkerProbeTest {
 
     @Test fun detectsTheNarrowPointedEndOfATriangle() {
         val points = buildList {
-            for (x in 0..6) {
-                val halfWidth = x
-                for (y in (6 - halfWidth)..(6 + halfWidth)) add(y * 20 + x)
+            for (x in 0..12) {
+                val halfWidth = x / 3
+                for (y in (8 - halfWidth)..(8 + halfWidth)) add(y * 30 + x)
             }
         }
-        val heading = PlayerMarkerProbe.arrowHeading(points, 20, 2.0, 6.0)
+        val cx = points.sumOf { (it % 30).toDouble() } / points.size
+        val cy = points.sumOf { (it / 30).toDouble() } / points.size
+        val heading = PlayerMarkerProbe.arrowHeading(points, 30, cx, cy)
         assertEquals(180.0, heading!!, 8.0)
     }
 
