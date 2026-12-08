@@ -66,3 +66,9 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 ## Data and privacy
 
 The server stores the current shared workspace locally in `data/radar-state.json`; imported map images are embedded in that file. Stop the server to stop LAN access. Back up this file if you need to preserve the workspace.
+
+## Additional map-data research lead (2026-12-09)
+
+A publicly reachable community-hosted interactive map was found at https://sjzdtz.treedom.cn/test/ . Its page advertises point categories for Zero Dam, Longbow Valley, Space City and Baksh, and describes its displayed coordinates as a test-version dataset. This is a **research lead only**: NOVA has not imported its point arrays, has not verified its licensing or redistribution permission, and has not validated its coordinates against in-game captures. Do not treat the map's displayed category counts as NOVA catalog coverage. The official map tool remains the preferred place to cross-check current names, floors and extraction conditions.
+
+A separate technical write-up describes the official map page's JavaScript point arrays and a 4096×3072 Zero Dam tile coordinate basis, including a reported 1,423 Zero Dam loot markers. That write-up is not the original data file and is not permission to copy its contents. NOVA therefore continues to ship only the 18 explicitly attributed community spawn/extract records until the original coordinate data and reuse rights can be established.
