@@ -161,6 +161,24 @@ test('similarity tracker rejects textureless frames',()=>{
 });
 
 
+test('phone telemetry rejects stale, future, and out-of-order position packets',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const current={capturedAt:5000,sourceId:'pc-a'};
+  assert.equal(api.isFreshTelemetry({capturedAt:5100},current,5200,1800),true);
+  assert.equal(api.isFreshTelemetry({capturedAt:4900},current,5200,1800),false);
+  assert.equal(api.isFreshTelemetry({capturedAt:3300},null,5200,1800),false);
+  assert.equal(api.isFreshTelemetry({capturedAt:5300},null,5200,1800),false);
+  assert.equal(api.isFreshTelemetry({capturedAt:5100},null,5200,1800),true);
+});
+test('stale telemetry-lost events cannot erase a newer phone position',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const current={sourceId:'pc-a',capturedAt:8000};
+  assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:7900},current),false);
+  assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-b',capturedAt:8100},current),false);
+  assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8000},current),true);
+  assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8100},current),true);
+});
+
 test('position filter smooths normal movement and rejects a one-frame jump',()=>{
   const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.04,alpha:.5});
   const first=filter.update({x:.5,y:.5,timestamp:1000});
