@@ -10,7 +10,8 @@ const PORT = Number(process.env.PORT || 8787);
 const PIN = process.env.NOVA_RADAR_PIN || String(crypto.randomInt(0, 100000000)).padStart(8, '0');
 const DATA_DIR = path.join(ROOT, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'radar-state.json');
-const MAX_BODY = 10 * 1024 * 1024;
+// Six map images may each be up to 6 MiB; allow base64 + JSON overhead.
+const MAX_BODY = 50 * 1024 * 1024;
 let latest = null;
 const clients = new Set();
 const failures = new Map();
