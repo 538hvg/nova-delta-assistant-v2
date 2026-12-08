@@ -35,4 +35,22 @@ class PlayerMarkerProbeTest {
         assertEquals(null, PlayerMarkerProbe.shapeConfidence(area = 12, width = 5, height = 3, centerPenalty = -1))
     }
 
+    @Test fun rejectsSymmetricBrightBlobAsHavingNoReliableArrowTip() {
+        val points = buildList {
+            for (y in 0..4) for (x in 0..4) add(y * 20 + x)
+        }
+        assertEquals(null, PlayerMarkerProbe.arrowHeading(points, 20, 2.0, 2.0))
+    }
+
+    @Test fun detectsTheNarrowPointedEndOfATriangle() {
+        val points = buildList {
+            for (x in 0..6) {
+                val halfWidth = x
+                for (y in (6 - halfWidth)..(6 + halfWidth)) add(y * 20 + x)
+            }
+        }
+        val heading = PlayerMarkerProbe.arrowHeading(points, 20, 2.0, 6.0)
+        assertEquals(180.0, heading!!, 8.0)
+    }
+
 }
