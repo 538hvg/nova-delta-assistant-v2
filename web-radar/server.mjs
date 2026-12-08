@@ -10,17 +10,24 @@ const PORT = Number(process.env.PORT || 8787);
 const PIN = process.env.NOVA_RADAR_PIN || String(crypto.randomInt(0, 100000000)).padStart(8, '0');
 const DATA_DIR = path.join(ROOT, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'radar-state.json');
-// Six map images may each be up to 6 MiB; allow base64 + JSON overhead.
+// Six 6 MiB images plus base64 and JSON overhead.
 const MAX_BODY = 50 * 1024 * 1024;
+const MAX_SOURCE_ID = 128;
 let latest = null;
+let revision = 0;
+let persistQueue = Promise.resolve();
 const clients = new Set();
 const failures = new Map();
 
-try { fs.mkdirSync(DATA_DIR, { recursive: true }); latest = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); }
-catch { latest = null; }
+try {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  latest = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
+  revision = Number.isSafeInteger(latest?.revision) ? latest.revision : 0;
+} catch { latest = null; revision = 0; }
 
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
 function send(res, status, body, type='application/json; charset=utf-8') {
+  if (res.headersSent || res.destroyed) return;
   res.writeHead(status, { 'Content-Type': type, 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff' });
   res.end(typeof body === 'string' ? body : JSON.stringify(body));
 }
@@ -44,42 +51,81 @@ function lanAddresses() {
   return [...new Set(out)];
 }
 function broadcast(payload) {
-  const line = 'data: ' + JSON.stringify(payload) + '\n\n';
-  for (const res of clients) { try { res.write(line); } catch { clients.delete(res); } }
+  const line = 'id: ' + payload.revision + '\\ndata: ' + JSON.stringify(payload) + '\\n\\n';
+  for (const res of clients) {
+    try { if (!res.write(line)) res.once('drain', () => {}); }
+    catch { clients.delete(res); try { res.end(); } catch {} }
+  }
 }
-const server = http.createServer((req,res)=>{
-  const url = new URL(req.url, 'http://localhost');
+async function persist(value) {
+  const temp = STATE_FILE + '.' + process.pid + '.tmp';
+  await fs.promises.writeFile(temp, JSON.stringify(value), { encoding:'utf8', mode:0o600 });
+  await fs.promises.rename(temp, STATE_FILE);
+}
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0, tooLarge = false;
+    const chunks = [];
+    req.on('data', chunk => {
+      size += chunk.length;
+      if (size > MAX_BODY) { tooLarge = true; chunks.length = 0; }
+      else if (!tooLarge) chunks.push(chunk);
+    });
+    req.on('end', () => tooLarge ? reject(Object.assign(new Error('State too large'), {status:413})) : resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+const server = http.createServer(async (req,res)=>{
+  let url;
+  try { url = new URL(req.url, 'http://localhost'); }
+  catch { return send(res,400,{error:'Invalid URL'}); }
+
   if (url.pathname === '/api/info' && req.method === 'GET') return send(res,200,{pin:PIN,addresses:lanAddresses()});
   if (url.pathname === '/api/state' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
-    return send(res,200,latest || {state:null});
+    return send(res,200,latest || {state:null,revision});
   }
   if (url.pathname === '/events' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
-    res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive','X-Accel-Buffering':'no'});
-    res.write(': connected\n\n'); clients.add(res);
-    req.on('close',()=>clients.delete(res)); return;
+    res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache, no-transform','Connection':'keep-alive','X-Accel-Buffering':'no'});
+    res.write('retry: 2000\\n');
+    res.write(': connected\\n\\n');
+    clients.add(res);
+    // Every connection (including automatic EventSource reconnects) receives a fresh snapshot.
+    if (latest) res.write('id: ' + revision + '\\ndata: ' + JSON.stringify(latest) + '\\n\\n');
+    req.on('close',()=>clients.delete(res));
+    return;
   }
   if (url.pathname === '/api/state' && req.method === 'POST') {
     if (!authorized(req,res,url)) return;
-    let size=0, chunks=[];
-    req.on('data',chunk=>{size+=chunk.length;if(size>MAX_BODY){send(res,413,{error:'State too large'});req.destroy();}else chunks.push(chunk)});
-    req.on('end',()=>{
-      try {
-        const value=JSON.parse(Buffer.concat(chunks).toString('utf8'));
-        if (!value || !value.state || typeof value.state !== 'object' || typeof value.sourceId !== 'string') return send(res,400,{error:'Invalid state'});
-        const encoded=JSON.stringify(value);
-        if (encoded.length>MAX_BODY) return send(res,413,{error:'State too large'});
-        latest=value;
-        fs.writeFile(STATE_FILE,JSON.stringify(value),err=>{ if(err) console.error('State persistence failed:',err.message); });
-        broadcast(value);
-        return send(res,200,{ok:true});
-      } catch { return send(res,400,{error:'Malformed JSON'}); }
-    });
-    return;
+    try {
+      const raw = await readBody(req);
+      const value = JSON.parse(raw);
+      if (!value || !value.state || typeof value.state !== 'object' || Array.isArray(value.state) ||
+          typeof value.sourceId !== 'string' || value.sourceId.length < 1 || value.sourceId.length > MAX_SOURCE_ID ||
+          !value.state.maps || typeof value.state.maps !== 'object' || Array.isArray(value.state.maps)) {
+        return send(res,400,{error:'Invalid state'});
+      }
+      if (Buffer.byteLength(JSON.stringify(value),'utf8') > MAX_BODY) return send(res,413,{error:'State too large'});
+      const next = {...value, revision: revision + 1, updatedAt: Date.now()};
+      // Serialize disk writes so a slower earlier write can never replace a newer snapshot.
+      persistQueue = persistQueue.then(() => persist(next));
+      await persistQueue;
+      revision = next.revision;
+      latest = next;
+      broadcast(next);
+      return send(res,200,{ok:true,revision});
+    } catch (err) {
+      if (err.status === 413) return send(res,413,{error:'State too large'});
+      if (err instanceof SyntaxError) return send(res,400,{error:'Malformed JSON'});
+      console.error('State save failed:',err.message);
+      return send(res,500,{error:'Could not persist state'});
+    }
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res,405,{error:'Method not allowed'});
-  const requested = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname);
+  let requested;
+  try { requested = url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname); }
+  catch { return send(res,400,'Bad path','text/plain; charset=utf-8'); }
   const file = path.resolve(ROOT, '.' + requested);
   if (!file.startsWith(ROOT + path.sep)) return send(res,403,{error:'Forbidden'});
   fs.readFile(file,(err,data)=>{
@@ -88,10 +134,17 @@ const server = http.createServer((req,res)=>{
     if(req.method==='HEAD')res.end();else res.end(data);
   });
 });
+const heartbeat = setInterval(() => {
+  for (const res of clients) {
+    try { res.write(': heartbeat\\n\\n'); }
+    catch { clients.delete(res); try { res.end(); } catch {} }
+  }
+}, 25000);
+heartbeat.unref();
 server.listen(PORT,'0.0.0.0',()=>{
-  console.log('\nNOVA Web Radar is running.');
+  console.log('\\nNOVA Web Radar is running.');
   console.log('Open on this PC: http://localhost:'+PORT);
   for(const address of lanAddresses())console.log('Phone / LAN: '+address);
   console.log('Pairing PIN: '+PIN);
-  console.log('Keep this terminal open while syncing. Press Ctrl+C to stop.\n');
+  console.log('Keep this terminal open while syncing. Press Ctrl+C to stop.\\n');
 });
