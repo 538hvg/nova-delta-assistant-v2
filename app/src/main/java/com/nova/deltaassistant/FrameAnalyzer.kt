@@ -92,12 +92,18 @@ class FrameAnalyzer {
             }
             val task = recognizer.process(InputImage.fromBitmap(frame, 0))
             task.addOnSuccessListener { result ->
-                val text = result.textBlocks.joinToString("\n") { it.text }
-                    .replace(Regex("[\\t ]+"), " ")
-                    .trim()
-                ScreenFrameState.recordOcr(text)
+                // A completed OCR task can outlive the capture session that created it.
+                // Never let an old frame overwrite the state of a newly started session.
+                if (!closed.get()) {
+                    val text = result.textBlocks.joinToString("\n") { it.text }
+                        .replace(Regex("[\\t ]+"), " ")
+                        .trim()
+                    ScreenFrameState.recordOcr(text)
+                }
             }.addOnFailureListener {
-                ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+                if (!closed.get()) {
+                    ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+                }
             }.addOnCompleteListener {
                 if (!frame.isRecycled) frame.recycle()
                 processing.set(false)
