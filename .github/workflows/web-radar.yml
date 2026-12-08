@@ -38,3 +38,5 @@ jobs:
           grep -Eiq 'NOVA.*WEB RADAR|NOVA Web Radar' web-radar/index.html
           grep -q "'/api/state'" web-radar/server.mjs
           grep -q "'/events'" web-radar/server.mjs
+      - name: Run radar sync and persistence smoke tests
+        run: node web-radar/smoke-test.mjs
