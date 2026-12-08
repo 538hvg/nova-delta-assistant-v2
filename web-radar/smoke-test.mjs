@@ -35,7 +35,7 @@ const filter = vision.createPositionFilter({ maxStep: 0.1, confirmRadius: 0.03, 
 assert.equal(filter.update({ x: 0.2, y: 0.2, timestamp: now }).accepted, true, 'first position should initialize filter');
 assert.equal(filter.update({ x: 0.8, y: 0.8, timestamp: now + 100 }).accepted, false, 'single large position jump should be held');
 assert.equal(filter.update({ x: 0.81, y: 0.8, timestamp: now + 200 }).accepted, true, 'consistent second jump sample should confirm relocation');
-assert.equal(filter.update({ x: 0.3, y: 0.3, timestamp: now + 150 }).accepted, undefined, 'older position sample should be rejected');
+assert.equal(filter.update({ x: 0.3, y: 0.3, timestamp: now + 150 }), null, 'older position sample should be rejected');
 const heading = vision.createHeadingFilter({ alpha: 0.5 });
 heading.update(359);
 assert.ok(Math.min(Math.abs(heading.update(1) - 360), Math.abs(heading.update(1))) < 2, 'heading filter should interpolate across north without flipping to south');
