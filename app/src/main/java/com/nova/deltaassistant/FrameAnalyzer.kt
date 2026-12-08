@@ -1,7 +1,6 @@
 package com.nova.deltaassistant
 
 import android.graphics.Bitmap
-import android.graphics.Rect
 import android.content.ContentValues
 import android.content.Context
 import android.os.Build
@@ -121,21 +120,49 @@ class FrameAnalyzer {
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
-        val plane = image.planes[0]
+        require(image.format == android.graphics.PixelFormat.RGBA_8888) {
+            "不支持的屏幕帧像素格式：${image.format}"
+        }
+        val plane = image.planes.firstOrNull()
+            ?: throw IllegalStateException("屏幕帧缺少像素平面")
+        val width = image.width
+        val height = image.height
         val pixelStride = plane.pixelStride
         val rowStride = plane.rowStride
-        val paddedWidth = (rowStride / pixelStride).coerceAtLeast(image.width)
-        val padded = Bitmap.createBitmap(paddedWidth, image.height, Bitmap.Config.ARGB_8888)
+        require(width > 0 && height > 0 && pixelStride >= 4 &&
+            rowStride >= (width - 1) * pixelStride + 4
+        ) { "屏幕帧行/像素步长无效" }
+
+        // ImageReader rows may contain padding, and the final row's buffer may
+        // omit trailing padding. Decode by the documented strides instead of
+        // copying the entire padded buffer into a Bitmap (which can underflow).
+        val buffer = plane.buffer.duplicate()
+        val base = buffer.position()
+        val lastByte = base.toLong() + (height - 1L) * rowStride +
+            (width - 1L) * pixelStride + 3L
+        require(lastByte < buffer.limit().toLong()) { "屏幕帧像素缓冲区长度不足" }
+
+        val pixels = IntArray(width * height)
+        for (y in 0 until height) {
+            val rowOffset = base + y * rowStride
+            val outputOffset = y * width
+            for (x in 0 until width) {
+                val offset = rowOffset + x * pixelStride
+                val red = buffer.get(offset).toInt() and 0xff
+                val green = buffer.get(offset + 1).toInt() and 0xff
+                val blue = buffer.get(offset + 2).toInt() and 0xff
+                val alpha = buffer.get(offset + 3).toInt() and 0xff
+                pixels[outputOffset + x] =
+                    (alpha shl 24) or (red shl 16) or (green shl 8) or blue
+            }
+        }
+
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         try {
-            val buffer = plane.buffer.duplicate()
-            buffer.rewind()
-            padded.copyPixelsFromBuffer(buffer)
-            val crop = Rect(0, 0, image.width, image.height)
-            val result = Bitmap.createBitmap(padded, crop.left, crop.top, crop.width(), crop.height())
-            if (result !== padded && !padded.isRecycled) padded.recycle()
-            return result
+            bitmap.setPixels(pixels, 0, width, 0, 0, width, height)
+            return bitmap
         } catch (error: Throwable) {
-            if (!padded.isRecycled) padded.recycle()
+            if (!bitmap.isRecycled) bitmap.recycle()
             throw error
         }
     }
