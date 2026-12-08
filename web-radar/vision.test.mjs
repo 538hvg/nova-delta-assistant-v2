@@ -46,3 +46,23 @@ test('rejects degenerate affine calibration anchors',()=>{
 test('rejects invalid affine transform inputs',()=>{
   assert.equal(globalThis.NovaMinimapVision.applyAffineTransform(null,{x:0,y:0}),null);
 });
+
+test('tracks consistent minimap background translation across textured patches',()=>{
+  const w=96,h=80,prev=image(w,h),next=image(w,h);
+  // Deterministic textured background, shifted right 3 px and down 2 px.
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const v=(x*37+y*61+x*y*13)%180+30,i=(y*w+x)*4;
+    prev.data[i]=prev.data[i+1]=prev.data[i+2]=v;prev.data[i+3]=255;
+  }
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const sx=x-3,sy=y-2;if(sx<0||sy<0)continue;
+    const si=(sy*w+sx)*4,di=(y*w+x)*4;
+    next.data[di]=prev.data[si];next.data[di+1]=prev.data[si+1];next.data[di+2]=prev.data[si+2];next.data[di+3]=255;
+  }
+  const motion=globalThis.NovaMinimapVision.trackMinimapMotion(prev,next,{searchRadius:6,stride:8});
+  assert.ok(motion);assert.equal(motion.dx,3);assert.equal(motion.dy,2);assert.ok(motion.inliers>=4);
+});
+test('returns null for incompatible or textureless minimap frames',()=>{
+  assert.equal(globalThis.NovaMinimapVision.trackMinimapMotion(image(40,40),image(41,40)),null);
+  assert.equal(globalThis.NovaMinimapVision.trackMinimapMotion(image(40,40),image(40,40)),null);
+});
