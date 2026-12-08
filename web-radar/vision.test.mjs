@@ -254,6 +254,20 @@ test('keeps a compact triangular marker candidate',()=>{
   assert.ok(result);assert.ok(result.area>=5);assert.ok(result.confidence>0);
 });
 
+test('transforms compass headings through the map affine basis without a 90-degree offset',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const identity={a:1,b:0,d:0,e:1};
+  for(const [heading,expected] of [[0,0],[90,90],[180,180],[270,270]]){
+    const actual=api.transformHeading(identity,heading);
+    assert.ok(Math.abs(((actual-expected+540)%360)-180)<1e-8);
+  }
+});
+test('transforms compass headings through a rotated map calibration',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const angle=Math.PI/2,rotated={a:Math.cos(angle),b:-Math.sin(angle),d:Math.sin(angle),e:Math.cos(angle)};
+  assert.ok(Math.abs(api.transformHeading(rotated,0)-270)<1e-8);
+  assert.ok(Math.abs(api.transformHeading(rotated,90)-0)<1e-8);
+});
 test('heading filter smooths across the zero-degree boundary',()=>{
   const filter=globalThis.NovaMinimapVision.createHeadingFilter({alpha:.5});
   assert.equal(filter.update(359),359);
