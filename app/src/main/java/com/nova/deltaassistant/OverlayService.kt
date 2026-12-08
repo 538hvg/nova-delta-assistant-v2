@@ -346,8 +346,12 @@ class OverlayService : Service() {
                         moved = true
                     }
                     if (moved) {
-                        val maxX = (resources.displayMetrics.widthPixels - view.width).coerceAtLeast(0)
-                        val maxY = (resources.displayMetrics.heightPixels - view.height).coerceAtLeast(0)
+                        // Clamp the whole overlay, not just the 34dp badge. When the
+                        // panel is expanded its body is much wider/taller than the handle.
+                        val overlayWidth = root?.width?.takeIf { it > 0 } ?: view.width
+                        val overlayHeight = root?.height?.takeIf { it > 0 } ?: view.height
+                        val maxX = (resources.displayMetrics.widthPixels - overlayWidth).coerceAtLeast(0)
+                        val maxY = (resources.displayMetrics.heightPixels - overlayHeight).coerceAtLeast(0)
                         params.x = (startX - dx.toInt()).coerceIn(0, maxX)
                         params.y = (startY + dy.toInt()).coerceIn(0, maxY)
                         root?.let { viewRoot ->
