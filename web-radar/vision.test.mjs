@@ -84,3 +84,19 @@ test('rejects low-confidence or implausibly large frame motion for calibration r
   assert.equal(api.rebaseAffineTransform(transform,{dx:2,dy:1,confidence:.1}),null);
   assert.equal(api.rebaseAffineTransform(transform,{dx:90,dy:0,confidence:.9}),null);
 });
+
+test('robust affine calibration rejects a mis-clicked landmark',()=>{
+  const pairs=[
+    {sx:0,sy:0,tx:.1,ty:.2},{sx:1,sy:0,tx:.8,ty:.2},
+    {sx:0,sy:1,tx:.1,ty:.9},{sx:1,sy:1,tx:.8,ty:.9},
+    {sx:.5,sy:.4,tx:.98,ty:.03}
+  ];
+  const t=globalThis.NovaMinimapVision.estimateAffineRansac(pairs,{threshold:.01});
+  assert.ok(t);assert.equal(t.inliers,4);assert.equal(t.outliers,1);
+  const p=globalThis.NovaMinimapVision.applyAffineTransform(t,{x:.5,y:.5});
+  assert.ok(Math.abs(p.x-.45)<1e-8);assert.ok(Math.abs(p.y-.55)<1e-8);
+});
+test('robust affine calibration rejects insufficient consensus',()=>{
+  const pairs=[{sx:0,sy:0,tx:0,ty:0},{sx:1,sy:0,tx:1,ty:1},{sx:0,sy:1,tx:1,ty:0},{sx:1,sy:1,tx:0,ty:1}];
+  assert.equal(globalThis.NovaMinimapVision.estimateAffineRansac(pairs,{threshold:.0001}),null);
+});
