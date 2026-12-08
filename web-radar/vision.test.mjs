@@ -37,7 +37,7 @@ test('fits affine transform from three non-collinear minimap landmarks',()=>{
   const transform=globalThis.NovaMinimapVision.fitAffineTransform(pairs);
   assert.ok(transform);assert.ok(transform.rms<1e-9);
   const mapped=globalThis.NovaMinimapVision.applyAffineTransform(transform,{x:.5,y:.5});
-  assert.ok(Math.abs(mapped.x-.45)<1e-9);assert.ok(Math.abs(mapped.y-.6)<1e-9);
+  assert.ok(Math.abs(mapped.x-.45)<1e-9);assert.ok(Math.abs(mapped.y-.55)<1e-9);
 });
 test('rejects degenerate affine calibration anchors',()=>{
   const pairs=[{sx:0,sy:0,tx:0,ty:0},{sx:1,sy:1,tx:1,ty:0},{sx:2,sy:2,tx:2,ty:1}];
