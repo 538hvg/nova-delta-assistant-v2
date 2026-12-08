@@ -141,3 +141,21 @@ test('similarity RANSAC removes a bad frame landmark track',()=>{
 test('rejects degenerate similarity tracks',()=>{
   assert.equal(globalThis.NovaMinimapVision.fitSimilarityTransform([{sx:1,sy:1,tx:2,ty:2},{sx:1,sy:1,tx:3,ty:3}]),null);
 });
+
+test('tracks textured minimap landmarks through translation, rotation and scale',()=>{
+  const api=globalThis.NovaMinimapVision,w=120,h=112,prev=image(w,h),next=image(w,h);
+  let seed=73;for(let y=0;y<h;y++)for(let x=0;x<w;x++){seed=(seed*1664525+1013904223)>>>0;const v=(seed>>>24);const i=(y*w+x)*4;prev.data[i]=prev.data[i+1]=prev.data[i+2]=v;prev.data[i+3]=255}
+  const scale=1.035,angle=.055,cs=scale*Math.cos(angle),sn=scale*Math.sin(angle),cx=(w-1)/2,cy=(h-1)/2,dx=2,dy=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const qx=x-cx-dx,qy=y-cy-dy,sx=Math.round((cs*qx+sn*qy)/(scale*scale)+cx),sy=Math.round((-sn*qx+cs*qy)/(scale*scale)+cy);
+    if(sx<0||sy<0||sx>=w||sy>=h)continue;const si=(sy*w+sx)*4,di=(y*w+x)*4;
+    next.data[di]=prev.data[si];next.data[di+1]=prev.data[si+1];next.data[di+2]=prev.data[si+2];next.data[di+3]=255;
+  }
+  const motion=api.trackMinimapSimilarity(prev,next,{searchRadius:10,stride:12,minMatches:5,maxPatchError:38,ransacThreshold:3,minConfidence:.2});
+  assert.ok(motion);assert.ok(Math.abs(motion.scale-scale)<.08);assert.ok(Math.abs(motion.rotation-angle)<.08);
+  assert.ok(motion.inliers>=5);assert.ok(motion.confidence>=.2);
+});
+test('similarity tracker rejects textureless frames',()=>{
+  const api=globalThis.NovaMinimapVision;
+  assert.equal(api.trackMinimapSimilarity(image(96,96),image(96,96)),null);
+});
