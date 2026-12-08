@@ -214,6 +214,9 @@ test('phone telemetry rejects stale, future, and out-of-order position packets',
   assert.equal(api.isFreshTelemetry({capturedAt:3300},null,5200,1800),false);
   assert.equal(api.isFreshTelemetry({capturedAt:5300},null,5200,1800),false);
   assert.equal(api.isFreshTelemetry({capturedAt:5100},null,5200,1800),true);
+  assert.equal(api.isFreshTelemetry({capturedAt:3400},null,5200,1800),true);
+  assert.equal(api.isFreshTelemetry({capturedAt:3399},null,5200,1800),false);
+  assert.equal(api.isFreshTelemetry({sourceId:'legacy'},null,5200,1800),false);
 });
 test('stale telemetry-lost events cannot erase a newer phone position',()=>{
   const api=globalThis.NovaMinimapVision;
