@@ -7,7 +7,7 @@ const VERIFICATIONS=['unverified','community','verified'];
 function validateCatalog(value){
  if(!value||typeof value!=='object'||value.schemaVersion!==1||!Array.isArray(value.records))throw new Error('点位库格式无效：需要 schemaVersion=1 和 records 数组');
  if(value.records.length>12000)throw new Error('单次导入最多允许 12000 个点位');
- const ids=new Set();
+ const ids=new Set(),counts=new Map();
  for(let i=0;i<value.records.length;i++){
   const p=value.records[i],label='第 '+(i+1)+' 条点位';
   if(!p||typeof p!=='object'||!MAPS.includes(p.map)||typeof p.id!=='string'||!p.id.trim()||p.id.length>128||typeof p.name!=='string'||!p.name.trim()||p.name.length>160)throw new Error(label+'：地图、ID 或名称无效');
@@ -17,6 +17,8 @@ function validateCatalog(value){
   for(const [key,max] of [['floor',80],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
   if(typeof p.source!=='string'||!p.source.trim())throw new Error(label+'：必须填写来源，不能导入无来源坐标');
   if(p.verification!=null&&!VERIFICATIONS.includes(p.verification))throw new Error(label+'：核验状态无效');
+  const count=(counts.get(p.map)||0)+1;counts.set(p.map,count);
+  if(count>2000)throw new Error(p.map+'：单张地图最多允许 2000 个点位');
   const identity=p.map+'|'+p.id;
   if(ids.has(identity))throw new Error(label+'：同一地图内存在重复 ID');
   ids.add(identity);
@@ -27,6 +29,8 @@ function mergeCatalog(workspace,catalog){
  validateCatalog(catalog);
  const next=JSON.parse(JSON.stringify(workspace||{map:MAPS[0],maps:{}}));
  if(!next.maps||typeof next.maps!=='object')next.maps={};
+ const incoming=new Map();for(const record of catalog.records)incoming.set(record.map,(incoming.get(record.map)||0)+1);
+ for(const [mapName,count] of incoming){const existing=next.maps[mapName]?.points?.length||0;if(existing+count>2000)throw new Error(mapName+'：导入后将超过每张地图 2000 个点位的上限');}
  let added=0,duplicates=0;
  for(const record of catalog.records){
   const map=next.maps[record.map]||(next.maps[record.map]={image:null,points:[],route:[],player:null});
@@ -43,7 +47,7 @@ function exportCatalog(workspace){
   if(!MAPS.includes(mapName))continue;
   for(const point of map.points||[]){
    if(!point||!TYPES.includes(point.type))continue;
-   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',subtype:point.subtype||'',condition:point.condition||'',source:point.source||'',verification:point.verification||'unverified',updatedAt:point.updatedAt||Date.now()});
+   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',subtype:point.subtype||'',condition:point.condition||'',source:point.source||'manual:user-entered',verification:point.verification||'unverified',updatedAt:point.updatedAt||Date.now()});
   }
  }
  return {schemaVersion:1,generatedAt:new Date().toISOString(),coordinateSystem:'normalized-map-image-0-to-1',records};
