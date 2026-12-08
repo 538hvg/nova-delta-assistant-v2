@@ -150,6 +150,7 @@ try {
   controller.abort();
   assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
   assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
+  assert.ok(eventText.includes('"type":"telemetry_lost"'), 'lost tracking state should reach connected phone radar');
   assert.ok(eventText.includes('data: ') && eventText.includes('\n\n'), 'SSE snapshot must use valid event framing');
   assert.ok(/id: telemetry-\d+\ndata: \{"type":"telemetry"/.test(eventText), 'PC telemetry must use valid SSE event framing');
 
