@@ -12,6 +12,9 @@ header{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:
 label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,input,button{font:inherit;color:inherit;background:#0a1520;border:1px solid #2b4358;border-radius:8px;padding:9px;width:100%;min-height:38px}button{cursor:pointer;background:#14283a}button:hover{border-color:var(--cyan)}button.primary{background:#0c5362;border-color:#16899b}button.danger{border-color:#773b48;color:#ff9ca6}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.small{font-size:11px;color:var(--muted)}.map-shell{position:relative;min-height:65vh;background:#09131c;border:1px solid #294154;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.map-shell canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none}.empty{z-index:1;text-align:center;pointer-events:none;padding:20px;color:#91a6b8}.empty b{display:block;color:#d8e8f2;font-size:18px;margin-bottom:8px}.map-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.map-tools button{width:auto;min-height:34px;padding:6px 10px;font-size:12px}.map-tools button.active{border-color:var(--cyan);color:var(--cyan);background:#103341}.point{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #203244}.dot{width:10px;height:10px;border-radius:50%;flex:none}.point .meta{flex:1;min-width:0}.point strong{display:block;font-size:12px}.point small{color:var(--muted)}.point button{width:auto;min-height:28px;padding:3px 8px}.code{font:700 18px ui-monospace,monospace;color:var(--gold);letter-spacing:2px}.syncbox{background:#0a1722;border:1px solid #284256;padding:10px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}.notice{border-left:3px solid var(--gold);padding:8px 10px;background:#2a2418;color:#d9c89e;font-size:11px;margin-top:12px}.pill{display:inline-block;border:1px solid #315168;border-radius:99px;padding:3px 8px;font-size:11px;color:#9dc9dc}.route{color:#b8e9f0;font-size:12px;line-height:1.8}.hide{display:none!important}
 @media(max-width:1050px){.layout{grid-template-columns:230px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .panel{height:max-content}}
 @media(max-width:680px){header{height:52px;padding:0 12px}.layout{display:flex;flex-direction:column;padding:8px;gap:8px}.map-shell{min-height:54vh;order:0}.left{order:1}.right{order:2;display:flex;flex-direction:column}.panel{padding:12px}.map-tools{margin-bottom:6px}.left .panel{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.left h3,.left .full{grid-column:1/-1}.left label{margin-top:8px}}
+ .capture-stage{position:relative;width:100%;aspect-ratio:16/9;background:#050a10;border:1px solid #315168;border-radius:8px;overflow:hidden;touch-action:none}
+.capture-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050a10}
+.capture-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
  .map-source{display:inline-flex;align-items:center;width:auto;min-height:34px;padding:6px 10px;border:1px solid #2b6675;border-radius:8px;color:#75d8e7;text-decoration:none;font-size:12px;background:#102a35} .map-source:hover{border-color:var(--cyan)} </style>
 </head>
 <body>
@@ -28,6 +31,19 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <button class="primary full" id="placeMode">地图点选：关闭</button>
 <div class="row full" style="margin-top:8px"><button id="setPlayer">设为当前位置</button><button id="clearMap" class="danger">清空本图点位</button></div>
 <div class="notice full">当前版本不内置未经校准的游戏坐标。导入对应地图底图后，点选标记才会成为你的地图坐标。</div>
+</section>
+<section class="panel full" id="pcCapturePanel" style="display:none;margin-top:12px">
+<h3>电脑游戏采集 / PC CAPTURE</h3>
+<div class="small">仅在电脑本机选择游戏窗口。画面只在本机浏览器预览，不上传手机；先框选小地图区域，后续识别模块再读取该区域。</div>
+<div class="row" style="margin-top:10px"><button class="primary" id="captureStart">选择游戏窗口</button><button id="captureStop" disabled>停止采集</button></div>
+<div class="capture-stage" id="captureStage" style="display:none;margin-top:10px">
+<video id="captureVideo" autoplay muted playsinline></video>
+<canvas id="captureCrop"></canvas>
+</div>
+<div class="small" id="captureStatus" style="margin-top:8px">尚未选择窗口。点击后在系统弹窗中选择《三角洲行动》窗口或游戏所在显示器。</div>
+<div class="small" id="cropStatus">小地图区域：未框选</div>
+<button id="cropReset" style="margin-top:8px" disabled>清除框选</button>
+<div class="notice">浏览器会弹出系统授权窗口，必须由你亲自选择共享窗口。建议先用无边框窗口模式；独占全屏能否捕获取决于系统和显卡驱动。</div>
 </section>
 </aside>
 <section>
@@ -96,6 +112,34 @@ async function pushState(){if(!pin)return;saveCurrent();try{const r=await fetch(
 function connect(){if(!pin){$('syncStatus').textContent='● 输入配对码以连接';return}if(eventSource)eventSource.close();fetch('/api/state?pin='+encodeURIComponent(pin)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(v.state){applyRemote(v.state)}eventSource=new EventSource('/events?pin='+encodeURIComponent(pin));eventSource.onmessage=e=>{try{const v=JSON.parse(e.data);if(v.type==='telemetry'){if(v.map===state.map&&v.confidence>=0.55){state.player={x:v.x,y:v.y,heading:v.heading,confidence:v.confidence,source:'PC游戏画面',capturedAt:v.capturedAt};current().player=state.player;draw();$('deviceInfo').textContent='PC定位已更新 · 置信度 '+Math.round(v.confidence*100)+'%';}}else if(v.sourceId!==sourceId)applyRemote(v.state)}catch{}};eventSource.onopen=()=>$('syncStatus').textContent='● 实时同步已连接';eventSource.onerror=()=>$('syncStatus').textContent='● 同步重连中';$('pairInput').value=pin;$('deviceInfo').textContent='已加入同一雷达房间';}).catch(()=>$('syncStatus').textContent='● 配对失败：检查配对码和网络')}
 function applyRemote(v){if(!v||!v.maps)return;remoteApplying=true;state=v;state.map=state.map||'零号大坝';$('mapSelect').value=state.map;syncCurrent();loadImage();list();remoteApplying=false}
 $('pairBtn').onclick=()=>{pin=$('pairInput').value.trim();if(!/^\d{8}$/.test(pin)){alert('请输入 8 位配对码');return}history.replaceState(null,'','?room='+pin);connect()};
+// PC-only screen capture preview and minimap crop selection. No frames leave this browser.
+let captureStream=null,cropRect=null,cropDrag=null;
+const pcHost=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='::1';
+if(pcHost){
+ $('pcCapturePanel').style.display='block';
+ const video=$('captureVideo'),cropCanvas=$('captureCrop'),cropCtx=cropCanvas.getContext('2d');
+ function resizeCropCanvas(){const r=cropCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cropCanvas.width=Math.max(1,Math.round(r.width*d));cropCanvas.height=Math.max(1,Math.round(r.height*d));cropCtx.setTransform(d,0,0,d,0,0);drawCrop()}
+ function drawCrop(){const r=cropCanvas.getBoundingClientRect();cropCtx.clearRect(0,0,r.width,r.height);if(cropRect){cropCtx.fillStyle='rgba(0,0,0,.48)';cropCtx.fillRect(0,0,r.width,r.height);cropCtx.clearRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.strokeStyle='#ff4058';cropCtx.lineWidth=2;cropCtx.strokeRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.fillStyle='#ff4058';cropCtx.font='12px system-ui';cropCtx.fillText('小地图区域',cropRect.x*r.width+5,Math.max(14,cropRect.y*r.height-5));}}
+ function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+ $('captureStart').onclick=async()=>{
+  if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
+  try{
+   captureStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+   video.srcObject=captureStream;await video.play();
+   const track=captureStream.getVideoTracks()[0];try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
+   $('captureStage').style.display='block';$('captureStop').disabled=false;$('cropReset').disabled=false;
+   $('captureStatus').textContent='已连接：'+(track.label||'屏幕/窗口')+'。拖动鼠标框选小地图区域。';
+   track.addEventListener('ended',stopCapture,{once:true});resizeCropCanvas();
+  }catch(err){$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}
+ };
+ function stopCapture(){if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
+ $('captureStop').onclick=stopCapture;
+ $('cropReset').onclick=()=>{cropRect=null;drawCrop();$('cropStatus').textContent='小地图区域：未框选'};
+ cropCanvas.addEventListener('pointerdown',e=>{if(!captureStream)return;const p=cropPoint(e);cropDrag={x:p.x,y:p.y};cropRect={x:p.x,y:p.y,w:0,h:0};cropCanvas.setPointerCapture(e.pointerId);drawCrop()});
+ cropCanvas.addEventListener('pointermove',e=>{if(!cropDrag)return;const p=cropPoint(e);cropRect={x:Math.min(cropDrag.x,p.x),y:Math.min(cropDrag.y,p.y),w:Math.abs(p.x-cropDrag.x),h:Math.abs(p.y-cropDrag.y)};drawCrop()});
+ cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。目前仅完成预览和区域选择，尚未识别玩家位置。'});
+ window.addEventListener('resize',resizeCropCanvas);
+}
 async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.addEventListener('resize',resize);state.map='零号大坝';syncCurrent();resize();list();init();
