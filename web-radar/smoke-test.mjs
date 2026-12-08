@@ -137,6 +137,16 @@ try {
     if (part.done) break;
     eventText += new TextDecoder().decode(part.value);
   }
+  const lostResponse = await fetch(base + '/api/telemetry?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 'telemetry_lost', sourceId: 'pc-game-capture', map: '零号大坝', capturedAt: Date.now() })
+  });
+  assert.equal(lostResponse.status, 200, 'lost tracking event should be accepted');
+  for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry_lost"'); i++) {
+    const part = await reader.read();
+    if (part.done) break;
+    eventText += new TextDecoder().decode(part.value);
+  }
   controller.abort();
   assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
   assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
@@ -149,7 +159,7 @@ try {
   assert.equal(restored.revision, 1, 'workspace revision should survive server restart');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
 
-  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, persistence.');
+  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
 } finally {
   await stop();
   await rm(dataDir, { recursive: true, force: true });
