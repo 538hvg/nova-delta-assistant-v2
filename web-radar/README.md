@@ -24,6 +24,11 @@ A responsive browser-based map workspace for desktop and phone. The desktop runs
 
 If Windows Firewall asks, allow Node.js only on **Private networks**. Do not expose port 8787 to the public internet or configure router port forwarding.
 
+## Map reference source
+
+- Official Delta Force map tool: https://df.qq.com/cp/a20240729directory/ . Use it to verify current map layers, floor variants, spawn points, loot locations, and extraction coordinates before entering them into this workspace.
+- The radar deliberately does not scrape or silently copy third-party map assets. The current workflow is to import a map image you are authorized to use, then calibrate points against the selected image. Do not treat text-only region references as precise coordinates.
+
 ## Current MVP capabilities
 
 - Responsive desktop and mobile radar interface.
