@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
 const PIN = process.env.NOVA_RADAR_PIN || String(crypto.randomInt(0, 100000000)).padStart(8, '0');
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = process.env.NOVA_RADAR_DATA_DIR || path.join(ROOT, 'data');
 const STATE_FILE = path.join(DATA_DIR, 'radar-state.json');
 // Six 6 MiB images plus base64 and JSON overhead.
 const MAX_BODY = 50 * 1024 * 1024;
@@ -18,6 +18,7 @@ let revision = 0;
 let persistQueue = Promise.resolve();
 const clients = new Set();
 const failures = new Map();
+let listenPort = PORT;
 
 try {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -46,7 +47,7 @@ function authorized(req, res, url) {
 function lanAddresses() {
   const out=[];
   for (const list of Object.values(os.networkInterfaces())) for (const n of list || []) {
-    if (n.family === 'IPv4' && !n.internal) out.push('http://' + n.address + ':' + PORT);
+    if (n.family === 'IPv4' && !n.internal) out.push('http://' + n.address + ':' + listenPort);
   }
   return [...new Set(out)];
 }
