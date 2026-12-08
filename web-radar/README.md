@@ -33,7 +33,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Zoom and pan the map.
 - Build a multi-target order using nearest-neighbour straight-line distance.
 - Export/import map data as JSON.
-- Real-time LAN synchronization of map selection, map image, markers, player position, and route state.
+- Real-time LAN synchronization of map selection, map image, markers, player position, and route state.\n- Automatic full-state snapshot on every SSE connection/reconnection, plus keepalive heartbeats.\n- Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
 - Server persists the latest shared workspace in `data/radar-state.json`.
 
 ## Important accuracy and safety limits
@@ -42,7 +42,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - The route order is a straight-line ordering aid. It does not know walls, floors, locked doors, traversal restrictions, or actual in-game walkable paths.
 - This browser MVP does not read the live game screen and does not automatically know the player's spawn or current position. Set the player marker manually. A future phone companion may provide minimap recognition, subject to separate implementation and device testing.
 - LAN pairing is intended for a trusted private network only. The PIN is a room access code, not an internet-grade authentication system. Do not share it publicly.
-- The server uses plain HTTP on the local network. Avoid untrusted Wi-Fi.
+- The server uses plain HTTP on the local network. Avoid untrusted Wi-Fi. The pairing PIN is sent in the local request URL; use only a trusted LAN and do not expose server logs or URLs publicly.
 
 ## Data and privacy
 
