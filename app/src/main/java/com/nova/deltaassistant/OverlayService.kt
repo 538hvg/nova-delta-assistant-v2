@@ -96,6 +96,8 @@ class OverlayService : Service() {
             setPadding(dp(8), dp(5), dp(8), dp(5))
         }
         title.layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+        title.isClickable = true
+        title.isFocusable = true
         // The badge itself owns both tap and drag gestures. A parent touch listener
         // cannot reliably drag a clickable child, while a child click listener
         // prevents the parent from receiving the gesture.
@@ -337,8 +339,10 @@ class OverlayService : Service() {
                         moved = true
                     }
                     if (moved) {
-                        params.x = (startX - dx.toInt()).coerceAtLeast(0)
-                        params.y = (startY + dy.toInt()).coerceAtLeast(0)
+                        val maxX = (resources.displayMetrics.widthPixels - view.width).coerceAtLeast(0)
+                        val maxY = (resources.displayMetrics.heightPixels - view.height).coerceAtLeast(0)
+                        params.x = (startX - dx.toInt()).coerceIn(0, maxX)
+                        params.y = (startY + dy.toInt()).coerceIn(0, maxY)
                         root?.let { viewRoot ->
                             runCatching { windowManager?.updateViewLayout(viewRoot, params) }
                         }
@@ -355,7 +359,13 @@ class OverlayService : Service() {
                     }
                     return true
                 }
-                MotionEvent.ACTION_CANCEL -> return true
+                MotionEvent.ACTION_CANCEL -> {
+                    if (moved) {
+                        getSharedPreferences("nova_overlay", MODE_PRIVATE).edit()
+                            .putInt("x", params.x).putInt("y", params.y).apply()
+                    }
+                    return true
+                }
             }
             return true
         }
