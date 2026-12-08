@@ -1,6 +1,6 @@
 # NOVA Web Radar (LAN MVP)
 
-A responsive browser-based map workspace for desktop and phone. The desktop runs a tiny Node.js server; a phone on the same trusted Wi-Fi opens the desktop's LAN URL and shares the same map, markers, and route plan in real time.
+A responsive browser-based map workspace for desktop and phone. **The game runs on the PC; the phone is the radar display.** The PC runs the Node.js server and will host the game-screen capture/recognition source. The phone on the same trusted Wi-Fi opens the PC's LAN URL and receives the live player marker and shared map state.
 
 ## Requirements
 
@@ -40,7 +40,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 
 - The project does **not** ship guessed or unverified in-game map coordinates. Import the correct map variant/layer and manually calibrate points against that image.
 - The route order is a straight-line ordering aid. It does not know walls, floors, locked doors, traversal restrictions, or actual in-game walkable paths.
-- This browser MVP does not read the live game screen and does not automatically know the player's spawn or current position. Set the player marker manually. A future phone companion may provide minimap recognition, subject to separate implementation and device testing.
+- The PC-to-phone telemetry transport is implemented and covered by a smoke test, but the PC game-screen capture, minimap recognition, and conversion from minimap pixels to calibrated full-map coordinates are **not implemented yet**. Until that PC recognition pipeline is complete, the live player marker must be set manually. The Android screen-capture app is not the intended game capture device for this architecture.
 - LAN pairing is intended for a trusted private network only. The PIN is shown only to loopback (desktop-local) requests; LAN clients cannot retrieve it from `/api/info`. The PIN is a room access code, not an internet-grade authentication system. Do not share it publicly.
 - The server uses plain HTTP on the local network. Avoid untrusted Wi-Fi. The pairing PIN is sent in the local request URL; use only a trusted LAN and do not expose server logs or URLs publicly.
 
