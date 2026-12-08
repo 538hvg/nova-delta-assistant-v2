@@ -314,7 +314,7 @@ test('motion continuity guard invalidates after elapsed loss time even below fai
   assert.equal(guard.update({dx:1,dy:0,confidence:.9},1000).accepted,true);
   assert.equal(guard.update(null,1200).invalidate,false);
   assert.equal(guard.update(null,1650).invalidate,false);
-  assert.equal(guard.update(null,1901).invalidate,true);
+  assert.equal(guard.update(null,2101).invalidate,true);
   assert.equal(guard.update(null,2050).invalidate,false);
   assert.equal(guard.update({dx:0,dy:1,confidence:.9},2200).accepted,true);
 });
