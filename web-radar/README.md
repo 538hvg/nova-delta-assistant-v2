@@ -1,0 +1,49 @@
+# NOVA Web Radar (LAN MVP)
+
+A responsive browser-based map workspace for desktop and phone. The desktop runs a tiny Node.js server; a phone on the same trusted Wi-Fi opens the desktop's LAN URL and shares the same map, markers, and route plan in real time.
+
+## Requirements
+
+- Node.js 18 or newer on the desktop.
+- Desktop and phone on the same trusted local network.
+- No npm packages or external services are required.
+
+## Start on Windows
+
+1. Install Node.js 18+ if it is not already installed.
+2. Open PowerShell in this `web-radar` folder.
+3. Run:
+
+   ```powershell
+   node server.mjs
+   ```
+
+4. On the desktop, open `http://localhost:8787`.
+5. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. The page joins the same room automatically; if prompted, enter the PIN.
+6. Keep the PowerShell window open while using phone/desktop sync.
+
+If Windows Firewall asks, allow Node.js only on **Private networks**. Do not expose port 8787 to the public internet or configure router port forwarding.
+
+## Current MVP capabilities
+
+- Responsive desktop and mobile radar interface.
+- Six map tabs.
+- Import a local top-down map image (up to 6 MiB).
+- Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
+- Zoom and pan the map.
+- Build a multi-target order using nearest-neighbour straight-line distance.
+- Export/import map data as JSON.
+- Real-time LAN synchronization of map selection, map image, markers, player position, and route state.
+- Server persists the latest shared workspace in `data/radar-state.json`.
+
+## Important accuracy and safety limits
+
+- The project does **not** ship guessed or unverified in-game map coordinates. Import the correct map variant/layer and manually calibrate points against that image.
+- The route order is a straight-line ordering aid. It does not know walls, floors, locked doors, traversal restrictions, or actual in-game walkable paths.
+- This browser MVP does not read the live game screen and does not automatically know the player's spawn or current position. Set the player marker manually. A future phone companion may provide minimap recognition, subject to separate implementation and device testing.
+- LAN pairing is intended for a trusted private network only. The PIN is a room access code, not an internet-grade authentication system. Do not share it publicly.
+- The server uses plain HTTP on the local network. Avoid untrusted Wi-Fi.
+
+## Data and privacy
+
+The server stores the current shared workspace locally in `data/radar-state.json`; imported map images are embedded in that file. Stop the server to stop LAN access. Back up this file if you need to preserve the workspace.
