@@ -184,3 +184,22 @@ test('position filter confirms a sustained relocation and resets after signal lo
   const fresh=filter.update({x:.95,y:.95,timestamp:1540});
   assert.equal(fresh.accepted,true);
 });
+
+
+test('rejects thin line and sparse bright speckles in the center ROI',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const line=image();for(let y=53;y<=67;y++)pixel(line,80,y);
+  assert.equal(api.detectPlayerArrow(line),null);
+  const speckles=image();for(const [x,y] of [[77,56],[80,57],[83,59],[78,63],[82,65],[80,68]])pixel(speckles,x,y);
+  assert.equal(api.detectPlayerArrow(speckles),null);
+});
+test('rejects large bright text-like block away from the player marker',()=>{
+  const img=image();
+  for(let y=50;y<70;y++)for(let x=91;x<108;x++)pixel(img,x,y);
+  assert.equal(globalThis.NovaMinimapVision.detectPlayerArrow(img),null);
+});
+test('keeps a compact triangular marker candidate',()=>{
+  const img=image();triangle(img,'up');
+  const result=globalThis.NovaMinimapVision.detectPlayerArrow(img);
+  assert.ok(result);assert.ok(result.area>=5);assert.ok(result.confidence>0);
+});
