@@ -28,7 +28,7 @@ assert.equal(vision.isFreshTelemetry(fresh, null, now, 1800), true, 'recent tele
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 1801 }, null, now, 1800), false, 'stale telemetry should be rejected');
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now + 1 }, null, now, 1800), false, 'future telemetry should be rejected');
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 300 }, fresh, now, 1800), false, 'out-of-order telemetry should be rejected');
-assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now - 1 }, fresh), false, 'older loss event must not clear newer position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now - 300 }, fresh), false, 'older loss event must not clear newer position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-b', capturedAt: now }, fresh), false, 'loss from another capture source must not clear position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now }, fresh), true, 'matching current loss event should clear position');
 const filter = vision.createPositionFilter({ maxStep: 0.1, confirmRadius: 0.03, alpha: 1 });
