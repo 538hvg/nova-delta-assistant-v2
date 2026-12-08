@@ -142,7 +142,8 @@ const heartbeat = setInterval(() => {
   }
 }, 25000);
 heartbeat.unref();
-server.listen(PORT,'0.0.0.0',()=>{\n  listenPort = server.address().port;
+server.listen(PORT,'0.0.0.0',()=>{
+  listenPort = server.address().port;
   console.log('\\nNOVA Web Radar is running.');
   console.log('Open on this PC: http://localhost:'+listenPort);
   for(const address of lanAddresses())console.log('Phone / LAN: '+address);
