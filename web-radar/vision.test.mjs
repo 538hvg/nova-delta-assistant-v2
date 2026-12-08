@@ -309,6 +309,16 @@ test('motion continuity guard invalidates calibration after sustained tracking l
   assert.equal(guard.update(null,1720).invalidate,false);
   assert.equal(guard.update({dx:1,dy:0,confidence:.9},1900).accepted,true);
 });
+test('motion continuity guard invalidates after elapsed loss time even below failure count',()=>{
+  const guard=globalThis.NovaMinimapVision.createMotionContinuityGuard({maxFailures:8,maxFailureMs:900});
+  assert.equal(guard.update({dx:1,dy:0,confidence:.9},1000).accepted,true);
+  assert.equal(guard.update(null,1200).invalidate,false);
+  assert.equal(guard.update(null,1650).invalidate,false);
+  assert.equal(guard.update(null,1901).invalidate,true);
+  assert.equal(guard.update(null,2050).invalidate,false);
+  assert.equal(guard.update({dx:0,dy:1,confidence:.9},2200).accepted,true);
+});
+
 test('motion continuity guard rejects low confidence and implausible transforms',()=>{
   const guard=globalThis.NovaMinimapVision.createMotionContinuityGuard();
   assert.equal(guard.update({dx:1,dy:1,confidence:.2},1000).accepted,false);
