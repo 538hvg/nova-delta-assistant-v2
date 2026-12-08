@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import vm from 'node:vm';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,25 @@ const pin = '12345678';
 const base = `http://127.0.0.1:${port}`;
 let child;
 
+const plannerSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'route-planner.js'), 'utf8'), plannerSandbox);
+const planner = plannerSandbox.NovaRoutePlanner;
+assert.ok(planner && typeof planner.buildRoute === 'function', 'route planner module should expose buildRoute');
+const routeOrigin = { id: 'origin', x: 0, y: 0 };
+const routePoints = [
+  { id: 'a', x: 0.1, y: 0.8 },
+  { id: 'b', x: 0.8, y: 0.9 },
+  { id: 'c', x: 0.9, y: 0.1 },
+  { id: 'd', x: 0.2, y: 0.1 }
+];
+const planned = Array.from(planner.buildRoute(routePoints, routeOrigin));
+assert.equal(planned.length, routePoints.length, 'route should include every target exactly once');
+assert.equal(new Set(planned.map(point => point.id)).size, routePoints.length, 'route should not duplicate targets');
+const routeDistance = planner.routeLength(routeOrigin, planned);
+assert.ok(Number.isFinite(routeDistance) && routeDistance > 0, 'route distance should be finite and positive');
+assert.equal(planner.buildRoute([], routeOrigin).length, 0, 'empty target list should produce an empty route');
+const noOriginRoute = Array.from(planner.buildRoute(routePoints, null));
+assert.equal(noOriginRoute.length, routePoints.length, 'route without an origin should still include every target');
 async function start() {
   child = spawn(process.execPath, [serverFile], {
     cwd: root,
@@ -104,7 +124,7 @@ try {
   assert.equal(restored.revision, 1, 'workspace revision should survive server restart');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
 
-  console.log('NOVA Web Radar smoke tests passed: pairing, validation, POST/GET, SSE snapshot, persistence.');
+  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, validation, POST/GET, SSE snapshot, persistence.');
 } finally {
   await stop();
   await rm(dataDir, { recursive: true, force: true });
