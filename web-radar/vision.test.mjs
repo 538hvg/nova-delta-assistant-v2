@@ -235,6 +235,16 @@ test('position filter smooths normal movement and rejects a one-frame jump',()=>
   assert.equal(jump.accepted,false);
   assert.ok(Math.hypot(jump.x-normal.x,jump.y-normal.y)<1e-9);
 });
+test('position filter rejects out-of-order samples without resetting its accepted position',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,alpha:.5});
+  const first=filter.update({x:.3,y:.3,timestamp:2000});
+  assert.equal(first.accepted,true);
+  assert.equal(filter.update({x:.9,y:.9,timestamp:1900}),null);
+  const next=filter.update({x:.34,y:.32,timestamp:2180});
+  assert.equal(next.accepted,true);
+  assert.ok(next.x>.3&&next.x<.34);
+});
+
 test('position filter confirms a sustained relocation and resets after signal loss',()=>{
   const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5});
   filter.update({x:.2,y:.2,timestamp:1000});
