@@ -315,3 +315,16 @@ test('motion continuity guard rejects low confidence and implausible transforms'
   assert.equal(guard.update({dx:30,dy:0,confidence:.9},1180).accepted,false);
   assert.equal(guard.update({dx:1,dy:0,scale:1.8,confidence:.9},1360).accepted,false);
 });
+
+
+test('calibration requires distributed anchors across both minimap and world map',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const spread=[[20,15,.08,.12],[290,18,.88,.16],[24,160,.12,.88],[285,155,.86,.84]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.hasCalibrationCoverage(spread,320,180),true);
+  const cluster=[[250,130,.78,.72],[270,132,.82,.74],[258,148,.80,.78],[280,150,.84,.80]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.hasCalibrationCoverage(cluster,320,180),false);
+  const line=[[20,20,.1,.1],[100,65,.35,.35],[190,110,.65,.65],[285,160,.9,.9]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.hasCalibrationCoverage(line,320,180),false);
+  const targetCluster=[[20,15,.50,.50],[290,18,.52,.50],[24,160,.50,.52],[285,155,.52,.52]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.hasCalibrationCoverage(targetCluster,320,180),false);
+});
