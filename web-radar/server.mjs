@@ -142,9 +142,9 @@ const heartbeat = setInterval(() => {
   }
 }, 25000);
 heartbeat.unref();
-server.listen(PORT,'0.0.0.0',()=>{
+server.listen(PORT,'0.0.0.0',()=>{\n  listenPort = server.address().port;
   console.log('\\nNOVA Web Radar is running.');
-  console.log('Open on this PC: http://localhost:'+PORT);
+  console.log('Open on this PC: http://localhost:'+listenPort);
   for(const address of lanAddresses())console.log('Phone / LAN: '+address);
   console.log('Pairing PIN: '+PIN);
   console.log('Keep this terminal open while syncing. Press Ctrl+C to stop.\\n');
