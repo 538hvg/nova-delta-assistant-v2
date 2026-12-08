@@ -127,8 +127,19 @@ try {
     if (part.done) break;
     eventText += new TextDecoder().decode(part.value);
   }
+  const telemetryResponse = await fetch(base + '/api/telemetry?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63, confidence: 0.91, heading: 180, capturedAt: Date.now() })
+  });
+  assert.equal(telemetryResponse.status, 200, 'valid PC game telemetry should be accepted');
+  for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry"'); i++) {
+    const part = await reader.read();
+    if (part.done) break;
+    eventText += new TextDecoder().decode(part.value);
+  }
   controller.abort();
   assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
+  assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
   assert.ok(eventText.includes('data: ') && eventText.includes('\n\n'), 'SSE snapshot must use valid event framing');
 
   await stop();
