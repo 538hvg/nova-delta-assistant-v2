@@ -143,9 +143,8 @@ if(pcHost){
   if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
   captureStarting=true;$('captureStart').disabled=true;
   try{
-   const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
-   if(!stream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
-   captureStream=stream;
+   captureStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+   if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
    video.srcObject=captureStream;await video.play();
    await new Promise(resolve=>{if(video.videoWidth)resolve();else video.addEventListener('loadedmetadata',resolve,{once:true})});
    $('captureStage').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
