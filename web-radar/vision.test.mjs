@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import '../vision.js';
+import './vision.js';
 function image(w=160,h=120){return {width:w,height:h,data:new Uint8ClampedArray(w*h*4)}}
 function pixel(img,x,y){const i=(y*img.width+x)*4;img.data[i]=245;img.data[i+1]=245;img.data[i+2]=245;img.data[i+3]=255}
 function triangle(img,dir='up'){
