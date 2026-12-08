@@ -245,6 +245,7 @@ object ScreenFrameState {
         private set
     @Volatile var sceneEvidenceSummary: String = "暂无画面证据"
         private set
+    @Volatile private var sceneEvidenceAtElapsedRealtime: Long = 0L
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
     @Volatile var spawnRegionSummary: String = "等待部署界面区域线索"
@@ -264,6 +265,7 @@ object ScreenFrameState {
         sceneName = "场景未确认"
         sceneConfidence = 0
         sceneEvidenceSummary = "暂无画面证据"
+        sceneEvidenceAtElapsedRealtime = 0L
         detectedRegionSummary = "等待区域文字"
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
@@ -327,7 +329,12 @@ object ScreenFrameState {
         )
     }
 
+    fun isGameplayConfirmed(nowElapsedRealtime: Long = android.os.SystemClock.elapsedRealtime()): Boolean =
+        sceneName == "对局界面" && sceneConfidence >= 60 &&
+            SceneEvidenceFreshness.isFresh(sceneEvidenceAtElapsedRealtime, nowElapsedRealtime)
+
     fun recordOcr(text: String) {
+        sceneEvidenceAtElapsedRealtime = android.os.SystemClock.elapsedRealtime()
         lastOcrText = text.take(500)
         recognizedMapName = MapNameMatcher.detect(text)
         val sceneEvidence = ScreenSceneClassifier.analyze(text)
