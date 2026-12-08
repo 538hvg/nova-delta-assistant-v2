@@ -180,6 +180,11 @@ class OverlayService : Service() {
             setTextColor(Color.rgb(180, 195, 215))
             setPadding(0, dp(6), 0, 0)
         })
+        // Start as a compact draggable handle so the overlay does not cover
+        // the game HUD or block the player's view when a match begins.
+        collapsed = true
+        content.visibility = View.GONE
+        fold.text = "展开"
         body = content
         container.addView(content)
         root = container
