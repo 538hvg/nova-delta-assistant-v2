@@ -27,6 +27,9 @@ class OverlayService : Service() {
     private var collapsed = true
     private var selectedMapName = "尚未选择地图"
     private val uiHandler = Handler(Looper.getMainLooper())
+    private val autoCollapse = Runnable {
+        if (!collapsed) toggleBody()
+    }
     private val refresh = object : Runnable {
         override fun run() {
             if (collapsed) return
@@ -309,9 +312,13 @@ class OverlayService : Service() {
             }
         }
         uiHandler.removeCallbacks(refresh)
+        uiHandler.removeCallbacks(autoCollapse)
         if (!collapsed) {
             refreshStatus()
             uiHandler.postDelayed(refresh, 3000L)
+            // Keep the large control panel from remaining over the game if the
+            // user opens it and forgets to close it. The compact badge remains.
+            uiHandler.postDelayed(autoCollapse, 8_000L)
         }
     }
 
@@ -386,6 +393,7 @@ class OverlayService : Service() {
 
     override fun onDestroy() {
         uiHandler.removeCallbacks(refresh)
+        uiHandler.removeCallbacks(autoCollapse)
         root?.let { view -> runCatching { windowManager?.removeView(view) } }
         root = null
         body = null
