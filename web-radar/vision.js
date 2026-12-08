@@ -237,5 +237,36 @@
     return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,
       inlierRatio:best.inliers.length/clean.length,threshold};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform};
+  // Stateful guard for mapped player telemetry. A single implausible jump is
+  // held as a candidate; a second nearby sample confirms a genuine relocation.
+  function createPositionFilter(options={}) {
+    const maxStep=Number.isFinite(options.maxStep)?options.maxStep:.16;
+    const confirmRadius=Number.isFinite(options.confirmRadius)?options.confirmRadius:.07;
+    const alpha=Number.isFinite(options.alpha)?Math.max(.05,Math.min(1,options.alpha)):.65;
+    const maxGapMs=Number.isFinite(options.maxGapMs)?options.maxGapMs:1400;
+    let last=null,pending=null;
+    function reset(){last=null;pending=null}
+    function update(point){
+      if(!point||![point.x,point.y,point.timestamp].every(Number.isFinite)||point.x<0||point.x>1||point.y<0||point.y>1)return null;
+      if(!last||point.timestamp-last.timestamp>maxGapMs||point.timestamp<last.timestamp){
+        last={x:point.x,y:point.y,timestamp:point.timestamp};pending=null;
+        return {...last,accepted:true,confirmed:false};
+      }
+      const distance=Math.hypot(point.x-last.x,point.y-last.y);
+      if(distance>maxStep){
+        if(pending&&Math.hypot(point.x-pending.x,point.y-pending.y)<=confirmRadius){
+          last={x:last.x+(point.x-last.x)*alpha,y:last.y+(point.y-last.y)*alpha,timestamp:point.timestamp};
+          pending=null;
+          return {...last,accepted:true,confirmed:true};
+        }
+        pending={x:point.x,y:point.y,timestamp:point.timestamp};
+        return {x:last.x,y:last.y,timestamp:last.timestamp,accepted:false,reason:'jump-pending'};
+      }
+      pending=null;
+      last={x:last.x+(point.x-last.x)*alpha,y:last.y+(point.y-last.y)*alpha,timestamp:point.timestamp};
+      return {...last,accepted:true,confirmed:false};
+    }
+    return {update,reset};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,createPositionFilter};
 })(typeof window!=='undefined'?window:globalThis);
