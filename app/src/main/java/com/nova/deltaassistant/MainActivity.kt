@@ -130,6 +130,40 @@ class MainActivity : Activity() {
             setOnClickListener { stopService(Intent(this@MainActivity, ScreenCaptureService::class.java)) }
         })
         root.addView(Button(this).apply {
+            text = "保存当前识别画面样本（用于校准）"
+            setOnClickListener {
+                startService(Intent(this@MainActivity, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SAVE_SAMPLE
+                })
+                Toast.makeText(this@MainActivity, "已请求保存最近一帧；请稍后查看 Pictures/NOVA", Toast.LENGTH_LONG).show()
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "分享最近保存的识别样本"
+            setOnClickListener {
+                startService(Intent(this@MainActivity, ScreenCaptureService::class.java).apply {
+                    action = ScreenCaptureService.ACTION_SHARE_SAMPLE
+                })
+            }
+        })
+        root.addView(Button(this).apply {
+            text = "查看识别诊断报告"
+            setOnClickListener {
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("NOVA 屏幕识别诊断")
+                    .setMessage(ScreenFrameState.buildDiagnosticReport())
+                    .setPositiveButton("关闭", null)
+                    .setNeutralButton("复制报告") { _, _ ->
+                        val clipboard = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                        clipboard.setPrimaryClip(android.content.ClipData.newPlainText(
+                            "NOVA 识别诊断报告", ScreenFrameState.buildDiagnosticReport()
+                        ))
+                        Toast.makeText(this@MainActivity, "诊断报告已复制", Toast.LENGTH_SHORT).show()
+                    }
+                    .show()
+            }
+        })
+        root.addView(Button(this).apply {
             text = "停止悬浮窗"
             setOnClickListener { stopService(Intent(this@MainActivity, OverlayService::class.java)) }
         })
