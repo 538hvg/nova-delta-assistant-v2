@@ -15,6 +15,16 @@ class ScreenSceneClassifierTest {
     }
 
     @Test
+    fun doesNotTreatSingleGenericBackpackLabelAsConfirmedGameplay() {
+        assertEquals("场景未确认", ScreenSceneClassifier.detect("背包"))
+    }
+
+    @Test
+    fun requiresTwoIndependentHudSignalsForGameplay() {
+        assertEquals("对局界面", ScreenSceneClassifier.detect("背包\n弹药"))
+    }
+
+    @Test
     fun identifiesExtractionPhase() {
         assertEquals("撤离阶段", ScreenSceneClassifier.detect("撤离倒计时 00:10"))
     }
