@@ -102,6 +102,38 @@ class MultiStopRoutePlannerTest {
 
 
 
+    @Test fun backtracksWhenNearestFirstStopMakesThirteenStopRouteImpossible() {
+        val targetIds = (0 until 13).map { "T$it" }
+        val points = listOf(p("S")) + targetIds.map(::p) + listOf(p("X"))
+        val edges = mutableListOf<MapConnection>()
+        // Greedy would choose T0 (cost 1), which is a dead end. The valid
+        // itinerary must begin T1 -> T0, then visit the remaining chain.
+        edges += e("S", "T0", 1.0)
+        edges += e("S", "T1", 2.0)
+        edges += e("T1", "T0", 1.0)
+        var previous = "T0"
+        for (index in 2 until 13) {
+            edges += e(previous, "T$index", 1.0)
+            previous = "T$index"
+        }
+        edges += e(previous, "X", 1.0)
+
+        val result = MultiStopRoutePlanner().plan(
+            DeltaMap("m", "M", null, points, edges),
+            "S",
+            targetIds,
+            "X"
+        )
+
+        assertTrue(result.isComplete)
+        assertTrue(!result.isOptimal)
+        assertEquals(
+            listOf("T1", "T0") + (2 until 13).map { "T$it" },
+            result.orderedStops.map { it.id }
+        )
+        assertEquals("X", result.expandedPath.last().id)
+    }
+
     @Test fun usesCheapestEligibleParallelConnectionForReportedCost() {
         val map = DeltaMap(
             "m", "M", null,
