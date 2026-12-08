@@ -22,6 +22,8 @@ jobs:
           node-version: '20'
       - name: Check server syntax
         run: node --check web-radar/server.mjs
+      - name: Check shared route planner syntax
+        run: node --check web-radar/route-planner.js
       - name: Check browser script syntax
         run: |
           python3 - <<'PY'
@@ -36,6 +38,7 @@ jobs:
       - name: Verify required UI and sync endpoints exist
         run: |
           grep -Eiq 'NOVA.*WEB RADAR|NOVA Web Radar' web-radar/index.html
+          grep -q 'route-planner.js' web-radar/index.html
           grep -q "'/api/state'" web-radar/server.mjs
           grep -q "'/events'" web-radar/server.mjs
       - name: Run radar sync and persistence smoke tests
