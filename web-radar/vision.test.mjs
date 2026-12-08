@@ -9,7 +9,7 @@ function triangle(img,dir='up'){
   for(let y=-7;y<=5;y++)for(let x=-5;x<=5;x++){
     const inside=dir==='up' ? y<=5&&y>=-7&&Math.abs(x)<=Math.floor((y+8)*.42)
       : dir==='down' ? y>=-5&&y<=7&&Math.abs(x)<=Math.floor((8-y)*.42)
-      : dir==='right' ? x>=-5&&x<=7&&Math.abs(y)<=Math.floor((x+6)*.42)
+      : dir==='right' ? x>=-5&&x<=7&&Math.abs(y)<=Math.floor((8-x)*.42)
       : x<=5&&x>=-7&&Math.abs(y)<=Math.floor((x+8)*.42);
     if(inside)pixel(img,cx+x,cy+y);
   }
