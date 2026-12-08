@@ -292,5 +292,27 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,createPositionFilter,createHeadingFilter};
+  // Require continuous, credible background motion before reusing a calibration.
+  // A short tracking miss can recover against the last good frame; sustained misses invalidate it.
+  function createMotionContinuityGuard(options={}) {
+    const minConfidence=Number.isFinite(options.minConfidence)?options.minConfidence:.45;
+    const maxFailures=Number.isFinite(options.maxFailures)?Math.max(1,Math.floor(options.maxFailures)):4;
+    const maxFailureMs=Number.isFinite(options.maxFailureMs)?options.maxFailureMs:900;
+    let failures=0,firstFailureAt=null,invalidated=false;
+    function reset(){failures=0;firstFailureAt=null;invalidated=false}
+    function update(motion,timestamp=Date.now()){
+      const valid=!!motion&&Number.isFinite(motion.confidence)&&motion.confidence>=minConfidence&&
+        Number.isFinite(motion.dx)&&Number.isFinite(motion.dy)&&Math.abs(motion.dx)<=12&&Math.abs(motion.dy)<=12&&
+        (motion.scale===undefined||(Number.isFinite(motion.scale)&&motion.scale>=.7&&motion.scale<=1.4))&&
+        (motion.rotation===undefined||(Number.isFinite(motion.rotation)&&Math.abs(motion.rotation)<=.45));
+      if(valid){reset();return {accepted:true,invalidate:false,failures:0}}
+      if(firstFailureAt===null)firstFailureAt=timestamp;
+      failures++;
+      const invalidate=!invalidated&&(failures>=maxFailures||timestamp-firstFailureAt>=maxFailureMs);
+      if(invalidate)invalidated=true;
+      return {accepted:false,invalidate,failures};
+    }
+    return {update,reset};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
