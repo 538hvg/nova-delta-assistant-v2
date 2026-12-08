@@ -30,9 +30,10 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Import a local top-down map image (up to 6 MiB per map; the shared workspace accepts up to 50 MiB total).
 - Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
 - Zoom and pan the map.
-- Build a multi-target order using nearest-neighbour initialization plus 2-opt straight-line distance improvement.
-- Export/import map data as JSON.
-- Real-time LAN synchronization of map selection, map image, markers, player position, and route state.\n- Automatic full-state snapshot on every SSE connection/reconnection, plus keepalive heartbeats.\n- Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
+- Build a multi-target order using nearest-neighbour initialization plus 2-opt straight-line distance improvement; show the estimated normalized straight-line distance when an origin is set.
+- Export/import map data as JSON, with client-side workspace shape and coordinate validation before applying an import.
+- Real-time LAN synchronization of map selection, map image, markers, player position, and route state.\n- Automatic full-state snapshot on every SSE connection/reconnection, plus keepalive heartbeats.\n- Server-side validation rejects unknown map names, unsupported marker types, malformed point data, and coordinates outside the normalized 0–1 map range.
+- Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
 - Server persists the latest shared workspace in `data/radar-state.json`.
 
 ## Important accuracy and safety limits
