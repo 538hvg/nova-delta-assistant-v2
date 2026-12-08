@@ -315,8 +315,16 @@ object ScreenFrameState {
         } ?: "未发现足够明显的圆形小地图候选区域"
     }
 
-    fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?, minimapReady: Boolean = true) {
-        playerMarkerSummary = PlayerMarkerStatusFormatter.format(candidate, minimapReady)
+    fun recordPlayerMarkerCandidate(
+        candidate: PlayerMarkerCandidate?,
+        minimapReady: Boolean = true,
+        gameplayReady: Boolean = true
+    ) {
+        playerMarkerSummary = PlayerMarkerStatusFormatter.format(
+            candidate = candidate,
+            minimapReady = minimapReady,
+            gameplayReady = gameplayReady
+        )
     }
 
     fun recordOcr(text: String) {
