@@ -43,7 +43,9 @@
         "imageHeight": 3072,
         "source": "official map overview screenshot coordinate basis",
         "note": "Only aligns with the same official Zero Dam overview image/crop. Do not overlay onto an arbitrary cropped or resized screenshot without recalibration."
-      }
+      },
+      "officialSiteMarkerLeadCount": 1423,
+      "officialSiteMarkerLeadNote": "A community research article reports 1,423 official-site loot markers for Zero Dam; raw marker arrays were not obtained/imported into NOVA. This is a research lead, not NOVA point count."
     },
     {
       "id": "layali-grove",
@@ -189,6 +191,15 @@
       ],
       "referenceOnly": true,
       "notes": "其公开文档列出六图 POI 收录/启用/图标数量。该仓库 README 声明未经许可不得复制、再分发或在程序外提取资产，因此 NOVA 仅登记公开统计和链接，不复制其加密数据包、坐标、图片或图标；取得作者许可后再评估数据交换。所有统计均非 NOVA 已导入点位数。"
+    },
+    {
+      "name": "官方地图点位数据结构研究（社区文章）",
+      "url": "https://www.cnblogs.com/OmniDex/p/23380737",
+      "maps": [
+        "零号大坝"
+      ],
+      "referenceOnly": true,
+      "notes": "文章报告官方地图页面的 map_article.js 含 1423 条零号大坝物资点及出生/撤离/首领等分类，并记录世界坐标到4096×3072地图像素的换算思路。文章不是原始数据文件，NOVA未据此生成或导入1423个点位；仅作为后续取得官方数据的线索。"
     }
   ],
   "records": [
