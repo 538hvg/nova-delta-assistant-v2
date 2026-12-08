@@ -67,6 +67,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 </aside>
 </main>
 <script src="/route-planner.js"></script>
+<script src="/vision.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), canvas=$('radar'),ctx=canvas.getContext('2d');
@@ -120,7 +121,7 @@ if(pcHost){
  $('pcCapturePanel').style.display='block';
  const video=$('captureVideo'),cropCanvas=$('captureCrop'),cropCtx=cropCanvas.getContext('2d'),preview=$('minimapPreview'),previewCtx=preview.getContext('2d');
  let previewFramePending=false,previewFrames=0,lastPreviewAt=0;
- function updateMinimapPreview(){if(!captureStream||!cropRect||video.readyState<2||previewFramePending)return;previewFramePending=true;const now=performance.now();if(now-lastPreviewAt<180){previewFramePending=false;return}lastPreviewAt=now;const sx=Math.round(cropRect.x*video.videoWidth),sy=Math.round(cropRect.y*video.videoHeight),sw=Math.max(1,Math.round(cropRect.w*video.videoWidth)),sh=Math.max(1,Math.round(cropRect.h*video.videoHeight));try{previewCtx.clearRect(0,0,preview.width,preview.height);previewCtx.drawImage(video,sx,sy,sw,sh,0,0,preview.width,preview.height);previewFrames++;$('cropFrameStatus').textContent='本机小地图预览运行中 · '+previewFrames+' 帧 · 原始裁剪 '+sw+'×'+sh+' px（画面不上传）'}catch{}previewFramePending=false;}
+ function updateMinimapPreview(){if(!captureStream||!cropRect||video.readyState<2||previewFramePending)return;previewFramePending=true;const now=performance.now();if(now-lastPreviewAt<180){previewFramePending=false;return}lastPreviewAt=now;const sx=Math.round(cropRect.x*video.videoWidth),sy=Math.round(cropRect.y*video.videoHeight),sw=Math.max(1,Math.round(cropRect.w*video.videoWidth)),sh=Math.max(1,Math.round(cropRect.h*video.videoHeight));try{previewCtx.clearRect(0,0,preview.width,preview.height);previewCtx.drawImage(video,sx,sy,sw,sh,0,0,preview.width,preview.height);previewFrames++;const probe=window.NovaMinimapVision?.detectPlayerArrow(previewCtx.getImageData(0,0,preview.width,preview.height));$('cropFrameStatus').textContent='本机小地图预览 · '+previewFrames+' 帧 · '+sw+'×'+sh+' px · '+(probe?.detected?'检测到箭头候选，屏幕方向 '+Math.round(probe.heading)+'°，置信度 '+Math.round(probe.confidence*100)+'%':'未确认玩家箭头')+'（本机分析，不上传）'}catch{}previewFramePending=false;}
  function resizeCropCanvas(){const r=cropCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cropCanvas.width=Math.max(1,Math.round(r.width*d));cropCanvas.height=Math.max(1,Math.round(r.height*d));cropCtx.setTransform(d,0,0,d,0,0);drawCrop()}
  function drawCrop(){const r=cropCanvas.getBoundingClientRect();cropCtx.clearRect(0,0,r.width,r.height);if(cropRect){cropCtx.fillStyle='rgba(0,0,0,.48)';cropCtx.fillRect(0,0,r.width,r.height);cropCtx.clearRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.strokeStyle='#ff4058';cropCtx.lineWidth=2;cropCtx.strokeRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.fillStyle='#ff4058';cropCtx.font='12px system-ui';cropCtx.fillText('小地图区域',cropRect.x*r.width+5,Math.max(14,cropRect.y*r.height-5));}}
  function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
