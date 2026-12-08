@@ -174,6 +174,31 @@
     return major>1e-6&&minor/major>=minRatio;
   }
 
+  // Calibration anchors must cover the minimap and world map, not just form a
+  // numerically solvable triangle in one small corner. Coordinates are pixels on
+  // the source minimap and normalized 0..1 coordinates on the destination map.
+  function hasCalibrationCoverage(pairs,width,height,options={}) {
+    if(!Array.isArray(pairs)||!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return false;
+    const ps=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
+    if(ps.length<3)return false;
+    const bounds=(key)=>{let lo=Infinity,hi=-Infinity;for(const p of ps){lo=Math.min(lo,p[key]);hi=Math.max(hi,p[key])}return hi-lo};
+    const sourceMin=Number.isFinite(options.sourceMinSpan)?options.sourceMinSpan:.24;
+    const targetMin=Number.isFinite(options.targetMinSpan)?options.targetMinSpan:.035;
+    if(bounds('sx')<width*sourceMin||bounds('sy')<height*sourceMin||bounds('tx')<targetMin||bounds('ty')<targetMin)return false;
+    const maxTriangleArea=(xKey,yKey,scale)=>{
+      let area=0;
+      for(let i=0;i<ps.length-2;i++)for(let j=i+1;j<ps.length-1;j++)for(let k=j+1;k<ps.length;k++){
+        const a=ps[i],b=ps[j],c=ps[k];
+        const cross=Math.abs((b[xKey]-a[xKey])*(c[yKey]-a[yKey])-(b[yKey]-a[yKey])*(c[xKey]-a[xKey]))*.5/scale;
+        area=Math.max(area,cross);
+      }
+      return area;
+    };
+    const sourceArea=maxTriangleArea('sx','sy',width*height);
+    const targetArea=maxTriangleArea('tx','ty',1);
+    return sourceArea>=(options.minSourceTriangleArea??.025)&&targetArea>=(options.minTargetTriangleArea??.0015);
+  }
+
   // Track multiple textured background patches and fit a robust similarity
   // transform. Coordinates describe static scenery from previous -> current frame.
   function trackMinimapSimilarity(previous,current,options={}) {
@@ -375,5 +400,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
