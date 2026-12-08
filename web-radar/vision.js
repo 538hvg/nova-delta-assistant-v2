@@ -67,7 +67,7 @@
       const shapeQuality=Math.min(1,fill/.48)*Math.min(1,longSide/8);
       const confidence=Math.max(0,Math.min(.94,.30+Math.min(.32,(elongation-1.3)*.17)+Math.min(.18,taper*.22)+(1-centerDistance)*.10+shapeQuality*.08));
       const score=confidence+Math.min(.08,pts.length/1000);
-      if(!best||score>best.score)best={score,detected:confidence>=.55,x:mx/w,y:my/h,heading,confidence,area:pts.length,elongation,skew};
+      if(!best||score>best.score)best={score,detected:confidence>=.55,x:mx/w,y:my/h,heading,confidence,area:pts.length,elongation,taper};
     }
     return best?{detected:best.detected,x:best.x,y:best.y,heading:best.heading,confidence:best.confidence,area:best.area}:null;
   }
