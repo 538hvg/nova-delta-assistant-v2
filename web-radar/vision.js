@@ -246,6 +246,19 @@
     return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,
       inlierRatio:best.inliers.length/clean.length,threshold};
   }
+  // Reject delayed/out-of-order telemetry so an old packet cannot move the
+  // phone marker backwards or clear a newer position after a reconnect.
+  function isFreshTelemetry(next,current,now=Date.now(),maxAge=1800) {
+    if(!next||!Number.isFinite(next.capturedAt)||!Number.isFinite(now)||!Number.isFinite(maxAge)||maxAge<0)return false;
+    const age=now-next.capturedAt;
+    if(age<0||age>maxAge)return false;
+    if(current&&Number.isFinite(current.capturedAt)&&next.capturedAt<current.capturedAt)return false;
+    return true;
+  }
+  function isCurrentTelemetryLoss(lost,current) {
+    return !!lost&&!!current&&typeof lost.sourceId==='string'&&lost.sourceId===current.sourceId&&
+      Number.isFinite(lost.capturedAt)&&(!Number.isFinite(current.capturedAt)||lost.capturedAt>=current.capturedAt);
+  }
   // Stateful guard for mapped player telemetry. A single implausible jump is
   // held as a candidate; a second nearby sample confirms a genuine relocation.
   function createPositionFilter(options={}) {
@@ -314,5 +327,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
