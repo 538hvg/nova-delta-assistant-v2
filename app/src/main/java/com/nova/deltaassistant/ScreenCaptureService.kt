@@ -41,8 +41,22 @@ class ScreenCaptureService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
-            ScreenFrameState.sampleSaveStatus = frameAnalyzer?.saveLatestSample(this)
-                ?: "保存失败：屏幕识别尚未启动"
+            val analyzer = frameAnalyzer
+            val handler = workerHandler
+            if (analyzer == null || handler == null) {
+                ScreenFrameState.sampleSaveStatus = "保存失败：屏幕识别尚未启动"
+            } else {
+                ScreenFrameState.sampleSaveStatus = "正在后台保存最近一帧识别画面…"
+                val accepted = handler.post {
+                    // JPEG compression and MediaStore/file I/O must not run on the
+                    // Service main thread. The analyzer snapshots the bitmap under
+                    // its own lock, so teardown can safely race with this request.
+                    ScreenFrameState.sampleSaveStatus = analyzer.saveLatestSample(this)
+                }
+                if (!accepted) {
+                    ScreenFrameState.sampleSaveStatus = "保存失败：屏幕采集线程已停止"
+                }
+            }
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_SHARE_SAMPLE) {
