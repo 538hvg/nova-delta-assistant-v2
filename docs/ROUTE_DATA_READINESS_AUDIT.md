@@ -70,3 +70,8 @@ A fresh source check found additional map references suitable for manual calibra
 These sources are discovery and calibration references, not proof that every visible marker is a guaranteed item spawn. Do not import coordinates by estimating from page text or by mixing map versions, variants, or floors. Each imported point still needs a captured canonical map image, source/version metadata, and visual verification before it can be marked VERIFIED.
 
 The existing 174 specialty-guide entries remain text-level leads. They are not upgraded to calibrated navigation points by this source discovery.
+- A second community index, Delta Game Hub, exposes a searchable index of 123 named map/region/mechanism/extraction entries across six map families: https://www.deltagamehub.com/maps
+- Its own limitations state that the point index is not fully re-verified against the current server, and exact map coordinates/layers should still be checked against the official interactive map. It also explicitly distinguishes container markers from guaranteed specialty-item spawns: https://www.deltagamehub.com/maps/space-base-loot-route
+- The Treedom interactive viewer exposes map, difficulty, floor/layer, spawn, extraction, boss, and container-category controls: https://sjzdtz.treedom.cn/test/
+- Treedom's public page records coverage additions for selected variants (including Baksh and underground Zero Dam) but also labels the coordinate set season-specific and continuously updated. The page's searchable text does not provide a direct coordinate export.
+- These are useful manual source indexes. They do not currently provide a validated, directly importable set of all six maps' specialty-item coordinates plus walkable road/door graph.
