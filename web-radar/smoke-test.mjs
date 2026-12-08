@@ -51,6 +51,15 @@ try {
   const info = await (await fetch(base + '/api/info')).json();
   assert.equal(info.pin, pin, 'server should expose configured pairing PIN');
 
+  if (info.addresses?.length) {
+    const lanInfoResponse = await fetch(info.addresses[0] + '/api/info');
+    if (lanInfoResponse.ok) {
+      const lanInfo = await lanInfoResponse.json();
+      assert.equal(Object.hasOwn(lanInfo, 'pin'), false, 'LAN clients must not be able to read the pairing PIN');
+      assert.ok(Array.isArray(lanInfo.addresses), 'LAN clients should still receive connection addresses');
+    }
+  }
+
   const denied = await fetch(base + '/api/state?pin=00000000');
   assert.equal(denied.status, 403, 'invalid PIN must be rejected');
 
