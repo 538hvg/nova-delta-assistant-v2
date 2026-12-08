@@ -128,6 +128,19 @@ test('rebases calibration for background rotation and scale',()=>{
   assert.ok(Math.abs(mapped.x-world.x)<1e-10);
   assert.ok(Math.abs(mapped.y-world.y)<1e-10);
 });
+test('rebases calibration through negative rotation and zoom-out without world drift',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:.0018,b:-.0004,c:.17,d:.0003,e:.0022,f:.08};
+  const oldPixel={x:31,y:74},oldWorld=api.applyAffineTransform(transform,oldPixel);
+  const motion={dx:-3,dy:2,scale:.92,rotation:-.18,confidence:.91};
+  const rebased=api.rebaseAffineTransform(transform,motion);
+  assert.ok(rebased);
+  const cs=motion.scale*Math.cos(motion.rotation),sn=motion.scale*Math.sin(motion.rotation);
+  const current={x:cs*oldPixel.x-sn*oldPixel.y+motion.dx,y:sn*oldPixel.x+cs*oldPixel.y+motion.dy};
+  const mapped=api.applyAffineTransform(rebased,current);
+  assert.ok(Math.abs(mapped.x-oldWorld.x)<1e-10);
+  assert.ok(Math.abs(mapped.y-oldWorld.y)<1e-10);
+});
 test('rejects excessive rotation or scale changes during calibration rebasing',()=>{
   const api=globalThis.NovaMinimapVision,t={a:1,b:0,c:0,d:0,e:1,f:0};
   assert.equal(api.rebaseAffineTransform(t,{dx:0,dy:0,scale:1,rotation:.8,confidence:.9}),null);
