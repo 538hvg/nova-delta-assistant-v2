@@ -192,22 +192,6 @@ class FrameAnalyzer {
         if (recognizerClosed.compareAndSet(false, true)) recognizer.close()
     }
 
-    private fun finishFrame(bitmap: Bitmap) {
-        if (!bitmap.isRecycled) bitmap.recycle()
-        finishProcessing()
-    }
-
-    private fun finishProcessing() {
-        processing.set(false)
-        synchronized(lifecycleLock) {
-            if (closed.get()) closeRecognizerOnce()
-        }
-    }
-
-    private fun closeRecognizerOnce() {
-        if (recognizerClosed.compareAndSet(false, true)) recognizer.close()
-    }
-
     fun close() {
         if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
@@ -218,4 +202,5 @@ class FrameAnalyzer {
         synchronized(lifecycleLock) {
             if (!processing.get()) closeRecognizerOnce()
         }
-    }}
+    }
+}
