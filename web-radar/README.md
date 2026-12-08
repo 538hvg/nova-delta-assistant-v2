@@ -36,6 +36,15 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
 - Server persists the latest shared workspace in `data/radar-state.json`.
 
+## PC game capture preview (first stage)
+
+- Open the radar on the gaming PC using **http://localhost:8787** (not the LAN address). This exposes the PC-only capture panel; the phone continues to open the PC's LAN address and acts only as the radar display.
+- Click **选择游戏窗口** and choose the Delta Force game window or the display containing it in the browser's native screen-sharing picker. The browser requires a real user gesture and explicit system permission; capture cannot start silently.
+- The selected video is previewed locally in the PC browser. Drag over the preview to mark the minimap rectangle. The current stage does not upload or persist captured frames and does not transmit screen video to the phone.
+- Use borderless-window mode if exclusive fullscreen capture is unavailable in the browser/driver combination. The actual result must be checked on the target PC.
+
+This stage provides capture permission, local preview, and a normalized crop rectangle only. It does **not** yet recognize the player arrow, map identity, heading, or convert minimap pixels to full-map coordinates. No automatic position telemetry is emitted by this UI yet.
+
 ## Important accuracy and safety limits
 
 - The project does **not** ship guessed or unverified in-game map coordinates. Import the correct map variant/layer and manually calibrate points against that image.
