@@ -178,6 +178,15 @@ test('tracks textured minimap landmarks through translation, rotation and scale'
   assert.ok(motion);assert.ok(Math.abs(motion.scale-scale)<.08);assert.ok(Math.abs(motion.rotation-angle)<.08);
   assert.ok(motion.inliers>=5);assert.ok(motion.confidence>=.2);
 });
+test('similarity tracker requires spatially distributed, two-dimensional support',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const spread=[[12,12],[105,12],[12,98],[105,98],[58,54]].map(([sx,sy])=>({sx,sy}));
+  assert.equal(api.hasSpatialCoverage(spread,120,112),true);
+  const cluster=[[50,50],[54,51],[52,55],[57,53],[55,57],[51,56]].map(([sx,sy])=>({sx,sy}));
+  assert.equal(api.hasSpatialCoverage(cluster,120,112),false);
+  const line=[[10,10],[30,30],[50,50],[70,70],[90,90]].map(([sx,sy])=>({sx,sy}));
+  assert.equal(api.hasSpatialCoverage(line,120,112),false);
+});
 test('similarity tracker rejects textureless frames',()=>{
   const api=globalThis.NovaMinimapVision;
   assert.equal(api.trackMinimapSimilarity(image(96,96),image(96,96)),null);
