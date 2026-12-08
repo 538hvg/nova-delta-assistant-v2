@@ -83,7 +83,8 @@ class FrameAnalyzer {
             }
             ScreenFrameState.recordPlayerMarkerCandidate(
                 markerTracker.update(rawMarkerCandidate),
-                minimapReady = stableMinimap != null
+                minimapReady = stableMinimap != null,
+                gameplayReady = gameplayReady
             )
 
             if (closed.get()) {
