@@ -79,5 +79,41 @@
     if(!Number.isFinite(x)||!Number.isFinite(y))return null;
     return {x,y};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,applyAffineTransform};
+
+  // Estimate frame-to-frame minimap background translation using robust patch
+  // matching. The returned dx/dy describe where static background features moved
+  // in the new frame; this is not a full-map registration by itself.
+  function trackMinimapMotion(previous,current,options={}) {
+    if(!previous||!current||previous.width!==current.width||previous.height!==current.height)return null;
+    const w=previous.width,h=previous.height,a=previous.data,b=current.data;
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w<32||h<32||!a||!b||a.length<w*h*4||b.length<w*h*4)return null;
+    const radius=Math.max(2,Math.min(32,Math.floor(options.searchRadius??12)));
+    const patch=Math.max(1,Math.min(5,Math.floor(options.patchRadius??2)));
+    const stride=Math.max(4,Math.min(24,Math.floor(options.stride??10)));
+    const maxError=Number.isFinite(options.maxMeanError)?options.maxMeanError:34;
+    const minTexture=Number.isFinite(options.minTexture)?options.minTexture:180;
+    const gray=(data,x,y)=>{const i=(y*w+x)*4;return .299*data[i]+.587*data[i+1]+.114*data[i+2]};
+    const matches=[];
+    for(let y=patch+radius+1;y<h-patch-radius-1;y+=stride)for(let x=patch+radius+1;x<w-patch-radius-1;x+=stride){
+      // Exclude the player-centred HUD glyph; prefer textured static background.
+      if(Math.hypot(x-(w-1)/2,y-(h-1)/2)<Math.min(w,h)*.16)continue;
+      let mean=0,n=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){mean+=gray(a,x+px,y+py);n++}mean/=n;
+      let variance=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){const d=gray(a,x+px,y+py)-mean;variance+=d*d}
+      if(variance/n<minTexture)continue;
+      let best=Infinity,second=Infinity,bx=0,by=0;
+      for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+        let error=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++)error+=Math.abs(gray(a,x+px,y+py)-gray(b,x+dx+px,y+dy+py));
+        error/=n;if(error<best){second=best;best=error;bx=dx;by=dy}else if(error<second)second=error;
+      }
+      if(best<=maxError&&second>best*1.08)matches.push({dx:bx,dy:by,error:best});
+    }
+    if(matches.length<4)return null;
+    const median=values=>{const s=values.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
+    const dx=median(matches.map(m=>m.dx)),dy=median(matches.map(m=>m.dy));
+    const inliers=matches.filter(m=>Math.hypot(m.dx-dx,m.dy-dy)<=2.5);
+    if(inliers.length<4)return null;
+    const meanError=inliers.reduce((s,m)=>s+m.error,0)/inliers.length;
+    return {dx,dy,matches:matches.length,inliers:inliers.length,meanError,confidence:Math.min(.98,(inliers.length/matches.length)*Math.max(0,1-meanError/Math.max(1,maxError)))};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,applyAffineTransform,trackMinimapMotion};
 })(typeof window!=='undefined'?window:globalThis);
