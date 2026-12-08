@@ -97,6 +97,10 @@ test('robust affine calibration rejects a mis-clicked landmark',()=>{
   assert.ok(Math.abs(p.x-.45)<1e-8);assert.ok(Math.abs(p.y-.55)<1e-8);
 });
 test('robust affine calibration rejects insufficient consensus',()=>{
-  const pairs=[{sx:0,sy:0,tx:0,ty:0},{sx:1,sy:0,tx:1,ty:1},{sx:0,sy:1,tx:1,ty:0},{sx:1,sy:1,tx:0,ty:1}];
+  const pairs=[
+    {sx:0,sy:0,tx:0,ty:0},{sx:1,sy:0,tx:1,ty:1},
+    {sx:0,sy:1,tx:1,ty:0},{sx:1,sy:1,tx:0,ty:1},
+    {sx:.2,sy:.7,tx:.34,ty:.12},{sx:.8,sy:.3,tx:.09,ty:.88}
+  ];
   assert.equal(globalThis.NovaMinimapVision.estimateAffineRansac(pairs,{threshold:.0001}),null);
 });
