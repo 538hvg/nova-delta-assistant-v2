@@ -24,13 +24,17 @@ class OverlayService : Service() {
     private var body: LinearLayout? = null
     private var mapStatus: TextView? = null
     private var layoutParams: WindowManager.LayoutParams? = null
-    private var collapsed = false
+    private var collapsed = true
     private var selectedMapName = "尚未选择地图"
     private val uiHandler = Handler(Looper.getMainLooper())
+    private val autoCollapse = Runnable {
+        if (!collapsed) toggleBody()
+    }
     private val refresh = object : Runnable {
         override fun run() {
+            if (collapsed) return
             refreshStatus()
-            uiHandler.postDelayed(this, 1000L)
+            uiHandler.postDelayed(this, 3000L)
         }
     }
 
@@ -38,14 +42,13 @@ class OverlayService : Service() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         buildPanel()
-        uiHandler.post(refresh)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         selectedMapName = intent?.getStringExtra(EXTRA_MAP_NAME) ?: selectedMapName
         ScreenFrameState.selectedMapName = selectedMapName
         refreshStatus()
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     private fun refreshStatus() {
@@ -62,45 +65,48 @@ class OverlayService : Service() {
                 targetRows[targetIndex], targetIndex + 1, targetRows.size
             )
         }
+        val routePrefs = getSharedPreferences("nova_route", MODE_PRIVATE)
+        val routeRows = routePrefs.getString("route_path", "").orEmpty()
+            .lineSequence().filter { it.isNotBlank() }.toList()
+        val routeIndex = routePrefs.getInt("route_index", 0).coerceIn(0, routeRows.size)
+        val routeMap = routePrefs.getString("route_map", activeMap) ?: activeMap
+        val routeTargets = routePrefs.getString("route_targets", "").orEmpty()
+            .split('、').map { it.trim() }.filter { it.isNotEmpty() }
+        val routeStatus = OverlayRouteFormatter.format(routeMap, routeRows, routeIndex, routeTargets)
         val ocr = ScreenFrameState.lastOcrText.take(100).ifBlank { "暂无可读文字" }
         val frame = if (ScreenFrameState.frameCount > 0) {
             "${ScreenFrameState.lastWidth}×${ScreenFrameState.lastHeight} · ${ScreenFrameState.frameCount} 帧"
         } else "等待屏幕授权"
-        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：等待已核实地图数据"
+        mapStatus?.text = "NOVA地图：$activeMap\n样本：${ScreenFrameState.sampleSaveStatus}\n场景：${ScreenFrameState.sceneName}（${ScreenFrameState.sceneConfidence}/100）\n线索：${ScreenFrameState.sceneEvidenceSummary}\n区域：${ScreenFrameState.detectedRegionSummary}\n小地图区域：${ScreenFrameState.minimapPreferredRegion}\n小地图：${ScreenFrameState.minimapCandidateSummary}\n标记：${ScreenFrameState.playerMarkerSummary}\n识别：${ScreenFrameState.analysisStatus}\n采集：${if (ScreenFrameState.captureActive) "运行中" else "未启动"} · $frame\n画面文字：$ocr\n本局目标：$targetStatus\n出生区域：${ScreenFrameState.spawnRegionSummary}\n具体出生编号：尚未确认\n路线：$routeStatus"
     }
 
     private fun buildPanel() {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(25, 34, 48))
-            setPadding(dp(10), dp(8), dp(10), dp(8))
+            // Keep the collapsed badge to its actual 34dp touch target.
+            setPadding(0, 0, 0, 0)
         }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
         val title = TextView(this).apply {
-            text = "NOVA  •  导航助手"
-            textSize = 13f
+            text = "N"
+            textSize = 15f
+            gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            setPadding(dp(4), dp(8), dp(8), dp(8))
+            setBackgroundColor(Color.rgb(190, 35, 45))
+            setPadding(dp(8), dp(5), dp(8), dp(5))
         }
-        header.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
-        val fold = Button(this).apply {
-            text = "收起"
-            textSize = 10f
-            setPadding(dp(4), 0, dp(4), 0)
-            setOnClickListener { toggleBody(this) }
-        }
-        val close = Button(this).apply {
-            text = "×"
-            textSize = 13f
-            setPadding(dp(4), 0, dp(4), 0)
-            setOnClickListener { stopSelf() }
-        }
-        header.addView(fold)
-        header.addView(close)
-        header.setOnTouchListener(DragTouchListener())
+        title.layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+        title.isClickable = true
+        title.isFocusable = true
+        // The badge itself owns both tap and drag gestures. A parent touch listener
+        // cannot reliably drag a clickable child, while a child click listener
+        // prevents the parent from receiving the gesture.
+        title.setOnTouchListener(DragTouchListener())
+        header.addView(title)
         container.addView(header)
 
         val content = LinearLayout(this).apply {
@@ -114,6 +120,11 @@ class OverlayService : Service() {
             maxWidth = dp(300)
         }
         content.addView(mapStatus)
+        content.addView(Button(this).apply {
+            text = "关闭悬浮窗"
+            textSize = 10f
+            setOnClickListener { stopSelf() }
+        })
         content.addView(Button(this).apply {
             text = "保存当前识别样本"
             textSize = 10f
@@ -145,6 +156,21 @@ class OverlayService : Service() {
             text = "上一个目标"
             textSize = 10f
             setOnClickListener { previousTarget() }
+        })
+        content.addView(Button(this).apply {
+            text = "路线下一站"
+            textSize = 10f
+            setOnClickListener { advanceRouteStep() }
+        })
+        content.addView(Button(this).apply {
+            text = "路线上一站"
+            textSize = 10f
+            setOnClickListener { previousRouteStep() }
+        })
+        content.addView(Button(this).apply {
+            text = "清除当前路线"
+            textSize = 10f
+            setOnClickListener { clearRoute() }
         })
         content.addView(Button(this).apply {
             text = "清空本局目标"
@@ -182,21 +208,25 @@ class OverlayService : Service() {
         })
         body = content
         container.addView(content)
+        content.visibility = View.GONE
         root = container
 
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             overlayWindowType(),
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.END
-            x = dp(16)
-            y = dp(160)
+            x = getSharedPreferences("nova_overlay", MODE_PRIVATE).getInt("x", dp(8))
+            y = getSharedPreferences("nova_overlay", MODE_PRIVATE).getInt("y", dp(120))
         }
         layoutParams = params
         windowManager?.addView(container, params)
+        refreshStatus()
     }
 
     private fun openCurrentMapRouteTool() {
@@ -244,10 +274,52 @@ class OverlayService : Service() {
         refreshStatus()
     }
 
-    private fun toggleBody(button: Button) {
+    private fun advanceRouteStep() {
+        val prefs = getSharedPreferences("nova_route", MODE_PRIVATE)
+        val rows = prefs.getString("route_path", "").orEmpty()
+            .lineSequence().filter { it.isNotBlank() }.count()
+        if (rows > 0) {
+            val current = prefs.getInt("route_index", 0).coerceIn(0, rows)
+            prefs.edit().putInt("route_index", (current + 1).coerceAtMost(rows)).apply()
+        }
+        refreshStatus()
+    }
+
+    private fun previousRouteStep() {
+        val prefs = getSharedPreferences("nova_route", MODE_PRIVATE)
+        val current = prefs.getInt("route_index", 0)
+        prefs.edit().putInt("route_index", (current - 1).coerceAtLeast(0)).apply()
+        refreshStatus()
+    }
+
+    private fun clearRoute() {
+        getSharedPreferences("nova_route", MODE_PRIVATE).edit().clear().apply()
+        refreshStatus()
+    }
+
+    private fun toggleBody() {
         collapsed = !collapsed
+        root?.setPadding(
+            if (collapsed) 0 else dp(10),
+            if (collapsed) 0 else dp(8),
+            if (collapsed) 0 else dp(10),
+            if (collapsed) 0 else dp(8)
+        )
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
-        button.text = if (collapsed) "展开" else "收起"
+        root?.getChildAt(0)?.let { header ->
+            (header as? LinearLayout)?.getChildAt(0)?.let { title ->
+                (title as? TextView)?.text = if (collapsed) "N" else "−"
+            }
+        }
+        uiHandler.removeCallbacks(refresh)
+        uiHandler.removeCallbacks(autoCollapse)
+        if (!collapsed) {
+            refreshStatus()
+            uiHandler.postDelayed(refresh, 3000L)
+            // Keep the large control panel from remaining over the game if the
+            // user opens it and forgets to close it. The compact badge remains.
+            uiHandler.postDelayed(autoCollapse, 8_000L)
+        }
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
@@ -263,31 +335,65 @@ class OverlayService : Service() {
         private var startY = 0
         private var touchX = 0f
         private var touchY = 0f
+        private var moved = false
 
         override fun onTouch(view: View, event: MotionEvent): Boolean {
             val params = layoutParams ?: return false
-            when (event.action) {
+            when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     startX = params.x
                     startY = params.y
                     touchX = event.rawX
                     touchY = event.rawY
+                    moved = false
                     return true
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    params.x = startX - (event.rawX - touchX).toInt()
-                    params.y = startY + (event.rawY - touchY).toInt()
-                    root?.let { windowManager?.updateViewLayout(it, params) }
+                    val dx = event.rawX - touchX
+                    val dy = event.rawY - touchY
+                    if (!moved && (kotlin.math.abs(dx) > dp(6) || kotlin.math.abs(dy) > dp(6))) {
+                        moved = true
+                    }
+                    if (moved) {
+                        // Clamp the whole overlay, not just the 34dp badge. When the
+                        // panel is expanded its body is much wider/taller than the handle.
+                        val overlayWidth = root?.width?.takeIf { it > 0 } ?: view.width
+                        val overlayHeight = root?.height?.takeIf { it > 0 } ?: view.height
+                        val maxX = (resources.displayMetrics.widthPixels - overlayWidth).coerceAtLeast(0)
+                        val maxY = (resources.displayMetrics.heightPixels - overlayHeight).coerceAtLeast(0)
+                        params.x = (startX - dx.toInt()).coerceIn(0, maxX)
+                        params.y = (startY + dy.toInt()).coerceIn(0, maxY)
+                        root?.let { viewRoot ->
+                            runCatching { windowManager?.updateViewLayout(viewRoot, params) }
+                        }
+                    }
                     return true
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> return true
+                MotionEvent.ACTION_UP -> {
+                    if (moved) {
+                        getSharedPreferences("nova_overlay", MODE_PRIVATE).edit()
+                            .putInt("x", params.x).putInt("y", params.y).apply()
+                    } else {
+                        view.performClick()
+                        toggleBody()
+                    }
+                    return true
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    if (moved) {
+                        getSharedPreferences("nova_overlay", MODE_PRIVATE).edit()
+                            .putInt("x", params.x).putInt("y", params.y).apply()
+                    }
+                    return true
+                }
             }
-            return false
+            return true
         }
     }
 
     override fun onDestroy() {
         uiHandler.removeCallbacks(refresh)
+        uiHandler.removeCallbacks(autoCollapse)
         root?.let { view -> runCatching { windowManager?.removeView(view) } }
         root = null
         body = null

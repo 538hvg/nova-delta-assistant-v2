@@ -5,6 +5,14 @@ import org.junit.Test
 
 class ScreenSceneClassifierTest {
     @Test
+    fun sceneEvidenceExpiresWhenOcrStopsUpdating() {
+        assertEquals(true, SceneEvidenceFreshness.isFresh(10_000L, 16_000L))
+        assertEquals(false, SceneEvidenceFreshness.isFresh(10_000L, 16_001L))
+        assertEquals(false, SceneEvidenceFreshness.isFresh(0L, 1_000L))
+        assertEquals(false, SceneEvidenceFreshness.isFresh(10_000L, 9_999L))
+    }
+
+    @Test
     fun identifiesDeploymentScreen() {
         assertEquals("部署界面", ScreenSceneClassifier.detect("烽火地带\n选择出生点\n确认部署"))
     }
@@ -12,6 +20,21 @@ class ScreenSceneClassifierTest {
     @Test
     fun identifiesInMatchScreen() {
         assertEquals("对局界面", ScreenSceneClassifier.detect("背包\n生命值\n弹药"))
+    }
+
+    @Test
+    fun doesNotTreatSingleGenericBackpackLabelAsConfirmedGameplay() {
+        assertEquals("场景未确认", ScreenSceneClassifier.detect("背包"))
+    }
+
+    @Test
+    fun genericBackpackAndAmmoLabelsDoNotConfirmGameplayWithoutHealthHud() {
+        assertEquals("场景未确认", ScreenSceneClassifier.detect("背包\n弹药"))
+    }
+
+    @Test
+    fun requiresHealthHudAndAnotherSignalForGameplay() {
+        assertEquals("对局界面", ScreenSceneClassifier.detect("生命值\n弹药"))
     }
 
     @Test

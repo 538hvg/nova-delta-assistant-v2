@@ -35,11 +35,28 @@ class ScreenCaptureService : Service() {
     private var worker: HandlerThread? = null
     private var workerHandler: Handler? = null
     private var frameAnalyzer: FrameAnalyzer? = null
+    // Serializes frame delivery against teardown so ImageReader/FrameAnalyzer are
+    // never closed while a callback is still using them.
+    private val captureLock = Any()
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
-            ScreenFrameState.sampleSaveStatus = frameAnalyzer?.saveLatestSample(this)
-                ?: "保存失败：屏幕识别尚未启动"
+            val analyzer = frameAnalyzer
+            val handler = workerHandler
+            if (analyzer == null || handler == null) {
+                ScreenFrameState.sampleSaveStatus = "保存失败：屏幕识别尚未启动"
+            } else {
+                ScreenFrameState.sampleSaveStatus = "正在后台保存最近一帧识别画面…"
+                val accepted = handler.post {
+                    // JPEG compression and MediaStore/file I/O must not run on the
+                    // Service main thread. The analyzer snapshots the bitmap under
+                    // its own lock, so teardown can safely race with this request.
+                    ScreenFrameState.sampleSaveStatus = analyzer.saveLatestSample(this)
+                }
+                if (!accepted) {
+                    ScreenFrameState.sampleSaveStatus = "保存失败：屏幕采集线程已停止"
+                }
+            }
             return START_NOT_STICKY
         }
         if (intent?.action == ACTION_SHARE_SAMPLE) {
@@ -111,18 +128,39 @@ class ScreenCaptureService : Service() {
         worker = HandlerThread("NOVA-ScreenCapture").apply { start() }
         workerHandler = Handler(worker!!.looper)
         frameAnalyzer = FrameAnalyzer()
+        // Cap mirrored frames at 960px wide to avoid full-resolution RGBA buffers.
+        val captureWidth = minOf(metrics.widthPixels, 960)
+        val captureHeight = (metrics.heightPixels * (captureWidth.toFloat() / metrics.widthPixels))
+            .toInt().coerceAtLeast(1)
+        val captureDensity = (metrics.densityDpi * (captureWidth.toFloat() / metrics.widthPixels))
+            .toInt().coerceAtLeast(1)
         val reader = ImageReader.newInstance(
-            metrics.widthPixels, metrics.heightPixels,
+            captureWidth, captureHeight,
             android.graphics.PixelFormat.RGBA_8888, 2
         )
         imageReader = reader
         reader.setOnImageAvailableListener({ source ->
-            val image = source.acquireLatestImage() ?: return@setOnImageAvailableListener
-            try {
-                ScreenFrameState.record(image.width, image.height)
-                frameAnalyzer?.analyze(image)
-            } finally {
-                image.close()
+            synchronized(captureLock) {
+                // The projection can be revoked while ImageReader is dispatching a frame.
+                // Treat a concurrently closed reader as a normal shutdown, not a service crash.
+                val image = try {
+                    source.acquireLatestImage()
+                } catch (error: IllegalStateException) {
+                    ScreenFrameState.analysisStatus = "屏幕采集正在安全停止"
+                    null
+                } ?: return@setOnImageAvailableListener
+
+                try {
+                    ScreenFrameState.record(image.width, image.height)
+                    frameAnalyzer?.analyze(image)
+                } catch (error: Exception) {
+                    ScreenFrameState.analysisStatus =
+                        "画面帧已跳过：${error.javaClass.simpleName}"
+                } catch (error: OutOfMemoryError) {
+                    ScreenFrameState.analysisStatus = "内存紧张，已跳过当前画面帧"
+                } finally {
+                    image.close()
+                }
             }
         }, workerHandler)
 
@@ -135,14 +173,14 @@ class ScreenCaptureService : Service() {
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
-            metrics.widthPixels,
-            metrics.heightPixels,
-            metrics.densityDpi,
+            captureWidth,
+            captureHeight,
+            captureDensity,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
             reader.surface,
             null,
             workerHandler
-        )
+        ) ?: throw IllegalStateException("系统未能创建屏幕镜像")
     }
 
     private fun createNotificationChannel() {
@@ -157,21 +195,25 @@ class ScreenCaptureService : Service() {
     }
 
     private fun releaseCapture(stopProjection: Boolean = true) {
-        ScreenFrameState.captureActive = false
-        ScreenFrameState.analysisStatus = "屏幕采集已停止"
-        virtualDisplay?.release()
-        virtualDisplay = null
-        imageReader?.setOnImageAvailableListener(null, null)
-        imageReader?.close()
-        imageReader = null
-        frameAnalyzer?.close()
-        frameAnalyzer = null
-        val activeProjection = projection
-        projection = null
-        if (stopProjection) activeProjection?.stop()
-        worker?.quitSafely()
-        worker = null
-        workerHandler = null
+        synchronized(captureLock) {
+            ScreenFrameState.captureActive = false
+            ScreenFrameState.analysisStatus = "屏幕采集已停止"
+            ScreenFrameState.minimapCandidateSummary = "采集已停止，小地图候选已清除"
+            ScreenFrameState.playerMarkerSummary = "采集已停止，方向候选已清除"
+            virtualDisplay?.release()
+            virtualDisplay = null
+            imageReader?.setOnImageAvailableListener(null, null)
+            imageReader?.close()
+            imageReader = null
+            frameAnalyzer?.close()
+            frameAnalyzer = null
+            val activeProjection = projection
+            projection = null
+            if (stopProjection) activeProjection?.stop()
+            worker?.quitSafely()
+            worker = null
+            workerHandler = null
+        }
     }
 
     override fun onDestroy() {
@@ -203,6 +245,7 @@ object ScreenFrameState {
         private set
     @Volatile var sceneEvidenceSummary: String = "暂无画面证据"
         private set
+    @Volatile private var sceneEvidenceAtElapsedRealtime: Long = 0L
     @Volatile var selectedMapName: String = "尚未选择地图"
     @Volatile var detectedRegionSummary: String = "等待区域文字"
     @Volatile var spawnRegionSummary: String = "等待部署界面区域线索"
@@ -222,6 +265,7 @@ object ScreenFrameState {
         sceneName = "场景未确认"
         sceneConfidence = 0
         sceneEvidenceSummary = "暂无画面证据"
+        sceneEvidenceAtElapsedRealtime = 0L
         detectedRegionSummary = "等待区域文字"
         spawnRegionSummary = "等待部署界面区域线索"
         minimapCandidateSummary = "尚未发现小地图候选区域"
@@ -263,19 +307,34 @@ object ScreenFrameState {
         ).joinToString("\n")
     }
 
-    fun recordMinimapCandidate(candidate: MinimapCandidate?) {
+    fun recordMinimapCandidate(candidate: MinimapCandidate?, stable: Boolean = false) {
         minimapCandidateSummary = candidate?.let {
-            "区域 ${it.corner} 有圆形 HUD 候选，视觉评分 ${it.confidence}/100（尚未确认小地图）"
+            if (stable) {
+                "连续帧确认区域 ${it.corner}，视觉评分 ${it.confidence}/100（仍是 HUD 候选）"
+            } else {
+                "区域 ${it.corner} 有圆形 HUD 候选，评分 ${it.confidence}/100，等待下一帧复核"
+            }
         } ?: "未发现足够明显的圆形小地图候选区域"
     }
 
-    fun recordPlayerMarkerCandidate(candidate: PlayerMarkerCandidate?) {
-        playerMarkerSummary = candidate?.let {
-            "中心附近发现亮色形状候选，评分 ${it.confidence}/100，方向角约 ${it.headingDegrees.toInt()}°（未确认玩家箭头）"
-        } ?: "小地图中心未发现可信亮色标记候选"
+    fun recordPlayerMarkerCandidate(
+        candidate: PlayerMarkerCandidate?,
+        minimapReady: Boolean = true,
+        gameplayReady: Boolean = true
+    ) {
+        playerMarkerSummary = PlayerMarkerStatusFormatter.format(
+            candidate = candidate,
+            minimapReady = minimapReady,
+            gameplayReady = gameplayReady
+        )
     }
 
+    fun isGameplayConfirmed(nowElapsedRealtime: Long = android.os.SystemClock.elapsedRealtime()): Boolean =
+        sceneName == "对局界面" && sceneConfidence >= 60 &&
+            SceneEvidenceFreshness.isFresh(sceneEvidenceAtElapsedRealtime, nowElapsedRealtime)
+
     fun recordOcr(text: String) {
+        sceneEvidenceAtElapsedRealtime = android.os.SystemClock.elapsedRealtime()
         lastOcrText = text.take(500)
         recognizedMapName = MapNameMatcher.detect(text)
         val sceneEvidence = ScreenSceneClassifier.analyze(text)

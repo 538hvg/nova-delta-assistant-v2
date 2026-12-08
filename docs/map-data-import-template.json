@@ -4,25 +4,23 @@
     {
       "id": "zero_dam",
       "name": "零号大坝",
+      "status": "POINTS_PENDING",
+      "variants": ["常规"],
+      "regions": [],
+      "extraction_references": [],
       "points": [
         {
-          "id": "zero_dam_spawn_01",
-          "name": "出生点名称",
-          "type": "SPAWN",
-          "x": 0.0,
-          "y": 0.0,
+          "id": "example_point_replace_me",
+          "name": "示例点位（必须替换）",
+          "type": "LANDMARK",
+          "x": 0.5,
+          "y": 0.5,
           "verification": "UNKNOWN",
-          "note": "填写依据、地图版本与核对日期"
+          "note": "占位坐标，不是实际游戏位置；请替换为准确底图校准坐标",
+          "floor": "UNKNOWN"
         }
       ],
-      "connections": [
-        {
-          "from": "zero_dam_spawn_01",
-          "to": "zero_dam_landmark_01",
-          "cost": 1.0,
-          "verification": "UNKNOWN"
-        }
-      ]
+      "connections": []
     }
   ]
 }

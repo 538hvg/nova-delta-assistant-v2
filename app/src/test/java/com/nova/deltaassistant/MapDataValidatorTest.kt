@@ -86,4 +86,77 @@ class MapDataValidatorTest {
             MapConnection("A", "B", -1.0, Verification.VERIFIED)
         }
     }
+    @Test
+    fun rejectsVerifiedEdgeWithUnverifiedEndpoint() {
+        val verified = point("A")
+        val provisional = point("B").copy(verification = Verification.PROVISIONAL)
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(listOf(verified, provisional),
+                listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))), base)
+        }
+    }
+
+    @Test
+    fun rejectsSelfLoopConnection() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(listOf(point("A")),
+                listOf(MapConnection("A", "A", 1.0)))), base)
+        }
+    }
+
+    @Test
+    fun rejectsDuplicateBidirectionalConnectionsRegardlessOfOrder() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(map(listOf(point("A"), point("B")), listOf(
+                MapConnection("A", "B", 1.0), MapConnection("B", "A", 1.0)))), base)
+        }
+    }
+
+    @Test
+    fun allowsUnverifiedEdgeBetweenKnownPointsForReferenceOnly() {
+        MapDataValidator.validate(listOf(map(listOf(point("A"), point("B")),
+            listOf(MapConnection("A", "B", 1.0, Verification.PROVISIONAL)))), base)
+    }
+
+    @Test
+    fun rejectsOverlongMapAndPointTextFields() {
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map().copy(name = "M".repeat(161))),
+                base
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A").copy(note = "N".repeat(513))))),
+                base
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(
+                listOf(map(listOf(point("A").copy(floor = "F".repeat(65))))),
+                base
+            )
+        }
+    }
+
+    @Test
+    fun edgeKeysDoNotCollideWhenIdsContainSeparators() {
+        val points = listOf("A|B", "C", "A", "B|C").map(::point)
+        val edges = listOf(
+            MapConnection("A|B", "C", 1.0),
+            MapConnection("A", "B|C", 1.0)
+        )
+        MapDataValidator.validate(listOf(map(points, edges)), base)
+    }
+
+    @Test
+    fun directedEdgeKeysDoNotCollideWhenIdsContainArrows() {
+        val points = listOf("A->B", "C", "A", "B->C").map(::point)
+        val edges = listOf(
+            MapConnection("A->B", "C", 1.0, bidirectional = false),
+            MapConnection("A", "B->C", 1.0, bidirectional = false)
+        )
+        MapDataValidator.validate(listOf(map(points, edges)), base)
+    }
 }

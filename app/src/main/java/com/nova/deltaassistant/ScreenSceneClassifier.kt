@@ -36,8 +36,23 @@ object ScreenSceneClassifier {
         return when {
             deployment.isNotEmpty() -> SceneEvidence("部署界面", (55 + deployment.size * 15).coerceAtMost(95), deployment)
             extraction.isNotEmpty() -> SceneEvidence("撤离阶段", (60 + extraction.size * 20).coerceAtMost(95), extraction)
-            inMatch.isNotEmpty() -> SceneEvidence("对局界面", (45 + inMatch.size * 15).coerceAtMost(90), inMatch)
+            // Generic labels such as “背包” and “弹药” can also appear in menus.
+            // Require the more specific health HUD plus another independent signal
+            // before enabling live marker probing; false negatives are safer than
+            // showing a fabricated player heading in a lobby.
+            inMatch.contains("生命值") && inMatch.size >= 2 ->
+                SceneEvidence("对局界面", (45 + inMatch.size * 15).coerceAtMost(90), inMatch)
             else -> SceneEvidence("场景未确认", 0, emptyList())
         }
     }
+}
+
+
+/** Rejects stale OCR scene evidence after recognition stops updating. */
+object SceneEvidenceFreshness {
+    const val MAX_AGE_MS = 6_000L
+
+    fun isFresh(lastUpdatedAtMs: Long, nowMs: Long, maxAgeMs: Long = MAX_AGE_MS): Boolean =
+        lastUpdatedAtMs > 0L && maxAgeMs >= 0L &&
+            nowMs >= lastUpdatedAtMs && nowMs - lastUpdatedAtMs <= maxAgeMs
 }

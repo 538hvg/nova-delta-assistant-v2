@@ -86,10 +86,11 @@ class MultiStopRoutePlanner(
         }
 
         val optimal = n <= 12
-        val order = if (optimal) {
-            exactOrder(costs, n, finish != null)
-        } else {
-            greedyOrder(costs, n, finish != null)
+        val order = when {
+            optimal -> exactOrder(costs, n, finish != null)
+            n <= 20 -> boundedFeasibleOrder(costs, n, finish != null)
+                ?: greedyOrder(costs, n, finish != null)
+            else -> greedyOrder(costs, n, finish != null)
         } ?: return MultiStopRouteResult(emptyList(), emptyList(), 0.0, targets, optimal)
 
         val routeIndices = listOf(0) + order.map { it + 1 } + if (finish != null) listOf(nodes.lastIndex) else emptyList()
@@ -138,6 +139,53 @@ class MultiStopRoutePlanner(
         }.minByOrNull { it.cost }?.order
     }
 
+    /**
+     * For 13..20 stops, nearest-neighbour alone can choose a cheap first stop
+     * that makes the remaining targets impossible. Use bounded backtracking
+     * in nearest-first order to find a feasible itinerary without claiming it
+     * is globally optimal. The hard expansion cap keeps UI planning bounded.
+     */
+    private fun boundedFeasibleOrder(
+        costs: Array<DoubleArray>,
+        n: Int,
+        hasFinish: Boolean
+    ): List<Int>? {
+        val remaining = BooleanArray(n) { true }
+        val order = ArrayList<Int>(n)
+        var explored = 0
+        val maxExplored = 50_000
+        val finishIndex = costs.lastIndex
+
+        fun search(current: Int): List<Int>? {
+            if (order.size == n) {
+                return if (!hasFinish || costs[current][finishIndex].isFinite()) order.toList() else null
+            }
+            if (++explored > maxExplored) return null
+
+            val candidates = (0 until n)
+                .filter { remaining[it] && costs[current][it + 1].isFinite() }
+                .sortedBy { costs[current][it + 1] }
+
+            for (next in candidates) {
+                val nextNode = next + 1
+                if (hasFinish && order.size == n - 1 &&
+                    !costs[nextNode][finishIndex].isFinite()
+                ) continue
+
+                remaining[next] = false
+                order += next
+                val result = search(nextNode)
+                if (result != null) return result
+                order.removeAt(order.lastIndex)
+                remaining[next] = true
+                if (explored > maxExplored) break
+            }
+            return null
+        }
+
+        return search(0)
+    }
+
     private fun greedyOrder(costs: Array<DoubleArray>, n: Int, hasFinish: Boolean): List<Int>? {
         val remaining = (0 until n).toMutableSet()
         val order = mutableListOf<Int>()
@@ -155,12 +203,12 @@ class MultiStopRoutePlanner(
 
     private fun pathCost(map: DeltaMap, path: List<MapPoint>): Double {
         return path.zipWithNext().sumOf { (a, b) ->
-            map.connections.firstOrNull {
+            map.connections.asSequence().filter {
                 it.verification == Verification.VERIFIED &&
                     (allowRestrictedConnections || !it.requiresAccess) &&
                     ((it.from == a.id && it.to == b.id) ||
                         (it.bidirectional && it.from == b.id && it.to == a.id))
-            }?.cost ?: Double.POSITIVE_INFINITY
+            }.minOfOrNull { it.cost } ?: Double.POSITIVE_INFINITY
         }
     }
 }

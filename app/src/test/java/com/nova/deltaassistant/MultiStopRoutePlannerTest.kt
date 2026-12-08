@@ -101,4 +101,67 @@ class MultiStopRoutePlannerTest {
     }
 
 
+
+    @Test fun backtracksWhenNearestFirstStopMakesThirteenStopRouteImpossible() {
+        val targetIds = (0 until 13).map { "T$it" }
+        val points = listOf(p("S")) + targetIds.map(::p) + listOf(p("X"))
+        val edges = mutableListOf<MapConnection>()
+        fun directed(from: String, to: String, cost: Double) =
+            MapConnection(from, to, cost, Verification.VERIFIED, bidirectional = false)
+        // T0 is locally cheapest but cannot reach T1 in this directed graph.
+        // The only complete order begins T1 -> T0 -> T2 ... -> T12 -> X.
+        edges += directed("S", "T0", 1.0)
+        edges += directed("S", "T1", 2.0)
+        edges += directed("T1", "T0", 1.0)
+        var previous = "T0"
+        for (index in 2 until 13) {
+            edges += directed(previous, "T$index", 1.0)
+            previous = "T$index"
+        }
+        edges += directed(previous, "X", 1.0)
+
+        val result = MultiStopRoutePlanner().plan(
+            DeltaMap("m", "M", null, points, edges),
+            "S",
+            targetIds,
+            "X"
+        )
+
+        assertTrue(result.isComplete)
+        assertTrue(!result.isOptimal)
+        assertEquals(
+            listOf("T1", "T0") + (2 until 13).map { "T$it" },
+            result.orderedStops.map { it.id }
+        )
+        assertEquals("X", result.expandedPath.last().id)
+    }
+
+    @Test fun usesCheapestEligibleParallelConnectionForReportedCost() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(
+                e("S", "A", 9.0),
+                e("S", "A", 2.0),
+                MapConnection("S", "A", 0.1, Verification.VERIFIED, requiresAccess = true)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(2.0, result.totalCost, 0.0001)
+    }
+
+    @Test fun reverseTraversalUsesOnlyEligibleBidirectionalEdges() {
+        val map = DeltaMap(
+            "m", "M", null,
+            listOf(p("S"), p("A")),
+            listOf(
+                MapConnection("A", "S", 3.0, Verification.VERIFIED, bidirectional = true),
+                MapConnection("A", "S", 0.2, Verification.VERIFIED, bidirectional = false)
+            )
+        )
+        val result = MultiStopRoutePlanner().plan(map, "S", listOf("A"))
+        assertTrue(result.isComplete)
+        assertEquals(3.0, result.totalCost, 0.0001)
+    }
 }
