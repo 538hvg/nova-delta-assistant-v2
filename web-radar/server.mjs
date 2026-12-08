@@ -129,7 +129,7 @@ const server = http.createServer(async (req,res)=>{
     if (rate.count > 12) return send(res,429,{error:'Telemetry rate limit'});
     try {
       const value = JSON.parse(await readBody(req));
-      const valid = value && allowedMaps.has(value.map) &&
+      if(value&&value.type==='telemetry_lost'&&allowedMaps.has(value.map)&&typeof value.sourceId==='string'&&value.sourceId.length>0&&value.sourceId.length<=MAX_SOURCE_ID){const lost={type:'telemetry_lost',map:value.map,sourceId:value.sourceId,capturedAt:Number.isFinite(value.capturedAt)?value.capturedAt:now,receivedAt:now};const line='id: telemetry-'+now+'\\ndata: '+JSON.stringify(lost)+'\\n\\n';for(const client of clients){try{client.write(line)}catch{clients.delete(client);try{client.end()}catch{}}}return send(res,200,{ok:true,receivedAt:now})}\n      const valid = value && allowedMaps.has(value.map) &&
         Number.isFinite(value.x) && value.x >= 0 && value.x <= 1 &&
         Number.isFinite(value.y) && value.y >= 0 && value.y <= 1 &&
         Number.isFinite(value.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
