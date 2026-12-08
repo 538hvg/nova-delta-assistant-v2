@@ -30,4 +30,14 @@ class PlayerMarkerStatusFormatterTest {
                 .contains("未发现可信亮色标记")
         )
     }
+
+    @Test fun refusesToProbePlayerMarkerUntilGameplayIsConfirmed() {
+        val status = PlayerMarkerStatusFormatter.format(
+            candidate = null,
+            minimapReady = true,
+            gameplayReady = false
+        )
+        assertTrue(status.contains("尚未确认处于对局"))
+        assertFalse(status.contains("未发现可信亮色标记"))
+    }
 }
