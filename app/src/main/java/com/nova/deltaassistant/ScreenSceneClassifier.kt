@@ -46,3 +46,13 @@ object ScreenSceneClassifier {
         }
     }
 }
+
+
+/** Rejects stale OCR scene evidence after recognition stops updating. */
+object SceneEvidenceFreshness {
+    const val MAX_AGE_MS = 6_000L
+
+    fun isFresh(lastUpdatedAtMs: Long, nowMs: Long, maxAgeMs: Long = MAX_AGE_MS): Boolean =
+        lastUpdatedAtMs > 0L && maxAgeMs >= 0L &&
+            nowMs >= lastUpdatedAtMs && nowMs - lastUpdatedAtMs <= maxAgeMs
+}
