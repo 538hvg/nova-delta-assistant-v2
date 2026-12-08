@@ -104,3 +104,22 @@ test('robust affine calibration rejects insufficient consensus',()=>{
   ];
   assert.equal(globalThis.NovaMinimapVision.estimateAffineRansac(pairs,{threshold:.0001}),null);
 });
+
+test('rebases calibration for background rotation and scale',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const t={a:.002,b:.0003,c:.1,d:-.0002,e:.003,f:.2};
+  const old={x:63,y:47},world=api.applyAffineTransform(t,old);
+  const motion={dx:4,dy:-3,scale:1.08,rotation:.12,confidence:.94};
+  const next=api.rebaseAffineTransform(t,motion);
+  assert.ok(next);
+  const cs=motion.scale*Math.cos(motion.rotation),sn=motion.scale*Math.sin(motion.rotation);
+  const current={x:cs*old.x-sn*old.y+motion.dx,y:sn*old.x+cs*old.y+motion.dy};
+  const mapped=api.applyAffineTransform(next,current);
+  assert.ok(Math.abs(mapped.x-world.x)<1e-10);
+  assert.ok(Math.abs(mapped.y-world.y)<1e-10);
+});
+test('rejects excessive rotation or scale changes during calibration rebasing',()=>{
+  const api=globalThis.NovaMinimapVision,t={a:1,b:0,c:0,d:0,e:1,f:0};
+  assert.equal(api.rebaseAffineTransform(t,{dx:0,dy:0,scale:1,rotation:.8,confidence:.9}),null);
+  assert.equal(api.rebaseAffineTransform(t,{dx:0,dy:0,scale:1.6,rotation:0,confidence:.9}),null);
+});
