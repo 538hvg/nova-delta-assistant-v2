@@ -161,14 +161,18 @@ if(pcHost){
    track.addEventListener('ended',stopCapture,{once:true});
    video.srcObject=captureStream;await video.play();cropRect=null;cropDrag=null;resetTrackingState();$('cropStatus').textContent='小地图区域：请重新框选当前游戏窗口的小地图';drawCrop();
    await new Promise((resolve,reject)=>{
-    if(video.videoWidth){resolve();return}
-    const onReady=()=>{cleanup();resolve()};
-    const onError=()=>{cleanup();reject(new Error('无法读取共享画面'))};
-    const onEnded=()=>{cleanup();reject(new Error('共享画面在初始化完成前已结束'))};
-    const cleanup=()=>{video.removeEventListener('loadedmetadata',onReady);video.removeEventListener('error',onError);track.removeEventListener('ended',onEnded)};
+    let settled=false,timer=null;
+    const cleanup=()=>{if(timer!==null)clearTimeout(timer);video.removeEventListener('loadedmetadata',onReady);video.removeEventListener('error',onError);track.removeEventListener('ended',onEnded)};
+    const finish=error=>{if(settled)return;settled=true;cleanup();if(error)reject(error);else resolve()};
+    const onReady=()=>finish();
+    const onError=()=>finish(new Error('无法读取共享画面'));
+    const onEnded=()=>finish(new Error('共享画面在初始化完成前已结束'));
     video.addEventListener('loadedmetadata',onReady,{once:true});
     video.addEventListener('error',onError,{once:true});
     track.addEventListener('ended',onEnded,{once:true});
+    if(video.videoWidth&&track.readyState==='live'){finish();return}
+    if(track.readyState!=='live'){onEnded();return}
+    timer=setTimeout(()=>finish(new Error('等待共享画面超时（8 秒）；请重新选择游戏窗口')),8000);
    });
    $('captureStage').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
    try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
