@@ -1,0 +1,52 @@
+(function(root){
+'use strict';
+const MAPS=['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站'];
+const TYPES=['loot','key','extract','spawn','landmark'];
+const MODES=['all','normal','confidential','classified'];
+const VERIFICATIONS=['unverified','community','verified'];
+function validateCatalog(value){
+ if(!value||typeof value!=='object'||value.schemaVersion!==1||!Array.isArray(value.records))throw new Error('点位库格式无效：需要 schemaVersion=1 和 records 数组');
+ if(value.records.length>12000)throw new Error('单次导入最多允许 12000 个点位');
+ const ids=new Set();
+ for(let i=0;i<value.records.length;i++){
+  const p=value.records[i],label='第 '+(i+1)+' 条点位';
+  if(!p||typeof p!=='object'||!MAPS.includes(p.map)||typeof p.id!=='string'||!p.id.trim()||p.id.length>128||typeof p.name!=='string'||!p.name.trim()||p.name.length>160)throw new Error(label+'：地图、ID 或名称无效');
+  if(!TYPES.includes(p.type))throw new Error(label+'：点位类型无效');
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error(label+'：坐标必须是 0 到 1 的归一化地图坐标');
+  if(p.mode!=null&&!MODES.includes(p.mode))throw new Error(label+'：行动难度无效');
+  for(const [key,max] of [['floor',80],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
+  if(typeof p.source!=='string'||!p.source.trim())throw new Error(label+'：必须填写来源，不能导入无来源坐标');
+  if(p.verification!=null&&!VERIFICATIONS.includes(p.verification))throw new Error(label+'：核验状态无效');
+  const identity=p.map+'|'+p.id;
+  if(ids.has(identity))throw new Error(label+'：同一地图内存在重复 ID');
+  ids.add(identity);
+ }
+ return value;
+}
+function mergeCatalog(workspace,catalog){
+ validateCatalog(catalog);
+ const next=JSON.parse(JSON.stringify(workspace||{map:MAPS[0],maps:{}}));
+ if(!next.maps||typeof next.maps!=='object')next.maps={};
+ let added=0,duplicates=0;
+ for(const record of catalog.records){
+  const map=next.maps[record.map]||(next.maps[record.map]={image:null,points:[],route:[],player:null});
+  if(!Array.isArray(map.points))map.points=[];
+  if(map.points.some(point=>point.id===record.id)){duplicates++;continue;}
+  const point={id:record.id,type:record.type,name:record.name,x:record.x,y:record.y,mode:record.mode||'all',floor:record.floor||'',subtype:record.subtype||'',condition:record.condition||'',source:record.source,verification:record.verification||'unverified',updatedAt:Number.isFinite(record.updatedAt)?record.updatedAt:Date.now()};
+  map.points.push(point);added++;
+ }
+ return {workspace:next,added,duplicates};
+}
+function exportCatalog(workspace){
+ const records=[];
+ for(const [mapName,map] of Object.entries(workspace?.maps||{})){
+  if(!MAPS.includes(mapName))continue;
+  for(const point of map.points||[]){
+   if(!point||!TYPES.includes(point.type))continue;
+   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',subtype:point.subtype||'',condition:point.condition||'',source:point.source||'',verification:point.verification||'unverified',updatedAt:point.updatedAt||Date.now()});
+  }
+ }
+ return {schemaVersion:1,generatedAt:new Date().toISOString(),coordinateSystem:'normalized-map-image-0-to-1',records};
+}
+root.NovaPointCatalog={MAPS,TYPES,MODES,VERIFICATIONS,validateCatalog,mergeCatalog,exportCatalog};
+})(typeof window!=='undefined'?window:globalThis);
