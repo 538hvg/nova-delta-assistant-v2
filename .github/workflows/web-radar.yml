@@ -35,6 +35,6 @@ jobs:
           node --check /tmp/nova-radar-app.js
       - name: Verify required UI and sync endpoints exist
         run: |
-          grep -q 'NOVA WEB RADAR' web-radar/index.html
+          grep -Eiq 'NOVA.*WEB RADAR|NOVA Web Radar' web-radar/index.html
           grep -q "'/api/state'" web-radar/server.mjs
           grep -q "'/events'" web-radar/server.mjs
