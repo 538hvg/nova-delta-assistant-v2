@@ -29,7 +29,7 @@ function mergeCatalog(workspace,catalog){
  validateCatalog(catalog);
  const next=JSON.parse(JSON.stringify(workspace||{map:MAPS[0],maps:{}}));
  if(!next.maps||typeof next.maps!=='object')next.maps={};
- const incoming=new Map();for(const record of catalog.records){const existingIds=new Set((next.maps[record.map]?.points||[]).map(point=>point.id));if(!existingIds.has(record.id))incoming.set(record.map,(incoming.get(record.map)||0)+1);}
+ const incoming=new Map(),existingIdsByMap=new Map();for(const [mapName,map] of Object.entries(next.maps))existingIdsByMap.set(mapName,new Set((map.points||[]).map(point=>point.id)));for(const record of catalog.records)if(!existingIdsByMap.get(record.map)?.has(record.id))incoming.set(record.map,(incoming.get(record.map)||0)+1);
  for(const [mapName,count] of incoming){const existing=next.maps[mapName]?.points?.length||0;if(existing+count>2000)throw new Error(mapName+'：导入后将超过每张地图 2000 个点位的上限');}
  let added=0,duplicates=0;
  for(const record of catalog.records){
