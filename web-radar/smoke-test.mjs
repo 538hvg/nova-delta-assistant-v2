@@ -47,6 +47,31 @@ const motionGuard = vision.createMotionContinuityGuard({ maxFailures: 2, maxFail
 assert.equal(motionGuard.update({ dx: 1, dy: 1, confidence: 0.9 }, now).accepted, true, 'credible motion should be accepted');
 assert.equal(motionGuard.update(null, now + 10).invalidate, false, 'one tracking miss should not invalidate calibration');
 assert.equal(motionGuard.update(null, now + 20).invalidate, true, 'repeated tracking misses should invalidate calibration');
+const catalogSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'point-catalog.js'), 'utf8'), catalogSandbox);
+const pointCatalog = catalogSandbox.NovaPointCatalog;
+assert.ok(pointCatalog && typeof pointCatalog.mergeCatalog === 'function', 'point catalog module should expose mergeCatalog');
+const catalogFixture = {
+  schemaVersion: 1,
+  records: [{
+    id: 'community-damiris-safe-001', map: '零号大坝', type: 'loot',
+    name: '社区资料示例保险柜', x: 0.25, y: 0.75, mode: 'confidential',
+    floor: '1F', subtype: '保险柜', condition: '示例记录，不代表真实点位',
+    source: 'https://example.invalid/community-reference', verification: 'community'
+  }]
+};
+const mergedCatalog = pointCatalog.mergeCatalog({ map: '零号大坝', maps: {} }, catalogFixture);
+assert.equal(mergedCatalog.added, 1, 'valid catalog record should import');
+assert.equal(mergedCatalog.workspace.maps['零号大坝'].points[0].verification, 'community', 'catalog provenance should be preserved');
+const duplicateCatalog = pointCatalog.mergeCatalog(mergedCatalog.workspace, catalogFixture);
+assert.equal(duplicateCatalog.added, 0, 'duplicate catalog record should not be imported twice');
+assert.equal(duplicateCatalog.duplicates, 1, 'duplicate catalog record should be reported');
+const exportedCatalog = pointCatalog.exportCatalog(mergedCatalog.workspace);
+assert.equal(exportedCatalog.records[0].id, catalogFixture.records[0].id, 'catalog export should preserve point identity');
+assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], source: '' }] }), /必须填写来源/, 'catalog record without provenance should be rejected');
+assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], x: 1.5 }] }), /坐标必须/, 'catalog coordinate outside normalized map bounds should be rejected');
+assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
+assert.ok((await readFile(path.join(root, 'index.html'), 'utf8')).includes('/point-catalog.js'), 'radar page should load point catalog module');
 const plannerSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'route-planner.js'), 'utf8'), plannerSandbox);
 const planner = plannerSandbox.NovaRoutePlanner;
