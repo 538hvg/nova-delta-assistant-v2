@@ -87,6 +87,7 @@ try {
   }
   controller.abort();
   assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
+  assert.ok(eventText.includes('data: ') && eventText.includes('\\n\\n'), 'SSE snapshot must use valid event framing');
 
   await stop();
   await start();
