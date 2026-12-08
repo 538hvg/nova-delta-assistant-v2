@@ -36,7 +36,9 @@ object ScreenSceneClassifier {
         return when {
             deployment.isNotEmpty() -> SceneEvidence("部署界面", (55 + deployment.size * 15).coerceAtMost(95), deployment)
             extraction.isNotEmpty() -> SceneEvidence("撤离阶段", (60 + extraction.size * 20).coerceAtMost(95), extraction)
-            inMatch.isNotEmpty() -> SceneEvidence("对局界面", (45 + inMatch.size * 15).coerceAtMost(90), inMatch)
+            // A single generic label such as “背包” can also appear in menus.
+            // Require at least two independent HUD signals before enabling live marker probing.
+            inMatch.size >= 2 -> SceneEvidence("对局界面", (45 + inMatch.size * 15).coerceAtMost(90), inMatch)
             else -> SceneEvidence("场景未确认", 0, emptyList())
         }
     }
