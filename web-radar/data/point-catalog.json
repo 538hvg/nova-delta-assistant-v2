@@ -34,32 +34,50 @@
     {
       "id": "zero-dam",
       "name": "零号大坝",
-      "status": "source-available; coordinates-not-imported"
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 557,
+      "referenceActiveCount": 553,
+      "referenceIconCount": 480
     },
     {
       "id": "layali-grove",
       "name": "长弓溪谷",
-      "status": "source-available; coordinates-not-imported"
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 688,
+      "referenceActiveCount": 473,
+      "referenceIconCount": 620
     },
     {
       "id": "baksh",
       "name": "巴克什",
-      "status": "source-available; coordinates-not-imported"
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 803,
+      "referenceActiveCount": 801,
+      "referenceIconCount": 700
     },
     {
       "id": "space-city",
       "name": "航天基地",
-      "status": "source-available; coordinates-not-imported"
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 591,
+      "referenceActiveCount": 589,
+      "referenceIconCount": 476
     },
     {
       "id": "tide-prison",
       "name": "潮汐监狱",
-      "status": "source-coverage-needs-validation"
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 915,
+      "referenceActiveCount": 914,
+      "referenceIconCount": 702
     },
     {
       "id": "az3",
       "name": "AZ3核电站",
-      "status": "source-coverage-needs-validation"
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 146,
+      "referenceActiveCount": 146,
+      "referenceIconCount": 146
     }
   ],
   "pointTypes": {
@@ -151,7 +169,22 @@
         "按官方当前页面为准"
       ],
       "notes": "优先作为地图版本和官方资料核验入口。"
+    },
+    {
+      "name": "DF3dMapTool 六地图 POI 目录统计（第三方社区项目）",
+      "url": "https://github.com/MapleEve/DF3dMapTool",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "巴克什",
+        "潮汐监狱",
+        "AZ3核电站",
+        "航天基地"
+      ],
+      "referenceOnly": true,
+      "notes": "其公开文档列出六图 POI 收录/启用/图标数量。该仓库 README 声明未经许可不得复制、再分发或在程序外提取资产，因此 NOVA 仅登记公开统计和链接，不复制其加密数据包、坐标、图片或图标；取得作者许可后再评估数据交换。所有统计均非 NOVA 已导入点位数。"
     }
   ],
-  "records": []
+  "records": [],
+  "referenceStatsSource": "https://github.com/MapleEve/DF3dMapTool/blob/main/docs/data-packages.md"
 }
