@@ -19,6 +19,16 @@ test('detects a bright player-arrow candidate near minimap center',()=>{
   const result=globalThis.NovaMinimapVision.detectPlayerArrow(img);
   assert.ok(result);assert.ok(result.area>=5);assert.ok(result.confidence>0);
 });
+test('reports radar heading toward the arrow tip in all four screen directions',()=>{
+  const api=globalThis.NovaMinimapVision;
+  for(const [direction,expected] of [['up',0],['right',90],['down',180],['left',270]]){
+    const img=image();triangle(img,direction);
+    const result=api.detectPlayerArrow(img);
+    assert.ok(result, direction+' arrow should be detected');
+    const delta=Math.abs(((result.heading-expected+540)%360)-180);
+    assert.ok(delta<28, direction+' heading '+result.heading+' should point to '+expected);
+  }
+});
 test('returns null when no player marker is present',()=>{
   assert.equal(globalThis.NovaMinimapVision.detectPlayerArrow(image()),null);
 });
