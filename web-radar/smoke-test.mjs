@@ -146,6 +146,37 @@ try {
   });
   assert.equal(invalidPoint.status, 400, 'out-of-range map coordinates must be rejected');
 
+  const metadataPoint = {
+    id: 'metadata-point', name: '行政楼保险柜', type: 'loot', x: 0.42, y: 0.61,
+    mode: 'confidential', floor: '2F', subtype: '保险柜',
+    condition: '需先进入行政楼', source: 'community map reference', verification: 'community'
+  };
+  const metadataSave = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sourceId: 'point-metadata-test',
+      state: { map: '零号大坝', maps: { '零号大坝': {
+        image: null, route: [], player: null, points: [metadataPoint]
+      } } }
+    })
+  });
+  assert.equal(metadataSave.status, 200, 'structured point metadata should be accepted');
+  const metadataLoaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(metadataLoaded.state.maps['零号大坝'].points[0].floor, '2F', 'point floor metadata should persist');
+  assert.equal(metadataLoaded.state.maps['零号大坝'].points[0].mode, 'confidential', 'point difficulty metadata should persist');
+
+  const invalidMetadata = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sourceId: 'invalid-point-metadata-test',
+      state: { map: '零号大坝', maps: { '零号大坝': {
+        image: null, route: [], player: null,
+        points: [{ ...metadataPoint, id: 'invalid-mode', mode: 'nightmare' }]
+      } } }
+    })
+  });
+  assert.equal(invalidMetadata.status, 400, 'unsupported point difficulty metadata must be rejected');
+
   const controller = new AbortController();
   const stream = await fetch(base + '/events?pin=' + pin, { signal: controller.signal });
   assert.equal(stream.status, 200, 'authorized SSE connection should open');
