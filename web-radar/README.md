@@ -30,6 +30,8 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Six map tabs: Zero Dam, Layali Grove, Baksh, Space City, Tide Prison, and AZ3 Nuclear Plant.
 - Import a local top-down map image (up to 6 MiB per map; the shared workspace accepts up to 50 MiB total).
 - Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
+- Point records can now store difficulty (normal/confidential/classified), floor/layer, detailed subtype, access condition, source, and verification status; these fields are validated by the LAN server and synchronized with the workspace.
+- `data/point-catalog.json` defines the six-map catalog, point taxonomy, source registry, and coordinate/verification policy. Its `records` array is intentionally empty until real source coordinates are imported and checked; the taxonomy is not a claim that those points are already mapped.
 - Zoom and pan the map.
 - Build a multi-target order using nearest-neighbour initialization plus 2-opt straight-line distance improvement. This is a geometric ordering aid, not a walkable in-game route.
 - Export/import map data as JSON, with client-side workspace shape and coordinate validation before applying an import.
