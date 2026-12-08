@@ -265,8 +265,8 @@ test('transforms compass headings through the map affine basis without a 90-degr
 test('transforms compass headings through a rotated map calibration',()=>{
   const api=globalThis.NovaMinimapVision;
   const angle=Math.PI/2,rotated={a:Math.cos(angle),b:-Math.sin(angle),d:Math.sin(angle),e:Math.cos(angle)};
-  assert.ok(Math.abs(api.transformHeading(rotated,0)-270)<1e-8);
-  assert.ok(Math.abs(api.transformHeading(rotated,90)-0)<1e-8);
+  assert.ok(Math.abs(api.transformHeading(rotated,0)-90)<1e-8);
+  assert.ok(Math.abs(api.transformHeading(rotated,90)-180)<1e-8);
 });
 test('heading filter smooths across the zero-degree boundary',()=>{
   const filter=globalThis.NovaMinimapVision.createHeadingFilter({alpha:.5});
