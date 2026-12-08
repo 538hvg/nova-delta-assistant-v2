@@ -29,7 +29,16 @@
     }
     let best=null;
     for(const pts of components){
+      let left=w,top=h,right=0,bottom=0;
+      for(const p of pts){left=Math.min(left,p[0]);right=Math.max(right,p[0]);top=Math.min(top,p[1]);bottom=Math.max(bottom,p[1])}
+      const boxW=right-left+1,boxH=bottom-top+1,boxArea=boxW*boxH;
+      const fill=pts.length/boxArea,shortSide=Math.min(boxW,boxH),longSide=Math.max(boxW,boxH);
+      // Reject thin lines, sparse sparkles, oversized text strokes and broad HUD
+      // clutter before running the more expensive orientation/skew analysis.
+      if(shortSide<3||longSide>Math.max(18,r*1.05)||fill<.22||fill>.92)continue;
       const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+      const centerDistance=Math.hypot(mx-cx,my-cy)/Math.max(1,r);
+      if(centerDistance>.62)continue;
       let xx=0,yy=0,xy=0;for(const p of pts){const dx=p[0]-mx,dy=p[1]-my;xx+=dx*dx;yy+=dy*dy;xy+=dx*dy}
       xx/=pts.length;yy/=pts.length;xy/=pts.length;
       const trace=xx+yy,disc=Math.sqrt(Math.max(0,(xx-yy)*(xx-yy)+4*xy*xy));
@@ -44,8 +53,8 @@
       if(Math.abs(skew)<.12)continue;
       const sign=skew>0?1:-1;
       let heading=(Math.atan2(uy*sign,ux*sign)*180/Math.PI+360)%360;
-      const centerDistance=Math.hypot(mx-cx,my-cy)/Math.max(1,r);
-      const confidence=Math.max(0,Math.min(.94,.35+Math.min(.35,(elongation-1.3)*.18)+Math.min(.18,Math.abs(skew)*.22)+(1-centerDistance)*.12));
+      const shapeQuality=Math.min(1,fill/.48)*Math.min(1,longSide/8);
+      const confidence=Math.max(0,Math.min(.94,.30+Math.min(.32,(elongation-1.3)*.17)+Math.min(.18,Math.abs(skew)*.22)+(1-centerDistance)*.10+shapeQuality*.08));
       const score=confidence+Math.min(.08,pts.length/1000);
       if(!best||score>best.score)best={score,detected:confidence>=.55,x:mx/w,y:my/h,heading,confidence,area:pts.length,elongation,skew};
     }
