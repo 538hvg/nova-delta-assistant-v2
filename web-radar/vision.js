@@ -126,5 +126,29 @@
     return {...transform,c:transform.c-transform.a*motion.dx-transform.b*motion.dy,
       f:transform.f-transform.d*motion.dx-transform.e*motion.dy};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,applyAffineTransform,trackMinimapMotion,rebaseAffineTransform};
+
+  // Robust affine calibration: enumerate anchor triples, score reprojection
+  // inliers, then refit using the consensus set. This prevents one mis-clicked
+  // landmark from poisoning an otherwise sound calibration.
+  function estimateAffineRansac(pairs,options={}) {
+    if(!Array.isArray(pairs))return null;
+    const clean=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
+    if(clean.length<3)return null;
+    const threshold=Number.isFinite(options.threshold)?Math.max(.001,options.threshold):.018;
+    const maxTrials=Math.max(1,Math.min(2000,Math.floor(options.maxTrials??500)));
+    const error=(t,p)=>{const q=applyAffineTransform(t,{x:p.sx,y:p.sy});return q?Math.hypot(q.x-p.tx,q.y-p.ty):Infinity};
+    let best=null,trials=0;
+    outer: for(let i=0;i<clean.length-2;i++)for(let j=i+1;j<clean.length-1;j++)for(let k=j+1;k<clean.length;k++){
+      const model=fitAffineTransform([clean[i],clean[j],clean[k]]);
+      if(model){const inliers=clean.filter(p=>error(model,p)<=threshold),sum=inliers.reduce((s,p)=>s+error(model,p)**2,0);
+        if(inliers.length>=3&&(!best||inliers.length>best.inliers.length||(inliers.length===best.inliers.length&&sum<best.error)))best={inliers,error:sum};}
+      if(++trials>=maxTrials)break outer;
+    }
+    if(!best||best.inliers.length<Math.max(3,Math.ceil(clean.length*.5)))return null;
+    const transform=fitAffineTransform(best.inliers);if(!transform)return null;
+    const inlierSet=new Set(best.inliers);
+    return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,
+      inlierRatio:best.inliers.length/clean.length,threshold};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,applyAffineTransform,trackMinimapMotion,rebaseAffineTransform};
 })(typeof window!=='undefined'?window:globalThis);
