@@ -90,6 +90,11 @@
     const ax=solve(p=>p.tx),ay=solve(p=>p.ty);if(!ax||!ay)return null;
     let sum=0;for(const p of clean){const x=ax[0]*p.sx+ax[1]*p.sy+ax[2],y=ay[0]*p.sx+ay[1]*p.sy+ay[2];sum+=(x-p.tx)**2+(y-p.ty)**2}
     const rms=Math.sqrt(sum/clean.length);
+    // A mathematically small residual is not enough: nearly parallel output axes
+    // collapse map area and make both position and compass-heading transforms unstable.
+    const colX=Math.hypot(ax[0],ay[0]),colY=Math.hypot(ax[1],ay[1]);
+    const determinant=ax[0]*ay[1]-ax[1]*ay[0];
+    if(!Number.isFinite(determinant)||colX<1e-10||colY<1e-10||Math.abs(determinant)<=colX*colY*1e-4)return null;
     return {a:ax[0],b:ax[1],c:ax[2],d:ay[0],e:ay[1],f:ay[2],rms,pairs:clean.length};
   }
   // Transform a compass heading (0°=up, 90°=right) through a pixel-to-map affine transform.
