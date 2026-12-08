@@ -364,6 +364,15 @@
     }
     return {update,reset};
   }
+  // Live PC telemetry is transient: never restore it from a persisted workspace snapshot.
+  function stripLiveTelemetryPlayers(workspace){
+    if(!workspace||typeof workspace!=='object'||!workspace.maps||typeof workspace.maps!=='object')return workspace;
+    const maps={...workspace.maps};
+    for(const [name,map] of Object.entries(maps)){
+      if(map&&typeof map==='object'&&map.player?.source==='PC游戏画面')maps[name]={...map,player:null};
+    }
+    return {...workspace,maps};
+  }
   // Smooth compass heading on the unit circle so 359° -> 1° does not average to 180°.
   function createHeadingFilter(options={}) {
     const alpha=Number.isFinite(options.alpha)?Math.max(.05,Math.min(1,options.alpha)):.45;
@@ -401,5 +410,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
