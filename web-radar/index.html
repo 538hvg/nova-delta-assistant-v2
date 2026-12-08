@@ -172,9 +172,9 @@ if(pcHost){
  // A tab close/navigation must invalidate the live marker even if the normal stop button was not used.
  window.addEventListener('pagehide',()=>{try{stopCapture()}catch{resetTrackingState()}});
  $('cropReset').onclick=()=>{cropRect=null;invalidateCalibration('小地图框选已重置');drawCrop();$('cropStatus').textContent='小地图区域：未框选'};
- cropCanvas.addEventListener('pointerdown',e=>{if(!captureStream)return;const p=cropPoint(e);cropDrag={x:p.x,y:p.y};cropRect={x:p.x,y:p.y,w:0,h:0};cropCanvas.setPointerCapture(e.pointerId);drawCrop()});
+ cropCanvas.addEventListener('pointerdown',e=>{if(!captureStream)return;invalidateCalibration('正在重新框选小地图区域');const p=cropPoint(e);cropDrag={x:p.x,y:p.y};cropRect={x:p.x,y:p.y,w:0,h:0};cropCanvas.setPointerCapture(e.pointerId);drawCrop()});
  cropCanvas.addEventListener('pointermove',e=>{if(!cropDrag)return;const p=cropPoint(e);cropRect={x:Math.min(cropDrag.x,p.x),y:Math.min(cropDrag.y,p.y),w:Math.abs(p.x-cropDrag.x),h:Math.abs(p.y-cropDrag.y)};previousMinimapFrame=null;drawCrop()});
- cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}invalidateCalibration('小地图框选区域已改变');$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。箭头识别与自动定位仍属实验功能，必须用真实对局验证准确性。'});
+ cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。箭头识别与自动定位仍属实验功能，必须用真实对局验证准确性。'});
  window.addEventListener('resize',resizeCropCanvas);
 }
 async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
