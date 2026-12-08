@@ -93,7 +93,7 @@ const server = http.createServer(async (req,res)=>{
     clients.add(res);
     // Every connection (including automatic EventSource reconnects) receives a fresh snapshot.
     if (latest) res.write('id: ' + revision + '\\ndata: ' + JSON.stringify(latest) + '\\n\\n');
-    req.on('close',()=>clients.delete(res));
+    res.on('close',()=>clients.delete(res));
     return;
   }
   if (url.pathname === '/api/state' && req.method === 'POST') {
@@ -109,7 +109,7 @@ const server = http.createServer(async (req,res)=>{
       if (Buffer.byteLength(JSON.stringify(value),'utf8') > MAX_BODY) return send(res,413,{error:'State too large'});
       const next = {...value, revision: revision + 1, updatedAt: Date.now()};
       // Serialize disk writes so a slower earlier write can never replace a newer snapshot.
-      persistQueue = persistQueue.then(() => persist(next));
+      persistQueue = persistQueue.catch(() => {}).then(() => persist(next));
       await persistQueue;
       revision = next.revision;
       latest = next;
