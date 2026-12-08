@@ -34,7 +34,9 @@ object PlayerMarkerProbe {
         val step = 2
         val gridW = (right - left + step - 1) / step
         val gridH = (bottom - top + step - 1) / step
-        val mask = BooleanArray(gridW * gridH)
+        val gridSize = gridW * gridH
+        if (gridSize > 120_000) return null
+        val mask = BooleanArray(gridSize)
         val centerX = gridW / 2.0
         val centerY = gridH / 2.0
         val searchRadius = min(gridW, gridH) * 0.19
@@ -66,7 +68,6 @@ object PlayerMarkerProbe {
             visited[start] = true
             var sumX = 0.0
             var sumY = 0.0
-            val points = ArrayList<Int>()
             var minX = gridW
             var maxX = 0
             var minY = gridH
@@ -75,7 +76,6 @@ object PlayerMarkerProbe {
                 val index = queue[head++]
                 val x = index % gridW
                 val y = index / gridW
-                points.add(index)
                 sumX += x
                 sumY += y
                 minX = min(minX, x); maxX = max(maxX, x)
@@ -92,7 +92,7 @@ object PlayerMarkerProbe {
                     }
                 }
             }
-            val area = points.size
+            val area = tail
             if (area !in 4..90) continue
             val cx = sumX / area
             val cy = sumY / area
@@ -101,13 +101,20 @@ object PlayerMarkerProbe {
             val elongation = max(width, height).toDouble() / max(1, min(width, height))
             if (elongation < 1.12) continue
 
-            val tip = points.maxByOrNull { index ->
+            var tip = queue[0]
+            var farthestDistance = -1.0
+            for (pointIndex in 0 until tail) {
+                val index = queue[pointIndex]
                 val x = index % gridW
                 val y = index / gridW
                 val dx = x - cx
                 val dy = y - cy
-                dx * dx + dy * dy
-            } ?: continue
+                val distance = dx * dx + dy * dy
+                if (distance > farthestDistance) {
+                    farthestDistance = distance
+                    tip = index
+                }
+            }
             val tipX = (tip % gridW) - cx
             val tipY = (tip / gridW) - cy
             val heading = headingDegrees(tipX, tipY)
