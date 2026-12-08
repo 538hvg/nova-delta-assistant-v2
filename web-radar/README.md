@@ -40,10 +40,10 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 
 - Open the radar on the gaming PC using **http://localhost:8787** (not the LAN address). This exposes the PC-only capture panel; the phone continues to open the PC's LAN address and acts only as the radar display.
 - Click **选择游戏窗口** and choose the Delta Force game window or the display containing it in the browser's native screen-sharing picker. The browser requires a real user gesture and explicit system permission; capture cannot start silently.
-- The selected video is previewed locally in the PC browser. Drag over the preview to mark the minimap rectangle. The current stage does not upload or persist captured frames and does not transmit screen video to the phone.
+- The selected video is previewed locally in the PC browser. The capture preview adopts the source video's aspect ratio so the crop rectangle maps to the correct video pixels rather than letterboxed display space. Drag over the preview to mark the minimap rectangle; a second local canvas shows the cropped minimap at a throttled preview cadence (about 5 fps). Captured frames remain in the PC browser and are not uploaded, persisted, or transmitted to the phone.
 - Use borderless-window mode if exclusive fullscreen capture is unavailable in the browser/driver combination. The actual result must be checked on the target PC.
 
-This stage provides capture permission, local preview, and a normalized crop rectangle only. It does **not** yet recognize the player arrow, map identity, heading, or convert minimap pixels to full-map coordinates. No automatic position telemetry is emitted by this UI yet.
+This stage provides capture permission, local preview, aspect-ratio-correct crop selection, and a throttled local crop preview only. It does **not** yet recognize the player arrow, map identity, heading, or convert minimap pixels to full-map coordinates. No automatic position telemetry is emitted by this UI yet.
 
 ## Important accuracy and safety limits
 
