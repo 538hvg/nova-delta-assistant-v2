@@ -138,6 +138,27 @@
     return {dx,dy,matches:matches.length,inliers:inliers.length,meanError,confidence:Math.min(.98,(inliers.length/matches.length)*Math.max(0,1-meanError/Math.max(1,maxError)))};
   }
 
+  // Require tracked patches to span a meaningful 2D area. A cluster of nearly
+  // identical local matches can fit a transform numerically but cannot constrain
+  // rotation/scale reliably, so reject narrow or nearly collinear support.
+  function hasSpatialCoverage(points,width,height,options={}) {
+    if(!Array.isArray(points)||!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return false;
+    const ps=points.filter(p=>p&&Number.isFinite(p.sx)&&Number.isFinite(p.sy));
+    if(ps.length<4)return false;
+    const minSpan=Number.isFinite(options.minSpanFraction)?Math.max(.05,options.minSpanFraction):.20;
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,mx=0,my=0;
+    for(const p of ps){minX=Math.min(minX,p.sx);maxX=Math.max(maxX,p.sx);minY=Math.min(minY,p.sy);maxY=Math.max(maxY,p.sy);mx+=p.sx;my+=p.sy}
+    if(maxX-minX<width*minSpan||maxY-minY<height*minSpan)return false;
+    mx/=ps.length;my/=ps.length;
+    let xx=0,yy=0,xy=0;
+    for(const p of ps){const x=p.sx-mx,y=p.sy-my;xx+=x*x;yy+=y*y;xy+=x*y}
+    xx/=ps.length;yy/=ps.length;xy/=ps.length;
+    const trace=xx+yy,disc=Math.sqrt(Math.max(0,(xx-yy)*(xx-yy)+4*xy*xy));
+    const major=(trace+disc)/2,minor=(trace-disc)/2;
+    const minRatio=Number.isFinite(options.minEigenRatio)?Math.max(0,options.minEigenRatio):.035;
+    return major>1e-6&&minor/major>=minRatio;
+  }
+
   // Track multiple textured background patches and fit a robust similarity
   // transform. Coordinates describe static scenery from previous -> current frame.
   function trackMinimapSimilarity(previous,current,options={}) {
@@ -170,6 +191,7 @@
     const fit=estimateSimilarityRansac(matches,{threshold:options.ransacThreshold??2.5});
     if(!fit||fit.inliers<minMatches)return null;
     const inlierSet=matches.filter(p=>Math.hypot(fit.a*p.sx-fit.b*p.sy+fit.dx-p.tx,fit.b*p.sx+fit.a*p.sy+fit.dy-p.ty)<= (options.ransacThreshold??2.5));
+    if(!hasSpatialCoverage(inlierSet,w,h,options.spatialCoverage||{}))return null;
     const meanError=inlierSet.reduce((s,p)=>s+p.error,0)/inlierSet.length;
     const confidence=Math.max(0,Math.min(.98,fit.inlierRatio*Math.max(0,1-meanError/Math.max(1,maxError))*Math.min(1,fit.inliers/8)));
     if(!Number.isFinite(confidence)||confidence<(options.minConfidence??.38))return null;
@@ -338,5 +360,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
