@@ -144,7 +144,7 @@
         if(inliers.length>=3&&(!best||inliers.length>best.inliers.length||(inliers.length===best.inliers.length&&sum<best.error)))best={inliers,error:sum};}
       if(++trials>=maxTrials)break outer;
     }
-    if(!best||best.inliers.length<Math.max(3,Math.ceil(clean.length*.5)))return null;
+    if(!best||best.inliers.length<Math.max(3,Math.ceil(clean.length*.6)))return null;
     const transform=fitAffineTransform(best.inliers);if(!transform)return null;
     const inlierSet=new Set(best.inliers);
     return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,
