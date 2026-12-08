@@ -31,6 +31,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <button class="primary full" id="placeMode">地图点选：关闭</button>
 <div class="row full" style="margin-top:8px"><button id="setPlayer">设为当前位置</button><button id="clearMap" class="danger">清空本图点位</button></div>
 <div class="notice full">当前版本不内置未经校准的游戏坐标。导入对应地图底图后，点选标记才会成为你的地图坐标。</div>
+<div class="notice full" id="catalogCoverage">外部资料覆盖统计加载中…</div>
 </section>
 <section class="panel full" id="pcCapturePanel" style="display:none;margin-top:12px">
 <h3>电脑游戏采集 / PC CAPTURE</h3>
@@ -76,8 +77,12 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 const $=id=>document.getElementById(id), canvas=$('radar'),ctx=canvas.getContext('2d');
 const colors={loot:'#ff4e5e',key:'#ffc857',extract:'#52d6a5',spawn:'#65b8ff',landmark:'#b9a2ff',player:'#42d7ee'};
 let state={map:'零号大坝',maps:{},points:[],route:[],player:null},image=null,scale=1,offset={x:0,y:0},placing=false,routeMode=true,selected=null,drag=null,sourceId=crypto.randomUUID?.()||String(Math.random());
+let catalogReferenceStats=[];
 let pin=new URLSearchParams(location.search).get('room')||'',eventSource=null,remoteApplying=false,saveTimer=null,telemetryExpiryTimer=null;
 function current(){if(!state.maps[state.map])state.maps[state.map]={image:null,points:[],route:[],player:null};return state.maps[state.map]}
+function updateCatalogCoverage(){const ref=catalogReferenceStats.find(item=>item.name===state.map);const local=current().points.length;$('catalogCoverage').textContent=ref?'外部参考：POI 收录 '+(ref.referencePoiCount??'—')+' 条 / 启用 '+(ref.referenceActiveCount??'—')+' 条 / 图标 '+(ref.referenceIconCount??'—')+' 条；NOVA 当前已导入 '+local+' 条。外部统计不代表 NOVA 已拥有这些坐标。':'NOVA 当前已导入 '+local+' 条；尚无该地图的外部覆盖统计。';}
+fetch('/data/point-catalog.json').then(response=>{if(!response.ok)throw Error('catalog unavailable');return response.json()}).then(data=>{catalogReferenceStats=Array.isArray(data.maps)?data.maps:[];updateCatalogCoverage()}).catch(()=>{$('catalogCoverage').textContent='外部资料统计暂不可用；NOVA 当前点位 '+current().points.length+' 条。'});
+
 function syncCurrent(){const m=current();state.points=m.points;state.route=m.route;state.player=m.player}
 function saveCurrent(){const m=current();m.points=state.points;m.route=state.route;m.player=state.player}
 function resize(){const r=$('mapShell').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
@@ -103,7 +108,7 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(.5,Math.mi
 $('placeMode').onclick=()=>{placing=!placing;$('placeMode').textContent='地图点选：'+(placing?'开启':'关闭');$('placeMode').classList.toggle('primary',placing)};
 $('setPlayer').onclick=()=>{$('pointType').value='player';placing=true;$('placeMode').textContent='地图点选：开启';$('placeMode').classList.add('primary')};
 $('zoomIn').onclick=()=>{scale=Math.min(5,scale*1.2);draw()};$('zoomOut').onclick=()=>{scale=Math.max(.5,scale/1.2);draw()};$('fit').onclick=()=>{scale=1;offset={x:0,y:0};draw()};
-$('mapSelect').onchange=()=>{saveCurrent();state.map=$('mapSelect').value;syncCurrent();loadImage();list();draw();scheduleSync()};
+$('mapSelect').onchange=()=>{saveCurrent();state.map=$('mapSelect').value;syncCurrent();loadImage();list();updateCatalogCoverage();draw();scheduleSync()};
 $('mapFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>6*1024*1024){alert('底图请控制在 6MB 以内');return}const reader=new FileReader();reader.onload=()=>{current().image=reader.result;loadImage();scheduleSync()};reader.readAsDataURL(f)};
 function loadImage(){const src=current().image;image=null;if(src){const im=new Image();im.onload=()=>{image=im;draw()};im.src=src}draw()}
 $('clearMap').onclick=()=>{if(!confirm('清空当前地图的全部点位和路线？'))return;state.points=[];state.route=[];state.player=null;saveCurrent();list();draw();scheduleSync()};
@@ -111,9 +116,9 @@ $('routeBuild').onclick=()=>{const targets=state.points.filter(p=>p.type!=='spaw
 $('routeClear').onclick=()=>{state.route=[];saveCurrent();$('routeText').textContent='路线已清除';draw();scheduleSync()};
 $('exportBtn').onclick=()=>{saveCurrent();const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nova-radar-data.json';a.click();URL.revokeObjectURL(a.href)};
 function validateWorkspace(v){const allowedMaps=new Set(['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);if(!v||typeof v!=='object'||!v.maps||typeof v.maps!=='object'||Array.isArray(v.maps))throw Error('不是 NOVA 雷达工作区文件；地图目录 JSON 不能直接作为工作区导入');if(!allowedMaps.has(v.map||'零号大坝'))throw Error('文件包含未知地图名称');for(const [name,m] of Object.entries(v.maps)){if(!allowedMaps.has(name)||!m||typeof m!=='object'||!Array.isArray(m.points)||!Array.isArray(m.route))throw Error('地图数据结构不完整');for(const p of m.points){if(!p||typeof p.id!=='string'||typeof p.name!=='string'||!['loot','key','extract','spawn','landmark'].includes(p.type)||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw Error('点位数据无效：坐标必须在 0 到 1 之间');}if(m.player!==null&&m.player!==undefined&&(!Number.isFinite(m.player.x)||!Number.isFinite(m.player.y)||m.player.x<0||m.player.x>1||m.player.y<0||m.player.y>1))throw Error('当前位置坐标无效');if(m.image!==null&&m.image!==undefined&&typeof m.image!=='string')throw Error('地图底图数据无效');}return v}
-$('importBtn').onclick=()=>$('dataFile').click();$('dataFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const v=validateWorkspace(JSON.parse(r.result));state=v;state.map=state.map||'零号大坝';$('mapSelect').value=state.map;syncCurrent();loadImage();list();scheduleSync();alert('雷达工作区导入成功')}catch(error){alert(error.message||'数据文件格式无效')}finally{$('dataFile').value=''}};r.readAsText(f)};
+$('importBtn').onclick=()=>$('dataFile').click();$('dataFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const v=validateWorkspace(JSON.parse(r.result));state=v;state.map=state.map||'零号大坝';$('mapSelect').value=state.map;syncCurrent();loadImage();list();updateCatalogCoverage();scheduleSync();alert('雷达工作区导入成功')}catch(error){alert(error.message||'数据文件格式无效')}finally{$('dataFile').value=''}};r.readAsText(f)};
 $('importCatalogBtn').onclick=()=>$('catalogFile').click();
-$('catalogFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const catalog=window.NovaPointCatalog.validateCatalog(JSON.parse(r.result));const result=window.NovaPointCatalog.mergeCatalog(state,catalog);state=result.workspace;syncCurrent();list();draw();scheduleSync();alert('点位库导入完成：新增 '+result.added+' 个，重复跳过 '+result.duplicates+' 个。导入坐标必须与当前地图底图匹配。')}catch(error){alert(error.message||'点位库格式无效')}finally{$('catalogFile').value=''}};r.readAsText(f)};
+$('catalogFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const catalog=window.NovaPointCatalog.validateCatalog(JSON.parse(r.result));const result=window.NovaPointCatalog.mergeCatalog(state,catalog);state=result.workspace;syncCurrent();list();updateCatalogCoverage();draw();scheduleSync();alert('点位库导入完成：新增 '+result.added+' 个，重复跳过 '+result.duplicates+' 个。导入坐标必须与当前地图底图匹配。')}catch(error){alert(error.message||'点位库格式无效')}finally{$('catalogFile').value=''}};r.readAsText(f)};
 $('exportCatalogBtn').onclick=()=>{saveCurrent();const catalog=window.NovaPointCatalog.exportCatalog(state);const blob=new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nova-point-catalog.json';a.click();URL.revokeObjectURL(a.href)};
 function scheduleSync(){if(remoteApplying)return;clearTimeout(saveTimer);saveTimer=setTimeout(pushState,350)}
 async function pushState(){if(!pin)return;saveCurrent();try{const syncState=window.NovaMinimapVision?.stripLiveTelemetryPlayers(state)||state;const r=await fetch('/api/state?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId,state:syncState})});if(!r.ok)throw Error();$('syncStatus').textContent='● 设备已同步';}catch{$('syncStatus').textContent='● 同步失败 / 检查网络'}}
