@@ -115,6 +115,44 @@
     const meanError=inliers.reduce((s,m)=>s+m.error,0)/inliers.length;
     return {dx,dy,matches:matches.length,inliers:inliers.length,meanError,confidence:Math.min(.98,(inliers.length/matches.length)*Math.max(0,1-meanError/Math.max(1,maxError)))};
   }
+
+  // Track multiple textured background patches and fit a robust similarity
+  // transform. Coordinates describe static scenery from previous -> current frame.
+  function trackMinimapSimilarity(previous,current,options={}) {
+    if(!previous||!current||previous.width!==current.width||previous.height!==current.height)return null;
+    const w=previous.width,h=previous.height,a=previous.data,b=current.data;
+    if(!Number.isInteger(w)||!Number.isInteger(h)||w<48||h<48||!a||!b||a.length<w*h*4||b.length<w*h*4)return null;
+    const radius=Math.max(3,Math.min(24,Math.floor(options.searchRadius??10)));
+    const patch=Math.max(1,Math.min(4,Math.floor(options.patchRadius??2)));
+    const stride=Math.max(6,Math.min(28,Math.floor(options.stride??12)));
+    const maxError=Number.isFinite(options.maxPatchError)?options.maxPatchError:24;
+    const minTexture=Number.isFinite(options.minTexture)?options.minTexture:180;
+    const minMatches=Math.max(4,Math.min(20,Math.floor(options.minMatches??5)));
+    const gray=(data,x,y)=>{const i=(y*w+x)*4;return .299*data[i]+.587*data[i+1]+.114*data[i+2]};
+    const matches=[];
+    for(let y=patch+radius+1;y<h-patch-radius-1;y+=stride)for(let x=patch+radius+1;x<w-patch-radius-1;x+=stride){
+      if(Math.hypot(x-(w-1)/2,y-(h-1)/2)<Math.min(w,h)*.17)continue;
+      let mean=0,n=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){mean+=gray(a,x+px,y+py);n++}mean/=n;
+      let variance=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){const d=gray(a,x+px,y+py)-mean;variance+=d*d}
+      if(variance/n<minTexture)continue;
+      let best=Infinity,second=Infinity,bx=0,by=0;
+      for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+        let error=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++)error+=Math.abs(gray(a,x+px,y+py)-gray(b,x+dx+px,y+dy+py));
+        error/=n;if(error<best){second=best;best=error;bx=dx;by=dy}else if(error<second)second=error;
+      }
+      if(best<=maxError&&second-best>.65&&second>best*1.06)matches.push({sx:x,sy:y,tx:x+bx,ty:y+by,error:best});
+    }
+    if(matches.length<minMatches)return null;
+    const fit=estimateSimilarityRansac(matches,{threshold:options.ransacThreshold??2.5});
+    if(!fit||fit.inliers<minMatches)return null;
+    const inlierSet=matches.filter(p=>Math.hypot(fit.a*p.sx-fit.b*p.sy+fit.dx-p.tx,fit.b*p.sx+fit.a*p.sy+fit.dy-p.ty)<= (options.ransacThreshold??2.5));
+    const meanError=inlierSet.reduce((s,p)=>s+p.error,0)/inlierSet.length;
+    const confidence=Math.max(0,Math.min(.98,fit.inlierRatio*Math.max(0,1-meanError/Math.max(1,maxError))*Math.min(1,fit.inliers/8)));
+    if(!Number.isFinite(confidence)||confidence<(options.minConfidence??.38))return null;
+    return {dx:fit.dx,dy:fit.dy,scale:fit.scale,rotation:fit.rotation,matches:matches.length,inliers:fit.inliers,
+      meanError,rms:fit.rms,confidence,inlierRatio:fit.inlierRatio};
+  }
+
   // Rebase a calibrated minimap->world affine transform when the background
   // translates, rotates, or scales. motion maps old frame coordinates p to
   // new frame coordinates q = s*R*p + [dx,dy].
@@ -195,5 +233,5 @@
     return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,
       inlierRatio:best.inliers.length/clean.length,threshold};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,rebaseAffineTransform};
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform};
 })(typeof window!=='undefined'?window:globalThis);
