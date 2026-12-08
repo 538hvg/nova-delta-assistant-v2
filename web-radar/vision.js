@@ -115,5 +115,16 @@
     const meanError=inliers.reduce((s,m)=>s+m.error,0)/inliers.length;
     return {dx,dy,matches:matches.length,inliers:inliers.length,meanError,confidence:Math.min(.98,(inliers.length/matches.length)*Math.max(0,1-meanError/Math.max(1,maxError)))};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,applyAffineTransform,trackMinimapMotion};
+  // Rebase a calibrated minimap->world affine transform after the static
+  // background moves between frames. A landmark at p in the old frame appears
+  // at p+delta in the new frame, so the new transform must map q to T(q-delta).
+  function rebaseAffineTransform(transform,motion,options={}) {
+    if(!transform||!motion||![transform.a,transform.b,transform.c,transform.d,transform.e,transform.f,motion.dx,motion.dy].every(Number.isFinite))return null;
+    const minConfidence=Number.isFinite(options.minConfidence)?options.minConfidence:.35;
+    const maxMotion=Number.isFinite(options.maxMotion)?options.maxMotion:24;
+    if(!Number.isFinite(motion.confidence)||motion.confidence<minConfidence||Math.abs(motion.dx)>maxMotion||Math.abs(motion.dy)>maxMotion)return null;
+    return {...transform,c:transform.c-transform.a*motion.dx-transform.b*motion.dy,
+      f:transform.f-transform.d*motion.dx-transform.e*motion.dy};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,applyAffineTransform,trackMinimapMotion,rebaseAffineTransform};
 })(typeof window!=='undefined'?window:globalThis);
