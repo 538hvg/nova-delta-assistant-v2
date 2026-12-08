@@ -123,3 +123,21 @@ test('rejects excessive rotation or scale changes during calibration rebasing',(
   assert.equal(api.rebaseAffineTransform(t,{dx:0,dy:0,scale:1,rotation:.8,confidence:.9}),null);
   assert.equal(api.rebaseAffineTransform(t,{dx:0,dy:0,scale:1.6,rotation:0,confidence:.9}),null);
 });
+
+test('fits frame similarity with translation, rotation and scale',()=>{
+  const angle=.17,s=1.06,c=Math.cos(angle)*s,z=Math.sin(angle)*s,dx=5,dy=-4;
+  const points=[[10,12],[70,15],[20,65],[78,72],[45,38]];
+  const pairs=points.map(([x,y])=>({sx:x,sy:y,tx:c*x-z*y+dx,ty:z*x+c*y+dy}));
+  const t=globalThis.NovaMinimapVision.fitSimilarityTransform(pairs);
+  assert.ok(t);assert.ok(Math.abs(t.scale-s)<1e-10);assert.ok(Math.abs(t.rotation-angle)<1e-10);
+  assert.ok(Math.abs(t.dx-dx)<1e-9);assert.ok(Math.abs(t.dy-dy)<1e-9);assert.ok(t.rms<1e-9);
+});
+test('similarity RANSAC removes a bad frame landmark track',()=>{
+  const pairs=[[0,0],[60,0],[0,60],[60,60],[30,20]].map(([x,y])=>({sx:x,sy:y,tx:1.1*x+3,ty:1.1*y-2}));
+  pairs.push({sx:28,sy:49,tx:110,ty:4});
+  const t=globalThis.NovaMinimapVision.estimateSimilarityRansac(pairs,{threshold:.01});
+  assert.ok(t);assert.equal(t.inliers,5);assert.equal(t.outliers,1);
+});
+test('rejects degenerate similarity tracks',()=>{
+  assert.equal(globalThis.NovaMinimapVision.fitSimilarityTransform([{sx:1,sy:1,tx:2,ty:2},{sx:1,sy:1,tx:3,ty:3}]),null);
+});
