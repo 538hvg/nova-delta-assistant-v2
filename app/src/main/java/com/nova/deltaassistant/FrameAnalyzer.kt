@@ -24,6 +24,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 class FrameAnalyzer {
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val processing = AtomicBoolean(false)
+    private val closed = AtomicBoolean(false)
+    private val recognizerClosed = AtomicBoolean(false)
+    private val lifecycleLock = Any()
     private val markerTracker = MarkerStabilityTracker()
     @Volatile private var lastStartedAt = 0L
     private val sampleLock = Any()
@@ -147,12 +150,31 @@ class FrameAnalyzer {
         }.also { ScreenFrameState.sampleSaveStatus = it }
     }
 
+    private fun finishFrame(bitmap: Bitmap) {
+        if (!bitmap.isRecycled) bitmap.recycle()
+        finishProcessing()
+    }
+
+    private fun finishProcessing() {
+        processing.set(false)
+        synchronized(lifecycleLock) {
+            if (closed.get()) closeRecognizerOnce()
+        }
+    }
+
+    private fun closeRecognizerOnce() {
+        if (recognizerClosed.compareAndSet(false, true)) recognizer.close()
+    }
+
     fun close() {
+        if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
         synchronized(sampleLock) {
             latestSample?.let { if (!it.isRecycled) it.recycle() }
             latestSample = null
         }
-        recognizer.close()
+        synchronized(lifecycleLock) {
+            if (!processing.get()) closeRecognizerOnce()
+        }
     }
 }
