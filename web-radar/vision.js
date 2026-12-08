@@ -139,6 +139,39 @@
       motionScale:scale,motionRotation:rotation};
   }
 
+
+  // Least-squares 2D similarity fit for frame-to-frame landmark tracks.
+  // Each pair maps (sx,sy) in the previous frame to (tx,ty) in the current.
+  function fitSimilarityTransform(pairs) {
+    if(!Array.isArray(pairs))return null;
+    const ps=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
+    if(ps.length<2)return null;
+    const sx=ps.reduce((s,p)=>s+p.sx,0)/ps.length,sy=ps.reduce((s,p)=>s+p.sy,0)/ps.length;
+    const tx=ps.reduce((s,p)=>s+p.tx,0)/ps.length,ty=ps.reduce((s,p)=>s+p.ty,0)/ps.length;
+    let den=0,ar=0,ai=0;
+    for(const p of ps){const x=p.sx-sx,y=p.sy-sy,u=p.tx-tx,v=p.ty-ty;den+=x*x+y*y;ar+=x*u+y*v;ai+=x*v-y*u}
+    if(den<1e-8)return null;
+    const a=ar/den,b=ai/den,dx=tx-a*sx+b*sy,dy=ty-b*sx-a*sy,scale=Math.hypot(a,b),rotation=Math.atan2(b,a);
+    if(![a,b,dx,dy,scale,rotation].every(Number.isFinite)||scale<.05||scale>20)return null;
+    let sum=0;for(const p of ps){const x=a*p.sx-b*p.sy+dx,y=b*p.sx+a*p.sy+dy;sum+=(x-p.tx)**2+(y-p.ty)**2}
+    return {a,b,dx,dy,scale,rotation,rms:Math.sqrt(sum/ps.length),pairs:ps.length};
+  }
+  function estimateSimilarityRansac(pairs,options={}) {
+    if(!Array.isArray(pairs))return null;
+    const ps=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
+    if(ps.length<2)return null;
+    const threshold=Number.isFinite(options.threshold)?Math.max(.1,options.threshold):2.5;
+    let best=null;
+    for(let i=0;i<ps.length-1;i++)for(let j=i+1;j<ps.length;j++){
+      const model=fitSimilarityTransform([ps[i],ps[j]]);if(!model)continue;
+      const error=p=>Math.hypot(model.a*p.sx-model.b*p.sy+model.dx-p.tx,model.b*p.sx+model.a*p.sy+model.dy-p.ty);
+      const inliers=ps.filter(p=>error(p)<=threshold),sum=inliers.reduce((s,p)=>s+error(p)**2,0);
+      if(inliers.length>=2&&(!best||inliers.length>best.inliers.length||(inliers.length===best.inliers.length&&sum<best.error)))best={inliers,error:sum};
+    }
+    if(!best||best.inliers.length<Math.max(2,Math.ceil(ps.length*.6)))return null;
+    const model=fitSimilarityTransform(best.inliers);return model?{...model,inliers:best.inliers.length,outliers:ps.length-best.inliers.length,inlierRatio:best.inliers.length/ps.length}:null;
+  }
+
   // Robust affine calibration: enumerate anchor triples, score reprojection
   // inliers, then refit using the consensus set. This prevents one mis-clicked
   // landmark from poisoning an otherwise sound calibration.
@@ -162,5 +195,5 @@
     return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,
       inlierRatio:best.inliers.length/clean.length,threshold};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,applyAffineTransform,trackMinimapMotion,rebaseAffineTransform};
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,rebaseAffineTransform};
 })(typeof window!=='undefined'?window:globalThis);
