@@ -115,16 +115,28 @@
     const meanError=inliers.reduce((s,m)=>s+m.error,0)/inliers.length;
     return {dx,dy,matches:matches.length,inliers:inliers.length,meanError,confidence:Math.min(.98,(inliers.length/matches.length)*Math.max(0,1-meanError/Math.max(1,maxError)))};
   }
-  // Rebase a calibrated minimap->world affine transform after the static
-  // background moves between frames. A landmark at p in the old frame appears
-  // at p+delta in the new frame, so the new transform must map q to T(q-delta).
+  // Rebase a calibrated minimap->world affine transform when the background
+  // translates, rotates, or scales. motion maps old frame coordinates p to
+  // new frame coordinates q = s*R*p + [dx,dy].
   function rebaseAffineTransform(transform,motion,options={}) {
     if(!transform||!motion||![transform.a,transform.b,transform.c,transform.d,transform.e,transform.f,motion.dx,motion.dy].every(Number.isFinite))return null;
     const minConfidence=Number.isFinite(options.minConfidence)?options.minConfidence:.35;
     const maxMotion=Number.isFinite(options.maxMotion)?options.maxMotion:24;
-    if(!Number.isFinite(motion.confidence)||motion.confidence<minConfidence||Math.abs(motion.dx)>maxMotion||Math.abs(motion.dy)>maxMotion)return null;
-    return {...transform,c:transform.c-transform.a*motion.dx-transform.b*motion.dy,
-      f:transform.f-transform.d*motion.dx-transform.e*motion.dy};
+    const scale=Number.isFinite(motion.scale)?motion.scale:1;
+    const rotation=Number.isFinite(motion.rotation)?motion.rotation:0;
+    const maxRotation=Number.isFinite(options.maxRotation)?options.maxRotation:.45;
+    if(!Number.isFinite(motion.confidence)||motion.confidence<minConfidence||
+      Math.abs(motion.dx)>maxMotion||Math.abs(motion.dy)>maxMotion||
+      scale<.7||scale>1.4||Math.abs(rotation)>maxRotation)return null;
+    const cs=Math.cos(rotation)/scale,sn=Math.sin(rotation)/scale;
+    // Inverse of the old->new similarity transform, excluding translation.
+    const ia=cs,ib=sn,id=-sn,ie=cs;
+    const a=transform.a*ia+transform.b*id,b=transform.a*ib+transform.b*ie;
+    const d=transform.d*ia+transform.e*id,e=transform.d*ib+transform.e*ie;
+    return {...transform,a,b,d,e,
+      c:transform.c-a*motion.dx-b*motion.dy,
+      f:transform.f-d*motion.dx-e*motion.dy,
+      motionScale:scale,motionRotation:rotation};
   }
 
   // Robust affine calibration: enumerate anchor triples, score reprojection
