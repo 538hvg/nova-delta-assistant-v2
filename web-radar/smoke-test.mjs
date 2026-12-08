@@ -207,7 +207,7 @@ try {
   assert.equal(stream.status, 200, 'authorized SSE connection should open');
   const reader = stream.body.getReader();
   let eventText = '';
-  for (let i = 0; i < 5 && !eventText.includes('smoke-test-device'); i++) {
+  for (let i = 0; i < 5 && !eventText.includes('point-metadata-test'); i++) {
     const part = await reader.read();
     if (part.done) break;
     eventText += new TextDecoder().decode(part.value);
@@ -233,7 +233,7 @@ try {
     eventText += new TextDecoder().decode(part.value);
   }
   controller.abort();
-  assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
+  assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive the latest point-metadata workspace snapshot');
   assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
   assert.ok(eventText.includes('"type":"telemetry_lost"'), 'lost tracking state should reach connected phone radar');
   assert.ok(eventText.includes('data: ') && eventText.includes('\n\n'), 'SSE snapshot must use valid event framing');
@@ -242,7 +242,7 @@ try {
   await stop();
   await start();
   const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(restored.revision, 1, 'workspace revision should survive server restart');
+  assert.equal(restored.revision, 2, 'workspace revision should survive server restart after both accepted writes');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
 
   console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
