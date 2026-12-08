@@ -41,15 +41,9 @@ class FrameAnalyzer {
 
         var ownedBitmap: Bitmap? = null
         try {
+            // Downsample directly from Image.Plane. Creating a full-resolution
+            // bitmap and then scaling it briefly doubles peak memory on high-DPI phones.
             ownedBitmap = imageToBitmap(image)
-            val decoded = ownedBitmap ?: throw IllegalStateException("画面转换失败")
-            if (decoded.width > 960) {
-                val height = (decoded.height * (960f / decoded.width)).toInt().coerceAtLeast(1)
-                val scaled = Bitmap.createScaledBitmap(decoded, 960, height, true)
-                if (scaled !== decoded && !decoded.isRecycled) decoded.recycle()
-                ownedBitmap = scaled
-            }
-
             val frame = ownedBitmap ?: throw IllegalStateException("画面转换失败")
             var abortBecauseClosed = false
             synchronized(sampleLock) {
@@ -136,24 +130,29 @@ class FrameAnalyzer {
         val pixelStride = plane.pixelStride
         val rowStride = plane.rowStride
         require(width > 0 && height > 0 && pixelStride >= 4 &&
-            rowStride >= (width - 1) * pixelStride + 4
+            rowStride.toLong() >= (width - 1L) * pixelStride + 4L
         ) { "屏幕帧行/像素步长无效" }
 
-        // ImageReader rows may contain padding, and the final row's buffer may
-        // omit trailing padding. Decode by the documented strides instead of
-        // copying the entire padded buffer into a Bitmap (which can underflow).
+        // Validate the last source pixel using Long arithmetic before any allocation.
         val buffer = plane.buffer.duplicate()
         val base = buffer.position()
         val lastByte = base.toLong() + (height - 1L) * rowStride +
             (width - 1L) * pixelStride + 3L
         require(lastByte < buffer.limit().toLong()) { "屏幕帧像素缓冲区长度不足" }
 
-        val pixels = IntArray(width * height)
-        for (y in 0 until height) {
-            val rowOffset = base + y * rowStride
-            val outputOffset = y * width
-            for (x in 0 until width) {
-                val offset = rowOffset + x * pixelStride
+        // Cap the longest edge to 960px before allocating either the pixel array
+        // or Bitmap. This avoids a full-resolution 4-byte-per-pixel intermediate.
+        val scale = minOf(1.0, 960.0 / maxOf(width, height))
+        val outWidth = (width * scale).toInt().coerceAtLeast(1)
+        val outHeight = (height * scale).toInt().coerceAtLeast(1)
+        val pixels = IntArray(Math.multiplyExact(outWidth, outHeight))
+        for (y in 0 until outHeight) {
+            val sourceY = ((y.toLong() * height) / outHeight).toInt()
+            val rowOffset = base + sourceY * rowStride
+            val outputOffset = y * outWidth
+            for (x in 0 until outWidth) {
+                val sourceX = ((x.toLong() * width) / outWidth).toInt()
+                val offset = rowOffset + sourceX * pixelStride
                 val red = buffer.get(offset).toInt() and 0xff
                 val green = buffer.get(offset + 1).toInt() and 0xff
                 val blue = buffer.get(offset + 2).toInt() and 0xff
@@ -163,9 +162,9 @@ class FrameAnalyzer {
             }
         }
 
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val bitmap = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888)
         try {
-            bitmap.setPixels(pixels, 0, width, 0, 0, width, height)
+            bitmap.setPixels(pixels, 0, outWidth, 0, 0, outWidth, outHeight)
             return bitmap
         } catch (error: Throwable) {
             if (!bitmap.isRecycled) bitmap.recycle()
