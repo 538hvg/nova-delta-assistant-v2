@@ -90,19 +90,21 @@
     const radius=Math.max(2,Math.min(32,Math.floor(options.searchRadius??12)));
     const patch=Math.max(1,Math.min(5,Math.floor(options.patchRadius??2)));
     const stride=Math.max(4,Math.min(24,Math.floor(options.stride??10)));
+    const scanStride=Math.max(stride,Math.ceil(Math.sqrt((w*h)/Math.max(16,Math.min(256,Math.floor(options.maxCandidates??96))))));
     const maxError=Number.isFinite(options.maxMeanError)?options.maxMeanError:34;
     const minTexture=Number.isFinite(options.minTexture)?options.minTexture:180;
-    const gray=(data,x,y)=>{const i=(y*w+x)*4;return .299*data[i]+.587*data[i+1]+.114*data[i+2]};
+    const grayA=new Uint8Array(w*h),grayB=new Uint8Array(w*h);
+    for(let p=0,i=0;p<w*h;p++,i+=4){grayA[p]=Math.round(.299*a[i]+.587*a[i+1]+.114*a[i+2]);grayB[p]=Math.round(.299*b[i]+.587*b[i+1]+.114*b[i+2])}
     const matches=[];
-    for(let y=patch+radius+1;y<h-patch-radius-1;y+=stride)for(let x=patch+radius+1;x<w-patch-radius-1;x+=stride){
+    for(let y=patch+radius+1;y<h-patch-radius-1;y+=stride)for(let x=patch+radius+1;x<w-patch-radius-1;x+=scanStride){
       // Exclude the player-centred HUD glyph; prefer textured static background.
       if(Math.hypot(x-(w-1)/2,y-(h-1)/2)<Math.min(w,h)*.16)continue;
-      let mean=0,n=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){mean+=gray(a,x+px,y+py);n++}mean/=n;
-      let variance=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){const d=gray(a,x+px,y+py)-mean;variance+=d*d}
+      let mean=0,n=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){mean+=grayA[(y+py)*w+x+px];n++}mean/=n;
+      let variance=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){const d=grayA[(y+py)*w+x+px]-mean;variance+=d*d}
       if(variance/n<minTexture)continue;
       let best=Infinity,second=Infinity,bx=0,by=0;
       for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
-        let error=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++)error+=Math.abs(gray(a,x+px,y+py)-gray(b,x+dx+px,y+dy+py));
+        let error=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++)error+=Math.abs(grayA[(y+py)*w+x+px]-grayB[(y+dy+py)*w+x+dx+px]);
         error/=n;if(error<best){second=best;best=error;bx=dx;by=dy}else if(error<second)second=error;
       }
       if(best<=maxError&&second>best*1.08)matches.push({dx:bx,dy:by,error:best});
@@ -125,19 +127,21 @@
     const radius=Math.max(3,Math.min(24,Math.floor(options.searchRadius??10)));
     const patch=Math.max(1,Math.min(4,Math.floor(options.patchRadius??2)));
     const stride=Math.max(6,Math.min(28,Math.floor(options.stride??12)));
+    const scanStride=Math.max(stride,Math.ceil(Math.sqrt((w*h)/Math.max(16,Math.min(256,Math.floor(options.maxCandidates??96))))));
     const maxError=Number.isFinite(options.maxPatchError)?options.maxPatchError:24;
     const minTexture=Number.isFinite(options.minTexture)?options.minTexture:180;
     const minMatches=Math.max(4,Math.min(20,Math.floor(options.minMatches??5)));
-    const gray=(data,x,y)=>{const i=(y*w+x)*4;return .299*data[i]+.587*data[i+1]+.114*data[i+2]};
+    const grayA=new Uint8Array(w*h),grayB=new Uint8Array(w*h);
+    for(let p=0,i=0;p<w*h;p++,i+=4){grayA[p]=Math.round(.299*a[i]+.587*a[i+1]+.114*a[i+2]);grayB[p]=Math.round(.299*b[i]+.587*b[i+1]+.114*b[i+2])}
     const matches=[];
-    for(let y=patch+radius+1;y<h-patch-radius-1;y+=stride)for(let x=patch+radius+1;x<w-patch-radius-1;x+=stride){
+    for(let y=patch+radius+1;y<h-patch-radius-1;y+=stride)for(let x=patch+radius+1;x<w-patch-radius-1;x+=scanStride){
       if(Math.hypot(x-(w-1)/2,y-(h-1)/2)<Math.min(w,h)*.17)continue;
-      let mean=0,n=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){mean+=gray(a,x+px,y+py);n++}mean/=n;
-      let variance=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){const d=gray(a,x+px,y+py)-mean;variance+=d*d}
+      let mean=0,n=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){mean+=grayA[(y+py)*w+x+px];n++}mean/=n;
+      let variance=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++){const d=grayA[(y+py)*w+x+px]-mean;variance+=d*d}
       if(variance/n<minTexture)continue;
       let best=Infinity,second=Infinity,bx=0,by=0;
       for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
-        let error=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++)error+=Math.abs(gray(a,x+px,y+py)-gray(b,x+dx+px,y+dy+py));
+        let error=0;for(let py=-patch;py<=patch;py++)for(let px=-patch;px<=patch;px++)error+=Math.abs(grayA[(y+py)*w+x+px]-grayB[(y+dy+py)*w+x+dx+px]);
         error/=n;if(error<best){second=best;best=error;bx=dx;by=dy}else if(error<second)second=error;
       }
       if(best<=maxError&&second-best>.65&&second>best*1.06)matches.push({sx:x,sy:y,tx:x+bx,ty:y+by,error:best});
