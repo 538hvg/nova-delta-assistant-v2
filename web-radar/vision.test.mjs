@@ -66,3 +66,21 @@ test('returns null for incompatible or textureless minimap frames',()=>{
   assert.equal(globalThis.NovaMinimapVision.trackMinimapMotion(image(40,40),image(41,40)),null);
   assert.equal(globalThis.NovaMinimapVision.trackMinimapMotion(image(40,40),image(40,40)),null);
 });
+
+test('rebases world calibration as minimap background moves while preserving world position',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:.002,b:0,c:.1,d:0,e:.003,f:.2,rms:0,pairs:4};
+  const oldPixel={x:80,y:50},oldWorld=api.applyAffineTransform(transform,oldPixel);
+  const motion={dx:4,dy:-3,confidence:.9};
+  const rebased=api.rebaseAffineTransform(transform,motion);
+  assert.ok(rebased);
+  const newPixel={x:oldPixel.x+motion.dx,y:oldPixel.y+motion.dy};
+  const newWorld=api.applyAffineTransform(rebased,newPixel);
+  assert.ok(Math.abs(newWorld.x-oldWorld.x)<1e-12);
+  assert.ok(Math.abs(newWorld.y-oldWorld.y)<1e-12);
+});
+test('rejects low-confidence or implausibly large frame motion for calibration rebasing',()=>{
+  const api=globalThis.NovaMinimapVision,transform={a:.01,b:0,c:0,d:0,e:.01,f:0};
+  assert.equal(api.rebaseAffineTransform(transform,{dx:2,dy:1,confidence:.1}),null);
+  assert.equal(api.rebaseAffineTransform(transform,{dx:90,dy:0,confidence:.9}),null);
+});
