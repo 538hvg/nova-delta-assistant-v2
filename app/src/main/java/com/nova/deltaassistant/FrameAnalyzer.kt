@@ -35,48 +35,74 @@ class FrameAnalyzer {
         private set
 
     fun analyze(image: Image) {
+        if (closed.get()) return
         val now = SystemClock.elapsedRealtime()
         if (now - lastStartedAt < 1200L || !processing.compareAndSet(false, true)) return
         lastStartedAt = now
-
-        val bitmap = runCatching { imageToBitmap(image) }.getOrNull()
-        if (bitmap == null) {
-            processing.set(false)
-            ScreenFrameState.analysisStatus = "画面转换失败"
+        if (closed.get()) {
+            finishProcessing()
             return
         }
 
-        val scaled = if (bitmap.width > 1280) {
-            val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
-            Bitmap.createScaledBitmap(bitmap, 1280, height, true).also { if (it !== bitmap) bitmap.recycle() }
-        } else bitmap
+        var frame: Bitmap? = null
+        try {
+            val bitmap = imageToBitmap(image)
+            val analyzedFrame = if (bitmap.width > 1280) {
+                val height = (bitmap.height * (1280f / bitmap.width)).toInt().coerceAtLeast(1)
+                Bitmap.createScaledBitmap(bitmap, 1280, height, true).also {
+                    if (it !== bitmap && !bitmap.isRecycled) bitmap.recycle()
+                }
+            } else bitmap
+            frame = analyzedFrame
 
-        synchronized(sampleLock) {
-            val previous = latestSample
-            latestSample = runCatching { scaled.copy(Bitmap.Config.ARGB_8888, false) }.getOrNull()
-            if (previous != null && !previous.isRecycled) previous.recycle()
+            synchronized(sampleLock) {
+                if (!closed.get()) {
+                    val replacement = runCatching {
+                        analyzedFrame.copy(Bitmap.Config.ARGB_8888, false)
+                    }.getOrNull()
+                    val previous = latestSample
+                    latestSample = replacement
+                    if (previous != null && !previous.isRecycled) previous.recycle()
+                }
+            }
+
+            val minimapCandidate = MinimapProbe.detect(analyzedFrame, ScreenFrameState.minimapPreferredRegion)
+            ScreenFrameState.recordMinimapCandidate(minimapCandidate)
+            val rawMarkerCandidate = minimapCandidate?.let {
+                PlayerMarkerProbe.detect(analyzedFrame, it)
+            }
+            ScreenFrameState.recordPlayerMarkerCandidate(markerTracker.update(rawMarkerCandidate))
+
+            if (closed.get()) {
+                finishFrame(analyzedFrame)
+                frame = null
+                return
+            }
+
+            recognizer.process(InputImage.fromBitmap(analyzedFrame, 0))
+                .addOnSuccessListener { result ->
+                    if (!closed.get()) {
+                        val text = result.textBlocks.joinToString("\n") { it.text }
+                            .replace(Regex("[\\t ]+"), " ")
+                            .trim()
+                        ScreenFrameState.recordOcr(text)
+                    }
+                }
+                .addOnFailureListener {
+                    if (!closed.get()) {
+                        ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
+                    }
+                }
+                .addOnCompleteListener {
+                    finishFrame(analyzedFrame)
+                }
+            // The bitmap remains alive until ML Kit completes.
+            frame = null
+        } catch (error: Exception) {
+            ScreenFrameState.analysisStatus = "画面分析异常：${error.javaClass.simpleName}"
+            frame?.let { if (!it.isRecycled) it.recycle() }
+            finishProcessing()
         }
-
-        val minimapCandidate = MinimapProbe.detect(scaled, ScreenFrameState.minimapPreferredRegion)
-        ScreenFrameState.recordMinimapCandidate(minimapCandidate)
-        val rawMarkerCandidate = minimapCandidate?.let { PlayerMarkerProbe.detect(scaled, it) }
-        val markerCandidate = markerTracker.update(rawMarkerCandidate)
-        ScreenFrameState.recordPlayerMarkerCandidate(markerCandidate)
-
-        recognizer.process(InputImage.fromBitmap(scaled, 0))
-            .addOnSuccessListener { result ->
-                val text = result.textBlocks.joinToString("\n") { it.text }
-                    .replace(Regex("[\t ]+"), " ")
-                    .trim()
-                ScreenFrameState.recordOcr(text)
-            }
-            .addOnFailureListener {
-                ScreenFrameState.analysisStatus = "OCR 识别失败：检查设备组件"
-            }
-            .addOnCompleteListener {
-                if (!scaled.isRecycled) scaled.recycle()
-                processing.set(false)
-            }
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
@@ -166,6 +192,22 @@ class FrameAnalyzer {
         if (recognizerClosed.compareAndSet(false, true)) recognizer.close()
     }
 
+    private fun finishFrame(bitmap: Bitmap) {
+        if (!bitmap.isRecycled) bitmap.recycle()
+        finishProcessing()
+    }
+
+    private fun finishProcessing() {
+        processing.set(false)
+        synchronized(lifecycleLock) {
+            if (closed.get()) closeRecognizerOnce()
+        }
+    }
+
+    private fun closeRecognizerOnce() {
+        if (recognizerClosed.compareAndSet(false, true)) recognizer.close()
+    }
+
     fun close() {
         if (!closed.compareAndSet(false, true)) return
         markerTracker.reset()
@@ -176,5 +218,4 @@ class FrameAnalyzer {
         synchronized(lifecycleLock) {
             if (!processing.get()) closeRecognizerOnce()
         }
-    }
-}
+    }}
