@@ -92,6 +92,16 @@
     const rms=Math.sqrt(sum/clean.length);
     return {a:ax[0],b:ax[1],c:ax[2],d:ay[0],e:ay[1],f:ay[2],rms,pairs:clean.length};
   }
+  // Transform a compass heading (0°=up, 90°=right) through a pixel-to-map affine transform.
+  // Screen/map coordinates use +x right and +y down, so the compass vector is (sin θ, -cos θ).
+  function transformHeading(transform, heading) {
+    if(!transform||!Number.isFinite(heading)||![transform.a,transform.b,transform.d,transform.e].every(Number.isFinite))return null;
+    const angle=((heading%360)+360)%360*Math.PI/180;
+    const vx=Math.sin(angle),vy=-Math.cos(angle);
+    const x=transform.a*vx+transform.b*vy,y=transform.d*vx+transform.e*vy;
+    if(!Number.isFinite(x)||!Number.isFinite(y)||Math.hypot(x,y)<1e-9)return null;
+    return (Math.atan2(x,-y)*180/Math.PI+360)%360;
+  }
   function applyAffineTransform(transform, point) {
     if(!transform||!point||![transform.a,transform.b,transform.c,transform.d,transform.e,transform.f,point.x,point.y].every(Number.isFinite))return null;
     const x=transform.a*point.x+transform.b*point.y+transform.c;
@@ -360,5 +370,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
