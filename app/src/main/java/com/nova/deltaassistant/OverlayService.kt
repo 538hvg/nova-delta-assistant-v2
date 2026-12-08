@@ -292,7 +292,7 @@ class OverlayService : Service() {
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
         root?.getChildAt(0)?.let { header ->
             (header as? LinearLayout)?.getChildAt(0)?.let { title ->
-                (title as? TextView)?.text = if (collapsed) "N" else "NOVA"
+                (title as? TextView)?.text = if (collapsed) "N" else "−"
             }
         }
         uiHandler.removeCallbacks(refresh)
