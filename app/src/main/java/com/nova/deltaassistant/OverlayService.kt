@@ -81,7 +81,8 @@ class OverlayService : Service() {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(25, 34, 48))
-            setPadding(dp(10), dp(8), dp(10), dp(8))
+            // Keep the collapsed badge to its actual 34dp touch target.
+            setPadding(0, 0, 0, 0)
         }
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -293,6 +294,12 @@ class OverlayService : Service() {
 
     private fun toggleBody() {
         collapsed = !collapsed
+        root?.setPadding(
+            if (collapsed) 0 else dp(10),
+            if (collapsed) 0 else dp(8),
+            if (collapsed) 0 else dp(10),
+            if (collapsed) 0 else dp(8)
+        )
         body?.visibility = if (collapsed) View.GONE else View.VISIBLE
         root?.getChildAt(0)?.let { header ->
             (header as? LinearLayout)?.getChildAt(0)?.let { title ->
