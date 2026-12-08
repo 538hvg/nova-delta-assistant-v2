@@ -203,3 +203,14 @@ test('keeps a compact triangular marker candidate',()=>{
   const result=globalThis.NovaMinimapVision.detectPlayerArrow(img);
   assert.ok(result);assert.ok(result.area>=5);assert.ok(result.confidence>0);
 });
+
+test('heading filter smooths across the zero-degree boundary',()=>{
+  const filter=globalThis.NovaMinimapVision.createHeadingFilter({alpha:.5});
+  assert.equal(filter.update(359),359);
+  const wrapped=filter.update(1);
+  assert.ok(wrapped<1||wrapped>359);
+  const turned=filter.update(91);
+  assert.ok(turned>0&&turned<wrapped+91);
+  filter.reset();
+  assert.equal(filter.update(180),180);
+});
