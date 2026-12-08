@@ -1,0 +1,40 @@
+name: Web Radar validation
+on:
+  push:
+    branches: [main, 'feature/**']
+    paths:
+      - 'web-radar/**'
+      - '.github/workflows/web-radar.yml'
+  pull_request:
+    paths:
+      - 'web-radar/**'
+      - '.github/workflows/web-radar.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check server syntax
+        run: node --check web-radar/server.mjs
+      - name: Check browser script syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('web-radar/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert len(scripts) == 1, f'Expected one inline application script, found {len(scripts)}'
+          Path('/tmp/nova-radar-app.js').write_text(scripts[0], encoding='utf-8')
+          PY
+          node --check /tmp/nova-radar-app.js
+      - name: Verify required UI and sync endpoints exist
+        run: |
+          grep -q 'NOVA WEB RADAR' web-radar/index.html
+          grep -q "'/api/state'" web-radar/server.mjs
+          grep -q "'/events'" web-radar/server.mjs
