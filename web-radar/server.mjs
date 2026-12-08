@@ -52,7 +52,7 @@ function lanAddresses() {
   return [...new Set(out)];
 }
 function broadcast(payload) {
-  const line = 'id: ' + payload.revision + '\\ndata: ' + JSON.stringify(payload) + '\\n\\n';
+  const line = 'id: ' + payload.revision + '\ndata: ' + JSON.stringify(payload) + '\n\n';
   for (const res of clients) {
     try { if (!res.write(line)) res.once('drain', () => {}); }
     catch { clients.delete(res); try { res.end(); } catch {} }
@@ -89,11 +89,11 @@ const server = http.createServer(async (req,res)=>{
   if (url.pathname === '/events' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
     res.writeHead(200,{'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache, no-transform','Connection':'keep-alive','X-Accel-Buffering':'no'});
-    res.write('retry: 2000\\n');
-    res.write(': connected\\n\\n');
+    res.write('retry: 2000\n');
+    res.write(': connected\n\n');
     clients.add(res);
     // Every connection (including automatic EventSource reconnects) receives a fresh snapshot.
-    if (latest) res.write('id: ' + revision + '\\ndata: ' + JSON.stringify(latest) + '\\n\\n');
+    if (latest) res.write('id: ' + revision + '\ndata: ' + JSON.stringify(latest) + '\n\n');
     res.on('close',()=>clients.delete(res));
     return;
   }
@@ -137,16 +137,16 @@ const server = http.createServer(async (req,res)=>{
 });
 const heartbeat = setInterval(() => {
   for (const res of clients) {
-    try { res.write(': heartbeat\\n\\n'); }
+    try { res.write(': heartbeat\n\n'); }
     catch { clients.delete(res); try { res.end(); } catch {} }
   }
 }, 25000);
 heartbeat.unref();
 server.listen(PORT,'0.0.0.0',()=>{
   listenPort = server.address().port;
-  console.log('\\nNOVA Web Radar is running.');
+  console.log('\nNOVA Web Radar is running.');
   console.log('Open on this PC: http://localhost:'+listenPort);
   for(const address of lanAddresses())console.log('Phone / LAN: '+address);
   console.log('Pairing PIN: '+PIN);
-  console.log('Keep this terminal open while syncing. Press Ctrl+C to stop.\\n');
+  console.log('Keep this terminal open while syncing. Press Ctrl+C to stop.\n');
 });
