@@ -145,13 +145,24 @@ if(pcHost){
   try{
    captureStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
    if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
+   const track=captureStream.getVideoTracks()[0];
+   track.addEventListener('ended',stopCapture,{once:true});
    video.srcObject=captureStream;await video.play();
-   await new Promise(resolve=>{if(video.videoWidth)resolve();else video.addEventListener('loadedmetadata',resolve,{once:true})});
+   await new Promise((resolve,reject)=>{
+    if(video.videoWidth){resolve();return}
+    const onReady=()=>{cleanup();resolve()};
+    const onError=()=>{cleanup();reject(new Error('无法读取共享画面'))};
+    const onEnded=()=>{cleanup();reject(new Error('共享画面在初始化完成前已结束'))};
+    const cleanup=()=>{video.removeEventListener('loadedmetadata',onReady);video.removeEventListener('error',onError);track.removeEventListener('ended',onEnded)};
+    video.addEventListener('loadedmetadata',onReady,{once:true});
+    video.addEventListener('error',onError,{once:true});
+    track.addEventListener('ended',onEnded,{once:true});
+   });
    $('captureStage').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
-   const track=captureStream.getVideoTracks()[0];try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
+   try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
    $('captureStage').style.display='block';$('captureStop').disabled=false;$('cropReset').disabled=false;
    $('captureStatus').textContent='已连接：'+(track.label||'屏幕/窗口')+'。拖动鼠标框选小地图区域。';
-   track.addEventListener('ended',stopCapture,{once:true});resizeCropCanvas();
+   resizeCropCanvas();
    const previewLoop=()=>{if(!captureStream)return;updateMinimapPreview();if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop)};
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop);
   }catch(err){if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}finally{captureStarting=false}
