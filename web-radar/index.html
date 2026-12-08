@@ -159,7 +159,7 @@ if(pcHost){
    if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
    const track=captureStream.getVideoTracks()[0];
    track.addEventListener('ended',stopCapture,{once:true});
-   video.srcObject=captureStream;await video.play();
+   video.srcObject=captureStream;await video.play();cropRect=null;cropDrag=null;resetTrackingState();$('cropStatus').textContent='小地图区域：请重新框选当前游戏窗口的小地图';drawCrop();
    await new Promise((resolve,reject)=>{
     if(video.videoWidth){resolve();return}
     const onReady=()=>{cleanup();resolve()};
@@ -179,7 +179,7 @@ if(pcHost){
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop);
   }catch(err){if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}finally{captureStarting=false}
  };
- function stopCapture(){captureGeneration++;resetTrackingState();if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
+ function stopCapture(){captureGeneration++;resetTrackingState();cropRect=null;cropDrag=null;drawCrop();$('cropStatus').textContent='小地图区域：未框选';if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
  $('captureStop').onclick=stopCapture;
  // A tab close/navigation must invalidate the live marker even if the normal stop button was not used.
  window.addEventListener('pagehide',()=>{try{stopCapture()}catch{resetTrackingState()}});
