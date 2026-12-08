@@ -214,3 +214,27 @@ test('heading filter smooths across the zero-degree boundary',()=>{
   filter.reset();
   assert.equal(filter.update(180),180);
 });
+
+test('motion continuity guard tolerates a brief tracking miss and recovers',()=>{
+  const guard=globalThis.NovaMinimapVision.createMotionContinuityGuard({maxFailures:3,maxFailureMs:900});
+  assert.equal(guard.update({dx:2,dy:1,confidence:.8},1000).accepted,true);
+  assert.equal(guard.update(null,1180).invalidate,false);
+  assert.equal(guard.update({dx:3,dy:1,confidence:.75},1360).accepted,true);
+  assert.equal(guard.update(null,1540).invalidate,false);
+});
+test('motion continuity guard invalidates calibration after sustained tracking loss',()=>{
+  const guard=globalThis.NovaMinimapVision.createMotionContinuityGuard({maxFailures:3,maxFailureMs:900});
+  guard.update({dx:1,dy:1,confidence:.8},1000);
+  assert.equal(guard.update(null,1180).invalidate,false);
+  assert.equal(guard.update(null,1360).invalidate,false);
+  const lost=guard.update(null,1540);
+  assert.equal(lost.invalidate,true);
+  assert.equal(guard.update(null,1720).invalidate,false);
+  assert.equal(guard.update({dx:1,dy:0,confidence:.9},1900).accepted,true);
+});
+test('motion continuity guard rejects low confidence and implausible transforms',()=>{
+  const guard=globalThis.NovaMinimapVision.createMotionContinuityGuard();
+  assert.equal(guard.update({dx:1,dy:1,confidence:.2},1000).accepted,false);
+  assert.equal(guard.update({dx:30,dy:0,confidence:.9},1180).accepted,false);
+  assert.equal(guard.update({dx:1,dy:0,scale:1.8,confidence:.9},1360).accepted,false);
+});
