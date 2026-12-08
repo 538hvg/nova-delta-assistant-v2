@@ -125,7 +125,7 @@ if(pcHost){
  let previewFramePending=false,previewFrames=0,lastPreviewAt=0,lastTelemetryAt=0,previousMinimapFrame=null,pendingMiniAnchor=null,awaitingMiniAnchor=false,awaitingWorldAnchor=false;
  function calibrationData(){const m=current();if(!Array.isArray(m.calibrationPairs))m.calibrationPairs=[];return m}
  function calibrationStatus(message){$('calibrationStatus').textContent=message}
- function refreshCalibrationStatus(){const m=calibrationData(),t=m.calibration;calibrationStatus(t?'校准有效 · '+m.calibrationPairs.length+' 组锚点 · RMS '+t.rms.toFixed(4)+' · 仅平移追踪已接入；旋转/缩放变化需重新校准':'校准点 '+m.calibrationPairs.length+'/3 · 至少三组不共线对应点')}
+ function refreshCalibrationStatus(){const m=calibrationData(),t=m.calibration;calibrationStatus(t?'校准有效 · '+m.calibrationPairs.length+' 组锚点 · RMS '+t.rms.toFixed(4)+' · 自动平移/旋转/缩放追踪已接入；切图或楼层变化需重新校准':'校准点 '+m.calibrationPairs.length+'/3 · 至少三组不共线对应点')}
  $('calibrationStart').onclick=()=>{if(!captureStream||!cropRect){calibrationStatus('先选择游戏窗口并框选小地图区域');return}awaitingMiniAnchor=true;awaitingWorldAnchor=false;pendingMiniAnchor=null;calibrationStatus('请在上方小地图预览中点击一个清晰地标（道路拐角、建筑角等）')};
  $('calibrationReset').onclick=()=>{const m=calibrationData();m.calibrationPairs=[];m.calibration=null;pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;previousMinimapFrame=null;refreshCalibrationStatus();scheduleSync()};
  preview.addEventListener('click',e=>{if(!awaitingMiniAnchor)return;const r=preview.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*preview.width,y=(e.clientY-r.top)/r.height*preview.height;pendingMiniAnchor={sx:x,sy:y};awaitingMiniAnchor=false;awaitingWorldAnchor=true;calibrationStatus('小地图锚点已记录。现在请在完整地图底图上点击同一个地标')});
