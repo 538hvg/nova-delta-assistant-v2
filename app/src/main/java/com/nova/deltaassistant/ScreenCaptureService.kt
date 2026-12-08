@@ -123,10 +123,23 @@ class ScreenCaptureService : Service() {
         )
         imageReader = reader
         reader.setOnImageAvailableListener({ source ->
-            val image = source.acquireLatestImage() ?: return@setOnImageAvailableListener
+            // The projection can be revoked while ImageReader is dispatching a frame.
+            // Treat a concurrently closed reader as a normal shutdown, not a service crash.
+            val image = try {
+                source.acquireLatestImage()
+            } catch (error: IllegalStateException) {
+                ScreenFrameState.analysisStatus = "屏幕采集正在安全停止"
+                null
+            } ?: return@setOnImageAvailableListener
+
             try {
                 ScreenFrameState.record(image.width, image.height)
                 frameAnalyzer?.analyze(image)
+            } catch (error: Exception) {
+                ScreenFrameState.analysisStatus =
+                    "画面帧已跳过：${error.javaClass.simpleName}"
+            } catch (error: OutOfMemoryError) {
+                ScreenFrameState.analysisStatus = "内存紧张，已跳过当前画面帧"
             } finally {
                 image.close()
             }
