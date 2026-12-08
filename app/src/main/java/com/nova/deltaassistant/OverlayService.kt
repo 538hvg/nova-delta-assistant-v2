@@ -96,9 +96,11 @@ class OverlayService : Service() {
             setPadding(dp(8), dp(5), dp(8), dp(5))
         }
         title.layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
-        title.setOnClickListener { toggleBody() }
+        // The badge itself owns both tap and drag gestures. A parent touch listener
+        // cannot reliably drag a clickable child, while a child click listener
+        // prevents the parent from receiving the gesture.
+        title.setOnTouchListener(DragTouchListener())
         header.addView(title)
-        header.setOnTouchListener(DragTouchListener())
         container.addView(header)
 
         val content = LinearLayout(this).apply {
@@ -315,30 +317,47 @@ class OverlayService : Service() {
         private var startY = 0
         private var touchX = 0f
         private var touchY = 0f
+        private var moved = false
 
         override fun onTouch(view: View, event: MotionEvent): Boolean {
             val params = layoutParams ?: return false
-            when (event.action) {
+            when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     startX = params.x
                     startY = params.y
                     touchX = event.rawX
                     touchY = event.rawY
+                    moved = false
                     return true
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    params.x = startX - (event.rawX - touchX).toInt()
-                    params.y = startY + (event.rawY - touchY).toInt()
-                    root?.let { windowManager?.updateViewLayout(it, params) }
+                    val dx = event.rawX - touchX
+                    val dy = event.rawY - touchY
+                    if (!moved && (kotlin.math.abs(dx) > dp(6) || kotlin.math.abs(dy) > dp(6))) {
+                        moved = true
+                    }
+                    if (moved) {
+                        params.x = (startX - dx.toInt()).coerceAtLeast(0)
+                        params.y = (startY + dy.toInt()).coerceAtLeast(0)
+                        root?.let { viewRoot ->
+                            runCatching { windowManager?.updateViewLayout(viewRoot, params) }
+                        }
+                    }
                     return true
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    getSharedPreferences("nova_overlay", MODE_PRIVATE).edit()
-                        .putInt("x", params.x).putInt("y", params.y).apply()
+                MotionEvent.ACTION_UP -> {
+                    if (moved) {
+                        getSharedPreferences("nova_overlay", MODE_PRIVATE).edit()
+                            .putInt("x", params.x).putInt("y", params.y).apply()
+                    } else {
+                        view.performClick()
+                        toggleBody()
+                    }
                     return true
                 }
+                MotionEvent.ACTION_CANCEL -> return true
             }
-            return false
+            return true
         }
     }
 
