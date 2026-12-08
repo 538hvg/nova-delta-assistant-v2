@@ -104,6 +104,19 @@ try {
   });
   assert.equal(badJson.status, 400, 'malformed JSON should return 400');
 
+  const invalidPoint = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sourceId: 'invalid-coordinate-test',
+      state: { map: '零号大坝', maps: { '零号大坝': {
+        image: null, route: [], player: null,
+        points: [{ id: 'bad-point', name: 'Bad point', type: 'loot', x: 1.5, y: 0.5 }]
+      } } }
+    })
+  });
+  assert.equal(invalidPoint.status, 400, 'out-of-range map coordinates must be rejected');
+
   const controller = new AbortController();
   const stream = await fetch(base + '/events?pin=' + pin, { signal: controller.signal });
   assert.equal(stream.status, 200, 'authorized SSE connection should open');
@@ -124,7 +137,7 @@ try {
   assert.equal(restored.revision, 1, 'workspace revision should survive server restart');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
 
-  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, validation, POST/GET, SSE snapshot, persistence.');
+  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, persistence.');
 } finally {
   await stop();
   await rm(dataDir, { recursive: true, force: true });
