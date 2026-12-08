@@ -18,6 +18,7 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import java.util.concurrent.atomic.AtomicBoolean
 
 class ScreenCaptureService : Service() {
     companion object {
@@ -35,6 +36,8 @@ class ScreenCaptureService : Service() {
     private var worker: HandlerThread? = null
     private var workerHandler: Handler? = null
     private var frameAnalyzer: FrameAnalyzer? = null
+    private var projectionCallback: MediaProjection.Callback? = null
+    private val releaseStarted = AtomicBoolean(false)
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_SAVE_SAMPLE) {
@@ -97,6 +100,7 @@ class ScreenCaptureService : Service() {
 
     @Suppress("DEPRECATION")
     private fun startCapture() {
+        releaseStarted.set(false)
         val metrics = DisplayMetrics()
         (getSystemService(WINDOW_SERVICE) as WindowManager).defaultDisplay.getRealMetrics(metrics)
         if (metrics.widthPixels <= 0 || metrics.heightPixels <= 0) {
@@ -126,12 +130,14 @@ class ScreenCaptureService : Service() {
             }
         }, workerHandler)
 
-        projection?.registerCallback(object : MediaProjection.Callback() {
+        val callback = object : MediaProjection.Callback() {
             override fun onStop() {
                 releaseCapture(stopProjection = false)
                 stopSelf()
             }
-        }, workerHandler)
+        }
+        projectionCallback = callback
+        projection?.registerCallback(callback, workerHandler)
 
         virtualDisplay = projection?.createVirtualDisplay(
             "NOVA-screen-capture",
@@ -156,22 +162,46 @@ class ScreenCaptureService : Service() {
         }
     }
 
+    /**
+     * All shutdown paths (projection callback, service destruction and startup
+     * failure) converge here. MediaProjection.stop() can synchronously trigger
+     * onStop(), so make teardown idempotent and unregister our callback first.
+     */
     private fun releaseCapture(stopProjection: Boolean = true) {
+        if (!releaseStarted.compareAndSet(false, true)) return
+
         ScreenFrameState.captureActive = false
         ScreenFrameState.analysisStatus = "屏幕采集已停止"
-        virtualDisplay?.release()
-        virtualDisplay = null
-        imageReader?.setOnImageAvailableListener(null, null)
-        imageReader?.close()
-        imageReader = null
-        frameAnalyzer?.close()
-        frameAnalyzer = null
+
         val activeProjection = projection
+        val callback = projectionCallback
         projection = null
-        if (stopProjection) activeProjection?.stop()
-        worker?.quitSafely()
+        projectionCallback = null
+        if (activeProjection != null && callback != null) {
+            runCatching { activeProjection.unregisterCallback(callback) }
+        }
+
+        val display = virtualDisplay
+        virtualDisplay = null
+        runCatching { display?.release() }
+
+        val reader = imageReader
+        imageReader = null
+        if (reader != null) {
+            runCatching { reader.setOnImageAvailableListener(null, null) }
+            runCatching { reader.close() }
+        }
+
+        val analyzer = frameAnalyzer
+        frameAnalyzer = null
+        runCatching { analyzer?.close() }
+
+        if (stopProjection) runCatching { activeProjection?.stop() }
+
+        val captureThread = worker
         worker = null
         workerHandler = null
+        captureThread?.quitSafely()
     }
 
     override fun onDestroy() {
