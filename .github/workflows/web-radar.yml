@@ -41,5 +41,8 @@ jobs:
           grep -q 'route-planner.js' web-radar/index.html
           grep -q "'/api/state'" web-radar/server.mjs
           grep -q "'/events'" web-radar/server.mjs
+          grep -q 'getDisplayMedia' web-radar/index.html
+          grep -q 'captureCrop' web-radar/index.html
+          grep -q 'PC CAPTURE' web-radar/index.html
       - name: Run radar sync and persistence smoke tests
         run: node web-radar/smoke-test.mjs
