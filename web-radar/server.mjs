@@ -18,6 +18,7 @@ let revision = 0;
 let persistQueue = Promise.resolve();
 const clients = new Set();
 const failures = new Map();
+const telemetryRates = new Map();
 let listenPort = PORT;
 
 try {
@@ -116,6 +117,41 @@ const server = http.createServer(async (req,res)=>{
   if (url.pathname === '/api/state' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
     return send(res,200,latest || {state:null,revision});
+  }
+  if (url.pathname === '/api/telemetry' && req.method === 'POST') {
+    if (!authorized(req,res,url)) return;
+    const ip = req.socket.remoteAddress || 'unknown';
+    const now = Date.now();
+    const rate = telemetryRates.get(ip) || { window: now, count: 0 };
+    if (now - rate.window >= 1000) { rate.window = now; rate.count = 0; }
+    rate.count++;
+    telemetryRates.set(ip, rate);
+    if (rate.count > 12) return send(res,429,{error:'Telemetry rate limit'});
+    try {
+      const value = JSON.parse(await readBody(req));
+      const valid = value && allowedMaps.has(value.map) &&
+        Number.isFinite(value.x) && value.x >= 0 && value.x <= 1 &&
+        Number.isFinite(value.y) && value.y >= 0 && value.y <= 1 &&
+        Number.isFinite(value.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
+        (value.heading == null || (Number.isFinite(value.heading) && value.heading >= 0 && value.heading < 360)) &&
+        typeof value.sourceId === 'string' && value.sourceId.length > 0 && value.sourceId.length <= MAX_SOURCE_ID;
+      if (!valid) return send(res,400,{error:'Invalid telemetry'});
+      const telemetry = {
+        type:'telemetry', map:value.map, x:value.x, y:value.y,
+        confidence:value.confidence, heading:value.heading ?? null,
+        sourceId:value.sourceId, capturedAt:Number.isFinite(value.capturedAt) ? value.capturedAt : now,
+        receivedAt:now
+      };
+      const line = 'id: telemetry-' + now + '\\ndata: ' + JSON.stringify(telemetry) + '\\n\\n';
+      for (const client of clients) {
+        try { client.write(line); } catch { clients.delete(client); try { client.end(); } catch {} }
+      }
+      return send(res,200,{ok:true,receivedAt:now});
+    } catch (err) {
+      if (err.status === 413) return send(res,413,{error:'Telemetry too large'});
+      if (err instanceof SyntaxError) return send(res,400,{error:'Malformed JSON'});
+      return send(res,500,{error:'Telemetry failed'});
+    }
   }
   if (url.pathname === '/events' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
