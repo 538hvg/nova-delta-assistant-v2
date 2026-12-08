@@ -141,6 +141,7 @@ try {
   assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive current snapshot');
   assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
   assert.ok(eventText.includes('data: ') && eventText.includes('\n\n'), 'SSE snapshot must use valid event framing');
+  assert.match(eventText, /id: telemetry-\\d+\\ndata: \\{\"type\":\"telemetry\"/, 'PC telemetry must use valid SSE event framing');
 
   await stop();
   await start();
