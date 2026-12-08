@@ -24,6 +24,8 @@ jobs:
         run: node --check web-radar/server.mjs
       - name: Check shared route planner syntax
         run: node --check web-radar/route-planner.js
+      - name: Check local minimap vision syntax
+        run: node --check web-radar/vision.js
       - name: Check browser script syntax
         run: |
           python3 - <<'PY'
@@ -44,5 +46,7 @@ jobs:
           grep -q 'getDisplayMedia' web-radar/index.html
           grep -q 'captureCrop' web-radar/index.html
           grep -q 'PC CAPTURE' web-radar/index.html
+      - name: Run local minimap vision tests
+        run: node --test web-radar/vision.test.mjs
       - name: Run radar sync and persistence smoke tests
         run: node web-radar/smoke-test.mjs
