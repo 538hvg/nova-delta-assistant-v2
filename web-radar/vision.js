@@ -277,5 +277,20 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,createPositionFilter};
+  // Smooth compass heading on the unit circle so 359° -> 1° does not average to 180°.
+  function createHeadingFilter(options={}) {
+    const alpha=Number.isFinite(options.alpha)?Math.max(.05,Math.min(1,options.alpha)):.45;
+    let angle=null;
+    function reset(){angle=null}
+    function update(degrees){
+      if(!Number.isFinite(degrees))return null;
+      const next=((degrees%360)+360)%360;
+      if(angle===null){angle=next;return angle}
+      const delta=((next-angle+540)%360)-180;
+      angle=((angle+delta*alpha)%360+360)%360;
+      return angle;
+    }
+    return {update,reset};
+  }
+  root.NovaMinimapVision={detectPlayerArrow,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,createPositionFilter,createHeadingFilter};
 })(typeof window!=='undefined'?window:globalThis);
