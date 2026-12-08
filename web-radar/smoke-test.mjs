@@ -233,7 +233,7 @@ try {
     eventText += new TextDecoder().decode(part.value);
   }
   controller.abort();
-  assert.ok(eventText.includes('smoke-test-device'), 'new SSE connection must receive the latest point-metadata workspace snapshot');
+  assert.ok(eventText.includes('point-metadata-test'), 'new SSE connection must receive the latest point-metadata workspace snapshot');
   assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
   assert.ok(eventText.includes('"type":"telemetry_lost"'), 'lost tracking state should reach connected phone radar');
   assert.ok(eventText.includes('data: ') && eventText.includes('\n\n'), 'SSE snapshot must use valid event framing');
