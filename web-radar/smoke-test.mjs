@@ -95,7 +95,7 @@ const mapAssets = {
   '潮汐监狱': '/maps/tide-prison.jpg',
   'AZ3核电站': '/maps/az3-nuclear-plant.jpg'
 };
-const mapAssetRegistry = radarHtml.match(/const MAP_ASSETS=(\\{[^;]+\\});/);
+const mapAssetRegistry = radarHtml.match(/const MAP_ASSETS=(\{[^;]+\});/);
 assert.ok(mapAssetRegistry, 'radar should define a bundled basemap registry');
 const registeredAssets = vm.runInNewContext('(' + mapAssetRegistry[1] + ')');
 assert.deepEqual(Object.keys(registeredAssets).sort(), Object.keys(mapAssets).sort(), 'all six supported maps should have a bundled basemap entry');
