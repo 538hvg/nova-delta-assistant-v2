@@ -96,6 +96,8 @@ assert.ok(radarHtml.includes('if(generation!==captureGeneration)return;previewLo
 assert.ok(radarHtml.includes('localEditVersion=0,syncInFlight=false'), 'workspace sync should track pending local edits and in-flight saves');
 assert.ok(radarHtml.includes('if(saveTimer||syncInFlight)'), 'remote workspace snapshots must not overwrite unsaved local edits');
 assert.ok(radarHtml.includes('if(localEditVersion!==version)'), 'edits made during an in-flight save must trigger a follow-up save');
+assert.ok(radarHtml.includes('id="roundReset"'), 'same-map new rounds should have an explicit tracking reset control');
+assert.ok(radarHtml.includes('新对局追踪状态已重置'), 'round reset should preserve calibration and report its new tracking state');
 const mapAssets = {
   '零号大坝': '/maps/zero-dam.jpg',
   '长弓溪谷': '/maps/longbow-valley.jpg',
