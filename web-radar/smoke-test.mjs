@@ -304,6 +304,11 @@ try {
   const postTelemetry = payload => fetch(base + '/api/telemetry?pin=' + pin, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
   });
+  const futureTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-future-clock', map: '零号大坝', x: 0.2, y: 0.3,
+    confidence: 0.9, capturedAt: telemetryBaseTime + 60_000
+  });
+  assert.equal(futureTelemetryResponse.status, 400, 'impossible future telemetry timestamps should be rejected');
   const telemetryResponse = await postTelemetry({
     sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63,
     confidence: 0.91, heading: 180, capturedAt: telemetryBaseTime
