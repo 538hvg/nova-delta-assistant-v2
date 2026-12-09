@@ -42,7 +42,7 @@
     const median=values=>{values.sort((a,b)=>a-b);return values[Math.floor(values.length/2)]};
     const coreX=median(badge.pts.map(p=>p[0])),coreY=median(badge.pts.map(p=>p[1]));
     const radii=badge.pts.map(p=>Math.hypot(p[0]-coreX,p[1]-coreY)).sort((a,b)=>a-b);
-    const coreRadius=Math.max(2,radii[Math.floor(radii.length*.707)]||Math.min(badge.bw,badge.bh)*.38);
+    const coreRadius=Math.max(2,radii[Math.floor(radii.length*.90)]||Math.min(badge.bw,badge.bh)*.38);
     const excess=badge.pts.filter(p=>{const d=Math.hypot(p[0]-coreX,p[1]-coreY);return d>coreRadius*1.10&&d<coreRadius*1.85});
     let pointerX=0,pointerY=0,pointerArea=0;
     if(excess.length>=3){pointerX=excess.reduce((s,p)=>s+p[0]-coreX,0)/excess.length;pointerY=excess.reduce((s,p)=>s+p[1]-coreY,0)/excess.length;pointerArea=excess.length}
