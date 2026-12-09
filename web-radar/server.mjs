@@ -72,14 +72,11 @@ async function persist(value) {
   await fs.promises.rename(temp, STATE_FILE);
 }
 const allowedMaps = new Set(['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
-const bundledMapFiles = {
-  '零号大坝':'zero-dam.jpg',
-  '长弓溪谷':'longbow-valley.jpg',
-  '巴克什':'bakhsh.jpg',
-  '航天基地':'space-city.jpg',
-  '潮汐监狱':'tide-prison.jpg',
-  'AZ3核电站':'az3-nuclear-plant.jpg'
-};
+const mapManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'maps', 'manifest.json'), 'utf8'));
+const bundledMapFiles = Object.fromEntries(Object.entries(mapManifest.maps || {})
+  .filter(([name, entry]) => allowedMaps.has(name) && typeof entry?.image === 'string' &&
+    entry.image.startsWith('/maps/') && path.basename(entry.image) === entry.image.slice('/maps/'.length))
+  .map(([name, entry]) => [name, path.basename(entry.image)]));
 const allowedPointTypes = new Set(['loot','key','extract','spawn','landmark']);
 function validWorkspace(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state) ||
