@@ -38,6 +38,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <h3>电脑游戏采集 / PC CAPTURE</h3>
 <div class="small">仅在电脑本机选择游戏窗口。画面和小地图裁剪只在本机浏览器处理，不上传手机；识别结果通过局域网发送到手机。</div>
 <div class="row" style="margin-top:10px"><button class="primary" id="captureStart">选择游戏窗口</button><button id="captureStop" disabled>停止采集</button></div>
+<div class="row" style="margin-top:8px"><button id="roundReset">新对局 / 重置定位</button><span class="small">同一地图重新开局时点击，清除上一局追踪状态，保留地图校准。</span></div>
 <div class="capture-stage" id="captureStage" style="display:none;margin-top:10px">
 <video id="captureVideo" autoplay muted playsinline></video>
 <canvas id="captureCrop"></canvas>
@@ -136,7 +137,7 @@ if(pcHost){
  $('pcCapturePanel').style.display='block';
  const video=$('captureVideo'),cropCanvas=$('captureCrop'),cropCtx=cropCanvas.getContext('2d'),preview=$('minimapPreview'),previewCtx=preview.getContext('2d');
  let previewFramePending=false,previewLoopGeneration=0,previewFrames=0,lastPreviewAt=0,lastTelemetryAt=0,lastGoodTelemetryAt=0,lastGoodMap=null,lostSent=false,previousMinimapFrame=null,pendingMiniAnchor=null,awaitingMiniAnchor=false,awaitingWorldAnchor=false;const positionFilter=window.NovaMinimapVision?.createPositionFilter({maxStep:.16,confirmRadius:.07,alpha:.65});const headingFilter=window.NovaMinimapVision?.createHeadingFilter({alpha:.45});const motionGuard=window.NovaMinimapVision?.createMotionContinuityGuard({maxFailures:4,maxFailureMs:900});
- function resetTrackingState(){if(lastGoodTelemetryAt&&!lostSent&&pin){fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,sourceId,capturedAt:Date.now()}),keepalive:true}).catch(()=>{});}lastGoodTelemetryAt=0;lastGoodMap=null;lastTelemetryAt=0;lostSent=true;previousMinimapFrame=null;pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();} $('mapSelect').addEventListener('change',resetTrackingState);
+ function resetTrackingState(){if(lastGoodTelemetryAt&&!lostSent&&pin){fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,sourceId,capturedAt:Date.now()}),keepalive:true}).catch(()=>{});}lastGoodTelemetryAt=0;lastGoodMap=null;lastTelemetryAt=0;lostSent=true;previousMinimapFrame=null;pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();} $('roundReset').addEventListener('click',()=>{resetTrackingState();calibrationStatus('新对局追踪状态已重置；地图校准已保留，正在等待新的稳定玩家标记。');$('cropFrameStatus').textContent='已重置上一局位置；等待新对局定位';}); $('mapSelect').addEventListener('change',resetTrackingState);
  function calibrationData(){const m=current();if(!Array.isArray(m.calibrationPairs))m.calibrationPairs=[];return m}
  function calibrationStatus(message){$('calibrationStatus').textContent=message}
  function refreshCalibrationStatus(){const m=calibrationData(),t=m.calibration;calibrationStatus(t?'校准有效 · '+m.calibrationPairs.length+' 组锚点 · RMS '+t.rms.toFixed(4)+' · 自动平移/旋转/缩放追踪已接入；切图或楼层变化需重新校准':'校准点 '+m.calibrationPairs.length+'/3 · 至少三组不共线对应点')}
