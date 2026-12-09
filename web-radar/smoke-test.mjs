@@ -166,7 +166,7 @@ try {
   try {
     const mimeProbe = await fetch(base + '/maps/.mime-probe.jpg');
     assert.equal(mimeProbe.status, 200, 'server should serve bundled map image assets');
-    assert.match(mimeProbe.headers.get('content-type') || '', /^image\\/jpeg/i, 'JPEG basemaps should be served with an image/jpeg content type');
+    assert.equal((mimeProbe.headers.get('content-type') || '').split(';')[0].toLowerCase(), 'image/jpeg', 'JPEG basemaps should be served with an image/jpeg content type');
   } finally {
     await rm(mimeProbePath, { force: true });
   }
