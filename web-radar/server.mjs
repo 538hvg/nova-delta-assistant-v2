@@ -19,6 +19,7 @@ let persistQueue = Promise.resolve();
 const clients = new Set();
 const failures = new Map();
 const telemetryRates = new Map();
+const latestTelemetryBySource = new Map();
 let listenPort = PORT;
 
 try {
@@ -150,20 +151,35 @@ const server = http.createServer(async (req,res)=>{
     if (rate.count > 12) return send(res,429,{error:'Telemetry rate limit'});
     try {
       const value = JSON.parse(await readBody(req));
-      if(value&&value.type==='telemetry_lost'&&allowedMaps.has(value.map)&&typeof value.sourceId==='string'&&value.sourceId.length>0&&value.sourceId.length<=MAX_SOURCE_ID){const lost={type:'telemetry_lost',map:value.map,sourceId:value.sourceId,capturedAt:Number.isFinite(value.capturedAt)?value.capturedAt:now,receivedAt:now};const line='id: telemetry-'+now+'\ndata: '+JSON.stringify(lost)+'\n\n';for(const client of clients){try{client.write(line)}catch{clients.delete(client);try{client.end()}catch{}}}return send(res,200,{ok:true,receivedAt:now})}
-      const valid = value && allowedMaps.has(value.map) &&
-        Number.isFinite(value.x) && value.x >= 0 && value.x <= 1 &&
-        Number.isFinite(value.y) && value.y >= 0 && value.y <= 1 &&
-        Number.isFinite(value.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
-        (value.heading == null || (Number.isFinite(value.heading) && value.heading >= 0 && value.heading < 360)) &&
-        typeof value.sourceId === 'string' && value.sourceId.length > 0 && value.sourceId.length <= MAX_SOURCE_ID;
-      if (!valid) return send(res,400,{error:'Invalid telemetry'});
-      const telemetry = {
-        type:'telemetry', map:value.map, x:value.x, y:value.y,
-        confidence:value.confidence, heading:value.heading ?? null,
-        sourceId:value.sourceId, capturedAt:Number.isFinite(value.capturedAt) ? value.capturedAt : now,
-        receivedAt:now
-      };
+      const isLost = value?.type === 'telemetry_lost';
+      const validIdentity = value && allowedMaps.has(value.map) &&
+        typeof value.sourceId === 'string' && value.sourceId.length > 0 &&
+        value.sourceId.length <= MAX_SOURCE_ID;
+      const validPosition = isLost || (
+        Number.isFinite(value?.x) && value.x >= 0 && value.x <= 1 &&
+        Number.isFinite(value?.y) && value.y >= 0 && value.y <= 1 &&
+        Number.isFinite(value?.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
+        (value.heading == null || (Number.isFinite(value.heading) && value.heading >= 0 && value.heading < 360))
+      );
+      if (!validIdentity || !validPosition || (value.type != null && !isLost)) {
+        return send(res,400,{error:'Invalid telemetry'});
+      }
+      const capturedAt = Number.isFinite(value.capturedAt) ? value.capturedAt : now;
+      const sourceKey = value.map + '\\0' + value.sourceId;
+      const previous = latestTelemetryBySource.get(sourceKey);
+      // Async request bodies can finish out of order. Never let an older frame or
+      // delayed "lost" signal overwrite a newer position (or recovery frame).
+      if (previous && capturedAt <= previous.capturedAt) {
+        return send(res,200,{ok:true,ignored:true,receivedAt:now});
+      }
+      const telemetry = isLost
+        ? {type:'telemetry_lost',map:value.map,sourceId:value.sourceId,capturedAt,receivedAt:now}
+        : {type:'telemetry',map:value.map,x:value.x,y:value.y,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
+      latestTelemetryBySource.set(sourceKey,{capturedAt,type:telemetry.type});
+      if (latestTelemetryBySource.size > 256) {
+        const oldestKey = latestTelemetryBySource.keys().next().value;
+        latestTelemetryBySource.delete(oldestKey);
+      }
       const line = 'id: telemetry-' + now + '\ndata: ' + JSON.stringify(telemetry) + '\n\n';
       for (const client of clients) {
         try { client.write(line); } catch { clients.delete(client); try { client.end(); } catch {} }
