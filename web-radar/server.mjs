@@ -72,6 +72,14 @@ async function persist(value) {
   await fs.promises.rename(temp, STATE_FILE);
 }
 const allowedMaps = new Set(['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
+const bundledMapFiles = {
+  '零号大坝':'zero-dam.jpg',
+  '长弓溪谷':'longbow-valley.jpg',
+  '巴克什':'bakhsh.jpg',
+  '航天基地':'space-city.jpg',
+  '潮汐监狱':'tide-prison.jpg',
+  'AZ3核电站':'az3-nuclear-plant.jpg'
+};
 const allowedPointTypes = new Set(['loot','key','extract','spawn','landmark']);
 function validWorkspace(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state) ||
@@ -119,6 +127,16 @@ const server = http.createServer(async (req,res)=>{
   try { url = new URL(req.url, 'http://localhost'); }
   catch { return send(res,400,{error:'Invalid URL'}); }
 
+  if (url.pathname === '/api/map-assets' && req.method === 'GET') {
+    const maps = Object.entries(bundledMapFiles).map(([name, filename]) => {
+      const assetPath = path.join(ROOT, 'maps', filename);
+      try {
+        const stat = fs.statSync(assetPath);
+        return {name, path:'/maps/' + filename, available:stat.isFile(), bytes:stat.isFile()?stat.size:0};
+      } catch { return {name, path:'/maps/' + filename, available:false, bytes:0}; }
+    });
+    return send(res,200,{maps,available:maps.filter(item=>item.available).length,total:maps.length});
+  }
   if (url.pathname === '/api/info' && req.method === 'GET') return send(res,200,{...(isLocalRequest(req) ? {pin:PIN} : {}),addresses:lanAddresses()});
   if (url.pathname === '/api/state' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
