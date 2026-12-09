@@ -93,6 +93,9 @@ assert.ok(radarHtml.includes('previewLoopGeneration++;previewFramePending=false'
 assert.ok(radarHtml.includes('assertCaptureSession(generation,track)'), 'capture startup must revalidate its session after asynchronous media operations');
 assert.ok(radarHtml.includes("generation!==captureGeneration||!captureStream||captureStream.getVideoTracks()[0]!==track||track.readyState!=='live'"), 'stale or ended capture sessions must not continue startup');
 assert.ok(radarHtml.includes('if(generation!==captureGeneration)return;previewLoopGeneration++'), 'cancelled startup errors must not overwrite the stopped capture state');
+assert.ok(radarHtml.includes('localEditVersion=0,syncInFlight=false'), 'workspace sync should track pending local edits and in-flight saves');
+assert.ok(radarHtml.includes('if(saveTimer||syncInFlight)'), 'remote workspace snapshots must not overwrite unsaved local edits');
+assert.ok(radarHtml.includes('if(localEditVersion!==version)'), 'edits made during an in-flight save must trigger a follow-up save');
 const mapAssets = {
   '零号大坝': '/maps/zero-dam.jpg',
   '长弓溪谷': '/maps/longbow-valley.jpg',
