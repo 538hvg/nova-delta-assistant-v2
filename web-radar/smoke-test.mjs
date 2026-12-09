@@ -27,6 +27,14 @@ const greenMarker=vision.detectGreenPlayerMarker(markerFixture);
 assert.ok(greenMarker&&greenMarker.detected,'green player badge should be detected');
 assert.ok(Math.abs(greenMarker.x-.5)<.03&&Math.abs(greenMarker.y-.5)<.03,'green player badge coordinates should identify its center');
 assert.ok(Number.isFinite(greenMarker.heading),'nearby green pointer should provide a heading');
+
+const joinedMarkerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const dot=(x,y)=>{const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255};for(let y=108;y<=132;y++)for(let x=108;x<=132;x++)if((x-120)**2+(y-120)**2<=144)dot(x,y);for(let y=100;y<=111;y++)for(let x=128;x<=137;x++)if(x+y<240)dot(x,y);return {width,height,data};})();
+const joinedMarker=vision.detectGreenPlayerMarker(joinedMarkerFixture);
+assert.ok(joinedMarker&&joinedMarker.detected,'joined green player marker should be detected');
+assert.ok(Math.abs(joinedMarker.x-.5)<.035&&Math.abs(joinedMarker.y-.5)<.035,'joined pointer should not pull the badge center away from its disc');
+assert.ok(Number.isFinite(joinedMarker.heading),'joined pointer should provide a heading');
+assert.ok(joinedMarker.heading>=20&&joinedMarker.heading<=100,'upper-right pointer should resolve to an upper-right heading');
+
 assert.equal(vision.detectGreenPlayerMarker({width:240,height:240,data:new Uint8ClampedArray(240*240*4)}),null,'empty frame should not invent a player marker');
 const now = 1_800_000_000_000;
 const fresh = { sourceId: 'pc-a', capturedAt: now - 250, x: 0.4, y: 0.6 };
