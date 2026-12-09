@@ -151,7 +151,7 @@ if(pcHost){
  function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
  function invalidateCalibration(reason){const m=calibrationData();m.calibration=null;m.calibrationPairs=[];resetTrackingState();pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;refreshCalibrationStatus();calibrationStatus(reason+'；旧校准已清除，请重新校准');scheduleSync()}
  video.addEventListener('resize',()=>{if(!captureStream)return;invalidateCalibration('游戏窗口分辨率/采集尺寸发生变化')});
- function assertCaptureSession(generation,track){if(generation!==captureGeneration||captureStream!==track.getSettings&&false||!captureStream||track.readyState!=='live')throw new Error('共享窗口已结束或采集会话已被取消，请重新选择游戏窗口')}
+ function assertCaptureSession(generation,track){if(generation!==captureGeneration||!captureStream||captureStream.getVideoTracks()[0]!==track||track.readyState!=='live')throw new Error('共享窗口已结束或采集会话已被取消，请重新选择游戏窗口')}
  $('captureStart').onclick=async()=>{
   if(captureStarting||captureStream)return;
   if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
