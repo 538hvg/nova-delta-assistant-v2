@@ -255,6 +255,25 @@ try {
   const metadataLoaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(metadataLoaded.state.maps['零号大坝'].points[0].floor, '2F', 'point floor metadata should persist');
   assert.equal(metadataLoaded.state.maps['零号大坝'].points[0].mode, 'confidential', 'point difficulty metadata should persist');
+  const concurrentPayload = suffix => ({
+    sourceId: 'concurrent-save-' + suffix,
+    state: { map: '零号大坝', maps: { '零号大坝': {
+      image: null, route: [], player: null,
+      points: [{ id: 'concurrent-' + suffix, name: '并发保存 ' + suffix, type: 'loot', x: 0.3, y: 0.4 }]
+    } } }
+  });
+  const concurrentSaves = await Promise.all(['a','b'].map(async suffix => {
+    const response = await fetch(base + '/api/state?pin=' + pin, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(concurrentPayload(suffix))
+    });
+    assert.equal(response.status, 200, 'concurrent workspace save should succeed');
+    return (await response.json()).revision;
+  }));
+  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [3,4], 'concurrent saves must receive unique sequential revisions');
+  const concurrentLatest = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(concurrentLatest.revision, 4, 'latest workspace should expose the final concurrent revision');
+
 
   const invalidMetadata = await fetch(base + '/api/state?pin=' + pin, {
     method: 'POST', headers: { 'content-type': 'application/json' },
@@ -328,7 +347,7 @@ try {
   await stop();
   await start();
   const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(restored.revision, 2, 'workspace revision should survive server restart after both accepted writes');
+  assert.equal(restored.revision, 4, 'workspace revision should survive server restart after concurrent saves');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
 
   console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
