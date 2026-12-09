@@ -90,6 +90,9 @@ assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point
 assert.ok(radarHtml.includes('previewLoopGeneration'), 'capture preview loop should have a per-session generation guard');
 assert.ok(radarHtml.includes('loopGeneration!==previewLoopGeneration'), 'stale capture preview callbacks must stop after a new capture session starts');
 assert.ok(radarHtml.includes('previewLoopGeneration++;previewFramePending=false'), 'stopping capture must invalidate queued preview callbacks');
+assert.ok(radarHtml.includes('assertCaptureSession(generation,track)'), 'capture startup must revalidate its session after asynchronous media operations');
+assert.ok(radarHtml.includes("generation!==captureGeneration||!captureStream||track.readyState!=='live'"), 'stale or ended capture sessions must not continue startup');
+assert.ok(radarHtml.includes('if(generation!==captureGeneration)return;previewLoopGeneration++'), 'cancelled startup errors must not overwrite the stopped capture state');
 const mapAssets = {
   '零号大坝': '/maps/zero-dam.jpg',
   '长弓溪谷': '/maps/longbow-valley.jpg',
