@@ -32,18 +32,35 @@
     }
     const minBadge=minDim*(options.minBadgeSize??.035),maxBadge=minDim*(options.maxBadgeSize??.22);
     const badges=components.filter(c=>c.bw>=minBadge&&c.bh>=minBadge&&c.bw<=maxBadge&&c.bh<=maxBadge&&
-      c.bw/c.bh>=.68&&c.bw/c.bh<=1.38&&c.area/(c.bw*c.bh)>=.30&&Math.hypot(c.x-cx,c.y-cy)<=roi*.78);
+      c.bw/c.bh>=.58&&c.bw/c.bh<=1.55&&c.area/(c.bw*c.bh)>=.24&&Math.hypot(c.x-cx,c.y-cy)<=roi*.78);
     if(!badges.length)return null;
     badges.sort((a,b)=>b.area-a.area);
-    const badge=badges[0],nearby=components.filter(c=>c!==badge&&c.area>=Math.max(8,badge.area*.025)&&c.area<=badge.area*.38&&
-      Math.hypot(c.x-badge.x,c.y-badge.y)>=minDim*.025&&Math.hypot(c.x-badge.x,c.y-badge.y)<=minDim*.13&&
-      Math.max(c.bw,c.bh)<=minDim*.10);
-    nearby.sort((a,b)=>Math.hypot(a.x-badge.x,a.y-badge.y)-Math.hypot(b.x-badge.x,b.y-badge.y));
-    const pointer=nearby[0],heading=pointer?(Math.atan2(pointer.x-badge.x,-(pointer.y-badge.y))*180/Math.PI+360)%360:null;
-    const centerOffset=Math.hypot(badge.x-cx,badge.y-cy)/Math.max(1,roi);
+    const badge=badges[0];
+    // A small pointer can touch the numbered disc and become one connected component.
+    // The coordinate medians remain close to the circular core even when a narrow
+    // pointer extends from it; use the radial excess to recover that pointer direction.
+    const median=values=>{values.sort((a,b)=>a-b);return values[Math.floor(values.length/2)]};
+    const coreX=median(badge.pts.map(p=>p[0])),coreY=median(badge.pts.map(p=>p[1]));
+    const radii=badge.pts.map(p=>Math.hypot(p[0]-coreX,p[1]-coreY)).sort((a,b)=>a-b);
+    const coreRadius=Math.max(2,radii[Math.floor(radii.length*.707)]||Math.min(badge.bw,badge.bh)*.38);
+    const excess=badge.pts.filter(p=>{const d=Math.hypot(p[0]-coreX,p[1]-coreY);return d>coreRadius*1.10&&d<coreRadius*1.85});
+    let pointerX=0,pointerY=0,pointerArea=0;
+    if(excess.length>=3){pointerX=excess.reduce((s,p)=>s+p[0]-coreX,0)/excess.length;pointerY=excess.reduce((s,p)=>s+p[1]-coreY,0)/excess.length;pointerArea=excess.length}
+    // Also support a detached pointer glyph, but only when no attached radial extension
+    // was found. Nearby isolated map symbols are deliberately not treated as heading.
+    if(pointerArea<3){
+      const nearby=components.filter(c=>c!==badge&&c.area>=Math.max(8,badge.area*.025)&&c.area<=badge.area*.38&&
+        Math.hypot(c.x-coreX,c.y-coreY)>=minDim*.025&&Math.hypot(c.x-coreX,c.y-coreY)<=minDim*.13&&
+        Math.max(c.bw,c.bh)<=minDim*.10).sort((a,b)=>a.area-b.area);
+      const pointer=nearby[0];
+      if(pointer){pointerX=pointer.x-coreX;pointerY=pointer.y-coreY;pointerArea=pointer.area}
+    }
+    const heading=pointerArea>=3?(Math.atan2(pointerX,-pointerY)*180/Math.PI+360)%360:null;
+    const centerOffset=Math.hypot(coreX-cx,coreY-cy)/Math.max(1,roi);
     const confidence=Math.max(.55,Math.min(.94,.72+(1-centerOffset)*.12+Math.min(.10,badge.area/(minDim*minDim)*8)));
-    return {detected:true,kind:'green-player-marker',x:badge.x/w,y:badge.y/h,heading,headingConfidence:pointer?.area?Math.min(.82,.48+pointer.area/Math.max(1,badge.area)*2):0,confidence,area:badge.area,pointerArea:pointer?.area??0};
+    return {detected:true,kind:'green-player-marker',x:coreX/w,y:coreY/h,heading,headingConfidence:pointerArea>=3?Math.min(.86,.50+pointerArea/Math.max(1,badge.area)*2):0,confidence,area:badge.area,pointerArea};
   }
+
   function detectPlayerArrow(imageData, options={}) {
     if (!imageData || !imageData.data || !Number.isFinite(imageData.width) || !Number.isFinite(imageData.height)) return null;
     const w=imageData.width,h=imageData.height,data=imageData.data;
