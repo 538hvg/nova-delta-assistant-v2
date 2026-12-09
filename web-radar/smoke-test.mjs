@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import os from 'node:os';
 import path from 'node:path';
@@ -85,7 +85,23 @@ assert.equal(exportedCatalog.records[0].id, catalogFixture.records[0].id, 'catal
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], source: '' }] }), /必须填写来源/, 'catalog record without provenance should be rejected');
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], x: 1.5 }] }), /坐标必须/, 'catalog coordinate outside normalized map bounds should be rejected');
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
-assert.ok((await readFile(path.join(root, 'index.html'), 'utf8')).includes('/point-catalog.js'), 'radar page should load point catalog module');
+const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
+assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
+const mapAssets = {
+  '零号大坝': '/maps/zero-dam.jpg',
+  '长弓溪谷': '/maps/longbow-valley.jpg',
+  '巴克什': '/maps/bakhsh.jpg',
+  '航天基地': '/maps/space-city.jpg',
+  '潮汐监狱': '/maps/tide-prison.jpg',
+  'AZ3核电站': '/maps/az3-nuclear-plant.jpg'
+};
+const mapAssetRegistry = radarHtml.match(/const MAP_ASSETS=(\\{[^;]+\\});/);
+assert.ok(mapAssetRegistry, 'radar should define a bundled basemap registry');
+const registeredAssets = vm.runInNewContext('(' + mapAssetRegistry[1] + ')');
+assert.deepEqual(Object.keys(registeredAssets).sort(), Object.keys(mapAssets).sort(), 'all six supported maps should have a bundled basemap entry');
+for (const [mapName, assetPath] of Object.entries(mapAssets)) {
+  assert.equal(registeredAssets[mapName], assetPath, mapName + ' should resolve to its canonical basemap asset');
+}
 const bundledCatalog = pointCatalog.validateCatalog(JSON.parse(await readFile(path.join(root, 'data/point-catalog.json'), 'utf8')));
 assert.equal(bundledCatalog.records.length, 18, 'bundled Zero Dam community catalog should contain 18 sourced points');
 assert.equal(bundledCatalog.records.filter(point => point.type === 'spawn').length, 14, 'bundled Zero Dam catalog should contain 14 spawn points');
@@ -145,6 +161,15 @@ async function stop() {
 try {
   await start();
   const info = await (await fetch(base + '/api/info')).json();
+  const mimeProbePath = path.join(root, 'maps', '.mime-probe.jpg');
+  await writeFile(mimeProbePath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+  try {
+    const mimeProbe = await fetch(base + '/maps/.mime-probe.jpg');
+    assert.equal(mimeProbe.status, 200, 'server should serve bundled map image assets');
+    assert.match(mimeProbe.headers.get('content-type') || '', /^image\\/jpeg/i, 'JPEG basemaps should be served with an image/jpeg content type');
+  } finally {
+    await rm(mimeProbePath, { force: true });
+  }
   assert.equal(info.pin, pin, 'server should expose configured pairing PIN');
 
   if (info.addresses?.length) {
