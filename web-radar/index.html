@@ -151,6 +151,7 @@ if(pcHost){
  function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
  function invalidateCalibration(reason){const m=calibrationData();m.calibration=null;m.calibrationPairs=[];resetTrackingState();pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;refreshCalibrationStatus();calibrationStatus(reason+'；旧校准已清除，请重新校准');scheduleSync()}
  video.addEventListener('resize',()=>{if(!captureStream)return;invalidateCalibration('游戏窗口分辨率/采集尺寸发生变化')});
+ function assertCaptureSession(generation,track){if(generation!==captureGeneration||captureStream!==track.getSettings&&false||!captureStream||track.readyState!=='live')throw new Error('共享窗口已结束或采集会话已被取消，请重新选择游戏窗口')}
  $('captureStart').onclick=async()=>{
   if(captureStarting||captureStream)return;
   if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
@@ -162,7 +163,7 @@ if(pcHost){
    if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
    const track=captureStream.getVideoTracks()[0];
    track.addEventListener('ended',stopCapture,{once:true});
-   video.srcObject=captureStream;await video.play();cropRect=null;cropDrag=null;resetTrackingState();$('cropStatus').textContent='小地图区域：请重新框选当前游戏窗口的小地图';drawCrop();
+   video.srcObject=captureStream;await video.play();assertCaptureSession(generation,track);cropRect=null;cropDrag=null;resetTrackingState();$('cropStatus').textContent='小地图区域：请重新框选当前游戏窗口的小地图';drawCrop();
    await new Promise((resolve,reject)=>{
     let settled=false,timer=null;
     const cleanup=()=>{if(timer!==null)clearTimeout(timer);video.removeEventListener('loadedmetadata',onReady);video.removeEventListener('error',onError);track.removeEventListener('ended',onEnded)};
@@ -177,14 +178,16 @@ if(pcHost){
     if(track.readyState!=='live'){onEnded();return}
     timer=setTimeout(()=>finish(new Error('等待共享画面超时（8 秒）；请重新选择游戏窗口')),8000);
    });
+   assertCaptureSession(generation,track);
    $('captureStage').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
    try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
+   assertCaptureSession(generation,track);
    $('captureStage').style.display='block';$('captureStop').disabled=false;$('cropReset').disabled=false;
    $('captureStatus').textContent='已连接：'+(track.label||'屏幕/窗口')+'。拖动鼠标框选小地图区域。';
    resizeCropCanvas();
    const loopGeneration=++previewLoopGeneration;const previewLoop=()=>{if(!captureStream||loopGeneration!==previewLoopGeneration)return;updateMinimapPreview();if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop)};
    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop);
-  }catch(err){previewLoopGeneration++;previewFramePending=false;if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}finally{captureStarting=false}
+  }catch(err){if(generation!==captureGeneration)return;previewLoopGeneration++;previewFramePending=false;if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}finally{captureStarting=false}
  };
  function stopCapture(){captureGeneration++;previewLoopGeneration++;previewFramePending=false;resetTrackingState();cropRect=null;cropDrag=null;drawCrop();$('cropStatus').textContent='小地图区域：未框选';if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
  $('captureStop').onclick=stopCapture;
