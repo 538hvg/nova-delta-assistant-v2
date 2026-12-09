@@ -98,9 +98,14 @@ const mapAssets = {
 const mapAssetRegistry = radarHtml.match(/const MAP_ASSETS=(\{[^;]+\});/);
 assert.ok(mapAssetRegistry, 'radar should define a bundled basemap registry');
 const registeredAssets = vm.runInNewContext('(' + mapAssetRegistry[1] + ')');
+const mapManifest = JSON.parse(await readFile(path.join(root, 'maps/manifest.json'), 'utf8'));
 assert.deepEqual(Object.keys(registeredAssets).sort(), Object.keys(mapAssets).sort(), 'all six supported maps should have a bundled basemap entry');
+assert.deepEqual(Object.keys(mapManifest.maps).sort(), Object.keys(mapAssets).sort(), 'basemap manifest should describe all six supported maps');
 for (const [mapName, assetPath] of Object.entries(mapAssets)) {
   assert.equal(registeredAssets[mapName], assetPath, mapName + ' should resolve to its canonical basemap asset');
+  assert.equal(mapManifest.maps[mapName].image, assetPath, mapName + ' UI path should match the basemap manifest');
+  assert.ok(Number.isSafeInteger(mapManifest.maps[mapName].width) && mapManifest.maps[mapName].width > 0, mapName + ' should declare a valid image width');
+  assert.ok(Number.isSafeInteger(mapManifest.maps[mapName].height) && mapManifest.maps[mapName].height > 0, mapName + ' should declare a valid image height');
 }
 const bundledCatalog = pointCatalog.validateCatalog(JSON.parse(await readFile(path.join(root, 'data/point-catalog.json'), 'utf8')));
 assert.equal(bundledCatalog.records.length, 18, 'bundled Zero Dam community catalog should contain 18 sourced points');
@@ -167,6 +172,7 @@ try {
   assert.equal(assetStatus.maps.length, 6, 'asset status should return one record per map');
   assert.equal(new Set(assetStatus.maps.map(item => item.name)).size, 6, 'asset status map names should be unique');
   assert.ok(assetStatus.maps.every(item => item.path.startsWith('/maps/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes)), 'asset status should expose safe paths and availability metadata');
+  for (const item of assetStatus.maps) assert.equal(item.path, mapManifest.maps[item.name].image, item.name + ' server status path should match the manifest');
   const info = await (await fetch(base + '/api/info')).json();
   const mimeProbePath = path.join(root, 'maps', '.mime-probe.jpg');
   await writeFile(mimeProbePath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
