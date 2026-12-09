@@ -212,14 +212,19 @@ const server = http.createServer(async (req,res)=>{
         return send(res,400,{error:'Invalid state'});
       }
       if (Buffer.byteLength(JSON.stringify(value),'utf8') > MAX_BODY) return send(res,413,{error:'State too large'});
-      const next = {...value, revision: revision + 1, updatedAt: Date.now()};
-      // Serialize disk writes so a slower earlier write can never replace a newer snapshot.
-      persistQueue = persistQueue.catch(() => {}).then(() => persist(next));
-      await persistQueue;
-      revision = next.revision;
-      latest = next;
-      broadcast(next);
-      return send(res,200,{ok:true,revision});
+      // Allocate revisions inside the serialized queue. Allocating before awaiting
+      // the previous write lets concurrent requests reuse the same revision number.
+      const save = persistQueue.catch(() => {}).then(async () => {
+        const next = {...value, revision: revision + 1, updatedAt: Date.now()};
+        await persist(next);
+        revision = next.revision;
+        latest = next;
+        broadcast(next);
+        return next.revision;
+      });
+      persistQueue = save;
+      const savedRevision = await save;
+      return send(res,200,{ok:true,revision:savedRevision});
     } catch (err) {
       if (err.status === 413) return send(res,413,{error:'State too large'});
       if (err instanceof SyntaxError) return send(res,400,{error:'Malformed JSON'});
