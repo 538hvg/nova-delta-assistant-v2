@@ -76,7 +76,8 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 (()=>{
 const $=id=>document.getElementById(id), canvas=$('radar'),ctx=canvas.getContext('2d');
 const colors={loot:'#ff4e5e',key:'#ffc857',extract:'#52d6a5',spawn:'#65b8ff',landmark:'#b9a2ff',player:'#42d7ee'};
-const MAP_ASSETS={'零号大坝':'/maps/zero-dam.jpg','长弓溪谷':'/maps/longbow-valley.jpg','巴克什':'/maps/bakhsh.jpg','航天基地':'/maps/space-city.jpg','潮汐监狱':'/maps/tide-prison.jpg','AZ3核电站':'/maps/az3-nuclear-plant.jpg'};\nlet state={map:'零号大坝',maps:{},points:[],route:[],player:null},image=null,imageLoadGeneration=0,scale=1,offset={x:0,y:0},placing=false,routeMode=true,selected=null,drag=null,sourceId=crypto.randomUUID?.()||String(Math.random());
+const MAP_ASSETS={'零号大坝':'/maps/zero-dam.jpg','长弓溪谷':'/maps/longbow-valley.jpg','巴克什':'/maps/bakhsh.jpg','航天基地':'/maps/space-city.jpg','潮汐监狱':'/maps/tide-prison.jpg','AZ3核电站':'/maps/az3-nuclear-plant.jpg'};
+let state={map:'零号大坝',maps:{},points:[],route:[],player:null},image=null,imageLoadGeneration=0,scale=1,offset={x:0,y:0},placing=false,routeMode=true,selected=null,drag=null,sourceId=crypto.randomUUID?.()||String(Math.random());
 let catalogReferenceStats=[],bundledPointCatalog=null;
 let pin=new URLSearchParams(location.search).get('room')||'',eventSource=null,remoteApplying=false,saveTimer=null,telemetryExpiryTimer=null;
 function current(){if(!state.maps[state.map])state.maps[state.map]={image:null,points:[],route:[],player:null};return state.maps[state.map]}
