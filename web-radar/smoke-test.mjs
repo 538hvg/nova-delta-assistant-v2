@@ -87,6 +87,9 @@ assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
 const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
+assert.ok(radarHtml.includes('previewLoopGeneration'), 'capture preview loop should have a per-session generation guard');
+assert.ok(radarHtml.includes('loopGeneration!==previewLoopGeneration'), 'stale capture preview callbacks must stop after a new capture session starts');
+assert.ok(radarHtml.includes('previewLoopGeneration++;previewFramePending=false'), 'stopping capture must invalidate queued preview callbacks');
 const mapAssets = {
   '零号大坝': '/maps/zero-dam.jpg',
   '长弓溪谷': '/maps/longbow-valley.jpg',
