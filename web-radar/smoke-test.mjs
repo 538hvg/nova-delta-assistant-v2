@@ -278,9 +278,13 @@ try {
     if (part.done) break;
     eventText += new TextDecoder().decode(part.value);
   }
-  const telemetryResponse = await fetch(base + '/api/telemetry?pin=' + pin, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63, confidence: 0.91, heading: 180, capturedAt: Date.now() })
+  const telemetryBaseTime = Date.now();
+  const postTelemetry = payload => fetch(base + '/api/telemetry?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  const telemetryResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63,
+    confidence: 0.91, heading: 180, capturedAt: telemetryBaseTime
   });
   assert.equal(telemetryResponse.status, 200, 'valid PC game telemetry should be accepted');
   for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry"'); i++) {
@@ -288,11 +292,27 @@ try {
     if (part.done) break;
     eventText += new TextDecoder().decode(part.value);
   }
-  const lostResponse = await fetch(base + '/api/telemetry?pin=' + pin, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 'telemetry_lost', sourceId: 'pc-game-capture', map: '零号大坝', capturedAt: Date.now() })
+  const lostResponse = await postTelemetry({
+    type: 'telemetry_lost', sourceId: 'pc-game-capture', map: '零号大坝',
+    capturedAt: telemetryBaseTime + 10
   });
   assert.equal(lostResponse.status, 200, 'lost tracking event should be accepted');
+  const delayedFrameResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.1, y: 0.1,
+    confidence: 0.99, capturedAt: telemetryBaseTime + 5
+  });
+  assert.equal(delayedFrameResponse.status, 200, 'delayed telemetry should be safely acknowledged');
+  assert.equal((await delayedFrameResponse.json()).ignored, true, 'older frame arriving after a loss event must be ignored');
+  const recoveredResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.45, y: 0.64,
+    confidence: 0.93, capturedAt: telemetryBaseTime + 20
+  });
+  assert.equal(recoveredResponse.status, 200, 'newer recovery telemetry should be accepted after a loss event');
+  const delayedLossResponse = await postTelemetry({
+    type: 'telemetry_lost', sourceId: 'pc-game-capture', map: '零号大坝',
+    capturedAt: telemetryBaseTime + 15
+  });
+  assert.equal((await delayedLossResponse.json()).ignored, true, 'older loss event must not clear a recovered position');
   for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry_lost"'); i++) {
     const part = await reader.read();
     if (part.done) break;
