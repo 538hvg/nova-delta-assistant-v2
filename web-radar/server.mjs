@@ -165,6 +165,8 @@ const server = http.createServer(async (req,res)=>{
         return send(res,400,{error:'Invalid telemetry'});
       }
       const capturedAt = Number.isFinite(value.capturedAt) ? value.capturedAt : now;
+      // Reject impossible future clocks before they can poison per-source ordering.
+      if (capturedAt > now + 1000) return send(res,400,{error:'Telemetry timestamp is in the future'});
       const sourceKey = value.map + '\\0' + value.sourceId;
       const previous = latestTelemetryBySource.get(sourceKey);
       // Async request bodies can finish out of order. Never let an older frame or
