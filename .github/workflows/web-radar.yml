@@ -46,6 +46,8 @@ jobs:
           grep -q 'getDisplayMedia' web-radar/index.html
           grep -q 'captureCrop' web-radar/index.html
           grep -q 'PC CAPTURE' web-radar/index.html
+      - name: Audit six basemap assets and declared dimensions
+        run: node web-radar/map-asset-audit.mjs
       - name: Run local minimap vision tests
         run: node --test web-radar/vision.test.mjs
       - name: Run radar sync and persistence smoke tests
