@@ -160,6 +160,13 @@ async function stop() {
 
 try {
   await start();
+  const assetStatusResponse = await fetch(base + '/api/map-assets');
+  assert.equal(assetStatusResponse.status, 200, 'map asset status endpoint should be available');
+  const assetStatus = await assetStatusResponse.json();
+  assert.equal(assetStatus.total, 6, 'asset status should enumerate all six supported maps');
+  assert.equal(assetStatus.maps.length, 6, 'asset status should return one record per map');
+  assert.equal(new Set(assetStatus.maps.map(item => item.name)).size, 6, 'asset status map names should be unique');
+  assert.ok(assetStatus.maps.every(item => item.path.startsWith('/maps/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes)), 'asset status should expose safe paths and availability metadata');
   const info = await (await fetch(base + '/api/info')).json();
   const mimeProbePath = path.join(root, 'maps', '.mime-probe.jpg');
   await writeFile(mimeProbePath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
