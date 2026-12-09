@@ -1,6 +1,49 @@
 // Local-only minimap player-arrow probe. It analyzes only the cropped canvas ImageData.
 (function(root){
   'use strict';
+  // Detect Delta Force's green numbered player marker. Unlike the older white-arrow
+  // probe, this recognizes the filled green player badge and a nearby detached pointer.
+  // Coordinates are the badge center; heading is only emitted when a plausible pointer
+  // component is found nearby, so the detector never invents a compass direction.
+  function detectGreenPlayerMarker(imageData, options={}) {
+    if(!imageData||!imageData.data||!Number.isFinite(imageData.width)||!Number.isFinite(imageData.height))return null;
+    const w=imageData.width,h=imageData.height,data=imageData.data,minDim=Math.min(w,h);
+    if(w<24||h<24||data.length<w*h*4)return null;
+    const cx=(w-1)/2,cy=(h-1)/2,roi=minDim*(options.roiRadius??.20);
+    const minX=Math.max(0,Math.floor(cx-roi)),maxX=Math.min(w-1,Math.ceil(cx+roi));
+    const minY=Math.max(0,Math.floor(cy-roi)),maxY=Math.min(h-1,Math.ceil(cy+roi));
+    const mask=new Uint8Array(w*h);
+    for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+      if(Math.hypot(x-cx,y-cy)>roi)continue;
+      const i=(y*w+x)*4,r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+      if(a>150&&g>=(options.minGreen??115)&&g-r>=(options.greenRedGap??32)&&g-b>=(options.greenBlueGap??8)&&g>r*1.16&&g>b*1.03)mask[y*w+x]=1;
+    }
+    const seen=new Uint8Array(w*h),components=[];
+    for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++){
+      const start=y*w+x;if(!mask[start]||seen[start])continue;
+      const stack=[start],pts=[];seen[start]=1;
+      while(stack.length){const id=stack.pop(),px=id%w,py=Math.floor(id/w);pts.push([px,py]);
+        for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){if(!ox&&!oy)continue;const nx=px+ox,ny=py+oy;if(nx<minX||nx>maxX||ny<minY||ny>maxY)continue;const ni=ny*w+nx;if(mask[ni]&&!seen[ni]){seen[ni]=1;stack.push(ni)}}}
+      if(pts.length>=8&&pts.length<=Math.max(4000,w*h*.08)){
+        let left=w,top=h,right=0,bottom=0,sx=0,sy=0;
+        for(const p of pts){left=Math.min(left,p[0]);right=Math.max(right,p[0]);top=Math.min(top,p[1]);bottom=Math.max(bottom,p[1]);sx+=p[0];sy+=p[1]}
+        components.push({pts,area:pts.length,left,top,right,bottom,bw:right-left+1,bh:bottom-top+1,x:sx/pts.length,y:sy/pts.length});
+      }
+    }
+    const minBadge=minDim*(options.minBadgeSize??.035),maxBadge=minDim*(options.maxBadgeSize??.22);
+    const badges=components.filter(c=>c.bw>=minBadge&&c.bh>=minBadge&&c.bw<=maxBadge&&c.bh<=maxBadge&&
+      c.bw/c.bh>=.68&&c.bw/c.bh<=1.38&&c.area/(c.bw*c.bh)>=.30&&Math.hypot(c.x-cx,c.y-cy)<=roi*.78);
+    if(!badges.length)return null;
+    badges.sort((a,b)=>b.area-a.area);
+    const badge=badges[0],nearby=components.filter(c=>c!==badge&&c.area>=Math.max(8,badge.area*.025)&&c.area<=badge.area*.38&&
+      Math.hypot(c.x-badge.x,c.y-badge.y)>=minDim*.025&&Math.hypot(c.x-badge.x,c.y-badge.y)<=minDim*.13&&
+      Math.max(c.bw,c.bh)<=minDim*.10);
+    nearby.sort((a,b)=>Math.hypot(a.x-badge.x,a.y-badge.y)-Math.hypot(b.x-badge.x,b.y-badge.y));
+    const pointer=nearby[0],heading=pointer?(Math.atan2(pointer.x-badge.x,-(pointer.y-badge.y))*180/Math.PI+360)%360:null;
+    const centerOffset=Math.hypot(badge.x-cx,badge.y-cy)/Math.max(1,roi);
+    const confidence=Math.max(.55,Math.min(.94,.72+(1-centerOffset)*.12+Math.min(.10,badge.area/(minDim*minDim)*8)));
+    return {detected:true,kind:'green-player-marker',x:badge.x/w,y:badge.y/h,heading,headingConfidence:pointer?.area?Math.min(.82,.48+pointer.area/Math.max(1,badge.area)*2):0,confidence,area:badge.area,pointerArea:pointer?.area??0};
+  }
   function detectPlayerArrow(imageData, options={}) {
     if (!imageData || !imageData.data || !Number.isFinite(imageData.width) || !Number.isFinite(imageData.height)) return null;
     const w=imageData.width,h=imageData.height,data=imageData.data;
@@ -410,5 +453,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectPlayerArrow,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
