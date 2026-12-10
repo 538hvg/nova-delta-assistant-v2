@@ -28,7 +28,21 @@
       "confidential",
       "classified"
     ],
-    "rule": "Community-derived records must remain community; verified is reserved for direct in-game confirmation."
+    "rule": "Community-derived records must remain community; verified is reserved for direct in-game confirmation.",
+    "category": [
+      "valuable",
+      "card",
+      "outdoor",
+      "other"
+    ],
+    "spawnBehavior": [
+      "fixed",
+      "random",
+      "chance",
+      "unknown"
+    ],
+    "categoryRule": "Use valuable for high-value red-item spawn locations, card for keycard rooms/doors/access points, outdoor for exposed or open-air loot locations, and other for supporting markers. Category is a focus filter, not a claim that an item spawns every raid.",
+    "spawnBehaviorRule": "fixed means a stable spawn location; random means a variable location within a known area; chance means a probabilistic spawn; unknown means the mechanism has not been established. Never infer spawn behavior from the marker category."
   },
   "maps": [
     {
