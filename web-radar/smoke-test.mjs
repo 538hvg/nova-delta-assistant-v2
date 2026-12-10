@@ -89,6 +89,8 @@ const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
 assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
 assert.ok(radarHtml.includes('NovaCalibrationStore.getCalibrationSlot(m,m.layerId||\'\')'), 'calibration should be scoped to current floor');
+assert.ok(radarHtml.includes("$('mapSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus()})"), 'map switch should refresh the visible calibration status');
+assert.ok(radarHtml.includes('syncCurrent();refreshLayerOptions();refreshCalibrationStatus();loadImage();list();remoteApplying=false;'), 'remote workspace load should refresh the active calibration status');
 assert.ok(radarHtml.includes('previewLoopGeneration'), 'capture preview loop should have a per-session generation guard');
 assert.ok(radarHtml.includes('loopGeneration!==previewLoopGeneration'), 'stale capture preview callbacks must stop after a new capture session starts');
 assert.ok(radarHtml.includes('previewLoopGeneration++;previewFramePending=false'), 'stopping capture must invalidate queued preview callbacks');
