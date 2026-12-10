@@ -306,6 +306,8 @@ try {
   ],route:[],transitions:[{id:'stairs-test',from:'transition-a',to:'transition-b',cost:5,verified:true}],player:null}}};
   const validTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'transition-test',state:validTransitionState})});
   assert.equal(validTransitionSave.status,200,'server should persist a verified transition between registered floors');
+  const transitionLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
+  assert.deepEqual(transitionLoaded.state.maps['长弓溪谷'].transitions,validTransitionState.maps['长弓溪谷'].transitions,'verified floor transitions should survive workspace GET round-trip');
   const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
   sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
   const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
