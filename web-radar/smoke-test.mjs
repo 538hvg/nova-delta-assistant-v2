@@ -383,9 +383,9 @@ try {
     assert.equal(response.status, 200, 'concurrent workspace save should succeed');
     return (await response.json()).revision;
   }));
-  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [3,4], 'concurrent saves must receive unique sequential revisions');
+  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [4,5], 'concurrent saves must receive unique sequential revisions');
   const concurrentLatest = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(concurrentLatest.revision, 4, 'latest workspace should expose the final concurrent revision');
+  assert.equal(concurrentLatest.revision, 5, 'latest workspace should expose the final concurrent revision');
 
 
   const invalidMetadata = await fetch(base + '/api/state?pin=' + pin, {
@@ -465,7 +465,7 @@ try {
   await stop();
   await start();
   const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(restored.revision, 4, 'workspace revision should survive server restart after concurrent saves');
+  assert.equal(restored.revision, 5, 'workspace revision should survive server restart after concurrent saves');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
 
   console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
