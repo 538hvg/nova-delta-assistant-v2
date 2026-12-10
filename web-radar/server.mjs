@@ -78,6 +78,8 @@ const bundledMapFiles = Object.fromEntries(Object.entries(mapManifest.maps || {}
   .filter(([name, entry]) => allowedMaps.has(name) && typeof entry?.image === 'string' &&
     entry.image.startsWith('/maps/') && path.basename(entry.image) === entry.image.slice('/maps/'.length))
   .map(([name, entry]) => [name, path.basename(entry.image)]));
+const layerManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'maps', 'layers.manifest.json'), 'utf8'));
+const layerById = new Map((layerManifest.layers || []).map(layer => [layer.id, layer]));
 const allowedPointTypes = new Set(['loot','key','extract','spawn','landmark']);
 function validWorkspace(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state) ||
@@ -97,6 +99,8 @@ function validWorkspace(state) {
         Number.isFinite(point.y) && point.y >= 0 && point.y <= 1 &&
         (point.mode == null || ['all','normal','confidential','classified'].includes(point.mode)) &&
         (point.floor == null || (typeof point.floor === 'string' && point.floor.length <= 80)) &&
+        (point.layerId == null || (typeof point.layerId === 'string' && point.layerId.length > 0 && point.layerId.length <= 128 &&
+          layerById.get(point.layerId)?.map === name)) &&
         (point.subtype == null || (typeof point.subtype === 'string' && point.subtype.length <= 120)) &&
         (point.condition == null || (typeof point.condition === 'string' && point.condition.length <= 240)) &&
         (point.source == null || (typeof point.source === 'string' && point.source.length <= 500)) &&
