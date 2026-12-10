@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "normalized-image-uv",
+  "policy": {
+    "calibration": "PENDING",
+    "pointCoordinatesMustBeLayerScoped": true,
+    "neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition": true,
+    "verification": "Image registration does not verify POI coordinates or walkable paths."
+  },
+  "layers": [
+    {
+      "id": "az3-building-1-1f",
+      "map": "AZ3核电站",
+      "building": "1栋",
+      "floor": "1F",
+      "originalName": "AZ3核电站_1栋1F_AI4x(1).webp",
+      "image": "/maps/layers/az3-building-1-1f.webp",
+      "width": 1317,
+      "height": 1536,
+      "sha256": "2586cb8dc4f3c36c5493a083d62c9c77dec6a70047b312268cff039399cdff42",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "az3-building-1-2f",
+      "map": "AZ3核电站",
+      "building": "1栋",
+      "floor": "2F",
+      "originalName": "AZ3核电站_1栋2F_AI4x(1).webp",
+      "image": "/maps/layers/az3-building-1-2f.webp",
+      "width": 1536,
+      "height": 625,
+      "sha256": "41aab4a45afacd36912e415f56de0cabcedcc139f6f5ec5316e32ffb7c07f183",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "az3-building-1-3f",
+      "map": "AZ3核电站",
+      "building": "1栋",
+      "floor": "3F",
+      "originalName": "AZ3核电站_1栋3F_AI4x(1).webp",
+      "image": "/maps/layers/az3-building-1-3f.webp",
+      "width": 937,
+      "height": 1536,
+      "sha256": "004b0c9ecce00e83e9015399fcb3847665419607bd841012861acb7ef8501",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-valley-1f",
+      "map": "长弓溪谷",
+      "building": "全图分层",
+      "floor": "1F",
+      "originalName": "长弓溪谷_1F_AI4x(1).webp",
+      "image": "/maps/layers/longbow-valley-1f.webp",
+      "width": 1372,
+      "height": 1536,
+      "sha256": "41d0804d004fed65974671027f0d2309b1c1d30735a92691c2d07fd7c10207a5",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-valley-2f",
+      "map": "长弓溪谷",
+      "building": "全图分层",
+      "floor": "2F",
+      "originalName": "长弓溪谷_2F_AI4x(1).webp",
+      "image": "/maps/layers/longbow-valley-2f.webp",
+      "width": 1370,
+      "height": 1536,
+      "sha256": "a5453d2b1561ecc9fe1a2266d053375e15aed621dde41d6c25b11a856b05ff74",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-radar-b1",
+      "map": "长弓溪谷",
+      "building": "雷达站",
+      "floor": "B1",
+      "originalName": "长弓溪谷雷达站_B1_AI4x(1).webp",
+      "image": "/maps/layers/longbow-radar-b1.webp",
+      "width": 1536,
+      "height": 1494,
+      "sha256": "45c076d38cc1f2847e41258bc83b0d38895fa8bfcc6c4b51231dda103fc93ee4",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-radar-1f",
+      "map": "长弓溪谷",
+      "building": "雷达站",
+      "floor": "1F",
+      "originalName": "长弓溪谷雷达站_1F_AI4x(1).webp",
+      "image": "/maps/layers/longbow-radar-1f.webp",
+      "width": 1536,
+      "height": 911,
+      "sha256": "f0bed205d38f5fadbeeee8d475aba37e4c27c0298f15d11a5b86c95b23672351",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-radar-2f",
+      "map": "长弓溪谷",
+      "building": "雷达站",
+      "floor": "2F",
+      "originalName": "长弓溪谷雷达站_2F_AI4x(1).webp",
+      "image": "/maps/layers/longbow-radar-2f.webp",
+      "width": 1182,
+      "height": 1536,
+      "sha256": "2a52011f33f8331f8d38e4ac77a4c1fe27404ea0eb51c58e426535cccfb9143b",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-radar-3f",
+      "map": "长弓溪谷",
+      "building": "雷达站",
+      "floor": "3F",
+      "originalName": "长弓溪谷雷达站_3F_AI4x(1).webp",
+      "image": "/maps/layers/longbow-radar-3f.webp",
+      "width": 1268,
+      "height": 1536,
+      "sha256": "69725d21126533c1797a10c4dce02877dbc0ab5b3176b031012861acb7ef8501",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    },
+    {
+      "id": "longbow-radar-4f",
+      "map": "长弓溪谷",
+      "building": "雷达站",
+      "floor": "4F",
+      "originalName": "长弓溪谷雷达站_4F_AI4x(1).webp",
+      "image": "/maps/layers/longbow-radar-4f.webp",
+      "width": 1028,
+      "height": 1536,
+      "sha256": "fd777c30abe195c34334c4849cd3bf11d303ea7fad8460afc9bf636b4f80d9ff",
+      "calibration": "PENDING",
+      "assetStatus": "registered-not-bundled"
+    }
+  ]
+}
