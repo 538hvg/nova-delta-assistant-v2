@@ -142,7 +142,27 @@ assert.equal(planned.length, routePoints.length, 'route should include every tar
 assert.equal(new Set(planned.map(point => point.id)).size, routePoints.length, 'route should not duplicate targets');
 const routeDistance = planner.routeLength(routeOrigin, planned);
 assert.ok(Number.isFinite(routeDistance) && routeDistance > 0, 'route distance should be finite and positive');
+
 assert.equal(planner.buildRoute([], routeOrigin).length, 0, 'empty target list should produce an empty route');
+const layerNodes = [
+  { id: 'dam-ground', layerId: 'zero-dam-ground', x: .2, y: .3 },
+  { id: 'building-1f', layerId: 'building-1f', x: .5, y: .5 },
+  { id: 'building-2f', layerId: 'building-2f', x: .5, y: .5 },
+  { id: 'roof', layerId: 'building-roof', x: .8, y: .2 }
+];
+const layerTransitions = [
+  { id: 'door-a', from: 'dam-ground', to: 'building-1f', cost: 12, verified: true },
+  { id: 'stairs-a', from: 'building-1f', to: 'building-2f', cost: 8, verified: true },
+  { id: 'stairs-b', from: 'building-2f', to: 'roof', cost: 9, verified: true },
+  { id: 'unverified-shortcut', from: 'dam-ground', to: 'roof', cost: 1, verified: false }
+];
+const layerPath = planner.buildLayerPath(layerNodes, layerTransitions, 'dam-ground', 'roof');
+assert.ok(layerPath, 'verified cross-floor transitions should produce a path');
+assert.deepEqual(Array.from(layerPath.nodes, node => node.id), ['dam-ground', 'building-1f', 'building-2f', 'roof'], 'cross-floor path should follow explicit verified transitions');
+assert.equal(layerPath.totalCost, 29, 'cross-floor path should sum transition costs');
+assert.equal(planner.buildLayerPath(layerNodes, [], 'dam-ground', 'roof'), null, 'planner must not invent a connection between floors');
+assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'roof', cost: 1, verified: true }], 'dam-ground', 'roof'),  null, 'unknown or malformed route data should not fabricate a path');
+
 const noOriginRoute = Array.from(planner.buildRoute(routePoints, null));
 assert.equal(noOriginRoute.length, routePoints.length, 'route without an origin should still include every target');
 async function start() {
