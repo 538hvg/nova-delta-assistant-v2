@@ -216,6 +216,9 @@ assert.ok(layerPath, 'verified cross-floor transitions should produce a path');
 assert.deepEqual(Array.from(layerPath.nodes, node => node.id), ['dam-ground', 'building-1f', 'building-2f', 'roof'], 'cross-floor path should follow explicit verified transitions');
 assert.equal(layerPath.totalCost, 29, 'cross-floor path should sum transition costs');
 assert.equal(planner.buildLayerPath(layerNodes, [], 'dam-ground', 'roof'), null, 'planner must not invent a connection between floors');
+assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'building-1f',cost:2,verified:true}],'dam-ground','building-1f'),null,'planner must reject a same-layer transition');
+assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'building-1f',cost:'2',verified:true}],'dam-ground','building-1f'),null,'planner must reject string costs rather than coerce them');
+
 assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'missing-floor', cost: 1, verified: true }], 'dam-ground', 'missing-floor'), null, 'unknown nodes must not fabricate a path');
 
 const noOriginRoute = Array.from(planner.buildRoute(routePoints, null));
