@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA Delta Force point research leads",
+  "purpose": "Text-only research leads. These are not map markers and must not be imported as coordinates until each location is aligned to an authorized map image and checked in-game.",
+  "map": "AZ3核电站",
+  "mode": "烽火地带",
+  "status": "research-only",
+  "coordinatePolicy": "No x/y coordinates are assigned here. Never derive coordinates from prose or infer floor positions from building names.",
+  "sources": [
+    {
+      "id": "18183-2026-06-26",
+      "title": "三角洲行动S10赛季核电站地图露天刷卡点位分享",
+      "url": "https://m.18183.com/gonglue/202606/4lcsbrbs.html",
+      "publishedAt": "2026-06-26",
+      "notes": "转载小黑盒用户攻略；描述六处房卡位置。页面标题称露天刷卡点，但正文多处位于建筑内部。"
+    },
+    {
+      "id": "ali213-2026-06-22",
+      "title": "三角洲行动AZ3核电站房卡点位一览",
+      "url": "https://m.ali213.net/news/gl2606/1784239.html",
+      "publishedAt": "2026-06-22",
+      "notes": "社区攻略转载；描述六处Key72房卡位置及部分房间收益。属于攻略线索，不是官方坐标。"
+    }
+  ],
+  "leads": [
+    {
+      "id": "az3-card-fuel-processing",
+      "category": "card",
+      "type": "key",
+      "name": "乏燃料处理厂房卡点",
+      "area": "西区·乏燃料处理厂",
+      "floor": "主楼入口附近；具体楼层待核实",
+      "positionDescription": "红色主楼/红色小型独栋建筑进门后右手，靠墙茶几。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "az3-card-old-academy",
+      "category": "card",
+      "type": "key",
+      "name": "老科学院房卡点",
+      "area": "西区·老科学院",
+      "floor": "2F",
+      "positionDescription": "进入建筑后上二楼，房间内圆桌/中央办公桌。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "az3-card-turbine-2f",
+      "category": "card",
+      "type": "key",
+      "name": "汽轮机室二楼房卡点",
+      "area": "中区·核心区汽轮机室",
+      "floor": "2F",
+      "positionDescription": "二楼控制室桌面；另一攻略描述蓝色楼层内发电机区域，进门左转后第二张桌子。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "az3-card-turbine-3f",
+      "category": "card",
+      "type": "key",
+      "name": "汽轮机室三楼房卡点",
+      "area": "中区·核心区汽轮机室",
+      "floor": "3F",
+      "positionDescription": "三楼会议室/会议长桌。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "lootLead": "攻略称该房间可能产出高价值反应堆冷却核心；不是已核实的大红固定刷新坐标。"
+    },
+    {
+      "id": "az3-card-pressurized-water-reactor",
+      "category": "card",
+      "type": "key",
+      "name": "压水堆房卡点",
+      "area": "东区·压水堆",
+      "floor": "CONFLICT",
+      "positionDescription": "一份攻略称1F进门吧台；另一份称右侧侧门进入后上2F前台桌面。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22"
+      ],
+      "conflicts": [
+        "楼层与桌面位置不一致，必须实机核对后才能落点。"
+      ],
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "az3-card-stellarator",
+      "category": "card",
+      "type": "key",
+      "name": "仿星器研究所房卡点",
+      "area": "东区·仿星器研究所/实验室",
+      "floor": "2F",
+      "positionDescription": "二楼工具柜前小茶几；另一攻略描述二楼角落书桌。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22"
+      ],
+      "conflicts": [
+        "桌面参照物描述有差异，需实机核对。"
+      ],
+      "coordinateStatus": "not-mapped"
+    }
+  ],
+  "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。"
+}
