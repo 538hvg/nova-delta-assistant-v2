@@ -761,13 +761,16 @@
   "researchSummary": {
     "az3": {
       "cardLeads": 6,
-      "looseKeyLocationLeads": 23,
+      "looseKeyLocationLeads": 22,
       "valuableRedLeads": 14,
       "coordinateMapped": 0,
       "warning": "23处露天密钥位置与大红刷新点是不同类别；大红攻略目前仅有3条取得明确文字描述，剩余位置须继续提取来源图文。",
       "redGuideClaimedTotal": 15,
       "redGuideTextExplicitCount": 14,
-      "redGuideCountNote": "攻略标题称15处，但正文可明确拆解的独立位置为14处；尚有1处未从文字正文定位，需看原图/视频补齐。"
+      "redGuideCountNote": "攻略标题称15处，但正文可明确拆解的独立位置为14处；尚有1处未从文字正文定位，需看原图/视频补齐。",
+      "keyGuideClaimedTotal": 23,
+      "keyGuideTextExplicitCount": 22,
+      "keyGuideCountNote": "来源称23处，但正文编号/描述中第5号位置缺失；当前只录入可明确提取的22处，缺失点不猜测。"
     }
   }
 }
