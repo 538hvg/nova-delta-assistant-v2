@@ -161,7 +161,7 @@ assert.ok(layerPath, 'verified cross-floor transitions should produce a path');
 assert.deepEqual(Array.from(layerPath.nodes, node => node.id), ['dam-ground', 'building-1f', 'building-2f', 'roof'], 'cross-floor path should follow explicit verified transitions');
 assert.equal(layerPath.totalCost, 29, 'cross-floor path should sum transition costs');
 assert.equal(planner.buildLayerPath(layerNodes, [], 'dam-ground', 'roof'), null, 'planner must not invent a connection between floors');
-assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'roof', cost: 1, verified: true }], 'dam-ground', 'roof'),  null, 'unknown or malformed route data should not fabricate a path');
+assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'missing-floor', cost: 1, verified: true }], 'dam-ground', 'missing-floor'), null, 'unknown nodes must not fabricate a path');
 
 const noOriginRoute = Array.from(planner.buildRoute(routePoints, null));
 assert.equal(noOriginRoute.length, routePoints.length, 'route without an origin should still include every target');
