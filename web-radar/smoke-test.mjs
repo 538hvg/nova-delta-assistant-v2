@@ -77,6 +77,12 @@ const catalogFixture = {
 const mergedCatalog = pointCatalog.mergeCatalog({ map: '零号大坝', maps: {} }, catalogFixture);
 assert.equal(mergedCatalog.added, 1, 'valid catalog record should import');
 assert.equal(mergedCatalog.workspace.maps['零号大坝'].points[0].verification, 'community', 'catalog provenance should be preserved');
+const floorCatalog={schemaVersion:1,records:[{...catalogFixture.records[0],id:'floor-scoped-point-001',floor:'1F',layerId:'longbow-radar-1f',source:'https://example.invalid/floor-reference'}]};
+const floorMerged=pointCatalog.mergeCatalog({map:'零号大坝',maps:{}},floorCatalog);
+assert.equal(floorMerged.workspace.maps['零号大坝'].points[0].layerId,'longbow-radar-1f','floor-scoped catalog point must retain its manifest layer ID');
+assert.equal(pointCatalog.exportCatalog(floorMerged.workspace).records[0].layerId,'longbow-radar-1f','catalog export must preserve floor layer identity');
+assert.throws(()=>pointCatalog.validateCatalog({schemaVersion:1,records:[{...floorCatalog.records[0],layerId:'x'.repeat(129)}]}),/layerId 字段无效/,'oversized layer IDs must be rejected');
+
 const duplicateCatalog = pointCatalog.mergeCatalog(mergedCatalog.workspace, catalogFixture);
 assert.equal(duplicateCatalog.added, 0, 'duplicate catalog record should not be imported twice');
 assert.equal(duplicateCatalog.duplicates, 1, 'duplicate catalog record should be reported');
