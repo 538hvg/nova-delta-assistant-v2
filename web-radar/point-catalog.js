@@ -6,7 +6,7 @@ const MODES=['all','normal','confidential','classified'];
 const VERIFICATIONS=['unverified','community','verified'];
 const CATEGORIES=['valuable','card','outdoor','other'];
 const SPAWN_BEHAVIORS=['fixed','random','chance','unknown'];
-function validateCatalog(value){
+function validateCatalog(value,layers){
  if(!value||typeof value!=='object'||value.schemaVersion!==1||!Array.isArray(value.records))throw new Error('点位库格式无效：需要 schemaVersion=1 和 records 数组');
  if(value.records.length>12000)throw new Error('单次导入最多允许 12000 个点位');
  const ids=new Set(),counts=new Map();
@@ -16,6 +16,7 @@ function validateCatalog(value){
   if(!TYPES.includes(p.type))throw new Error(label+'：点位类型无效');
   if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error(label+'：坐标必须是 0 到 1 的归一化地图坐标');
   if(p.mode!=null&&!MODES.includes(p.mode))throw new Error(label+'：行动难度无效');
+  if(p.layerId&&Array.isArray(layers)){const layer=layers.find(item=>item&&item.id===p.layerId);if(!layer||layer.map!==p.map)throw new Error(label+'：楼层 ID 不存在或不属于所选地图');}
   for(const [key,max] of [['floor',80],['layerId',128],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
   if(typeof p.source!=='string'||!p.source.trim())throw new Error(label+'：必须填写来源，不能导入无来源坐标');
   if(p.verification!=null&&!VERIFICATIONS.includes(p.verification))throw new Error(label+'：核验状态无效');
@@ -29,8 +30,8 @@ function validateCatalog(value){
  }
  return value;
 }
-function mergeCatalog(workspace,catalog){
- validateCatalog(catalog);
+function mergeCatalog(workspace,catalog,layers){
+ validateCatalog(catalog,layers);
  const next=JSON.parse(JSON.stringify(workspace||{map:MAPS[0],maps:{}}));
  if(!next.maps||typeof next.maps!=='object')next.maps={};
  const incoming=new Map(),existingIdsByMap=new Map();for(const [mapName,map] of Object.entries(next.maps))existingIdsByMap.set(mapName,new Set((map.points||[]).map(point=>point.id)));for(const record of catalog.records)if(!existingIdsByMap.get(record.map)?.has(record.id))incoming.set(record.map,(incoming.get(record.map)||0)+1);
