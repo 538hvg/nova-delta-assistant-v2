@@ -40,5 +40,53 @@
     }
     return ordered;
   }
-  root.NovaRoutePlanner={buildRoute,routeLength,distance};
+
+  // Cross-floor travel is permitted only through explicit, verified transitions.
+  // Coordinates are local to each layer and are never compared across layers.
+  function buildLayerPath(nodes,transitions,startId,endId){
+    if(!Array.isArray(nodes)||!Array.isArray(transitions))return null;
+    const byId=new Map();
+    for(const node of nodes){
+      if(!node||typeof node.id!=='string'||!node.id||typeof node.layerId!=='string'||!node.layerId||byId.has(node.id))return null;
+      byId.set(node.id,node);
+    }
+    if(!byId.has(startId)||!byId.has(endId))return null;
+    const edges=new Map([...byId.keys()].map(id=>[id,[]]));
+    for(const edge of transitions){
+      if(!edge||edge.verified!==true||!byId.has(edge.from)||!byId.has(edge.to))continue;
+      const cost=Number(edge.cost);
+      if(!Number.isFinite(cost)||cost<0)continue;
+      edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id||null});
+      edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id||null});
+    }
+    const costs=new Map([[startId,0]]),previous=new Map(),visited=new Set();
+    while(true){
+      let current=null,best=Infinity;
+      for(const [id,cost] of costs)if(!visited.has(id)&&cost<best){current=id;best=cost}
+      if(current===null)return null;
+      if(current===endId)break;
+      visited.add(current);
+      for(const edge of edges.get(current)){
+        if(visited.has(edge.id))continue;
+        const next=best+edge.cost;
+        if(next<(costs.get(edge.id)??Infinity)){
+          costs.set(edge.id,next);
+          previous.set(edge.id,{from:current,transitionId:edge.transitionId});
+        }
+      }
+    }
+    const path=[];
+    let cursor=endId;
+    while(cursor!==startId){
+      const node=byId.get(cursor),step=previous.get(cursor);
+      if(!node||!step)return null;
+      path.push({...node,viaTransition:step.transitionId});
+      cursor=step.from;
+    }
+    path.push({...byId.get(startId),viaTransition:null});
+    path.reverse();
+    return {nodes:path,totalCost:costs.get(endId)};
+  }
+
+  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath};
 })(typeof globalThis!=='undefined'?globalThis:this);
