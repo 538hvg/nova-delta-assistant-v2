@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import os from 'node:os';
 import path from 'node:path';
@@ -128,6 +128,33 @@ for (const [mapName, assetPath] of Object.entries(mapAssets)) {
   assert.ok(Number.isSafeInteger(mapManifest.maps[mapName].width) && mapManifest.maps[mapName].width > 0, mapName + ' should declare a valid image width');
   assert.ok(Number.isSafeInteger(mapManifest.maps[mapName].height) && mapManifest.maps[mapName].height > 0, mapName + ' should declare a valid image height');
 }
+
+const layerManifest = JSON.parse(await readFile(path.join(root, 'maps/layers.manifest.json'), 'utf8'));
+assert.equal(layerManifest.schemaVersion, 1, 'floor manifest should use schema version 1');
+assert.equal(layerManifest.coordinateSystem, 'normalized-image-uv', 'floor manifest should declare its coordinate system');
+assert.ok(Array.isArray(layerManifest.layers) && layerManifest.layers.length > 0, 'floor manifest should contain registered layers');
+const layerIds = new Set();
+const layerImages = new Set();
+for (const layer of layerManifest.layers) {
+  assert.ok(layer && typeof layer.id === 'string' && layer.id.trim(), 'every floor layer needs an ID');
+  assert.ok(!layerIds.has(layer.id), 'floor layer IDs must be unique: ' + layer.id);
+  layerIds.add(layer.id);
+  assert.ok(Object.hasOwn(mapManifest.maps, layer.map), 'floor layer must reference one of the six supported maps: ' + layer.id);
+  assert.ok(typeof layer.building === 'string' && layer.building && typeof layer.floor === 'string' && layer.floor, 'floor layer needs building and floor labels: ' + layer.id);
+  assert.ok(Number.isSafeInteger(layer.width) && layer.width > 0 && Number.isSafeInteger(layer.height) && layer.height > 0, 'floor image dimensions must be positive integers: ' + layer.id);
+  assert.ok(typeof layer.image === 'string' && layer.image.startsWith('/maps/layers/') && layer.image.endsWith('.webp'), 'floor image must use a safe local WebP path: ' + layer.id);
+  assert.ok(!layerImages.has(layer.image), 'floor image paths must be unique: ' + layer.image);
+  layerImages.add(layer.image);
+  const diskPath = path.join(root, layer.image.replace(/^\\//, ''));
+  let exists = true;
+  try { await stat(diskPath); } catch (error) { if (error.code === 'ENOENT') exists = false; else throw error; }
+  assert.equal(layer.assetStatus === 'bundled', exists, 'floor asset status must match actual file presence: ' + layer.id);
+  assert.ok(['PENDING', 'CALIBRATED'].includes(layer.calibration), 'floor calibration status must be explicit: ' + layer.id);
+}
+assert.equal(layerManifest.layers.filter(layer => layer.map === 'AZ3核电站').length, 3, 'AZ3 currently registers three supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '长弓溪谷').length, 7, 'Longbow currently registers seven supplied floor layers');
+assert.equal(layerManifest.policy.pointCoordinatesMustBeLayerScoped, true, 'floor points must remain layer scoped');
+assert.equal(layerManifest.policy.neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition, true, 'cross-floor paths must require verified transitions');
 const bundledCatalog = pointCatalog.validateCatalog(JSON.parse(await readFile(path.join(root, 'data/point-catalog.json'), 'utf8')));
 assert.equal(bundledCatalog.records.length, 18, 'bundled Zero Dam community catalog should contain 18 sourced points');
 assert.equal(bundledCatalog.records.filter(point => point.type === 'spawn').length, 14, 'bundled Zero Dam catalog should contain 14 spawn points');
