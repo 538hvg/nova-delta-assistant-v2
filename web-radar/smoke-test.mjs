@@ -149,7 +149,7 @@ for (const layer of layerManifest.layers) {
   assert.ok(typeof layer.image === 'string' && layer.image.startsWith('/maps/layers/') && layer.image.endsWith('.webp'), 'floor image must use a safe local WebP path: ' + layer.id);
   assert.ok(!layerImages.has(layer.image), 'floor image paths must be unique: ' + layer.image);
   layerImages.add(layer.image);
-  const diskPath = path.join(root, layer.image.replace(/^\\//, ''));
+  const diskPath = path.join(root, layer.image.substring(1));
   let exists = true;
   try { await stat(diskPath); } catch (error) { if (error.code === 'ENOENT') exists = false; else throw error; }
   assert.equal(layer.assetStatus === 'bundled', exists, 'floor asset status must match actual file presence: ' + layer.id);
