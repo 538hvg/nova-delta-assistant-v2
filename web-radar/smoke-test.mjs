@@ -297,7 +297,7 @@ try {
   assert.equal(stream.status, 200, 'authorized SSE connection should open');
   const reader = stream.body.getReader();
   let eventText = '';
-  for (let i = 0; i < 5 && !eventText.includes('point-metadata-test'); i++) {
+  for (let i = 0; i < 5 && !/\"id\":\"concurrent-[ab]\"/.test(eventText); i++) {
     const part = await reader.read();
     if (part.done) break;
     eventText += new TextDecoder().decode(part.value);
