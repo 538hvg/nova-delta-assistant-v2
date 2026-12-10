@@ -32,6 +32,7 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
 - Point records can now store difficulty (normal/confidential/classified), floor/layer, detailed subtype, access condition, source, and verification status; these fields are validated by the LAN server and synchronized with the workspace.
 - Import/export a standalone `nova-point-catalog.json` (`schemaVersion: 1`, normalized 0–1 map-image coordinates, per-record map/type/name/source/verification). Imports preserve provenance, reject out-of-range or source-less records, and skip duplicate IDs; they do not invent coordinates or transform a source map's coordinate system automatically.
+- `maps/layers.manifest.json` registers the ten supplied floor layers with stable layer IDs, map/building/floor ownership, original dimensions, and SHA-256 source fingerprints. Each layer remains `PENDING` for calibration; registration does not imply the image binary is bundled or that POI coordinates are known. Run `node layer-asset-audit.mjs` to verify any staged WebP files against dimensions and hashes. The four additional images mentioned by the user are intentionally not required for this registry to validate.
 - `maps/manifest.json` declares the six expected basemaps. Run `node map-asset-audit.mjs` to report missing images and verify the actual JPEG dimensions against the manifest. Missing basemaps are reported as explicit warnings (so the rest of CI can still run); a present but corrupt image or dimension mismatch fails the audit. The current branch still needs the six original authorized image files.
 - `data/point-catalog.json` defines the six-map catalog, point taxonomy, source registry, and coordinate/verification policy. It currently includes 18 Zero Dam community-reference points (14 spawns + 4 extractions) converted from the MIT-licensed `doubaoqueen/DeltaUnlimited-Host` point file; all remain labeled `community`, not independently verified by NOVA. They use the source's 4096×3072 official-map pixel basis, so the matching overview image (or a recalibration) is required for accurate overlay. The other five maps have no imported NOVA coordinates yet. External POI counts are reference-only and are not copied from restricted assets.
 - Zoom and pan the map.
@@ -42,6 +43,13 @@ If Windows Firewall asks, allow Node.js only on **Private networks**. Do not exp
 - Server-side validation rejects unknown map names, unsupported marker types, malformed point data, and coordinates outside the normalized 0–1 map range.
 - Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
 - Server persists the latest shared workspace in `data/radar-state.json`.
+
+## Supplied floor-layer registry
+
+- Ten user-provided WebP layers are registered: AZ3 Building 1 (1F–3F), Longbow Valley (1F–2F), and Longbow Radar Station (B1–4F).
+- Every layer has a unique ID and its own normalized image-coordinate space. Coordinates must never be transferred between floors or buildings without explicit calibration.
+- Source SHA-256 hashes and original pixel dimensions are recorded. Calibration remains `PENDING`; no loot point, spawn point, extraction coordinate, or walkable connection is inferred from the layer image alone.
+- The registry and CI audit are in place, but the image binaries are not yet in the application bundle. The four additional user-mentioned images can be appended later without blocking this metadata work.
 
 ## PC game capture and experimental positioning
 
