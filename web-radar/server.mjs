@@ -100,7 +100,9 @@ function validWorkspace(state) {
         (point.subtype == null || (typeof point.subtype === 'string' && point.subtype.length <= 120)) &&
         (point.condition == null || (typeof point.condition === 'string' && point.condition.length <= 240)) &&
         (point.source == null || (typeof point.source === 'string' && point.source.length <= 500)) &&
-        (point.verification == null || ['unverified','community','verified'].includes(point.verification)))) return false;
+        (point.verification == null || ['unverified','community','verified'].includes(point.verification)) &&
+        (point.category == null || ['valuable','card','outdoor','other'].includes(point.category)) &&
+        (point.spawnBehavior == null || ['fixed','random','chance','unknown'].includes(point.spawnBehavior)))) return false;
     if (!map.route.every(id => typeof id === 'string' && id.length <= 128)) return false;
     if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1)) return false;
