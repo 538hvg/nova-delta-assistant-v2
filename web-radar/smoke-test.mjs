@@ -326,7 +326,7 @@ try {
     body: JSON.stringify(payload)
   });
   assert.equal(saved.status, 200, 'valid workspace should save');
-  assert.equal((await saved.json()).revision, 1, 'first write should create revision 1');
+  assert.equal((await saved.json()).revision, 2, 'workspace write should follow the valid transition fixture save');
 
   const loaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(loaded.sourceId, payload.sourceId, 'saved workspace should be readable');
