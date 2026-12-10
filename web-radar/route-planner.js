@@ -54,7 +54,8 @@
     const edges=new Map([...byId.keys()].map(id=>[id,[]]));
     for(const edge of transitions){
       if(!edge||edge.verified!==true||!byId.has(edge.from)||!byId.has(edge.to))continue;
-      const cost=Number(edge.cost);
+      if(byId.get(edge.from).layerId===byId.get(edge.to).layerId)continue;
+      const cost=edge.cost;
       if(!Number.isFinite(cost)||cost<0)continue;
       edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id||null});
       edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id||null});
