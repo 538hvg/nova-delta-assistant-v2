@@ -82,6 +82,10 @@ const floorMerged=pointCatalog.mergeCatalog({map:'零号大坝',maps:{}},floorCa
 assert.equal(floorMerged.workspace.maps['零号大坝'].points[0].layerId,'longbow-radar-1f','floor-scoped catalog point must retain its manifest layer ID');
 assert.equal(pointCatalog.exportCatalog(floorMerged.workspace).records[0].layerId,'longbow-radar-1f','catalog export must preserve floor layer identity');
 assert.throws(()=>pointCatalog.validateCatalog({schemaVersion:1,records:[{...floorCatalog.records[0],layerId:'x'.repeat(129)}]}),/layerId 字段无效/,'oversized layer IDs must be rejected');
+const knownLayers=[{id:'longbow-radar-1f',map:'长弓溪谷'}];
+assert.throws(()=>pointCatalog.validateCatalog(floorCatalog,knownLayers),/楼层 ID 不存在或不属于所选地图/,'catalog import must reject a layer ID belonging to a different map');
+const validFloorCatalog={...floorCatalog,records:[{...floorCatalog.records[0],map:'长弓溪谷'}]};
+assert.equal(pointCatalog.validateCatalog(validFloorCatalog,knownLayers).records.length,1,'catalog import should accept a layer ID registered to its map');
 
 const duplicateCatalog = pointCatalog.mergeCatalog(mergedCatalog.workspace, catalogFixture);
 assert.equal(duplicateCatalog.added, 0, 'duplicate catalog record should not be imported twice');
