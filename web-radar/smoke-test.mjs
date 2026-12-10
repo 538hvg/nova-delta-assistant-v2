@@ -201,6 +201,7 @@ assert.ok(Number.isFinite(routeDistance) && routeDistance > 0, 'route distance s
 assert.equal(planner.buildRoute([], routeOrigin).length, 0, 'empty target list should produce an empty route');
 const layerNodes = [
   { id: 'dam-ground', layerId: 'zero-dam-ground', x: .2, y: .3 },
+  { id: 'dam-ground-nearby', layerId: 'zero-dam-ground', x: .25, y: .35 },
   { id: 'building-1f', layerId: 'building-1f', x: .5, y: .5 },
   { id: 'building-2f', layerId: 'building-2f', x: .5, y: .5 },
   { id: 'roof', layerId: 'building-roof', x: .8, y: .2 }
@@ -216,7 +217,7 @@ assert.ok(layerPath, 'verified cross-floor transitions should produce a path');
 assert.deepEqual(Array.from(layerPath.nodes, node => node.id), ['dam-ground', 'building-1f', 'building-2f', 'roof'], 'cross-floor path should follow explicit verified transitions');
 assert.equal(layerPath.totalCost, 29, 'cross-floor path should sum transition costs');
 assert.equal(planner.buildLayerPath(layerNodes, [], 'dam-ground', 'roof'), null, 'planner must not invent a connection between floors');
-assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'building-1f',cost:2,verified:true}],'dam-ground','building-1f'),null,'planner must reject a same-layer transition');
+assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'dam-ground-nearby',cost:2,verified:true}],'dam-ground','dam-ground-nearby'),null,'planner must reject a same-layer transition');
 assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'building-1f',cost:'2',verified:true}],'dam-ground','building-1f'),null,'planner must reject string costs rather than coerce them');
 
 assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'missing-floor', cost: 1, verified: true }], 'dam-ground', 'missing-floor'), null, 'unknown nodes must not fabricate a path');
