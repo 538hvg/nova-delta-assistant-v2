@@ -519,13 +519,13 @@
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
     },
     {
-      "id": "az3-red-power-shelves",
+      "id": "az3-red-power-left-shelf",
       "category": "valuable",
       "type": "loot",
-      "name": "露天大红候选点：应急火电站",
+      "name": "大红刷新候选：应急火电站",
       "area": "应急火电站",
-      "floor": "仓库",
-      "positionDescription": "左侧货架与中间货架两处候选刷新位。",
+      "floor": "仓库内",
+      "positionDescription": "仓库左侧货架。",
       "spawnBehavior": "unknown",
       "verification": "unverified",
       "sourceIds": [
@@ -533,16 +533,16 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "英文攻略的15处大红候选点分布之一；当前只录入已取得明确文字描述的点，不能视为固定必出。"
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
     },
     {
-      "id": "az3-red-spent-fuel-room",
+      "id": "az3-red-power-middle-shelf",
       "category": "valuable",
       "type": "loot",
-      "name": "露天大红候选点：乏燃料处理厂",
-      "area": "乏燃料处理厂",
-      "floor": "入口房间",
-      "positionDescription": "从入口进入后攻略标记位置；房间内左转至尽头另有候选点。",
+      "name": "大红刷新候选：应急火电站",
+      "area": "应急火电站",
+      "floor": "仓库内",
+      "positionDescription": "仓库中间货架。",
       "spawnBehavior": "unknown",
       "verification": "unverified",
       "sourceIds": [
@@ -550,16 +550,50 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "英文攻略的15处大红候选点分布之一；当前只录入已取得明确文字描述的点，不能视为固定必出。"
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-fuel-entry",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "入口房间",
+      "positionDescription": "从入口进入后攻略标记的刷新位置；图示需对照核实。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-fuel-left-end",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "室内房间",
+      "positionDescription": "进入房间后左转至尽头的刷新位置。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
     },
     {
       "id": "az3-red-academy-platform",
       "category": "valuable",
       "type": "loot",
-      "name": "露天大红候选点：老科学院",
+      "name": "大红刷新候选：老科学院",
       "area": "老科学院",
-      "floor": "楼梯上行后首个右侧房间平台",
-      "positionDescription": "主门进入右转上楼，右侧首间小平台。",
+      "floor": "楼梯上行后首个右侧房间",
+      "positionDescription": "主门进入右转上楼，首个右侧房间小平台。",
       "spawnBehavior": "unknown",
       "verification": "unverified",
       "sourceIds": [
@@ -567,7 +601,160 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "英文攻略的15处大红候选点分布之一；当前只录入已取得明确文字描述的点，不能视为固定必出。"
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-transport-crates",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：运输仓库",
+      "area": "运输仓库",
+      "floor": "地面层",
+      "positionDescription": "正门进入后右侧箱子。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-sarcophagus-steps",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：石棺",
+      "area": "石棺",
+      "floor": "付费撤离点下方",
+      "positionDescription": "从付费撤离点下去，右侧建筑前台阶。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-sarcophagus-embassy-2f",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：石棺/使馆区域",
+      "area": "石棺/使馆区域",
+      "floor": "2F",
+      "positionDescription": "穿过使馆区域开门左转上二楼的一个刷新位。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-sarcophagus-forward",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：石棺",
+      "area": "石棺",
+      "floor": "室外/通道",
+      "positionDescription": "从前述建筑出来后向前的一个刷新位。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-wastewater-desk",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：废水处理区",
+      "area": "废水处理区",
+      "floor": "办公室",
+      "positionDescription": "左侧小办公室最里面办公桌下方。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-wastewater-tank",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：废水处理区",
+      "area": "废水处理区",
+      "floor": "储罐内部/高处",
+      "positionDescription": "离开大办公室右转，爬黄色梯子进入罐体内部。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-pwr-platform-cabinet",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：压水堆",
+      "area": "压水堆",
+      "floor": "L形建筑内平台",
+      "positionDescription": "进入L形建筑直行到底左转，上小平台储物柜区域。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-seawater-medical",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：海水处理区",
+      "area": "海水处理区",
+      "floor": "地下/室内",
+      "positionDescription": "从攻略标记入口进入到底左转，三扇门处选第二扇左侧下行，医疗物资点对面。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
+    },
+    {
+      "id": "az3-red-stellarator-first-room",
+      "category": "valuable",
+      "type": "loot",
+      "name": "大红刷新候选：仿星器研究所",
+      "area": "仿星器研究所",
+      "floor": "地下层/楼梯下方",
+      "positionDescription": "正门进入左转下楼到底，右转后左手第一间房。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略将其列入15处露天大红点位体系；本条只记录文字位置，赛季与实机刷新待核验，不代表每局必出。"
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -575,9 +762,12 @@
     "az3": {
       "cardLeads": 6,
       "looseKeyLocationLeads": 23,
-      "valuableRedLeads": 3,
+      "valuableRedLeads": 14,
       "coordinateMapped": 0,
-      "warning": "23处露天密钥位置与大红刷新点是不同类别；大红攻略目前仅有3条取得明确文字描述，剩余位置须继续提取来源图文。"
+      "warning": "23处露天密钥位置与大红刷新点是不同类别；大红攻略目前仅有3条取得明确文字描述，剩余位置须继续提取来源图文。",
+      "redGuideClaimedTotal": 15,
+      "redGuideTextExplicitCount": 14,
+      "redGuideCountNote": "攻略标题称15处，但正文可明确拆解的独立位置为14处；尚有1处未从文字正文定位，需看原图/视频补齐。"
     }
   }
 }
