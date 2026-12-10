@@ -20,6 +20,20 @@
       "url": "https://m.ali213.net/news/gl2606/1784239.html",
       "publishedAt": "2026-06-22",
       "notes": "社区攻略转载；描述六处Key72房卡位置及部分房间收益。属于攻略线索，不是官方坐标。"
+    },
+    {
+      "id": "vgo-2026-06-30",
+      "title": "三角洲行动核电站AZ3全23处露天密钥点位完整攻略",
+      "url": "https://www.vgover.com/news/223075",
+      "publishedAt": "2026-06-30",
+      "notes": "列出23处露天密钥候选检查位置；作者称固定点位、每局随机刷新5-10个。这里记录的是密钥刷新位置，不等同于大红刷新点；需版本复核。"
+    },
+    {
+      "id": "deltaforcetools-az3-red-2026",
+      "title": "Delta Force AZ3 Nuclear Power Plant Knife Run Guide",
+      "url": "https://deltaforcetools.gg/blog/delta-force-az3-nuclear-power-plant-knife-run-guide",
+      "publishedAt": "",
+      "notes": "英文攻略声称15处露天大红候选点，现阶段只作线索来源；需与其他攻略及当前赛季实机核对。"
     }
   ],
   "leads": [
@@ -129,7 +143,441 @@
         "桌面参照物描述有差异，需实机核对。"
       ],
       "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "az3-keyloose-spent-fuel-red-building",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "地面层/红色建筑内",
+      "positionDescription": "下方红色建筑内部，正门进入可见。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-spent-fuel-sculpture",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：乏燃料处理厂广场",
+      "area": "乏燃料处理厂广场",
+      "floor": "室外",
+      "positionDescription": "广场金色雕塑塔底座。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-academy-hall-left",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：老科学院",
+      "area": "老科学院",
+      "floor": "1F/大厅",
+      "positionDescription": "大厅左侧隔间沙发。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-academy-hall-right",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：老科学院",
+      "area": "老科学院",
+      "floor": "1F/大厅",
+      "positionDescription": "大厅右侧隔间沙发。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-academy-radiation-3f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：老科学院",
+      "area": "老科学院",
+      "floor": "3F",
+      "positionDescription": "辐射房间内大屏前操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-power-left-control",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "地面层",
+      "positionDescription": "左侧小型控制室操作台末端。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-power-storage",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "底层",
+      "positionDescription": "储物间物资箱顶部。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-power-right-room",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "楼层待核实",
+      "positionDescription": "右上角隔间长桌。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-core-wash-hole",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：核心反应堆",
+      "area": "核心反应堆",
+      "floor": "室外低洼区",
+      "positionDescription": "洗消舱前方破损坑洞底部。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-core-round-pit",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：核心反应堆",
+      "area": "核心反应堆",
+      "floor": "1F",
+      "positionDescription": "圆形坑旁设备房，进门直行操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-turbine-control-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：汽轮机室",
+      "area": "汽轮机室",
+      "floor": "2F",
+      "positionDescription": "中控大厅长桌；外部楼梯可到达。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-core-shutdown-control",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：核心反应堆",
+      "area": "核心反应堆",
+      "floor": "楼层待核实",
+      "positionDescription": "停堆任务降落点附属控制室，中间工作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-coffin-zipline",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：石棺中转通道",
+      "area": "石棺中转通道",
+      "floor": "室外高处",
+      "positionDescription": "石棺建筑右上角滑索平台顶部物资箱。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-coffin-corridor",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：石棺中转通道",
+      "area": "石棺中转通道",
+      "floor": "室外/走廊",
+      "positionDescription": "从滑索平台向内直行，海水处理区上方圆筒走廊尽头门前左侧箱子。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-wastewater-office",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：废水堆放区",
+      "area": "废水堆放区",
+      "floor": "办公室层",
+      "positionDescription": "办公楼内办公室桌面。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-pwr-warehouse-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：压水堆片区",
+      "area": "压水堆片区",
+      "floor": "2F",
+      "positionDescription": "右上角仓库上楼后房间操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-pwr-pit",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：压水堆片区",
+      "area": "压水堆片区",
+      "floor": "室外坑底",
+      "positionDescription": "右侧圆形深坑底部，通道尽头空地。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-pwr-control-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：压水堆片区",
+      "area": "压水堆片区",
+      "floor": "2F",
+      "positionDescription": "左侧深坑上方操控室内操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-stellarator-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：仿星器研究所",
+      "area": "仿星器研究所",
+      "floor": "2F",
+      "positionDescription": "圆形线圈二楼房间内操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-seawater-catwalk",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：海水处理区",
+      "area": "海水处理区",
+      "floor": "室外高架",
+      "positionDescription": "室外网状走廊平台中间。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-seawater-bridge",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：海水处理区",
+      "area": "海水处理区",
+      "floor": "室外/天桥",
+      "positionDescription": "左侧天桥门口物资箱上。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-keyloose-seawater-basement",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：海水处理区",
+      "area": "海水处理区",
+      "floor": "地下层",
+      "positionDescription": "黄色遮蔽房间地下楼梯底部。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+    },
+    {
+      "id": "az3-red-power-shelves",
+      "category": "valuable",
+      "type": "loot",
+      "name": "露天大红候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "仓库",
+      "positionDescription": "左侧货架与中间货架两处候选刷新位。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "英文攻略的15处大红候选点分布之一；当前只录入已取得明确文字描述的点，不能视为固定必出。"
+    },
+    {
+      "id": "az3-red-spent-fuel-room",
+      "category": "valuable",
+      "type": "loot",
+      "name": "露天大红候选点：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "入口房间",
+      "positionDescription": "从入口进入后攻略标记位置；房间内左转至尽头另有候选点。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "英文攻略的15处大红候选点分布之一；当前只录入已取得明确文字描述的点，不能视为固定必出。"
+    },
+    {
+      "id": "az3-red-academy-platform",
+      "category": "valuable",
+      "type": "loot",
+      "name": "露天大红候选点：老科学院",
+      "area": "老科学院",
+      "floor": "楼梯上行后首个右侧房间平台",
+      "positionDescription": "主门进入右转上楼，右侧首间小平台。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "deltaforcetools-az3-red-2026"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "英文攻略的15处大红候选点分布之一；当前只录入已取得明确文字描述的点，不能视为固定必出。"
     }
   ],
-  "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。"
+  "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
+  "researchSummary": {
+    "az3": {
+      "cardLeads": 6,
+      "looseKeyLocationLeads": 23,
+      "valuableRedLeads": 3,
+      "coordinateMapped": 0,
+      "warning": "23处露天密钥位置与大红刷新点是不同类别；大红攻略目前仅有3条取得明确文字描述，剩余位置须继续提取来源图文。"
+    }
+  }
 }
