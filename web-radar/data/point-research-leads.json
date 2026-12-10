@@ -62,6 +62,27 @@
       "url": "https://gamewith.jp/deltaforce/565727",
       "publishedAt": "",
       "notes": "近期日文地图攻略，列出14出生点、撤离点及7处刷卡房/门禁用途，可作地图结构和房卡用途交叉核对。"
+    },
+    {
+      "id": "18183-zero-dam-cards-2026-07-24",
+      "title": "三角洲行动零号大坝刷卡点位攻略",
+      "url": "https://www.18183.com/gonglue/202607/5pt524ms.html",
+      "publishedAt": "2026-07-24",
+      "notes": "正文声称8个核心房卡点，但逐项描述数量与分区统计不完全一致；本库逐条保存并标注来源计数冲突。"
+    },
+    {
+      "id": "ali213-longbow-s11-cards-2026-09-16",
+      "title": "三角洲行动S11长弓露天刷卡点位大全",
+      "url": "https://m.ali213.net/news/gl2609/1809297.html",
+      "publishedAt": "2026-09-16",
+      "notes": "S11长弓溪谷2.0攻略，覆盖变电站、坠机事件/非事件、检查站、蓝湾码头、皇后酒店；点位会随事件和任务变化。"
+    },
+    {
+      "id": "700g-baksh-rangefinder-2026-10-15",
+      "title": "三角洲行动测距仪露天刷新点有哪些",
+      "url": "https://m.700g.com/zixun03/243950.html",
+      "publishedAt": "2026-10-15",
+      "notes": "巴克什S12时期专属大红测距仪露天点位，塔外6处、巴别塔内多处；专属藏品线索，不混入通用大红。"
     }
   ],
   "leads": [
@@ -827,6 +848,602 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+    },
+    {
+      "id": "zero-card-visitor-2f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：游客中心",
+      "area": "游客中心",
+      "floor": "2F",
+      "positionDescription": "右手房间内两个沙发中间的茶几。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-visitor-1f-front",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：游客中心",
+      "area": "游客中心",
+      "floor": "1F",
+      "positionDescription": "前台桌面，概率刷新房卡。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-admin-east-library",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：行政楼东楼",
+      "area": "行政楼东楼",
+      "floor": "1F",
+      "positionDescription": "右上角图书室最里面房间的桌子。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-admin-vault",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：行政楼地下金库",
+      "area": "行政楼地下金库",
+      "floor": "地下层",
+      "positionDescription": "金库最里面的桌子。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-small-power-2f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：小变电站",
+      "area": "小变电站",
+      "floor": "2F",
+      "positionDescription": "需要变电站宿舍房卡进入，电脑桌上。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-main-power-1f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：大变电站主楼",
+      "area": "大变电站主楼",
+      "floor": "1F",
+      "positionDescription": "靠角落的桌子。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-main-power-tech",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：大变电站技术室",
+      "area": "大变电站技术室",
+      "floor": "2F",
+      "positionDescription": "技术室内桌面，可从窗帘缝隙观察。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-cement-office",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：水泥厂办公室",
+      "area": "水泥厂办公室",
+      "floor": "室内",
+      "positionDescription": "办公室电脑桌；房间需要刷卡进入。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-cement-cart",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：水泥厂办公室",
+      "area": "水泥厂办公室",
+      "floor": "室内",
+      "positionDescription": "办公室小推车上。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-barracks-2f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：军营",
+      "area": "军营",
+      "floor": "2F",
+      "positionDescription": "笔记本电脑旁。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "longbow-card-s11-power-inner-room",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：变电站",
+      "area": "变电站",
+      "floor": "室内最里面小房间",
+      "positionDescription": "桌面概率刷新航天基地中控房卡。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-crash-plane-event",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：坠机之地（坠机事件触发）",
+      "area": "坠机之地（坠机事件触发）",
+      "floor": "飞机1F",
+      "positionDescription": "红灯小门进入后左转，卫生间洗手台。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-fishing-village-no-event",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：渔村（未触发坠机事件）",
+      "area": "渔村（未触发坠机事件）",
+      "floor": "地面层",
+      "positionDescription": "渔村中部绿色箱子；旧小船点位已取消。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-checkpoint",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：检查站",
+      "area": "检查站",
+      "floor": "铁门内房间",
+      "positionDescription": "无需完成破浪任务，房间中央铁皮箱子上方；旧二楼木箱点位已变更。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-blue-bay-frontdesk",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：蓝湾码头",
+      "area": "蓝湾码头",
+      "floor": "室内前台",
+      "positionDescription": "正门进入后前台桌面。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-fountain",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店",
+      "area": "皇后酒店",
+      "floor": "1F",
+      "positionDescription": "喷泉旁鸟窝。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-restroom",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店",
+      "area": "皇后酒店",
+      "floor": "1F",
+      "positionDescription": "左上角房间卫生间洗手台。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-king",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店国王房",
+      "area": "皇后酒店国王房",
+      "floor": "2F",
+      "positionDescription": "从房间外沙发处观察床头柜靠左位置。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-spade",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店黑桃房",
+      "area": "皇后酒店黑桃房",
+      "floor": "2F",
+      "positionDescription": "阳台椅子处观察床头柜；无法可靠远距离标记，需进门确认。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-blue-city-east-house",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：蓝调山城东楼民宅",
+      "area": "蓝调山城东楼民宅",
+      "floor": "2F卧室",
+      "positionDescription": "沿内侧楼梯上二楼，沙发靠墙一侧。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-bathhouse",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：大浴场",
+      "area": "大浴场",
+      "floor": "1F小隔间",
+      "positionDescription": "正门进入右转走到底，弹药箱与单人沙发夹缝地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-market-medical",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：集市医疗堆附近",
+      "area": "集市医疗堆附近",
+      "floor": "2F房间",
+      "positionDescription": "医疗堆旁建筑侧楼梯上二楼，武器箱正对面墙角。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-lanting-hotel",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：蓝汀旅馆",
+      "area": "蓝汀旅馆",
+      "floor": "2F",
+      "positionDescription": "正门进入上楼左转房间，屏风下方地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-museum",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：博物馆",
+      "area": "博物馆",
+      "floor": "2F展厅套间",
+      "positionDescription": "侧门武器箱与玻璃展柜中间地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-doctor-task-vault",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：博士任务庇护者保险房",
+      "area": "博士任务庇护者保险房",
+      "floor": "室内",
+      "positionDescription": "开启保险房后左手货架前方地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-babel-pull-room",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔中控层下方拉闸房",
+      "area": "巴别塔中控层下方拉闸房",
+      "floor": "室内",
+      "positionDescription": "拉闸装置对面的角落地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-ocean-gym",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔海洋区",
+      "area": "巴别塔海洋区",
+      "floor": "2F",
+      "positionDescription": "健身区跑步机跑带前端。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-interrogation-1",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔1号审讯室",
+      "area": "巴别塔1号审讯室",
+      "floor": "室内",
+      "positionDescription": "第一间审讯室右手边单人沙发表面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-observation-left-room",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔观景台",
+      "area": "巴别塔观景台",
+      "floor": "室内",
+      "positionDescription": "沿观景台通道到左侧房间，长沙发靠背。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-tower-top-extract",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔塔顶飞鼠撤离点",
+      "area": "巴别塔塔顶飞鼠撤离点",
+      "floor": "塔顶",
+      "positionDescription": "撤离点周边两处沙发、吧台台面、吧台对面置物台四处候选位置。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-tower-top-airdrop",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔塔顶",
+      "area": "巴别塔塔顶",
+      "floor": "塔顶",
+      "positionDescription": "航空箱旁沙发。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-tower-top-safe",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔塔顶",
+      "area": "巴别塔塔顶",
+      "floor": "塔顶",
+      "positionDescription": "沙色保险周围。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -845,6 +1462,23 @@
       "keyGuideCountNote": "来源称23处，但正文编号/描述中第5号位置缺失；当前只录入可明确提取的22处，缺失点不猜测。",
       "cardCrossCheck": "新增2026-07-04攻略交叉核对六处露天刷卡点；仍需注意其‘露天’定义与建筑内桌面位置并不完全一致。",
       "keyCountConflict": "AZ3露天密钥攻略存在23点与24点两种版本，暂不合并为同一套编号。"
+    },
+    "otherMaps": {
+      "零号大坝": {
+        "cardLeads": 10,
+        "coordinateMapped": 0,
+        "note": "10个文字候选点。来源宣称8处，但正文细分描述多于8处，需实测去重。"
+      },
+      "长弓溪谷": {
+        "cardLeads": 9,
+        "coordinateMapped": 0,
+        "note": "9条线索；包含事件触发/未触发两种坠机状态，S11专用。"
+      },
+      "巴克什": {
+        "valuableRedLeads": 13,
+        "coordinateMapped": 0,
+        "note": "13组测距仪专属大红位置描述，其中塔顶撤离点周围一组包含4个子点，后续需拆点和配图校准。"
+      }
     }
   }
 }
