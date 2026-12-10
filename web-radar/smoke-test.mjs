@@ -199,18 +199,6 @@ const routeDistance = planner.routeLength(routeOrigin, planned);
 assert.ok(Number.isFinite(routeDistance) && routeDistance > 0, 'route distance should be finite and positive');
 
 assert.equal(planner.buildRoute([], routeOrigin).length, 0, 'empty target list should produce an empty route');
-const validTransitionWorkspace={map:'长弓溪谷',maps:{'长弓溪谷':{image:null,points:[
-{id:'floor-a',name:'A楼梯口',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
-{id:'floor-b',name:'B楼梯口',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
-],route:[],transitions:[{id:'stairs-1',from:'floor-a',to:'floor-b',cost:5,verified:true}],player:null}}};
-assert.equal(validWorkspace(validTransitionWorkspace),true,'verified inter-floor transition between registered map points should be valid');
-const sameFloorTransitionWorkspace=JSON.parse(JSON.stringify(validTransitionWorkspace));
-sameFloorTransitionWorkspace.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
-assert.equal(validWorkspace(sameFloorTransitionWorkspace),false,'transition endpoints on the same floor must be rejected');
-const missingEndpointWorkspace=JSON.parse(JSON.stringify(validTransitionWorkspace));
-missingEndpointWorkspace.maps['长弓溪谷'].transitions[0].to='missing-point';
-assert.equal(validWorkspace(missingEndpointWorkspace),false,'transition endpoints must reference existing points');
-
 const layerNodes = [
   { id: 'dam-ground', layerId: 'zero-dam-ground', x: .2, y: .3 },
   { id: 'building-1f', layerId: 'building-1f', x: .5, y: .5 },
@@ -307,6 +295,22 @@ try {
   assert.equal(wrongMapLayerSave.status,400,'server must reject a floor layer belonging to another map');
 
   assert.equal(denied.status, 403, 'invalid PIN must be rejected');
+
+  const validTransitionState={map:'长弓溪谷',maps:{'长弓溪谷':{image:null,points:[
+    {id:'transition-a',name:'雷达站楼梯口1F',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
+    {id:'transition-b',name:'雷达站楼梯口2F',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
+  ],route:[],transitions:[{id:'stairs-test',from:'transition-a',to:'transition-b',cost:5,verified:true}],player:null}}};
+  const validTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'transition-test',state:validTransitionState})});
+  assert.equal(validTransitionSave.status,200,'server should persist a verified transition between registered floors');
+  const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
+  sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
+  const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
+  assert.equal(sameFloorSave.status,400,'server must reject transitions whose endpoints are on the same floor');
+  const missingTransitionState=JSON.parse(JSON.stringify(validTransitionState));
+  missingTransitionState.maps['长弓溪谷'].transitions[0].to='missing-point';
+  const missingTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-transition-test',state:missingTransitionState})});
+  assert.equal(missingTransitionSave.status,400,'server must reject transitions referencing missing points');
+
 
   const payload = {
     sourceId: 'smoke-test-device',
