@@ -277,6 +277,19 @@ try {
   }
 
   const denied = await fetch(base + '/api/state?pin=00000000');
+  const invalidLayerWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[{id:'bad-layer',name:'bad',type:'loot',x:.2,y:.3,layerId:'not-in-manifest'}], route:[], player:null } } };
+  const invalidLayerSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'test-client',state:invalidLayerWorkspace})
+  });
+  assert.equal(invalidLayerSave.status,400,'server must reject unknown floor layer IDs');
+  const wrongMapLayerWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[{id:'wrong-map-layer',name:'bad',type:'loot',x:.2,y:.3,layerId:'longbow-radar-1f'}], route:[], player:null } } };
+  const wrongMapLayerSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'test-client',state:wrongMapLayerWorkspace})
+  });
+  assert.equal(wrongMapLayerSave.status,400,'server must reject a floor layer belonging to another map');
+
   assert.equal(denied.status, 403, 'invalid PIN must be rejected');
 
   const payload = {
