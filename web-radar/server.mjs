@@ -108,6 +108,21 @@ function validWorkspace(state) {
         (point.category == null || ['valuable','card','outdoor','other'].includes(point.category)) &&
         (point.spawnBehavior == null || ['fixed','random','chance','unknown'].includes(point.spawnBehavior)))) return false;
     if (!map.route.every(id => typeof id === 'string' && id.length <= 128)) return false;
+    if (map.transitions != null) {
+      if (!Array.isArray(map.transitions) || map.transitions.length > 1000) return false;
+      const pointById = new Map(map.points.map(point => [point.id, point]));
+      const transitionIds = new Set();
+      for (const transition of map.transitions) {
+        if (!transition || typeof transition.id !== 'string' || !transition.id || transition.id.length > 128 ||
+            transitionIds.has(transition.id) || typeof transition.from !== 'string' || typeof transition.to !== 'string' ||
+            transition.from === transition.to || typeof transition.verified !== 'boolean' ||
+            !Number.isFinite(transition.cost) || transition.cost < 0 || transition.cost > 100000) return false;
+        const from = pointById.get(transition.from), to = pointById.get(transition.to);
+        if (!from || !to || typeof from.layerId !== 'string' || !from.layerId ||
+            typeof to.layerId !== 'string' || !to.layerId || from.layerId === to.layerId) return false;
+        transitionIds.add(transition.id);
+      }
+    }
     if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1)) return false;
     return map.image == null || typeof map.image === 'string';
