@@ -16,7 +16,7 @@ function validateCatalog(value){
   if(!TYPES.includes(p.type))throw new Error(label+'：点位类型无效');
   if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error(label+'：坐标必须是 0 到 1 的归一化地图坐标');
   if(p.mode!=null&&!MODES.includes(p.mode))throw new Error(label+'：行动难度无效');
-  for(const [key,max] of [['floor',80],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
+  for(const [key,max] of [['floor',80],['layerId',128],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
   if(typeof p.source!=='string'||!p.source.trim())throw new Error(label+'：必须填写来源，不能导入无来源坐标');
   if(p.verification!=null&&!VERIFICATIONS.includes(p.verification))throw new Error(label+'：核验状态无效');
   if(p.category!=null&&!CATEGORIES.includes(p.category))throw new Error(label+'：重点分类无效');
@@ -40,7 +40,7 @@ function mergeCatalog(workspace,catalog){
   const map=next.maps[record.map]||(next.maps[record.map]={image:null,points:[],route:[],player:null});
   if(!Array.isArray(map.points))map.points=[];
   if(map.points.some(point=>point.id===record.id)){duplicates++;continue;}
-  const point={id:record.id,type:record.type,name:record.name,x:record.x,y:record.y,mode:record.mode||'all',floor:record.floor||'',subtype:record.subtype||'',condition:record.condition||'',source:record.source,verification:record.verification||'unverified',category:record.category||'other',spawnBehavior:record.spawnBehavior||'unknown',updatedAt:Number.isFinite(record.updatedAt)?record.updatedAt:Date.now()};
+  const point={id:record.id,type:record.type,name:record.name,x:record.x,y:record.y,mode:record.mode||'all',floor:record.floor||'',layerId:record.layerId||null,subtype:record.subtype||'',condition:record.condition||'',source:record.source,verification:record.verification||'unverified',category:record.category||'other',spawnBehavior:record.spawnBehavior||'unknown',updatedAt:Number.isFinite(record.updatedAt)?record.updatedAt:Date.now()};
   map.points.push(point);added++;
  }
  return {workspace:next,added,duplicates};
@@ -51,7 +51,7 @@ function exportCatalog(workspace){
   if(!MAPS.includes(mapName))continue;
   for(const point of map.points||[]){
    if(!point||!TYPES.includes(point.type))continue;
-   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',subtype:point.subtype||'',condition:point.condition||'',source:point.source||'manual:user-entered',verification:point.verification||'unverified',category:CATEGORIES.includes(point.category)?point.category:'other',spawnBehavior:SPAWN_BEHAVIORS.includes(point.spawnBehavior)?point.spawnBehavior:'unknown',updatedAt:point.updatedAt||Date.now()});
+   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',layerId:point.layerId||null,subtype:point.subtype||'',condition:point.condition||'',source:point.source||'manual:user-entered',verification:point.verification||'unverified',category:CATEGORIES.includes(point.category)?point.category:'other',spawnBehavior:SPAWN_BEHAVIORS.includes(point.spawnBehavior)?point.spawnBehavior:'unknown',updatedAt:point.updatedAt||Date.now()});
   }
  }
  return {schemaVersion:1,generatedAt:new Date().toISOString(),coordinateSystem:'normalized-map-image-0-to-1',records};
