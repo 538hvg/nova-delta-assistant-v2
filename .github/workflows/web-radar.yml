@@ -24,6 +24,8 @@ jobs:
         run: node --check web-radar/server.mjs
       - name: Check shared route planner syntax
         run: node --check web-radar/route-planner.js
+      - name: Check map/floor calibration store syntax
+        run: node --check web-radar/calibration-store.js
       - name: Check local minimap vision syntax
         run: node --check web-radar/vision.js
       - name: Check browser script syntax
