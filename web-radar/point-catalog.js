@@ -16,7 +16,7 @@ function validateCatalog(value,layers){
   if(!TYPES.includes(p.type))throw new Error(label+'：点位类型无效');
   if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error(label+'：坐标必须是 0 到 1 的归一化地图坐标');
   if(p.mode!=null&&!MODES.includes(p.mode))throw new Error(label+'：行动难度无效');
-  if(p.layerId&&Array.isArray(layers)){const layer=layers.find(item=>item&&item.id===p.layerId);if(!layer||layer.map!==p.map)throw new Error(label+'：楼层 ID 不存在或不属于所选地图');}
+  if(p.layerId&&Array.isArray(layers)&&layers.length>0){const layer=layers.find(item=>item&&item.id===p.layerId);if(!layer||layer.map!==p.map)throw new Error(label+'：楼层 ID 不存在或不属于所选地图');}
   for(const [key,max] of [['floor',80],['layerId',128],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
   if(typeof p.source!=='string'||!p.source.trim())throw new Error(label+'：必须填写来源，不能导入无来源坐标');
   if(p.verification!=null&&!VERIFICATIONS.includes(p.verification))throw new Error(label+'：核验状态无效');
