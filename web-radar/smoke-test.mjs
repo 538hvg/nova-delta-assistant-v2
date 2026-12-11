@@ -479,6 +479,11 @@ assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'dam-groun
 assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'building-1f',cost:'2',verified:true}],'dam-ground','building-1f'),null,'planner must reject string costs rather than coerce them');
 
 assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'missing-floor', cost: 1, verified: true }], 'dam-ground', 'missing-floor'), null, 'unknown nodes must not fabricate a path');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'over-limit',from:'dam-ground',to:'building-1f',cost:100001,verified:true}],'dam-ground','building-1f'),null,'planner must reject transition costs above the server limit');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'negative',from:'dam-ground',to:'building-1f',cost:-1,verified:true}],'dam-ground','building-1f'),null,'planner must reject negative transition costs');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'infinite',from:'dam-ground',to:'building-1f',cost:Infinity,verified:true}],'dam-ground','building-1f'),null,'planner must reject non-finite transition costs');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'maximum',from:'dam-ground',to:'building-1f',cost:100000,verified:true}],'dam-ground','building-1f').totalCost,100000,'planner should accept the server maximum transition cost');
+
 
 const noOriginRoute = Array.from(planner.buildRoute(routePoints, null));
 assert.equal(noOriginRoute.length, routePoints.length, 'route without an origin should still include every target');
