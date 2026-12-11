@@ -71,6 +71,11 @@
     return {detected:true,kind:'green-player-marker',x:coreX/w,y:coreY/h,heading,headingConfidence:pointerArea>=3?Math.min(.86,.50+pointerArea/Math.max(1,badge.area)*2):0,confidence,area:badge.area,pointerArea};
   }
 
+  function fitPreviewDimensions(sourceWidth,sourceHeight,maxWidth=320,maxHeight=240) {
+    if(![sourceWidth,sourceHeight,maxWidth,maxHeight].every(Number.isFinite)||sourceWidth<=0||sourceHeight<=0||maxWidth<=0||maxHeight<=0)return null;
+    const scale=Math.min(1,maxWidth/sourceWidth,maxHeight/sourceHeight);
+    return {width:Math.max(1,Math.round(sourceWidth*scale)),height:Math.max(1,Math.round(sourceHeight*scale))};
+  }
   function isReliableHeading(probe,minConfidence=.55) {
     if(!probe||!Number.isFinite(probe.heading)||!Number.isFinite(minConfidence)||minConfidence<0||minConfidence>1)return false;
     const confidence=Number.isFinite(probe.headingConfidence)?probe.headingConfidence:probe.confidence;
@@ -502,5 +507,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
