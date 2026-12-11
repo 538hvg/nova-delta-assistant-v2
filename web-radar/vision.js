@@ -418,6 +418,13 @@
     if(current&&Number.isFinite(current.capturedAt)&&next.capturedAt<current.capturedAt)return false;
     return true;
   }
+  function shouldAcceptTelemetrySource(next,current,now=Date.now(),maxAge=1800) {
+    if(!next||typeof next.sourceId!=='string'||!next.sourceId)return false;
+    if(!current||current.source!=='PC游戏画面'||typeof current.sourceId!=='string')return true;
+    if(next.sourceId===current.sourceId)return true;
+    // Keep one live PC source authoritative; only hand over after its marker expires.
+    return !isFreshTelemetry(current,null,now,maxAge);
+  }
   function isCurrentTelemetryLoss(lost,current,map,layerId) {
     if(!lost||!current||typeof lost.sourceId!=='string'||lost.sourceId!==current.sourceId||
       !Number.isFinite(lost.capturedAt)||(Number.isFinite(current.capturedAt)&&lost.capturedAt<current.capturedAt))return false;
@@ -509,5 +516,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,shouldAcceptTelemetrySource,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
