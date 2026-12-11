@@ -414,7 +414,7 @@
   function isFreshTelemetry(next,current,now=Date.now(),maxAge=1800) {
     if(!next||!Number.isFinite(next.capturedAt)||!Number.isFinite(now)||!Number.isFinite(maxAge)||maxAge<0)return false;
     const age=now-next.capturedAt;
-    if(age<0||age>maxAge)return false;
+    if(age< -1000||age>maxAge)return false;
     if(current&&Number.isFinite(current.capturedAt)&&next.capturedAt<current.capturedAt)return false;
     return true;
   }
