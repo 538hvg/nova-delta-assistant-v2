@@ -71,6 +71,11 @@
     return {detected:true,kind:'green-player-marker',x:coreX/w,y:coreY/h,heading,headingConfidence:pointerArea>=3?Math.min(.86,.50+pointerArea/Math.max(1,badge.area)*2):0,confidence,area:badge.area,pointerArea};
   }
 
+  function isReliableHeading(probe,minConfidence=.55) {
+    if(!probe||!Number.isFinite(probe.heading)||!Number.isFinite(minConfidence)||minConfidence<0||minConfidence>1)return false;
+    const confidence=Number.isFinite(probe.headingConfidence)?probe.headingConfidence:probe.confidence;
+    return Number.isFinite(confidence)&&confidence>=minConfidence;
+  }
   function detectPlayerArrow(imageData, options={}) {
     if (!imageData || !imageData.data || !Number.isFinite(imageData.width) || !Number.isFinite(imageData.height)) return null;
     const w=imageData.width,h=imageData.height,data=imageData.data;
@@ -497,5 +502,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
