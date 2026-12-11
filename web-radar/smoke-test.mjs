@@ -193,9 +193,8 @@ assert.equal(recoveredFrame.accepted,true,'a credible frame after one miss shoul
 assert.equal(recoveredFrame.failures,0,'successful recovery must clear the transient failure count');
 assert.equal(recoveryGuard.update({dx:2,dy:-1,confidence:.2},3030).accepted,false,'low-confidence motion must not refresh the last trusted position');
 assert.equal(recoveryGuard.update(null,3040).invalidate,false,'a fresh failure window should begin after recovery');
-assert.equal(recoveryGuard.update(null,3050).invalidate,false,'tracking should tolerate fewer than the configured consecutive misses');
-assert.equal(recoveryGuard.update(null,3060).invalidate,true,'the configured consecutive miss threshold must invalidate calibration');
-assert.equal(recoveryGuard.update(null,3070).invalidate,false,'an invalidated tracking window must not emit duplicate invalidation events');
+assert.equal(recoveryGuard.update(null,3050).invalidate,true,'low-confidence frames count toward the configured consecutive failure threshold');
+assert.equal(recoveryGuard.update(null,3060).invalidate,false,'an invalidated tracking window must not emit duplicate invalidation events');
 const rollbackGuard=vision.createMotionContinuityGuard({maxFailures:10,maxFailureMs:500});
 assert.equal(rollbackGuard.update(null,1000).invalidate,false,'first miss should start monotonic failure timer');
 assert.equal(rollbackGuard.update(null,1200).invalidate,false,'elapsed timer should remain below threshold');
