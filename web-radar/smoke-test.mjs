@@ -163,6 +163,13 @@ const occludedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,{wid
 assert.ok(occludedMotion,'tracking should survive a large localized HUD/occlusion region when the remaining background has coverage');
 assert.ok(Math.abs(occludedMotion.dx-3)<1&&Math.abs(occludedMotion.dy+2)<1,'localized occlusion must not pull the estimated motion away from the true pan');
 
+const edgePanFrame=new Uint8ClampedArray(160*160*4);
+for(let y=0;y<160;y++)for(let x=0;x<160;x++){const i=(y*160+x)*4,v=(x*97+y*53+x*y*11+(x^y)*29)%256;edgePanFrame[i]=v;edgePanFrame[i+1]=(v*3+41)%256;edgePanFrame[i+2]=(v*7+13)%256;edgePanFrame[i+3]=255;}
+for(let y=0;y<160;y++)for(let x=0;x<160;x++){const nx=x+6,ny=y-4;if(nx>=0&&nx<160&&ny>=0&&ny<160){const s=(y*160+x)*4,d=(ny*160+nx)*4;edgePanFrame[d]=trackingFixture.previous.data[s];edgePanFrame[d+1]=trackingFixture.previous.data[s+1];edgePanFrame[d+2]=trackingFixture.previous.data[s+2];edgePanFrame[d+3]=255;}}
+const edgePanMotion=vision.trackMinimapSimilarity(trackingFixture.previous,{width:160,height:160,data:edgePanFrame},{searchRadius:9,stride:8,maxCandidates:180,minConfidence:.2});
+assert.ok(edgePanMotion,'tracking should continue when old scenery leaves one edge and unrelated new scenery enters the opposite edges');
+assert.ok(Math.abs(edgePanMotion.dx-6)<1&&Math.abs(edgePanMotion.dy+4)<1,'new edge content must not pull the estimate away from the true background pan');
+
 const flatFixture=(()=>{const width=160,height=160,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=data[i*4+1]=data[i*4+2]=72;data[i*4+3]=255;}return {width,height,data};})();
 assert.equal(vision.trackMinimapSimilarity(flatFixture,flatFixture),null,'flat minimap frames must not fabricate background motion');
 const repeatedFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const value=((Math.floor(x/4)+Math.floor(y/4))%2)?235:20,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=value;previous[i+3]=255;const nx=x+2,ny=y+1;if(nx<width&&ny<height){const d=(ny*width+nx)*4;current[d]=current[d+1]=current[d+2]=value;current[d+3]=255;}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
