@@ -133,6 +133,11 @@ const estimatedMotion=vision.estimateSimilarityRansac(landmarkPairs,{threshold:.
 assert.ok(estimatedMotion,'similarity RANSAC should recover motion with one false landmark');
 assert.equal(estimatedMotion.inliers,5,'similarity RANSAC should reject the false landmark');
 assert.ok(Math.abs(estimatedMotion.scale-measuredFixture.scale)<1e-8&&Math.abs(estimatedMotion.rotation-measuredFixture.rotation)<1e-8,'estimated zoom and rotation should match the known camera motion');
+const tinyBaseline=[{sx:10,sy:10,tx:20,ty:20},{sx:12,sy:10,tx:22.4,ty:20}];
+assert.equal(vision.estimateSimilarityRansac(tinyBaseline,{threshold:.01}),null,'near-coincident tracks should not define a trusted camera transform');
+assert.equal(vision.estimateSimilarityRansac([{sx:10,sy:10,tx:20,ty:20},{sx:10,sy:10,tx:24,ty:20}],{threshold:.01}),null,'duplicate source landmarks should be rejected');
+assert.ok(vision.estimateSimilarityRansac(tinyBaseline,{threshold:.01,minBaselineDistance:1}), 'an explicitly lowered baseline may accept a deliberately close but distinct track pair');
+
 const measuredRebase=vision.rebaseAffineTransform(baseTransform,{...estimatedMotion,confidence:.95},{minConfidence:.5,maxMotion:20,maxRotation:.3});
 assert.ok(measuredRebase,'measured credible motion should rebase calibration');
 const measuredPoint={x:83,y:103};
