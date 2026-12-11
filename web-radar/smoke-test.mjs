@@ -120,6 +120,33 @@ assert.ok(Math.hypot(rebasedPlayerWorld.x-beforeWorld.x,rebasedPlayerWorld.y-bef
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,confidence:.1}),null,'low-confidence motion must not rebase calibration');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,scale:1.8}),null,'extreme zoom must not rebase calibration');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,rotation:.8}),null,'extreme rotation must not rebase calibration');
+// End-to-end geometry: estimate a real pan/zoom/rotation from landmarks, reject
+// one bad match, then use that measured motion to preserve player position+heading.
+const measuredFixture={dx:-6.5,dy:4.25,scale:1.075,rotation:-.14};
+const mcs=Math.cos(measuredFixture.rotation),msn=Math.sin(measuredFixture.rotation);
+const anchors=[{x:28,y:31},{x:132,y:26},{x:119,y:126},{x:35,y:118},{x:78,y:74}];
+const landmarkPairs=anchors.map((p,i)=>({sx:p.x,sy:p.y,
+  tx:measuredFixture.scale*(mcs*p.x-msn*p.y)+measuredFixture.dx,
+  ty:measuredFixture.scale*(msn*p.x+mcs*p.y)+measuredFixture.dy}));
+landmarkPairs.push({sx:58,sy:42,tx:145,ty:9}); // deliberate false correspondence
+const estimatedMotion=vision.estimateSimilarityRansac(landmarkPairs,{threshold:.01});
+assert.ok(estimatedMotion,'similarity RANSAC should recover motion with one false landmark');
+assert.equal(estimatedMotion.inliers,5,'similarity RANSAC should reject the false landmark');
+assert.ok(Math.abs(estimatedMotion.scale-measuredFixture.scale)<1e-8&&Math.abs(estimatedMotion.rotation-measuredFixture.rotation)<1e-8,'estimated zoom and rotation should match the known camera motion');
+const measuredRebase=vision.rebaseAffineTransform(baseTransform,{...estimatedMotion,confidence:.95},{minConfidence:.5,maxMotion:20,maxRotation:.3});
+assert.ok(measuredRebase,'measured credible motion should rebase calibration');
+const measuredPoint={x:83,y:103};
+const measuredNext={x:estimatedMotion.scale*(mcs*measuredPoint.x-msn*measuredPoint.y)+estimatedMotion.dx,
+  y:estimatedMotion.scale*(msn*measuredPoint.x+mcs*measuredPoint.y)+estimatedMotion.dy};
+const measuredWorld=vision.applyAffineTransform(baseTransform,measuredPoint);
+const measuredNextWorld=vision.applyAffineTransform(measuredRebase,measuredNext);
+assert.ok(Math.hypot(measuredWorld.x-measuredNextWorld.x,measuredWorld.y-measuredNextWorld.y)<1e-9,'estimated motion rebase must keep player position fixed in world space');
+for(const heading of [0,45,90,180,270,359]){
+  const movedHeading=(heading+measuredFixture.rotation*180/Math.PI+360)%360;
+  const worldBefore=vision.transformHeading(baseTransform,heading);
+  const worldAfter=vision.transformHeading(measuredRebase,movedHeading);
+  assert.ok(Math.abs(((worldAfter-worldBefore+540)%360)-180)<1e-8,'estimated motion rebase must preserve player compass heading');
+}
 // Synthetic deterministic minimap: static scenery pans while the center HUD stays fixed.
 const trackingFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const v=(x*73+y*151+x*y*19+(x^y)*37)%256,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=v;previous[i+3]=255;current[i]=current[i+1]=current[i+2]=18;current[i+3]=255;}for(let y=0;y<height;y++)for(let x=0;x<width;x++){const nx=x+3,ny=y-2;if(nx>=0&&nx<width&&ny>=0&&ny<height){const s=(y*width+x)*4,d=(ny*width+nx)*4;current[d]=previous[s];current[d+1]=previous[s+1];current[d+2]=previous[s+2];}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
 const trackedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,trackingFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
