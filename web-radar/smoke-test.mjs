@@ -532,6 +532,13 @@ try {
   assert.equal(layerAssetStatus.total, layerManifest.layers.length, 'floor asset status should enumerate every registered layer');
   assert.equal(layerAssetStatus.layers.length, layerManifest.layers.length, 'floor asset status should return one record per registered layer');
   assert.equal(new Set(layerAssetStatus.layers.map(item => item.id)).size, layerManifest.layers.length, 'floor asset status IDs should be unique');
+  assert.ok(layerAssetStatus.layers.every(item =>
+    typeof item.integrity === 'string' &&
+    (item.available === true ? item.integrity === 'verified' && /^[a-f0-9]{64}$/.test(item.sha256) :
+      item.integrity !== 'verified' && item.sha256 == null)
+  ), 'floor assets must only be marked available after a valid SHA-256 integrity check');
+  assert.equal(layerAssetStatus.available, layerAssetStatus.layers.filter(item => item.available).length,
+    'floor asset available count must match integrity-verified layer records');
   assert.ok(layerAssetStatus.layers.every(item => item.path.startsWith('/maps/layers/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes) && Number.isInteger(item.width) && Number.isInteger(item.height)), 'floor asset status should expose safe paths, availability, sizes, and dimensions');
   for (const item of layerAssetStatus.layers) {
     const declared = layerManifest.layers.find(layer => layer.id === item.id);
