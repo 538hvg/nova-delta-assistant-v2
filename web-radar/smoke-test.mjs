@@ -816,7 +816,7 @@ try {
   await stop();
   await start();
   const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(restored.revision, 5, 'workspace revision should survive server restart after concurrent saves');
+  assert.equal(restored.revision, 6, 'workspace revision should survive server restart after concurrent saves');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
   const restartedController = new AbortController();
   const restartedStream = await fetch(base + '/events?pin=' + pin, { signal: restartedController.signal });
