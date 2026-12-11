@@ -1,0 +1,132 @@
+(() => {
+  'use strict';
+  const MAPS = ['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站'];
+  const $ = id => document.getElementById(id);
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  let dataset = null;
+  let searchText = '';
+  let category = 'all';
+
+  function selectedMap() {
+    const value = $('mapSelect')?.value;
+    return MAPS.includes(value) ? value : '零号大坝';
+  }
+  function matchingLeads() {
+    if (!dataset) return [];
+    const query = searchText.trim().toLocaleLowerCase();
+    return dataset.leads.filter(lead => {
+      if (lead.map !== selectedMap()) return false;
+      if (category !== 'all' && lead.category !== category) return false;
+      if (!query) return true;
+      return [lead.name,lead.area,lead.floor,lead.positionDescription,lead.notes,...(lead.conflicts||[])]
+        .filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
+    });
+  }
+  function fillPointForm(lead) {
+    const sourceMap = new Map(dataset.sources.map(source => [source.id, source]));
+    const sourceText = (lead.sourceIds || []).map(id => {
+      const source = sourceMap.get(id);
+      return source ? source.title + ' (' + source.url + ')' : id;
+    }).join('；');
+    const details = [
+      lead.positionDescription,
+      lead.notes ? '攻略备注：' + lead.notes : '',
+      lead.conflicts?.length ? '来源冲突/待核对：' + lead.conflicts.join('；') : '',
+      '研究候选，尚未实测核验；此条没有地图坐标。'
+    ].filter(Boolean).join(' ');
+    $('pointName').value = lead.name;
+    $('pointType').value = lead.type;
+    $('pointCategory').value = lead.category;
+    $('spawnBehavior').value = ['fixed','random','chance','unknown'].includes(lead.spawnBehavior) ? lead.spawnBehavior : 'unknown';
+    $('pointFloor').value = lead.floor || '';
+    $('pointSubtype').value = lead.area || '';
+    $('pointCondition').value = details.slice(0, 240);
+    $('pointSource').value = ('研究线索：' + sourceText).slice(0, 500);
+    $('pointStatus').value = 'unverified';
+    const notice = $('researchLeadNotice');
+    notice.textContent = '已带入候选描述：' + lead.name + '。尚未添加坐标；请核对当前地图和楼层后，在底图上手动点选准确位置。未实测前保持“待核验”。';
+    $('pointName').focus();
+    $('pointName').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function render() {
+    const panel = $('researchLeadPanel');
+    if (!panel || !dataset) return;
+    const leads = matchingLeads();
+    const summary = $('researchLeadSummary');
+    summary.textContent = selectedMap() + '：' + leads.length + ' 条候选（全库 ' + dataset.leads.length + ' 条，均未映射坐标）';
+    const list = $('researchLeadList');
+    list.replaceChildren();
+    if (!leads.length) {
+      list.append(make('div','没有匹配的文字线索。','small'));
+      return;
+    }
+    for (const lead of leads) {
+      const card = make('div',null,'research-lead-card');
+      const top = make('div',null,'research-lead-top');
+      top.append(make('strong',lead.name));
+      top.append(make('span',lead.category === 'valuable' ? '大红候选' : '房卡候选','research-lead-tag'));
+      card.append(top);
+      card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
+      card.append(make('p',lead.positionDescription,'research-lead-description'));
+      if (lead.conflicts?.length) card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
+      const button = make('button','带入点位表单','research-lead-use');
+      button.type = 'button';
+      button.addEventListener('click',() => fillPointForm(lead));
+      card.append(button);
+      list.append(card);
+    }
+  }
+  function mount() {
+    const aside = document.querySelector('.left');
+    if (!aside || $('researchLeadPanel')) return;
+    const panel = make('section',null,'panel full');
+    panel.id = 'researchLeadPanel';
+    const heading = make('h3','资料候选点 / RESEARCH LEADS');
+    panel.append(heading);
+    panel.append(make('div','只提供文字线索，不代表已确认刷新坐标。选择候选只会填写点位表单，不会自动在地图上落点。','notice full'));
+    const search = make('input');
+    search.id = 'researchLeadSearch';
+    search.type = 'search';
+    search.placeholder = '搜索名称、区域、楼层或位置描述';
+    search.addEventListener('input',() => {searchText=search.value;render()});
+    panel.append(search);
+    const filter = make('select');
+    filter.id = 'researchLeadCategory';
+    for (const [value,label] of [['all','全部候选'],['valuable','大红候选'],['card','房卡候选']]) {
+      const option = make('option',label); option.value=value; filter.append(option);
+    }
+    filter.addEventListener('change',() => {category=filter.value;render()});
+    panel.append(filter);
+    const summary = make('div','正在加载研究线索…','small');
+    summary.id = 'researchLeadSummary';
+    panel.append(summary);
+    const notice = make('div','选择一条候选后，将描述带入左侧点位表单。','notice full');
+    notice.id = 'researchLeadNotice';
+    panel.append(notice);
+    const list = make('div');
+    list.id = 'researchLeadList';
+    panel.append(list);
+    aside.append(panel);
+    $('mapSelect')?.addEventListener('change',render);
+  }
+  async function init() {
+    mount();
+    try {
+      const response = await fetch('/data/point-research-leads.json');
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      dataset = await response.json();
+      if (!Array.isArray(dataset.leads) || !Array.isArray(dataset.sources)) throw new Error('资料格式无效');
+      render();
+    } catch (error) {
+      const summary = $('researchLeadSummary');
+      if (summary) summary.textContent = '研究线索加载失败：' + error.message;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
