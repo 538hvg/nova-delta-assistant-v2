@@ -90,7 +90,8 @@ function validWorkspace(state) {
   return entries.every(([name, map]) => {
     if (!allowedMaps.has(name) || !map || typeof map !== 'object' ||
         !Array.isArray(map.points) || map.points.length > 2000 ||
-        !Array.isArray(map.route) || map.route.length > 2000) return false;
+        !Array.isArray(map.route) || map.route.length > 2000 ||
+        (map.layerId != null && map.layerId !== '' && (typeof map.layerId !== 'string' || layerById.get(map.layerId)?.map !== name))) return false;
     if (!map.points.every(point => point && typeof point.id === 'string' &&
         point.id.length > 0 && point.id.length <= 128 &&
         typeof point.name === 'string' && point.name.length <= 160 &&
@@ -130,7 +131,8 @@ function validWorkspace(state) {
       }
     }
     if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
-        !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1)) return false;
+        !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1 ||
+        (map.player.layerId != null && map.player.layerId !== '' && (typeof map.player.layerId !== 'string' || layerById.get(map.player.layerId)?.map !== name))) return false;
     return map.image == null || typeof map.image === 'string';
   });
 }
