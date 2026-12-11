@@ -80,6 +80,16 @@ const motionGuard = vision.createMotionContinuityGuard({ maxFailures: 2, maxFail
 assert.equal(motionGuard.update({ dx: 1, dy: 1, confidence: 0.9 }, now).accepted, true, 'credible motion should be accepted');
 assert.equal(motionGuard.update(null, now + 10).invalidate, false, 'one tracking miss should not invalidate calibration');
 assert.equal(motionGuard.update(null, now + 20).invalidate, true, 'repeated tracking misses should invalidate calibration');
+const rollbackGuard=vision.createMotionContinuityGuard({maxFailures:10,maxFailureMs:500});
+assert.equal(rollbackGuard.update(null,1000).invalidate,false,'first miss should start monotonic failure timer');
+assert.equal(rollbackGuard.update(null,1200).invalidate,false,'elapsed timer should remain below threshold');
+assert.equal(rollbackGuard.update(null,900).invalidate,false,'backward clock movement must not produce negative elapsed time');
+assert.equal(rollbackGuard.update(null,1500).invalidate,true,'clock rollback must not postpone invalidation after 500ms elapsed');
+const invalidClockGuard=vision.createMotionContinuityGuard({maxFailures:10,maxFailureMs:500});
+assert.equal(invalidClockGuard.update(null,2000).invalidate,false,'valid timestamp should start timer');
+assert.equal(invalidClockGuard.update(null,Number.NaN).invalidate,false,'non-finite timestamp must not poison elapsed-time tracking');
+assert.equal(invalidClockGuard.update(null,2499).invalidate,false,'invalid timestamp should not trigger premature invalidation');
+assert.equal(invalidClockGuard.update(null,2500).invalidate,true,'timer should still invalidate at its elapsed-time threshold');
 const catalogSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'point-catalog.js'), 'utf8'), catalogSandbox);
 const pointCatalog = catalogSandbox.NovaPointCatalog;
