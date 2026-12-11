@@ -130,7 +130,7 @@ assert.ok(Math.abs(joinedMarker.x-.5)<.035&&Math.abs(joinedMarker.y-.5)<.035,'jo
 assert.ok(Number.isFinite(joinedMarker.heading),'joined pointer should provide a heading');
 assert.ok(joinedMarker.heading>=20&&joinedMarker.heading<=100,'upper-right pointer should resolve to an upper-right heading');
 
-const ambiguousGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(discOnlyFixture.data);const paintDisc=(cx,cy)=>{for(let y=cy-5;y<=cy+5;y++)for(let x=cx-5;x<=cx+5;x++)if((x-cx)**2+(y-cy)**2<=25){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}};paintDisc(112,120);paintDisc(128,120);return {width,height,data};})();
+const ambiguousGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const paintDisc=(cx,cy)=>{for(let y=cy-5;y<=cy+5;y++)for(let x=cx-5;x<=cx+5;x++)if((x-cx)**2+(y-cy)**2<=25){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}};paintDisc(112,120);paintDisc(128,120);return {width,height,data};})();
 assert.equal(vision.detectGreenPlayerMarker(ambiguousGreenFixture),null,'two equally plausible green badges equally close to the minimap center must be rejected as ambiguous');
 assert.equal(vision.detectGreenPlayerMarker({width:240,height:240,data:new Uint8ClampedArray(240*240*4)}),null,'empty frame should not invent a player marker');
 const now = 1_800_000_000_000;
