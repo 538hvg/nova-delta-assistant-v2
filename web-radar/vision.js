@@ -45,6 +45,18 @@
       return (1-Math.min(1,center))*.48+aspect*.22+Math.min(1,fill/.72)*.16+sizePrior*.14;
     };
     badges.sort((a,b)=>badgeScore(b)-badgeScore(a));
+    // Fail closed when two similarly plausible green badges are equally close to
+    // the minimap center. Picking the first scan-order candidate would create a
+    // confident but arbitrary player jump when HUD/map icons overlap the ROI.
+    if(badges.length>1){
+      const first=badges[0],second=badges[1];
+      const firstScore=badgeScore(first),secondScore=badgeScore(second);
+      const firstCenter=Math.hypot(first.x-cx,first.y-cy)/Math.max(1,roi);
+      const secondCenter=Math.hypot(second.x-cx,second.y-cy)/Math.max(1,roi);
+      const ambiguityMargin=Number.isFinite(options.ambiguityMargin)?Math.max(0,options.ambiguityMargin):.015;
+      const centerTie=Number.isFinite(options.centerTie)?Math.max(0,options.centerTie):.04;
+      if(Math.abs(firstScore-secondScore)<=ambiguityMargin&&Math.abs(firstCenter-secondCenter)<=centerTie)return null;
+    }
     const badge=badges[0];
     // A small pointer can touch the numbered disc and become one connected component.
     // The coordinate medians remain close to the circular core even when a narrow
