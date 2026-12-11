@@ -118,6 +118,13 @@
       "url": "https://post.smzdm.com/p/a82ee40q/",
       "publishedAt": "",
       "notes": "攻略汇总称潮汐监狱有6个露天房卡点，位置分布于放风区、牢区、食堂、屏蔽区休息区；与2025年六点攻略存在位置描述差异。"
+    },
+    {
+      "id": "vgo-az3-card-223085-2026-06-30",
+      "title": "VGO article 223085 (legacy source reference; title/category association unresolved)",
+      "url": "https://www.vgover.com/zh-tw/news/223085",
+      "publishedAt": "2026-06-30",
+      "notes": "Legacy research leads reference this ID as a card-point source, while the source registry also records the same URL under a red-loot article ID. Kept as an explicit unresolved alias rather than silently merging or reclassifying the evidence."
     }
   ],
   "leads": [
@@ -138,7 +145,8 @@
         "vgo-az3-card-223085-2026-06-30"
       ],
       "conflicts": [],
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-card-old-academy",
@@ -157,7 +165,8 @@
         "vgo-az3-card-223085-2026-06-30"
       ],
       "conflicts": [],
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-card-turbine-2f",
@@ -176,7 +185,8 @@
         "vgo-az3-card-223085-2026-06-30"
       ],
       "conflicts": [],
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-card-turbine-3f",
@@ -196,7 +206,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "lootLead": "攻略称该房间可能产出高价值反应堆冷却核心；不是已核实的大红固定刷新坐标。"
+      "lootLead": "攻略称该房间可能产出高价值反应堆冷却核心；不是已核实的大红固定刷新坐标。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-card-pressurized-water-reactor",
@@ -217,7 +228,8 @@
       "conflicts": [
         "楼层与桌面位置不一致，必须实机核对后才能落点。"
       ],
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-card-stellarator",
@@ -238,7 +250,8 @@
       "conflicts": [
         "桌面参照物描述有差异，需实机核对。"
       ],
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-spent-fuel-red-building",
@@ -255,7 +268,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-spent-fuel-sculpture",
@@ -272,7 +286,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-academy-hall-left",
@@ -289,7 +304,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-academy-hall-right",
@@ -306,7 +322,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-academy-radiation-3f",
@@ -323,7 +340,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-power-left-control",
@@ -340,7 +358,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-power-storage",
@@ -357,7 +376,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-power-right-room",
@@ -374,7 +394,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-core-wash-hole",
@@ -391,7 +412,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-core-round-pit",
@@ -408,7 +430,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-turbine-control-2f",
@@ -425,7 +448,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-core-shutdown-control",
@@ -442,7 +466,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-coffin-zipline",
@@ -459,7 +484,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-coffin-corridor",
@@ -476,7 +502,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-wastewater-office",
@@ -493,7 +520,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-pwr-warehouse-2f",
@@ -510,7 +538,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-pwr-pit",
@@ -527,7 +556,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-pwr-control-2f",
@@ -544,7 +574,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-stellarator-2f",
@@ -561,7 +592,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-seawater-catwalk",
@@ -578,7 +610,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-seawater-bridge",
@@ -595,7 +628,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-keyloose-seawater-basement",
@@ -612,7 +646,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。"
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-transport-decon",
@@ -630,7 +665,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-academy-platform",
@@ -648,7 +684,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-spent-fuel-red-house",
@@ -666,7 +703,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-spent-fuel-round-platform",
@@ -684,7 +722,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-power-left-shelf",
@@ -702,7 +741,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-power-middle-shelf",
@@ -720,7 +760,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-core-left-lift",
@@ -738,7 +779,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-core-round-console",
@@ -756,7 +798,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-sarcophagus-left-house",
@@ -774,7 +817,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-wastewater-office",
@@ -792,7 +836,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-wastewater-blue-tower",
@@ -810,7 +855,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-pwr-warehouse",
@@ -828,7 +874,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-seawater-underground-tank",
@@ -846,7 +893,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-stellarator-radiation-room",
@@ -864,7 +912,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "az3-red15-seawater-lower-underground",
@@ -882,7 +931,8 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。"
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
     },
     {
       "id": "zero-card-visitor-2f",
