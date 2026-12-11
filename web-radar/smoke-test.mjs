@@ -59,6 +59,10 @@ const markerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(
 const competingGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(markerFixture.data);for(let y=104;y<=136;y++)for(let x=136;x<=166;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
 const competingGreenMarker=vision.detectGreenPlayerMarker(competingGreenFixture);
 assert.ok(competingGreenMarker&&Math.abs(competingGreenMarker.x-.5)<.035&&Math.abs(competingGreenMarker.y-.5)<.035,'centered player badge should beat a larger nearby green distractor');
+assert.deepEqual(vision.fitPreviewDimensions(1600,900),{width:320,height:180},'wide minimap crops should retain their source aspect ratio');
+assert.deepEqual(vision.fitPreviewDimensions(600,900),{width:160,height:240},'tall minimap crops should retain their source aspect ratio');
+assert.deepEqual(vision.fitPreviewDimensions(160,120),{width:160,height:120},'small minimap crops should not be enlarged');
+assert.equal(vision.fitPreviewDimensions(0,120),null,'invalid crop dimensions must be rejected');
 assert.equal(vision.isReliableHeading({heading:90,headingConfidence:.51,confidence:.8}),false,'weak green pointer evidence must not be treated as a reliable heading');
 assert.equal(vision.isReliableHeading({heading:90,headingConfidence:.7,confidence:.8}),true,'credible green pointer evidence should permit heading display');
 assert.equal(vision.isReliableHeading({heading:90,confidence:.8}),true,'legacy white-arrow detections should use their overall confidence');
