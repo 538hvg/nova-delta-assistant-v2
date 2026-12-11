@@ -136,6 +136,23 @@ for (const [mapName, assetPath] of Object.entries(mapAssets)) {
 }
 
 const layerManifest = JSON.parse(await readFile(path.join(root, 'maps/layers.manifest.json'), 'utf8'));
+const workspaceValidatorMatch=radarHtml.match(/function validateWorkspace\\(v\\)\\{[\\s\\S]*?return v\\}/);
+assert.ok(workspaceValidatorMatch,'browser should expose a workspace import validator');
+const validateWorkspace=vm.runInNewContext('('+workspaceValidatorMatch[0]+')',{layerManifest});
+const importFixture={map:'长弓溪谷',maps:{'长弓溪谷':{points:[
+  {id:'import-floor-a',name:'1F楼梯口',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
+  {id:'import-floor-b',name:'2F楼梯口',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
+],route:[],transitions:[{id:'import-stairs',from:'import-floor-a',to:'import-floor-b',kind:'stairs',cost:5,verified:true}]}}};
+assert.equal(validateWorkspace(importFixture),importFixture,'browser workspace import should accept a valid verified floor transition');
+const badImportKind=JSON.parse(JSON.stringify(importFixture));badImportKind.maps['长弓溪谷'].transitions[0].kind='teleporter';
+assert.throws(()=>validateWorkspace(badImportKind),/跨楼层连接字段无效/,'browser import must reject unsupported transition kinds');
+const badImportEndpoint=JSON.parse(JSON.stringify(importFixture));badImportEndpoint.maps['长弓溪谷'].transitions[0].to='missing-point';
+assert.throws(()=>validateWorkspace(badImportEndpoint),/跨楼层连接的两端/,'browser import must reject missing transition endpoints');
+const badImportFloor=JSON.parse(JSON.stringify(importFixture));badImportFloor.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
+assert.throws(()=>validateWorkspace(badImportFloor),/跨楼层连接的两端/,'browser import must reject same-floor transitions');
+const duplicateImportTransition=JSON.parse(JSON.stringify(importFixture));duplicateImportTransition.maps['长弓溪谷'].transitions.push({...duplicateImportTransition.maps['长弓溪谷'].transitions[0],from:'import-floor-b',to:'import-floor-a'});
+assert.throws(()=>validateWorkspace(duplicateImportTransition),/ID 重复/,'browser import must reject duplicate transition IDs');
+
 assert.equal(layerManifest.schemaVersion, 1, 'floor manifest should use schema version 1');
 assert.equal(layerManifest.coordinateSystem, 'normalized-image-uv', 'floor manifest should declare its coordinate system');
 assert.ok(Array.isArray(layerManifest.layers) && layerManifest.layers.length > 0, 'floor manifest should contain registered layers');
