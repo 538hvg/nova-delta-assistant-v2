@@ -29,7 +29,7 @@ const arrowFixture = heading => {
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
     const dx=x-cx,dy=y-cy,along=dx*ux+dy*uy,side=Math.abs(dx*px+dy*py);
     const t=(along+length/2)/length;
-    if(t>=0&&t<=1&&side<=1+t*halfWidth){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}
+    if(t>=0&&t<=1&&side<=1+(1-t)*halfWidth){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}
   }
   return {width,height,data};
 };
