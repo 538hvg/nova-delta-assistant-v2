@@ -52,3 +52,8 @@ for(const layer of manifest.layers) {
 }
 console.log('Layer audit: '+present+'/'+manifest.layers.length+' image files present; '+missing+' pending.');
 if(missing) console.warn('Missing image binaries are not bundled yet. Do not treat these layers as calibrated.');
+const strict = process.argv.includes('--strict');
+if (missing && strict) {
+  console.error('STRICT AUDIT FAILED: all registered floor-layer image binaries must be bundled.');
+  process.exitCode = 1;
+}
