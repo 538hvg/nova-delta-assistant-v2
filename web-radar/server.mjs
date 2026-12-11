@@ -107,7 +107,9 @@ function validWorkspace(state) {
         (point.verification == null || ['unverified','community','verified'].includes(point.verification)) &&
         (point.category == null || ['valuable','card','outdoor','other'].includes(point.category)) &&
         (point.spawnBehavior == null || ['fixed','random','chance','unknown'].includes(point.spawnBehavior)))) return false;
-    if (!map.route.every(id => typeof id === 'string' && id.length <= 128)) return false;
+    const pointIds = new Set();
+    for (const point of map.points) { if (pointIds.has(point.id)) return false; pointIds.add(point.id); }
+    if (!map.route.every(id => typeof id === 'string' && id.length <= 128 && pointIds.has(id))) return false;
     if (map.transitions != null) {
       if (!Array.isArray(map.transitions) || map.transitions.length > 1000) return false;
       const pointById = new Map(map.points.map(point => [point.id, point]));
