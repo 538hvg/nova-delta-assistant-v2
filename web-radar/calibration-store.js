@@ -1,6 +1,6 @@
 (function(root){
   'use strict';
-  function getCalibrationSlot(mapState, layerId){
+  function getCalibrationSlot(mapState, layerId, signature){
     if(!mapState||typeof mapState!=='object')throw new TypeError('mapState is required');
     const key=typeof layerId==='string'&&layerId?layerId:'__base__';
     if(!mapState.calibrationSets||typeof mapState.calibrationSets!=='object'||Array.isArray(mapState.calibrationSets))mapState.calibrationSets=Object.create(null);
@@ -12,6 +12,11 @@
     }
     const slot=mapState.calibrationSets[key];
     if(!Array.isArray(slot.pairs))slot.pairs=[];
+    // A floor calibration belongs to one exact image identity. If its manifest
+    // path, dimensions or content hash changes, old coordinates are unsafe.
+    if(typeof signature==='string'&&signature){
+      if(slot.signature!==signature){slot.pairs=[];slot.transform=null;slot.signature=signature;}
+    }
     if(!Object.prototype.hasOwnProperty.call(slot,'transform'))slot.transform=null;
     return slot;
   }
