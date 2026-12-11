@@ -131,7 +131,7 @@ assert.ok(joinedMarker.heading>=20&&joinedMarker.heading<=100,'upper-right point
 
 assert.equal(vision.detectGreenPlayerMarker({width:240,height:240,data:new Uint8ClampedArray(240*240*4)}),null,'empty frame should not invent a player marker');
 const now = 1_800_000_000_000;
-const fresh = { sourceId: 'pc-a', capturedAt: now - 250, x: 0.4, y: 0.6 };
+const fresh = { source: 'PC游戏画面', sourceId: 'pc-a', capturedAt: now - 250, x: 0.4, y: 0.6 };
 assert.equal(vision.isFreshTelemetry(fresh, null, now, 1800), true, 'recent telemetry should be accepted');
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 1801 }, null, now, 1800), false, 'stale telemetry should be rejected');
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now + 500 }, null, now, 1800), true, 'small device clock skew should be tolerated');
