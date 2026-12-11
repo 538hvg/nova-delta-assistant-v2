@@ -2,7 +2,11 @@ export function validateLayerManifest(manifest, allowedMaps) {
   const fail = message => { throw new Error('Invalid floor layer manifest: ' + message); };
   if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest) ||
       manifest.schemaVersion !== 1 || manifest.coordinateSystem !== 'normalized-image-uv' ||
-      !Array.isArray(manifest.layers) || manifest.layers.length > 500) {
+      !Array.isArray(manifest.layers) || manifest.layers.length < 1 || manifest.layers.length > 500 ||
+      !manifest.policy || manifest.policy.calibration !== 'PENDING' ||
+      manifest.policy.pointCoordinatesMustBeLayerScoped !== true ||
+      manifest.policy.neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition !== true ||
+      typeof manifest.policy.verification !== 'string' || !manifest.policy.verification.trim()) {
     fail('invalid schema or layer list');
   }
   const ids = new Set(), images = new Set();
