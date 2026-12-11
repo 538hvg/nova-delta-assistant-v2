@@ -28,6 +28,8 @@ jobs:
         run: node --check web-radar/calibration-store.js
       - name: Check local minimap vision syntax
         run: node --check web-radar/vision.js
+      - name: Check research lead browser UI syntax
+        run: node --check web-radar/research-leads-ui.js
       - name: Check browser script syntax
         run: |
           python3 - <<'PY'
