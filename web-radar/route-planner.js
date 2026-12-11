@@ -63,7 +63,7 @@
       if(!edge||edge.verified!==true||!byId.has(edge.from)||!byId.has(edge.to))continue;
       if(byId.get(edge.from).layerId===byId.get(edge.to).layerId)continue;
       const cost=edge.cost;
-      if(!Number.isFinite(cost)||cost<0)continue;
+      if(!Number.isFinite(cost)||cost<0||cost>100000)continue;
       edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id||null});
       edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id||null});
     }
