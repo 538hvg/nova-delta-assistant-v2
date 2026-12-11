@@ -8,7 +8,7 @@ const auditScript = path.join(root, 'layer-asset-audit.mjs');
 const normal = spawnSync(process.execPath, [auditScript], { encoding: 'utf8' });
 assert.equal(normal.status, 0, 'the default audit should report missing assets without blocking unrelated development');
 const report = normal.stdout + normal.stderr;
-const match = report.match(/Layer audit: (\\d+)\\/(\\d+) image files present; (\\d+) pending\\./);
+const match = report.match(/Layer audit: (\d+)\/(\d+) image files present; (\d+) pending\./);
 assert.ok(match, 'the audit must report exact present and pending image counts');
 const present = Number(match[1]);
 const total = Number(match[2]);
