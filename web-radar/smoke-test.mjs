@@ -578,7 +578,7 @@ try {
   });
   assert.equal(wrongMapPlayerFloorSave.status,400,'server must reject a player marker floor belonging to another map');
 
-  const validPlayerFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, layerId:'dam-1f', points:[], route:[], player:{x:.4,y:.5,layerId:'dam-1f'} } } };
+  const validPlayerFloorWorkspace = { map:'长弓溪谷', maps:{ '长弓溪谷':{ image:null, layerId:'longbow-radar-1f', points:[], route:[], player:{x:.4,y:.5,layerId:'longbow-radar-1f'} } } };
   const validPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({sourceId:'valid-player-floor-test',state:validPlayerFloorWorkspace})
