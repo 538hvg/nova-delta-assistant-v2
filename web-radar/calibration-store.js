@@ -3,8 +3,9 @@
   function getCalibrationSlot(mapState, layerId){
     if(!mapState||typeof mapState!=='object')throw new TypeError('mapState is required');
     const key=typeof layerId==='string'&&layerId?layerId:'__base__';
-    if(!mapState.calibrationSets||typeof mapState.calibrationSets!=='object'||Array.isArray(mapState.calibrationSets))mapState.calibrationSets={};
-    if(!mapState.calibrationSets[key]){
+    if(!mapState.calibrationSets||typeof mapState.calibrationSets!=='object'||Array.isArray(mapState.calibrationSets))mapState.calibrationSets=Object.create(null);
+    else if(Object.getPrototypeOf(mapState.calibrationSets)!==null){const safe=Object.create(null);for(const name of Object.keys(mapState.calibrationSets))safe[name]=mapState.calibrationSets[name];mapState.calibrationSets=safe;}
+    if(!Object.prototype.hasOwnProperty.call(mapState.calibrationSets,key)||!mapState.calibrationSets[key]||typeof mapState.calibrationSets[key]!=='object'||Array.isArray(mapState.calibrationSets[key])){
       const legacy=key==='__base__'&&Array.isArray(mapState.calibrationPairs)
         ?{pairs:mapState.calibrationPairs,transform:mapState.calibration||null}:null;
       mapState.calibrationSets[key]=legacy||{pairs:[],transform:null};
