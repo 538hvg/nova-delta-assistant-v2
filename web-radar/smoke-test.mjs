@@ -67,6 +67,10 @@ const discOnlyFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArra
 const discOnlyMarker=vision.detectGreenPlayerMarker(discOnlyFixture);
 assert.ok(discOnlyMarker&&discOnlyMarker.detected,'green player badge remains detectable without a visible pointer');
 assert.equal(discOnlyMarker.heading,null,'badge without a credible pointer must not invent a compass heading');
+const roundDistractorFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(discOnlyFixture.data);for(let y=105;y<=109;y++)for(let x=143;x<=147;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
+const roundDistractorMarker=vision.detectGreenPlayerMarker(roundDistractorFixture);
+assert.ok(roundDistractorMarker&&roundDistractorMarker.detected,'player badge should survive a nearby round green map icon');
+assert.equal(roundDistractorMarker.heading,null,'a round green map icon must not be mistaken for a detached direction pointer');
 
 
 const joinedMarkerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const dot=(x,y)=>{const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255};for(let y=108;y<=132;y++)for(let x=108;x<=132;x++)if((x-120)**2+(y-120)**2<=144)dot(x,y);for(let y=100;y<=111;y++)for(let x=128;x<=137;x++)if(x+y<240)dot(x,y);return {width,height,data};})();
