@@ -95,7 +95,7 @@
       const stack=[start],pts=[];seen[start]=1;
       while(stack.length){const id=stack.pop(),px=id%w,py=Math.floor(id/w);pts.push([px,py]);
         for(let oy=-1;oy<=1;oy++)for(let ox=-1;ox<=1;ox++){if(!ox&&!oy)continue;const nx=px+ox,ny=py+oy;if(nx<minX||nx>maxX||ny<minY||ny>maxY)continue;const ni=ny*w+nx;if(mask[ni]&&!seen[ni]){seen[ni]=1;stack.push(ni)}}}
-      if(pts.length>=5&&pts.length<=260)components.push(pts);
+      if(pts.length>=24&&pts.length<=260)components.push(pts);
     }
     let best=null;
     for(const pts of components){
