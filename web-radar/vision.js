@@ -454,17 +454,21 @@
     const minConfidence=Number.isFinite(options.minConfidence)?options.minConfidence:.45;
     const maxFailures=Number.isFinite(options.maxFailures)?Math.max(1,Math.floor(options.maxFailures)):4;
     const maxFailureMs=Number.isFinite(options.maxFailureMs)?options.maxFailureMs:900;
-    let failures=0,firstFailureAt=null,invalidated=false;
-    function reset(){failures=0;firstFailureAt=null;invalidated=false}
+    let failures=0,firstFailureAt=null,lastTimestamp=null,invalidated=false;
+    function reset(){failures=0;firstFailureAt=null;lastTimestamp=null;invalidated=false}
     function update(motion,timestamp=Date.now()){
+      // Keep elapsed-time checks monotonic even if a caller supplies a stale or invalid clock value.
+      const observedAt=Number.isFinite(timestamp)?timestamp:(lastTimestamp??0);
+      const monotonicAt=lastTimestamp===null?observedAt:Math.max(lastTimestamp,observedAt);
+      lastTimestamp=monotonicAt;
       const valid=!!motion&&Number.isFinite(motion.confidence)&&motion.confidence>=minConfidence&&
         Number.isFinite(motion.dx)&&Number.isFinite(motion.dy)&&Math.abs(motion.dx)<=12&&Math.abs(motion.dy)<=12&&
         (motion.scale===undefined||(Number.isFinite(motion.scale)&&motion.scale>=.7&&motion.scale<=1.4))&&
         (motion.rotation===undefined||(Number.isFinite(motion.rotation)&&Math.abs(motion.rotation)<=.45));
       if(valid){reset();return {accepted:true,invalidate:false,failures:0}}
-      if(firstFailureAt===null)firstFailureAt=timestamp;
+      if(firstFailureAt===null)firstFailureAt=monotonicAt;
       failures++;
-      const invalidate=!invalidated&&(failures>=maxFailures||timestamp-firstFailureAt>=maxFailureMs);
+      const invalidate=!invalidated&&(failures>=maxFailures||monotonicAt-firstFailureAt>=maxFailureMs);
       if(invalidate)invalidated=true;
       return {accepted:false,invalidate,failures};
     }
