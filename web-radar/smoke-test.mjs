@@ -696,9 +696,9 @@ try {
     assert.equal(response.status, 200, 'concurrent workspace save should succeed');
     return (await response.json()).revision;
   }));
-  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [4,5], 'concurrent saves must receive unique sequential revisions');
+  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [5,6], 'concurrent saves must receive unique sequential revisions');
   const concurrentLatest = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(concurrentLatest.revision, 5, 'latest workspace should expose the final concurrent revision');
+  assert.equal(concurrentLatest.revision, 6, 'latest workspace should expose the final concurrent revision');
 
 
   const invalidMetadata = await fetch(base + '/api/state?pin=' + pin, {
