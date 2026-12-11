@@ -56,5 +56,7 @@ jobs:
         run: node --test web-radar/layer-asset-audit.test.mjs
       - name: Run local minimap vision tests
         run: node --test web-radar/vision.test.mjs
+      - name: Run six-map research lead integrity tests
+        run: node --test web-radar/research-leads-validation.test.mjs
       - name: Run radar sync and persistence smoke tests
         run: node web-radar/smoke-test.mjs
