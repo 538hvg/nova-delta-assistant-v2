@@ -107,10 +107,14 @@ assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now }
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '零号大坝', layerId: 'dam-1f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), true, 'matching map and floor loss should clear the live position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '长弓溪谷', layerId: 'dam-1f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), false, 'loss from another map must not clear the current position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '零号大坝', layerId: 'dam-2f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), false, 'loss from another floor must not clear the current position');
-const filter = vision.createPositionFilter({ maxStep: 0.1, confirmRadius: 0.03, alpha: 1 });
+const filter = vision.createPositionFilter({ maxStep: 0.1, confirmRadius: 0.03, alpha: 0.5 });
 assert.equal(filter.update({ x: 0.2, y: 0.2, timestamp: now }).accepted, true, 'first position should initialize filter');
 assert.equal(filter.update({ x: 0.8, y: 0.8, timestamp: now + 100 }).accepted, false, 'single large position jump should be held');
-assert.equal(filter.update({ x: 0.81, y: 0.8, timestamp: now + 200 }).accepted, true, 'consistent second jump sample should confirm relocation');
+const relocated = filter.update({ x: 0.81, y: 0.8, timestamp: now + 200 });
+assert.equal(relocated.accepted, true, 'consistent second jump sample should confirm relocation');
+assert.equal(relocated.confirmed, true, 'confirmed jump should be identified as a relocation');
+assert.equal(relocated.x, 0.81, 'confirmed relocation should not retain a lagging offset from the previous position');
+assert.equal(relocated.y, 0.8, 'confirmed relocation should use the confirmed observed y coordinate');
 assert.equal(filter.update({ x: 0.3, y: 0.3, timestamp: now + 150 }), null, 'older position sample should be rejected');
 const heading = vision.createHeadingFilter({ alpha: 0.5 });
 heading.update(359);
