@@ -137,6 +137,11 @@ assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 1801 }, null,
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now + 500 }, null, now, 1800), true, 'small device clock skew should be tolerated');
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now + 1001 }, null, now, 1800), false, 'excessive future telemetry should be rejected');
 assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 300 }, fresh, now, 1800), false, 'out-of-order telemetry should be rejected');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'pc-b',capturedAt:now},fresh,now,1800),false,'a second PC must not take over while the current source is fresh');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'pc-a',capturedAt:now},fresh,now,1800),true,'the active PC source may continue updating');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'pc-b',capturedAt:now},{...fresh,capturedAt:now-1801},now,1800),true,'a second PC may take over after the active source expires');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'',capturedAt:now},null,now,1800),false,'telemetry without a source identity must be rejected');
+
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now - 300 }, fresh), false, 'older loss event must not clear newer position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-b', capturedAt: now }, fresh), false, 'loss from another capture source must not clear position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now }, fresh), true, 'matching current loss event should clear position');
