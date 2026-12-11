@@ -444,7 +444,9 @@
       const distance=Math.hypot(point.x-last.x,point.y-last.y);
       if(distance>maxStep){
         if(pending&&Math.hypot(point.x-pending.x,point.y-pending.y)<=confirmRadius){
-          last={x:last.x+(point.x-last.x)*alpha,y:last.y+(point.y-last.y)*alpha,timestamp:point.timestamp};
+          // Two nearby samples confirm a real relocation; snap to the confirmed
+          // location instead of retaining a permanent offset from the old one.
+          last={x:point.x,y:point.y,timestamp:point.timestamp};
           pending=null;
           return {...last,accepted:true,confirmed:true};
         }
