@@ -166,7 +166,7 @@ assert.equal(filter.update({ x: 1.01, y: 0.5, timestamp: now + 400 }), null, 'ou
 const gapFilter = vision.createPositionFilter({ maxStep: 0.1, maxGapMs: 500 });
 assert.equal(gapFilter.update({ x: 0.1, y: 0.1, timestamp: 1000 }).accepted, true, 'gap filter should initialize');
 assert.equal(gapFilter.update({ x: 0.9, y: 0.9, timestamp: 1600 }).accepted, true, 'a sample after a long tracking gap should reinitialize instead of being mistaken for a teleport');
-const smoothFilter = vision.createPositionFilter({ alpha: 0.5 });
+const smoothFilter = vision.createPositionFilter({ alpha: 0.5, maxStep: 0.3 });
 smoothFilter.update({ x: 0.2, y: 0.4, timestamp: 2000 });
 const smoothed = smoothFilter.update({ x: 0.3, y: 0.6, timestamp: 2100 });
 assert.equal(smoothed.x, 0.25, 'ordinary movement should be smoothed on x');
