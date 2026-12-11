@@ -564,6 +564,27 @@ try {
   });
   assert.equal(wrongMapLayerSave.status,400,'server must reject a floor layer belonging to another map');
 
+  const wrongMapCurrentFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, layerId:'longbow-radar-1f', points:[], route:[], player:null } } };
+  const wrongMapCurrentFloorSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'wrong-current-floor-test',state:wrongMapCurrentFloorWorkspace})
+  });
+  assert.equal(wrongMapCurrentFloorSave.status,400,'server must reject a current floor belonging to another map');
+
+  const wrongMapPlayerFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[], route:[], player:{x:.4,y:.5,layerId:'longbow-radar-1f'} } } };
+  const wrongMapPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'wrong-player-floor-test',state:wrongMapPlayerFloorWorkspace})
+  });
+  assert.equal(wrongMapPlayerFloorSave.status,400,'server must reject a player marker floor belonging to another map');
+
+  const validPlayerFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, layerId:'dam-1f', points:[], route:[], player:{x:.4,y:.5,layerId:'dam-1f'} } } };
+  const validPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'valid-player-floor-test',state:validPlayerFloorWorkspace})
+  });
+  assert.equal(validPlayerFloorSave.status,200,'server should accept current floor and player marker when both belong to the map');
+
   assert.equal(denied.status, 403, 'invalid PIN must be rejected');
 
   const validTransitionState={map:'长弓溪谷',maps:{'长弓溪谷':{image:null,points:[
