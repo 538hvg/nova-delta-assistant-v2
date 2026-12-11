@@ -104,6 +104,19 @@ assert.ok(rebased,'credible pan/zoom/rotation should rebase calibration');
 const beforeWorld=vision.applyAffineTransform(baseTransform,sourcePoint);
 const afterWorld=vision.applyAffineTransform(rebased,movedPoint);
 assert.ok(Math.hypot(beforeWorld.x-afterWorld.x,beforeWorld.y-afterWorld.y)<1e-9,'rebased calibration must preserve the same world coordinate');
+// Position and compass heading must use the same affine basis after simultaneous
+// background pan, zoom and rotation. A clockwise screen rotation advances heading.
+for(const oldHeading of [0,35,90,180,270,315]){
+  const newHeading=(oldHeading+motionFixture.rotation*180/Math.PI+360)%360;
+  const oldWorldHeading=vision.transformHeading(baseTransform,oldHeading);
+  const newWorldHeading=vision.transformHeading(rebased,newHeading);
+  assert.ok(Number.isFinite(oldWorldHeading)&&Number.isFinite(newWorldHeading),'both old and rebased headings should remain transformable');
+  const headingError=Math.abs(((newWorldHeading-oldWorldHeading+540)%360)-180);
+  assert.ok(headingError<1e-8,'rebased player heading must match the original world heading after map rotation and zoom');
+}
+const movedPlayer={x:motionFixture.scale*(cs*sourcePoint.x-sn*sourcePoint.y)+motionFixture.dx,y:motionFixture.scale*(sn*sourcePoint.x+cs*sourcePoint.y)+motionFixture.dy};
+const rebasedPlayerWorld=vision.applyAffineTransform(rebased,movedPlayer);
+assert.ok(Math.hypot(rebasedPlayerWorld.x-beforeWorld.x,rebasedPlayerWorld.y-beforeWorld.y)<1e-9,'rebased player position and heading fixture must share one consistent world transform');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,confidence:.1}),null,'low-confidence motion must not rebase calibration');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,scale:1.8}),null,'extreme zoom must not rebase calibration');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,rotation:.8}),null,'extreme rotation must not rebase calibration');
