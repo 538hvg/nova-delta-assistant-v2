@@ -9,6 +9,27 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+{
+const mergeSandbox={};
+vm.runInNewContext(await readFile(path.join(root,'workspace-merge.js'),'utf8'),mergeSandbox);
+const merge=mergeSandbox.NovaWorkspaceMerge.mergeRemotePreservingLocalMaps;
+const localWorkspace={map:'巴克什',maps:{
+  '零号大坝':{points:[{id:'local-unsaved'}],route:[],player:null},
+  '巴克什':{points:[{id:'active-local'}],route:['active-local'],player:null}
+}};
+const remoteWorkspace={map:'零号大坝',maps:{
+  '零号大坝':{points:[{id:'remote-update'}],route:[],player:null},
+  '巴克什':{points:[{id:'remote-stale'}],route:[],player:null},
+  '长弓溪谷':{points:[{id:'remote-new-map'}],route:[],player:null}
+}};
+const merged=merge(localWorkspace,remoteWorkspace,new Set(['巴克什']));
+assert.equal(merged.map,'巴克什','remote snapshots must not change the locally selected map during a pending edit');
+assert.equal(merged.maps['巴克什'].points[0].id,'active-local','the locally edited map must win a same-map conflict');
+assert.equal(merged.maps['零号大坝'].points[0].id,'remote-update','unmodified maps must accept remote updates');
+assert.equal(merged.maps['长弓溪谷'].points[0].id,'remote-new-map','remote additions on other maps must be retained');
+assert.equal(remoteWorkspace.maps['巴克什'].points[0].id,'remote-stale','merge must not mutate the remote snapshot');
+}
+
 const serverFile = path.join(root, 'server.mjs');
 const dataDir = await mkdtemp(path.join(os.tmpdir(), 'nova-radar-test-'));
 const probe = createServer();
@@ -341,6 +362,9 @@ assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
 const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
+assert.ok(radarHtml.includes('/workspace-merge.js'), 'radar page should load the local/remote workspace merge module');
+assert.ok(radarHtml.includes('applyRemotePreservingLocalEdits(v.state)'), 'remote snapshots during local edits must be merged rather than dropped');
+assert.ok(radarHtml.includes('dirtyMapNames.clear()'), 'successful synchronization should clear the dirty-map set only when no newer edits exist');
 assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
 assert.ok(radarHtml.includes('/layer-image-validation.js'), 'radar page should load floor image dimension validator');
 assert.ok(radarHtml.includes('NovaLayerImageValidation.matches(layer,im.naturalWidth,im.naturalHeight)'), 'floor images must pass exact declared-dimension validation before use');
