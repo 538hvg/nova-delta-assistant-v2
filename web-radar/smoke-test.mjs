@@ -76,6 +76,10 @@ const trackingFixture=(()=>{const width=160,height=160,previous=new Uint8Clamped
 const trackedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,trackingFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
 assert.ok(trackedMotion,'textured background pan should be trackable');
 assert.ok(Math.abs(trackedMotion.dx-3)<1&&Math.abs(trackedMotion.dy+2)<1,'tracker should recover the known background pan direction and distance');
+const flatFixture=(()=>{const width=160,height=160,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=data[i*4+1]=data[i*4+2]=72;data[i*4+3]=255;}return {width,height,data};})();
+assert.equal(vision.trackMinimapSimilarity(flatFixture,flatFixture),null,'flat minimap frames must not fabricate background motion');
+const repeatedFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const value=((Math.floor(x/4)+Math.floor(y/4))%2)?235:20,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=value;previous[i+3]=255;const nx=x+2,ny=y+1;if(nx<width&&ny<height){const d=(ny*width+nx)*4;current[d]=current[d+1]=current[d+2]=value;current[d+3]=255;}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
+assert.equal(vision.trackMinimapSimilarity(repeatedFixture.previous,repeatedFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2}),null,'ambiguous repeated texture must not be accepted as a unique motion track');
 const motionGuard = vision.createMotionContinuityGuard({ maxFailures: 2, maxFailureMs: 500 });
 assert.equal(motionGuard.update({ dx: 1, dy: 1, confidence: 0.9 }, now).accepted, true, 'credible motion should be accepted');
 assert.equal(motionGuard.update(null, now + 10).invalidate, false, 'one tracking miss should not invalidate calibration');
