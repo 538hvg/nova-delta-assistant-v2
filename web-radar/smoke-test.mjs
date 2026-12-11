@@ -688,6 +688,11 @@ try {
     capturedAt: telemetryBaseTime + 15
   });
   assert.equal((await delayedLossResponse.json()).ignored, true, 'older loss event must not clear a recovered position');
+  const replayFreshResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.45, y: 0.64,
+    confidence: 0.93, capturedAt: Date.now()
+  });
+  assert.equal(replayFreshResponse.status, 200, 'fresh position should be accepted immediately before reconnect replay');
   const replayController = new AbortController();
   const replayStream = await fetch(base + '/events?pin=' + pin, { signal: replayController.signal });
   assert.equal(replayStream.status, 200, 'reconnected SSE client should open');
