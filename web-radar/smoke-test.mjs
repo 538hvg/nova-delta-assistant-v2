@@ -136,7 +136,7 @@ for (const [mapName, assetPath] of Object.entries(mapAssets)) {
 }
 
 const layerManifest = JSON.parse(await readFile(path.join(root, 'maps/layers.manifest.json'), 'utf8'));
-const workspaceValidatorMatch=radarHtml.match(/function validateWorkspace\\(v\\)\\{[\\s\\S]*?return v\\}/);
+const workspaceValidatorMatch=radarHtml.match(/function validateWorkspace\(v\)\{[\s\S]*?return v\}/);
 assert.ok(workspaceValidatorMatch,'browser should expose a workspace import validator');
 const validateWorkspace=vm.runInNewContext('('+workspaceValidatorMatch[0]+')',{layerManifest});
 const importFixture={map:'长弓溪谷',maps:{'长弓溪谷':{points:[
