@@ -61,7 +61,7 @@
     if(pointerArea<3){
       const nearby=components.filter(c=>c!==badge&&c.area>=Math.max(8,badge.area*.025)&&c.area<=badge.area*.38&&
         Math.hypot(c.x-coreX,c.y-coreY)>=minDim*.025&&Math.hypot(c.x-coreX,c.y-coreY)<=minDim*.13&&
-        Math.max(c.bw,c.bh)<=minDim*.10&&Math.max(c.bw,c.bh)/Math.max(1,Math.min(c.bw,c.bh))>=1.25&&c.area/(c.bw*c.bh)>=.30).sort((a,b)=>a.area-b.area);
+        Math.max(c.bw,c.bh)<=minDim*.10&&Math.max(c.bw,c.bh)/Math.max(1,Math.min(c.bw,c.bh))>=1.08&&c.area/(c.bw*c.bh)>=.30).sort((a,b)=>a.area-b.area);
       const pointer=nearby[0];
       if(pointer){pointerX=pointer.x-coreX;pointerY=pointer.y-coreY;pointerArea=pointer.area}
     }
