@@ -19,9 +19,9 @@ const base = `http://127.0.0.1:${port}`;
 let child;
 
 // Floor calibration is bound to the exact manifest image identity.
-const calibrationSandbox = {};
-vm.runInNewContext(await readFile(path.join(root, 'calibration-store.js'), 'utf8'), calibrationSandbox);
-const calibrationStore = calibrationSandbox.NovaCalibrationStore;
+const floorStoreSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'calibration-store.js'), 'utf8'), floorStoreSandbox);
+const calibrationStore = floorStoreSandbox.NovaCalibrationStore;
 const calibrationState = {};
 const imageA = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f.webp',width:1200,height:800,sha256:'abc'});
 const imageB = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f-v2.webp',width:1200,height:800,sha256:'def'});
