@@ -508,7 +508,11 @@ for (const layer of layerManifest.layers) {
   assert.equal(layer.assetStatus === 'bundled', exists, 'floor asset status must match actual file presence: ' + layer.id);
   assert.ok(['PENDING', 'CALIBRATED'].includes(layer.calibration), 'floor calibration status must be explicit: ' + layer.id);
 }
-assert.equal(layerManifest.layers.filter(layer => layer.map === 'AZ3核电站').length, 3, 'AZ3 currently registers three supplied floor layers');
+assert.equal(layerManifest.layers.length, 24, 'all 24 supplied floor layers should be registered');
+assert.equal(layerManifest.layers.filter(layer => layer.map === 'AZ3核电站').length, 7, 'AZ3 should register seven supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '巴克什').length, 3, 'Baksh should register three supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '潮汐监狱').length, 4, 'Tide Prison should register four supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '零号大坝').length, 3, 'Zero Dam should register three supplied floor layers');
 assert.equal(layerManifest.layers.filter(layer => layer.map === '长弓溪谷').length, 7, 'Longbow currently registers seven supplied floor layers');
 assert.equal(layerManifest.policy.pointCoordinatesMustBeLayerScoped, true, 'floor points must remain layer scoped');
 assert.equal(layerManifest.policy.neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition, true, 'cross-floor paths must require verified transitions');
