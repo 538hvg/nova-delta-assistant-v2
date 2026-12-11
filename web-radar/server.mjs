@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import { validateLayerManifest } from './layer-manifest-validation.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
@@ -78,7 +79,7 @@ const bundledMapFiles = Object.fromEntries(Object.entries(mapManifest.maps || {}
   .filter(([name, entry]) => allowedMaps.has(name) && typeof entry?.image === 'string' &&
     entry.image.startsWith('/maps/') && path.basename(entry.image) === entry.image.slice('/maps/'.length))
   .map(([name, entry]) => [name, path.basename(entry.image)]));
-const layerManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'maps', 'layers.manifest.json'), 'utf8'));
+const layerManifest = validateLayerManifest(JSON.parse(fs.readFileSync(path.join(ROOT, 'maps', 'layers.manifest.json'), 'utf8')), allowedMaps);
 const layerById = new Map((layerManifest.layers || []).map(layer => [layer.id, layer]));
 const allowedPointTypes = new Set(['loot','key','extract','spawn','landmark']);
 function validWorkspace(state) {
