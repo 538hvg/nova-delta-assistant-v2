@@ -36,6 +36,7 @@ const arrowFixture = heading => {
 const upArrow=vision.detectPlayerArrow(arrowFixture(0));
 assert.ok(upArrow&&upArrow.detected,'centered white upward arrow should be detected');
 assert.ok(Math.min(Math.abs(upArrow.heading),Math.abs(upArrow.heading-360))<18,'upward arrow should resolve to north');
+for(const [angle,label] of [[180,'south'],[270,'west']]){const sample=vision.detectPlayerArrow(arrowFixture(angle));assert.ok(sample&&sample.detected, label+' white arrow should be detected');const delta=Math.abs(((sample.heading-angle+540)%360)-180);assert.ok(delta<18,label+' arrow should retain its compass heading');}
 const rightArrow=vision.detectPlayerArrow(arrowFixture(90));
 assert.ok(rightArrow&&rightArrow.detected,'centered white rightward arrow should be detected');
 assert.ok(Math.abs(rightArrow.heading-90)<18,'rightward arrow should resolve to east');
