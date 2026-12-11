@@ -447,6 +447,11 @@ const routeDistance = planner.routeLength(routeOrigin, planned);
 assert.ok(Number.isFinite(routeDistance) && routeDistance > 0, 'route distance should be finite and positive');
 
 assert.equal(planner.buildRoute([], routeOrigin).length, 0, 'empty target list should produce an empty route');
+const routeFloorPoints = [{id:'floor-a',layerId:'building-1f'},{id:'floor-b',layerId:'building-1f'},{id:'floor-c',layerId:'building-2f'}];
+assert.deepEqual(Array.from(planner.routeForLayer(['floor-a','floor-b'],routeFloorPoints,'building-1f')),['floor-a','floor-b'],'route should remain visible when every target belongs to the active floor');
+assert.deepEqual(Array.from(planner.routeForLayer(['floor-a','floor-c'],routeFloorPoints,'building-1f')),[],'route spanning multiple floors must be cleared rather than drawn as a straight line');
+assert.deepEqual(Array.from(planner.routeForLayer(['missing'],routeFloorPoints,'building-1f')),[],'route with missing point IDs must be cleared');
+
 const layerNodes = [
   { id: 'dam-ground', layerId: 'zero-dam-ground', x: .2, y: .3 },
   { id: 'dam-ground-nearby', layerId: 'zero-dam-ground', x: .25, y: .35 },
