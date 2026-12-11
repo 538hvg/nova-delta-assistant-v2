@@ -132,7 +132,7 @@ function validWorkspace(state) {
     }
     if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1 ||
-        (map.player.layerId != null && map.player.layerId !== '' && (typeof map.player.layerId !== 'string' || layerById.get(map.player.layerId)?.map !== name))) return false;
+        (map.player.layerId != null && map.player.layerId !== '' && (typeof map.player.layerId !== 'string' || layerById.get(map.player.layerId)?.map !== name)))) return false;
     return map.image == null || typeof map.image === 'string';
   });
 }
