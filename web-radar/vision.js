@@ -34,7 +34,17 @@
     const badges=components.filter(c=>c.bw>=minBadge&&c.bh>=minBadge&&c.bw<=maxBadge&&c.bh<=maxBadge&&
       c.bw/c.bh>=.58&&c.bw/c.bh<=1.55&&c.area/(c.bw*c.bh)>=.24&&Math.hypot(c.x-cx,c.y-cy)<=roi*.78);
     if(!badges.length)return null;
-    badges.sort((a,b)=>b.area-a.area);
+    // Prefer the compact, near-center badge over a larger green loot/HUD symbol.
+    // Area alone is a poor discriminator: nearby map icons can be much larger.
+    const badgeScore=c=>{
+      const center=Math.hypot(c.x-cx,c.y-cy)/Math.max(1,roi*.78);
+      const aspect=Math.min(c.bw,c.bh)/Math.max(c.bw,c.bh);
+      const fill=c.area/Math.max(1,c.bw*c.bh);
+      const size=Math.sqrt(c.bw*c.bh)/Math.max(1,minDim);
+      const sizePrior=Math.exp(-Math.abs(Math.log(Math.max(.001,size)/.10))*1.4);
+      return (1-Math.min(1,center))*.48+aspect*.22+Math.min(1,fill/.72)*.16+sizePrior*.14;
+    };
+    badges.sort((a,b)=>badgeScore(b)-badgeScore(a));
     const badge=badges[0];
     // A small pointer can touch the numbered disc and become one connected component.
     // The coordinate medians remain close to the circular core even when a narrow
