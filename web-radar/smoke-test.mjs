@@ -160,8 +160,8 @@ assert.equal(relocated.confirmed, true, 'confirmed jump should be identified as 
 assert.equal(relocated.x, 0.81, 'confirmed relocation should not retain a lagging offset from the previous position');
 assert.equal(relocated.y, 0.8, 'confirmed relocation should use the confirmed observed y coordinate');
 assert.equal(filter.update({ x: 0.3, y: 0.3, timestamp: now + 150 }), null, 'older position sample should be rejected');
-assert.equal(filter.update({ x: 0.24, y: 0.22, timestamp: now + 300 }).accepted, true, 'normal movement after a rejected jump should continue from the last trusted position');
-assert.equal(filter.update({ x: 0.24, y: 0.22, timestamp: now + 300 }).accepted, true, 'equal-time duplicate samples should not corrupt the position filter');
+assert.equal(filter.update({ x: 0.24, y: 0.22, timestamp: now + 300 }).accepted, false, 'a new isolated jump after relocation should be held');
+assert.equal(filter.update({ x: 0.24, y: 0.22, timestamp: now + 300 }).accepted, true, 'a consistent equal-time confirmation should be accepted without corrupting the filter');
 assert.equal(filter.update({ x: 1.01, y: 0.5, timestamp: now + 400 }), null, 'out-of-map coordinates must be rejected');
 const gapFilter = vision.createPositionFilter({ maxStep: 0.1, maxGapMs: 500 });
 assert.equal(gapFilter.update({ x: 0.1, y: 0.1, timestamp: 1000 }).accepted, true, 'gap filter should initialize');
