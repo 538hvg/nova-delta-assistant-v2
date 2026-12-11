@@ -505,7 +505,7 @@ for (const layer of layerManifest.layers) {
   const diskPath = path.join(root, layer.image.substring(1));
   let exists = true;
   try { await stat(diskPath); } catch (error) { if (error.code === 'ENOENT') exists = false; else throw error; }
-  assert.equal(layer.assetStatus === 'bundled', exists, 'floor asset status must match actual file presence: ' + layer.id);
+  assert.equal(['bundled','bundled-in-package'].includes(layer.assetStatus), exists, 'floor asset status must match actual file presence: ' + layer.id);
   assert.ok(['PENDING', 'CALIBRATED'].includes(layer.calibration), 'floor calibration status must be explicit: ' + layer.id);
 }
 assert.equal(layerManifest.layers.length, 24, 'all 24 supplied floor layers should be registered');
