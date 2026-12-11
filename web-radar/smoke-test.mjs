@@ -462,6 +462,19 @@ try {
   assert.equal(new Set(assetStatus.maps.map(item => item.name)).size, 6, 'asset status map names should be unique');
   assert.ok(assetStatus.maps.every(item => item.path.startsWith('/maps/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes)), 'asset status should expose safe paths and availability metadata');
   for (const item of assetStatus.maps) assert.equal(item.path, mapManifest.maps[item.name].image, item.name + ' server status path should match the manifest');
+  const layerAssetResponse = await fetch(base + '/api/layer-assets');
+  assert.equal(layerAssetResponse.status, 200, 'floor-layer asset status endpoint should be available');
+  const layerAssetStatus = await layerAssetResponse.json();
+  assert.equal(layerAssetStatus.total, layerManifest.layers.length, 'floor asset status should enumerate every registered layer');
+  assert.equal(layerAssetStatus.layers.length, layerManifest.layers.length, 'floor asset status should return one record per registered layer');
+  assert.equal(new Set(layerAssetStatus.layers.map(item => item.id)).size, layerManifest.layers.length, 'floor asset status IDs should be unique');
+  assert.ok(layerAssetStatus.layers.every(item => item.path.startsWith('/maps/layers/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes) && Number.isInteger(item.width) && Number.isInteger(item.height)), 'floor asset status should expose safe paths, availability, sizes, and dimensions');
+  for (const item of layerAssetStatus.layers) {
+    const declared = layerManifest.layers.find(layer => layer.id === item.id);
+    assert.equal(item.path, declared.image, item.id + ' status path should match the floor manifest');
+    assert.equal(item.width, declared.width, item.id + ' status width should match the floor manifest');
+    assert.equal(item.height, declared.height, item.id + ' status height should match the floor manifest');
+  }
   const info = await (await fetch(base + '/api/info')).json();
   const mimeProbePath = path.join(root, 'maps', '.mime-probe.jpg');
   await writeFile(mimeProbePath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
