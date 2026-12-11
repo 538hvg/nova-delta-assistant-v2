@@ -81,6 +81,9 @@ assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 300 }, fresh,
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now - 300 }, fresh), false, 'older loss event must not clear newer position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-b', capturedAt: now }, fresh), false, 'loss from another capture source must not clear position');
 assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now }, fresh), true, 'matching current loss event should clear position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '零号大坝', layerId: 'dam-1f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), true, 'matching map and floor loss should clear the live position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '长弓溪谷', layerId: 'dam-1f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), false, 'loss from another map must not clear the current position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '零号大坝', layerId: 'dam-2f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), false, 'loss from another floor must not clear the current position');
 const filter = vision.createPositionFilter({ maxStep: 0.1, confirmRadius: 0.03, alpha: 1 });
 assert.equal(filter.update({ x: 0.2, y: 0.2, timestamp: now }).accepted, true, 'first position should initialize filter');
 assert.equal(filter.update({ x: 0.8, y: 0.8, timestamp: now + 100 }).accepted, false, 'single large position jump should be held');
