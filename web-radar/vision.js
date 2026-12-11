@@ -336,10 +336,19 @@
 
   // Least-squares 2D similarity fit for frame-to-frame landmark tracks.
   // Each pair maps (sx,sy) in the previous frame to (tx,ty) in the current.
-  function fitSimilarityTransform(pairs) {
+  function fitSimilarityTransform(pairs,options={}) {
     if(!Array.isArray(pairs))return null;
     const ps=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
     if(ps.length<2)return null;
+    // Two nearly coincident tracks can produce an arbitrary rotation/scale from
+    // a fraction of a pixel of noise. Require a real source-space baseline.
+    const minBaseline=Number.isFinite(options.minBaselineDistance)?Math.max(0,options.minBaselineDistance):4;
+    let maxBaseline2=0;
+    for(let i=0;i<ps.length-1;i++)for(let j=i+1;j<ps.length;j++){
+      const dx=ps[i].sx-ps[j].sx,dy=ps[i].sy-ps[j].sy;
+      maxBaseline2=Math.max(maxBaseline2,dx*dx+dy*dy);
+    }
+    if(maxBaseline2<minBaseline*minBaseline)return null;
     const sx=ps.reduce((s,p)=>s+p.sx,0)/ps.length,sy=ps.reduce((s,p)=>s+p.sy,0)/ps.length;
     const tx=ps.reduce((s,p)=>s+p.tx,0)/ps.length,ty=ps.reduce((s,p)=>s+p.ty,0)/ps.length;
     let den=0,ar=0,ai=0;
@@ -355,15 +364,16 @@
     const ps=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
     if(ps.length<2)return null;
     const threshold=Number.isFinite(options.threshold)?Math.max(.1,options.threshold):2.5;
+    const fitOptions={minBaselineDistance:options.minBaselineDistance};
     let best=null;
     for(let i=0;i<ps.length-1;i++)for(let j=i+1;j<ps.length;j++){
-      const model=fitSimilarityTransform([ps[i],ps[j]]);if(!model)continue;
+      const model=fitSimilarityTransform([ps[i],ps[j]],fitOptions);if(!model)continue;
       const error=p=>Math.hypot(model.a*p.sx-model.b*p.sy+model.dx-p.tx,model.b*p.sx+model.a*p.sy+model.dy-p.ty);
       const inliers=ps.filter(p=>error(p)<=threshold),sum=inliers.reduce((s,p)=>s+error(p)**2,0);
       if(inliers.length>=2&&(!best||inliers.length>best.inliers.length||(inliers.length===best.inliers.length&&sum<best.error)))best={inliers,error:sum};
     }
     if(!best||best.inliers.length<Math.max(2,Math.ceil(ps.length*.6)))return null;
-    const model=fitSimilarityTransform(best.inliers);return model?{...model,inliers:best.inliers.length,outliers:ps.length-best.inliers.length,inlierRatio:best.inliers.length/ps.length}:null;
+    const model=fitSimilarityTransform(best.inliers,fitOptions);return model?{...model,inliers:best.inliers.length,outliers:ps.length-best.inliers.length,inlierRatio:best.inliers.length/ps.length}:null;
   }
 
   // Robust affine calibration: enumerate anchor triples, score reprojection
