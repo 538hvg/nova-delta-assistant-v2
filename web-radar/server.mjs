@@ -191,9 +191,12 @@ const server = http.createServer(async (req,res)=>{
       if (!validIdentity || !validPosition || (value.type != null && !isLost)) {
         return send(res,400,{error:'Invalid telemetry'});
       }
-      const capturedAt = Number.isFinite(value.capturedAt) ? value.capturedAt : now;
-      // Reject impossible future clocks before they can poison per-source ordering.
+      const capturedAt = value.capturedAt;
+      // Require a real capture timestamp and reject frames older than the phone's
+      // live-marker freshness window before they enter per-source ordering or SSE.
+      if (!Number.isFinite(capturedAt)) return send(res,400,{error:'Telemetry timestamp is required'});
       if (capturedAt > now + 1000) return send(res,400,{error:'Telemetry timestamp is in the future'});
+      if (now - capturedAt > 1800) return send(res,400,{error:'Telemetry timestamp is stale'});
       const sourceKey = value.map + '\\0' + value.sourceId;
       const previous = latestTelemetryBySource.get(sourceKey);
       // Async request bodies can finish out of order. Never let an older frame or
