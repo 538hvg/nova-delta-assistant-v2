@@ -220,6 +220,21 @@ const measuredNext={x:estimatedMotion.scale*(mcs*measuredPoint.x-msn*measuredPoi
 const measuredWorld=vision.applyAffineTransform(baseTransform,measuredPoint);
 const measuredNextWorld=vision.applyAffineTransform(measuredRebase,measuredNext);
 assert.ok(Math.hypot(measuredWorld.x-measuredNextWorld.x,measuredWorld.y-measuredNextWorld.y)<1e-9,'estimated motion rebase must keep player position fixed in world space');
+let driftTransform=baseTransform;
+let driftPoint={x:83,y:103};
+const driftWorld=vision.applyAffineTransform(driftTransform,driftPoint);
+for(let frame=0;frame<120;frame++){
+  const step={dx:.12,dy:-.08,scale:1.001,rotation:.001,confidence:.95};
+  const cs=Math.cos(step.rotation),sn=Math.sin(step.rotation);
+  driftPoint={x:step.scale*(cs*driftPoint.x-sn*driftPoint.y)+step.dx,
+    y:step.scale*(sn*driftPoint.x+cs*driftPoint.y)+step.dy};
+  driftTransform=vision.rebaseAffineTransform(driftTransform,step,{minConfidence:.5,maxMotion:20,maxRotation:.3});
+  assert.ok(driftTransform,'small consecutive camera motions should keep calibration rebasable');
+}
+const driftWorldAfter=vision.applyAffineTransform(driftTransform,driftPoint);
+assert.ok(Math.hypot(driftWorld.x-driftWorldAfter.x,driftWorld.y-driftWorldAfter.y)<1e-8,
+  '120 consecutive translation/rotation/zoom rebases must not accumulate mathematical player-position drift');
+
 for(const heading of [0,45,90,180,270,359]){
   const movedHeading=(heading+measuredFixture.rotation*180/Math.PI+360)%360;
   const worldBefore=vision.transformHeading(baseTransform,heading);
