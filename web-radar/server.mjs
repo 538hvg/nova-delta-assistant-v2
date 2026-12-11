@@ -160,6 +160,20 @@ const server = http.createServer(async (req,res)=>{
     });
     return send(res,200,{maps,available:maps.filter(item=>item.available).length,total:maps.length});
   }
+  if (url.pathname === '/api/layer-assets' && req.method === 'GET') {
+    const layers = (layerManifest.layers || []).map(layer => {
+      const filename = path.basename(layer.image || '');
+      const safe = typeof layer.image === 'string' && layer.image.startsWith('/maps/layers/') && filename === layer.image.slice('/maps/layers/'.length);
+      const assetPath = safe ? path.join(ROOT, 'maps', 'layers', filename) : '';
+      try {
+        const stat = fs.statSync(assetPath);
+        return {id:layer.id,map:layer.map,path:layer.image,available:stat.isFile(),bytes:stat.isFile()?stat.size:0,width:layer.width,height:layer.height,calibration:layer.calibration};
+      } catch {
+        return {id:layer.id,map:layer.map,path:layer.image,available:false,bytes:0,width:layer.width,height:layer.height,calibration:layer.calibration};
+      }
+    });
+    return send(res,200,{layers,available:layers.filter(item=>item.available).length,total:layers.length});
+  }
   if (url.pathname === '/api/info' && req.method === 'GET') return send(res,200,{...(isLocalRequest(req) ? {pin:PIN} : {}),addresses:lanAddresses()});
   if (url.pathname === '/api/state' && req.method === 'GET') {
     if (!authorized(req,res,url)) return;
