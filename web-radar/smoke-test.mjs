@@ -347,6 +347,10 @@ try {
   danglingRouteState.maps['长弓溪谷'].route=['missing-point'];
   const danglingRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'dangling-route-test',state:danglingRouteState})});
   assert.equal(danglingRouteSave.status,400,'server must reject routes referencing missing points');
+  const invalidLayerTransitionState=JSON.parse(JSON.stringify(validTransitionState));
+  invalidLayerTransitionState.maps['长弓溪谷'].points[0].layerId='not-registered-layer';
+  const invalidLayerTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-layer-transition-test',state:invalidLayerTransitionState})});
+  assert.equal(invalidLayerTransitionSave.status,400,'server must reject transitions referencing unregistered floor layers');
   const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
   sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
   const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
