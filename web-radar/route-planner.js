@@ -43,6 +43,13 @@
 
   // Cross-floor travel is permitted only through explicit, verified transitions.
   // Coordinates are local to each layer and are never compared across layers.
+  function routeForLayer(route,points,layerId){
+    if(!Array.isArray(route)||!Array.isArray(points))return [];
+    const byId=new Map(points.filter(point=>point&&typeof point.id==='string').map(point=>[point.id,point]));
+    if(!route.every(id=>byId.has(id)&&(byId.get(id).layerId||'')===(layerId||'')))return [];
+    return route.slice();
+  }
+
   function buildLayerPath(nodes,transitions,startId,endId){
     if(!Array.isArray(nodes)||!Array.isArray(transitions))return null;
     const byId=new Map();
@@ -89,5 +96,5 @@
     return {nodes:path,totalCost:costs.get(endId)};
   }
 
-  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath};
+  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath,routeForLayer};
 })(typeof globalThis!=='undefined'?globalThis:this);
