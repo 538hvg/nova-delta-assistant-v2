@@ -59,6 +59,10 @@ const markerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(
 const competingGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(markerFixture.data);for(let y=104;y<=136;y++)for(let x=136;x<=166;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
 const competingGreenMarker=vision.detectGreenPlayerMarker(competingGreenFixture);
 assert.ok(competingGreenMarker&&Math.abs(competingGreenMarker.x-.5)<.035&&Math.abs(competingGreenMarker.y-.5)<.035,'centered player badge should beat a larger nearby green distractor');
+assert.equal(vision.isReliableHeading({heading:90,headingConfidence:.51,confidence:.8}),false,'weak green pointer evidence must not be treated as a reliable heading');
+assert.equal(vision.isReliableHeading({heading:90,headingConfidence:.7,confidence:.8}),true,'credible green pointer evidence should permit heading display');
+assert.equal(vision.isReliableHeading({heading:90,confidence:.8}),true,'legacy white-arrow detections should use their overall confidence');
+assert.equal(vision.isReliableHeading({heading:null,confidence:.9}),false,'missing heading must never pass reliability gate');
 const greenMarker=vision.detectGreenPlayerMarker(markerFixture);
 assert.ok(greenMarker&&greenMarker.detected,'green player badge should be detected');
 assert.ok(Math.abs(greenMarker.x-.5)<.03&&Math.abs(greenMarker.y-.5)<.03,'green player badge coordinates should identify its center');
