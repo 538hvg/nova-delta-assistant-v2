@@ -171,9 +171,12 @@ const server = http.createServer(async (req,res)=>{
       const assetPath = safe ? path.join(ROOT, 'maps', 'layers', filename) : '';
       try {
         const stat = fs.statSync(assetPath);
-        return {id:layer.id,map:layer.map,path:layer.image,available:stat.isFile(),bytes:stat.isFile()?stat.size:0,width:layer.width,height:layer.height,calibration:layer.calibration};
+        if (!safe || !stat.isFile()) throw new Error('Layer asset is not a regular file');
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(assetPath)).digest('hex');
+        const integrity = typeof layer.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(layer.sha256) && digest === layer.sha256.toLowerCase();
+        return {id:layer.id,map:layer.map,path:layer.image,available:integrity,integrity:integrity?'verified':'mismatch',bytes:stat.size,width:layer.width,height:layer.height,sha256:digest,calibration:layer.calibration};
       } catch {
-        return {id:layer.id,map:layer.map,path:layer.image,available:false,bytes:0,width:layer.width,height:layer.height,calibration:layer.calibration};
+        return {id:layer.id,map:layer.map,path:layer.image,available:false,integrity:'missing-or-invalid',bytes:0,width:layer.width,height:layer.height,sha256:null,calibration:layer.calibration};
       }
     });
     return send(res,200,{layers,available:layers.filter(item=>item.available).length,total:layers.length});
