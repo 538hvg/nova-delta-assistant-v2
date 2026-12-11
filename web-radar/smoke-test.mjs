@@ -10,6 +10,20 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 {
+const retrySandbox={};
+vm.runInNewContext(await readFile(path.join(root,'sync-retry.js'),'utf8'),retrySandbox);
+const retry=retrySandbox.NovaSyncRetry;
+assert.deepEqual([1,2,3,4,5].map(retry.delayForAttempt),[1000,2000,4000,8000,16000],'sync retries should use bounded exponential backoff');
+assert.equal(retry.delayForAttempt(0),null,'retry attempt zero must be rejected');
+assert.equal(retry.delayForAttempt(6),null,'retries beyond the configured maximum must stop');
+assert.equal(retry.delayForAttempt(1.5),null,'fractional retry attempts must be rejected');
+const html=await readFile(path.join(root,'index.html'),'utf8');
+assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
+assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
+assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
+assert.ok(html.includes('if(localEditVersion===version)dirtyMapNames.clear()'),'dirty maps must only clear after an unchanged successful sync');
+}
+{
 const mergeSandbox={};
 vm.runInNewContext(await readFile(path.join(root,'workspace-merge.js'),'utf8'),mergeSandbox);
 const merge=mergeSandbox.NovaWorkspaceMerge.mergeRemotePreservingLocalMaps;
