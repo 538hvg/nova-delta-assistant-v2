@@ -71,6 +71,11 @@ assert.ok(Math.hypot(beforeWorld.x-afterWorld.x,beforeWorld.y-afterWorld.y)<1e-9
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,confidence:.1}),null,'low-confidence motion must not rebase calibration');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,scale:1.8}),null,'extreme zoom must not rebase calibration');
 assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,rotation:.8}),null,'extreme rotation must not rebase calibration');
+// Synthetic deterministic minimap: static scenery pans while the center HUD stays fixed.
+const trackingFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const v=(x*73+y*151+x*y*19+(x^y)*37)%256,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=v;previous[i+3]=255;current[i]=current[i+1]=current[i+2]=18;current[i+3]=255;}for(let y=0;y<height;y++)for(let x=0;x<width;x++){const nx=x+3,ny=y-2;if(nx>=0&&nx<width&&ny>=0&&ny<height){const s=(y*width+x)*4,d=(ny*width+nx)*4;current[d]=previous[s];current[d+1]=previous[s+1];current[d+2]=previous[s+2];}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
+const trackedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,trackingFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
+assert.ok(trackedMotion,'textured background pan should be trackable');
+assert.ok(Math.abs(trackedMotion.dx-3)<1&&Math.abs(trackedMotion.dy+2)<1,'tracker should recover the known background pan direction and distance');
 const motionGuard = vision.createMotionContinuityGuard({ maxFailures: 2, maxFailureMs: 500 });
 assert.equal(motionGuard.update({ dx: 1, dy: 1, confidence: 0.9 }, now).accepted, true, 'credible motion should be accepted');
 assert.equal(motionGuard.update(null, now + 10).invalidate, false, 'one tracking miss should not invalidate calibration');
