@@ -116,6 +116,7 @@ function validWorkspace(state) {
         if (!transition || typeof transition.id !== 'string' || !transition.id || transition.id.length > 128 ||
             transitionIds.has(transition.id) || typeof transition.from !== 'string' || typeof transition.to !== 'string' ||
             transition.from === transition.to || typeof transition.verified !== 'boolean' ||
+            (transition.kind != null && !['stairs','elevator','ladder','passage','other'].includes(transition.kind)) ||
             !Number.isFinite(transition.cost) || transition.cost < 0 || transition.cost > 100000) return false;
         const from = pointById.get(transition.from), to = pointById.get(transition.to);
         if (!from || !to || typeof from.layerId !== 'string' || !from.layerId ||
