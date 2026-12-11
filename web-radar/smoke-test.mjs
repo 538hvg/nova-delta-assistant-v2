@@ -639,7 +639,7 @@ try {
     body: JSON.stringify(payload)
   });
   assert.equal(saved.status, 200, 'valid workspace should save');
-  assert.equal((await saved.json()).revision, 2, 'workspace write should follow the valid transition fixture save');
+  assert.equal((await saved.json()).revision, 3, 'workspace revision should include the valid floor/player ownership fixture save');
 
   const loaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(loaded.sourceId, payload.sourceId, 'saved workspace should be readable');
