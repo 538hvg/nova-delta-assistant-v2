@@ -41,6 +41,11 @@ assert.ok(rightArrow&&rightArrow.detected,'centered white rightward arrow should
 assert.ok(Math.abs(rightArrow.heading-90)<18,'rightward arrow should resolve to east');
 const rectangleFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}for(let y=117;y<=123;y++)for(let x=111;x<=129;x++){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width,height,data};})();
 assert.equal(vision.detectPlayerArrow(rectangleFixture),null,'plain white rectangular text-like block must not be mistaken for a player arrow');
+const arrowWithTextFixture=(()=>{const base=arrowFixture(90),data=new Uint8ClampedArray(base.data);for(let y=112;y<=116;y++)for(let x=141;x<=157;x++){const i=(y*base.width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
+const arrowWithText=vision.detectPlayerArrow(arrowWithTextFixture);
+assert.ok(arrowWithText&&arrowWithText.detected,'player arrow should remain detectable beside a separate white map-label stroke');
+assert.ok(Math.abs(arrowWithText.heading-90)<18,'nearby white map-label stroke must not change the arrow heading');
+
 
 const markerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const dot=(x,y,r,g,b)=>{const i=(y*width+x)*4;data[i]=r;data[i+1]=g;data[i+2]=b;data[i+3]=255};for(let y=108;y<=132;y++)for(let x=108;x<=132;x++)if((x-120)**2+(y-120)**2<=144)dot(x,y,154,230,125);for(let y=93;y<=101;y++)for(let x=129;x<=136;x++)if(x+y<235)dot(x,y,154,230,125);return {width,height,data};})();
 const competingGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(markerFixture.data);for(let y=104;y<=136;y++)for(let x=136;x<=166;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
