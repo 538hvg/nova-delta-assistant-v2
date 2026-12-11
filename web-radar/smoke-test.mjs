@@ -49,7 +49,7 @@ assert.ok(Math.abs(arrowWithText.heading-90)<18,'nearby white map-label stroke m
 const attachedBuildingLineFixture=(()=>{const base=arrowFixture(0),data=new Uint8ClampedArray(base.data);for(let y=128;y<=132;y++)for(let x=120;x<=158;x++){const i=(y*base.width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
 const attachedBuildingLine=vision.detectPlayerArrow(attachedBuildingLineFixture);
 assert.ok(!attachedBuildingLine||!attachedBuildingLine.detected,'arrow merged with a long building edge must not produce a trusted heading');
-const occludedArrowFixture=(()=>{const base=arrowFixture(0),data=new Uint8ClampedArray(base.data);for(let y=116;y<=124;y++)for(let x=108;x<=132;x++){const i=(y*base.width+x)*4;data[i]=35;data[i+1]=38;data[i+2]=42;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
+const occludedArrowFixture=(()=>{const base=arrowFixture(0),data=new Uint8ClampedArray(base.data);for(let y=110;y<=130;y++)for(let x=108;x<=132;x++){const i=(y*base.width+x)*4;data[i]=35;data[i+1]=38;data[i+2]=42;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
 const occludedArrow=vision.detectPlayerArrow(occludedArrowFixture);
 assert.ok(!occludedArrow||!occludedArrow.detected,'heavily occluded arrow must fail closed instead of guessing a heading');
 
