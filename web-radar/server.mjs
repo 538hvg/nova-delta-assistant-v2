@@ -180,12 +180,14 @@ const server = http.createServer(async (req,res)=>{
       const validIdentity = value && allowedMaps.has(value.map) &&
         typeof value.sourceId === 'string' && value.sourceId.length > 0 &&
         value.sourceId.length <= MAX_SOURCE_ID;
-      const validPosition = isLost || (
+      const validLayer = value?.layerId == null || value.layerId === '' ||
+        (typeof value.layerId === 'string' && value.layerId.length <= 128 && layerById.get(value.layerId)?.map === value.map);
+      const validPosition = validLayer && (isLost || (
         Number.isFinite(value?.x) && value.x >= 0 && value.x <= 1 &&
         Number.isFinite(value?.y) && value.y >= 0 && value.y <= 1 &&
         Number.isFinite(value?.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
         (value.heading == null || (Number.isFinite(value.heading) && value.heading >= 0 && value.heading < 360))
-      );
+      ));
       if (!validIdentity || !validPosition || (value.type != null && !isLost)) {
         return send(res,400,{error:'Invalid telemetry'});
       }
@@ -200,8 +202,8 @@ const server = http.createServer(async (req,res)=>{
         return send(res,200,{ok:true,ignored:true,receivedAt:now});
       }
       const telemetry = isLost
-        ? {type:'telemetry_lost',map:value.map,sourceId:value.sourceId,capturedAt,receivedAt:now}
-        : {type:'telemetry',map:value.map,x:value.x,y:value.y,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
+        ? {type:'telemetry_lost',map:value.map,layerId:value.layerId||'',sourceId:value.sourceId,capturedAt,receivedAt:now}
+        : {type:'telemetry',map:value.map,layerId:value.layerId||'',x:value.x,y:value.y,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
       latestTelemetryBySource.set(sourceKey,{capturedAt,type:telemetry.type});
       if (latestTelemetryBySource.size > 256) {
         const oldestKey = latestTelemetryBySource.keys().next().value;
