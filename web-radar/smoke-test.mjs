@@ -57,6 +57,20 @@ const staleWorkspace = { map: '零号大坝', maps: { '零号大坝': { player: 
 const stripped = vision.stripLiveTelemetryPlayers(staleWorkspace);
 assert.equal(stripped.maps['零号大坝'].player, null, 'persisted PC telemetry marker must be stripped');
 assert.equal(stripped.maps['长弓溪谷'].player.source, 'manual', 'manual player marker must be preserved');
+// Rebased calibration must preserve world coordinates after background pan/zoom/rotation.
+const baseTransform={a:.0012,b:-.0003,c:.12,d:.0002,e:.0011,f:.08,rms:.004};
+const sourcePoint={x:137,y:91};
+const motionFixture={dx:8,dy:-5,scale:1.12,rotation:.18,confidence:.92};
+const cs=Math.cos(motionFixture.rotation),sn=Math.sin(motionFixture.rotation);
+const movedPoint={x:motionFixture.scale*(cs*sourcePoint.x-sn*sourcePoint.y)+motionFixture.dx,y:motionFixture.scale*(sn*sourcePoint.x+cs*sourcePoint.y)+motionFixture.dy};
+const rebased=vision.rebaseAffineTransform(baseTransform,motionFixture,{minConfidence:.5,maxMotion:20,maxRotation:.3});
+assert.ok(rebased,'credible pan/zoom/rotation should rebase calibration');
+const beforeWorld=vision.applyAffineTransform(baseTransform,sourcePoint);
+const afterWorld=vision.applyAffineTransform(rebased,movedPoint);
+assert.ok(Math.hypot(beforeWorld.x-afterWorld.x,beforeWorld.y-afterWorld.y)<1e-9,'rebased calibration must preserve the same world coordinate');
+assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,confidence:.1}),null,'low-confidence motion must not rebase calibration');
+assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,scale:1.8}),null,'extreme zoom must not rebase calibration');
+assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,rotation:.8}),null,'extreme rotation must not rebase calibration');
 const motionGuard = vision.createMotionContinuityGuard({ maxFailures: 2, maxFailureMs: 500 });
 assert.equal(motionGuard.update({ dx: 1, dy: 1, confidence: 0.9 }, now).accepted, true, 'credible motion should be accepted');
 assert.equal(motionGuard.update(null, now + 10).invalidate, false, 'one tracking miss should not invalidate calibration');
