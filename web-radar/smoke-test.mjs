@@ -111,6 +111,8 @@ assert.ok(radarHtml.includes('localEditVersion=0,syncInFlight=false'), 'workspac
 assert.ok(radarHtml.includes('if(saveTimer||syncInFlight)'), 'remote workspace snapshots must not overwrite unsaved local edits');
 assert.ok(radarHtml.includes('if(localEditVersion!==version)'), 'edits made during an in-flight save must trigger a follow-up save');
 assert.ok(radarHtml.includes('id="roundReset"'), 'same-map new rounds should have an explicit tracking reset control');
+assert.ok(radarHtml.includes("['stairs','elevator','ladder','passage','other'].includes(t.kind)"), 'workspace import must reject unsupported transition kinds');
+assert.ok(radarHtml.includes('跨楼层连接的两端必须是当前地图中不同楼层的有效点位'), 'workspace import must validate transition endpoints against the selected map and distinct floors');
 assert.ok(radarHtml.includes('新对局追踪状态已重置'), 'round reset should preserve calibration and report its new tracking state');
 const mapAssets = {
   '零号大坝': '/maps/zero-dam.jpg',
@@ -303,11 +305,19 @@ try {
   const validTransitionState={map:'长弓溪谷',maps:{'长弓溪谷':{image:null,points:[
     {id:'transition-a',name:'雷达站楼梯口1F',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
     {id:'transition-b',name:'雷达站楼梯口2F',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
-  ],route:[],transitions:[{id:'stairs-test',from:'transition-a',to:'transition-b',cost:5,verified:true}],player:null}}};
+  ],route:[],transitions:[{id:'stairs-test',from:'transition-a',to:'transition-b',kind:'stairs',cost:5,verified:true}],player:null}}};
   const validTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'transition-test',state:validTransitionState})});
   assert.equal(validTransitionSave.status,200,'server should persist a verified transition between registered floors');
   const transitionLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
   assert.deepEqual(transitionLoaded.state.maps['长弓溪谷'].transitions,validTransitionState.maps['长弓溪谷'].transitions,'verified floor transitions should survive workspace GET round-trip');
+  const invalidTransitionKindState=JSON.parse(JSON.stringify(validTransitionState));
+  invalidTransitionKindState.maps['长弓溪谷'].transitions[0].kind='teleporter';
+  const invalidTransitionKindSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-transition-kind-test',state:invalidTransitionKindState})});
+  assert.equal(invalidTransitionKindSave.status,400,'server must reject unsupported floor transition kinds');
+  const duplicateTransitionIdState=JSON.parse(JSON.stringify(validTransitionState));
+  duplicateTransitionIdState.maps['长弓溪谷'].transitions.push({...duplicateTransitionIdState.maps['长弓溪谷'].transitions[0],from:'transition-b',to:'transition-a'});
+  const duplicateTransitionIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-transition-id-test',state:duplicateTransitionIdState})});
+  assert.equal(duplicateTransitionIdSave.status,400,'server must reject duplicate transition IDs');
   const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
   sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
   const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
