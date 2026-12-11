@@ -18,6 +18,7 @@ const pin = '12345678';
 const base = `http://127.0.0.1:${port}`;
 let child;
 
+{
 // Floor calibration is bound to the exact manifest image identity.
 const floorStoreSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'calibration-store.js'), 'utf8'), floorStoreSandbox);
@@ -38,6 +39,7 @@ assert.equal(floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-2f',
 const legacyFloor = {calibrationSets:{'dam-1f':{pairs:[{sx:1,sy:1,tx:.1,ty:.1}],transform:{rms:.01}}}};
 assert.equal(floorCalibrationStore.getCalibrationSlot(legacyFloor,'dam-1f',imageA).transform,null,'legacy floor calibration without an image identity must fail closed');
 
+}
 const visionSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
 const vision = visionSandbox.NovaMinimapVision;
