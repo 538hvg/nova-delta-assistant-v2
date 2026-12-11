@@ -157,6 +157,12 @@ const trackingFixture=(()=>{const width=160,height=160,previous=new Uint8Clamped
 const trackedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,trackingFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
 assert.ok(trackedMotion,'textured background pan should be trackable');
 assert.ok(Math.abs(trackedMotion.dx-3)<1&&Math.abs(trackedMotion.dy+2)<1,'tracker should recover the known background pan direction and distance');
+const occludedFrame=new Uint8ClampedArray(trackingFixture.current.data);
+for(let y=0;y<82;y++)for(let x=0;x<82;x++){const i=(y*160+x)*4;occludedFrame[i]=occludedFrame[i+1]=occludedFrame[i+2]=245;}
+const occludedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,{width:160,height:160,data:occludedFrame},{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
+assert.ok(occludedMotion,'tracking should survive a large localized HUD/occlusion region when the remaining background has coverage');
+assert.ok(Math.abs(occludedMotion.dx-3)<1&&Math.abs(occludedMotion.dy+2)<1,'localized occlusion must not pull the estimated motion away from the true pan');
+
 const flatFixture=(()=>{const width=160,height=160,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=data[i*4+1]=data[i*4+2]=72;data[i*4+3]=255;}return {width,height,data};})();
 assert.equal(vision.trackMinimapSimilarity(flatFixture,flatFixture),null,'flat minimap frames must not fabricate background motion');
 const repeatedFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const value=((Math.floor(x/4)+Math.floor(y/4))%2)?235:20,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=value;previous[i+3]=255;const nx=x+2,ny=y+1;if(nx<width&&ny<height){const d=(ny*width+nx)*4;current[d]=current[d+1]=current[d+2]=value;current[d+3]=255;}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
