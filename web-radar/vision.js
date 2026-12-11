@@ -418,6 +418,9 @@
     if(current&&Number.isFinite(current.capturedAt)&&next.capturedAt<current.capturedAt)return false;
     return true;
   }
+  function clearLivePlayerOnViewChange(player) {
+    return player?.source==='PC游戏画面' ? null : player;
+  }
   function shouldAcceptTelemetrySource(next,current,now=Date.now(),maxAge=1800) {
     if(!next||typeof next.sourceId!=='string'||!next.sourceId)return false;
     if(!current||current.source!=='PC游戏画面'||typeof current.sourceId!=='string')return true;
