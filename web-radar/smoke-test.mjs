@@ -619,6 +619,19 @@ try {
   });
   assert.equal(invalidMetadata.status, 400, 'unsupported point difficulty metadata must be rejected');
 
+  const replayController = new AbortController();
+  const replayStream = await fetch(base + '/events?pin=' + pin, { signal: replayController.signal });
+  assert.equal(replayStream.status, 200, 'reconnected SSE client should open');
+  const replayReader = replayStream.body.getReader();
+  let replayText = '';
+  for (let i = 0; i < 8 && !replayText.includes('"x":0.45'); i++) {
+    const part = await replayReader.read();
+    if (part.done) break;
+    replayText += new TextDecoder().decode(part.value);
+  }
+  assert.ok(replayText.includes('"type":"telemetry"') && replayText.includes('"sourceId":"pc-game-capture"') && replayText.includes('"x":0.45'), 'reconnected SSE client should receive the latest fresh player position');
+  replayController.abort();
+
   const controller = new AbortController();
   const stream = await fetch(base + '/events?pin=' + pin, { signal: controller.signal });
   assert.equal(stream.status, 200, 'authorized SSE connection should open');
