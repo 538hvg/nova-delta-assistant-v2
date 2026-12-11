@@ -638,6 +638,15 @@ try {
     confidence: 0.9, capturedAt: telemetryBaseTime + 60_000
   });
   assert.equal(futureTelemetryResponse.status, 400, 'impossible future telemetry timestamps should be rejected');
+  const staleTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-stale-clock', map: '零号大坝', x: 0.2, y: 0.3,
+    confidence: 0.9, capturedAt: telemetryBaseTime - 1801
+  });
+  assert.equal(staleTelemetryResponse.status, 400, 'stale telemetry must be rejected by the server before broadcast');
+  const missingTimestampResponse = await postTelemetry({
+    sourceId: 'pc-missing-clock', map: '零号大坝', x: 0.2, y: 0.3, confidence: 0.9
+  });
+  assert.equal(missingTimestampResponse.status, 400, 'telemetry without a capture timestamp must be rejected');
   const invalidLayerTelemetryResponse = await postTelemetry({
     sourceId: 'pc-invalid-layer', map: '零号大坝', layerId: 'not-a-real-floor', x: 0.2, y: 0.3,
     confidence: 0.9, capturedAt: telemetryBaseTime
