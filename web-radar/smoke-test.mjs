@@ -464,11 +464,21 @@ try {
     confidence: 0.9, capturedAt: telemetryBaseTime + 60_000
   });
   assert.equal(futureTelemetryResponse.status, 400, 'impossible future telemetry timestamps should be rejected');
+  const invalidLayerTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-invalid-layer', map: '零号大坝', layerId: 'not-a-real-floor', x: 0.2, y: 0.3,
+    confidence: 0.9, capturedAt: telemetryBaseTime
+  });
+  assert.equal(invalidLayerTelemetryResponse.status, 400, 'telemetry for an unregistered floor layer must be rejected');
   const telemetryResponse = await postTelemetry({
     sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63,
     confidence: 0.91, heading: 180, capturedAt: telemetryBaseTime
   });
   assert.equal(telemetryResponse.status, 200, 'valid PC game telemetry should be accepted');
+  const floorTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-floor-game-capture', map: '长弓溪谷', layerId: 'longbow-radar-1f', x: 0.42, y: 0.63,
+    confidence: 0.91, capturedAt: telemetryBaseTime
+  });
+  assert.equal(floorTelemetryResponse.status, 200, 'valid registered floor telemetry should be accepted');
   for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry"'); i++) {
     const part = await reader.read();
     if (part.done) break;
