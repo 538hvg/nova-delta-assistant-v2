@@ -52,6 +52,8 @@ jobs:
         run: node web-radar/map-asset-audit.mjs
       - name: Audit registered floor-layer assets and source hashes
         run: node web-radar/layer-asset-audit.mjs
+      - name: Test floor asset audit strict release gate
+        run: node --test web-radar/layer-asset-audit.test.mjs
       - name: Run local minimap vision tests
         run: node --test web-radar/vision.test.mjs
       - name: Run radar sync and persistence smoke tests
