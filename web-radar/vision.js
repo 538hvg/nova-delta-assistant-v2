@@ -408,9 +408,12 @@
     if(current&&Number.isFinite(current.capturedAt)&&next.capturedAt<current.capturedAt)return false;
     return true;
   }
-  function isCurrentTelemetryLoss(lost,current) {
-    return !!lost&&!!current&&typeof lost.sourceId==='string'&&lost.sourceId===current.sourceId&&
-      Number.isFinite(lost.capturedAt)&&(!Number.isFinite(current.capturedAt)||lost.capturedAt>=current.capturedAt);
+  function isCurrentTelemetryLoss(lost,current,map,layerId) {
+    if(!lost||!current||typeof lost.sourceId!=='string'||lost.sourceId!==current.sourceId||
+      !Number.isFinite(lost.capturedAt)||(Number.isFinite(current.capturedAt)&&lost.capturedAt<current.capturedAt))return false;
+    if(map!==undefined&&lost.map!==map)return false;
+    if(layerId!==undefined&&(lost.layerId||'')!==(layerId||''))return false;
+    return true;
   }
   // Stateful guard for mapped player telemetry. A single implausible jump is
   // held as a candidate; a second nearby sample confirms a genuine relocation.
