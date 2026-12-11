@@ -22,6 +22,26 @@ const visionSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
 const vision = visionSandbox.NovaMinimapVision;
 assert.ok(vision && typeof vision.isFreshTelemetry === 'function', 'vision module should expose telemetry guards');
+const arrowFixture = heading => {
+  const width=240,height=240,data=new Uint8ClampedArray(width*height*4);
+  for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}
+  const angle=heading*Math.PI/180,ux=Math.sin(angle),uy=-Math.cos(angle),px=-uy,py=ux,cx=120,cy=120,length=20,halfWidth=7;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const dx=x-cx,dy=y-cy,along=dx*ux+dy*uy,side=Math.abs(dx*px+dy*py);
+    const t=(along+length/2)/length;
+    if(t>=0&&t<=1&&side<=1+t*halfWidth){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}
+  }
+  return {width,height,data};
+};
+const upArrow=vision.detectPlayerArrow(arrowFixture(0));
+assert.ok(upArrow&&upArrow.detected,'centered white upward arrow should be detected');
+assert.ok(Math.min(Math.abs(upArrow.heading),Math.abs(upArrow.heading-360))<18,'upward arrow should resolve to north');
+const rightArrow=vision.detectPlayerArrow(arrowFixture(90));
+assert.ok(rightArrow&&rightArrow.detected,'centered white rightward arrow should be detected');
+assert.ok(Math.abs(rightArrow.heading-90)<18,'rightward arrow should resolve to east');
+const rectangleFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}for(let y=117;y<=123;y++)for(let x=111;x<=129;x++){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width,height,data};})();
+assert.equal(vision.detectPlayerArrow(rectangleFixture),null,'plain white rectangular text-like block must not be mistaken for a player arrow');
+
 const markerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const dot=(x,y,r,g,b)=>{const i=(y*width+x)*4;data[i]=r;data[i+1]=g;data[i+2]=b;data[i+3]=255};for(let y=108;y<=132;y++)for(let x=108;x<=132;x++)if((x-120)**2+(y-120)**2<=144)dot(x,y,154,230,125);for(let y=93;y<=101;y++)for(let x=129;x<=136;x++)if(x+y<235)dot(x,y,154,230,125);return {width,height,data};})();
 const competingGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(markerFixture.data);for(let y=104;y<=136;y++)for(let x=136;x<=166;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
 const competingGreenMarker=vision.detectGreenPlayerMarker(competingGreenFixture);
