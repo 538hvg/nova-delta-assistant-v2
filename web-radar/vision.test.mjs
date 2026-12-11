@@ -229,6 +229,15 @@ test('phone telemetry rejects stale, future, and out-of-order position packets',
   assert.equal(api.isFreshTelemetry({capturedAt:3399},null,5200,1800),false);
   assert.equal(api.isFreshTelemetry({sourceId:'legacy'},null,5200,1800),false);
 });
+test('phone radar keeps one active PC telemetry source until it expires',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const current={source:'PC游戏画面',sourceId:'pc-a',capturedAt:5000};
+  assert.equal(api.shouldAcceptTelemetrySource({sourceId:'pc-a'},current,5200,1800),true,'same source may continue updating');
+  assert.equal(api.shouldAcceptTelemetrySource({sourceId:'pc-b'},current,5200,1800),false,'a second live PC must not steal the marker');
+  assert.equal(api.shouldAcceptTelemetrySource({sourceId:'pc-b'},current,6801,1800),true,'a replacement source may take over after expiry');
+  assert.equal(api.shouldAcceptTelemetrySource({sourceId:'pc-b'},{x:.5,y:.5},5200,1800),true,'PC telemetry may replace a manually placed marker');
+  assert.equal(api.shouldAcceptTelemetrySource({},current,5200,1800),false,'packets without a source identity must be rejected');
+});
 test('stale telemetry-lost events cannot erase a newer phone position',()=>{
   const api=globalThis.NovaMinimapVision;
   const current={sourceId:'pc-a',capturedAt:8000};
