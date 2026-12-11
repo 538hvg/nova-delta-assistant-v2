@@ -144,6 +144,10 @@ const importFixture={map:'长弓溪谷',maps:{'长弓溪谷':{points:[
   {id:'import-floor-b',name:'2F楼梯口',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
 ],route:[],transitions:[{id:'import-stairs',from:'import-floor-a',to:'import-floor-b',kind:'stairs',cost:5,verified:true}]}}};
 assert.equal(validateWorkspace(importFixture),importFixture,'browser workspace import should accept a valid verified floor transition');
+const duplicatePointImport=JSON.parse(JSON.stringify(importFixture));duplicatePointImport.maps['长弓溪谷'].points[1].id='import-floor-a';
+assert.throws(()=>validateWorkspace(duplicatePointImport),/点位数据无效/,'browser import must reject duplicate point IDs');
+const danglingRouteImport=JSON.parse(JSON.stringify(importFixture));danglingRouteImport.maps['长弓溪谷'].route=['missing-point'];
+assert.throws(()=>validateWorkspace(danglingRouteImport),/路线包含不存在的点位 ID/,'browser import must reject routes referencing missing points');
 const badImportKind=JSON.parse(JSON.stringify(importFixture));badImportKind.maps['长弓溪谷'].transitions[0].kind='teleporter';
 assert.throws(()=>validateWorkspace(badImportKind),/跨楼层连接字段无效/,'browser import must reject unsupported transition kinds');
 const badImportEndpoint=JSON.parse(JSON.stringify(importFixture));badImportEndpoint.maps['长弓溪谷'].transitions[0].to='missing-point';
@@ -335,6 +339,14 @@ try {
   duplicateTransitionIdState.maps['长弓溪谷'].transitions.push({...duplicateTransitionIdState.maps['长弓溪谷'].transitions[0],from:'transition-b',to:'transition-a'});
   const duplicateTransitionIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-transition-id-test',state:duplicateTransitionIdState})});
   assert.equal(duplicateTransitionIdSave.status,400,'server must reject duplicate transition IDs');
+  const duplicatePointIdState=JSON.parse(JSON.stringify(validTransitionState));
+  duplicatePointIdState.maps['长弓溪谷'].points.push({...duplicatePointIdState.maps['长弓溪谷'].points[0]});
+  const duplicatePointIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-point-id-test',state:duplicatePointIdState})});
+  assert.equal(duplicatePointIdSave.status,400,'server must reject duplicate point IDs');
+  const danglingRouteState=JSON.parse(JSON.stringify(validTransitionState));
+  danglingRouteState.maps['长弓溪谷'].route=['missing-point'];
+  const danglingRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'dangling-route-test',state:danglingRouteState})});
+  assert.equal(danglingRouteSave.status,400,'server must reject routes referencing missing points');
   const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
   sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
   const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
