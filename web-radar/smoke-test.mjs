@@ -724,6 +724,14 @@ try {
   const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(restored.revision, 5, 'workspace revision should survive server restart after concurrent saves');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
+  const restartedController = new AbortController();
+  const restartedStream = await fetch(base + '/events?pin=' + pin, { signal: restartedController.signal });
+  assert.equal(restartedStream.status, 200, 'SSE should reopen after server restart');
+  const restartedReader = restartedStream.body.getReader();
+  const restartedFirst = await restartedReader.read();
+  const restartedText = new TextDecoder().decode(restartedFirst.value || new Uint8Array());
+  assert.ok(!restartedText.includes('"type":"telemetry"') && !restartedText.includes('"type":"telemetry_lost"'), 'live telemetry must not be replayed after server restart because its in-memory freshness/order state was lost');
+  restartedController.abort();
 
   console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
 } finally {
