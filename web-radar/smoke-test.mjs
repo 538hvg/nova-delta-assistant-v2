@@ -1,0 +1,974 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:net';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { validateLayerManifest } from './layer-manifest-validation.mjs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+{
+const retrySandbox={};
+vm.runInNewContext(await readFile(path.join(root,'sync-retry.js'),'utf8'),retrySandbox);
+const retry=retrySandbox.NovaSyncRetry;
+assert.deepEqual([1,2,3,4,5].map(retry.delayForAttempt),[1000,2000,4000,8000,16000],'sync retries should use bounded exponential backoff');
+assert.equal(retry.delayForAttempt(0),null,'retry attempt zero must be rejected');
+assert.equal(retry.delayForAttempt(6),null,'retries beyond the configured maximum must stop');
+assert.equal(retry.delayForAttempt(1.5),null,'fractional retry attempts must be rejected');
+const html=await readFile(path.join(root,'index.html'),'utf8');
+assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
+assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
+assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
+assert.ok(html.includes('if(localEditVersion===version)dirtyMapNames.clear()'),'dirty maps must only clear after an unchanged successful sync');
+}
+{
+const mergeSandbox={};
+vm.runInNewContext(await readFile(path.join(root,'workspace-merge.js'),'utf8'),mergeSandbox);
+const merge=mergeSandbox.NovaWorkspaceMerge.mergeRemotePreservingLocalMaps;
+const localWorkspace={map:'巴克什',maps:{
+  '零号大坝':{points:[{id:'local-unsaved'}],route:[],player:null},
+  '巴克什':{points:[{id:'active-local'}],route:['active-local'],player:null}
+}};
+const remoteWorkspace={map:'零号大坝',maps:{
+  '零号大坝':{points:[{id:'remote-update'}],route:[],player:null},
+  '巴克什':{points:[{id:'remote-stale'}],route:[],player:null},
+  '长弓溪谷':{points:[{id:'remote-new-map'}],route:[],player:null}
+}};
+const merged=merge(localWorkspace,remoteWorkspace,new Set(['巴克什']));
+assert.equal(merged.map,'巴克什','remote snapshots must not change the locally selected map during a pending edit');
+assert.equal(merged.maps['巴克什'].points[0].id,'active-local','the locally edited map must win a same-map conflict');
+assert.equal(merged.maps['零号大坝'].points[0].id,'remote-update','unmodified maps must accept remote updates');
+assert.equal(merged.maps['长弓溪谷'].points[0].id,'remote-new-map','remote additions on other maps must be retained');
+assert.equal(remoteWorkspace.maps['巴克什'].points[0].id,'remote-stale','merge must not mutate the remote snapshot');
+}
+
+const serverFile = path.join(root, 'server.mjs');
+const dataDir = await mkdtemp(path.join(os.tmpdir(), 'nova-radar-test-'));
+const probe = createServer();
+await new Promise(resolve => probe.listen(0, '127.0.0.1', resolve));
+const port = probe.address().port;
+await new Promise((resolve, reject) => probe.close(err => err ? reject(err) : resolve()));
+const pin = '12345678';
+const base = `http://127.0.0.1:${port}`;
+let child;
+
+{
+// Floor calibration is bound to the exact manifest image identity.
+const floorStoreSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'calibration-store.js'), 'utf8'), floorStoreSandbox);
+const floorCalibrationStore = floorStoreSandbox.NovaCalibrationStore;
+const calibrationState = {};
+const imageA = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f.webp',width:1200,height:800,sha256:'abc'});
+const imageB = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f-v2.webp',width:1200,height:800,sha256:'def'});
+let floorCalibration = floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageA);
+floorCalibration.pairs=[{sx:10,sy:20,tx:.1,ty:.2}];
+floorCalibration.transform={a:1,b:0,c:0,d:1,e:0,f:0,rms:.001};
+const otherFloor = floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-2f',imageA);
+otherFloor.pairs=[{sx:30,sy:40,tx:.3,ty:.4}];
+assert.equal(floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageA).transform.rms,.001,'same floor image identity should retain its calibration');
+const changedImage = floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageB);
+assert.equal(changedImage.transform,null,'changing a floor image path or content identity must invalidate its old transform');
+assert.equal(changedImage.pairs.length,0,'changing a floor image must clear old anchor pairs');
+assert.equal(floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-2f',imageA).pairs.length,1,'changing one floor must not affect another floor calibration');
+const legacyFloor = {calibrationSets:{'dam-1f':{pairs:[{sx:1,sy:1,tx:.1,ty:.1}],transform:{rms:.01}}}};
+assert.equal(floorCalibrationStore.getCalibrationSlot(legacyFloor,'dam-1f',imageA).transform,null,'legacy floor calibration without an image identity must fail closed');
+
+}
+{
+const layerImageSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'layer-image-validation.js'), 'utf8'), layerImageSandbox);
+const matches = layerImageSandbox.NovaLayerImageValidation.matches;
+const layer = {width:1200,height:800};
+assert.equal(matches(layer,1200,800),true,'matching decoded image dimensions should be accepted');
+assert.equal(matches(layer,800,1200),false,'rotated or swapped image dimensions must be rejected');
+assert.equal(matches(layer,1199,800),false,'width mismatch must be rejected');
+assert.equal(matches(layer,1200,799),false,'height mismatch must be rejected');
+assert.equal(matches(layer,0,800),false,'zero-sized image must be rejected');
+assert.equal(matches(layer,NaN,800),false,'invalid decoded dimensions must be rejected');
+assert.equal(matches(null,1200,800),false,'missing layer metadata must be rejected');
+}
+const visionSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
+const vision = visionSandbox.NovaMinimapVision;
+assert.ok(vision && typeof vision.isFreshTelemetry === 'function', 'vision module should expose telemetry guards');
+const arrowFixture = heading => {
+  const width=240,height=240,data=new Uint8ClampedArray(width*height*4);
+  for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}
+  const angle=heading*Math.PI/180,ux=Math.sin(angle),uy=-Math.cos(angle),px=-uy,py=ux,cx=120,cy=120,length=20,halfWidth=7;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const dx=x-cx,dy=y-cy,along=dx*ux+dy*uy,side=Math.abs(dx*px+dy*py);
+    const t=(along+length/2)/length;
+    if(t>=0&&t<=1&&side<=1+(1-t)*halfWidth){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}
+  }
+  return {width,height,data};
+};
+const upArrow=vision.detectPlayerArrow(arrowFixture(0));
+assert.ok(upArrow&&upArrow.detected,'centered white upward arrow should be detected');
+assert.ok(Math.min(Math.abs(upArrow.heading),Math.abs(upArrow.heading-360))<18,'upward arrow should resolve to north');
+for(const [angle,label] of [[180,'south'],[270,'west']]){const sample=vision.detectPlayerArrow(arrowFixture(angle));assert.ok(sample&&sample.detected, label+' white arrow should be detected');const delta=Math.abs(((sample.heading-angle+540)%360)-180);assert.ok(delta<18,label+' arrow should retain its compass heading');}
+const rightArrow=vision.detectPlayerArrow(arrowFixture(90));
+assert.ok(rightArrow&&rightArrow.detected,'centered white rightward arrow should be detected');
+assert.ok(Math.abs(rightArrow.heading-90)<18,'rightward arrow should resolve to east');
+const rectangleFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}for(let y=117;y<=123;y++)for(let x=111;x<=129;x++){const i=(y*width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width,height,data};})();
+assert.equal(vision.detectPlayerArrow(rectangleFixture),null,'plain white rectangular text-like block must not be mistaken for a player arrow');
+const arrowWithTextFixture=(()=>{const base=arrowFixture(90),data=new Uint8ClampedArray(base.data);for(let y=112;y<=116;y++)for(let x=141;x<=157;x++){const i=(y*base.width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
+const arrowWithText=vision.detectPlayerArrow(arrowWithTextFixture);
+assert.ok(arrowWithText&&arrowWithText.detected,'player arrow should remain detectable beside a separate white map-label stroke');
+assert.ok(Math.abs(arrowWithText.heading-90)<18,'nearby white map-label stroke must not change the arrow heading');
+const attachedBuildingLineFixture=(()=>{const base=arrowFixture(0),data=new Uint8ClampedArray(base.data);for(let y=128;y<=132;y++)for(let x=120;x<=158;x++){const i=(y*base.width+x)*4;data[i]=245;data[i+1]=246;data[i+2]=248;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
+const attachedBuildingLine=vision.detectPlayerArrow(attachedBuildingLineFixture);
+assert.ok(!attachedBuildingLine||!attachedBuildingLine.detected,'arrow merged with a long building edge must not produce a trusted heading');
+const occludedArrowFixture=(()=>{const base=arrowFixture(0),data=new Uint8ClampedArray(base.data);for(let y=110;y<=130;y++)for(let x=108;x<=132;x++){const i=(y*base.width+x)*4;data[i]=35;data[i+1]=38;data[i+2]=42;data[i+3]=255;}return {width:base.width,height:base.height,data};})();
+const occludedArrow=vision.detectPlayerArrow(occludedArrowFixture);
+assert.ok(!occludedArrow||!occludedArrow.detected,'heavily occluded arrow must fail closed instead of guessing a heading');
+
+
+
+const markerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const dot=(x,y,r,g,b)=>{const i=(y*width+x)*4;data[i]=r;data[i+1]=g;data[i+2]=b;data[i+3]=255};for(let y=108;y<=132;y++)for(let x=108;x<=132;x++)if((x-120)**2+(y-120)**2<=144)dot(x,y,154,230,125);for(let y=93;y<=101;y++)for(let x=129;x<=136;x++)if(x+y<235)dot(x,y,154,230,125);return {width,height,data};})();
+const competingGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(markerFixture.data);for(let y=104;y<=136;y++)for(let x=136;x<=166;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
+const competingGreenMarker=vision.detectGreenPlayerMarker(competingGreenFixture);
+assert.ok(competingGreenMarker&&Math.abs(competingGreenMarker.x-.5)<.035&&Math.abs(competingGreenMarker.y-.5)<.035,'centered player badge should beat a larger nearby green distractor');
+const widePreview=vision.fitPreviewDimensions(1600,900);
+assert.equal(widePreview.width,320,'wide minimap crop should fit the maximum preview width');
+assert.equal(widePreview.height,180,'wide minimap crop should preserve its aspect ratio');
+const tallPreview=vision.fitPreviewDimensions(600,900);
+assert.equal(tallPreview.width,160,'tall minimap crop should preserve its aspect ratio');
+assert.equal(tallPreview.height,240,'tall minimap crop should fit the maximum preview height');
+const smallPreview=vision.fitPreviewDimensions(160,120);
+assert.equal(smallPreview.width,160,'small minimap crop should not be enlarged');
+assert.equal(smallPreview.height,120,'small minimap crop should preserve its original height');
+assert.equal(vision.fitPreviewDimensions(0,120),null,'invalid crop dimensions must be rejected');
+assert.equal(vision.isReliableHeading({heading:90,headingConfidence:.51,confidence:.8}),false,'weak green pointer evidence must not be treated as a reliable heading');
+assert.equal(vision.isReliableHeading({heading:90,headingConfidence:.7,confidence:.8}),true,'credible green pointer evidence should permit heading display');
+assert.equal(vision.isReliableHeading({heading:90,confidence:.8}),true,'legacy white-arrow detections should use their overall confidence');
+assert.equal(vision.isReliableHeading({heading:null,confidence:.9}),false,'missing heading must never pass reliability gate');
+const greenMarker=vision.detectGreenPlayerMarker(markerFixture);
+assert.ok(greenMarker&&greenMarker.detected,'green player badge should be detected');
+assert.ok(Math.abs(greenMarker.x-.5)<.03&&Math.abs(greenMarker.y-.5)<.03,'green player badge coordinates should identify its center');
+assert.ok(Number.isFinite(greenMarker.heading),'nearby green pointer should provide a heading');
+const discOnlyFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(markerFixture.data);for(let y=90;y<=105;y++)for(let x=126;x<=140;x++){const i=(y*width+x)*4;data[i]=35;data[i+1]=38;data[i+2]=42;data[i+3]=255;}return {width,height,data};})();
+const discOnlyMarker=vision.detectGreenPlayerMarker(discOnlyFixture);
+assert.ok(discOnlyMarker&&discOnlyMarker.detected,'green player badge remains detectable without a visible pointer');
+assert.equal(discOnlyMarker.heading,null,'badge without a credible pointer must not invent a compass heading');
+const roundDistractorFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(discOnlyFixture.data);for(let y=105;y<=109;y++)for(let x=143;x<=147;x++){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}return {width,height,data};})();
+const roundDistractorMarker=vision.detectGreenPlayerMarker(roundDistractorFixture);
+assert.ok(roundDistractorMarker&&roundDistractorMarker.detected,'player badge should survive a nearby round green map icon');
+assert.equal(roundDistractorMarker.heading,null,'a round green map icon must not be mistaken for a detached direction pointer');
+
+
+const joinedMarkerFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const dot=(x,y)=>{const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255};for(let y=108;y<=132;y++)for(let x=108;x<=132;x++)if((x-120)**2+(y-120)**2<=144)dot(x,y);for(let y=100;y<=111;y++)for(let x=128;x<=137;x++)if(x+y<240)dot(x,y);return {width,height,data};})();
+const joinedMarker=vision.detectGreenPlayerMarker(joinedMarkerFixture);
+assert.ok(joinedMarker&&joinedMarker.detected,'joined green player marker should be detected');
+assert.ok(Math.abs(joinedMarker.x-.5)<.035&&Math.abs(joinedMarker.y-.5)<.035,'joined pointer should not pull the badge center away from its disc');
+assert.ok(Number.isFinite(joinedMarker.heading),'joined pointer should provide a heading');
+assert.ok(joinedMarker.heading>=20&&joinedMarker.heading<=100,'upper-right pointer should resolve to an upper-right heading');
+
+const ambiguousGreenFixture=(()=>{const width=240,height=240,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}const paintDisc=(cx,cy)=>{for(let y=cy-5;y<=cy+5;y++)for(let x=cx-5;x<=cx+5;x++)if((x-cx)**2+(y-cy)**2<=25){const i=(y*width+x)*4;data[i]=154;data[i+1]=230;data[i+2]=125;data[i+3]=255;}};paintDisc(112,120);paintDisc(128,120);return {width,height,data};})();
+assert.equal(vision.detectGreenPlayerMarker(ambiguousGreenFixture),null,'two equally plausible green badges equally close to the minimap center must be rejected as ambiguous');
+assert.equal(vision.detectGreenPlayerMarker({width:240,height:240,data:new Uint8ClampedArray(240*240*4)}),null,'empty frame should not invent a player marker');
+const now = 1_800_000_000_000;
+const fresh = { source: 'PC游戏画面', sourceId: 'pc-a', capturedAt: now - 250, x: 0.4, y: 0.6 };
+assert.equal(vision.isFreshTelemetry(fresh, null, now, 1800), true, 'recent telemetry should be accepted');
+assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 1801 }, null, now, 1800), false, 'stale telemetry should be rejected');
+assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now + 500 }, null, now, 1800), true, 'small device clock skew should be tolerated');
+assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now + 1001 }, null, now, 1800), false, 'excessive future telemetry should be rejected');
+assert.equal(vision.isFreshTelemetry({ ...fresh, capturedAt: now - 300 }, fresh, now, 1800), false, 'out-of-order telemetry should be rejected');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'pc-b',capturedAt:now},fresh,now,1800),false,'a second PC must not take over while the current source is fresh');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'pc-a',capturedAt:now},fresh,now,1800),true,'the active PC source may continue updating');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'pc-b',capturedAt:now},{...fresh,capturedAt:now-1801},now,1800),true,'a second PC may take over after the active source expires');
+assert.equal(vision.shouldAcceptTelemetrySource({sourceId:'',capturedAt:now},null,now,1800),false,'telemetry without a source identity must be rejected');
+
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now - 300 }, fresh), false, 'older loss event must not clear newer position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-b', capturedAt: now }, fresh), false, 'loss from another capture source must not clear position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', capturedAt: now }, fresh), true, 'matching current loss event should clear position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '零号大坝', layerId: 'dam-1f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), true, 'matching map and floor loss should clear the live position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '长弓溪谷', layerId: 'dam-1f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), false, 'loss from another map must not clear the current position');
+assert.equal(vision.isCurrentTelemetryLoss({ sourceId: 'pc-a', map: '零号大坝', layerId: 'dam-2f', capturedAt: now }, fresh, '零号大坝', 'dam-1f'), false, 'loss from another floor must not clear the current position');
+const filter = vision.createPositionFilter({ maxStep: 0.1, confirmRadius: 0.03, alpha: 0.5 });
+assert.equal(filter.update({ x: 0.2, y: 0.2, timestamp: now }).accepted, true, 'first position should initialize filter');
+assert.equal(filter.update({ x: 0.8, y: 0.8, timestamp: now + 100 }).accepted, false, 'single large position jump should be held');
+const relocated = filter.update({ x: 0.81, y: 0.8, timestamp: now + 200 });
+assert.equal(relocated.accepted, true, 'consistent second jump sample should confirm relocation');
+assert.equal(relocated.confirmed, true, 'confirmed jump should be identified as a relocation');
+assert.equal(relocated.x, 0.81, 'confirmed relocation should not retain a lagging offset from the previous position');
+assert.equal(relocated.y, 0.8, 'confirmed relocation should use the confirmed observed y coordinate');
+assert.equal(filter.update({ x: 0.3, y: 0.3, timestamp: now + 150 }), null, 'older position sample should be rejected');
+assert.equal(filter.update({ x: 0.24, y: 0.22, timestamp: now + 300 }).accepted, false, 'a new isolated jump after relocation should be held');
+assert.equal(filter.update({ x: 0.24, y: 0.22, timestamp: now + 300 }).accepted, true, 'a consistent equal-time confirmation should be accepted without corrupting the filter');
+assert.equal(filter.update({ x: 1.01, y: 0.5, timestamp: now + 400 }), null, 'out-of-map coordinates must be rejected');
+const gapFilter = vision.createPositionFilter({ maxStep: 0.1, maxGapMs: 500 });
+assert.equal(gapFilter.update({ x: 0.1, y: 0.1, timestamp: 1000 }).accepted, true, 'gap filter should initialize');
+assert.equal(gapFilter.update({ x: 0.9, y: 0.9, timestamp: 1600 }).accepted, true, 'a sample after a long tracking gap should reinitialize instead of being mistaken for a teleport');
+const smoothFilter = vision.createPositionFilter({ alpha: 0.5, maxStep: 0.3 });
+smoothFilter.update({ x: 0.2, y: 0.4, timestamp: 2000 });
+const smoothed = smoothFilter.update({ x: 0.3, y: 0.6, timestamp: 2100 });
+assert.equal(smoothed.x, 0.25, 'ordinary movement should be smoothed on x');
+assert.equal(smoothed.y, 0.5, 'ordinary movement should be smoothed on y');
+const heading = vision.createHeadingFilter({ alpha: 0.5 });
+heading.update(359);
+assert.ok(Math.min(Math.abs(heading.update(1) - 360), Math.abs(heading.update(1))) < 2, 'heading filter should interpolate across north without flipping to south');
+const staleWorkspace = { map: '零号大坝', maps: { '零号大坝': { player: { source: 'PC游戏画面', x: 0.4, y: 0.6 } }, '长弓溪谷': { player: { source: 'manual', x: 0.2, y: 0.3 } } } };
+const stripped = vision.stripLiveTelemetryPlayers(staleWorkspace);
+assert.equal(stripped.maps['零号大坝'].player, null, 'persisted PC telemetry marker must be stripped');
+assert.equal(stripped.maps['长弓溪谷'].player.source, 'manual', 'manual player marker must be preserved');
+// Rebased calibration must preserve world coordinates after background pan/zoom/rotation.
+const baseTransform={a:.0012,b:-.0003,c:.12,d:.0002,e:.0011,f:.08,rms:.004};
+const sourcePoint={x:137,y:91};
+const motionFixture={dx:8,dy:-5,scale:1.12,rotation:.18,confidence:.92};
+const cs=Math.cos(motionFixture.rotation),sn=Math.sin(motionFixture.rotation);
+const movedPoint={x:motionFixture.scale*(cs*sourcePoint.x-sn*sourcePoint.y)+motionFixture.dx,y:motionFixture.scale*(sn*sourcePoint.x+cs*sourcePoint.y)+motionFixture.dy};
+const rebased=vision.rebaseAffineTransform(baseTransform,motionFixture,{minConfidence:.5,maxMotion:20,maxRotation:.3});
+assert.ok(rebased,'credible pan/zoom/rotation should rebase calibration');
+const beforeWorld=vision.applyAffineTransform(baseTransform,sourcePoint);
+const afterWorld=vision.applyAffineTransform(rebased,movedPoint);
+assert.ok(Math.hypot(beforeWorld.x-afterWorld.x,beforeWorld.y-afterWorld.y)<1e-9,'rebased calibration must preserve the same world coordinate');
+// Position and compass heading must use the same affine basis after simultaneous
+// background pan, zoom and rotation. A clockwise screen rotation advances heading.
+for(const oldHeading of [0,35,90,180,270,315]){
+  const newHeading=(oldHeading+motionFixture.rotation*180/Math.PI+360)%360;
+  const oldWorldHeading=vision.transformHeading(baseTransform,oldHeading);
+  const newWorldHeading=vision.transformHeading(rebased,newHeading);
+  assert.ok(Number.isFinite(oldWorldHeading)&&Number.isFinite(newWorldHeading),'both old and rebased headings should remain transformable');
+  const headingError=Math.abs(((newWorldHeading-oldWorldHeading+540)%360)-180);
+  assert.ok(headingError<1e-8,'rebased player heading must match the original world heading after map rotation and zoom');
+}
+const movedPlayer={x:motionFixture.scale*(cs*sourcePoint.x-sn*sourcePoint.y)+motionFixture.dx,y:motionFixture.scale*(sn*sourcePoint.x+cs*sourcePoint.y)+motionFixture.dy};
+const rebasedPlayerWorld=vision.applyAffineTransform(rebased,movedPlayer);
+assert.ok(Math.hypot(rebasedPlayerWorld.x-beforeWorld.x,rebasedPlayerWorld.y-beforeWorld.y)<1e-9,'rebased player position and heading fixture must share one consistent world transform');
+assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,confidence:.1}),null,'low-confidence motion must not rebase calibration');
+assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,scale:1.8}),null,'extreme zoom must not rebase calibration');
+assert.equal(vision.rebaseAffineTransform(baseTransform,{...motionFixture,rotation:.8}),null,'extreme rotation must not rebase calibration');
+// End-to-end geometry: estimate a real pan/zoom/rotation from landmarks, reject
+// one bad match, then use that measured motion to preserve player position+heading.
+const measuredFixture={dx:-6.5,dy:4.25,scale:1.075,rotation:-.14};
+const mcs=Math.cos(measuredFixture.rotation),msn=Math.sin(measuredFixture.rotation);
+const anchors=[{x:28,y:31},{x:132,y:26},{x:119,y:126},{x:35,y:118},{x:78,y:74}];
+const landmarkPairs=anchors.map((p,i)=>({sx:p.x,sy:p.y,
+  tx:measuredFixture.scale*(mcs*p.x-msn*p.y)+measuredFixture.dx,
+  ty:measuredFixture.scale*(msn*p.x+mcs*p.y)+measuredFixture.dy}));
+landmarkPairs.push({sx:58,sy:42,tx:145,ty:9}); // deliberate false correspondence
+const estimatedMotion=vision.estimateSimilarityRansac(landmarkPairs,{threshold:.01});
+assert.ok(estimatedMotion,'similarity RANSAC should recover motion with one false landmark');
+assert.equal(estimatedMotion.inliers,5,'similarity RANSAC should reject the false landmark');
+assert.ok(Math.abs(estimatedMotion.scale-measuredFixture.scale)<1e-8&&Math.abs(estimatedMotion.rotation-measuredFixture.rotation)<1e-8,'estimated zoom and rotation should match the known camera motion');
+const tinyBaseline=[{sx:10,sy:10,tx:20,ty:20},{sx:12,sy:10,tx:22.4,ty:20}];
+assert.equal(vision.estimateSimilarityRansac(tinyBaseline,{threshold:.01}),null,'near-coincident tracks should not define a trusted camera transform');
+assert.equal(vision.estimateSimilarityRansac([{sx:10,sy:10,tx:20,ty:20},{sx:10,sy:10,tx:24,ty:20}],{threshold:.01}),null,'duplicate source landmarks should be rejected');
+assert.ok(vision.estimateSimilarityRansac(tinyBaseline,{threshold:.01,minBaselineDistance:1}), 'an explicitly lowered baseline may accept a deliberately close but distinct track pair');
+
+const measuredRebase=vision.rebaseAffineTransform(baseTransform,{...estimatedMotion,confidence:.95},{minConfidence:.5,maxMotion:20,maxRotation:.3});
+assert.ok(measuredRebase,'measured credible motion should rebase calibration');
+const measuredPoint={x:83,y:103};
+const measuredNext={x:estimatedMotion.scale*(mcs*measuredPoint.x-msn*measuredPoint.y)+estimatedMotion.dx,
+  y:estimatedMotion.scale*(msn*measuredPoint.x+mcs*measuredPoint.y)+estimatedMotion.dy};
+const measuredWorld=vision.applyAffineTransform(baseTransform,measuredPoint);
+const measuredNextWorld=vision.applyAffineTransform(measuredRebase,measuredNext);
+assert.ok(Math.hypot(measuredWorld.x-measuredNextWorld.x,measuredWorld.y-measuredNextWorld.y)<1e-9,'estimated motion rebase must keep player position fixed in world space');
+let driftTransform=baseTransform;
+let driftPoint={x:83,y:103};
+const driftWorld=vision.applyAffineTransform(driftTransform,driftPoint);
+for(let frame=0;frame<120;frame++){
+  const step={dx:.12,dy:-.08,scale:1.001,rotation:.001,confidence:.95};
+  const cs=Math.cos(step.rotation),sn=Math.sin(step.rotation);
+  driftPoint={x:step.scale*(cs*driftPoint.x-sn*driftPoint.y)+step.dx,
+    y:step.scale*(sn*driftPoint.x+cs*driftPoint.y)+step.dy};
+  driftTransform=vision.rebaseAffineTransform(driftTransform,step,{minConfidence:.5,maxMotion:20,maxRotation:.3});
+  assert.ok(driftTransform,'small consecutive camera motions should keep calibration rebasable');
+}
+const driftWorldAfter=vision.applyAffineTransform(driftTransform,driftPoint);
+assert.ok(Math.hypot(driftWorld.x-driftWorldAfter.x,driftWorld.y-driftWorldAfter.y)<1e-8,
+  '120 consecutive translation/rotation/zoom rebases must not accumulate mathematical player-position drift');
+
+for(const heading of [0,45,90,180,270,359]){
+  const movedHeading=(heading+measuredFixture.rotation*180/Math.PI+360)%360;
+  const worldBefore=vision.transformHeading(baseTransform,heading);
+  const worldAfter=vision.transformHeading(measuredRebase,movedHeading);
+  assert.ok(Math.abs(((worldAfter-worldBefore+540)%360)-180)<1e-8,'estimated motion rebase must preserve player compass heading');
+}
+// Synthetic deterministic minimap: static scenery pans while the center HUD stays fixed.
+const trackingFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const v=(x*73+y*151+x*y*19+(x^y)*37)%256,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=v;previous[i+3]=255;current[i]=current[i+1]=current[i+2]=18;current[i+3]=255;}for(let y=0;y<height;y++)for(let x=0;x<width;x++){const nx=x+3,ny=y-2;if(nx>=0&&nx<width&&ny>=0&&ny<height){const s=(y*width+x)*4,d=(ny*width+nx)*4;current[d]=previous[s];current[d+1]=previous[s+1];current[d+2]=previous[s+2];}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
+const trackedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,trackingFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
+assert.ok(trackedMotion,'textured background pan should be trackable');
+assert.ok(Math.abs(trackedMotion.dx-3)<1&&Math.abs(trackedMotion.dy+2)<1,'tracker should recover the known background pan direction and distance');
+const occludedFrame=new Uint8ClampedArray(trackingFixture.current.data);
+for(let y=0;y<82;y++)for(let x=0;x<82;x++){const i=(y*160+x)*4;occludedFrame[i]=occludedFrame[i+1]=occludedFrame[i+2]=245;}
+const occludedMotion=vision.trackMinimapSimilarity(trackingFixture.previous,{width:160,height:160,data:occludedFrame},{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2});
+assert.ok(occludedMotion,'tracking should survive a large localized HUD/occlusion region when the remaining background has coverage');
+assert.ok(Math.abs(occludedMotion.dx-3)<1&&Math.abs(occludedMotion.dy+2)<1,'localized occlusion must not pull the estimated motion away from the true pan');
+
+const edgePanFrame=new Uint8ClampedArray(160*160*4);
+for(let y=0;y<160;y++)for(let x=0;x<160;x++){const i=(y*160+x)*4,v=(x*97+y*53+x*y*11+(x^y)*29)%256;edgePanFrame[i]=v;edgePanFrame[i+1]=(v*3+41)%256;edgePanFrame[i+2]=(v*7+13)%256;edgePanFrame[i+3]=255;}
+for(let y=0;y<160;y++)for(let x=0;x<160;x++){const nx=x+6,ny=y-4;if(nx>=0&&nx<160&&ny>=0&&ny<160){const s=(y*160+x)*4,d=(ny*160+nx)*4;edgePanFrame[d]=trackingFixture.previous.data[s];edgePanFrame[d+1]=trackingFixture.previous.data[s+1];edgePanFrame[d+2]=trackingFixture.previous.data[s+2];edgePanFrame[d+3]=255;}}
+const edgePanMotion=vision.trackMinimapSimilarity(trackingFixture.previous,{width:160,height:160,data:edgePanFrame},{searchRadius:9,stride:8,maxCandidates:180,minConfidence:.2});
+assert.ok(edgePanMotion,'tracking should continue when old scenery leaves one edge and unrelated new scenery enters the opposite edges');
+assert.ok(Math.abs(edgePanMotion.dx-6)<1&&Math.abs(edgePanMotion.dy+4)<1,'new edge content must not pull the estimate away from the true background pan');
+
+const sparseEdgeFrame=new Uint8ClampedArray(160*160*4);
+for(let y=0;y<160;y++)for(let x=0;x<160;x++){const i=(y*160+x)*4,v=(x*31+y*67+x*y*23+(x^y)*11)%256;sparseEdgeFrame[i]=v;sparseEdgeFrame[i+1]=(v*5+19)%256;sparseEdgeFrame[i+2]=(v*9+7)%256;sparseEdgeFrame[i+3]=255;}
+for(let y=0;y<160;y++)for(let x=28;x<52;x++){const nx=x+4,ny=y-3;if(ny>=0&&ny<160){const s=(y*160+x)*4,d=(ny*160+nx)*4;sparseEdgeFrame[d]=trackingFixture.previous.data[s];sparseEdgeFrame[d+1]=trackingFixture.previous.data[s+1];sparseEdgeFrame[d+2]=trackingFixture.previous.data[s+2];sparseEdgeFrame[d+3]=255;}}
+assert.equal(vision.trackMinimapSimilarity(trackingFixture.previous,{width:160,height:160,data:sparseEdgeFrame},{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2}),null,'tracker must reject a plausible pan when surviving scenery is confined to a narrow strip without enough spatial coverage');
+
+const flatFixture=(()=>{const width=160,height=160,data=new Uint8ClampedArray(width*height*4);for(let i=0;i<width*height;i++){data[i*4]=data[i*4+1]=data[i*4+2]=72;data[i*4+3]=255;}return {width,height,data};})();
+assert.equal(vision.trackMinimapSimilarity(flatFixture,flatFixture),null,'flat minimap frames must not fabricate background motion');
+const repeatedFixture=(()=>{const width=160,height=160,previous=new Uint8ClampedArray(width*height*4),current=new Uint8ClampedArray(width*height*4);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const value=((Math.floor(x/4)+Math.floor(y/4))%2)?235:20,i=(y*width+x)*4;previous[i]=previous[i+1]=previous[i+2]=value;previous[i+3]=255;const nx=x+2,ny=y+1;if(nx<width&&ny<height){const d=(ny*width+nx)*4;current[d]=current[d+1]=current[d+2]=value;current[d+3]=255;}}return {previous:{width,height,data:previous},current:{width,height,data:current}};})();
+assert.equal(vision.trackMinimapSimilarity(repeatedFixture.previous,repeatedFixture.current,{searchRadius:6,stride:8,maxCandidates:180,minConfidence:.2}),null,'ambiguous repeated texture must not be accepted as a unique motion track');
+const motionGuard = vision.createMotionContinuityGuard({ maxFailures: 2, maxFailureMs: 500 });
+assert.equal(motionGuard.update({ dx: 1, dy: 1, confidence: 0.9 }, now).accepted, true, 'credible motion should be accepted');
+assert.equal(motionGuard.update(null, now + 10).invalidate, false, 'one tracking miss should not invalidate calibration');
+assert.equal(motionGuard.update(null, now + 20).invalidate, true, 'repeated tracking misses should invalidate calibration');
+const recoveryGuard=vision.createMotionContinuityGuard({maxFailures:3,maxFailureMs:500});
+assert.equal(recoveryGuard.update({dx:2,dy:-1,confidence:.92},3000).accepted,true,'first credible frame should establish tracking continuity');
+const transientMiss=recoveryGuard.update(null,3010);
+assert.equal(transientMiss.accepted,false,'a missing frame must never be reported as a fresh position');
+assert.equal(transientMiss.invalidate,false,'a single missing frame should preserve calibration for short recovery');
+const recoveredFrame=recoveryGuard.update({dx:2.2,dy:-1.1,confidence:.88},3020);
+assert.equal(recoveredFrame.accepted,true,'a credible frame after one miss should recover tracking');
+assert.equal(recoveredFrame.failures,0,'successful recovery must clear the transient failure count');
+assert.equal(recoveryGuard.update({dx:2,dy:-1,confidence:.2},3030).accepted,false,'low-confidence motion must not refresh the last trusted position');
+assert.equal(recoveryGuard.update(null,3040).invalidate,false,'a fresh failure window should begin after recovery');
+assert.equal(recoveryGuard.update(null,3050).invalidate,true,'low-confidence frames count toward the configured consecutive failure threshold');
+assert.equal(recoveryGuard.update(null,3060).invalidate,false,'an invalidated tracking window must not emit duplicate invalidation events');
+const rollbackGuard=vision.createMotionContinuityGuard({maxFailures:10,maxFailureMs:500});
+assert.equal(rollbackGuard.update(null,1000).invalidate,false,'first miss should start monotonic failure timer');
+assert.equal(rollbackGuard.update(null,1200).invalidate,false,'elapsed timer should remain below threshold');
+assert.equal(rollbackGuard.update(null,900).invalidate,false,'backward clock movement must not produce negative elapsed time');
+assert.equal(rollbackGuard.update(null,1500).invalidate,true,'clock rollback must not postpone invalidation after 500ms elapsed');
+const invalidClockGuard=vision.createMotionContinuityGuard({maxFailures:10,maxFailureMs:500});
+assert.equal(invalidClockGuard.update(null,2000).invalidate,false,'valid timestamp should start timer');
+assert.equal(invalidClockGuard.update(null,Number.NaN).invalidate,false,'non-finite timestamp must not poison elapsed-time tracking');
+assert.equal(invalidClockGuard.update(null,2499).invalidate,false,'invalid timestamp should not trigger premature invalidation');
+assert.equal(invalidClockGuard.update(null,2500).invalidate,true,'timer should still invalidate at its elapsed-time threshold');
+const catalogSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'point-catalog.js'), 'utf8'), catalogSandbox);
+const pointCatalog = catalogSandbox.NovaPointCatalog;
+assert.ok(pointCatalog && typeof pointCatalog.mergeCatalog === 'function', 'point catalog module should expose mergeCatalog');
+const catalogFixture = {
+  schemaVersion: 1,
+  records: [{
+    id: 'community-damiris-safe-001', map: '零号大坝', type: 'loot',
+    name: '社区资料示例保险柜', x: 0.25, y: 0.75, mode: 'confidential',
+    floor: '1F', subtype: '保险柜', condition: '示例记录，不代表真实点位',
+    source: 'https://example.invalid/community-reference', verification: 'community'
+  }]
+};
+const mergedCatalog = pointCatalog.mergeCatalog({ map: '零号大坝', maps: {} }, catalogFixture);
+assert.equal(mergedCatalog.added, 1, 'valid catalog record should import');
+assert.equal(mergedCatalog.workspace.maps['零号大坝'].points[0].verification, 'community', 'catalog provenance should be preserved');
+const floorCatalog={schemaVersion:1,records:[{...catalogFixture.records[0],id:'floor-scoped-point-001',floor:'1F',layerId:'longbow-radar-1f',source:'https://example.invalid/floor-reference'}]};
+const floorMerged=pointCatalog.mergeCatalog({map:'零号大坝',maps:{}},floorCatalog);
+assert.equal(floorMerged.workspace.maps['零号大坝'].points[0].layerId,'longbow-radar-1f','floor-scoped catalog point must retain its manifest layer ID');
+assert.equal(pointCatalog.exportCatalog(floorMerged.workspace).records[0].layerId,'longbow-radar-1f','catalog export must preserve floor layer identity');
+assert.throws(()=>pointCatalog.validateCatalog({schemaVersion:1,records:[{...floorCatalog.records[0],layerId:'x'.repeat(129)}]}),/layerId 字段无效/,'oversized layer IDs must be rejected');
+const knownLayers=[{id:'longbow-radar-1f',map:'长弓溪谷'}];
+assert.throws(()=>pointCatalog.validateCatalog(floorCatalog,knownLayers),/楼层 ID 不存在或不属于所选地图/,'catalog import must reject a layer ID belonging to a different map');
+const validFloorCatalog={...floorCatalog,records:[{...floorCatalog.records[0],map:'长弓溪谷'}]};
+assert.equal(pointCatalog.validateCatalog(validFloorCatalog,knownLayers).records.length,1,'catalog import should accept a layer ID registered to its map');
+
+const duplicateCatalog = pointCatalog.mergeCatalog(mergedCatalog.workspace, catalogFixture);
+assert.equal(duplicateCatalog.added, 0, 'duplicate catalog record should not be imported twice');
+assert.equal(duplicateCatalog.duplicates, 1, 'duplicate catalog record should be reported');
+const exportedCatalog = pointCatalog.exportCatalog(mergedCatalog.workspace);
+assert.equal(exportedCatalog.records[0].id, catalogFixture.records[0].id, 'catalog export should preserve point identity');
+assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], source: '' }] }), /必须填写来源/, 'catalog record without provenance should be rejected');
+assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{ ...catalogFixture.records[0], x: 1.5 }] }), /坐标必须/, 'catalog coordinate outside normalized map bounds should be rejected');
+assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
+const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
+assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
+assert.ok(radarHtml.includes('/workspace-merge.js'), 'radar page should load the local/remote workspace merge module');
+assert.ok(radarHtml.includes('applyRemotePreservingLocalEdits(v.state)'), 'remote snapshots during local edits must be merged rather than dropped');
+assert.ok(radarHtml.includes('dirtyMapNames.clear()'), 'successful synchronization should clear the dirty-map set only when no newer edits exist');
+assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
+assert.ok(radarHtml.includes('/layer-image-validation.js'), 'radar page should load floor image dimension validator');
+assert.ok(radarHtml.includes('NovaLayerImageValidation.matches(layer,im.naturalWidth,im.naturalHeight)'), 'floor images must pass exact declared-dimension validation before use');
+assert.ok(radarHtml.includes("layerImageLoadState!=='ready'"), 'floor calibration status must remain unavailable until the image passes validation');
+assert.ok(radarHtml.includes('floorImageReady&&motionAccepted'), 'floor telemetry must be blocked until its image passes validation');
+assert.ok(radarHtml.includes('NovaCalibrationStore.getCalibrationSlot(m,m.layerId||\'\',signature)'), 'calibration should be scoped to current floor');
+assert.ok(radarHtml.includes("$('mapSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus()})"), 'map switch should refresh the visible calibration status');
+const mapSwitchStart=radarHtml.indexOf("$('mapSelect').onchange=");
+const layerSwitchStart=radarHtml.indexOf("$('layerSelect').onchange=",mapSwitchStart);
+assert.ok(mapSwitchStart>=0&&layerSwitchStart>mapSwitchStart,'map and layer switch handlers should exist in a stable order');
+const mapSwitchHandler=radarHtml.slice(mapSwitchStart,layerSwitchStart);
+assert.ok(mapSwitchHandler.includes("saveCurrent();state.map=$('mapSelect').value;syncCurrent()"),'map switch must save the outgoing map before restoring the incoming map state');
+assert.ok(mapSwitchHandler.includes('refreshLayerOptions()')&&mapSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'map switch must restore only valid layers and routes for the destination map');
+assert.ok(mapSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)'),'map switch must clear stale live PC telemetry without deleting manual markers');
+assert.ok(mapSwitchHandler.includes('saveCurrent();')&&mapSwitchHandler.includes('scheduleSync()'),'map switch must persist the destination map state');
+const layerSwitchEnd=radarHtml.indexOf("$('mapFile').onchange=",layerSwitchStart);
+const layerSwitchHandler=radarHtml.slice(layerSwitchStart,layerSwitchEnd);
+assert.ok(layerSwitchHandler.includes("current().layerId=$('layerSelect').value||''"),'layer switch must persist the selected layer in the current map');
+assert.ok(layerSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'layer switch must discard routes containing points from another floor');
+assert.ok(layerSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)')&&layerSwitchHandler.includes("invalidateCalibration('楼层/建筑图层已切换')"),'layer switch must clear live telemetry and invalidate the active tracking baseline');
+assert.ok(radarHtml.includes('syncCurrent();refreshLayerOptions();const nextLayer=current().layerId||\'\';if(previousMap!==state.map||previousLayer!==nextLayer)resetRemoteTracking();refreshCalibrationStatus();loadImage();list();remoteApplying=false;'), 'remote workspace load should refresh calibration and reset tracking when map or floor changes');
+assert.ok(radarHtml.includes('resetRemoteTracking=resetTrackingState;'), 'remote map/floor changes must reset the PC capture tracking baseline');
+assert.ok(radarHtml.includes('previewLoopGeneration'), 'capture preview loop should have a per-session generation guard');
+assert.ok(radarHtml.includes('loopGeneration!==previewLoopGeneration'), 'stale capture preview callbacks must stop after a new capture session starts');
+assert.ok(radarHtml.includes('previewLoopGeneration++;previewFramePending=false'), 'stopping capture must invalidate queued preview callbacks');
+assert.ok(radarHtml.includes('assertCaptureSession(generation,track)'), 'capture startup must revalidate its session after asynchronous media operations');
+assert.ok(radarHtml.includes("generation!==captureGeneration||!captureStream||captureStream.getVideoTracks()[0]!==track||track.readyState!=='live'"), 'stale or ended capture sessions must not continue startup');
+assert.ok(radarHtml.includes('if(generation!==captureGeneration)return;previewLoopGeneration++'), 'cancelled startup errors must not overwrite the stopped capture state');
+assert.ok(radarHtml.includes('localEditVersion=0,syncInFlight=false'), 'workspace sync should track pending local edits and in-flight saves');
+assert.ok(radarHtml.includes('if(saveTimer||syncInFlight)'), 'remote workspace snapshots must not overwrite unsaved local edits');
+assert.ok(radarHtml.includes('if(localEditVersion!==version)'), 'edits made during an in-flight save must trigger a follow-up save');
+assert.ok(radarHtml.includes('id="roundReset"'), 'same-map new rounds should have an explicit tracking reset control');
+assert.ok(radarHtml.includes("['stairs','elevator','ladder','passage','other'].includes(t.kind)"), 'workspace import must reject unsupported transition kinds');
+assert.ok(radarHtml.includes('一条普通路线不能混合不同楼层的点位'), 'workspace import must reject ordinary routes that mix floor-local coordinates');
+assert.ok(radarHtml.includes('跨楼层连接的两端必须是当前地图中不同楼层的有效点位'), 'workspace import must validate transition endpoints against the selected map and distinct floors');
+assert.ok(radarHtml.includes('新对局追踪状态已重置'), 'round reset should preserve calibration and report its new tracking state');
+const mapAssets = {
+  '零号大坝': '/maps/zero-dam.jpg',
+  '长弓溪谷': '/maps/longbow-valley.jpg',
+  '巴克什': '/maps/bakhsh.jpg',
+  '航天基地': '/maps/space-city.jpg',
+  '潮汐监狱': '/maps/tide-prison.jpg',
+  'AZ3核电站': '/maps/az3-nuclear-plant.jpg'
+};
+const mapAssetRegistry = radarHtml.match(/const MAP_ASSETS=(\{[^;]+\});/);
+assert.ok(mapAssetRegistry, 'radar should define a bundled basemap registry');
+const registeredAssets = vm.runInNewContext('(' + mapAssetRegistry[1] + ')');
+const mapManifest = JSON.parse(await readFile(path.join(root, 'maps/manifest.json'), 'utf8'));
+assert.deepEqual(Object.keys(registeredAssets).sort(), Object.keys(mapAssets).sort(), 'all six supported maps should have a bundled basemap entry');
+assert.deepEqual(Object.keys(mapManifest.maps).sort(), Object.keys(mapAssets).sort(), 'basemap manifest should describe all six supported maps');
+for (const [mapName, assetPath] of Object.entries(mapAssets)) {
+  assert.equal(registeredAssets[mapName], assetPath, mapName + ' should resolve to its canonical basemap asset');
+  assert.equal(mapManifest.maps[mapName].image, assetPath, mapName + ' UI path should match the basemap manifest');
+  assert.ok(Number.isSafeInteger(mapManifest.maps[mapName].width) && mapManifest.maps[mapName].width > 0, mapName + ' should declare a valid image width');
+  assert.ok(Number.isSafeInteger(mapManifest.maps[mapName].height) && mapManifest.maps[mapName].height > 0, mapName + ' should declare a valid image height');
+}
+
+const layerManifest = JSON.parse(await readFile(path.join(root, 'maps/layers.manifest.json'), 'utf8'));
+const supportedMaps = new Set(Object.keys(mapManifest.maps));
+assert.equal(validateLayerManifest(layerManifest, supportedMaps), layerManifest, 'valid floor manifest should pass server validation');
+for (const [label, mutate] of [
+  ['duplicate layer ID', value => { value.layers[1].id = value.layers[0].id; }],
+  ['unsafe image path', value => { value.layers[0].image = '/maps/layers/../secret.webp'; }],
+  ['duplicate image path', value => { value.layers[1].image = value.layers[0].image; }],
+  ['zero image width', value => { value.layers[0].width = 0; }],
+  ['fractional image height', value => { value.layers[0].height = 12.5; }],
+  ['malformed SHA-256', value => { value.layers[0].sha256 = 'abc'; }],
+  ['unsupported map', value => { value.layers[0].map = 'unknown'; }],
+  ['missing floor label', value => { value.layers[0].floor = ''; }],
+  ['unscoped point policy', value => { value.policy.pointCoordinatesMustBeLayerScoped = false; }],
+  ['unverified transition policy', value => { value.policy.neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition = false; }],
+  ['non-pending global calibration policy', value => { value.policy.calibration = 'VERIFIED'; }],
+  ['empty layer registry', value => { value.layers = []; }]
+]) {
+  const invalid = structuredClone(layerManifest);
+  mutate(invalid);
+  assert.throws(() => validateLayerManifest(invalid, supportedMaps), /Invalid floor layer manifest/, label + ' must fail server manifest validation');
+}
+const workspaceValidatorMatch=radarHtml.match(/function validateWorkspace\(v\)\{[\s\S]*?return v\}/);
+assert.ok(workspaceValidatorMatch,'browser should expose a workspace import validator');
+const validateWorkspace=vm.runInNewContext('('+workspaceValidatorMatch[0]+')',{layerManifest:layerManifest.layers});
+const importFixture={map:'长弓溪谷',maps:{'长弓溪谷':{points:[
+  {id:'import-floor-a',name:'1F楼梯口',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
+  {id:'import-floor-b',name:'2F楼梯口',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
+],route:[],transitions:[{id:'import-stairs',from:'import-floor-a',to:'import-floor-b',kind:'stairs',cost:5,verified:true}]}}};
+assert.equal(validateWorkspace(importFixture),importFixture,'browser workspace import should accept a valid verified floor transition');
+const wrongMapPointImport=JSON.parse(JSON.stringify(importFixture));wrongMapPointImport.maps['长弓溪谷'].points[0].layerId='dam-admin-1f';
+assert.throws(()=>validateWorkspace(wrongMapPointImport),/点位数据无效/,'browser import must reject a point whose floor belongs to another map');
+const wrongMapSelectionImport=JSON.parse(JSON.stringify(importFixture));wrongMapSelectionImport.maps['长弓溪谷'].layerId='dam-admin-1f';
+assert.throws(()=>validateWorkspace(wrongMapSelectionImport),/当前楼层 ID 不存在/,'browser import must reject a selected floor belonging to another map');
+const wrongMapPlayerImport=JSON.parse(JSON.stringify(importFixture));wrongMapPlayerImport.maps['长弓溪谷'].player={x:.4,y:.5,layerId:'dam-admin-1f'};
+assert.throws(()=>validateWorkspace(wrongMapPlayerImport),/当前位置坐标或所属楼层无效/,'browser import must reject a player marker whose floor belongs to another map');
+const validPlayerImport=JSON.parse(JSON.stringify(importFixture));validPlayerImport.maps['长弓溪谷'].layerId='longbow-radar-1f';validPlayerImport.maps['长弓溪谷'].player={x:.4,y:.5,layerId:'longbow-radar-1f'};
+assert.equal(validateWorkspace(validPlayerImport),validPlayerImport,'browser import should accept a player marker on the selected map floor');
+
+const duplicatePointImport=JSON.parse(JSON.stringify(importFixture));duplicatePointImport.maps['长弓溪谷'].points[1].id='import-floor-a';
+assert.throws(()=>validateWorkspace(duplicatePointImport),/点位数据无效/,'browser import must reject duplicate point IDs');
+const danglingRouteImport=JSON.parse(JSON.stringify(importFixture));danglingRouteImport.maps['长弓溪谷'].route=['missing-point'];
+assert.throws(()=>validateWorkspace(danglingRouteImport),/路线包含不存在的点位 ID/,'browser import must reject routes referencing missing points');
+const badImportKind=JSON.parse(JSON.stringify(importFixture));badImportKind.maps['长弓溪谷'].transitions[0].kind='teleporter';
+assert.throws(()=>validateWorkspace(badImportKind),/跨楼层连接字段无效/,'browser import must reject unsupported transition kinds');
+const badImportEndpoint=JSON.parse(JSON.stringify(importFixture));badImportEndpoint.maps['长弓溪谷'].transitions[0].to='missing-point';
+assert.throws(()=>validateWorkspace(badImportEndpoint),/跨楼层连接的两端/,'browser import must reject missing transition endpoints');
+const badImportFloor=JSON.parse(JSON.stringify(importFixture));badImportFloor.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
+assert.throws(()=>validateWorkspace(badImportFloor),/跨楼层连接的两端/,'browser import must reject same-floor transitions');
+const duplicateImportTransition=JSON.parse(JSON.stringify(importFixture));duplicateImportTransition.maps['长弓溪谷'].transitions.push({...duplicateImportTransition.maps['长弓溪谷'].transitions[0],from:'import-floor-b',to:'import-floor-a'});
+assert.throws(()=>validateWorkspace(duplicateImportTransition),/ID 重复/,'browser import must reject duplicate transition IDs');
+
+assert.equal(layerManifest.schemaVersion, 1, 'floor manifest should use schema version 1');
+assert.equal(layerManifest.coordinateSystem, 'normalized-image-uv', 'floor manifest should declare its coordinate system');
+assert.ok(Array.isArray(layerManifest.layers) && layerManifest.layers.length > 0, 'floor manifest should contain registered layers');
+const layerIds = new Set();
+const layerImages = new Set();
+for (const layer of layerManifest.layers) {
+  assert.ok(layer && typeof layer.id === 'string' && layer.id.trim(), 'every floor layer needs an ID');
+  assert.ok(!layerIds.has(layer.id), 'floor layer IDs must be unique: ' + layer.id);
+  layerIds.add(layer.id);
+  assert.ok(Object.hasOwn(mapManifest.maps, layer.map), 'floor layer must reference one of the six supported maps: ' + layer.id);
+  assert.ok(typeof layer.building === 'string' && layer.building && typeof layer.floor === 'string' && layer.floor, 'floor layer needs building and floor labels: ' + layer.id);
+  assert.ok(Number.isSafeInteger(layer.width) && layer.width > 0 && Number.isSafeInteger(layer.height) && layer.height > 0, 'floor image dimensions must be positive integers: ' + layer.id);
+  assert.ok(typeof layer.image === 'string' && layer.image.startsWith('/maps/layers/') && layer.image.endsWith('.webp'), 'floor image must use a safe local WebP path: ' + layer.id);
+  assert.ok(!layerImages.has(layer.image), 'floor image paths must be unique: ' + layer.image);
+  layerImages.add(layer.image);
+  const diskPath = path.join(root, layer.image.substring(1));
+  let exists = true;
+  try { await stat(diskPath); } catch (error) { if (error.code === 'ENOENT') exists = false; else throw error; }
+  assert.equal(['bundled','bundled-in-package'].includes(layer.assetStatus), exists, 'floor asset status must match actual file presence: ' + layer.id);
+  assert.ok(['PENDING', 'CALIBRATED'].includes(layer.calibration), 'floor calibration status must be explicit: ' + layer.id);
+}
+assert.equal(layerManifest.layers.length, 24, 'all 24 supplied floor layers should be registered');
+assert.equal(layerManifest.layers.filter(layer => layer.map === 'AZ3核电站').length, 7, 'AZ3 should register seven supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '巴克什').length, 3, 'Baksh should register three supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '潮汐监狱').length, 4, 'Tide Prison should register four supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '零号大坝').length, 3, 'Zero Dam should register three supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '长弓溪谷').length, 7, 'Longbow currently registers seven supplied floor layers');
+assert.equal(layerManifest.layers.filter(layer => layer.map === '航天基地').length, 0, 'Space City currently has no supplied floor-layer images; do not invent floor variants');
+assert.equal(new Set(layerManifest.layers.map(layer => layer.sha256)).size, 24, 'all packaged floor layers should have independently recorded source hashes');
+assert.ok(layerManifest.layers.every(layer => layer.assetStatus === 'available-in-integration-package-not-committed'), 'registry must distinguish package availability from repository deployment');
+assert.equal(layerManifest.policy.pointCoordinatesMustBeLayerScoped, true, 'floor points must remain layer scoped');
+assert.equal(layerManifest.policy.neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition, true, 'cross-floor paths must require verified transitions');
+const bundledCatalog = pointCatalog.validateCatalog(JSON.parse(await readFile(path.join(root, 'data/point-catalog.json'), 'utf8')));
+assert.equal(bundledCatalog.records.length, 18, 'bundled Zero Dam community catalog should contain 18 sourced points');
+assert.equal(bundledCatalog.records.filter(point => point.type === 'spawn').length, 14, 'bundled Zero Dam catalog should contain 14 spawn points');
+assert.equal(bundledCatalog.records.filter(point => point.type === 'extract').length, 4, 'bundled Zero Dam catalog should contain 4 extraction points');
+const bundledWorkspace = pointCatalog.mergeCatalog({ map: '零号大坝', maps: {} }, bundledCatalog);
+assert.equal(bundledWorkspace.added, 18, 'all bundled community points should merge into a fresh workspace');
+assert.equal(bundledWorkspace.workspace.maps['零号大坝'].points[0].verification, 'community', 'bundled coordinates must remain labeled as community data');
+assert.equal(pointCatalog.mergeCatalog(bundledWorkspace.workspace, bundledCatalog).added, 0, 'bundled points should be idempotent when loaded again');
+const calibrationSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'calibration-store.js'), 'utf8'), calibrationSandbox);
+const calibrationStore = calibrationSandbox.NovaCalibrationStore;
+assert.ok(calibrationStore && typeof calibrationStore.getCalibrationSlot === 'function', 'calibration store should expose layer-scoped slots');
+const calibrationState = { calibrationPairs: [{ sx: 1, sy: 2, tx: .1, ty: .2 }], calibration: { rms: .01 } };
+const baseCalibration = calibrationStore.getCalibrationSlot(calibrationState, '');
+assert.equal(baseCalibration.pairs.length, 1, 'legacy base-map calibration should migrate');
+const floorOneCalibration = calibrationStore.getCalibrationSlot(calibrationState, 'building-1f');
+floorOneCalibration.pairs.push({ sx: 3, sy: 4, tx: .3, ty: .4 });
+floorOneCalibration.transform = { rms: .02 };
+const floorTwoCalibration = calibrationStore.getCalibrationSlot(calibrationState, 'building-2f');
+assert.equal(floorTwoCalibration.pairs.length, 0, 'a new floor must start with its own empty calibration');
+assert.equal(calibrationStore.getCalibrationSlot(calibrationState, 'building-1f').transform.rms, .02, 'switching back should restore that floor calibration');
+assert.equal(calibrationStore.getCalibrationSlot(calibrationState, '').transform.rms, .01, 'base-map calibration should remain separate from floor calibration');
+const signatureA = JSON.stringify({ image: 'layers/floor-a.webp', width: 1200, height: 800, sha256: 'a'.repeat(64) });
+const signatureB = JSON.stringify({ image: 'layers/floor-a.webp', width: 1200, height: 800, sha256: 'b'.repeat(64) });
+const signedSlot = calibrationStore.getCalibrationSlot(calibrationState, 'signed-floor', signatureA);
+signedSlot.pairs.push({ sx: 10, sy: 20, tx: .4, ty: .5 });
+signedSlot.transform = { rms: .005 };
+assert.equal(calibrationStore.getCalibrationSlot(calibrationState, 'signed-floor', signatureA).transform.rms, .005, 'same floor image signature should restore its calibration');
+const changedImageSlot = calibrationStore.getCalibrationSlot(calibrationState, 'signed-floor', signatureB);
+assert.equal(changedImageSlot.transform, null, 'changed floor image checksum must invalidate the old transform');
+assert.equal(changedImageSlot.pairs.length, 0, 'changed floor image checksum must invalidate old anchor pairs');
+const mapTwoState = { calibrationSets: Object.create(null) };
+const otherMapSlot = calibrationStore.getCalibrationSlot(mapTwoState, 'building-1f', signatureA);
+assert.equal(otherMapSlot.transform, null, 'the same floor ID in another map must not inherit calibration');
+const hostileCalibrationState = { calibrationSets: JSON.parse('{"__proto__":{"pairs":[{"sx":1}]}}') };
+const hostileSlot = calibrationStore.getCalibrationSlot(hostileCalibrationState, '__proto__');
+assert.equal(hostileSlot.pairs.length, 1, 'prototype-like floor IDs must preserve their own calibration data');
+assert.equal(Object.getPrototypeOf(hostileCalibrationState.calibrationSets), null, 'calibration slot dictionaries must have a null prototype to prevent prototype pollution');
+const plannerSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'route-planner.js'), 'utf8'), plannerSandbox);
+const planner = plannerSandbox.NovaRoutePlanner;
+assert.ok(planner && typeof planner.buildRoute === 'function', 'route planner module should expose buildRoute');
+const routeOrigin = { id: 'origin', x: 0, y: 0 };
+const routePoints = [
+  { id: 'a', x: 0.1, y: 0.8 },
+  { id: 'b', x: 0.8, y: 0.9 },
+  { id: 'c', x: 0.9, y: 0.1 },
+  { id: 'd', x: 0.2, y: 0.1 }
+];
+const planned = Array.from(planner.buildRoute(routePoints, routeOrigin));
+assert.equal(planned.length, routePoints.length, 'route should include every target exactly once');
+assert.equal(new Set(planned.map(point => point.id)).size, routePoints.length, 'route should not duplicate targets');
+const routeDistance = planner.routeLength(routeOrigin, planned);
+assert.ok(Number.isFinite(routeDistance) && routeDistance > 0, 'route distance should be finite and positive');
+
+assert.equal(planner.buildRoute([], routeOrigin).length, 0, 'empty target list should produce an empty route');
+const routeFloorPoints = [{id:'floor-a',layerId:'building-1f'},{id:'floor-b',layerId:'building-1f'},{id:'floor-c',layerId:'building-2f'}];
+assert.deepEqual(Array.from(planner.routeForLayer(['floor-a','floor-b'],routeFloorPoints,'building-1f')),['floor-a','floor-b'],'route should remain visible when every target belongs to the active floor');
+assert.deepEqual(Array.from(planner.routeForLayer(['floor-a','floor-c'],routeFloorPoints,'building-1f')),[],'route spanning multiple floors must be cleared rather than drawn as a straight line');
+assert.deepEqual(Array.from(planner.routeForLayer(['missing'],routeFloorPoints,'building-1f')),[],'route with missing point IDs must be cleared');
+
+const layerNodes = [
+  { id: 'dam-ground', layerId: 'zero-dam-ground', x: .2, y: .3 },
+  { id: 'dam-ground-nearby', layerId: 'zero-dam-ground', x: .25, y: .35 },
+  { id: 'building-1f', layerId: 'building-1f', x: .5, y: .5 },
+  { id: 'building-2f', layerId: 'building-2f', x: .5, y: .5 },
+  { id: 'roof', layerId: 'building-roof', x: .8, y: .2 }
+];
+const layerTransitions = [
+  { id: 'door-a', from: 'dam-ground', to: 'building-1f', cost: 12, verified: true },
+  { id: 'stairs-a', from: 'building-1f', to: 'building-2f', cost: 8, verified: true },
+  { id: 'stairs-b', from: 'building-2f', to: 'roof', cost: 9, verified: true },
+  { id: 'unverified-shortcut', from: 'dam-ground', to: 'roof', cost: 1, verified: false }
+];
+const layerPath = planner.buildLayerPath(layerNodes, layerTransitions, 'dam-ground', 'roof');
+assert.ok(layerPath, 'verified cross-floor transitions should produce a path');
+assert.deepEqual(Array.from(layerPath.nodes, node => node.id), ['dam-ground', 'building-1f', 'building-2f', 'roof'], 'cross-floor path should follow explicit verified transitions');
+assert.equal(layerPath.totalCost, 29, 'cross-floor path should sum transition costs');
+assert.equal(planner.buildLayerPath(layerNodes, [], 'dam-ground', 'roof'), null, 'planner must not invent a connection between floors');
+assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'dam-ground-nearby',cost:2,verified:true}],'dam-ground','dam-ground-nearby'),null,'planner must reject a same-layer transition');
+assert.equal(planner.buildLayerPath(layerNodes,[{from:'dam-ground',to:'building-1f',cost:'2',verified:true}],'dam-ground','building-1f'),null,'planner must reject string costs rather than coerce them');
+
+assert.equal(planner.buildLayerPath(layerNodes, [{ from: 'dam-ground', to: 'missing-floor', cost: 1, verified: true }], 'dam-ground', 'missing-floor'), null, 'unknown nodes must not fabricate a path');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'over-limit',from:'dam-ground',to:'building-1f',cost:100001,verified:true}],'dam-ground','building-1f'),null,'planner must reject transition costs above the server limit');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'negative',from:'dam-ground',to:'building-1f',cost:-1,verified:true}],'dam-ground','building-1f'),null,'planner must reject negative transition costs');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'infinite',from:'dam-ground',to:'building-1f',cost:Infinity,verified:true}],'dam-ground','building-1f'),null,'planner must reject non-finite transition costs');
+assert.equal(planner.buildLayerPath(layerNodes,[{id:'maximum',from:'dam-ground',to:'building-1f',cost:100000,verified:true}],'dam-ground','building-1f').totalCost,100000,'planner should accept the server maximum transition cost');
+
+
+const noOriginRoute = Array.from(planner.buildRoute(routePoints, null));
+assert.equal(noOriginRoute.length, routePoints.length, 'route without an origin should still include every target');
+async function start() {
+  child = spawn(process.execPath, [serverFile], {
+    cwd: root,
+    env: { ...process.env, PORT: String(port), NOVA_RADAR_PIN: pin, NOVA_RADAR_DATA_DIR: dataDir },
+    stdio: ['ignore', 'ignore', 'pipe']
+  });
+  let stderr = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  for (let i = 0; i < 60; i++) {
+    if (child.exitCode !== null) throw new Error(`Radar server exited: ${stderr}`);
+    try {
+      const response = await fetch(base + '/api/info');
+      if (response.ok) return;
+    } catch {}
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  child.kill('SIGKILL');
+  throw new Error(`Radar server did not start: ${stderr}`);
+}
+async function stop() {
+  if (!child || child.exitCode !== null) return;
+  child.kill('SIGTERM');
+  await Promise.race([
+    new Promise(resolve => child.once('exit', resolve)),
+    new Promise(resolve => setTimeout(resolve, 2000))
+  ]);
+}
+
+try {
+  await start();
+  const assetStatusResponse = await fetch(base + '/api/map-assets');
+  assert.equal(assetStatusResponse.status, 200, 'map asset status endpoint should be available');
+  const assetStatus = await assetStatusResponse.json();
+  assert.equal(assetStatus.total, 6, 'asset status should enumerate all six supported maps');
+  assert.equal(assetStatus.maps.length, 6, 'asset status should return one record per map');
+  assert.equal(new Set(assetStatus.maps.map(item => item.name)).size, 6, 'asset status map names should be unique');
+  assert.ok(assetStatus.maps.every(item => item.path.startsWith('/maps/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes)), 'asset status should expose safe paths and availability metadata');
+  for (const item of assetStatus.maps) assert.equal(item.path, mapManifest.maps[item.name].image, item.name + ' server status path should match the manifest');
+  const layerAssetResponse = await fetch(base + '/api/layer-assets');
+  assert.equal(layerAssetResponse.status, 200, 'floor-layer asset status endpoint should be available');
+  const layerAssetStatus = await layerAssetResponse.json();
+  assert.equal(layerAssetStatus.total, layerManifest.layers.length, 'floor asset status should enumerate every registered layer');
+  assert.equal(layerAssetStatus.layers.length, layerManifest.layers.length, 'floor asset status should return one record per registered layer');
+  assert.equal(new Set(layerAssetStatus.layers.map(item => item.id)).size, layerManifest.layers.length, 'floor asset status IDs should be unique');
+  assert.ok(layerAssetStatus.layers.every(item =>
+    typeof item.integrity === 'string' &&
+    (item.available === true ? item.integrity === 'verified' && /^[a-f0-9]{64}$/.test(item.sha256) :
+      item.integrity !== 'verified' && item.sha256 == null)
+  ), 'floor assets must only be marked available after a valid SHA-256 integrity check');
+  assert.equal(layerAssetStatus.available, layerAssetStatus.layers.filter(item => item.available).length,
+    'floor asset available count must match integrity-verified layer records');
+  assert.ok(layerAssetStatus.layers.every(item => item.path.startsWith('/maps/layers/') && typeof item.available === 'boolean' && Number.isSafeInteger(item.bytes) && Number.isInteger(item.width) && Number.isInteger(item.height)), 'floor asset status should expose safe paths, availability, sizes, and dimensions');
+  for (const item of layerAssetStatus.layers) {
+    const declared = layerManifest.layers.find(layer => layer.id === item.id);
+    assert.equal(item.path, declared.image, item.id + ' status path should match the floor manifest');
+    assert.equal(item.width, declared.width, item.id + ' status width should match the floor manifest');
+    assert.equal(item.height, declared.height, item.id + ' status height should match the floor manifest');
+  }
+  const info = await (await fetch(base + '/api/info')).json();
+  const mimeProbePath = path.join(root, 'maps', '.mime-probe.jpg');
+  await writeFile(mimeProbePath, Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+  try {
+    const mimeProbe = await fetch(base + '/maps/.mime-probe.jpg');
+    assert.equal(mimeProbe.status, 200, 'server should serve bundled map image assets');
+    assert.equal((mimeProbe.headers.get('content-type') || '').split(';')[0].toLowerCase(), 'image/jpeg', 'JPEG basemaps should be served with an image/jpeg content type');
+  } finally {
+    await rm(mimeProbePath, { force: true });
+  }
+  assert.equal(info.pin, pin, 'server should expose configured pairing PIN');
+
+  if (info.addresses?.length) {
+    const lanInfoResponse = await fetch(info.addresses[0] + '/api/info');
+    if (lanInfoResponse.ok) {
+      const lanInfo = await lanInfoResponse.json();
+      assert.equal(Object.hasOwn(lanInfo, 'pin'), false, 'LAN clients must not be able to read the pairing PIN');
+      assert.ok(Array.isArray(lanInfo.addresses), 'LAN clients should still receive connection addresses');
+    }
+  }
+
+  const denied = await fetch(base + '/api/state?pin=00000000');
+  const invalidLayerWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[{id:'bad-layer',name:'bad',type:'loot',x:.2,y:.3,layerId:'not-in-manifest'}], route:[], player:null } } };
+  const invalidLayerSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'test-client',state:invalidLayerWorkspace})
+  });
+  assert.equal(invalidLayerSave.status,400,'server must reject unknown floor layer IDs');
+  const wrongMapLayerWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[{id:'wrong-map-layer',name:'bad',type:'loot',x:.2,y:.3,layerId:'longbow-radar-1f'}], route:[], player:null } } };
+  const wrongMapLayerSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'test-client',state:wrongMapLayerWorkspace})
+  });
+  assert.equal(wrongMapLayerSave.status,400,'server must reject a floor layer belonging to another map');
+
+  const wrongMapCurrentFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, layerId:'longbow-radar-1f', points:[], route:[], player:null } } };
+  const wrongMapCurrentFloorSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'wrong-current-floor-test',state:wrongMapCurrentFloorWorkspace})
+  });
+  assert.equal(wrongMapCurrentFloorSave.status,400,'server must reject a current floor belonging to another map');
+
+  const wrongMapPlayerFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[], route:[], player:{x:.4,y:.5,layerId:'longbow-radar-1f'} } } };
+  const wrongMapPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'wrong-player-floor-test',state:wrongMapPlayerFloorWorkspace})
+  });
+  assert.equal(wrongMapPlayerFloorSave.status,400,'server must reject a player marker floor belonging to another map');
+
+  const validPlayerFloorWorkspace = { map:'长弓溪谷', maps:{ '长弓溪谷':{ image:null, layerId:'longbow-radar-1f', points:[], route:[], player:{x:.4,y:.5,layerId:'longbow-radar-1f'} } } };
+  const validPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'valid-player-floor-test',state:validPlayerFloorWorkspace})
+  });
+  assert.equal(validPlayerFloorSave.status,200,'server should accept current floor and player marker when both belong to the map');
+
+  assert.equal(denied.status, 403, 'invalid PIN must be rejected');
+
+  const validTransitionState={map:'长弓溪谷',maps:{'长弓溪谷':{image:null,points:[
+    {id:'transition-a',name:'雷达站楼梯口1F',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
+    {id:'transition-b',name:'雷达站楼梯口2F',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
+  ],route:[],transitions:[{id:'stairs-test',from:'transition-a',to:'transition-b',kind:'stairs',cost:5,verified:true}],player:null}}};
+  const validTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'transition-test',state:validTransitionState})});
+  assert.equal(validTransitionSave.status,200,'server should persist a verified transition between registered floors');
+  const transitionLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
+  assert.deepEqual(transitionLoaded.state.maps['长弓溪谷'].transitions,validTransitionState.maps['长弓溪谷'].transitions,'verified floor transitions should survive workspace GET round-trip');
+  const invalidTransitionKindState=JSON.parse(JSON.stringify(validTransitionState));
+  invalidTransitionKindState.maps['长弓溪谷'].transitions[0].kind='teleporter';
+  const invalidTransitionKindSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-transition-kind-test',state:invalidTransitionKindState})});
+  assert.equal(invalidTransitionKindSave.status,400,'server must reject unsupported floor transition kinds');
+  const duplicateTransitionIdState=JSON.parse(JSON.stringify(validTransitionState));
+  duplicateTransitionIdState.maps['长弓溪谷'].transitions.push({...duplicateTransitionIdState.maps['长弓溪谷'].transitions[0],from:'transition-b',to:'transition-a'});
+  const duplicateTransitionIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-transition-id-test',state:duplicateTransitionIdState})});
+  assert.equal(duplicateTransitionIdSave.status,400,'server must reject duplicate transition IDs');
+  const duplicatePointIdState=JSON.parse(JSON.stringify(validTransitionState));
+  duplicatePointIdState.maps['长弓溪谷'].points.push({...duplicatePointIdState.maps['长弓溪谷'].points[0]});
+  const duplicatePointIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-point-id-test',state:duplicatePointIdState})});
+  assert.equal(duplicatePointIdSave.status,400,'server must reject duplicate point IDs');
+  const danglingRouteState=JSON.parse(JSON.stringify(validTransitionState));
+  danglingRouteState.maps['长弓溪谷'].route=['missing-point'];
+  const danglingRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'dangling-route-test',state:danglingRouteState})});
+  assert.equal(danglingRouteSave.status,400,'server must reject routes referencing missing points');
+  const mixedFloorRouteState=JSON.parse(JSON.stringify(validTransitionState));
+  mixedFloorRouteState.maps['长弓溪谷'].route=['transition-a','transition-b'];
+  const mixedFloorRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'mixed-floor-route-test',state:mixedFloorRouteState})});
+  assert.equal(mixedFloorRouteSave.status,400,'server must reject ordinary routes that mix coordinates from different floors');
+  const invalidLayerTransitionState=JSON.parse(JSON.stringify(validTransitionState));
+  invalidLayerTransitionState.maps['长弓溪谷'].points[0].layerId='not-registered-layer';
+  const invalidLayerTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-layer-transition-test',state:invalidLayerTransitionState})});
+  assert.equal(invalidLayerTransitionSave.status,400,'server must reject transitions referencing unregistered floor layers');
+  const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
+  sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
+  const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
+  assert.equal(sameFloorSave.status,400,'server must reject transitions whose endpoints are on the same floor');
+  const missingTransitionState=JSON.parse(JSON.stringify(validTransitionState));
+  missingTransitionState.maps['长弓溪谷'].transitions[0].to='missing-point';
+  const missingTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-transition-test',state:missingTransitionState})});
+  assert.equal(missingTransitionSave.status,400,'server must reject transitions referencing missing points');
+
+
+  const payload = {
+    sourceId: 'smoke-test-device',
+    state: { map: '零号大坝', maps: { '零号大坝': { image: null, points: [], route: [], player: null } } }
+  };
+  const saved = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  assert.equal(saved.status, 200, 'valid workspace should save');
+  assert.equal((await saved.json()).revision, 3, 'workspace revision should include the valid floor/player ownership fixture save');
+
+  const loaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(loaded.sourceId, payload.sourceId, 'saved workspace should be readable');
+  assert.equal(loaded.state.map, '零号大坝');
+
+  const badJson = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: '{'
+  });
+  assert.equal(badJson.status, 400, 'malformed JSON should return 400');
+
+  const invalidPoint = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sourceId: 'invalid-coordinate-test',
+      state: { map: '零号大坝', maps: { '零号大坝': {
+        image: null, route: [], player: null,
+        points: [{ id: 'bad-point', name: 'Bad point', type: 'loot', x: 1.5, y: 0.5 }]
+      } } }
+    })
+  });
+  assert.equal(invalidPoint.status, 400, 'out-of-range map coordinates must be rejected');
+
+  const metadataPoint = {
+    id: 'metadata-point', name: '行政楼保险柜', type: 'loot', x: 0.42, y: 0.61,
+    mode: 'confidential', floor: '2F', subtype: '保险柜',
+    condition: '需先进入行政楼', source: 'community map reference', verification: 'community'
+  };
+  const metadataSave = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sourceId: 'point-metadata-test',
+      state: { map: '零号大坝', maps: { '零号大坝': {
+        image: null, route: [], player: null, points: [metadataPoint]
+      } } }
+    })
+  });
+  assert.equal(metadataSave.status, 200, 'structured point metadata should be accepted');
+  const metadataLoaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(metadataLoaded.state.maps['零号大坝'].points[0].floor, '2F', 'point floor metadata should persist');
+  assert.equal(metadataLoaded.state.maps['零号大坝'].points[0].mode, 'confidential', 'point difficulty metadata should persist');
+  const concurrentPayload = suffix => ({
+    sourceId: 'concurrent-save-' + suffix,
+    state: { map: '零号大坝', maps: { '零号大坝': {
+      image: null, route: [], player: null,
+      points: [{ id: 'concurrent-' + suffix, name: '并发保存 ' + suffix, type: 'loot', x: 0.3, y: 0.4 }]
+    } } }
+  });
+  const concurrentSaves = await Promise.all(['a','b'].map(async suffix => {
+    const response = await fetch(base + '/api/state?pin=' + pin, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(concurrentPayload(suffix))
+    });
+    assert.equal(response.status, 200, 'concurrent workspace save should succeed');
+    return (await response.json()).revision;
+  }));
+  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [5,6], 'concurrent saves must receive unique sequential revisions');
+  const concurrentLatest = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(concurrentLatest.revision, 6, 'latest workspace should expose the final concurrent revision');
+
+
+  const invalidMetadata = await fetch(base + '/api/state?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sourceId: 'invalid-point-metadata-test',
+      state: { map: '零号大坝', maps: { '零号大坝': {
+        image: null, route: [], player: null,
+        points: [{ ...metadataPoint, id: 'invalid-mode', mode: 'nightmare' }]
+      } } }
+    })
+  });
+  assert.equal(invalidMetadata.status, 400, 'unsupported point difficulty metadata must be rejected');
+
+  const controller = new AbortController();
+  const stream = await fetch(base + '/events?pin=' + pin, { signal: controller.signal });
+  assert.equal(stream.status, 200, 'authorized SSE connection should open');
+  const reader = stream.body.getReader();
+  let eventText = '';
+  for (let i = 0; i < 5 && !/\"id\":\"concurrent-[ab]\"/.test(eventText); i++) {
+    const part = await reader.read();
+    if (part.done) break;
+    eventText += new TextDecoder().decode(part.value);
+  }
+  const telemetryBaseTime = Date.now();
+  const postTelemetry = payload => fetch(base + '/api/telemetry?pin=' + pin, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  const futureTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-future-clock', map: '零号大坝', x: 0.2, y: 0.3,
+    confidence: 0.9, capturedAt: telemetryBaseTime + 60_000
+  });
+  assert.equal(futureTelemetryResponse.status, 400, 'impossible future telemetry timestamps should be rejected');
+  const staleTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-stale-clock', map: '零号大坝', x: 0.2, y: 0.3,
+    confidence: 0.9, capturedAt: telemetryBaseTime - 1801
+  });
+  assert.equal(staleTelemetryResponse.status, 400, 'stale telemetry must be rejected by the server before broadcast');
+  const missingTimestampResponse = await postTelemetry({
+    sourceId: 'pc-missing-clock', map: '零号大坝', x: 0.2, y: 0.3, confidence: 0.9
+  });
+  assert.equal(missingTimestampResponse.status, 400, 'telemetry without a capture timestamp must be rejected');
+  const invalidLayerTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-invalid-layer', map: '零号大坝', layerId: 'not-a-real-floor', x: 0.2, y: 0.3,
+    confidence: 0.9, capturedAt: telemetryBaseTime
+  });
+  assert.equal(invalidLayerTelemetryResponse.status, 400, 'telemetry for an unregistered floor layer must be rejected');
+  const telemetryResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63,
+    confidence: 0.91, heading: 180, capturedAt: telemetryBaseTime
+  });
+  assert.equal(telemetryResponse.status, 200, 'valid PC game telemetry should be accepted');
+  const floorTelemetryResponse = await postTelemetry({
+    sourceId: 'pc-floor-game-capture', map: '长弓溪谷', layerId: 'longbow-radar-1f', x: 0.42, y: 0.63,
+    confidence: 0.91, capturedAt: telemetryBaseTime
+  });
+  assert.equal(floorTelemetryResponse.status, 200, 'valid registered floor telemetry should be accepted');
+  for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry"'); i++) {
+    const part = await reader.read();
+    if (part.done) break;
+    eventText += new TextDecoder().decode(part.value);
+  }
+  const lostResponse = await postTelemetry({
+    type: 'telemetry_lost', sourceId: 'pc-game-capture', map: '零号大坝',
+    capturedAt: telemetryBaseTime + 10
+  });
+  assert.equal(lostResponse.status, 200, 'lost tracking event should be accepted');
+  const delayedFrameResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.1, y: 0.1,
+    confidence: 0.99, capturedAt: telemetryBaseTime + 5
+  });
+  assert.equal(delayedFrameResponse.status, 200, 'delayed telemetry should be safely acknowledged');
+  assert.equal((await delayedFrameResponse.json()).ignored, true, 'older frame arriving after a loss event must be ignored');
+  const recoveredResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.45, y: 0.64,
+    confidence: 0.93, capturedAt: telemetryBaseTime + 20
+  });
+  assert.equal(recoveredResponse.status, 200, 'newer recovery telemetry should be accepted after a loss event');
+  const delayedLossResponse = await postTelemetry({
+    type: 'telemetry_lost', sourceId: 'pc-game-capture', map: '零号大坝',
+    capturedAt: telemetryBaseTime + 15
+  });
+  assert.equal((await delayedLossResponse.json()).ignored, true, 'older loss event must not clear a recovered position');
+  const replayFreshResponse = await postTelemetry({
+    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.45, y: 0.64,
+    confidence: 0.93, capturedAt: Date.now()
+  });
+  assert.equal(replayFreshResponse.status, 200, 'fresh position should be accepted immediately before reconnect replay');
+  const replayController = new AbortController();
+  const replayStream = await fetch(base + '/events?pin=' + pin, { signal: replayController.signal });
+  assert.equal(replayStream.status, 200, 'reconnected SSE client should open');
+  const replayReader = replayStream.body.getReader();
+  let replayText = '';
+  for (let i = 0; i < 8 && !replayText.includes('"x":0.45'); i++) {
+    const part = await replayReader.read();
+    if (part.done) break;
+    replayText += new TextDecoder().decode(part.value);
+  }
+  assert.ok(replayText.includes('"type":"telemetry"') && replayText.includes('"sourceId":"pc-game-capture"') && replayText.includes('"x":0.45'), 'reconnected SSE client should receive the latest fresh player position');
+  replayController.abort();
+
+
+  for (let i = 0; i < 5 && !eventText.includes('"type":"telemetry_lost"'); i++) {
+    const part = await reader.read();
+    if (part.done) break;
+    eventText += new TextDecoder().decode(part.value);
+  }
+  controller.abort();
+  assert.ok(/\"id\":\"concurrent-[ab]\"/.test(eventText), 'new SSE connection must receive the latest concurrent workspace snapshot');
+  assert.ok(eventText.includes('"type":"telemetry"') && eventText.includes('"sourceId":"pc-game-capture"'), 'PC position telemetry should reach connected phone radar');
+  assert.ok(eventText.includes('"type":"telemetry_lost"'), 'lost tracking state should reach connected phone radar');
+  assert.ok(eventText.includes('data: ') && eventText.includes('\n\n'), 'SSE snapshot must use valid event framing');
+  assert.ok(/id: telemetry-\d+\ndata: \{"type":"telemetry"/.test(eventText), 'PC telemetry must use valid SSE event framing');
+
+  await stop();
+  await start();
+  const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
+  assert.equal(restored.revision, 6, 'workspace revision should survive server restart after concurrent saves');
+  assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
+  const restartedController = new AbortController();
+  const restartedStream = await fetch(base + '/events?pin=' + pin, { signal: restartedController.signal });
+  assert.equal(restartedStream.status, 200, 'SSE should reopen after server restart');
+  const restartedReader = restartedStream.body.getReader();
+  const restartedFirst = await restartedReader.read();
+  const restartedText = new TextDecoder().decode(restartedFirst.value || new Uint8Array());
+  assert.ok(!restartedText.includes('"type":"telemetry"') && !restartedText.includes('"type":"telemetry_lost"'), 'live telemetry must not be replayed after server restart because its in-memory freshness/order state was lost');
+  restartedController.abort();
+
+  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
+} finally {
+  await stop();
+  await rm(dataDir, { recursive: true, force: true });
+}

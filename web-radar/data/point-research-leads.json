@@ -1,0 +1,2110 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA Delta Force point research leads",
+  "purpose": "Unverified text research leads across six maps. Entries are not map coordinates and must not be imported as positioned POIs until a human maps and verifies them.",
+  "mode": "烽火地带",
+  "status": "research-only",
+  "coordinatePolicy": "No x/y coordinates are assigned here. Never derive coordinates from prose or infer floor positions from building names.",
+  "sources": [
+    {
+      "id": "18183-2026-06-26",
+      "title": "三角洲行动S10赛季核电站地图露天刷卡点位分享",
+      "url": "https://m.18183.com/gonglue/202606/4lcsbrbs.html",
+      "publishedAt": "2026-06-26",
+      "notes": "转载小黑盒用户攻略；描述六处房卡位置。页面标题称露天刷卡点，但正文多处位于建筑内部。"
+    },
+    {
+      "id": "ali213-2026-06-22",
+      "title": "三角洲行动AZ3核电站房卡点位一览",
+      "url": "https://m.ali213.net/news/gl2606/1784239.html",
+      "publishedAt": "2026-06-22",
+      "notes": "社区攻略转载；描述六处Key72房卡位置及部分房间收益。属于攻略线索，不是官方坐标。"
+    },
+    {
+      "id": "vgo-2026-06-30",
+      "title": "三角洲行动核电站AZ3全23处露天密钥点位完整攻略",
+      "url": "https://www.vgover.com/news/223075",
+      "publishedAt": "2026-06-30",
+      "notes": "列出23处露天密钥候选检查位置；作者称固定点位、每局随机刷新5-10个。这里记录的是密钥刷新位置，不等同于大红刷新点；需版本复核。"
+    },
+    {
+      "id": "deltaforcetools-az3-red-2026",
+      "title": "Delta Force AZ3 Nuclear Power Plant Knife Run Guide",
+      "url": "https://deltaforcetools.gg/blog/delta-force-az3-nuclear-power-plant-knife-run-guide",
+      "publishedAt": "",
+      "notes": "英文攻略声称15处露天大红候选点，现阶段只作线索来源；需与其他攻略及当前赛季实机核对。"
+    },
+    {
+      "id": "vgo-az3-red-223085-2026-06-30",
+      "title": "AZ3核电站专属大红露天超详细点位！总计15个",
+      "url": "https://www.vgover.com/zh-tw/news/223085",
+      "publishedAt": "2026-06-30",
+      "notes": "逐项列出15处露天专属大红候选点，适合补齐之前不完整的英文攻略文字线索。"
+    },
+    {
+      "id": "vgo-az3-card-223738-2026-07-04",
+      "title": "AZ3速刷攻略：密钥+泄露房+刷卡+刷红点位全解析",
+      "url": "https://www.vgover.com/news/223738",
+      "publishedAt": "2026-07-04",
+      "notes": "列出6处露天刷卡点及15处专属大红分区总数；用于交叉核验。"
+    },
+    {
+      "id": "w12z-az3-keys-2026-07-02",
+      "title": "三角洲行动新地图全密钥点位详解",
+      "url": "https://www.w12z.com/art/3342.html",
+      "publishedAt": "2026-07-02",
+      "notes": "声称24个密钥刷新点，点位体系与23点攻略不一致；作为冲突来源，不能直接合并。"
+    },
+    {
+      "id": "gamewith-az3-map-2026",
+      "title": "AZ3（メルトダウン）地图攻略",
+      "url": "https://gamewith.jp/deltaforce/565727",
+      "publishedAt": "",
+      "notes": "近期日文地图攻略，列出14出生点、撤离点及7处刷卡房/门禁用途，可作地图结构和房卡用途交叉核对。"
+    },
+    {
+      "id": "18183-zero-dam-cards-2026-07-24",
+      "title": "三角洲行动零号大坝刷卡点位攻略",
+      "url": "https://www.18183.com/gonglue/202607/5pt524ms.html",
+      "publishedAt": "2026-07-24",
+      "notes": "正文声称8个核心房卡点，但逐项描述数量与分区统计不完全一致；本库逐条保存并标注来源计数冲突。"
+    },
+    {
+      "id": "ali213-longbow-s11-cards-2026-09-16",
+      "title": "三角洲行动S11长弓露天刷卡点位大全",
+      "url": "https://m.ali213.net/news/gl2609/1809297.html",
+      "publishedAt": "2026-09-16",
+      "notes": "S11长弓溪谷2.0攻略，覆盖变电站、坠机事件/非事件、检查站、蓝湾码头、皇后酒店；点位会随事件和任务变化。"
+    },
+    {
+      "id": "700g-baksh-rangefinder-2026-10-15",
+      "title": "三角洲行动测距仪露天刷新点有哪些",
+      "url": "https://m.700g.com/zixun03/243950.html",
+      "publishedAt": "2026-10-15",
+      "notes": "巴克什S12时期专属大红测距仪露天点位，塔外6处、巴别塔内多处；专属藏品线索，不混入通用大红。"
+    },
+    {
+      "id": "ali213-space-cards-2026-01",
+      "title": "航天基地露天刷卡点介绍",
+      "url": "https://gl.ali213.net/html/2026-1/1738747.html",
+      "publishedAt": "2026-01-24",
+      "notes": "3号宿舍2F、离心室1F玻璃房、蓝室2F会议室、总裁办公室；另有中控员工通道、宿舍楼层桌面和黑市服务器门口随机刷新。"
+    },
+    {
+      "id": "51wan-space-cards-2026-10",
+      "title": "航天基地露天房卡刷新点位一览",
+      "url": "https://www.51wan.com/gonglue/wlvx2779/",
+      "publishedAt": "2026-10-21",
+      "notes": "较新航天基地2.0攻略，复核宿舍、蓝室、离心、总裁办公室内外间位置；作者指出蓝室点位出卡体验不稳定。"
+    },
+    {
+      "id": "18183-space-red-s10-2026-07",
+      "title": "航天基地S10刷红点位攻略",
+      "url": "https://www.18183.com/gonglue/202607/ci6g7pqg.html",
+      "publishedAt": "2026-07-26",
+      "notes": "S10时期航天基地露天大红位置线索，重点为离心机室和新增码头；不可当成当前赛季必刷点。"
+    },
+    {
+      "id": "17173-tide-cards-2025-07",
+      "title": "潮汐监狱6个房卡刷新点",
+      "url": "https://news.17173.com/content/07182025/105711459.shtml",
+      "publishedAt": "2025-07-18",
+      "notes": "六处房卡位置：图书馆、西侧放风区机房、行政区小保险房门口、牢区南边一楼柜子、二楼柜子、一楼中间牢房床垫下。旧赛季线索待当前版本复核。"
+    },
+    {
+      "id": "smzdm-tide-cards-2026",
+      "title": "全地图露天房卡刷新点位解析（潮汐监狱）",
+      "url": "https://post.smzdm.com/p/a82ee40q/",
+      "publishedAt": "",
+      "notes": "攻略汇总称潮汐监狱有6个露天房卡点，位置分布于放风区、牢区、食堂、屏蔽区休息区；与2025年六点攻略存在位置描述差异。"
+    },
+    {
+      "id": "vgo-az3-card-223085-2026-06-30",
+      "title": "VGO article 223085 (legacy source reference; title/category association unresolved)",
+      "url": "https://www.vgover.com/zh-tw/news/223085",
+      "publishedAt": "2026-06-30",
+      "notes": "Legacy research leads reference this ID as a card-point source, while the source registry also records the same URL under a red-loot article ID. Kept as an explicit unresolved alias rather than silently merging or reclassifying the evidence."
+    }
+  ],
+  "leads": [
+    {
+      "id": "az3-card-fuel-processing",
+      "category": "card",
+      "type": "key",
+      "name": "乏燃料处理厂房卡点",
+      "area": "西区·乏燃料处理厂",
+      "floor": "主楼入口附近；具体楼层待核实",
+      "positionDescription": "红色主楼/红色小型独栋建筑进门后右手，靠墙茶几。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22",
+        "vgo-az3-card-223738-2026-07-04",
+        "vgo-az3-card-223085-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-card-old-academy",
+      "category": "card",
+      "type": "key",
+      "name": "老科学院房卡点",
+      "area": "西区·老科学院",
+      "floor": "2F",
+      "positionDescription": "进入建筑后上二楼，房间内圆桌/中央办公桌。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22",
+        "vgo-az3-card-223738-2026-07-04",
+        "vgo-az3-card-223085-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-card-turbine-2f",
+      "category": "card",
+      "type": "key",
+      "name": "汽轮机室二楼房卡点",
+      "area": "中区·核心区汽轮机室",
+      "floor": "2F",
+      "positionDescription": "二楼控制室桌面；另一攻略描述蓝色楼层内发电机区域，进门左转后第二张桌子。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22",
+        "vgo-az3-card-223738-2026-07-04",
+        "vgo-az3-card-223085-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-card-turbine-3f",
+      "category": "card",
+      "type": "key",
+      "name": "汽轮机室三楼房卡点",
+      "area": "中区·核心区汽轮机室",
+      "floor": "3F",
+      "positionDescription": "三楼会议室/会议长桌。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22",
+        "vgo-az3-card-223738-2026-07-04",
+        "vgo-az3-card-223085-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "lootLead": "攻略称该房间可能产出高价值反应堆冷却核心；不是已核实的大红固定刷新坐标。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-card-pressurized-water-reactor",
+      "category": "card",
+      "type": "key",
+      "name": "压水堆房卡点",
+      "area": "东区·压水堆",
+      "floor": "CONFLICT",
+      "positionDescription": "一份攻略称1F进门吧台；另一份称右侧侧门进入后上2F前台桌面。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22",
+        "vgo-az3-card-223738-2026-07-04",
+        "vgo-az3-card-223085-2026-06-30"
+      ],
+      "conflicts": [
+        "楼层与桌面位置不一致，必须实机核对后才能落点。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-card-stellarator",
+      "category": "card",
+      "type": "key",
+      "name": "仿星器研究所房卡点",
+      "area": "东区·仿星器研究所/实验室",
+      "floor": "2F",
+      "positionDescription": "二楼工具柜前小茶几；另一攻略描述二楼角落书桌。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-2026-06-26",
+        "ali213-2026-06-22",
+        "vgo-az3-card-223738-2026-07-04",
+        "vgo-az3-card-223085-2026-06-30"
+      ],
+      "conflicts": [
+        "桌面参照物描述有差异，需实机核对。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-spent-fuel-red-building",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "地面层/红色建筑内",
+      "positionDescription": "下方红色建筑内部，正门进入可见。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-spent-fuel-sculpture",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：乏燃料处理厂广场",
+      "area": "乏燃料处理厂广场",
+      "floor": "室外",
+      "positionDescription": "广场金色雕塑塔底座。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-academy-hall-left",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：老科学院",
+      "area": "老科学院",
+      "floor": "1F/大厅",
+      "positionDescription": "大厅左侧隔间沙发。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-academy-hall-right",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：老科学院",
+      "area": "老科学院",
+      "floor": "1F/大厅",
+      "positionDescription": "大厅右侧隔间沙发。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-academy-radiation-3f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：老科学院",
+      "area": "老科学院",
+      "floor": "3F",
+      "positionDescription": "辐射房间内大屏前操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-power-left-control",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "地面层",
+      "positionDescription": "左侧小型控制室操作台末端。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-power-storage",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "底层",
+      "positionDescription": "储物间物资箱顶部。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-power-right-room",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：应急火电站",
+      "area": "应急火电站",
+      "floor": "楼层待核实",
+      "positionDescription": "右上角隔间长桌。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-core-wash-hole",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：核心反应堆",
+      "area": "核心反应堆",
+      "floor": "室外低洼区",
+      "positionDescription": "洗消舱前方破损坑洞底部。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-core-round-pit",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：核心反应堆",
+      "area": "核心反应堆",
+      "floor": "1F",
+      "positionDescription": "圆形坑旁设备房，进门直行操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-turbine-control-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：汽轮机室",
+      "area": "汽轮机室",
+      "floor": "2F",
+      "positionDescription": "中控大厅长桌；外部楼梯可到达。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-core-shutdown-control",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：核心反应堆",
+      "area": "核心反应堆",
+      "floor": "楼层待核实",
+      "positionDescription": "停堆任务降落点附属控制室，中间工作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-coffin-zipline",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：石棺中转通道",
+      "area": "石棺中转通道",
+      "floor": "室外高处",
+      "positionDescription": "石棺建筑右上角滑索平台顶部物资箱。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-coffin-corridor",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：石棺中转通道",
+      "area": "石棺中转通道",
+      "floor": "室外/走廊",
+      "positionDescription": "从滑索平台向内直行，海水处理区上方圆筒走廊尽头门前左侧箱子。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-wastewater-office",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：废水堆放区",
+      "area": "废水堆放区",
+      "floor": "办公室层",
+      "positionDescription": "办公楼内办公室桌面。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-pwr-warehouse-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：压水堆片区",
+      "area": "压水堆片区",
+      "floor": "2F",
+      "positionDescription": "右上角仓库上楼后房间操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-pwr-pit",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：压水堆片区",
+      "area": "压水堆片区",
+      "floor": "室外坑底",
+      "positionDescription": "右侧圆形深坑底部，通道尽头空地。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-pwr-control-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：压水堆片区",
+      "area": "压水堆片区",
+      "floor": "2F",
+      "positionDescription": "左侧深坑上方操控室内操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-stellarator-2f",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：仿星器研究所",
+      "area": "仿星器研究所",
+      "floor": "2F",
+      "positionDescription": "圆形线圈二楼房间内操作台。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-seawater-catwalk",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：海水处理区",
+      "area": "海水处理区",
+      "floor": "室外高架",
+      "positionDescription": "室外网状走廊平台中间。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-seawater-bridge",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：海水处理区",
+      "area": "海水处理区",
+      "floor": "室外/天桥",
+      "positionDescription": "左侧天桥门口物资箱上。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-keyloose-seawater-basement",
+      "category": "card",
+      "type": "key",
+      "name": "露天密钥候选点：海水处理区",
+      "area": "海水处理区",
+      "floor": "地下层",
+      "positionDescription": "黄色遮蔽房间地下楼梯底部。",
+      "spawnBehavior": "random",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-2026-06-30"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-transport-decon",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：运输仓库",
+      "area": "运输仓库",
+      "floor": "洗消舱门前",
+      "positionDescription": "洗消舱门前的箱子上。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-academy-platform",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：老科学院",
+      "area": "老科学院",
+      "floor": "入口右侧楼梯上方首个房间",
+      "positionDescription": "从前台大门进入，右手楼梯上去第一个房间的设备台。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-spent-fuel-red-house",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "下方红色建筑室内",
+      "positionDescription": "进入下方房子后左拐房间的桌子上。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-spent-fuel-round-platform",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：乏燃料处理厂",
+      "area": "乏燃料处理厂",
+      "floor": "圆形厂房楼梯平台",
+      "positionDescription": "圆形厂房楼梯平台旁箱子附近。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-power-left-shelf",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：应急火电站",
+      "area": "应急火电站",
+      "floor": "左侧仓库",
+      "positionDescription": "仓库左侧货架。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-power-middle-shelf",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：应急火电站",
+      "area": "应急火电站",
+      "floor": "左侧仓库",
+      "positionDescription": "仓库中间货架。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-core-left-lift",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：核心区",
+      "area": "核心区",
+      "floor": "左侧大门内升降梯",
+      "positionDescription": "从核心区左侧大门进入，左侧升降梯上。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-core-round-console",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：核心区",
+      "area": "核心区",
+      "floor": "左侧大门内圆形操作台",
+      "positionDescription": "从核心区左侧大门进入直行，圆形操作台上。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-sarcophagus-left-house",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：石棺",
+      "area": "石棺",
+      "floor": "左侧小屋门口",
+      "positionDescription": "小屋门口箱子上；攻略视角为高处俯拍，实际从入口左手方向观察。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-wastewater-office",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：废水堆放区",
+      "area": "废水堆放区",
+      "floor": "上方房屋室内",
+      "positionDescription": "房间办公桌下方，邻室为保险房。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-wastewater-blue-tower",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：废水堆放区",
+      "area": "废水堆放区",
+      "floor": "右侧蓝色圆柱塔二楼",
+      "positionDescription": "沿梯子上蓝色塔二楼，从入口进入塔体内部。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-pwr-warehouse",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：压水堆",
+      "area": "压水堆",
+      "floor": "上方仓库2F",
+      "positionDescription": "仓库二楼罐体旁。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-seawater-underground-tank",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：海水处理区",
+      "area": "海水处理区",
+      "floor": "地下圆柱桶房间",
+      "positionDescription": "从上方标点入口进入地下，沿圆柱桶房间向下楼梯到拐角。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-stellarator-radiation-room",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：仿星器研究所",
+      "area": "仿星器研究所",
+      "floor": "地下走廊辐射房",
+      "positionDescription": "进入研究所下楼，沿线圈管道旁走廊进入辐射房，桌子下方。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "az3-red15-seawater-lower-underground",
+      "category": "valuable",
+      "type": "loot",
+      "name": "专属大红候选刷新点：海水处理区",
+      "area": "海水处理区",
+      "floor": "下方地下通道",
+      "positionDescription": "从下方标点地下入口下梯，旁边区域。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "vgo-az3-red-223085-2026-06-30",
+        "vgo-az3-card-223738-2026-07-04"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
+      "map": "AZ3核电站"
+    },
+    {
+      "id": "zero-card-visitor-2f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：游客中心",
+      "area": "游客中心",
+      "floor": "2F",
+      "positionDescription": "右手房间内两个沙发中间的茶几。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-visitor-1f-front",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：游客中心",
+      "area": "游客中心",
+      "floor": "1F",
+      "positionDescription": "前台桌面，概率刷新房卡。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-admin-east-library",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：行政楼东楼",
+      "area": "行政楼东楼",
+      "floor": "1F",
+      "positionDescription": "右上角图书室最里面房间的桌子。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-admin-vault",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：行政楼地下金库",
+      "area": "行政楼地下金库",
+      "floor": "地下层",
+      "positionDescription": "金库最里面的桌子。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-small-power-2f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：小变电站",
+      "area": "小变电站",
+      "floor": "2F",
+      "positionDescription": "需要变电站宿舍房卡进入，电脑桌上。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-main-power-1f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：大变电站主楼",
+      "area": "大变电站主楼",
+      "floor": "1F",
+      "positionDescription": "靠角落的桌子。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-main-power-tech",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：大变电站技术室",
+      "area": "大变电站技术室",
+      "floor": "2F",
+      "positionDescription": "技术室内桌面，可从窗帘缝隙观察。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-cement-office",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：水泥厂办公室",
+      "area": "水泥厂办公室",
+      "floor": "室内",
+      "positionDescription": "办公室电脑桌；房间需要刷卡进入。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-cement-cart",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：水泥厂办公室",
+      "area": "水泥厂办公室",
+      "floor": "室内",
+      "positionDescription": "办公室小推车上。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "zero-card-barracks-2f",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "房卡刷新候选：军营",
+      "area": "军营",
+      "floor": "2F",
+      "positionDescription": "笔记本电脑旁。",
+      "sourceIds": [
+        "18183-zero-dam-cards-2026-07-24"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "攻略称固定刷新位置，但每局是否出卡有随机性；原文声称8个核心点，实际逐项描述10个位置，保留为候选并标记计数冲突。",
+      "conflicts": [
+        "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped"
+    },
+    {
+      "id": "longbow-card-s11-power-inner-room",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：变电站",
+      "area": "变电站",
+      "floor": "室内最里面小房间",
+      "positionDescription": "桌面概率刷新航天基地中控房卡。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-crash-plane-event",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：坠机之地（坠机事件触发）",
+      "area": "坠机之地（坠机事件触发）",
+      "floor": "飞机1F",
+      "positionDescription": "红灯小门进入后左转，卫生间洗手台。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-fishing-village-no-event",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：渔村（未触发坠机事件）",
+      "area": "渔村（未触发坠机事件）",
+      "floor": "地面层",
+      "positionDescription": "渔村中部绿色箱子；旧小船点位已取消。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-checkpoint",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：检查站",
+      "area": "检查站",
+      "floor": "铁门内房间",
+      "positionDescription": "无需完成破浪任务，房间中央铁皮箱子上方；旧二楼木箱点位已变更。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-blue-bay-frontdesk",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：蓝湾码头",
+      "area": "蓝湾码头",
+      "floor": "室内前台",
+      "positionDescription": "正门进入后前台桌面。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-fountain",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店",
+      "area": "皇后酒店",
+      "floor": "1F",
+      "positionDescription": "喷泉旁鸟窝。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-restroom",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店",
+      "area": "皇后酒店",
+      "floor": "1F",
+      "positionDescription": "左上角房间卫生间洗手台。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-king",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店国王房",
+      "area": "皇后酒店国王房",
+      "floor": "2F",
+      "positionDescription": "从房间外沙发处观察床头柜靠左位置。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "longbow-card-s11-queen-hotel-spade",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "S11露天房卡候选：皇后酒店黑桃房",
+      "area": "皇后酒店黑桃房",
+      "floor": "2F",
+      "positionDescription": "阳台椅子处观察床头柜；无法可靠远距离标记，需进门确认。",
+      "sourceIds": [
+        "ali213-longbow-s11-cards-2026-09-16"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-blue-city-east-house",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：蓝调山城东楼民宅",
+      "area": "蓝调山城东楼民宅",
+      "floor": "2F卧室",
+      "positionDescription": "沿内侧楼梯上二楼，沙发靠墙一侧。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-bathhouse",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：大浴场",
+      "area": "大浴场",
+      "floor": "1F小隔间",
+      "positionDescription": "正门进入右转走到底，弹药箱与单人沙发夹缝地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-market-medical",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：集市医疗堆附近",
+      "area": "集市医疗堆附近",
+      "floor": "2F房间",
+      "positionDescription": "医疗堆旁建筑侧楼梯上二楼，武器箱正对面墙角。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-lanting-hotel",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：蓝汀旅馆",
+      "area": "蓝汀旅馆",
+      "floor": "2F",
+      "positionDescription": "正门进入上楼左转房间，屏风下方地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-museum",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：博物馆",
+      "area": "博物馆",
+      "floor": "2F展厅套间",
+      "positionDescription": "侧门武器箱与玻璃展柜中间地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-doctor-task-vault",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：博士任务庇护者保险房",
+      "area": "博士任务庇护者保险房",
+      "floor": "室内",
+      "positionDescription": "开启保险房后左手货架前方地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-babel-pull-room",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔中控层下方拉闸房",
+      "area": "巴别塔中控层下方拉闸房",
+      "floor": "室内",
+      "positionDescription": "拉闸装置对面的角落地面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-ocean-gym",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔海洋区",
+      "area": "巴别塔海洋区",
+      "floor": "2F",
+      "positionDescription": "健身区跑步机跑带前端。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-interrogation-1",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔1号审讯室",
+      "area": "巴别塔1号审讯室",
+      "floor": "室内",
+      "positionDescription": "第一间审讯室右手边单人沙发表面。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-observation-left-room",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔观景台",
+      "area": "巴别塔观景台",
+      "floor": "室内",
+      "positionDescription": "沿观景台通道到左侧房间，长沙发靠背。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-tower-top-extract",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔塔顶飞鼠撤离点",
+      "area": "巴别塔塔顶飞鼠撤离点",
+      "floor": "塔顶",
+      "positionDescription": "撤离点周边两处沙发、吧台台面、吧台对面置物台四处候选位置。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-tower-top-airdrop",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔塔顶",
+      "area": "巴别塔塔顶",
+      "floor": "塔顶",
+      "positionDescription": "航空箱旁沙发。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "baksh-rangefinder-tower-top-safe",
+      "map": "巴克什",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S12测距仪专属大红候选：巴别塔塔顶",
+      "area": "巴别塔塔顶",
+      "floor": "塔顶",
+      "positionDescription": "沙色保险周围。",
+      "sourceIds": [
+        "700g-baksh-rangefinder-2026-10-15"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-dorm3-2f",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：3号宿舍楼",
+      "area": "3号宿舍楼",
+      "floor": "2F",
+      "positionDescription": "上二楼后第一间房，笔记本电脑旁。",
+      "sourceIds": [
+        "ali213-space-cards-2026-01"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-centrifuge-1f-glass",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：离心机室",
+      "area": "离心机室",
+      "floor": "1F",
+      "positionDescription": "一楼玻璃房右手边桌面/医务室桌面；不同攻略称呼略有差异。",
+      "sourceIds": [
+        "ali213-space-cards-2026-01"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-blue-room-2f",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：蓝室",
+      "area": "蓝室",
+      "floor": "2F",
+      "positionDescription": "上二楼左手第一间会议室桌面。",
+      "sourceIds": [
+        "ali213-space-cards-2026-01"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-president-office-front",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：总裁办公室",
+      "area": "总裁办公室",
+      "floor": "1F外间",
+      "positionDescription": "进门直行，总裁办公桌桌面。",
+      "sourceIds": [
+        "51wan-space-cards-2026-10"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-president-office-inner",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：总裁办公室",
+      "area": "总裁办公室",
+      "floor": "1F内间",
+      "positionDescription": "进入左侧内间，最里面摆放刮刮乐道具的桌面。",
+      "sourceIds": [
+        "51wan-space-cards-2026-10"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-command-staff-corridor",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：中控楼",
+      "area": "中控楼",
+      "floor": "员工通道",
+      "positionDescription": "中控楼左右两侧员工通道附近随机刷新；具体桌面待图示核实。",
+      "sourceIds": [
+        "ali213-space-cards-2026-01"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "space-card-black-market-server",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：黑市服务器区",
+      "area": "黑市服务器区",
+      "floor": "地面层",
+      "positionDescription": "服务器门口桌面随机刷新。",
+      "sourceIds": [
+        "ali213-space-cards-2026-01"
+      ],
+      "notes": "攻略线索；桌面/区域描述尚未转成地图坐标。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "conflicts": []
+    },
+    {
+      "id": "tide-card-library",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：图书馆",
+      "area": "图书馆",
+      "floor": "室内",
+      "positionDescription": "右上角放手提箱的桌面。",
+      "sourceIds": [
+        "17173-tide-cards-2025-07"
+      ],
+      "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
+      "conflicts": [],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance"
+    },
+    {
+      "id": "tide-card-west-yard-elevator",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：西侧放风区",
+      "area": "西侧放风区",
+      "floor": "电梯井顶层",
+      "positionDescription": "电梯井顶层机房旁桌面。",
+      "sourceIds": [
+        "17173-tide-cards-2025-07"
+      ],
+      "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
+      "conflicts": [],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance"
+    },
+    {
+      "id": "tide-card-admin-vault-door",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：行政区",
+      "area": "行政区",
+      "floor": "1F",
+      "positionDescription": "小保险房间门口桌面，骇客电脑对面。",
+      "sourceIds": [
+        "17173-tide-cards-2025-07"
+      ],
+      "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
+      "conflicts": [],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance"
+    },
+    {
+      "id": "tide-card-cell-south-1f-cabinet",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：牢区南侧",
+      "area": "牢区南侧",
+      "floor": "1F",
+      "positionDescription": "东侧牢房柜子内。",
+      "sourceIds": [
+        "17173-tide-cards-2025-07"
+      ],
+      "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
+      "conflicts": [],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance"
+    },
+    {
+      "id": "tide-card-cell-south-2f-cabinet",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：牢区南侧",
+      "area": "牢区南侧",
+      "floor": "2F",
+      "positionDescription": "对应二楼牢房柜子内。",
+      "sourceIds": [
+        "17173-tide-cards-2025-07"
+      ],
+      "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
+      "conflicts": [],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance"
+    },
+    {
+      "id": "tide-card-cell-middle-mattress",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "房卡候选：牢区南侧",
+      "area": "牢区南侧",
+      "floor": "1F中间牢房",
+      "positionDescription": "中间牢房门背后床垫下面。",
+      "sourceIds": [
+        "17173-tide-cards-2025-07"
+      ],
+      "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
+      "conflicts": [],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance"
+    },
+    {
+      "id": "space-red-s10-centrifuge-1f-medbed",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：离心机室",
+      "area": "离心机室",
+      "floor": "1F",
+      "positionDescription": "医务室病床附近，攻略称可刷复苏之心。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-centrifuge-1f-switch",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：离心机室",
+      "area": "离心机室",
+      "floor": "1F",
+      "positionDescription": "拉闸一侧桌面及地面。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-centrifuge-2f-desk",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：离心机室",
+      "area": "离心机室",
+      "floor": "2F",
+      "positionDescription": "靠柜子的电脑桌附近。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-centrifuge-2f-door-desk",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：离心机室",
+      "area": "离心机室",
+      "floor": "2F",
+      "positionDescription": "靠近门的桌面，攻略称可能刷非洲之心。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-centrifuge-server",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：离心机室",
+      "area": "离心机室",
+      "floor": "服务器室",
+      "positionDescription": "服务器室地面电子类高价值物品位置。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-dock-outside",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：码头",
+      "area": "码头",
+      "floor": "1F室外亭子",
+      "positionDescription": "外侧亭子桌面。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-dock-inside",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：码头",
+      "area": "码头",
+      "floor": "1F室内",
+      "positionDescription": "进门室内桌面及楼梯旁地面。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-dock-2f-computer",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：码头",
+      "area": "码头",
+      "floor": "2F",
+      "positionDescription": "右转电脑桌及旁边登山包上方窗台。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-dock-2f-window",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：码头",
+      "area": "码头",
+      "floor": "2F",
+      "positionDescription": "落地窗旁两张桌子和前台区域。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "space-red-s10-dock-bar",
+      "map": "航天基地",
+      "category": "valuable",
+      "type": "loot",
+      "name": "S10高价值物资候选：码头",
+      "area": "码头",
+      "floor": "室外吧台",
+      "positionDescription": "外侧吧台，另有房卡刷新线索。",
+      "sourceIds": [
+        "18183-space-red-s10-2026-07"
+      ],
+      "spawnBehavior": "chance",
+      "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "tide-valuable-lead-library-outdoor",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "高价值物资候选：图书馆",
+      "area": "图书馆",
+      "floor": "室内右上角",
+      "positionDescription": "放手提箱桌面，房卡点兼顾搜刮。",
+      "sourceIds": [
+        "smzdm-tide-cards-2026"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "tide-valuable-lead-west-yard-top",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "高价值物资候选：西侧放风区",
+      "area": "西侧放风区",
+      "floor": "电梯井顶层机房旁",
+      "positionDescription": "桌面区域，房卡候选。",
+      "sourceIds": [
+        "smzdm-tide-cards-2026"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "tide-valuable-lead-admin-door-table",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "高价值物资候选：行政区",
+      "area": "行政区",
+      "floor": "小保险房门口",
+      "positionDescription": "桌面区域，房卡候选。",
+      "sourceIds": [
+        "smzdm-tide-cards-2026"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "tide-valuable-lead-cell-south-lockers",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "高价值物资候选：南侧牢区",
+      "area": "南侧牢区",
+      "floor": "1F/2F",
+      "positionDescription": "牢房柜子内可能出现权限卡；楼层需逐点区分。",
+      "sourceIds": [
+        "smzdm-tide-cards-2026"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "tide-valuable-lead-canteen-wash",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "高价值物资候选：食堂",
+      "area": "食堂",
+      "floor": "洗碗间",
+      "positionDescription": "洗碗间房卡房及周边物资区，高价值物资线索需核对。",
+      "sourceIds": [
+        "smzdm-tide-cards-2026"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    },
+    {
+      "id": "tide-valuable-lead-screened-rest",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "高价值物资候选：屏蔽区休息区",
+      "area": "屏蔽区休息区",
+      "floor": "室内",
+      "positionDescription": "汇总攻略提及的房卡/物资候选区，缺少精确房间描述。",
+      "sourceIds": [
+        "smzdm-tide-cards-2026"
+      ],
+      "spawnBehavior": "unknown",
+      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "conflicts": []
+    }
+  ],
+  "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
+  "researchSummary": {
+    "az3": {
+      "cardLeads": 6,
+      "looseKeyLocationLeads": 22,
+      "valuableRedLeads": 15,
+      "coordinateMapped": 0,
+      "warning": "23处露天密钥位置与大红刷新点是不同类别；大红攻略目前仅有3条取得明确文字描述，剩余位置须继续提取来源图文。",
+      "redGuideClaimedTotal": 15,
+      "redGuideTextExplicitCount": 15,
+      "redGuideCountNote": "已从逐项攻略补齐15处：运输仓库1、老科学院1、乏燃料处理厂2、应急火电站2、核心区2、石棺1、废水堆放区2、压水堆1、海水处理区2、仿星器研究所1。所有坐标仍未映射。",
+      "keyGuideClaimedTotal": 23,
+      "keyGuideTextExplicitCount": 22,
+      "keyGuideCountNote": "来源称23处，但正文编号/描述中第5号位置缺失；当前只录入可明确提取的22处，缺失点不猜测。",
+      "cardCrossCheck": "新增2026-07-04攻略交叉核对六处露天刷卡点；仍需注意其‘露天’定义与建筑内桌面位置并不完全一致。",
+      "keyCountConflict": "AZ3露天密钥攻略存在23点与24点两种版本，暂不合并为同一套编号。"
+    },
+    "otherMaps": {
+      "零号大坝": {
+        "cardLeads": 10,
+        "coordinateMapped": 0,
+        "note": "10个文字候选点。来源宣称8处，但正文细分描述多于8处，需实测去重。"
+      },
+      "长弓溪谷": {
+        "cardLeads": 9,
+        "coordinateMapped": 0,
+        "note": "9条线索；包含事件触发/未触发两种坠机状态，S11专用。"
+      },
+      "巴克什": {
+        "valuableRedLeads": 13,
+        "coordinateMapped": 0,
+        "note": "13组测距仪专属大红位置描述，其中塔顶撤离点周围一组包含4个子点，后续需拆点和配图校准。"
+      },
+      "航天基地": {
+        "cardLeads": 7,
+        "valuableLeads": 10,
+        "coordinateMapped": 0,
+        "note": "房卡7条，其中中控通道和黑市服务器为区域级随机线索；S10露天高价值点10条，赛季待复核。"
+      },
+      "潮汐监狱": {
+        "cardLeads": 6,
+        "valuableLeads": 6,
+        "coordinateMapped": 0,
+        "note": "房卡6条来自2025旧攻略；新增6条区域级高价值线索，不作为已确认大红坐标。"
+      }
+    }
+  },
+  "maps": [
+    "AZ3核电站",
+    "零号大坝",
+    "长弓溪谷",
+    "巴克什",
+    "航天基地",
+    "潮汐监狱"
+  ]
+}

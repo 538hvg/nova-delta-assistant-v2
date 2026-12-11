@@ -1,0 +1,84 @@
+# NOVA Web Radar (LAN MVP)
+
+A responsive browser-based map workspace for desktop and phone. **The game runs on the PC; the phone is the radar display.** The PC browser captures the selected game window locally, analyzes a cropped minimap, and can send candidate player telemetry to the phone over the same trusted Wi-Fi network.
+
+## Requirements
+
+- Node.js 18 or newer on the desktop.
+- A current desktop browser with Screen Capture support (Chrome or Edge recommended).
+- Desktop and phone on the same trusted local network.
+- No npm packages or external services are required.
+
+## Start on Windows
+
+1. Install Node.js 18+ if it is not already installed.
+2. Double-click `启动雷达.bat` in this folder. Alternatively, open PowerShell here and run `node server.mjs`.
+3. On the desktop, open `http://localhost:8787`.
+4. The terminal prints one or more LAN addresses and an 8-digit pairing PIN. On the phone, open one of those LAN addresses in its browser. Enter the PIN shown on the desktop.
+5. Keep the terminal window open while using phone/desktop sync.
+
+If Windows Firewall asks, allow Node.js only on **Private networks**. Do not expose port 8787 to the public internet or configure router port forwarding.
+
+## Map reference source
+
+- Official Delta Force map tool: https://df.qq.com/cp/a20240729directory/ . Use it to verify current map layers, floor variants, spawn points, loot locations, and extraction coordinates before entering them into this workspace.
+- The radar does not invent coordinates or silently copy third-party map assets. Import a map image you are authorized to use, then calibrate points against that image. Do not treat text-only region references as precise coordinates.
+
+## Current MVP capabilities
+
+- Responsive desktop and mobile radar interface.
+- Six map tabs: Zero Dam, Layali Grove, Baksh, Space City, Tide Prison, and AZ3 Nuclear Plant.
+- Import a local top-down map image (up to 6 MiB per map; the shared workspace accepts up to 50 MiB total).
+- Add, move, and remove manually calibrated spawn, specialty-loot, keycard, extraction, landmark, and player-position markers.
+- Point records can now store difficulty (normal/confidential/classified), floor/layer, detailed subtype, access condition, source, and verification status; these fields are validated by the LAN server and synchronized with the workspace.
+- Import/export a standalone `nova-point-catalog.json` (`schemaVersion: 1`, normalized 0–1 map-image coordinates, per-record map/type/name/source/verification plus optional category and spawnBehavior). Imports preserve provenance, reject out-of-range or source-less records, and skip duplicate IDs; they do not invent coordinates or transform a source map's coordinate system automatically.
+- `maps/layers.manifest.json` registers 24 supplied floor layers across AZ3 (7), Longbow Valley (7), Baksh (3), Tide Prison (4), and Zero Dam (3). Space City currently has no supplied floor-layer image in this package. Stable IDs, building/floor ownership, dimensions, and SHA-256 fingerprints now match the 24-layer integration ZIP. The 24 referenced WebP binaries are present in that ZIP but are not yet committed in this repository branch; `assetStatus` explicitly says `available-in-integration-package-not-committed`. Every layer remains `PENDING` for calibration; no POI coordinates or vertical connections are inferred. Extract the ZIP at the repository root to install the images, then run `node layer-asset-audit.mjs --strict`. The normal audit reports missing files without blocking unrelated development; strict mode is the release gate. Both verify WebP signatures, dimensions, and SHA-256 hashes.
+- `maps/manifest.json` declares the six expected basemaps. Run `node map-asset-audit.mjs` to report missing images and verify the actual JPEG dimensions against the manifest. Missing basemaps are reported as explicit warnings (so the rest of CI can still run); a present but corrupt image or dimension mismatch fails the audit. The current branch still needs the six original authorized image files.
+- `data/point-catalog.json` defines the six-map catalog, point taxonomy, source registry, and coordinate/verification policy. It currently includes 18 Zero Dam community-reference points (14 spawns + 4 extractions) converted from the MIT-licensed `doubaoqueen/DeltaUnlimited-Host` point file; all remain labeled `community`, not independently verified by NOVA. They use the source's 4096×3072 official-map pixel basis, so the matching overview image (or a recalibration) is required for accurate overlay. The other five maps have no imported NOVA coordinates yet. External POI counts are reference-only and are not copied from restricted assets.
+- `data/point-research-leads.json` holds 104 text-only research leads across all six maps (AZ3 43, Zero Dam 10, Longbow 9, Baksh 13, Space City 17, Tide Prison 12). These are all `unverified` and `not-mapped`; their descriptions are research clues, not coordinates or confirmed spawn guarantees. Source conflicts and an unresolved legacy source alias are preserved. `research-leads-validation.mjs` and CI tests enforce explicit map ownership, source references, and the no-guessed-coordinate rule. The browser's **资料候选点** panel filters leads by selected map, category, and text; **带入点位表单** copies only the description and source into the form. The player must still place the marker manually on the correct floor image; no coordinate is generated from text.
+- Zoom and pan the map.
+- Build a multi-target order using nearest-neighbour initialization plus 2-opt straight-line distance improvement. This is a geometric ordering aid, not a walkable in-game route.
+- Export/import map data as JSON, with client-side workspace shape and coordinate validation before applying an import.
+- Real-time LAN synchronization of map selection, map image, markers, player position, and route state.
+- Automatic full-state snapshot on every SSE connection/reconnection, plus keepalive heartbeats.
+- Server-side validation rejects unknown map names, unsupported marker types, malformed point data, and coordinates outside the normalized 0–1 map range.
+- Serialized, atomic state-file replacement so interrupted writes do not leave a partially written workspace.
+- Server persists the latest shared workspace in `data/radar-state.json`.
+
+## Supplied floor-layer registry
+
+- 24 user-provided floor layers are registered: AZ3 Nuclear Plant (7), Longbow Valley (7), Baksh (3), Tide Prison (4), and Zero Dam (3).
+- Every layer has a unique ID and its own normalized image-coordinate space. Coordinates must never be transferred between floors or buildings without explicit calibration.
+- Source SHA-256 hashes and original pixel dimensions are recorded. Calibration remains `PENDING`; no loot point, spawn point, extraction coordinate, or walkable connection is inferred from the layer image alone.
+- The 24 image binaries are available in the generated `nova-radar-24-layer-integration-20261211.zip` package, but have not yet been committed to this GitHub branch. Run the strict asset audit after installing the package into `web-radar/maps/layers/`.
+
+## PC game capture and experimental positioning
+
+- Open the radar on the gaming PC using **http://localhost:8787**. This exposes the PC-only capture panel; the phone opens the PC's LAN address and acts only as the radar display.
+- Click **选择游戏窗口** and choose the Delta Force game window or the display containing it in the browser's native screen-sharing picker. The browser requires a real user gesture and explicit system permission; capture cannot start silently.
+- Use the crop overlay to select the minimap region. The cropped preview is processed locally in the PC browser at a throttled cadence. Captured frames are not uploaded, persisted, or transmitted to the phone.
+- Add at least three non-collinear landmark pairs: click a recognizable landmark in the minimap preview, then click the same landmark on the imported full-map image. The robust affine calibration rejects outlier clicks and reports its residual.
+- The local vision pipeline includes an experimental bright-marker candidate detector, frame-to-frame translation/rotation/scale tracking, calibration rebasing, continuity checks, and position/heading filters. When all confidence and calibration checks pass, the PC browser posts candidate coordinates to the local telemetry endpoint; the phone receives them over SSE.
+- Use borderless-window mode if exclusive fullscreen capture is unavailable in the browser/driver combination. Actual capture behavior must be checked on the target PC.
+
+**Important: the automatic positioning pipeline is experimental and has not yet been validated against real Delta Force minimap captures.** The marker detector can miss different marker colors/animations or report false candidates. Patch tracking can fail on low-texture, heavily animated, or changing minimaps. A mathematically valid manual calibration does not prove that the selected anchors or detected player marker are correct. Do not rely on its position output for gameplay until it has passed real-session testing.
+
+## Accuracy and safety limits
+
+- The project does **not** ship guessed or unverified in-game map coordinates or a complete verified loot database. Import the correct map variant/layer and manually place or import verified points.
+- Calibration is specific to the selected map image, floor, minimap crop, and capture geometry. Recalibrate when those change.
+- The route order is a straight-line ordering aid. It does not know walls, floors, locked doors, traversal restrictions, or actual in-game walkable paths.
+- The PC-to-phone telemetry transport and synthetic smoke tests are implemented. End-to-end recognition and coordinate accuracy still require validation with actual game captures.
+- The Android phone is not the game capture device in this architecture; it is the separate radar display.
+- LAN pairing is intended for a trusted private network only. The PIN is shown only to loopback (desktop-local) requests; LAN clients cannot retrieve it from `/api/info`. The PIN is a room access code, not an internet-grade authentication system. Do not share it publicly.
+- The server uses plain HTTP on the local network. Avoid untrusted Wi-Fi. The pairing PIN is sent in the local request URL; use only a trusted LAN and do not expose server logs or URLs publicly.
+
+## Data and privacy
+
+The server stores the current shared workspace locally in `data/radar-state.json`; imported map images are embedded in that file. Stop the server to stop LAN access. Back up this file if you need to preserve the workspace.
+
+## Additional map-data research lead (2026-12-09)
+
+A publicly reachable community-hosted interactive map was found at https://sjzdtz.treedom.cn/test/ . Its page advertises point categories for Zero Dam, Longbow Valley, Space City and Baksh, and describes its displayed coordinates as a test-version dataset. This is a **research lead only**: NOVA has not imported its point arrays, has not verified its licensing or redistribution permission, and has not validated its coordinates against in-game captures. Do not treat the map's displayed category counts as NOVA catalog coverage. The official map tool remains the preferred place to cross-check current names, floors and extraction conditions.
+
+A separate technical write-up describes the official map page's JavaScript point arrays and a 4096×3072 Zero Dam tile coordinate basis, including a reported 1,423 Zero Dam loot markers. That write-up is not the original data file and is not permission to copy its contents. NOVA therefore continues to ship only the 18 explicitly attributed community spawn/extract records until the original coordinate data and reuse rights can be established.

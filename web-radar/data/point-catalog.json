@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA Delta Operations point catalog",
+  "purpose": "Structured point metadata and source registry. This file intentionally contains no fabricated coordinates.",
+  "coordinatePolicy": {
+    "normalizedRange": [
+      0,
+      1
+    ],
+    "requiredForPublishedRecord": [
+      "map",
+      "mode",
+      "type",
+      "name",
+      "x",
+      "y",
+      "source",
+      "verification"
+    ],
+    "verification": [
+      "unverified",
+      "community",
+      "verified"
+    ],
+    "modes": [
+      "all",
+      "normal",
+      "confidential",
+      "classified"
+    ],
+    "rule": "Community-derived records must remain community; verified is reserved for direct in-game confirmation.",
+    "category": [
+      "valuable",
+      "card",
+      "outdoor",
+      "other"
+    ],
+    "spawnBehavior": [
+      "fixed",
+      "random",
+      "chance",
+      "unknown"
+    ],
+    "categoryRule": "Use valuable for high-value red-item spawn locations, card for keycard rooms/doors/access points, outdoor for exposed or open-air loot locations, and other for supporting markers. Category is a focus filter, not a claim that an item spawns every raid.",
+    "spawnBehaviorRule": "fixed means a stable spawn location; random means a variable location within a known area; chance means a probabilistic spawn; unknown means the mechanism has not been established. Never infer spawn behavior from the marker category."
+  },
+  "maps": [
+    {
+      "id": "zero-dam",
+      "name": "零号大坝",
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 557,
+      "referenceActiveCount": 553,
+      "referenceIconCount": 480,
+      "coordinateReference": {
+        "imageWidth": 4096,
+        "imageHeight": 3072,
+        "source": "official map overview screenshot coordinate basis",
+        "note": "Only aligns with the same official Zero Dam overview image/crop. Do not overlay onto an arbitrary cropped or resized screenshot without recalibration."
+      },
+      "officialSiteMarkerLeadCount": 1423,
+      "officialSiteMarkerLeadNote": "A community research article reports 1,423 official-site loot markers for Zero Dam; raw marker arrays were not obtained/imported into NOVA. This is a research lead, not NOVA point count."
+    },
+    {
+      "id": "layali-grove",
+      "name": "长弓溪谷",
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 688,
+      "referenceActiveCount": 473,
+      "referenceIconCount": 620
+    },
+    {
+      "id": "baksh",
+      "name": "巴克什",
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 803,
+      "referenceActiveCount": 801,
+      "referenceIconCount": 700
+    },
+    {
+      "id": "space-city",
+      "name": "航天基地",
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 591,
+      "referenceActiveCount": 589,
+      "referenceIconCount": 476
+    },
+    {
+      "id": "tide-prison",
+      "name": "潮汐监狱",
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 915,
+      "referenceActiveCount": 914,
+      "referenceIconCount": 702
+    },
+    {
+      "id": "az3",
+      "name": "AZ3核电站",
+      "status": "external-reference-available; NOVA coordinates-not-imported",
+      "referencePoiCount": 146,
+      "referenceActiveCount": 146,
+      "referenceIconCount": 146
+    }
+  ],
+  "pointTypes": {
+    "loot": [
+      "保险柜",
+      "小保险箱",
+      "高级储物箱",
+      "高级旅行箱",
+      "电脑",
+      "服务器",
+      "电脑机箱",
+      "武器箱",
+      "大武器箱",
+      "弹药箱",
+      "工具柜",
+      "大工具盒",
+      "实验服",
+      "衣服",
+      "医疗包",
+      "医疗物资堆",
+      "旅行袋",
+      "手提箱",
+      "储物柜",
+      "抽屉柜",
+      "登山包",
+      "快递箱",
+      "航空储物箱",
+      "垃圾箱",
+      "水泥车",
+      "野外物资箱",
+      "鸟窝",
+      "藏匿物",
+      "金币堆",
+      "特产大红"
+    ],
+    "key": [
+      "房卡房间",
+      "密码房",
+      "门禁点"
+    ],
+    "extract": [
+      "常规撤离点",
+      "概率撤离点",
+      "条件撤离点",
+      "付费撤离点",
+      "电梯撤离点",
+      "列车撤离点",
+      "行动撤离点"
+    ],
+    "spawn": [
+      "玩家出生点"
+    ],
+    "landmark": [
+      "区域入口",
+      "建筑地标",
+      "楼层连接点",
+      "校准地标"
+    ]
+  },
+  "sources": [
+    {
+      "name": "腾讯官方地图工具（当前网页可见版本）",
+      "url": "https://www.playdeltaforce.com/act/mapswiki/?lang=en",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "航天基地",
+        "巴克什"
+      ],
+      "referenceOnly": true,
+      "notes": "当前公开页面可见地图切换项为零号大坝、长弓溪谷、航天基地、巴克什，并提供普通/机密/绝密难度切换。用于核对地图名称、分类与条件；本条仅登记来源，不抓取页面资产、不推定点位坐标，也不代表潮汐监狱与AZ3已被该页面覆盖。导入任何数据前仍需核对当前赛季、模式和复用许可。"
+    },
+    {
+      "name": "互动地图资料（社区）",
+      "url": "https://sjzdtz.treedom.cn/test/",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "航天基地",
+        "巴克什"
+      ],
+      "notes": "页面更新日志显示地图点位覆盖与版本变更；导入前需核对当前模式、难度和赛季。"
+    },
+    {
+      "name": "战术沙盘（社区）",
+      "url": "https://cn.nbtesportsclub.online/games/Delta/maps",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "航天基地",
+        "巴克什",
+        "潮汐监狱",
+        "AZ3核电站"
+      ],
+      "notes": "可用于区域、撤离条件和楼层资料交叉核对；不直接等同于实测坐标。"
+    },
+    {
+      "name": "官方地图资料入口",
+      "url": "https://df.qq.com/cp/a20240729directory/",
+      "maps": [
+        "按官方当前页面为准"
+      ],
+      "notes": "优先作为地图版本和官方资料核验入口。"
+    },
+    {
+      "name": "DF3dMapTool 六地图 POI 目录统计（第三方社区项目）",
+      "url": "https://github.com/MapleEve/DF3dMapTool",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "巴克什",
+        "潮汐监狱",
+        "AZ3核电站",
+        "航天基地"
+      ],
+      "referenceOnly": true,
+      "notes": "其公开文档列出六图 POI 收录/启用/图标数量。该仓库 README 声明未经许可不得复制、再分发或在程序外提取资产，因此 NOVA 仅登记公开统计和链接，不复制其加密数据包、坐标、图片或图标；取得作者许可后再评估数据交换。所有统计均非 NOVA 已导入点位数。"
+    },
+    {
+      "name": "官方地图点位数据结构研究（社区文章）",
+      "url": "https://www.cnblogs.com/OmniDex/p/23380737",
+      "maps": [
+        "零号大坝"
+      ],
+      "referenceOnly": true,
+      "notes": "文章报告官方地图页面的 map_article.js 含 1423 条零号大坝物资点及出生/撤离/首领等分类，并记录世界坐标到4096×3072地图像素的换算思路。文章不是原始数据文件，NOVA未据此生成或导入1423个点位；仅作为后续取得官方数据的线索。"
+    },
+    {
+      "name": "The Hidden Gaming Lair / Delta Force 互动地图（社区索引）",
+      "url": "https://deltaforce.th.gl/zh-CN",
+      "maps": [
+        "零号大坝",
+        "长弓溪谷",
+        "航天基地",
+        "巴克什",
+        "潮汐监狱",
+        "AZ3核电站"
+      ],
+      "referenceOnly": true,
+      "notes": "页面于2026-11-13标示六图地点数：零号大坝457、长弓溪谷96、航天基地409、巴克什71、潮汐监狱93、AZ3 70；页面总数标题为1,326，但六图分项相加为1,196，存在未解释差额，故不把总数当作可靠覆盖量。该统计仅用于确认六图均有外部社区索引，不是NOVA已导入或核验的点位数。已查看其公开法律声明，但未确认地图数据的复制/再分发许可；因此不抓取点位数组、图片或图标，不将其坐标写入NOVA。用于后续逐图逐层交叉核对。"
+    }
+  ],
+  "records": [
+    {
+      "id": "damiris-spawn-S1",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点1",
+      "x": 0.412353515625,
+      "y": 0.28125,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S2",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点2",
+      "x": 0.282470703125,
+      "y": 0.3138020833333333,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S3",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点3",
+      "x": 0.40283203125,
+      "y": 0.3460286458333333,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S4",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点4",
+      "x": 0.2705078125,
+      "y": 0.3736979166666667,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S5",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点5",
+      "x": 0.565185546875,
+      "y": 0.4501953125,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S6",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点6",
+      "x": 0.716552734375,
+      "y": 0.4586588541666667,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S7",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点7",
+      "x": 0.33251953125,
+      "y": 0.4690755208333333,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S8",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点8",
+      "x": 0.652587890625,
+      "y": 0.4996744791666667,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S9",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点9",
+      "x": 0.258544921875,
+      "y": 0.5491536458333334,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S10",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点10",
+      "x": 0.376220703125,
+      "y": 0.5748697916666666,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S11",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点11",
+      "x": 0.7529296875,
+      "y": 0.6412760416666666,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S12",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点12",
+      "x": 0.654541015625,
+      "y": 0.6448567708333334,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S13",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点13",
+      "x": 0.5703125,
+      "y": 0.681640625,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-spawn-S14",
+      "map": "零号大坝",
+      "type": "spawn",
+      "name": "出生点14",
+      "x": 0.708984375,
+      "y": 0.8173828125,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "玩家出生点",
+      "condition": "右下角；首轮提取因亮度阈值漏检，2026-10-21 用户指出后补",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-extract-E1",
+      "map": "零号大坝",
+      "type": "extract",
+      "name": "常规撤离点 · 东区隧道",
+      "x": 0.77001953125,
+      "y": 0.6272786458333334,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "常规",
+      "condition": "用户标注：常规撤离点（底图东侧）",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-extract-E2",
+      "map": "零号大坝",
+      "type": "extract",
+      "name": "常规撤离点 · 西区公路口",
+      "x": 0.26416015625,
+      "y": 0.5520833333333334,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "常规",
+      "condition": "用户标注：常规撤离点（底图西侧；2026-10-12 常规局撤离成功记录为「西区公路」）",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-extract-E3",
+      "map": "零号大坝",
+      "type": "extract",
+      "name": "丢包撤离点 · 坝顶",
+      "x": 0.75439453125,
+      "y": 0.3938802083333333,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "丢包",
+      "condition": "需要丢弃背包；来源说明，需游戏内复核",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    },
+    {
+      "id": "damiris-extract-E4",
+      "map": "零号大坝",
+      "type": "extract",
+      "name": "条件撤离点 · 维修通道",
+      "x": 0.330078125,
+      "y": 0.251953125,
+      "mode": "all",
+      "floor": "地面（来源未区分楼层）",
+      "subtype": "条件",
+      "condition": "负重要求；具体门槛需游戏内复核",
+      "source": "https://github.com/doubaoqueen/DeltaUnlimited-Host/blob/master/data/zero_dam_points.json | MIT | Community coordinate set; source states points were aligned to official 4096x3072 map screenshots and user-checked. MIT repository license; NOVA marks these as community, not independently game-tested.",
+      "verification": "community"
+    }
+  ],
+  "referenceStatsSource": "https://github.com/MapleEve/DF3dMapTool/blob/main/docs/data-packages.md"
+}
