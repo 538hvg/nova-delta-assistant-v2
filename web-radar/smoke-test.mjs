@@ -327,6 +327,7 @@ assert.ok(radarHtml.includes('if(saveTimer||syncInFlight)'), 'remote workspace s
 assert.ok(radarHtml.includes('if(localEditVersion!==version)'), 'edits made during an in-flight save must trigger a follow-up save');
 assert.ok(radarHtml.includes('id="roundReset"'), 'same-map new rounds should have an explicit tracking reset control');
 assert.ok(radarHtml.includes("['stairs','elevator','ladder','passage','other'].includes(t.kind)"), 'workspace import must reject unsupported transition kinds');
+assert.ok(radarHtml.includes('一条普通路线不能混合不同楼层的点位'), 'workspace import must reject ordinary routes that mix floor-local coordinates');
 assert.ok(radarHtml.includes('跨楼层连接的两端必须是当前地图中不同楼层的有效点位'), 'workspace import must validate transition endpoints against the selected map and distinct floors');
 assert.ok(radarHtml.includes('新对局追踪状态已重置'), 'round reset should preserve calibration and report its new tracking state');
 const mapAssets = {
@@ -575,6 +576,10 @@ try {
   danglingRouteState.maps['长弓溪谷'].route=['missing-point'];
   const danglingRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'dangling-route-test',state:danglingRouteState})});
   assert.equal(danglingRouteSave.status,400,'server must reject routes referencing missing points');
+  const mixedFloorRouteState=JSON.parse(JSON.stringify(validTransitionState));
+  mixedFloorRouteState.maps['长弓溪谷'].route=['transition-a','transition-b'];
+  const mixedFloorRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'mixed-floor-route-test',state:mixedFloorRouteState})});
+  assert.equal(mixedFloorRouteSave.status,400,'server must reject ordinary routes that mix coordinates from different floors');
   const invalidLayerTransitionState=JSON.parse(JSON.stringify(validTransitionState));
   invalidLayerTransitionState.maps['长弓溪谷'].points[0].layerId='not-registered-layer';
   const invalidLayerTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-layer-transition-test',state:invalidLayerTransitionState})});
