@@ -368,7 +368,11 @@ for (const [label, mutate] of [
   ['fractional image height', value => { value.layers[0].height = 12.5; }],
   ['malformed SHA-256', value => { value.layers[0].sha256 = 'abc'; }],
   ['unsupported map', value => { value.layers[0].map = 'unknown'; }],
-  ['missing floor label', value => { value.layers[0].floor = ''; }]
+  ['missing floor label', value => { value.layers[0].floor = ''; }],
+  ['unscoped point policy', value => { value.policy.pointCoordinatesMustBeLayerScoped = false; }],
+  ['unverified transition policy', value => { value.policy.neverConnectPointsAcrossLayersWithoutVerifiedVerticalTransition = false; }],
+  ['non-pending global calibration policy', value => { value.policy.calibration = 'VERIFIED'; }],
+  ['empty layer registry', value => { value.layers = []; }]
 ]) {
   const invalid = structuredClone(layerManifest);
   mutate(invalid);
