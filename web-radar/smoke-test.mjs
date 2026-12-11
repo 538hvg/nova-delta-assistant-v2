@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { validateLayerManifest } from './layer-manifest-validation.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -357,6 +358,22 @@ for (const [mapName, assetPath] of Object.entries(mapAssets)) {
 }
 
 const layerManifest = JSON.parse(await readFile(path.join(root, 'maps/layers.manifest.json'), 'utf8'));
+const supportedMaps = new Set(Object.keys(mapManifest.maps));
+assert.equal(validateLayerManifest(layerManifest, supportedMaps), layerManifest, 'valid floor manifest should pass server validation');
+for (const [label, mutate] of [
+  ['duplicate layer ID', value => { value.layers[1].id = value.layers[0].id; }],
+  ['unsafe image path', value => { value.layers[0].image = '/maps/layers/../secret.webp'; }],
+  ['duplicate image path', value => { value.layers[1].image = value.layers[0].image; }],
+  ['zero image width', value => { value.layers[0].width = 0; }],
+  ['fractional image height', value => { value.layers[0].height = 12.5; }],
+  ['malformed SHA-256', value => { value.layers[0].sha256 = 'abc'; }],
+  ['unsupported map', value => { value.layers[0].map = 'unknown'; }],
+  ['missing floor label', value => { value.layers[0].floor = ''; }]
+]) {
+  const invalid = structuredClone(layerManifest);
+  mutate(invalid);
+  assert.throws(() => validateLayerManifest(invalid, supportedMaps), /Invalid floor layer manifest/, label + ' must fail server manifest validation');
+}
 const workspaceValidatorMatch=radarHtml.match(/function validateWorkspace\(v\)\{[\s\S]*?return v\}/);
 assert.ok(workspaceValidatorMatch,'browser should expose a workspace import validator');
 const validateWorkspace=vm.runInNewContext('('+workspaceValidatorMatch[0]+')',{layerManifest:layerManifest.layers});
