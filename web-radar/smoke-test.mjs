@@ -497,7 +497,8 @@ const otherMapSlot = calibrationStore.getCalibrationSlot(mapTwoState, 'building-
 assert.equal(otherMapSlot.transform, null, 'the same floor ID in another map must not inherit calibration');
 const hostileCalibrationState = { calibrationSets: JSON.parse('{"__proto__":{"pairs":[{"sx":1}]}}') };
 const hostileSlot = calibrationStore.getCalibrationSlot(hostileCalibrationState, '__proto__');
-assert.equal(hostileSlot.pairs.length, 0, 'prototype-like floor IDs must use an isolated safe calibration slot');
+assert.equal(hostileSlot.pairs.length, 1, 'prototype-like floor IDs must preserve their own calibration data');
+assert.equal(Object.getPrototypeOf(hostileCalibrationState.calibrationSets), null, 'calibration slot dictionaries must have a null prototype to prevent prototype pollution');
 const plannerSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'route-planner.js'), 'utf8'), plannerSandbox);
 const planner = plannerSandbox.NovaRoutePlanner;
