@@ -223,7 +223,8 @@ test('phone telemetry rejects stale, future, and out-of-order position packets',
   assert.equal(api.isFreshTelemetry({capturedAt:5100},current,5200,1800),true);
   assert.equal(api.isFreshTelemetry({capturedAt:4900},current,5200,1800),false);
   assert.equal(api.isFreshTelemetry({capturedAt:3300},null,5200,1800),false);
-  assert.equal(api.isFreshTelemetry({capturedAt:5300},null,5200,1800),false);
+  assert.equal(api.isFreshTelemetry({capturedAt:5300},null,5200,1800),true,'small device clock skew should not reject a fresh frame');
+  assert.equal(api.isFreshTelemetry({capturedAt:6201},null,5200,1800),false,'timestamps over one second in the future must be rejected');
   assert.equal(api.isFreshTelemetry({capturedAt:5100},null,5200,1800),true);
   assert.equal(api.isFreshTelemetry({capturedAt:3400},null,5200,1800),true);
   assert.equal(api.isFreshTelemetry({capturedAt:3399},null,5200,1800),false);
