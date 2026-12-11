@@ -122,7 +122,8 @@ function validWorkspace(state) {
             !Number.isFinite(transition.cost) || transition.cost < 0 || transition.cost > 100000) return false;
         const from = pointById.get(transition.from), to = pointById.get(transition.to);
         if (!from || !to || typeof from.layerId !== 'string' || !from.layerId ||
-            typeof to.layerId !== 'string' || !to.layerId || from.layerId === to.layerId) return false;
+            typeof to.layerId !== 'string' || !to.layerId || from.layerId === to.layerId ||
+            layerById.get(from.layerId)?.map !== name || layerById.get(to.layerId)?.map !== name) return false;
         transitionIds.add(transition.id);
       }
     }
