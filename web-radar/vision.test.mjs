@@ -266,7 +266,8 @@ test('position filter confirms a sustained relocation and resets after signal lo
   const confirmed=filter.update({x:.71,y:.7,timestamp:1360});
   assert.equal(confirmed.accepted,true);
   assert.equal(confirmed.confirmed,true);
-  assert.ok(confirmed.x>.2&&confirmed.x<.71);
+  assert.equal(confirmed.x,.71,'confirmed relocation should snap to the latest stable sample');
+  assert.equal(confirmed.y,.7,'confirmed relocation should not lag behind the latest stable sample');
   filter.reset();
   const fresh=filter.update({x:.95,y:.95,timestamp:1540});
   assert.equal(fresh.accepted,true);
