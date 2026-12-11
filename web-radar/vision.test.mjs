@@ -229,6 +229,13 @@ test('phone telemetry rejects stale, future, and out-of-order position packets',
   assert.equal(api.isFreshTelemetry({capturedAt:3399},null,5200,1800),false);
   assert.equal(api.isFreshTelemetry({sourceId:'legacy'},null,5200,1800),false);
 });
+test('view changes clear stale PC live markers but preserve manual markers',()=>{
+  const api=globalThis.NovaMinimapVision;
+  assert.equal(api.clearLivePlayerOnViewChange({source:'PC游戏画面',sourceId:'pc-a',capturedAt:9000}),null);
+  const manual={x:.4,y:.6,layerId:'floor-a'};
+  assert.equal(api.clearLivePlayerOnViewChange(manual),manual,'manual player marker remains available after changing views');
+  assert.equal(api.clearLivePlayerOnViewChange(null),null);
+});
 test('phone radar keeps one active PC telemetry source until it expires',()=>{
   const api=globalThis.NovaMinimapVision;
   const current={source:'PC游戏画面',sourceId:'pc-a',capturedAt:5000};
