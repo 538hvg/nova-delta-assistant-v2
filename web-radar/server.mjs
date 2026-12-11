@@ -207,7 +207,7 @@ const server = http.createServer(async (req,res)=>{
       const telemetry = isLost
         ? {type:'telemetry_lost',map:value.map,layerId:value.layerId||'',sourceId:value.sourceId,capturedAt,receivedAt:now}
         : {type:'telemetry',map:value.map,layerId:value.layerId||'',x:value.x,y:value.y,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
-      latestTelemetryBySource.set(sourceKey,{capturedAt,type:telemetry.type,payload:telemetry});
+      latestTelemetryBySource.set(sourceKey,{capturedAt,receivedAt:now,type:telemetry.type,payload:telemetry});
       if (latestTelemetryBySource.size > 256) {
         const oldestKey = latestTelemetryBySource.keys().next().value;
         latestTelemetryBySource.delete(oldestKey);
@@ -235,7 +235,7 @@ const server = http.createServer(async (req,res)=>{
     const now = Date.now();
     for (const [key, entry] of latestTelemetryBySource) {
       if (!entry?.payload || !Number.isFinite(entry.capturedAt)) continue;
-      const age = now - entry.capturedAt;
+      const age = now - (Number.isFinite(entry.receivedAt) ? entry.receivedAt : entry.capturedAt);
       if (age < 0 || age > 1800) continue;
       res.write('id: telemetry-replay-' + entry.capturedAt + '-' + Buffer.from(key).toString('hex').slice(0,24) + '\ndata: ' + JSON.stringify(entry.payload) + '\n\n');
     }
