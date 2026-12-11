@@ -40,6 +40,19 @@ const legacyFloor = {calibrationSets:{'dam-1f':{pairs:[{sx:1,sy:1,tx:.1,ty:.1}],
 assert.equal(floorCalibrationStore.getCalibrationSlot(legacyFloor,'dam-1f',imageA).transform,null,'legacy floor calibration without an image identity must fail closed');
 
 }
+{
+const layerImageSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'layer-image-validation.js'), 'utf8'), layerImageSandbox);
+const matches = layerImageSandbox.NovaLayerImageValidation.matches;
+const layer = {width:1200,height:800};
+assert.equal(matches(layer,1200,800),true,'matching decoded image dimensions should be accepted');
+assert.equal(matches(layer,800,1200),false,'rotated or swapped image dimensions must be rejected');
+assert.equal(matches(layer,1199,800),false,'width mismatch must be rejected');
+assert.equal(matches(layer,1200,799),false,'height mismatch must be rejected');
+assert.equal(matches(layer,0,800),false,'zero-sized image must be rejected');
+assert.equal(matches(layer,NaN,800),false,'invalid decoded dimensions must be rejected');
+assert.equal(matches(null,1200,800),false,'missing layer metadata must be rejected');
+}
 const visionSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
 const vision = visionSandbox.NovaMinimapVision;
@@ -295,6 +308,10 @@ assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [c
 const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
 assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
+assert.ok(radarHtml.includes('/layer-image-validation.js'), 'radar page should load floor image dimension validator');
+assert.ok(radarHtml.includes('NovaLayerImageValidation.matches(layer,im.naturalWidth,im.naturalHeight)'), 'floor images must pass exact declared-dimension validation before use');
+assert.ok(radarHtml.includes("layerImageLoadState!=='ready'"), 'floor calibration status must remain unavailable until the image passes validation');
+assert.ok(radarHtml.includes('floorImageReady&&motionAccepted'), 'floor telemetry must be blocked until its image passes validation');
 assert.ok(radarHtml.includes('NovaCalibrationStore.getCalibrationSlot(m,m.layerId||\'\',signature)'), 'calibration should be scoped to current floor');
 assert.ok(radarHtml.includes("$('mapSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus()})"), 'map switch should refresh the visible calibration status');
 assert.ok(radarHtml.includes('syncCurrent();refreshLayerOptions();const nextLayer=current().layerId||\'\';if(previousMap!==state.map||previousLayer!==nextLayer)resetRemoteTracking();refreshCalibrationStatus();loadImage();list();remoteApplying=false;'), 'remote workspace load should refresh calibration and reset tracking when map or floor changes');
