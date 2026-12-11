@@ -18,6 +18,26 @@ const pin = '12345678';
 const base = `http://127.0.0.1:${port}`;
 let child;
 
+// Floor calibration is bound to the exact manifest image identity.
+const calibrationSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'calibration-store.js'), 'utf8'), calibrationSandbox);
+const calibrationStore = calibrationSandbox.NovaCalibrationStore;
+const calibrationState = {};
+const imageA = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f.webp',width:1200,height:800,sha256:'abc'});
+const imageB = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f-v2.webp',width:1200,height:800,sha256:'def'});
+let floorCalibration = calibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageA);
+floorCalibration.pairs=[{sx:10,sy:20,tx:.1,ty:.2}];
+floorCalibration.transform={a:1,b:0,c:0,d:1,e:0,f:0,rms:.001};
+const otherFloor = calibrationStore.getCalibrationSlot(calibrationState,'dam-2f',imageA);
+otherFloor.pairs=[{sx:30,sy:40,tx:.3,ty:.4}];
+assert.equal(calibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageA).transform.rms,.001,'same floor image identity should retain its calibration');
+const changedImage = calibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageB);
+assert.equal(changedImage.transform,null,'changing a floor image path or content identity must invalidate its old transform');
+assert.equal(changedImage.pairs.length,0,'changing a floor image must clear old anchor pairs');
+assert.equal(calibrationStore.getCalibrationSlot(calibrationState,'dam-2f',imageA).pairs.length,1,'changing one floor must not affect another floor calibration');
+const legacyFloor = {calibrationSets:{'dam-1f':{pairs:[{sx:1,sy:1,tx:.1,ty:.1}],transform:{rms:.01}}}};
+assert.equal(calibrationStore.getCalibrationSlot(legacyFloor,'dam-1f',imageA).transform,null,'legacy floor calibration without an image identity must fail closed');
+
 const visionSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
 const vision = visionSandbox.NovaMinimapVision;
