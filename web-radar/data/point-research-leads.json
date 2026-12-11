@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "NOVA Delta Force point research leads",
-  "purpose": "Text-only research leads. These are not map markers and must not be imported as coordinates until each location is aligned to an authorized map image and checked in-game.",
-  "map": "AZ3核电站",
+  "purpose": "Unverified text research leads across six maps. Entries are not map coordinates and must not be imported as positioned POIs until a human maps and verifies them.",
   "mode": "烽火地带",
   "status": "research-only",
   "coordinatePolicy": "No x/y coordinates are assigned here. Never derive coordinates from prose or infer floor positions from building names.",
@@ -2099,5 +2098,13 @@
         "note": "房卡6条来自2025旧攻略；新增6条区域级高价值线索，不作为已确认大红坐标。"
       }
     }
-  }
+  },
+  "maps": [
+    "AZ3核电站",
+    "零号大坝",
+    "长弓溪谷",
+    "巴克什",
+    "航天基地",
+    "潮汐监狱"
+  ]
 }
