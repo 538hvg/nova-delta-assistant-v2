@@ -3,7 +3,7 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
-assert.equal(summary.total, 124, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
+assert.equal(summary.total, 131, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped'),
@@ -40,6 +40,20 @@ assert.ok(neutronLeads.every(lead =>
 assert.ok(neutronLeads.filter(lead => lead.map === 'AZ3核电站').every(lead =>
   lead.seasonReview?.status?.includes('SUPERCRITICAL_NOT_INHERITED')),
   'AZ3 neutron candidates must not be silently inherited into Supercritical');
+const plasmaLeads = data.leads.filter(lead => lead.id.startsWith('zero-plasma-') || lead.id.startsWith('az3-plasma-'));
+assert.equal(plasmaLeads.length, 7, 'seven S12 plasma-cutter location candidates should be retained');
+assert.ok(plasmaLeads.every(lead =>
+  lead.category === 'valuable' && lead.spawnBehavior === 'chance' &&
+  lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped' &&
+  lead.seasonReview?.status?.includes('REPOST_INDEPENDENCE_UNKNOWN') === (lead.map === '零号大坝')),
+  'plasma-cutter leads must stay unmapped, chance-based, with their repost uncertainty labelled');
+assert.ok(plasmaLeads.filter(lead => lead.map === 'AZ3核电站').every(lead =>
+  lead.seasonReview?.status?.includes('SUPERCRITICAL_NOT_INHERITED')),
+  'AZ3 plasma-cutter candidates must not be inherited into Supercritical');
+assert.equal(data.s12LootRules?.['plasma-cutter']?.candidateCount, 7,
+  'plasma-cutter lead summary must match the candidate count');
+assert.equal(data.lootEligibility?.excludedOrLowPriority?.find(x => x.item === '外接数据卡')?.reportedQuality, 'purple',
+  'external data card early red leak must be corrected by the reported purple in-game quality');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
 assert.ok(legacyAlias?.notes?.includes('unresolved alias'), 'unresolved legacy source attribution must remain explicit');
 
