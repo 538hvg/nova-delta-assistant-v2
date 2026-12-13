@@ -16,7 +16,15 @@ const empty=f(new Float32Array(0),new Float32Array(0),null);
 assert.equal(empty.rms,0);assert.equal(empty.peak,0);assert.equal(empty.centroid,0);
 const silentBins=f(new Float32Array([0,0]),new Float32Array([-Infinity,NaN]),new Float32Array([0,0]));
 assert.equal(silentBins.centroid,0);assert.equal(silentBins.flux,0);
-assert.deepEqual(Object.keys(loud).sort(),['centroid','flux','peak','rms']);
+assert.deepEqual(Object.keys(loud).sort(),['centroid','flux','high_band_ratio','low_band_ratio','mid_band_ratio','peak','rms','zero_crossing_rate']);
+assert.equal(loud.zero_crossing_rate,1,'alternating samples have a crossing at every interval');
+const bandSpectrum=new Float32Array(1024).fill(-Infinity);
+bandSpectrum[4]=0;bandSpectrum[43]=0;bandSpectrum[213]=0;
+const bands=f(new Float32Array([0,0,0,0]),bandSpectrum,null,48000);
+assert.ok(Math.abs(bands.low_band_ratio-1/3)<.001,'100 Hz component is assigned to the low band');
+assert.ok(Math.abs(bands.mid_band_ratio-1/3)<.001,'1 kHz component is assigned to the mid band');
+assert.ok(Math.abs(bands.high_band_ratio-1/3)<.001,'5 kHz component is assigned to the high band');
+assert.ok(Math.abs(bands.low_band_ratio+bands.mid_band_ratio+bands.high_band_ratio-1)<.001,'band ratios sum to one');
 
 const isTransient=sandbox.window.NovaAudioAnalysis.isTransient;
 const rhythm=sandbox.window.NovaAudioAnalysis.rhythmHint;
