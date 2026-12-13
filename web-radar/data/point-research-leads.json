@@ -173,6 +173,62 @@
       "url": "https://delta-code.cn/daily-password",
       "publishedAt": "2026-12-14",
       "notes": "第三方每日密码页面，显示2026-12-14当天六图密码，并声明每天00:00北京时间更新。仅用于当日动态查询；绝不能将密码数字固化到永久点位数据，游戏内不一致时以客户端为准。"
+    },
+    {
+      "id": "SRC-ZD-001",
+      "title": "Zero Dam interactive map",
+      "url": "https://deltaforcedb.com/maps/zerodam/",
+      "publishedAt": "unknown",
+      "notes": "Community interactive map. Retrieved 2026-12-12; reports multiple map layers and container markers, but version scope is unconfirmed. Aggregate/reference only; no individual coordinate import."
+    },
+    {
+      "id": "SRC-ZD-002",
+      "title": "Zero Dam loot route and container counts",
+      "url": "https://www.deltagamehub.com/maps/zero-dam-loot-route",
+      "publishedAt": "2026-07-21",
+      "notes": "Community aggregate counts self-reported checked 2026-07-21. Mode-specific totals only; not room assignments and not S12 in-game verified."
+    },
+    {
+      "id": "SRC-ZD-003",
+      "title": "Zero Dam interactive map update",
+      "url": "https://deltaforce.th.gl/maps/Zero%20Dam?types=keycard_room",
+      "publishedAt": "2026-12-10",
+      "notes": "Community interactive map reports its UI/map update date as 2026-12-10. Recent map UI update does not prove all marker data current-season verified; cross-check only."
+    },
+    {
+      "id": "SRC-ZD-004",
+      "title": "Zero Dam administrative building loot guide",
+      "url": "https://post.smzdm.com/p/aomlqorm/",
+      "publishedAt": "unknown",
+      "notes": "Player guide with room-level descriptions including West Wing Monitoring Room, Control Room, Office, Infirmary and East Wing rooms. Exact marker IDs, counts and currentness require in-game verification."
+    },
+    {
+      "id": "SRC-ZD-005",
+      "title": "Zero Dam keycards",
+      "url": "https://deltaforce.arenyze.com/maps/zero-dam",
+      "publishedAt": "unknown",
+      "notes": "Community keycard catalog; useful for room identity cross-check, not proof of electronic container subtype or exact coordinates."
+    },
+    {
+      "id": "SRC-ZD-006",
+      "title": "Delta Force official map tool coverage summary",
+      "url": "https://senseos.gg/wiki/delta-force/interactive-map/",
+      "publishedAt": "2026-11-05",
+      "notes": "Mirror description of map-tool provenance with an older Genesis version caveat. Provenance/version warning only; not direct current-season coordinates."
+    },
+    {
+      "id": "SRC-ZD-007",
+      "title": "Zero Dam keycard room container counts",
+      "url": "https://www.deltagamehub.com/maps/zero-dam-keycards",
+      "publishedAt": "unknown",
+      "notes": "Community locked-container counts by region and difficulty; not equal to keycard room count and not a room-specific electronic POI list."
+    },
+    {
+      "id": "SRC-ZD-008",
+      "title": "Administrative Area, Zero Dam — GGGuides",
+      "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/administrative-area/",
+      "publishedAt": "2026-10-10",
+      "notes": "Community reconstruction attributed to publisher map tool; page says last checked 2026-10-10, before CN S12. Reports regional container aggregate, not exact room IDs; older baseline requiring current-client recheck."
     }
   ],
   "leads": [
@@ -2671,6 +2727,185 @@
         "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; SUPERCRITICAL_COMPATIBILITY_UNVERIFIED",
         "note": "位置线索来自第三方页面，仅能视为普通AZ3的待核验候选。国服AZ3-超临界是独立限时模式，密码房位置和规则未独立确认，不能直接继承。每日密码不存入永久数据库。"
       }
+    },
+    {
+      "id": "zero-electronic-west-monitor-cases",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：西楼监视室",
+      "area": "行政楼 · 西楼监视室",
+      "floor": "2F",
+      "positionDescription": "候选为电脑机箱约3个；房间识别有房间攻略与区域汇总交叉支持，但未对应到官方单个标记。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 攻略/区域资料给出的候选数量为3，不是已核验的固定刷新保证。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 不要将行政楼及周边97个区域物资点直接等同于室内容器数量。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-2f",
+      "seasonReview": {
+        "status": "CROSS_SOURCE_ROOM_CANDIDATE_S12_INGAME_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
+    },
+    {
+      "id": "zero-electronic-west-control-servers",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：西楼调控房服务器",
+      "area": "行政楼 · 西楼调控房",
+      "floor": "2F",
+      "positionDescription": "候选为服务器约2个；房间身份由房间攻略、钥匙房目录与区域汇总共同支持，精确位置和标记ID仍未知。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-005",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 攻略/区域资料给出的候选数量为2，不是已核验的固定刷新保证。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 不要把服务器与电脑机箱合并为同一容器类型。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-2f",
+      "seasonReview": {
+        "status": "CROSS_SOURCE_ROOM_CANDIDATE_S12_INGAME_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
+    },
+    {
+      "id": "zero-electronic-west-control-computer",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：西楼调控房电脑",
+      "area": "行政楼 · 西楼调控房",
+      "floor": "2F",
+      "positionDescription": "候选为电脑终端约1个；与服务器候选分开记录，尚未实测。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-005",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 攻略/区域资料给出的候选数量为1，不是已核验的固定刷新保证。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 电脑终端与电脑机箱不应合并计数。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-2f",
+      "seasonReview": {
+        "status": "CROSS_SOURCE_ROOM_CANDIDATE_S12_INGAME_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
+    },
+    {
+      "id": "zero-electronic-west-office-case",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：西楼办公室电脑机箱",
+      "area": "行政楼 · 西楼办公室",
+      "floor": "2F",
+      "positionDescription": "房间攻略和行政楼区域汇总均支持该房间存在电脑机箱候选；该候选未被对应到行政楼7个电脑机箱标记中的具体编号。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 攻略/区域资料给出的候选数量为1，不是已核验的固定刷新保证。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 不得把本候选与西楼监视室的3个机箱合并为已核验的4个固定刷新。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-2f",
+      "seasonReview": {
+        "status": "GUIDE_AND_AGGREGATE_SUPPORTED_S12_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
+    },
+    {
+      "id": "zero-electronic-west-lever-room-unresolved",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：西楼拉闸房及邻室",
+      "area": "行政楼 · 西楼拉闸房及邻室",
+      "floor": "2F",
+      "positionDescription": "攻略提及该区域存在电子类物资，但服务器或电脑机箱类型、数量和具体房间均未厘清。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [
+        "服务器/电脑机箱类型冲突未解决。",
+        "拉闸房与相邻房间边界未确认。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 数量未确定。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 不纳入电子容器数量统计，直到实测分清房间和容器。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-2f",
+      "seasonReview": {
+        "status": "AMBIGUOUS_ROOM_AND_CONTAINER_TYPE_S12_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
+    },
+    {
+      "id": "zero-electronic-east-equipment-room-unresolved",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：东楼设备领用室",
+      "area": "行政楼 · 东楼设备领用室",
+      "floor": "1F",
+      "positionDescription": "攻略提及约1个电子容器，但“电脑/机箱”称谓不清，类型未解决。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-005",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [
+        "来源对容器类型称谓含混。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 攻略/区域资料给出的候选数量为1，不是已核验的固定刷新保证。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 不将该数量分配给电脑或电脑机箱的正式总数。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-1f",
+      "seasonReview": {
+        "status": "AMBIGUOUS_CONTAINER_TYPE_S12_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
+    },
+    {
+      "id": "zero-electronic-east-archive-room-unresolved",
+      "category": "container",
+      "type": "loot",
+      "name": "电子容器候选：东楼档案室及外侧房间",
+      "area": "行政楼 · 东楼档案室及外侧房间",
+      "floor": "1F",
+      "positionDescription": "攻略提及档案室和外侧房间可能存在电子类容器；两间房必须拆分核查，数量与类型未知。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "SRC-ZD-004",
+        "SRC-ZD-008"
+      ],
+      "conflicts": [
+        "档案室与外侧房间必须分开识别。",
+        "数量和容器类型未定。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "零号大坝行政楼电子物资房间候选；尚未对照当前国服客户端确认单局刷新。 数量未确定。 GGGuides来源最后自报核对日期为2026-10-10，早于国服S12；房间文字可作为查找线索，不作为坐标或刷新确认。 不要把两个房间合并成一个标记。",
+      "map": "零号大坝",
+      "suggestedLayerId": "zero-dam-1f",
+      "seasonReview": {
+        "status": "AMBIGUOUS_ROOM_AND_COUNT_S12_RECHECK",
+        "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
+      }
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -2745,5 +2980,19 @@
       "delta-code-daily-password-2026-12-14"
     ],
     "notes": "Six location leads have been added as unverified text only; none has x/y coordinates or a formal verification state."
+  },
+  "electronicContainerPolicy": {
+    "rule": "Electronic-room candidates are text-only research leads until current-client confirmation. Do not create POI coordinates, assume every container always spawns, or sum regional and room-level aggregates.",
+    "categories": [
+      "COMPUTER_CASE",
+      "SERVER",
+      "COMPUTER",
+      "UNRESOLVED"
+    ],
+    "sourceScope": "Some room-level guides and map summaries predate CN S12. Aggregate counts and room-level candidates have different scopes and must not be added together.",
+    "currentMapBasis": "CN S12 微光",
+    "lastReviewed": "2026-12-14",
+    "candidateCount": 7,
+    "notes": "7 administrative-building room leads are now visible under the map's electronic-container research filter. Suggested layer IDs are convenience hints only; coordinates remain absent."
   }
 }
