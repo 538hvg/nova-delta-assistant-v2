@@ -21,7 +21,11 @@ test('browser voice UI executes map switch and marker commands', () => {
   header.append(new FakeElement('status'));
   const document = {
     querySelector: selector => selector==='header'?header:null,
-    createElement: tag => new FakeElement(tag),
+    createElement: tag => {
+      const element=new FakeElement(tag);
+      Object.defineProperty(element,'id',{get(){return this._id||''},set(value){this._id=value;if(value)elements.set(value,this)}});
+      return element;
+    },
     getElementById: get
   };
   let recognition;
