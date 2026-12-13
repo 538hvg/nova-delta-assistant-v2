@@ -41,7 +41,8 @@ try {
     $packageImages[$layer.image] = $true
     if ($layer.map -notin @('零号大坝','长弓溪谷','航天基地','巴克什','潮汐监狱','AZ3核电站')) { throw "Unknown map for layer: $($layer.id)" }
     if (-not $layer.building -or -not $layer.floor) { throw "Missing building/floor metadata: $($layer.id)" }
-    if (-not [int]::TryParse([string]$layer.width, [ref]$null) -or [int]$layer.width -lt 1 -or -not [int]::TryParse([string]$layer.height, [ref]$null) -or [int]$layer.height -lt 1) { throw "Invalid image dimensions: $($layer.id)" }
+    $width = 0; $height = 0
+    if (-not [int]::TryParse([string]$layer.width, [ref]$width) -or $width -lt 1 -or -not [int]::TryParse([string]$layer.height, [ref]$height) -or $height -lt 1) { throw "Invalid image dimensions: $($layer.id)" }
     if ($layer.sha256 -notmatch '^[a-fA-F0-9]{64}$') { throw "Invalid SHA-256: $($layer.id)" }
     if ($layer.calibration -ne 'PENDING') { throw "Calibration must remain PENDING: $($layer.id)" }
     if ($layer.image -notmatch '^/maps/layers/([A-Za-z0-9_.-]+\.webp)$') { throw "Unsafe image path for $($layer.id): $($layer.image)" }
