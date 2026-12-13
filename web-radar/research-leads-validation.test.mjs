@@ -3,7 +3,7 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
-assert.equal(summary.total, 104, 'the research registry should preserve all 104 collected leads');
+assert.equal(summary.total, 110, 'the research registry should preserve all 104 collected leads');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped'),
@@ -14,6 +14,13 @@ assert.ok(data.leads.every(lead => lead.seasonReview?.note && lead.seasonReview?
   'every lead must carry an explicit current-season review state');
 assert.ok(data.leads.some(lead => lead.map === '巴克什' && lead.seasonReview.status === 'PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT'),
   'pre-S12 Brakkesh leads must remain blocked pending current-layout recheck');
+assert.equal(data.leads.filter(lead => lead.id.endsWith('-password-room')).length, 6,
+  'the six daily password-room location leads must remain present');
+assert.ok(data.leads.filter(lead => lead.id.endsWith('-password-room')).every(lead =>
+  lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified' && !('x' in lead) && !('y' in lead)),
+  'password-room research must remain text-only until manually verified');
+assert.ok(data.passwordRoomPolicy?.rule?.includes('never be stored as permanent'),
+  'daily passwords must not be treated as permanent POI data');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
 assert.ok(legacyAlias?.notes?.includes('unresolved alias'), 'unresolved legacy source attribution must remain explicit');
 
