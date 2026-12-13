@@ -3,7 +3,7 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
-assert.equal(summary.total, 110, 'the research registry should preserve all 104 collected leads');
+assert.equal(summary.total, 117, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped'),
@@ -21,6 +21,15 @@ assert.ok(data.leads.filter(lead => lead.id.endsWith('-password-room')).every(le
   'password-room research must remain text-only until manually verified');
 assert.ok(data.passwordRoomPolicy?.rule?.includes('never be stored as permanent'),
   'daily passwords must not be treated as permanent POI data');
+const electronicCandidates = data.leads.filter(lead => lead.category === 'container');
+assert.equal(electronicCandidates.length, 7, 'seven Zero Dam electronic-room research leads should be retained');
+assert.ok(electronicCandidates.every(lead =>
+  lead.map === '零号大坝' && lead.type === 'loot' && lead.verification === 'unverified' &&
+  lead.coordinateStatus === 'not-mapped' && !('x' in lead) && !('y' in lead) &&
+  lead.sourceIds.length >= 2 && lead.suggestedLayerId),
+  'electronic-room candidates must retain sources and remain text-only/unmapped');
+assert.equal(data.electronicContainerPolicy?.candidateCount, 7,
+  'electronic-container candidate policy must match the lead count');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
 assert.ok(legacyAlias?.notes?.includes('unresolved alias'), 'unresolved legacy source attribution must remain explicit');
 
