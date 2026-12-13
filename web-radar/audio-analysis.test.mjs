@@ -12,4 +12,9 @@ const loud=f(new Float32Array([1,-1,1,-1]),new Float32Array([-20,-10,-30]),null)
 assert.equal(loud.rms,1);assert.equal(loud.peak,1);assert.ok(loud.centroid>0);
 const next=f(new Float32Array([0,0]),new Float32Array([-10,-5,-20]),new Float32Array([0.01,0.01,0.01]));
 assert.ok(next.flux>0);
+const empty=f(new Float32Array(0),new Float32Array(0),null);
+assert.equal(empty.rms,0);assert.equal(empty.peak,0);assert.equal(empty.centroid,0);
+const silentBins=f(new Float32Array([0,0]),new Float32Array([-Infinity,NaN]),new Float32Array([0,0]));
+assert.equal(silentBins.centroid,0);assert.equal(silentBins.flux,0);
+assert.deepEqual(Object.keys(loud).sort(),['centroid','flux','peak','rms']);
 console.log('audio-analysis feature tests passed');
