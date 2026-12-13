@@ -146,3 +146,18 @@ Source: https://www.ie123.com/y/tool/sanjiaozhou.html?is_preload=1 (page-reporte
 **Promotion boundary:** these are candidate search hints only, not calibrated POIs. Do not create production pins, floor coordinates, or route edges from the prose. The daily numeric passwords are deliberately omitted; they expire/change and must never be stored in permanent map data. Verify the room visually in the current CN S12 client and against the matching map layer before promotion. If another daily-password provider disagrees, preserve both observations and do not silently resolve the conflict.
 
 No production POI, coordinate, or route-edge records were added by this review.
+
+
+## Existing NOVA point-catalog scope audit — 2026-12-14
+
+The checked-in `web-radar/data/point-catalog.json` currently contains **18 actual point records**, not hundreds of production POIs:
+
+- 零号大坝 only: 14 community spawn candidates and 4 community extraction candidates.
+- No records for the other five map families.
+- All 18 are tagged `verification: community`, mode `all`, and a coarse ground-level label that does not distinguish individual floors.
+- The 18 coordinates are normalized against a cited 4096×3072 Zero Dam overview screenshot coordinate basis. They must not be overlaid onto an arbitrary screenshot, one of the 27 floor/overview WebP layers, or a differently cropped/resized base image without recalibration.
+- The larger per-map counts shown in the catalog's `maps` metadata are **external reference statistics**, not locally integrated records and not proof that NOVA contains those points.
+
+**Promotion decision:** keep the 18 records as community-only candidates. They are not independently tested in the current CN S12 client; extraction conditions and affected Dam Crest traversal assumptions need current-client review. Do not convert the catalog's external coverage counts into pins or claim that the six-map POI database is populated.
+
+No catalog point, coordinate, or route edge was promoted by this audit.
