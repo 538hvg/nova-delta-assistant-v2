@@ -83,3 +83,12 @@ Automatic positioning remains experimental and has not been validated against re
 - The phone is a radar display, not the game capture device.
 - The server persists the shared workspace locally in `data/radar-state.json`. Stop the server to stop LAN access and back up this file if you need to preserve the workspace.
 - Keep pairing PINs and LAN addresses private. Do not expose the service to untrusted networks.
+
+
+## Local game-audio observer (experimental)
+
+The PC capture panel has a separate **开启声音分析** control. It is opt-in and independent from minimap video capture. The browser requests a fresh display-capture permission with `audio: true`; the user must choose a source that actually exposes system audio and approve audio sharing. Availability depends on browser, operating system, and whether the selected tab/window/display supports audio capture. If no audio track is returned, the observer stops and reports that limitation.
+
+Audio samples are analyzed in the PC browser only. The observer does not record, persist, or send raw audio to the phone/server. It extracts short-window RMS, peak amplitude, spectral centroid, and positive spectral flux, and displays transient-event candidates. These are **not confirmed footsteps** and are not an AI-soldier/player classifier. No distance, direction, wall penetration, or exact position is inferred. Reliable classification requires labeled recordings from the target game, multiple maps/surfaces, and validation across audio devices and game settings.
+
+Stop the observer to release the capture tracks and audio context. It is disabled until the user explicitly starts it. The existing minimap capture remains `audio:false`; the audio observer uses its own permission flow so it cannot silently change the video-capture behavior.
