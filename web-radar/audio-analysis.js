@@ -32,11 +32,13 @@ function rhythmHint(times){
  const cv=Math.sqrt(variance)/mean;
  return {interval_ms:Math.round(mean),regularity:Number(Math.max(0,1-cv).toFixed(3)),note:cv<.22?'节奏较规律（仅提示，不代表脚步确认）':cv<.5?'节奏有一定规律（仅提示）':'节奏变化较大（仅提示）'};
 }
+function makeId(prefix){return prefix+'-'+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));}
 function validateDataset(data){
  const errors=[];
  if(!data||typeof data!=='object')return {valid:false,errors:['数据必须是对象']};
  if(data.schema!=='nova-audio-events-v3')errors.push('不支持的特征 schema');
  if(data.dataset_schema!=='nova-audio-dataset-v1')errors.push('不支持的数据集 schema');
+ if(data.dataset_id!==undefined&&(typeof data.dataset_id!=='string'||!data.dataset_id.trim()))errors.push('数据集 ID 无效');
  const capture=data.capture||{};
  if(!Number.isFinite(capture.sample_rate_hz)||capture.sample_rate_hz<8000)errors.push('采样率缺失或无效');
  if(!Number.isInteger(capture.fft_size)||capture.fft_size<256)errors.push('FFT 窗口长度无效');
@@ -49,7 +51,8 @@ function validateDataset(data){
   data.events.forEach((event,index)=>{
    const prefix='事件 '+(index+1)+'：';
    if(!event||typeof event!=='object'){errors.push(prefix+'记录无效');return}
-   if(!Number.isInteger(event.event_index)||event.event_index<1||ids.has(event.event_index))errors.push(prefix+'编号缺失或重复');
+   if(event.session_id!==undefined&&data.dataset_id!==undefined&&event.session_id!==data.dataset_id)errors.push(prefix+'场次 ID 与数据集不匹配');
+    if(!Number.isInteger(event.event_index)||event.event_index<1||ids.has(event.event_index))errors.push(prefix+'编号缺失或重复');
    ids.add(event.event_index);
    if(!Number.isFinite(event.elapsed_ms)||event.elapsed_ms<0||event.elapsed_ms<lastTime)errors.push(prefix+'时间戳无效或未按时间排序');
    else lastTime=event.elapsed_ms;
@@ -68,21 +71,26 @@ function validateDataset(data){
  }
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransient=isTransient;api.rhythmHint=rhythmHint;api.validateDataset=validateDataset;
+function validateCollection(data){
+ const errors=[];if(!data||data.collection_schema!=='nova-audio-collection-v1'||!Array.isArray(data.sessions))return {valid:false,errors:['不支持的合并数据集格式']};
+ const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
+ return {valid:errors.length===0,errors};
+}
+api.features=features;api.isTransient=isTransient;api.rhythmHint=rhythmHint;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
  if(!panel||!$('captureStart')||$('novaAudioObserver'))return;
  const box=document.createElement('section');box.id='novaAudioObserver';box.className='notice full';box.style.marginTop='12px';
- box.innerHTML='<b>游戏声音观察（独立授权）</b><div class="small" id="audioObserveStatus">默认关闭。仅本机分析声学特征，不录音、不上传原始声音。</div><div class="row" style="margin-top:8px"><button type="button" id="audioObserveStart">开启声音分析</button><button type="button" id="audioObserveStop" disabled>停止声音分析</button><button type="button" id="audioObserveExport" disabled>导出标注特征</button></div><div class="small" id="audioObserveCount" style="margin-top:6px">尚无事件样本。</div><div id="audioObserveEvents" style="margin-top:8px">等待声音事件。</div>';
+ box.innerHTML='<b>游戏声音观察（独立授权）</b><div class="small" id="audioObserveStatus">默认关闭。仅本机分析声学特征，不录音、不上传原始声音。</div><div class="row" style="margin-top:8px"><button type="button" id="audioObserveStart">开启声音分析</button><button type="button" id="audioObserveStop" disabled>停止声音分析</button><button type="button" id="audioObserveExport" disabled>导出本场特征</button><button type="button" id="audioObserveExportBundle" disabled>导出合并数据集</button></div><div class="row" style="margin-top:8px"><label class="small">导入历史标注 JSON（可多选） <input id="audioObserveImport" type="file" accept="application/json,.json" multiple></label></div><div class="small" id="audioObserveLibrary" style="margin-top:5px">尚未导入历史场次；数据只保存在当前页面内存中。</div><div class="small" id="audioObserveCount" style="margin-top:6px">尚无事件样本。</div><div id="audioObserveEvents" style="margin-top:8px">等待声音事件。</div>';
  const anchor=$('captureStatus');if(anchor)anchor.insertAdjacentElement('afterend',box);else panel.appendChild(box);
- const status=$('audioObserveStatus'),list=$('audioObserveEvents'),start=$('audioObserveStart'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),count=$('audioObserveCount');
+ const status=$('audioObserveStatus'),list=$('audioObserveEvents'),start=$('audioObserveStart'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),bundleButton=$('audioObserveExportBundle'),importInput=$('audioObserveImport'),library=$('audioObserveLibrary'),count=$('audioObserveCount');
  let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
- let samples=[],eventTimes=[],sessionSampleRate=0;
+ let samples=[],eventTimes=[],sessionSampleRate=0,sessionId=null,importedSessions=[];
  function updateCount(){
   const labeled=samples.filter(x=>x.label!==null).length;
   count.textContent='候选 '+samples.length+' 条 · 已标注 '+labeled+' 条 · '+rhythmHint(eventTimes).note;
-  exportButton.disabled=samples.length===0;
+  exportButton.disabled=samples.length===0;bundleButton.disabled=samples.length===0&&importedSessions.length===0;library.textContent='已导入 '+importedSessions.length+' 场历史标注；仅保存在本页面内存中。';
  }
  function cleanup(){
   if(raf)cancelAnimationFrame(raf);raf=0;
@@ -94,7 +102,7 @@ function init(){
  }
  function addEvent(x,now){
   eventIndex++;const elapsed=Math.round(now-sessionStartedAt);eventTimes.push(elapsed);
-  const record={event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
+  const record={session_id:sessionId,event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
   samples.push(record);
   const row=document.createElement('div');row.style.cssText='margin-top:8px;padding:7px;border:1px solid #315168;border-radius:6px';
   const summary=document.createElement('div');
@@ -132,18 +140,35 @@ function init(){
    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('浏览器不支持 Web Audio API');
    context=new Ctx();sessionSampleRate=context.sampleRate;await context.resume();
    source=context.createMediaStreamSource(new MediaStream(tracks));analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0;source.connect(analyser);
-   samples=[];eventTimes=[];eventIndex=0;lastSpectrum=null;lastEventAt=-Infinity;noiseFloor=.008;sessionStartedAt=performance.now();list.textContent='等待声音事件。';updateCount();
+   samples=[];eventTimes=[];eventIndex=0;sessionId=makeId('session');lastSpectrum=null;lastEventAt=-Infinity;noiseFloor=.008;sessionStartedAt=performance.now();list.textContent='等待声音事件。';updateCount();
    start.disabled=true;stop.disabled=false;status.textContent='已取得音频轨道；只分析短时特征，不保存录音。';raf=requestAnimationFrame(frame);
   }catch(error){cleanup();status.textContent='声音采集未启动：'+(error.message||error.name)}
  });
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
   const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&context?.state==='running')context.suspend().catch(()=>{});else if(!document.hidden&&context?.state==='suspended')context.resume().catch(()=>{})});
+   importInput.addEventListener('change',async()=>{
+   const files=Array.from(importInput.files||[]);let added=0,skipped=0;const known=new Set(importedSessions.map(x=>x.dataset_id));
+   for(const file of files){try{
+    if(file.size>5*1024*1024)throw new Error('文件超过 5MB 限制');
+    const parsed=JSON.parse(await file.text());let candidates=[];
+    if(parsed?.collection_schema==='nova-audio-collection-v1'){const checked=validateCollection(parsed);if(!checked.valid)throw new Error(checked.errors.join('；'));candidates=parsed.sessions}else candidates=[parsed];
+    for(const original of candidates){const checked=validateDataset(original);if(!checked.valid)throw new Error(checked.errors.join('；'));const copy=JSON.parse(JSON.stringify(original));copy.dataset_id=copy.dataset_id||makeId('imported');if(known.has(copy.dataset_id)){skipped++;continue}copy.events.forEach(event=>{if(event.session_id===undefined)event.session_id=copy.dataset_id});const recheck=validateDataset(copy);if(!recheck.valid)throw new Error(recheck.errors.join('；'));importedSessions.push(copy);known.add(copy.dataset_id);added++}
+   }catch(error){skipped++;status.textContent='未导入 '+file.name+'：'+(error.message||'文件无效')}}
+   updateCount();status.textContent='导入完成：新增 '+added+' 场，跳过/拒绝 '+skipped+' 个文件或重复场次。';importInput.value='';
+  });
+  bundleButton.addEventListener('click',()=>{
+   const sessions=importedSessions.slice();
+   if(samples.length){const current={schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
+   const payload={collection_schema:'nova-audio-collection-v1',created_at:new Date().toISOString(),notice:'Merged feature-only datasets. Each session retains its own capture metadata and event numbering; no raw audio.',sessions};
+   const validation=validateCollection(payload);if(!validation.valid){status.textContent='合并导出被拦截：'+validation.errors.join('；');return}
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nova-audio-collection-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&context?.state==='running')context.suspend().catch(()=>{});else if(!document.hidden&&context?.state==='suspended')context.resume().catch(()=>{})});
 }
 api.init=init;window.NovaAudioAnalysis=api;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
