@@ -25,7 +25,9 @@ export function validateResearchLeads(data) {
   const fail = message => { throw new Error('Invalid research leads: ' + message); };
   if (!data || typeof data !== 'object' || data.schemaVersion !== 1 ||
       !Array.isArray(data.maps) || !Array.isArray(data.leads) || !Array.isArray(data.sources) ||
-      typeof data.coordinatePolicy !== 'string' || !data.coordinatePolicy.trim()) {
+      typeof data.coordinatePolicy !== 'string' || !data.coordinatePolicy.trim() ||
+      !data.currentSeason || data.currentSeason.region !== 'CN' ||
+      data.currentSeason.season !== 'S12 微光' || data.currentSeason.effectiveDate !== '2026-11-05') {
     fail('invalid top-level schema');
   }
   const allowedMaps = new Set(data.maps);
@@ -48,6 +50,8 @@ export function validateResearchLeads(data) {
     if (!Array.isArray(lead.sourceIds) || !lead.sourceIds.length ||
         lead.sourceIds.some(id => !sourceIds.has(id))) fail('missing source attribution: ' + lead.id);
     if (!Array.isArray(lead.conflicts)) fail('conflicts must be an explicit array: ' + lead.id);
+    if (!lead.seasonReview || typeof lead.seasonReview.status !== 'string' ||
+        typeof lead.seasonReview.note !== 'string' || !lead.seasonReview.note.trim()) fail('missing explicit current-season review state: ' + lead.id);
     if (Object.keys(lead).some(key => FORBIDDEN_COORDINATE_KEYS.has(key))) fail('research lead must not masquerade as a positioned map point: ' + lead.id);
     ids.add(lead.id);
     counts.set(lead.map, (counts.get(lead.map) || 0) + 1);
