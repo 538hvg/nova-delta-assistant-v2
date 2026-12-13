@@ -40,6 +40,8 @@ jobs:
         run: node --check web-radar/voice-ui.js
       - name: Test browser voice UI commands
         run: node --test web-radar/voice-ui.test.mjs
+          node --check web-radar/audio-analysis.js
+          node --test web-radar/audio-analysis.test.mjs
       - name: Check browser script syntax
         run: |
           python3 - <<'PY'
