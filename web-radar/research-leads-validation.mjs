@@ -4,12 +4,12 @@ import path from 'node:path';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 export const EXPECTED_LEAD_COUNTS = Object.freeze({
-  'AZ3核电站': 43,
-  '零号大坝': 10,
-  '长弓溪谷': 9,
-  '巴克什': 13,
-  '航天基地': 17,
-  '潮汐监狱': 12
+  'AZ3核电站': 44,
+  '零号大坝': 11,
+  '长弓溪谷': 10,
+  '巴克什': 14,
+  '航天基地': 18,
+  '潮汐监狱': 13
 });
 const PREFIX_MAP = Object.freeze({
   az3: 'AZ3核电站',
