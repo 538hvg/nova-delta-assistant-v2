@@ -1,0 +1,83 @@
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+if(!window.NovaVoice)return;
+const header=document.querySelector('header');
+if(!header)return;
+const wrap=document.createElement('div');
+wrap.id='novaVoiceControls';
+wrap.style.cssText='display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:12px;flex-wrap:wrap';
+const status=document.createElement('span');
+status.id='novaVoiceStatus';status.className='small';status.textContent='语音待命';
+const mic=document.createElement('button');
+mic.type='button';mic.id='novaVoiceMic';mic.textContent='🎙 开始语音';mic.style.cssText='width:auto;min-height:32px;padding:5px 10px;font-size:12px';
+const repeat=document.createElement('button');
+repeat.type='button';repeat.id='novaVoiceRepeat';repeat.textContent='重播';repeat.style.cssText='width:auto;min-height:32px;padding:5px 10px;font-size:12px';
+wrap.append(status,mic,repeat);header.insertBefore(wrap,header.lastElementChild);
+const synth=window.speechSynthesis;
+let recognition=null,listening=false,lastTranscript='';
+const queue=window.NovaVoice.createSpeechQueue((message)=>new Promise(resolve=>{
+ if(!synth){status.textContent='当前浏览器不支持语音播报';resolve();return}
+ const utterance=new SpeechSynthesisUtterance(message);utterance.lang='zh-CN';utterance.rate=1.05;
+ utterance.onend=resolve;utterance.onerror=resolve;synth.speak(utterance);
+}));
+function say(message,level='ordinary'){queue.enqueue(message,level)}
+function setStatus(message){status.textContent=message}
+function stopListening(){if(recognition){try{recognition.stop()}catch{}}listening=false;mic.textContent='🎙 开始语音'}
+function execute(command){
+ const confidence=Math.round((command.confidence||0)*100);
+ if(command.intent==='unknown'){setStatus('没听懂：'+(command.raw||''));return}
+ const map=$('mapSelect');
+ switch(command.intent){
+ case 'switch_map':
+  if(map){map.value=command.map;map.dispatchEvent(new Event('change',{bubbles:true}));say('已切换到'+command.map,'navigation')}
+  break;
+ case 'pause_voice':queue.pause();setStatus('语音播报已暂停');break;
+ case 'resume_voice':queue.resume();setStatus('语音播报已恢复');say('语音播报已恢复');break;
+ case 'repeat_last':queue.repeat();break;
+ case 'zoom_in':$('zoomIn')?.click();say('已放大地图');break;
+ case 'zoom_out':$('zoomOut')?.click();say('已缩小地图');break;
+ case 'mark_player':$('setPlayer')?.click();say('已请求标记当前位置；请确认地图定位结果','navigation');break;
+ case 'mark_valuable':
+  if($('pointType'))$('pointType').value='loot';
+  if($('pointName')&&!$('pointName').value)$('pointName').value='待核验大红候选点';
+  $('placeMode')?.click();say('已进入大红候选点标记模式，请在地图上点击位置','navigation');break;
+ case 'plan_route':$('routeBuild')?.click();say('已请求生成当前目标路线','navigation');break;
+ case 'navigate_extract':
+  $('routeBuild')?.click();say('已请求规划当前目标路线。请在目标清单中选择并确认撤离点','navigation');break;
+ case 'where_am_i':{
+  const detail=$('deviceInfo')?.textContent||$('cropFrameStatus')?.textContent||'尚未获得可靠位置';
+  say(detail.slice(0,180),'navigation');break;
+ }
+ case 'nearby':{
+  const detail=$('pointList')?.innerText||'当前地图没有已登记点位';
+  say(detail.slice(0,180),'navigation');break;
+ }
+ case 'open_radar':$('mapShell')?.scrollIntoView({behavior:'smooth',block:'center'});say('雷达地图已定位到屏幕中央');break;
+ }
+ setStatus('已识别指令 · '+confidence+'%');
+}
+function startRecognition(){
+ const API=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!API){setStatus('浏览器不支持语音识别；可使用语音播报');say('当前浏览器不支持语音识别');return}
+ if(!window.isSecureContext){setStatus('麦克风需要 HTTPS 或本机 localhost');say('语音输入需要安全连接，请使用 HTTPS 或电脑本机 localhost');return}
+ try{
+  recognition=new API();recognition.lang='zh-CN';recognition.continuous=true;recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{listening=true;mic.textContent='⏹ 停止语音';setStatus('正在聆听普通话指令…')};
+  recognition.onresult=event=>{
+   for(let i=event.resultIndex;i<event.results.length;i++){
+    if(!event.results[i].isFinal)continue;
+    const transcript=event.results[i][0]?.transcript||'';if(!transcript||transcript===lastTranscript)continue;
+    lastTranscript=transcript;setStatus('听到：'+transcript);
+    execute(window.NovaVoice.parseVoiceCommand(transcript));
+   }
+  };
+  recognition.onerror=event=>{setStatus('语音识别异常：'+event.error);if(event.error==='not-allowed'||event.error==='service-not-allowed')stopListening()};
+  recognition.onend=()=>{listening=false;mic.textContent='🎙 开始语音';if(status.textContent.startsWith('正在聆听'))setStatus('语音已停止')};
+  recognition.start();
+ }catch(error){setStatus('无法启动麦克风：'+(error.message||error))}
+}
+mic.addEventListener('click',()=>{if(listening)stopListening();else startRecognition()});
+repeat.addEventListener('click',()=>{if(queue.repeat())setStatus('正在重播上一条语音');else say('目前没有可重播的语音内容')});
+window.NovaVoiceUI={say,stop:stopListening,get listening(){return listening}};
+})();
