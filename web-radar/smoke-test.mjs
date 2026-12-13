@@ -381,7 +381,7 @@ assert.ok(radarHtml.includes('applyRemotePreservingLocalEdits(v.state)'), 'remot
 assert.ok(radarHtml.includes('dirtyMapNames.clear()'), 'successful synchronization should clear the dirty-map set only when no newer edits exist');
 assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
 assert.ok(radarHtml.includes('/layer-image-validation.js'), 'radar page should load floor image dimension validator');
-assert.ok(radarHtml.includes('NovaLayerImageValidation.matches(layer,im.naturalWidth,im.naturalHeight)'), 'floor images must pass exact declared-dimension validation before use');
+assert.match(radarHtml,/NovaLayerImageValidation\.matches\((?:layer|validationLayer),im\.naturalWidth,im\.naturalHeight\)/, 'floor images must pass exact declared-dimension validation before use');
 assert.ok(radarHtml.includes("layerImageLoadState!=='ready'"), 'floor calibration status must remain unavailable until the image passes validation');
 assert.ok(radarHtml.includes('floorImageReady&&motionAccepted'), 'floor telemetry must be blocked until its image passes validation');
 assert.ok(radarHtml.includes('NovaCalibrationStore.getCalibrationSlot(m,m.layerId||\'\',signature)'), 'calibration should be scoped to current floor');
