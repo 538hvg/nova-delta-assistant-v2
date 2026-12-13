@@ -52,6 +52,8 @@ assert.ok(plasmaLeads.filter(lead => lead.map === 'AZ3核电站').every(lead =>
   'AZ3 plasma-cutter candidates must not be inherited into Supercritical');
 assert.equal(data.s12LootRules?.['plasma-cutter']?.candidateCount, 7,
   'plasma-cutter lead summary must match the candidate count');
+assert.ok(!data.s12LootRules?.['neutron-detector']?.lowPriorityContainerNotes?.includes('鸟窝'),
+  'excluded bird-nest collection mechanics must not re-enter the loot research list');
 assert.equal(data.lootEligibility?.excludedOrLowPriority?.find(x => x.item === '外接数据卡')?.reportedQuality, 'purple',
   'external data card early red leak must be corrected by the reported purple in-game quality');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
