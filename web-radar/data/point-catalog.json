@@ -580,7 +580,14 @@
         "acquiredLootCarryout": false,
         "specialCollectibles": "mode-exclusive; do not add to ordinary permanent loot POIs",
         "selectedRewards": "preselect via seasonal mode currency and receive by mail at season end",
-        "routePlanning": "Do not use ordinary Operations profit/value optimisation for this mode; only build mode-specific tactical routes after in-client map-pool verification."
+        "routePlanning": "Do not use ordinary Operations profit/value optimisation for this mode; only build mode-specific tactical routes after in-client map-pool verification.",
+        "exclusiveCollectibles": "Only collectibles explicitly confirmed as Peak Match-exclusive are mode-only. CN S12 Queen Chess Piece is officially red and community-reported to also appear in ordinary Operations safes/clothing; do not mark Queen as Peak Match-exclusive. Outdoor locations remain unverified.",
+        "queenChessPiece": {
+          "officialRarity": "red",
+          "ordinaryOperations": "community-reported",
+          "peakMatch": "community-reported as a reward selection via mode progression",
+          "rule": "Keep the ordinary-mode and Peak Match reward channels separate. Do not infer that Queen Chess Piece is exclusive to Peak Match."
+        }
       },
       "sourceIds": [
         "cn-official-steam-peak-match-2026-12-10"
@@ -610,5 +617,33 @@
       "currentStatus": "UNRESOLVED_FOR_FORMAL_ROUTE_PLANNING",
       "rule": "Do not create fixed AZ3-Supercritical switch or extraction coordinates/timing from conflicting community reports. Verify each condition in the live CN client first."
     }
+  },
+  "collectibleRarity": {
+    "sourceId": "cn-official-s12-collectible-rarity-2026-11-05",
+    "sourceUrl": "https://store.steampowered.com/news/app/2507950/view/676261964507253470?l=schinese",
+    "items": [
+      {
+        "name": "王后棋子",
+        "rarity": "red"
+      },
+      {
+        "name": "核电池",
+        "rarity": "gold"
+      },
+      {
+        "name": "等离子切割机",
+        "rarity": "red"
+      },
+      {
+        "name": "中子探测器",
+        "rarity": "red"
+      },
+      {
+        "name": "外接数据卡",
+        "rarity": "purple",
+        "includeInGoldRedFilter": false
+      }
+    ],
+    "rule": "Official CN S12 rarity overrides pre-season leaks. Rarity is confirmed independently from spawn location, container probabilities, and mode applicability."
   }
 }
