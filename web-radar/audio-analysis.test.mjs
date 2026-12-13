@@ -49,6 +49,15 @@ assert.ok(validateDataset(missingSource).errors.some(x=>x.includes('来源标记
 const badOrder=structuredClone(validDataset);badOrder.events.push({...badOrder.events[0],event_index:2,elapsed_ms:50});
 assert.ok(validateDataset(badOrder).errors.some(x=>x.includes('排序')),'out-of-order samples are rejected');
 
+const validateCollection=sandbox.window.NovaAudioAnalysis.validateCollection;
+const sessionA=structuredClone(validDataset);sessionA.dataset_id='session-a';sessionA.events[0].session_id='session-a';
+const sessionB=structuredClone(validDataset);sessionB.dataset_id='session-b';sessionB.events[0].session_id='session-b';
+assert.equal(validateDataset(sessionA).valid,true,'session-scoped event IDs are accepted');
+assert.equal(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[sessionA,sessionB]}).valid,true,'separate sessions may reuse event_index values');
+assert.ok(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[sessionA,sessionA]}).errors.some(x=>x.includes('重复')),'duplicate session IDs are rejected');
+const mismatchedSession=structuredClone(sessionA);mismatchedSession.events[0].session_id='session-other';
+assert.ok(validateDataset(mismatchedSession).errors.some(x=>x.includes('场次 ID')),'events cannot be assigned to another session');
+
 const isTransient=sandbox.window.NovaAudioAnalysis.isTransient;
 const rhythm=sandbox.window.NovaAudioAnalysis.rhythmHint;
 assert.equal(isTransient({rms:.03,peak:.08,flux:.003},.008,100,200),false,'cooldown blocks near-duplicate peaks');
