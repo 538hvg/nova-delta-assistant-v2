@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+class FakeElement {
+  constructor(tag='div') { this.tag=tag; this.id=''; this.style={}; this.children=[]; this.handlers={}; this.textContent=''; this.className=''; this.value=''; this.disabled=false; this.clicked=0; this.dispatched=[]; }
+  append(...items) { this.children.push(...items); }
+  addEventListener(name, fn) { this.handlers[name]=fn; }
+  click() { this.clicked++; this.handlers.click?.(); }
+  dispatchEvent(event) { this.dispatched.push(event.type); return true; }
+  scrollIntoView() { this.scrolled=true; }
+  insertBefore(item, before) { const index=this.children.indexOf(before); if(index<0)this.children.push(item); else this.children.splice(index,0,item); }
+  get lastElementChild() { return this.children.at(-1); }
+}
+
+test('browser voice UI executes map switch and marker commands', () => {
+  const elements = new Map();
+  const get = id => { if(!elements.has(id))elements.set(id,new FakeElement()); return elements.get(id); };
+  const header = new FakeElement('header');
+  header.append(new FakeElement('status'));
+  const document = {
+    querySelector: selector => selector==='header'?header:null,
+    createElement: tag => new FakeElement(tag),
+    getElementById: get
+  };
+  let recognition;
+  class FakeRecognition {
+    constructor(){ recognition=this; }
+    start(){ this.onstart?.(); }
+    stop(){ this.onend?.(); }
+  }
+  class FakeUtterance { constructor(text){this.text=text;} }
+  const window = {
+    NovaVoice: undefined,
+    SpeechRecognition: FakeRecognition,
+    speechSynthesis: { speak: utterance => utterance.onend?.() },
+    isSecureContext: true,
+    addEventListener(){},
+  };
+  const context = {window,document,SpeechSynthesisUtterance:FakeUtterance,Event:class Event{constructor(type){this.type=type;}},setTimeout,clearTimeout};
+  context.globalThis=context;
+  vm.runInNewContext(fs.readFileSync(new URL('./voice-command.js',import.meta.url),'utf8'),context);
+  vm.runInNewContext(fs.readFileSync(new URL('./voice-ui.js',import.meta.url),'utf8'),context);
+
+  const mic=get('novaVoiceMic');
+  assert.equal(mic.textContent,'🎙 开始语音');
+  mic.click();
+  assert.equal(mic.textContent,'⏹ 停止语音');
+
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'打开航天基地'}],{isFinal:true})]});
+  assert.equal(get('mapSelect').value,'航天基地');
+  assert.deepEqual(get('mapSelect').dispatched,['change']);
+
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'这里有大红'}],{isFinal:true})]});
+  assert.equal(get('pointType').value,'loot');
+  assert.equal(get('pointName').value,'待核验大红候选点');
+  assert.equal(get('placeMode').clicked,1);
+
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'标记当前位置'}],{isFinal:true})]});
+  assert.equal(get('setPlayer').clicked,1);
+});
