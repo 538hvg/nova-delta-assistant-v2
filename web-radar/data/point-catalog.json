@@ -496,5 +496,62 @@
       "verification": "community"
     }
   ],
-  "referenceStatsSource": "https://github.com/MapleEve/DF3dMapTool/blob/main/docs/data-packages.md"
+  "referenceStatsSource": "https://github.com/MapleEve/DF3dMapTool/blob/main/docs/data-packages.md",
+  "currentSeason": {
+    "region": "CN",
+    "season": "S12 微光",
+    "effectiveDate": "2026-11-05",
+    "auditedAt": "2026-12-14",
+    "policy": "Keep ordinary difficulty records separate from limited-time or season-specific operation variants. No special-mode coordinate inheritance without independent in-client verification."
+  },
+  "modeVariants": [
+    {
+      "id": "brakkesh-s12-faction",
+      "map": "巴克什",
+      "name": "S12巴克什阵营对抗玩法",
+      "kind": "season-specific-gameplay-variant",
+      "status": "LIVE_REVALIDATION_REQUIRED",
+      "effectiveDate": "2026-11-05",
+      "geometryReview": "Brakkesh 2.0 changes include Babel Tower control level, upper-tower unlock timing, Ocean/Medical area connections and rooftop platform.",
+      "coordinateInheritance": "BLOCKED",
+      "formalPoints": 0,
+      "rule": "Do not reuse pre-S12 Brakkesh overview/floor coordinates, loot markers or route assumptions until matched against the current CN client. The three old floor layers and one old overview remain quarantined."
+    },
+    {
+      "id": "az3-supercritical-cn-s12",
+      "map": "AZ3核电站",
+      "name": "AZ3-超临界（绝密行动）",
+      "kind": "limited-time-independent-mode",
+      "status": "LIVE",
+      "effectiveWindowStart": "2026-11-05",
+      "effectiveWindowEnd": "2027-01-21T02:00:00+08:00",
+      "requirements": {
+        "operationsLevel": 30,
+        "entryValueHafubis": 600000,
+        "supports": "极星守望"
+      },
+      "coordinateInheritance": "BLOCKED",
+      "formalPoints": 0,
+      "rule": "Do not inherit Normal AZ3 loot, password-room position, spawns, extractions, access conditions, or floor transitions. This mode needs an independently mapped and calibrated dataset."
+    },
+    {
+      "id": "operations-peak-match-cn-s12",
+      "map": "全地图（依游戏内开放地图池）",
+      "name": "纵横巅峰赛",
+      "kind": "limited-time-independent-mode",
+      "status": "LIVE",
+      "effectiveWindowStart": "2026-12-11",
+      "effectiveWindowEnd": "2027-01-11",
+      "dailyWindow": "12:00-02:00 next day (China Standard Time)",
+      "coordinateInheritance": "MODE_RULES_SEPARATE",
+      "formalPoints": 0,
+      "rule": "Special entry restrictions and mode-exclusive collectibles are not part of ordinary Operations permanent loot or route records. Add only map geometry/POIs verified in this exact mode."
+    }
+  ],
+  "policyNotes": [
+    "Current-season map baselines are CN S12 Microglimmer, not overseas Aurora.",
+    "Ordinary mode difficulty labels (normal/confidential/classified) do not imply compatibility with special modes.",
+    "Special mode variants must remain separately identified until current-client evidence confirms geometry, loot rules, spawns and extractions.",
+    "Daily password codes are volatile and must not be stored as permanent POI records; store only location leads after separate verification."
+  ]
 }
