@@ -23,13 +23,13 @@ The branch's current `layers.manifest.json` contains 27 registered layer definit
 
 - AZ3 Nuclear Plant: 7
 - Longbow Valley: 7
-- Zero Dam: 3
+- Zero Dam: 4 (three floor/building layers plus overview)
 - Tide Prison: 5 (four floor/building layers plus overview)
-- Space City: 1 overview
+- Space City: 0 confirmed assets
 
 Four Baksh assets are quarantined from that active kit because their current S12 / Baksh 2.0 geometry has not been confirmed. The kit's 23-entry manifest is intended to replace the older 27-entry intake manifest when deployed; do not mix the two manifests with different image inventories.
 
-The 23 image files and manifest are packaged in `NOVA-Web-Radar-23-Layer-S12-Deployment-Kit-v2.zip`. They are not yet committed to this branch. After deployment, run:
+The 23 image files and manifest are packaged in `NOVA-Web-Radar-23-Layer-S12-Deployment-Kit-v3-CORRECTED.zip`. They are not yet committed to this branch. After deployment, run:
 
 ```powershell
 node web-radar/layer-asset-audit.mjs --strict
@@ -39,7 +39,7 @@ All active layer calibration statuses remain `PENDING`. Image availability does 
 
 ## Recovered overview images
 
-The Library recovery review identified three overview images: Space City (`1000013097.webp`), Tide Prison (`1000013101.webp`), and Baksh (`1000013102.webp`). The Space City and Tide Prison overviews are represented in the 23-layer deployment kit. The Baksh overview matches the pre-S12 layout and is historical-only. None of these overview images substitutes for the six full-map JPEGs above.
+The Library recovery review identified and visually rechecked the supplied overview images. `1000013097.webp` and `1000013100.webp` are byte-identical (SHA-256 `26fdd12ab3c8a4b665049e6fb19c580af95921822a3c62be4d4fc5b3617ded9b`) and depict **Zero Dam**, not Space City. The previous deployment kit incorrectly named this image `space-city-overview.webp`; corrected package v3 renames it to `zero-dam-overview.webp` and updates both manifests. `1000013101.webp` is the Tide Prison overview. `1000013102.webp` is the pre-S12 Baksh overview and remains historical-only. No confirmed Space City overview has been recovered yet. These overview images do not substitute for the six full-map JPEGs above.
 
 ## Coordinate and version policy
 
@@ -48,3 +48,8 @@ The Library recovery review identified three overview images: Space City (`10000
 - Keep all proposed layers `PENDING` until the image and coordinate transform are checked.
 - Verify current-season map geometry before promoting points or routes. Baksh 2.0 requires current-layout verification; December 3, 2026 patch changes require rechecking affected AZ3 landmarks and the Zero Dam Dam Crest rope route.
 - A route edge may be enabled only after its traversal and any vertical transition have been verified in the current game client.
+
+
+## Recovered asset identity correction (2026-12-14)
+
+The prior v2 kit incorrectly labeled a Zero Dam overview image as Space City. This was caught by direct visual inspection and SHA-256 comparison against the user's original uploads. Use v3 corrected package; do not deploy v2. The corrected package preserves 23 records but changes the map classification: AZ3 7, Longbow 7, Zero Dam 4 (including its overview), Tide Prison 5 (including overview), Space City 0. Baksh remains quarantined/historical. All calibration states remain PENDING.
