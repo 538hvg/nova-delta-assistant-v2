@@ -16,7 +16,7 @@ assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadStat
 assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'mismatch' }), false);
 assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'ready' }), true);
 const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-assert.match(app, /function mapPoint\\(ev\\)\\{if\\(!mapCoordinatesReady\\(\\)\\)return null;/, 'map clicks must not invent coordinates when no valid image is loaded');
-assert.match(app, /function addPoint\\(p\\)\\{if\\(!p\\|\\|!mapCoordinatesReady\\(\\)\\)/, 'point creation must re-check map readiness');
-assert.match(app, /const target=mapPoint\\(e\\);if\\(!target\\)/, 'world calibration anchors must reject missing map coordinates');
+assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
+assert.ok(app.includes('function addPoint(p){if(!p||!mapCoordinatesReady())'), 'point creation must re-check map readiness');
+assert.ok(app.includes('const target=mapPoint(e);if(!target)'), 'world calibration anchors must reject missing map coordinates');
 console.log('Map coordinate guard tests passed.');
