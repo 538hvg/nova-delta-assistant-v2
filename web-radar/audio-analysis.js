@@ -32,7 +32,40 @@ function rhythmHint(times){
  const cv=Math.sqrt(variance)/mean;
  return {interval_ms:Math.round(mean),regularity:Number(Math.max(0,1-cv).toFixed(3)),note:cv<.22?'节奏较规律（仅提示，不代表脚步确认）':cv<.5?'节奏有一定规律（仅提示）':'节奏变化较大（仅提示）'};
 }
-api.features=features;api.isTransient=isTransient;api.rhythmHint=rhythmHint;
+function validateDataset(data){
+ const errors=[];
+ if(!data||typeof data!=='object')return {valid:false,errors:['数据必须是对象']};
+ if(data.schema!=='nova-audio-events-v3')errors.push('不支持的特征 schema');
+ if(data.dataset_schema!=='nova-audio-dataset-v1')errors.push('不支持的数据集 schema');
+ const capture=data.capture||{};
+ if(!Number.isFinite(capture.sample_rate_hz)||capture.sample_rate_hz<8000)errors.push('采样率缺失或无效');
+ if(!Number.isInteger(capture.fft_size)||capture.fft_size<256)errors.push('FFT 窗口长度无效');
+ if(!Number.isFinite(capture.window_duration_ms)||capture.window_duration_ms<=0)errors.push('窗口时长无效');
+ if(!Array.isArray(data.events))errors.push('events 必须是数组');
+ else{
+  const ids=new Set();let lastTime=-1;
+  data.events.forEach((event,index)=>{
+   const prefix='事件 '+(index+1)+'：';
+   if(!event||typeof event!=='object'){errors.push(prefix+'记录无效');return}
+   if(!Number.isInteger(event.event_index)||event.event_index<1||ids.has(event.event_index))errors.push(prefix+'编号缺失或重复');
+   ids.add(event.event_index);
+   if(!Number.isFinite(event.elapsed_ms)||event.elapsed_ms<lastTime)errors.push(prefix+'时间戳无效或未按时间排序');
+   else lastTime=event.elapsed_ms;
+   if(event.label!==null&&!['human_player_footstep','ai_soldier_footstep','not_footstep','uncertain'].includes(event.label))errors.push(prefix+'标签不在允许列表');
+   if(event.label!==null&&event.label_source!=='human')errors.push(prefix+'人工标签来源标记缺失');
+   const f=event.features||{};
+   ['rms','peak','spectral_centroid','spectral_flux','low_band_ratio','mid_band_ratio','high_band_ratio','zero_crossing_rate'].forEach(key=>{
+    if(!Number.isFinite(f[key]))errors.push(prefix+'特征 '+key+' 缺失或非有限数值');
+   });
+   ['rms','peak','spectral_centroid','spectral_flux'].forEach(key=>{if(Number.isFinite(f[key])&&f[key]<0)errors.push(prefix+'特征 '+key+' 不能为负数')});
+   ['low_band_ratio','mid_band_ratio','high_band_ratio','zero_crossing_rate'].forEach(key=>{if(Number.isFinite(f[key])&&(f[key]<0||f[key]>1))errors.push(prefix+'特征 '+key+' 超出 0–1 范围')});
+   const ratios=['low_band_ratio','mid_band_ratio','high_band_ratio'].map(k=>f[k]);
+   if(ratios.every(Number.isFinite)&&Math.abs(ratios.reduce((x,y)=>x+y,0)-1)>.03)errors.push(prefix+'频段比例之和偏离 1');
+  });
+ }
+ return {valid:errors.length===0,errors};
+}
+api.features=features;api.isTransient=isTransient;api.rhythmHint=rhythmHint;api.validateDataset=validateDataset;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
@@ -42,7 +75,7 @@ function init(){
  const anchor=$('captureStatus');if(anchor)anchor.insertAdjacentElement('afterend',box);else panel.appendChild(box);
  const status=$('audioObserveStatus'),list=$('audioObserveEvents'),start=$('audioObserveStart'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),count=$('audioObserveCount');
  let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
- let samples=[],eventTimes=[];
+ let samples=[],eventTimes=[],sessionSampleRate=0;
  function updateCount(){
   const labeled=samples.filter(x=>x.label!==null).length;
   count.textContent='候选 '+samples.length+' 条 · 已标注 '+labeled+' 条 · '+rhythmHint(eventTimes).note;
@@ -67,7 +100,7 @@ function init(){
   const group=document.createElement('div');group.className='row';group.style.marginTop='5px';
   [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['非脚步','not_footstep'],['不确定','uncertain']].forEach(([label,value])=>{
    const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='width:auto;min-height:30px;padding:4px 7px;font-size:12px';
-   button.addEventListener('click',()=>{record.label=value;for(const b of group.children)b.disabled=true;group.textContent='人工标注：'+label;updateCount()});group.appendChild(button);
+   button.addEventListener('click',()=>{if(record.label!==null)return;record.label=value;record.label_source='human';record.labelled_elapsed_ms=Math.round(performance.now()-sessionStartedAt);for(const b of group.children)b.disabled=true;group.textContent='人工标注：'+label;updateCount()});group.appendChild(button);
   });
   row.append(summary,rhythm,group);list.prepend(row);while(list.children.length>8)list.lastElementChild.remove();updateCount();
  }
@@ -94,7 +127,7 @@ function init(){
    tracks.forEach(track=>track.addEventListener('ended',()=>{cleanup();status.textContent='系统音频共享已结束。'},{once:true}));
    stream.getVideoTracks().forEach(track=>track.stop());
    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('浏览器不支持 Web Audio API');
-   context=new Ctx();await context.resume();
+   context=new Ctx();sessionSampleRate=context.sampleRate;await context.resume();
    source=context.createMediaStreamSource(new MediaStream(tracks));analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0;source.connect(analyser);
    samples=[];eventTimes=[];eventIndex=0;lastSpectrum=null;lastEventAt=-Infinity;noiseFloor=.008;sessionStartedAt=performance.now();list.textContent='等待声音事件。';updateCount();
    start.disabled=true;stop.disabled=false;status.textContent='已取得音频轨道；只分析短时特征，不保存录音。';raf=requestAnimationFrame(frame);
@@ -103,8 +136,8 @@ function init(){
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v3',feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  const payload={schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
+  const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&context?.state==='running')context.suspend().catch(()=>{});else if(!document.hidden&&context?.state==='suspended')context.resume().catch(()=>{})});
