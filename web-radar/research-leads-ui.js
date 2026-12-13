@@ -35,6 +35,8 @@
     }).join('；');
     const details = [
       lead.positionDescription,
+      lead.suggestedLayerId ? '建议查看图层：' + lead.suggestedLayerId : '',
+      lead.category === 'container' ? '点位分类提示：电子容器候选（带入表单时使用“其他/辅助”分类，不标作大红或房卡）。' : '',
       lead.notes ? '攻略备注：' + lead.notes : '',
       lead.seasonReview?.note ? '国服当前赛季复核：' + lead.seasonReview.note : '',
       lead.conflicts?.length ? '来源冲突/待核对：' + lead.conflicts.join('；') : '',
@@ -42,7 +44,7 @@
     ].filter(Boolean).join(' ');
     $('pointName').value = lead.name;
     $('pointType').value = lead.type;
-    $('pointCategory').value = lead.category;
+    $('pointCategory').value = lead.category === 'container' ? 'other' : lead.category;
     $('spawnBehavior').value = ['fixed','random','chance','unknown'].includes(lead.spawnBehavior) ? lead.spawnBehavior : 'unknown';
     $('pointFloor').value = lead.floor || '';
     $('pointSubtype').value = lead.area || '';
@@ -70,7 +72,8 @@
       const card = make('div',null,'research-lead-card');
       const top = make('div',null,'research-lead-top');
       top.append(make('strong',lead.name));
-      top.append(make('span',lead.category === 'valuable' ? '大红候选' : '房卡候选','research-lead-tag'));
+      const categoryLabel = lead.category === 'valuable' ? '大红候选' : lead.category === 'container' ? '电子容器候选' : '房卡候选';
+      top.append(make('span',categoryLabel,'research-lead-tag'));
       card.append(top);
       card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
       card.append(make('p',lead.positionDescription,'research-lead-description'));
@@ -99,7 +102,7 @@
     panel.append(search);
     const filter = make('select');
     filter.id = 'researchLeadCategory';
-    for (const [value,label] of [['all','全部候选'],['valuable','大红候选'],['card','房卡候选']]) {
+    for (const [value,label] of [['all','全部候选'],['valuable','大红候选'],['card','房卡候选'],['container','电子容器候选']]) {
       const option = make('option',label); option.value=value; filter.append(option);
     }
     filter.addEventListener('change',() => {category=filter.value;render()});
