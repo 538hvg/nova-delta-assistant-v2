@@ -240,6 +240,17 @@
       ],
       "referenceOnly": true,
       "notes": "页面于2026-11-13标示六图地点数：零号大坝457、长弓溪谷96、航天基地409、巴克什71、潮汐监狱93、AZ3 70；页面总数标题为1,326，但六图分项相加为1,196，存在未解释差额，故不把总数当作可靠覆盖量。该统计仅用于确认六图均有外部社区索引，不是NOVA已导入或核验的点位数。已查看其公开法律声明，但未确认地图数据的复制/再分发许可；因此不抓取点位数组、图片或图标，不将其坐标写入NOVA。用于后续逐图逐层交叉核对。"
+    },
+    {
+      "id": "cn-official-steam-peak-match-2026-12-10",
+      "name": "国服官方公告：12月10日更新公告丨纵横巅峰赛本周开启＆季中平衡性调整",
+      "url": "https://steamcommunity.com/app/2507950/allnews/?l=schinese",
+      "publishedAt": "2026-12-10",
+      "maps": [
+        "依游戏内开放地图池"
+      ],
+      "referenceOnly": true,
+      "notes": "官方国服公告确认纵横巅峰赛开放期、等级门槛、战备限制、50万/人门票、专属两次使用万能钥匙卡与不带出物资结算规则。地图POI和特殊收藏品只能在该模式单独核验；不作为普通烽火地带常驻数据。"
     }
   ],
   "records": [
@@ -545,7 +556,35 @@
       "dailyWindow": "12:00-02:00 next day (China Standard Time)",
       "coordinateInheritance": "MODE_RULES_SEPARATE",
       "formalPoints": 0,
-      "rule": "Special entry restrictions and mode-exclusive collectibles are not part of ordinary Operations permanent loot or route records. Add only map geometry/POIs verified in this exact mode."
+      "rule": "Temporary ranked mode (CN S12). Official rules: Operations level 60+, per-player 500,000-Hafubis entry fee, helmet/armor/ammo tier capped at 5, loadout total capped at 2.5 million, selected restricted equipment/consumables blocked, and each player receives a two-use universal keycard. Acquired loot is not carried out; mode-exclusive collectibles and reward selection are separate from ordinary Operations. Do not use normal profit-oriented loot routes or add mode-exclusive items to the permanent loot catalog.",
+      "requirements": {
+        "operationsLevel": 60,
+        "entryFeePerPlayer": 500000,
+        "maxEquipmentValue": 2500000,
+        "maxHelmetArmorAmmoTier": 5,
+        "noSpecialArmorAndDrinks": true,
+        "noPreviousSeasonLimitedAmmo": true,
+        "builtInUniversalKeycard": {
+          "uses": 2,
+          "providedByMode": true
+        }
+      },
+      "scoring": {
+        "carryoutValueCounts": true,
+        "operatorKillsCount": true,
+        "teamScoreCapForCarryout": 15000000,
+        "noLootCarryout": true,
+        "redCollectibleRecord": "Record ordinary red-quality collectibles as seasonal statistics; mode-exclusive collectibles are excluded from selection and handled by season-end rewards."
+      },
+      "specialModeEconomy": {
+        "acquiredLootCarryout": false,
+        "specialCollectibles": "mode-exclusive; do not add to ordinary permanent loot POIs",
+        "selectedRewards": "preselect via seasonal mode currency and receive by mail at season end",
+        "routePlanning": "Do not use ordinary Operations profit/value optimisation for this mode; only build mode-specific tactical routes after in-client map-pool verification."
+      },
+      "sourceIds": [
+        "cn-official-steam-peak-match-2026-12-10"
+      ]
     }
   ],
   "policyNotes": [
@@ -553,5 +592,23 @@
     "Ordinary mode difficulty labels (normal/confidential/classified) do not imply compatibility with special modes.",
     "Special mode variants must remain separately identified until current-client evidence confirms geometry, loot rules, spawns and extractions.",
     "Daily password codes are volatile and must not be stored as permanent POI records; store only location leads after separate verification."
-  ]
+  ],
+  "specialModePolicy": {
+    "ordinaryOperationsNotInherited": true,
+    "temporaryCollectiblesExcludedFromPermanentPoi": true,
+    "noCarryOutModesMustNotUseProfitRouteScoring": true,
+    "az3SupercriticalMechanicsStatus": "COMMUNITY_REPORTS_CONFLICT; verify live client before encoding gate count/timing",
+    "az3SupercriticalConflict": {
+      "olderPrelaunchReport": {
+        "publishedAt": "2026-10-20",
+        "claim": "Two gate switches required; extraction locations randomly appear on one of two core-area sides."
+      },
+      "laterS12Reports": {
+        "publishedAt": "2026-11-17/2026-11-29",
+        "claim": "Only one gate becomes active per match; either of two alternative switch locations can activate it; extraction window/individual drop-off conditions reported."
+      },
+      "currentStatus": "UNRESOLVED_FOR_FORMAL_ROUTE_PLANNING",
+      "rule": "Do not create fixed AZ3-Supercritical switch or extraction coordinates/timing from conflicting community reports. Verify each condition in the live CN client first."
+    }
+  }
 }
