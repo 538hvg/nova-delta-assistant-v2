@@ -26,6 +26,8 @@ for(const [input,intent,map] of cases){
  assert.equal(result.intent,intent,input);
  if(map)assert.equal(result.map,map,input);
 }
+assert.equal(voice.parseVoiceCommand('我   现在    在哪里').intent,'where_am_i','repeated whitespace should normalize before matching');
+assert.equal(voice.parseVoiceCommand('打开，   航天基地').intent,'switch_map','Chinese punctuation and whitespace should normalize');
 assert.equal(voice.parseVoiceCommand('随便说点别的').intent,'unknown');
 assert.equal(voice.parseVoiceCommand('   ').intent,'unknown');
 const spoken=[];
