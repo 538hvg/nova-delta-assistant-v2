@@ -17,4 +17,18 @@ assert.equal(empty.rms,0);assert.equal(empty.peak,0);assert.equal(empty.centroid
 const silentBins=f(new Float32Array([0,0]),new Float32Array([-Infinity,NaN]),new Float32Array([0,0]));
 assert.equal(silentBins.centroid,0);assert.equal(silentBins.flux,0);
 assert.deepEqual(Object.keys(loud).sort(),['centroid','flux','peak','rms']);
+
+const isTransient=sandbox.window.NovaAudioAnalysis.isTransient;
+const rhythm=sandbox.window.NovaAudioAnalysis.rhythmHint;
+assert.equal(isTransient({rms:.03,peak:.08,flux:.003},.008,100,200),false,'cooldown blocks near-duplicate peaks');
+assert.equal(isTransient({rms:.03,peak:.08,flux:.003},.008,100,500),true,'strong transient outside cooldown is retained');
+assert.equal(isTransient({rms:.005,peak:.01,flux:.0001},.008,0,500),false,'quiet frames are ignored');
+assert.equal(rhythm([100,400]).interval_ms,null,'two events are insufficient');
+const regular=rhythm([0,400,800,1200]);
+assert.equal(regular.interval_ms,400);
+assert.equal(regular.regularity,1);
+assert.match(regular.note,/规律/);
+const irregular=rhythm([0,250,900,1300]);
+assert.ok(irregular.regularity<1);
+
 console.log('audio-analysis feature tests passed');
