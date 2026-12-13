@@ -229,6 +229,13 @@
       "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/administrative-area/",
       "publishedAt": "2026-10-10",
       "notes": "Community reconstruction attributed to publisher map tool; page says last checked 2026-10-10, before CN S12. Reports regional container aggregate, not exact room IDs; older baseline requiring current-client recheck."
+    },
+    {
+      "id": "dailiantong-s12-neutron-open-spawns-2026-11-18",
+      "title": "三角洲行动 S12 微光赛季｜中子探测器露天刷新点位攻略",
+      "url": "https://www.dailiantong.com/news/content_442334.html",
+      "publishedAt": "2026-11-18",
+      "notes": "S12上线后攻略，描述零号大坝4处、AZ3核电站3处中子探测器露天概率刷新候选位置，并指出航空箱、高级储物箱、放射性储物箱也有概率出现。仅一个实际来源；11/20同站转载/改写不计为独立佐证。点位没有地图坐标，需当前国服客户端逐项核验。AZ3适用模式未写明，严禁自动继承到AZ3-超临界。"
     }
   ],
   "leads": [
@@ -2906,6 +2913,184 @@
         "status": "AMBIGUOUS_ROOM_AND_COUNT_S12_RECHECK",
         "note": "来自房间攻略和社区地图汇总的文字候选，尚无NOVA坐标或当前对局实测。相关参考资料部分早于国服S12；2026-12-03官方修复涉及坝顶绳索通行，不代表行政楼电子容器刷新已获验证。只作候选，需在当前国服客户端检查房间、容器类型和刷新情况。"
       }
+    },
+    {
+      "id": "zero-neutron-barracks-hacker-room",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：军营骇客电脑房",
+      "area": "军营 · 骇客电脑房",
+      "floor": "2F",
+      "positionDescription": "军营骇客电脑房二楼最里面桌面；攻略称此处可能露天刷新中子探测器，属概率点。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，不属于零号大坝地图专属藏品；文章称航空箱、高级储物箱、放射性储物箱也可能出货，优先级/概率未由独立来源量化。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; IN_GAME_RECHECK",
+        "note": "来源为2026-11-18 S12攻略，时间范围符合国服微光赛季；仍需当前客户端确认精确房间、露天刷新与概率。"
+      }
+    },
+    {
+      "id": "zero-neutron-cement-task-room",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：水泥厂保险柜任务房",
+      "area": "水泥厂 · 保险柜任务房",
+      "floor": "室内桌面",
+      "positionDescription": "水泥厂保险柜任务房内桌台；攻略称此处可能露天刷新中子探测器，属概率点。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，不属于零号大坝地图专属藏品；文章称航空箱、高级储物箱、放射性储物箱也可能出货，优先级/概率未由独立来源量化。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; IN_GAME_RECHECK",
+        "note": "来源为2026-11-18 S12攻略，时间范围符合国服微光赛季；仍需当前客户端确认精确房间、露天刷新与概率。"
+      }
+    },
+    {
+      "id": "zero-neutron-main-substation-switch-room",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：大变电站拉闸房右侧内屋",
+      "area": "大变电站 · 拉闸房右侧内屋",
+      "floor": "室内桌面",
+      "positionDescription": "大变电站拉闸房右侧房间最里面桌台；不要与拉闸交互点混为一处。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，不属于零号大坝地图专属藏品；文章称航空箱、高级储物箱、放射性储物箱也可能出货，优先级/概率未由独立来源量化。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; IN_GAME_RECHECK",
+        "note": "来源为2026-11-18 S12攻略，时间范围符合国服微光赛季；仍需当前客户端确认精确房间、露天刷新与概率。"
+      }
+    },
+    {
+      "id": "zero-neutron-small-substation-building",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：小变电站一楼小房间",
+      "area": "小变电站 · 刷小保险楼",
+      "floor": "1F",
+      "positionDescription": "小变电站刷小保险的楼内一楼小房间桌台；攻略称此处可能露天刷新中子探测器，属概率点。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，不属于零号大坝地图专属藏品；文章称航空箱、高级储物箱、放射性储物箱也可能出货，优先级/概率未由独立来源量化。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; IN_GAME_RECHECK",
+        "note": "来源为2026-11-18 S12攻略，时间范围符合国服微光赛季；仍需当前客户端确认精确房间、露天刷新与概率。"
+      }
+    },
+    {
+      "id": "az3-neutron-west-spawn-one",
+      "map": "AZ3核电站",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：西侧一号复活点对面楼",
+      "area": "西侧一号复活点对面楼房",
+      "floor": "2F右侧地面",
+      "positionDescription": "一号复活点对面楼房二楼右侧地面；该位置的模式适用性未写明，不能默认套用超临界。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "文章未明确普通AZ3/超临界适用模式；禁止模式间继承。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，模式适用性没有写明；不自动归入普通AZ3或AZ3-超临界的正式点位。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
+        "note": "来源为2026-11-18 S12攻略，但文章未写明AZ3难度/模式；必须分别在普通AZ3与超临界中验证，未经验证不得用于超临界路线。"
+      }
+    },
+    {
+      "id": "az3-neutron-transport-warehouse",
+      "map": "AZ3核电站",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：运输仓库最里面小房间",
+      "area": "运输仓库",
+      "floor": "室内桌台",
+      "positionDescription": "运输仓库最里面的小房间桌台；该位置的模式适用性未写明，不能默认套用超临界。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "文章未明确普通AZ3/超临界适用模式；禁止模式间继承。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，模式适用性没有写明；不自动归入普通AZ3或AZ3-超临界的正式点位。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
+        "note": "来源为2026-11-18 S12攻略，但文章未写明AZ3难度/模式；必须分别在普通AZ3与超临界中验证，未经验证不得用于超临界路线。"
+      }
+    },
+    {
+      "id": "az3-neutron-stone-coffin-zipline-platform",
+      "map": "AZ3核电站",
+      "category": "valuable",
+      "type": "loot",
+      "name": "中子探测器候选：石棺右侧滑索平台",
+      "area": "石棺右侧入口",
+      "floor": "滑索上方平台",
+      "positionDescription": "石棺右侧入口滑索上方平台；该位置的模式适用性未写明，不能默认套用超临界。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "conflicts": [
+        "单一来源攻略；同站11月20日版本不视为独立来源。",
+        "文章未明确普通AZ3/超临界适用模式；禁止模式间继承。",
+        "露天概率刷新，不是每局必刷；没有地图坐标。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12中子探测器（大红）露天刷新候选，模式适用性没有写明；不自动归入普通AZ3或AZ3-超临界的正式点位。",
+      "seasonReview": {
+        "status": "CURRENT_S12_SINGLE_SOURCE; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
+        "note": "来源为2026-11-18 S12攻略，但文章未写明AZ3难度/模式；必须分别在普通AZ3与超临界中验证，未经验证不得用于超临界路线。"
+      }
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -2923,7 +3108,9 @@
       "keyGuideTextExplicitCount": 22,
       "keyGuideCountNote": "来源称23处，但正文编号/描述中第5号位置缺失；当前只录入可明确提取的22处，缺失点不猜测。",
       "cardCrossCheck": "新增2026-07-04攻略交叉核对六处露天刷卡点；仍需注意其‘露天’定义与建筑内桌面位置并不完全一致。",
-      "keyCountConflict": "AZ3露天密钥攻略存在23点与24点两种版本，暂不合并为同一套编号。"
+      "keyCountConflict": "AZ3露天密钥攻略存在23点与24点两种版本，暂不合并为同一套编号。",
+      "s12NeutronDetectorCandidates": 3,
+      "note": " 另有3条S12中子探测器露天概率刷新候选；原攻略未说明AZ3难度/模式，不能自动套用超临界。"
     },
     "otherMaps": {
       "零号大坝": {
@@ -2935,7 +3122,8 @@
           "guideAndAggregateSupported": 1,
           "ambiguousRoomOrContainerType": 3
         },
-        "note": "11条房卡/密码房文字候选（原10条房卡攻略线索 + 1条每日密码房位置线索）及7条行政楼电子容器房间候选。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。"
+        "note": "11条房卡/密码房文字候选（原10条房卡攻略线索 + 1条每日密码房位置线索）及7条行政楼电子容器房间候选。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。另有4条S12中子探测器露天概率刷新候选，单一来源、未坐标化，非零号大坝专属藏品。",
+        "valuableLeads": 4
       },
       "长弓溪谷": {
         "cardLeads": 9,
@@ -3011,5 +3199,34 @@
     "lastReviewed": "2026-12-14",
     "candidateCount": 7,
     "notes": "7 administrative-building room leads are now visible under the map's electronic-container research filter. Suggested layer IDs are convenience hints only; coordinates remain absent."
+  },
+  "s12LootRules": {
+    "neutron-detector": {
+      "item": "中子探测器",
+      "rarity": "red",
+      "candidateCount": 7,
+      "locationsByMap": {
+        "零号大坝": 4,
+        "AZ3核电站": 3
+      },
+      "spawnBehavior": "chance",
+      "containerCandidates": [
+        "航空箱",
+        "高级储物箱",
+        "放射性储物箱"
+      ],
+      "lowPriorityContainerNotes": [
+        "鸟窝",
+        "井盖",
+        "电脑机箱（单一来源称概率偏低，未量化）"
+      ],
+      "sourceIds": [
+        "dailiantong-s12-neutron-open-spawns-2026-11-18"
+      ],
+      "modeRule": "AZ3攻略未注明难度/模式；不可自动继承至AZ3-超临界。",
+      "coordinateStatus": "not-mapped",
+      "independentSourceCount": 1,
+      "notes": "7条是候选区域/桌面位置，不是当前NOVA已验证坐标，也不是每局必刷。"
+    }
   }
 }
