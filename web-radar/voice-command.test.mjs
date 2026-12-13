@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFile } from 'node:fs/promises';
+const sandbox={};
+vm.runInNewContext(await readFile(new URL('./voice-command.js',import.meta.url),'utf8'),sandbox);
+const voice=sandbox.NovaVoice;
+const cases=[
+ ['切换到零号大坝', 'switch_map','零号大坝'],
+ ['打开航天基地', 'switch_map','航天基地'],
+ ['切换到潮汐监狱','switch_map','潮汐监狱'],
+ ['暂停播报','pause_voice'],
+ ['恢复播报','resume_voice'],
+ ['重复上一条','repeat_last'],
+ ['放大地图','zoom_in'],
+ ['缩小地图','zoom_out'],
+ ['标记当前位置','mark_player'],
+ ['标记这里有大红','mark_valuable'],
+ ['帮我规划路线','plan_route'],
+ ['导航到撤离点','navigate_extract'],
+ ['我现在在哪里','where_am_i'],
+ ['附近有什么','nearby'],
+ ['打开雷达','open_radar']
+];
+for(const [input,intent,map] of cases){
+ const result=voice.parseVoiceCommand(input);
+ assert.equal(result.intent,intent,input);
+ if(map)assert.equal(result.map,map,input);
+}
+assert.equal(voice.parseVoiceCommand('随便说点别的').intent,'unknown');
+assert.equal(voice.parseVoiceCommand('   ').intent,'unknown');
+const spoken=[];
+const queue=voice.createSpeechQueue(async(message,meta)=>{spoken.push({message,level:meta.level})},{cooldowns:{danger:0,navigation:0,ordinary:0}});
+assert.equal(queue.enqueue('路线开始','navigation',1000),true);
+assert.equal(queue.enqueue('前方危险','danger',1001),true);
+await new Promise(resolve=>setImmediate(resolve));
+assert.deepEqual(spoken.map(x=>x.message),['路线开始','前方危险']);
+queue.pause();
+assert.equal(queue.enqueue('普通提示','ordinary',2000),false);
+assert.equal(queue.enqueue('危险提示','danger',2001),true);
+queue.resume();
+console.log('Voice command and speech queue tests passed.');
