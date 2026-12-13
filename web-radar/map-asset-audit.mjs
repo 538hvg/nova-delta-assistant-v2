@@ -53,4 +53,10 @@ for (const [name, entry] of entries) {
   console.log(`OK       ${name}: ${actual.width}x${actual.height}`);
 }
 console.log(`Map asset audit: ${present}/${entries.length} basemaps present; ${missing.length} missing.`);
-if (missing.length) console.warn('Add the original authorized basemap images before treating these maps as ready.');
+if (missing.length) {
+  console.warn('Add the original authorized basemap images before treating these maps as ready.');
+  if (process.argv.includes('--strict')) {
+    console.error('STRICT AUDIT FAILED: all six full-map JPEG basemaps must be present before release.');
+    process.exitCode = 1;
+  }
+}
