@@ -19,7 +19,7 @@ Run `node web-radar/map-asset-audit.mjs` from the repository root for a non-bloc
 
 ## Floor/building layers
 
-The branch's current `layers.manifest.json` contains 27 registered layer definitions. The separate S12 deployment kit v3.1 (corrected documentation) contains 23 active WebP assets for five map families:
+The branch's current `layers.manifest.json` contains 27 registered layer definitions. The separate S12 deployment kit v3.1 (corrected documentation) contains 23 active WebP assets: AZ3 7, Longbow Valley 7, Zero Dam 3, Tide Prison 5, Space City 1 overview
 
 - AZ3 Nuclear Plant: 7
 - Longbow Valley: 7
@@ -39,7 +39,7 @@ All active layer calibration statuses remain `PENDING`. Image availability does 
 
 ## Recovered overview images
 
-The Library recovery review identified and visually rechecked the supplied overview images. `1000013097.webp` and `1000013100.webp` are byte-identical (SHA-256 `26fdd12ab3c8a4b665049e6fb19c580af95921822a3c62be4d4fc5b3617ded9b`) and depict **Zero Dam**, not Space City. The previous deployment kit incorrectly named this image `space-city-overview.webp`; corrected package v3 renames it to `zero-dam-overview.webp` and updates both manifests. `1000013101.webp` is the Tide Prison overview. `1000013102.webp` is the pre-S12 Baksh overview and remains historical-only. No confirmed Space City overview has been recovered yet. These overview images do not substitute for the six full-map JPEGs above.
+The Library recovery review identified and visually rechecked the supplied overview images. `1000013097.webp` and `1000013100.webp` are byte-identical (SHA-256 `26fdd12ab3c8a4b665049e6fb19c580af95921822a3c62be4d4fc5b3617ded9b`) and depict **Zero Dam**, not Space City. The previous deployment kit incorrectly named this image `space-city-overview.webp`; corrected package v3 renames it to `space-city-overview.webp` and updates both manifests. `1000013101.webp` is the Tide Prison overview. `1000013102.webp` is the pre-S12 Baksh overview and remains historical-only. No confirmed Space City overview has been recovered yet. These overview images do not substitute for the six full-map JPEGs above.
 
 ## Coordinate and version policy
 
@@ -53,3 +53,7 @@ The Library recovery review identified and visually rechecked the supplied overv
 ## Recovered asset identity correction (2026-12-14)
 
 The prior v2 kit incorrectly labeled a Zero Dam overview image as Space City. This was caught by direct visual inspection and SHA-256 comparison against the user's original uploads. Use v3.1 corrected package; do not deploy v2 or the earlier v3 package with stale README counts. The corrected package preserves 23 records but changes the map classification: AZ3 7, Longbow 7, Zero Dam 4 (including its overview), Tide Prison 5 (including overview), Space City 0. Baksh remains quarantined/historical. All calibration states remain PENDING.
+
+
+## v3.2 map identity correction
+The image pair 1000013097.webp / 1000013100.webp is byte-identical and visually matches the Space City overview, not Zero Dam. It is registered as `space-city-overview.webp`. Zero Dam has three floor layers and no overview in this package. All layers remain PENDING calibration.
