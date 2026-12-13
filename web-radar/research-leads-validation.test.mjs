@@ -9,6 +9,11 @@ assert.ok(summary.sources >= 15, 'lead sources should remain explicitly register
 assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped'),
   'research leads must not be presented as verified coordinates');
 assert.ok(data.leads.some(lead => lead.conflicts.length > 0), 'known source conflicts must remain visible');
+assert.equal(data.currentSeason?.season, 'S12 微光', 'research leads must declare the CN S12 season basis');
+assert.ok(data.leads.every(lead => lead.seasonReview?.note && lead.seasonReview?.status),
+  'every lead must carry an explicit current-season review state');
+assert.ok(data.leads.some(lead => lead.map === '巴克什' && lead.seasonReview.status === 'PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT'),
+  'pre-S12 Brakkesh leads must remain blocked pending current-layout recheck');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
 assert.ok(legacyAlias?.notes?.includes('unresolved alias'), 'unresolved legacy source attribution must remain explicit');
 
