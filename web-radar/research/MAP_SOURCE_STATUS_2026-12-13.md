@@ -106,6 +106,7 @@ The official CN Steam announcement feed currently exposes these relevant notices
 - **2026-12-03 update:** fixes AZ3 visual anomalies and an unintended weak-network traversal at the Zero Dam Dam Crest rope. Do not use old Dam Crest rope assumptions or promote affected AZ3 landmarks without rechecking.
 - **2026-12-10 update:** fixes some mobile Longbow Valley locations that caused freezes. This is evidence of a map/client correction, not proof of every Longbow marker or route.
 - The **2026-12-10 notice** also introduces the time-limited 烽火地带「纵横巅峰赛」 from 2026-12-11 through 2027-01-11, available daily 12:00–02:00. It is a distinct limited competitive ruleset; do not silently merge its entry, loadout, loot, or extraction rules into ordinary Operations routes.
+- The same notice says the mode removes ordinary collectibles such as 非洲之心 and 海洋之泪, adds a mode-exclusive collectible, and introduces the new 烽火地带 collectible item「王后」棋子. Keep these mode/event-specific loot records isolated from ordinary Operations loot points; do not treat them as permanent map spawns or use them to infer normal-mode red-item routes. The official notice gives no stable spawn coordinates.
 
 Official CN announcement feed (individual notices and their dates are shown in the page):
 https://steamcommunity.com/app/2507950/announcements/?l=schinese
