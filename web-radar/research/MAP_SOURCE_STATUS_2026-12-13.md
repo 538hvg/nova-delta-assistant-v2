@@ -68,3 +68,26 @@ Its README describes six bundled maps and an encrypted DMAP package, but its cop
 ## Audit conclusion
 
 TH.GL is now a useful current secondary reference for six-map visual reconciliation, especially the Zero Dam and Space City layered-map terminology and the removal of obsolete Space City ziplines. It is not cleared as a redistribution source. The official mapswiki is a stronger provenance source but its own page currently labels its coordinate baseline as Asara, so its coordinates must not be treated as Aurora / S12 data. NOVA's immediate engineering blocker remains asset deployment: install the separately audited 27-layer package into the correct branch together with its manifest, while keeping the six missing JPEG basemaps and all calibration/POI/route work clearly unresolved.
+
+
+## Library map-asset recovery sweep — 2026-12-13
+
+A further visual review batch inspected 35 previously unclassified image uploads from the Library (older November uploads and numeric WebP uploads dated 2026-12-02 through 2026-12-06). None qualified as a clean map overview or floor-layer base image. The batch consists of screenshots, terminal/app captures, and unrelated non-map images; no candidates were added to the map manifest.
+
+Previously recorded classifications remain:
+- Space City overview: `1000013097.webp` (already integrated in the 27-layer recovery package).
+- Brakkesh overview: `1000013102.webp` (already integrated).
+- Tide Prison overview: `1000013101.webp` (already integrated).
+- `1000013100.webp`: byte-identical duplicate of the Space City overview; excluded.
+- `1000013074.webp`: gameplay screenshot, not a clean base layer; excluded.
+- The five-image v0.9 sample batch (`1000012886.webp`, `1000012888.webp`, `1000012889.webp`, `1000012890.webp`, `1000012892.webp`) was already classified as browser/GitHub/NOVA screenshots; excluded.
+
+This sweep found no new authorized map image that can fill the missing Zero Dam, Longbow Valley, or AZ3 overview slots. It does not prove that every possible file in every external source has been reviewed; it narrows the remaining recovery pool in the user's current Library. Do not repurpose personal photos or terminal screenshots as map imagery.
+
+## Latest CI and branch snapshot after the source-audit commit
+
+- Source-audit commit: `c2d8ecc8463717ba8d53f81254466fef031846ec`.
+- Web Radar validation PR run #781 and push run #780: completed successfully.
+- Android debug build run #939: completed successfully, including unit tests and debug APK build.
+- PR #4 remains open, draft, and mergeable at the time of the latest branch check. The branch received one further commit after the source-audit commit; the current PR head observed was `591681678a57fb2b3e2d36b860a80ac9c332e795`. The source-audit file remains present and unchanged at that head.
+- CI success does not imply that the 27 image binaries have been deployed, that the six default JPEG basemaps exist, or that gameplay position detection has been calibrated against real captures.
