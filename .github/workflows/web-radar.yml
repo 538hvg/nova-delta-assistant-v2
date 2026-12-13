@@ -51,7 +51,7 @@ jobs:
           grep -q 'captureCrop' web-radar/index.html
           grep -q 'PC CAPTURE' web-radar/index.html
       - name: Audit six basemap assets and declared dimensions
-        run: node web-radar/map-asset-audit.mjs
+        run: node web-radar/map-asset-audit.mjs --strict
       - name: Audit registered floor-layer assets and source hashes
         run: node web-radar/layer-asset-audit.mjs
       - name: Test floor asset audit strict release gate
