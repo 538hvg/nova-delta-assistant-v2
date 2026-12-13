@@ -5,7 +5,7 @@ import path from 'node:path';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 export const EXPECTED_LEAD_COUNTS = Object.freeze({
   'AZ3核电站': 44,
-  '零号大坝': 11,
+  '零号大坝': 18,
   '长弓溪谷': 10,
   '巴克什': 14,
   '航天基地': 18,
@@ -42,7 +42,7 @@ export function validateResearchLeads(data) {
     if (!lead || typeof lead !== 'object' || typeof lead.id !== 'string' || !lead.id.trim() || ids.has(lead.id)) fail('invalid or duplicate lead ID');
     const prefix = lead.id.split('-')[0], expectedMap = PREFIX_MAP[prefix];
     if (!expectedMap || !allowedMaps.has(expectedMap) || lead.map !== expectedMap) fail('map ownership does not match lead ID prefix: ' + lead.id);
-    if (!['card','valuable'].includes(lead.category) || !['key','loot'].includes(lead.type)) fail('unsupported lead category/type: ' + lead.id);
+    if (!['card','valuable','container'].includes(lead.category) || !['key','loot'].includes(lead.type)) fail('unsupported lead category/type: ' + lead.id);
     if (typeof lead.name !== 'string' || !lead.name.trim() || typeof lead.area !== 'string' ||
         typeof lead.positionDescription !== 'string' || !lead.positionDescription.trim()) fail('missing descriptive location details: ' + lead.id);
     if (!['unverified','community','verified'].includes(lead.verification) ||
