@@ -26,6 +26,23 @@ assert.ok(Math.abs(bands.mid_band_ratio-1/3)<.001,'1 kHz component is assigned t
 assert.ok(Math.abs(bands.high_band_ratio-1/3)<.001,'5 kHz component is assigned to the high band');
 assert.ok(Math.abs(bands.low_band_ratio+bands.mid_band_ratio+bands.high_band_ratio-1)<.001,'band ratios sum to one');
 
+const validateDataset=sandbox.window.NovaAudioAnalysis.validateDataset;
+const validDataset={
+ schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',
+ capture:{sample_rate_hz:48000,fft_size:2048,window_samples:2048,window_duration_ms:42.667},
+ events:[{event_index:1,elapsed_ms:120,map:'zero-dam',label:'human_player_footstep',label_source:'human',labelled_elapsed_ms:500,
+  features:{rms:.1,peak:.2,spectral_centroid:1200,spectral_flux:.03,low_band_ratio:.2,mid_band_ratio:.5,high_band_ratio:.3,zero_crossing_rate:.12}}]
+};
+assert.equal(validateDataset(validDataset).valid,true,'well-formed human-labelled sample is accepted');
+const duplicate={...validDataset,events:[...validDataset.events,{...validDataset.events[0]}]};
+assert.ok(validateDataset(duplicate).errors.some(x=>x.includes('重复')),'duplicate event IDs are rejected');
+const badFeature=structuredClone(validDataset);badFeature.events[0].features.high_band_ratio=2;
+assert.ok(validateDataset(badFeature).errors.some(x=>x.includes('超出')),'out-of-range feature values are rejected');
+const missingSource=structuredClone(validDataset);delete missingSource.events[0].label_source;
+assert.ok(validateDataset(missingSource).errors.some(x=>x.includes('来源标记')),'labels without human provenance are rejected');
+const badOrder=structuredClone(validDataset);badOrder.events.push({...badOrder.events[0],event_index:2,elapsed_ms:50});
+assert.ok(validateDataset(badOrder).errors.some(x=>x.includes('排序')),'out-of-order samples are rejected');
+
 const isTransient=sandbox.window.NovaAudioAnalysis.isTransient;
 const rhythm=sandbox.window.NovaAudioAnalysis.rhythmHint;
 assert.equal(isTransient({rms:.03,peak:.08,flux:.003},.008,100,200),false,'cooldown blocks near-duplicate peaks');
