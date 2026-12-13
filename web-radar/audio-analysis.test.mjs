@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+const source=fs.readFileSync(new URL('./audio-analysis.js',import.meta.url),'utf8');
+const sandbox={window:{},document:{readyState:'loading',addEventListener(){}},Float32Array,Math,Number};
+vm.runInNewContext(source,sandbox);
+const f=sandbox.window.NovaAudioAnalysis.features;
+const quiet=f(new Float32Array([0,0,0,0]),new Float32Array([-100,-100,-100]),null);
+assert.equal(quiet.rms,0);assert.equal(quiet.peak,0);assert.equal(quiet.flux,0);
+const loud=f(new Float32Array([1,-1,1,-1]),new Float32Array([-20,-10,-30]),null);
+assert.equal(loud.rms,1);assert.equal(loud.peak,1);assert.ok(loud.centroid>0);
+const next=f(new Float32Array([0,0]),new Float32Array([-10,-5,-20]),new Float32Array([0.01,0.01,0.01]));
+assert.ok(next.flux>0);
+console.log('audio-analysis feature tests passed');
