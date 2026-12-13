@@ -100,3 +100,8 @@ Stop the observer to release the capture tracks and audio context. It is disable
 - Each manual label records `label_source: human` and the elapsed time when the annotation was made. A candidate cannot be labelled twice.
 - Before download, a validator checks schema versions, capture metadata, unique event IDs, chronological timestamps, allowed labels, human-label provenance, finite feature values, feature ranges, and band-ratio consistency. Invalid files are blocked rather than silently exported.
 - This validates dataset structure only. It does not establish that a human label is correct, train a classifier, or measure AI/player-footstep accuracy.
+- Each newly captured session receives its own dataset/session ID; event numbering restarts per session and is scoped by that ID.
+- The observer can import one or more previously exported JSON files (up to 5 MB per file), validate them locally, skip duplicate session IDs, and export a combined `nova-audio-collection-v1` file.
+- Combined exports preserve each session's original capture metadata, timestamps, labels, and per-session event numbering. Legacy `nova-audio-dataset-v1` exports without a dataset ID are assigned a local import ID.
+- Imported sessions remain in page memory only and are lost on refresh unless the user exports the combined JSON. Import/export never uploads audio or feature data.
+
