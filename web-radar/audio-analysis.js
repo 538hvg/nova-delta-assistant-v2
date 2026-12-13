@@ -1,15 +1,23 @@
 (function(){
 'use strict';
 const api={};
-function features(time,frequency,previous){
- let sum=0,peak=0,weighted=0,total=0,flux=0;
- for(let i=0;i<time.length;i++){const v=time[i];sum+=v*v;peak=Math.max(peak,Math.abs(v))}
+function features(time,frequency,previous,sampleRate=48000){
+ let sum=0,peak=0,weighted=0,total=0,flux=0,low=0,mid=0,high=0,crossings=0;
+ for(let i=0;i<time.length;i++){
+  const v=time[i];sum+=v*v;peak=Math.max(peak,Math.abs(v));
+  if(i>0&&((time[i-1]<0&&v>=0)||(time[i-1]>=0&&v<0)))crossings++;
+ }
+ const binHz=sampleRate/Math.max(2,frequency.length*2);
  for(let i=0;i<frequency.length;i++){
-  const db=frequency[i],mag=Number.isFinite(db)?Math.pow(10,db/20):0;
+  const db=frequency[i],mag=Number.isFinite(db)?Math.pow(10,db/20):0,power=mag*mag,hz=i*binHz;
   total+=mag;weighted+=mag*i;
+  if(hz>=80&&hz<400)low+=power;else if(hz>=400&&hz<2000)mid+=power;else if(hz>=2000&&hz<=8000)high+=power;
   if(previous)flux+=Math.max(0,mag-(previous[i]||0));
  }
- return {rms:Math.sqrt(sum/Math.max(1,time.length)),peak,centroid:total?weighted/total:0,flux:previous?flux/Math.max(1,frequency.length):0};
+ const bandTotal=low+mid+high;
+ return {rms:Math.sqrt(sum/Math.max(1,time.length)),peak,centroid:total?weighted/total:0,flux:previous?flux/Math.max(1,frequency.length):0,
+  low_band_ratio:bandTotal?low/bandTotal:0,mid_band_ratio:bandTotal?mid/bandTotal:0,high_band_ratio:bandTotal?high/bandTotal:0,
+  zero_crossing_rate:crossings/Math.max(1,time.length-1)};
 }
 function isTransient(x,noiseFloor,lastEventAt,now){
  return x.rms>Math.max(.018,noiseFloor*2.8)&&x.peak>Math.max(.055,noiseFloor*6)&&x.flux>.0018&&now-lastEventAt>=280;
@@ -50,7 +58,7 @@ function init(){
  }
  function addEvent(x,now){
   eventIndex++;const elapsed=Math.round(now-sessionStartedAt);eventTimes.push(elapsed);
-  const record={event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6))}};
+  const record={event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
   samples.push(record);
   const row=document.createElement('div');row.style.cssText='margin-top:8px;padding:7px;border:1px solid #315168;border-radius:6px';
   const summary=document.createElement('div');
@@ -67,7 +75,7 @@ function init(){
   if(!analyser||!context)return;
   const time=new Float32Array(analyser.fftSize),spectrum=new Float32Array(analyser.frequencyBinCount);
   analyser.getFloatTimeDomainData(time);analyser.getFloatFrequencyData(spectrum);
-  const x=features(time,spectrum,lastSpectrum),now=performance.now();
+  const x=features(time,spectrum,lastSpectrum,context.sampleRate),now=performance.now();
   lastSpectrum=new Float32Array(spectrum.length);
   for(let i=0;i<spectrum.length;i++)lastSpectrum[i]=Number.isFinite(spectrum[i])?Math.pow(10,spectrum[i]/20):0;
   noiseFloor=noiseFloor*.985+Math.min(x.rms,.04)*.015;
@@ -95,7 +103,7 @@ function init(){
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v2',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v3',feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
