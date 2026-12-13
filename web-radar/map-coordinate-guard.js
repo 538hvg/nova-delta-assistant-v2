@@ -1,0 +1,1 @@
+(function(root){'use strict';function canUseMapCoordinates(state){return !!state&&state.imageLoaded===true&&(!state.layerSelected||state.layerImageLoadState==='ready')}root.NovaMapCoordinateGuard={canUseMapCoordinates};})(typeof globalThis!=='undefined'?globalThis:this);
