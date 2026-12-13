@@ -76,3 +76,5 @@ jobs:
         run: node web-radar/smoke-test.mjs
       - name: Audit available basemap assets and declared dimensions
         run: node web-radar/map-asset-audit.mjs
+      - name: Test basemap audit strict release gate
+        run: node --test web-radar/map-asset-audit.test.mjs
