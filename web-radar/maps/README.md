@@ -36,7 +36,7 @@ Use the included Windows deployment script on a clean clone of `feature/web-rada
 node web-radar/layer-asset-audit.mjs --strict
 ```
 
-Do not mix the kit's 23-entry manifest with the branch's older 27-entry intake manifest. All 23 layer calibration statuses remain `PENDING`. Image availability does not establish POI coordinates, world-coordinate transforms, walkable paths, spawn/extraction pins, or valid inter-floor transitions.
+Do not mix the kit's 23-entry manifest with the branch's older 24-record floor-layer manifest. The branch manifest counts 24 floor-layer records (including three Baksh records whose current geometry is unverified); the kit counts 21 non-Baksh floor/building layers plus two overview images, while all four Baksh assets are quarantined separately. All 23 layer calibration statuses remain `PENDING`. Image availability does not establish POI coordinates, world-coordinate transforms, walkable paths, spawn/extraction pins, or valid inter-floor transitions.
 
 ## Coordinate and version policy
 
