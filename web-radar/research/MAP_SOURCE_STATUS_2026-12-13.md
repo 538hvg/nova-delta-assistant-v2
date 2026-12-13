@@ -1,6 +1,6 @@
 # NOVA Web Radar — Map-source status audit
 
-Audit date: 2026-12-13  
+Audit date: 2026-12-14  
 Target branch: `feature/web-radar-pc-phone-sync`  
 Related PR: https://github.com/538hvg/nova-delta-assistant-v2/pull/4
 
@@ -91,3 +91,37 @@ This sweep found no new authorized map image that can fill the missing Zero Dam,
 - Android debug build run #939: completed successfully, including unit tests and debug APK build.
 - PR #4 remains open, draft, and mergeable at the time of the latest branch check. The branch received one further commit after the source-audit commit; the current PR head observed was `591681678a57fb2b3e2d36b860a80ac9c332e795`. The source-audit file remains present and unchanged at that head.
 - CI success does not imply that the 27 image binaries have been deployed, that the six default JPEG basemaps exist, or that gameplay position detection has been calibrated against real captures.
+
+
+## CN S12 微光 current-client validity update — 2026-12-14
+
+**Target server remains China mainland (CN), Season S12「微光」.** Do not import the Global/Garena Season Aurora rotation schedule as if it were the CN schedule. Global patch notes and trackers are useful only as cross-region context unless the CN client independently confirms the same rule.
+
+### Official CN patch evidence
+
+The official CN Steam announcement feed currently exposes these relevant notices:
+
+- **2026-11-18 / 11-26 staged update:** the Metal Gear Solid Δ cardboard-container event runs from 2026-11-27 00:00 through 2026-12-17 24:00. The notice explicitly excludes Zero Dam: Night and Tide Prison from event-container spawns, and says the event containers appear on other Operations maps. This is temporary event content; exclude all event crate locations and event-only refresh rules from the permanent loot/route database.
+- The same notice reports fixes to unexpected reachable positions on AZ3, Tide Prison loading, Space City collision, Longbow Diamond Queen Hotel softlocks, and Brakkesh Blue Ting Hotel collision. Any old route or marker touching those affected locations must remain blocked pending current-client recheck.
+- **2026-12-03 update:** fixes AZ3 visual anomalies and an unintended weak-network traversal at the Zero Dam Dam Crest rope. Do not use old Dam Crest rope assumptions or promote affected AZ3 landmarks without rechecking.
+- **2026-12-10 update:** fixes some mobile Longbow Valley locations that caused freezes. This is evidence of a map/client correction, not proof of every Longbow marker or route.
+- The **2026-12-10 notice** also introduces the time-limited 烽火地带「纵横巅峰赛」 from 2026-12-11 through 2027-01-11, available daily 12:00–02:00. It is a distinct limited competitive ruleset; do not silently merge its entry, loadout, loot, or extraction rules into ordinary Operations routes.
+
+Official CN announcement feed (individual notices and their dates are shown in the page):
+https://steamcommunity.com/app/2507950/announcements/?l=schinese
+
+### Currentness decision
+
+- The six map families remain the intended Operations coverage set for NOVA: 零号大坝、长弓溪谷、航天基地、巴克什、潮汐监狱、AZ3核电站. This is a scope list, not a claim that every difficulty/mode is continuously open.
+- The available public evidence does **not** provide a reliable text transcription of the current CN difficulty/rotation schedule. Do not copy the Global Season Aurora two-hour rotation into CN data. Check the CN in-game map selector for the actual queue and difficulty before a run.
+- Brakkesh 2.0 is the current CN S12 layout baseline; pre-S12 Brakkesh floor plans, POIs, and routes remain historical until compared with the live client.
+- The six-map daily password pages are dynamic third-party references. Store the password-room location as an unverified, text-only research lead if useful; never store the daily numeric code in permanent map data.
+- All 27 recovered WebP layers remain PENDING calibration. The current 27-layer package does not supply verified POI coordinates, spawn positions, extraction locations, or traversable route edges.
+
+### Source links reviewed
+
+- Official CN Steam announcements, including 12/10, 12/03, and 11/18 notices: https://steamcommunity.com/app/2507950/announcements/?l=schinese
+- CN daily-password location cross-check updated 2026-12-13: https://www.ie123.com/y/tool/sanjiaozhou.html?is_preload=1 (location prose only; codes expire daily)
+- Current third-party interactive map viewer with explicit historical version warning: https://sjzdtz.treedom.cn/test/ (its own changelog says coordinate data is 聚变赛季; not acceptable for direct S12 coordinate import)
+
+No POI coordinates or route edges were added by this update.
