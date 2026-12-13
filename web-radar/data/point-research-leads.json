@@ -236,6 +236,62 @@
       "url": "https://www.dailiantong.com/news/content_442334.html",
       "publishedAt": "2026-11-18",
       "notes": "S12上线后攻略，描述零号大坝4处、AZ3核电站3处中子探测器露天概率刷新候选位置，并指出航空箱、高级储物箱、放射性储物箱也有概率出现。仅一个实际来源；11/20同站转载/改写不计为独立佐证。点位没有地图坐标，需当前国服客户端逐项核验。AZ3适用模式未写明，严禁自动继承到AZ3-超临界。"
+    },
+    {
+      "id": "w12z-plasma-zero-dam-2026-11-18",
+      "title": "三角洲行动S12露天大红等离子切割机位置细讲",
+      "url": "https://www.w12z.com/art/9330.html",
+      "publishedAt": "2026-11-18",
+      "notes": "列出零号大坝四处等离子切割机露天概率刷新点：行政楼停车场东侧房间、坝顶滑索右侧房间、水泥厂办公室、丢包撤离管道中段。页面与其他转载内容高度相似，暂不视为独立实测。"
+    },
+    {
+      "id": "dailiantong-plasma-zero-dam-2026-11-18",
+      "title": "三角洲S12微光赛季：零号大坝等离子切割机露天速刷点位",
+      "url": "https://www.dailiantong.com/news/content_442259.html",
+      "publishedAt": "2026-11-18",
+      "notes": "列出与其他站点相同的零号大坝四处候选。转载/同源关系未知，不能简单按独立来源计数。"
+    },
+    {
+      "id": "3dm-plasma-zero-dam-2026-11-17",
+      "title": "三角洲大坝等离子切割机刷新点",
+      "url": "https://shouyou.3dmgame.com/gl/642910.html",
+      "publishedAt": "2026-11-17",
+      "notes": "列出零号大坝四处等离子切割机露天概率刷新点及工具柜/航空箱等容器渠道。内容与其他攻略相近，当前客户端仍待核验。"
+    },
+    {
+      "id": "youxia-plasma-zero-dam-2026-11-17",
+      "title": "三角洲大坝等离子切割机高爆率点位大全",
+      "url": "https://m-ali.gamehub.homes/news/gl2611/1826675.html",
+      "publishedAt": "2026-11-17",
+      "notes": "列出零号大坝四处候选位置：行政楼停车场东侧房间、坝顶滑索右侧房间、水泥厂办公室、丢包撤离管道中段。与其他站点文字相似，可能为同源转载。"
+    },
+    {
+      "id": "yxss-plasma-zero-dam-2026-11-23",
+      "title": "三角洲行动等离子切割机点位攻略",
+      "url": "https://www.yxss.com/gl/158779.html",
+      "publishedAt": "2026-11-23",
+      "notes": "11月23日文章重新整理零号大坝四处位置，并说明露天点随机刷新；内容与同系列攻略高度相似，来源独立性未知。"
+    },
+    {
+      "id": "youxia-plasma-az3-2026-11-17",
+      "title": "三角洲核电站等离子切割机高爆率点位大全",
+      "url": "https://app-ali.gamehub.homes/gl/1826681.html",
+      "publishedAt": "2026-11-17",
+      "notes": "列出AZ3三个等离子切割机露天概率位置：乏燃料处理厂旁红房1F、应急火电站复活点右侧房间、仿星器研究所下方仓库2F。攻略未注明难度/模式。"
+    },
+    {
+      "id": "yangtuoyou-plasma-az3-2026-11-17",
+      "title": "三角洲行动等离子切割机在AZ3哪里刷",
+      "url": "https://www.yangtuoyou.com/article/9283.html",
+      "publishedAt": "2026-11-17",
+      "notes": "转载网络来源，列出与游侠网相同的AZ3三处位置；可能同源，不作为独立实测确认。"
+    },
+    {
+      "id": "dianjingfeng-external-data-card-2026-11-19",
+      "title": "三角洲行动外接数据卡在哪摸？",
+      "url": "https://www.dianjingfeng.com/gl/95871.html",
+      "publishedAt": "2026-11-19",
+      "notes": "社区攻略称外接数据卡正式实装后品质为紫色（早期爆料的小红说法有误），价值约1.8万；仅作为品质纠错线索，入游戏核对后再决定是否排除。"
     }
   ],
   "leads": [
@@ -3091,6 +3147,207 @@
         "status": "CURRENT_S12_SINGLE_SOURCE; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
         "note": "来源为2026-11-18 S12攻略，但文章未写明AZ3难度/模式；必须分别在普通AZ3与超临界中验证，未经验证不得用于超临界路线。"
       }
+    },
+    {
+      "id": "zero-plasma-admin-parking-east",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：行政楼停车场东侧房间",
+      "area": "行政楼 · 停车场东侧门口房间",
+      "floor": "室内货架",
+      "positionDescription": "停车场东侧门口房间内架子上；攻略称为露天概率刷新位置，进门观察货架。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "w12z-plasma-zero-dam-2026-11-18",
+        "dailiantong-plasma-zero-dam-2026-11-18",
+        "3dm-plasma-zero-dam-2026-11-17",
+        "youxia-plasma-zero-dam-2026-11-17",
+        "yxss-plasma-zero-dam-2026-11-23"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "难度未明确；候选适用于零号大坝图层，需当前客户端核对。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; REPOST_INDEPENDENCE_UNKNOWN; IN_GAME_RECHECK",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
+    },
+    {
+      "id": "zero-plasma-dam-crest-zipline-room",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：坝顶滑索右侧房间",
+      "area": "坝顶 · 滑索抵达后右侧房间",
+      "floor": "桌面",
+      "positionDescription": "乘滑索到坝顶后进入右侧房间，查看桌面；注意与坝顶绳索通行规则分开核验，不假设旧路线仍可通行。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "w12z-plasma-zero-dam-2026-11-18",
+        "dailiantong-plasma-zero-dam-2026-11-18",
+        "3dm-plasma-zero-dam-2026-11-17",
+        "youxia-plasma-zero-dam-2026-11-17",
+        "yxss-plasma-zero-dam-2026-11-23"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "难度未明确；坝顶滑索路线及进入条件需按当前客户端复核。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; REPOST_INDEPENDENCE_UNKNOWN; DAM_CREST_TRAVERSAL_RECHECK",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
+    },
+    {
+      "id": "zero-plasma-cement-office",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：水泥厂办公室",
+      "area": "水泥厂 · 内部办公室",
+      "floor": "室内桌面",
+      "positionDescription": "水泥厂内部办公室桌面；攻略称可概率刷新，搜电子机箱时容易漏看。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "w12z-plasma-zero-dam-2026-11-18",
+        "dailiantong-plasma-zero-dam-2026-11-18",
+        "3dm-plasma-zero-dam-2026-11-17",
+        "youxia-plasma-zero-dam-2026-11-17",
+        "yxss-plasma-zero-dam-2026-11-23"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "难度未明确；候选适用于零号大坝图层，需当前客户端核对。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; REPOST_INDEPENDENCE_UNKNOWN; IN_GAME_RECHECK",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
+    },
+    {
+      "id": "zero-plasma-dropbag-pipe-mid",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：丢包撤离管道中段",
+      "area": "丢包撤离路线 · 管道",
+      "floor": "管道中段地面",
+      "positionDescription": "丢包撤离管道中段地面；攻略称为工具类大红通用露天概率刷新候选。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "w12z-plasma-zero-dam-2026-11-18",
+        "dailiantong-plasma-zero-dam-2026-11-18",
+        "3dm-plasma-zero-dam-2026-11-17",
+        "youxia-plasma-zero-dam-2026-11-17",
+        "yxss-plasma-zero-dam-2026-11-23"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "难度未明确；丢包撤离条件和管道实际通路需当前客户端复核。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; REPOST_INDEPENDENCE_UNKNOWN; IN_GAME_RECHECK",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
+    },
+    {
+      "id": "az3-plasma-spent-fuel-red-house",
+      "map": "AZ3核电站",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：乏燃料处理厂旁红房",
+      "area": "乏燃料处理厂 · 红色建筑",
+      "floor": "1F地面",
+      "positionDescription": "乏燃料处理厂旁红色建筑一层地面；攻略称为露天概率刷新候选。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "youxia-plasma-az3-2026-11-17",
+        "yangtuoyou-plasma-az3-2026-11-17"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "AZ3难度/模式未明确；不得自动继承到AZ3-超临界。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
+    },
+    {
+      "id": "az3-plasma-emergency-power-spawn-room",
+      "map": "AZ3核电站",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：应急火电站复活点右侧房间",
+      "area": "应急火电站复活点右侧",
+      "floor": "室内地面",
+      "positionDescription": "应急火电站复活点右侧房间地面；攻略称为露天概率刷新候选。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "youxia-plasma-az3-2026-11-17",
+        "yangtuoyou-plasma-az3-2026-11-17"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "AZ3难度/模式未明确；不得自动继承到AZ3-超临界。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
+    },
+    {
+      "id": "az3-plasma-stellarator-lower-warehouse",
+      "map": "AZ3核电站",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：仿星器研究所下方仓库",
+      "area": "仿星器研究所 · 下方仓库",
+      "floor": "2F货架",
+      "positionDescription": "仿星器研究所下方仓库二层货架；攻略称为露天概率刷新候选。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "youxia-plasma-az3-2026-11-17",
+        "yangtuoyou-plasma-az3-2026-11-17"
+      ],
+      "conflicts": [
+        "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
+      "modeApplicability": "AZ3难度/模式未明确；不得自动继承到AZ3-超临界。",
+      "seasonReview": {
+        "status": "CN_S12_MULTI_SITE_REPORTS; MODE_UNSPECIFIED; SUPERCRITICAL_NOT_INHERITED",
+        "note": "来源为2026-11-17至11-23的国服S12攻略，时间上符合微光赛季；仍需当前客户端核对房间边界、物品是否刷新及实际楼层。未映射坐标，未验证概率。"
+      }
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -3110,7 +3367,8 @@
       "cardCrossCheck": "新增2026-07-04攻略交叉核对六处露天刷卡点；仍需注意其‘露天’定义与建筑内桌面位置并不完全一致。",
       "keyCountConflict": "AZ3露天密钥攻略存在23点与24点两种版本，暂不合并为同一套编号。",
       "s12NeutronDetectorCandidates": 3,
-      "note": " 另有3条S12中子探测器露天概率刷新候选；原攻略未说明AZ3难度/模式，不能自动套用超临界。"
+      "note": " 另有3条S12中子探测器露天概率刷新候选；原攻略未说明AZ3难度/模式，不能自动套用超临界。 另有3条S12等离子切割机露天概率刷新候选；原攻略未明确AZ3难度/模式，不得套用至超临界。",
+      "s12PlasmaCutterCandidates": 3
     },
     "otherMaps": {
       "零号大坝": {
@@ -3122,8 +3380,10 @@
           "guideAndAggregateSupported": 1,
           "ambiguousRoomOrContainerType": 3
         },
-        "note": "11条房卡/密码房文字候选（原10条房卡攻略线索 + 1条每日密码房位置线索）及7条行政楼电子容器房间候选。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。另有4条S12中子探测器露天概率刷新候选，单一来源、未坐标化，非零号大坝专属藏品。",
-        "valuableLeads": 4
+        "note": "11条房卡/密码房文字候选（原10条房卡攻略线索 + 1条每日密码房位置线索）及7条行政楼电子容器房间候选。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。另有4条S12中子探测器露天概率刷新候选，单一来源、未坐标化，非零号大坝专属藏品。 另有4条S12等离子切割机露天概率刷新候选，多个站点描述相近但转载关系未知，不能按独立实测计数。",
+        "valuableLeads": 8,
+        "s12NeutronDetectorCandidates": 4,
+        "s12PlasmaCutterCandidates": 4
       },
       "长弓溪谷": {
         "cardLeads": 9,
@@ -3227,6 +3487,52 @@
       "coordinateStatus": "not-mapped",
       "independentSourceCount": 1,
       "notes": "7条是候选区域/桌面位置，不是当前NOVA已验证坐标，也不是每局必刷。"
+    },
+    "plasma-cutter": {
+      "item": "等离子切割机",
+      "rarity": "red",
+      "candidateCount": 7,
+      "locationsByMap": {
+        "零号大坝": 4,
+        "AZ3核电站": 3
+      },
+      "spawnBehavior": "chance",
+      "containerCandidates": [
+        "工具柜",
+        "航空箱",
+        "高级储物箱",
+        "登山包"
+      ],
+      "sourceIds": [
+        "w12z-plasma-zero-dam-2026-11-18",
+        "dailiantong-plasma-zero-dam-2026-11-18",
+        "3dm-plasma-zero-dam-2026-11-17",
+        "youxia-plasma-zero-dam-2026-11-17",
+        "yxss-plasma-zero-dam-2026-11-23",
+        "youxia-plasma-az3-2026-11-17",
+        "yangtuoyou-plasma-az3-2026-11-17"
+      ],
+      "sourceIndependence": "UNKNOWN; multiple pages share highly similar text and are treated as one report family per map.",
+      "modeRule": "AZ3 source does not specify difficulty or mode; do not inherit these leads to AZ3-Supercritical.",
+      "coordinateStatus": "not-mapped",
+      "notes": "7条是文字候选位置，不是NOVA已验证坐标或固定刷新保证。"
     }
+  },
+  "lootEligibility": {
+    "targetRarities": [
+      "gold",
+      "red"
+    ],
+    "excludedOrLowPriority": [
+      {
+        "item": "外接数据卡",
+        "reportedQuality": "purple",
+        "sourceIds": [
+          "dianjingfeng-external-data-card-2026-11-19"
+        ],
+        "status": "EXCLUDE_FROM_GOLD_PLUS_CANDIDATES_PENDING_IN_GAME_CONFIRMATION",
+        "notes": "S12正式实装品质可能为紫色，不应沿用早期“小红”爆料；须以游戏内品质颜色为准。"
+      }
+    ]
   }
 }
