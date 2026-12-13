@@ -34,6 +34,12 @@ const validDataset={
   features:{rms:.1,peak:.2,spectral_centroid:1200,spectral_flux:.03,low_band_ratio:.2,mid_band_ratio:.5,high_band_ratio:.3,zero_crossing_rate:.12}}]
 };
 assert.equal(validateDataset(validDataset).valid,true,'well-formed human-labelled sample is accepted');
+const silenceBands=structuredClone(validDataset);silenceBands.events[0].features.low_band_ratio=0;silenceBands.events[0].features.mid_band_ratio=0;silenceBands.events[0].features.high_band_ratio=0;
+assert.equal(validateDataset(silenceBands).valid,true,'zero in-band energy is valid and must not block export');
+const inconsistentWindow=structuredClone(validDataset);inconsistentWindow.capture.window_duration_ms=100;
+assert.ok(validateDataset(inconsistentWindow).errors.some(x=>x.includes('时长与采样率')),'inconsistent capture metadata is rejected');
+const missingLabelTime=structuredClone(validDataset);delete missingLabelTime.events[0].labelled_elapsed_ms;
+assert.ok(validateDataset(missingLabelTime).errors.some(x=>x.includes('标注时间')),'human labels require annotation timestamps');
 const duplicate={...validDataset,events:[...validDataset.events,{...validDataset.events[0]}]};
 assert.ok(validateDataset(duplicate).errors.some(x=>x.includes('重复')),'duplicate event IDs are rejected');
 const badFeature=structuredClone(validDataset);badFeature.events[0].features.high_band_ratio=2;
