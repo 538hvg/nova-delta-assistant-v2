@@ -36,6 +36,7 @@
     const details = [
       lead.positionDescription,
       lead.notes ? '攻略备注：' + lead.notes : '',
+      lead.seasonReview?.note ? '国服当前赛季复核：' + lead.seasonReview.note : '',
       lead.conflicts?.length ? '来源冲突/待核对：' + lead.conflicts.join('；') : '',
       '研究候选，尚未实测核验；此条没有地图坐标。'
     ].filter(Boolean).join(' ');
@@ -58,7 +59,7 @@
     if (!panel || !dataset) return;
     const leads = matchingLeads();
     const summary = $('researchLeadSummary');
-    summary.textContent = selectedMap() + '：' + leads.length + ' 条候选（全库 ' + dataset.leads.length + ' 条，均未映射坐标）';
+    summary.textContent = selectedMap() + '：' + leads.length + ' 条候选（全库 ' + dataset.leads.length + ' 条，均未映射坐标；国服' + (dataset.currentSeason?.season || '赛季待核验') + '，候选均需按卡片提示复核）';
     const list = $('researchLeadList');
     list.replaceChildren();
     if (!leads.length) {
@@ -73,6 +74,7 @@
       card.append(top);
       card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
       card.append(make('p',lead.positionDescription,'research-lead-description'));
+      if (lead.seasonReview?.note) card.append(make('div','赛季复核：'+lead.seasonReview.note,'research-lead-warning'));
       if (lead.conflicts?.length) card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
       const button = make('button','带入点位表单','research-lead-use');
       button.type = 'button';
