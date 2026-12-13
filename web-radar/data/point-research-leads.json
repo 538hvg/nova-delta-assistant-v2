@@ -2927,9 +2927,15 @@
     },
     "otherMaps": {
       "零号大坝": {
-        "cardLeads": 10,
+        "cardLeads": 11,
+        "electronicRoomCandidates": 7,
         "coordinateMapped": 0,
-        "note": "10个文字候选点。来源宣称8处，但正文细分描述多于8处，需实测去重。"
+        "electronicCandidateBreakdown": {
+          "crossSourceRoomCandidates": 3,
+          "guideAndAggregateSupported": 1,
+          "ambiguousRoomOrContainerType": 3
+        },
+        "note": "11条房卡/密码房文字候选（原10条房卡攻略线索 + 1条每日密码房位置线索）及7条行政楼电子容器房间候选。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。"
       },
       "长弓溪谷": {
         "cardLeads": 9,
@@ -2953,6 +2959,17 @@
         "coordinateMapped": 0,
         "note": "房卡6条来自2025旧攻略；新增6条区域级高价值线索，不作为已确认大红坐标。"
       }
+    },
+    "electronicContainerResearch": {
+      "zeroDamLeads": 7,
+      "coordinateMapped": 0,
+      "categories": [
+        "COMPUTER_CASE",
+        "SERVER",
+        "COMPUTER",
+        "UNRESOLVED"
+      ],
+      "note": "仅为行政楼电子容器房间候选；不构成物资刷新保证，也不构成官方标记ID。部分来源早于S12；区域总量、全图数量与房间描述不能相加。"
     }
   },
   "maps": [
