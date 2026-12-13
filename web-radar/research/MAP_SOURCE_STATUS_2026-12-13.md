@@ -126,3 +126,23 @@ https://steamcommunity.com/app/2507950/announcements/?l=schinese
 - Current third-party interactive map viewer with explicit historical version warning: https://sjzdtz.treedom.cn/test/ (its own changelog says coordinate data is 聚变赛季; not acceptable for direct S12 coordinate import)
 
 No POI coordinates or route edges were added by this update.
+
+
+## Daily password-room location leads — 2026-12-14 review
+
+A third-party daily-password page was rechecked on 2026-12-14. Its displayed data snapshot was timestamped 2026-12-13 22:00:57, so it is **not** a verified 2026-12-14 live-client confirmation. The page supplies text descriptions for all six map families:
+
+| Map | Text-only location lead | Evidence status |
+|---|---|---|
+| AZ3核电站 | 海水处理区西侧的独栋玻璃房间 | COMMUNITY_TEXT_LEAD |
+| 零号大坝 | 主变电站与游客中心之间的地下入口/管道 | COMMUNITY_TEXT_LEAD |
+| 长弓溪谷 | 地图右下角荒废村庄下方、靠近丢包撤离点的地下入口 | COMMUNITY_TEXT_LEAD |
+| 巴克什 | 老浴场一楼建筑内 | COMMUNITY_TEXT_LEAD |
+| 航天基地 | 组装室二楼 | COMMUNITY_TEXT_LEAD |
+| 潮汐监狱 | 监狱行政区一楼大厅楼梯拐角 | COMMUNITY_TEXT_LEAD |
+
+Source: https://www.ie123.com/y/tool/sanjiaozhou.html?is_preload=1 (page-reported update timestamp: 2026-12-13 22:00:57; observed during 2026-12-14 review).
+
+**Promotion boundary:** these are candidate search hints only, not calibrated POIs. Do not create production pins, floor coordinates, or route edges from the prose. The daily numeric passwords are deliberately omitted; they expire/change and must never be stored in permanent map data. Verify the room visually in the current CN S12 client and against the matching map layer before promotion. If another daily-password provider disagrees, preserve both observations and do not silently resolve the conflict.
+
+No production POI, coordinate, or route-edge records were added by this review.
