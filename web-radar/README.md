@@ -33,17 +33,18 @@ The voice UI has passed the repository's JavaScript syntax and existing command-
 
 ### Floor/building layers
 
-- The branch manifest `maps/layers.manifest.json` registers **24 floor/building layers** across five map families: AZ3 Nuclear Plant, Longbow Valley, Baksh, Tide Prison, and Zero Dam. Space City currently has no floor-layer entry.
-- All 24 records remain `PENDING` calibration. A layer image is only a visual reference; it does not establish POI coordinates, spawn points, extraction locations, vertical connections, or walkable paths.
-- The Library archive `nova-radar-24-layer-integration-20261211_2.zip` contains the matching 24 canonical WebP files referenced by the manifest, plus 10 additional source-named WebP files. Its manifest IDs, image paths, dimensions, and SHA-256 values match the branch registry.
-- **Those image binaries are not yet committed to this branch.** The current branch's `web-radar/maps/layers/` directory does not contain the 24 referenced images. Do not describe them as live or deployed.
-- `import-layer-package.ps1` is a Windows helper that validates the archive against the branch manifest and SHA-256 values, then copies only the 24 canonical images and marks them `bundled-locally-uncommitted`. It has not yet been executed on the user's Windows machine. After running it, inspect the changes and commit/push the image files and manifest together.
-- The archive includes three Baksh floor layers. Their presence does not prove that their geometry matches the current Baksh 2.0 layout; keep them uncalibrated and verify against the current client before using them for navigation.
+- The current branch manifest `maps/layers.manifest.json` registers **24 floor/building layers** across five map families: AZ3 Nuclear Plant, Longbow Valley, Baksh, Tide Prison, and Zero Dam. It does not yet include a Space City layer.
+- All current records remain `PENDING` calibration. A layer image is only a visual reference; it does not establish POI coordinates, spawn points, extraction locations, vertical connections, or walkable paths.
+- The Library archive `nova-radar-24-layer-integration-20261211_2.zip` contains the matching 24 canonical WebP files referenced by the branch manifest, plus 10 additional source-named WebP files. The 24 canonical records match the branch registry.
+- A separate import package, `NOVA_Web_Radar_27_Layer_Import_20261214.zip`, combines those 24 canonical floor images with three recovered overview images: Space City, Tide Prison, and Baksh. The overview images are not floor plans. The combined package has 27 unique layer IDs and image paths; all three added overview records remain `PENDING` calibration.
+- **The image binaries are not yet committed to this branch.** The current branch's `web-radar/maps/layers/` directory does not contain the registered images. Do not describe them as live or deployed.
+- `import-layer-package.ps1` now validates every package image and existing branch record, then safely adds new overview records to the local manifest and copies all verified images. It has not yet been executed on a Windows machine. After running it, inspect the changes and run the strict audit before committing/pushing the image files and manifest together.
+- The three Baksh floor layers do not prove that their geometry matches the current Baksh 2.0 layout; keep them uncalibrated and verify against the current client before using them for navigation.
 
 To import the package from a clean clone:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\nova-radar-24-layer-integration-20261211_2.zip"
+powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\NOVA_Web_Radar_27_Layer_Import_20261214.zip"
 node web-radar/layer-asset-audit.mjs --strict
 ```
 
