@@ -87,3 +87,6 @@ A separate technical write-up describes the official map page's JavaScript point
 
 
 **Recovered map-image correction (2026-12-14):** The uploaded overview assets were re-opened and checked. `1000013097.webp` and `1000013100.webp` are duplicate Zero Dam overviews; `1000013101.webp` is Tide Prison; `1000013102.webp` is historical/pre-S12 Baksh. The previous Space City label was wrong and is corrected in v3. No confirmed Space City overview or six complete full-map JPEG set has yet been committed. Use v3, not v2.
+
+
+Map identity correction v3.2: 1000013097.webp and its byte-identical duplicate 1000013100.webp match Space City overview, not Zero Dam. Zero Dam has three floor layers and no overview in this package. Calibration remains PENDING.
