@@ -86,10 +86,12 @@ A separate technical write-up describes the official map page's JavaScript point
 **Current-source recheck (2026-12-14):** The publicly reachable Treedom map tool at https://sjzdtz.treedom.cn/test/ still advertises its coordinate basis as the Fusion season, so its displayed point arrays are not accepted as CN S12 coordinates. A separately indexed six-map guide reports its map data checked only through 2026-08-22 and labels Longbow's pre-2.0 material as historical; it is useful for navigation leads only, not current coordinate import. The official Delta Force map-tool URL remains the preferred reference, but automated page retrieval did not expose its underlying map payload during this review. No coordinates or image assets were copied from these sources. Recheck the official tool manually in the current CN client before promoting any candidate.
 
 
-**Recovered map-image correction (2026-12-14):** The duplicate uploaded overview pair 1000013097.webp / 1000013100.webp matches Space City, not Zero Dam. 1000013101.webp is Tide Prison; 1000013102.webp is pre-S12 Baksh and historical-only. The v3.2 package reflects this corrected identity. Zero Dam has three floor layers and no overview in that package. Calibration remains PENDING.
+## Recovered map-image identity and asset status (2026-12-14)
 
-
-Map identity correction v3.2: 1000013097.webp and its byte-identical duplicate 1000013100.webp match Space City overview, not Zero Dam. Zero Dam has three floor layers and no overview in this package. Calibration remains PENDING.
-
-
-**Map identity correction (2026-12-14, v3.2):** The duplicate uploaded overview pair 1000013097.webp / 1000013100.webp matches Space City, not Zero Dam. Zero Dam has three floor layers and no overview in the kit; Space City has one overview. Tide Prison has its own overview; Baksh overview is pre-S12 and historical-only. Use the v3.2 deployment package, not v2/v3/v3.1.
+- The byte-identical uploads `1000013097.webp` and `1000013100.webp` are the **Space City overview**, not Zero Dam.
+- `1000013101.webp` is the **Tide Prison overview**.
+- `1000013102.webp` is a **pre-S12 Baksh overview** and remains historical-only; do not use it as current Baksh 2.0 geometry.
+- The v3.2 layer kit contains 23 active WebP assets: AZ3 (7), Longbow Valley (7), Zero Dam (3 floor layers, no overview), Tide Prison (4 floors + overview), and Space City (1 overview). Baksh assets remain quarantined pending current-layout verification.
+- All 23 assets remain `PENDING` calibration. No POI coordinates, spawn/extraction points, or walkable routes are inferred from images.
+- The six full-map JPEG basemaps registered in `maps/manifest.json` are a separate resource set. They are still absent from this branch (0/6); the WebP layer kit does not satisfy the basemap release gate.
+- The v3.2 package is not yet deployed to this branch. Do not describe its assets as committed or available to the live app until the binaries and manifest have been deployed and audited.
