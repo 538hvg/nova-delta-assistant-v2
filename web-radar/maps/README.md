@@ -19,7 +19,7 @@ Run `node web-radar/map-asset-audit.mjs` from the repository root for a non-bloc
 
 ## Floor/building layers
 
-The branch's current `layers.manifest.json` contains 27 registered layer definitions. The separate S12 deployment kit v2 contains 23 active WebP assets for five map families:
+The branch's current `layers.manifest.json` contains 27 registered layer definitions. The separate S12 deployment kit v3.1 (corrected documentation) contains 23 active WebP assets for five map families:
 
 - AZ3 Nuclear Plant: 7
 - Longbow Valley: 7
@@ -29,7 +29,7 @@ The branch's current `layers.manifest.json` contains 27 registered layer definit
 
 Four Baksh assets are quarantined from that active kit because their current S12 / Baksh 2.0 geometry has not been confirmed. The kit's 23-entry manifest is intended to replace the older 27-entry intake manifest when deployed; do not mix the two manifests with different image inventories.
 
-The 23 image files and manifest are packaged in `NOVA-Web-Radar-23-Layer-S12-Deployment-Kit-v3-CORRECTED.zip`. They are not yet committed to this branch. After deployment, run:
+The 23 image files and manifest are packaged in `NOVA-Web-Radar-23-Layer-S12-Deployment-Kit-v3.1-CORRECTED.zip`. They are not yet committed to this branch. After deployment, run:
 
 ```powershell
 node web-radar/layer-asset-audit.mjs --strict
@@ -52,4 +52,4 @@ The Library recovery review identified and visually rechecked the supplied overv
 
 ## Recovered asset identity correction (2026-12-14)
 
-The prior v2 kit incorrectly labeled a Zero Dam overview image as Space City. This was caught by direct visual inspection and SHA-256 comparison against the user's original uploads. Use v3 corrected package; do not deploy v2. The corrected package preserves 23 records but changes the map classification: AZ3 7, Longbow 7, Zero Dam 4 (including its overview), Tide Prison 5 (including overview), Space City 0. Baksh remains quarantined/historical. All calibration states remain PENDING.
+The prior v2 kit incorrectly labeled a Zero Dam overview image as Space City. This was caught by direct visual inspection and SHA-256 comparison against the user's original uploads. Use v3.1 corrected package; do not deploy v2 or the earlier v3 package with stale README counts. The corrected package preserves 23 records but changes the map classification: AZ3 7, Longbow 7, Zero Dam 4 (including its overview), Tide Prison 5 (including overview), Space City 0. Baksh remains quarantined/historical. All calibration states remain PENDING.
