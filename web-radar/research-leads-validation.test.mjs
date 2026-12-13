@@ -3,7 +3,7 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
-assert.equal(summary.total, 117, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
+assert.equal(summary.total, 124, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped'),
@@ -30,6 +30,16 @@ assert.ok(electronicCandidates.every(lead =>
   'electronic-room candidates must retain sources and remain text-only/unmapped');
 assert.equal(data.electronicContainerPolicy?.candidateCount, 7,
   'electronic-container candidate policy must match the lead count');
+const neutronLeads = data.leads.filter(lead => lead.id.includes('neutron-'));
+assert.equal(neutronLeads.length, 7, 'seven S12 neutron-detector open-spawn candidates should be retained');
+assert.ok(neutronLeads.every(lead =>
+  lead.category === 'valuable' && lead.type === 'loot' && lead.spawnBehavior === 'chance' &&
+  lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped' &&
+  lead.sourceIds.includes('dailiantong-s12-neutron-open-spawns-2026-11-18')),
+  'S12 neutron-detector candidates must remain unmapped, chance-based, unverified and sourced');
+assert.ok(neutronLeads.filter(lead => lead.map === 'AZ3核电站').every(lead =>
+  lead.seasonReview?.status?.includes('SUPERCRITICAL_NOT_INHERITED')),
+  'AZ3 neutron candidates must not be silently inherited into Supercritical');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
 assert.ok(legacyAlias?.notes?.includes('unresolved alias'), 'unresolved legacy source attribution must remain explicit');
 
