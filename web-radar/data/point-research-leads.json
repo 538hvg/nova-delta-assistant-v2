@@ -74,14 +74,14 @@
       "title": "三角洲行动S11长弓露天刷卡点位大全",
       "url": "https://m.ali213.net/news/gl2609/1809297.html",
       "publishedAt": "2026-09-16",
-      "notes": "S11长弓溪谷2.0攻略，覆盖变电站、坠机事件/非事件、检查站、蓝湾码头、皇后酒店；点位会随事件和任务变化。"
+      "notes": "S11旧版长弓溪谷露天房卡攻略。国服S12后及11/26、12/10修复公告涉及酒店/卡死点，旧位置、条件和路径不得直接提升为当前正式数据。"
     },
     {
       "id": "700g-baksh-rangefinder-2026-10-15",
       "title": "三角洲行动测距仪露天刷新点有哪些",
       "url": "https://m.700g.com/zixun03/243950.html",
       "publishedAt": "2026-10-15",
-      "notes": "巴克什S12时期专属大红测距仪露天点位，塔外6处、巴别塔内多处；专属藏品线索，不混入通用大红。"
+      "notes": "发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；文章本身不是S12实测资料。原先把这批线索标注为S12时期不准确，现修正为S12前历史候选，待当前巴克什2.0布局核验。"
     },
     {
       "id": "ali213-space-cards-2026-01",
@@ -109,7 +109,7 @@
       "title": "潮汐监狱6个房卡刷新点",
       "url": "https://news.17173.com/content/07182025/105711459.shtml",
       "publishedAt": "2025-07-18",
-      "notes": "六处房卡位置：图书馆、西侧放风区机房、行政区小保险房门口、牢区南边一楼柜子、二楼柜子、一楼中间牢房床垫下。旧赛季线索待当前版本复核。"
+      "notes": "2025年旧赛季资料；位置描述仅供历史检索，不能直接当作S12刷新点。"
     },
     {
       "id": "smzdm-tide-cards-2026",
@@ -124,6 +124,34 @@
       "url": "https://www.vgover.com/zh-tw/news/223085",
       "publishedAt": "2026-06-30",
       "notes": "Legacy research leads reference this ID as a card-point source, while the source registry also records the same URL under a red-loot article ID. Kept as an explicit unresolved alias rather than silently merging or reclassifying the evidence."
+    },
+    {
+      "id": "cn-official-s12-micro-light-2026-11-05",
+      "title": "三角洲行动国服S12「微光」赛季介绍",
+      "url": "https://www.taptap.cn/game-event/13464",
+      "publishedAt": "2026-11-05",
+      "notes": "国服赛季入口资料。确认微光赛季于2026-11-05上线，巴克什启用阵营对抗玩法，绝密行动AZ3-超临界限时开放。用于版本范围判断，不提供POI坐标。"
+    },
+    {
+      "id": "cn-official-patch-2026-11-26",
+      "title": "11月26日更新公告丨合金装备联动＆黑潮爆破新赛季开启",
+      "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
+      "publishedAt": "2026-11-25",
+      "notes": "国服官方公告。修复涉及AZ3非预期可达位置、潮汐监狱加载、航天基地碰撞、长弓溪谷钻石皇后酒店异常卡死、巴克什蓝汀旅馆碰撞、零号大坝地下通道物资落点等。对应区域和路线必须复核。"
+    },
+    {
+      "id": "cn-official-patch-2026-12-03",
+      "title": "12月3日更新公告丨烽火世界杯庆典进行中＆蝶-临界剂量即将上线",
+      "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
+      "publishedAt": "2026-12-02",
+      "notes": "国服官方公告。修复AZ3部分显示异常点位，以及零号大坝坝顶绳索弱网状态下可到达非预期位置的问题。不得继续沿用未经复核的坝顶绳索路线和受影响AZ3标记。"
+    },
+    {
+      "id": "cn-official-patch-2026-12-10",
+      "title": "12月10日更新公告丨纵横巅峰赛本周开启＆季中平衡性调整",
+      "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
+      "publishedAt": "2026-12-09",
+      "notes": "国服官方公告。修复移动端长弓溪谷部分导致卡死的点位。相关位置需使用当前客户端重新确认。纵横巅峰赛为限时独立模式，非普通物资路线的默认模式。"
     }
   ],
   "leads": [
@@ -145,7 +173,11 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-card-old-academy",
@@ -165,7 +197,11 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-card-turbine-2f",
@@ -185,7 +221,11 @@
       ],
       "conflicts": [],
       "coordinateStatus": "not-mapped",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-card-turbine-3f",
@@ -206,7 +246,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "lootLead": "攻略称该房间可能产出高价值反应堆冷却核心；不是已核实的大红固定刷新坐标。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-card-pressurized-water-reactor",
@@ -228,7 +272,11 @@
         "楼层与桌面位置不一致，必须实机核对后才能落点。"
       ],
       "coordinateStatus": "not-mapped",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-card-stellarator",
@@ -250,7 +298,11 @@
         "桌面参照物描述有差异，需实机核对。"
       ],
       "coordinateStatus": "not-mapped",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-spent-fuel-red-building",
@@ -268,7 +320,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-spent-fuel-sculpture",
@@ -286,7 +342,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-academy-hall-left",
@@ -304,7 +364,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-academy-hall-right",
@@ -322,7 +386,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-academy-radiation-3f",
@@ -340,7 +408,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-power-left-control",
@@ -358,7 +430,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-power-storage",
@@ -376,7 +452,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-power-right-room",
@@ -394,7 +474,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-core-wash-hole",
@@ -412,7 +496,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-core-round-pit",
@@ -430,7 +518,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-turbine-control-2f",
@@ -448,7 +540,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-core-shutdown-control",
@@ -466,7 +562,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-coffin-zipline",
@@ -484,7 +584,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-coffin-corridor",
@@ -502,7 +606,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-wastewater-office",
@@ -520,7 +628,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-pwr-warehouse-2f",
@@ -538,7 +650,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-pwr-pit",
@@ -556,7 +672,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-pwr-control-2f",
@@ -574,7 +694,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-stellarator-2f",
@@ -592,7 +716,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-seawater-catwalk",
@@ -610,7 +738,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-seawater-bridge",
@@ -628,7 +760,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-keyloose-seawater-basement",
@@ -646,7 +782,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "攻略称23个固定位置中单局随机刷新5-10个；该点为候选刷新位置，未实机核验。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-transport-decon",
@@ -665,7 +805,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-academy-platform",
@@ -684,7 +828,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-spent-fuel-red-house",
@@ -703,7 +851,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-spent-fuel-round-platform",
@@ -722,7 +874,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-power-left-shelf",
@@ -741,7 +897,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-power-middle-shelf",
@@ -760,7 +920,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-core-left-lift",
@@ -779,7 +943,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-core-round-console",
@@ -798,7 +966,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-sarcophagus-left-house",
@@ -817,7 +989,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-wastewater-office",
@@ -836,7 +1012,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-wastewater-blue-tower",
@@ -855,7 +1035,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-pwr-warehouse",
@@ -874,7 +1058,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-seawater-underground-tank",
@@ -893,7 +1081,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-stellarator-radiation-room",
@@ -912,7 +1104,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "az3-red15-seawater-lower-underground",
@@ -931,7 +1127,11 @@
       "conflicts": [],
       "coordinateStatus": "not-mapped",
       "notes": "来源攻略归纳为15处露天专属大红候选点，可能刷新浓缩铀样本/反应堆冷却核心等；不代表每局必出，需按当前赛季实测。",
-      "map": "AZ3核电站"
+      "map": "AZ3核电站",
+      "seasonReview": {
+        "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
+        "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
+      }
     },
     {
       "id": "zero-card-visitor-2f",
@@ -951,7 +1151,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-visitor-1f-front",
@@ -971,7 +1175,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-admin-east-library",
@@ -991,7 +1199,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-admin-vault",
@@ -1011,7 +1223,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-small-power-2f",
@@ -1031,7 +1247,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-main-power-1f",
@@ -1051,7 +1271,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-main-power-tech",
@@ -1071,7 +1295,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-cement-office",
@@ -1091,7 +1319,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-cement-cart",
@@ -1111,7 +1343,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "zero-card-barracks-2f",
@@ -1131,7 +1367,11 @@
         "来源标题/摘要称8个核心点，正文分区逐项可拆出10个桌面/推车位置。"
       ],
       "verification": "unverified",
-      "coordinateStatus": "not-mapped"
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "RECHECK_TRAVERSAL_AND_CURRENT_MODE",
+        "note": "该批房卡线索为2026年7月社区资料，坐标未映射、未实测。官方12月3日修复坝顶绳索弱网非预期到达问题；凡涉及坝顶、绳索或路线假设必须按当前客户端复核。"
+      }
     },
     {
       "id": "longbow-card-s11-power-inner-room",
@@ -1149,7 +1389,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-crash-plane-event",
@@ -1167,7 +1411,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-fishing-village-no-event",
@@ -1185,7 +1433,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-checkpoint",
@@ -1203,7 +1455,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-blue-bay-frontdesk",
@@ -1221,7 +1477,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-queen-hotel-fountain",
@@ -1239,7 +1499,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-queen-hotel-restroom",
@@ -1257,7 +1521,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-queen-hotel-king",
@@ -1275,7 +1543,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "longbow-card-s11-queen-hotel-spade",
@@ -1293,7 +1565,11 @@
       "notes": "S11长弓溪谷2.0攻略线索；事件/任务状态会改变点位，必须按当前局内事件选择对应位置。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "S11_LEADS_RECHECK_AFTER_S12_FIXES",
+        "note": "该批线索明确来自S11（2026-09-16），不可直接当作S12正式点位。官方11月26日修复钻石皇后酒店异常卡死，12月10日又修复移动端部分卡死点；酒店及受影响通路须重新核对。"
+      }
     },
     {
       "id": "baksh-rangefinder-blue-city-east-house",
@@ -1311,7 +1587,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-bathhouse",
@@ -1329,7 +1609,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-market-medical",
@@ -1347,7 +1631,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-lanting-hotel",
@@ -1365,7 +1653,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-museum",
@@ -1383,7 +1675,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-doctor-task-vault",
@@ -1401,7 +1697,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-babel-pull-room",
@@ -1419,7 +1719,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-ocean-gym",
@@ -1437,7 +1741,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-interrogation-1",
@@ -1455,7 +1763,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-observation-left-room",
@@ -1473,7 +1785,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-tower-top-extract",
@@ -1491,7 +1807,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-tower-top-airdrop",
@@ -1509,7 +1829,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "baksh-rangefinder-tower-top-safe",
@@ -1527,7 +1851,11 @@
       "notes": "测距仪专属刷新线索，不等于通用大红；攻略称塔外6处、巴别塔内多处，同一位置也可能与其他专属藏品共享但不会同时刷新。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT",
+        "note": "原始来源发布日期为2026-10-15，早于国服S12「微光」2026-11-05上线；原资料误标为S12时期。巴克什在S12有地图/玩法调整，所有线索必须按当前布局重新核查，当前不得进入正式坐标或路线。"
+      }
     },
     {
       "id": "space-card-dorm3-2f",
@@ -1545,7 +1873,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-card-centrifuge-1f-glass",
@@ -1563,7 +1895,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-card-blue-room-2f",
@@ -1581,7 +1917,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-card-president-office-front",
@@ -1599,7 +1939,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-card-president-office-inner",
@@ -1617,7 +1961,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-card-command-staff-corridor",
@@ -1635,7 +1983,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-card-black-market-server",
@@ -1653,7 +2005,11 @@
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "spawnBehavior": "chance",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "tide-card-library",
@@ -1671,7 +2027,11 @@
       "conflicts": [],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "spawnBehavior": "chance"
+      "spawnBehavior": "chance",
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-card-west-yard-elevator",
@@ -1689,7 +2049,11 @@
       "conflicts": [],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "spawnBehavior": "chance"
+      "spawnBehavior": "chance",
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-card-admin-vault-door",
@@ -1707,7 +2071,11 @@
       "conflicts": [],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "spawnBehavior": "chance"
+      "spawnBehavior": "chance",
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-card-cell-south-1f-cabinet",
@@ -1725,7 +2093,11 @@
       "conflicts": [],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "spawnBehavior": "chance"
+      "spawnBehavior": "chance",
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-card-cell-south-2f-cabinet",
@@ -1743,7 +2115,11 @@
       "conflicts": [],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "spawnBehavior": "chance"
+      "spawnBehavior": "chance",
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-card-cell-middle-mattress",
@@ -1761,7 +2137,11 @@
       "conflicts": [],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "spawnBehavior": "chance"
+      "spawnBehavior": "chance",
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "space-red-s10-centrifuge-1f-medbed",
@@ -1779,7 +2159,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-centrifuge-1f-switch",
@@ -1797,7 +2181,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-centrifuge-2f-desk",
@@ -1815,7 +2203,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-centrifuge-2f-door-desk",
@@ -1833,7 +2225,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-centrifuge-server",
@@ -1851,7 +2247,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-dock-outside",
@@ -1869,7 +2269,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-dock-inside",
@@ -1887,7 +2291,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-dock-2f-computer",
@@ -1905,7 +2313,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-dock-2f-window",
@@ -1923,7 +2335,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "space-red-s10-dock-bar",
@@ -1941,7 +2357,11 @@
       "notes": "S10攻略记载的露天高价值点位，当前版本/赛季需复核；并非保证刷新大红。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "RECHECK_AFTER_COLLISION_PATCHES",
+        "note": "当前线索主要来自2026-01、2026-07及2026-10社区资料，均未实测。官方11月26日修复航天基地碰撞异常点位；相关楼层出入、通路和刷新位置必须重新核对。"
+      }
     },
     {
       "id": "tide-valuable-lead-library-outdoor",
@@ -1959,7 +2379,11 @@
       "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-valuable-lead-west-yard-top",
@@ -1977,7 +2401,11 @@
       "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-valuable-lead-admin-door-table",
@@ -1995,7 +2423,11 @@
       "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-valuable-lead-cell-south-lockers",
@@ -2013,7 +2445,11 @@
       "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-valuable-lead-canteen-wash",
@@ -2031,7 +2467,11 @@
       "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     },
     {
       "id": "tide-valuable-lead-screened-rest",
@@ -2049,7 +2489,11 @@
       "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
-      "conflicts": []
+      "conflicts": [],
+      "seasonReview": {
+        "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
+        "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
+      }
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -2106,5 +2550,12 @@
     "巴克什",
     "航天基地",
     "潮汐监狱"
-  ]
+  ],
+  "currentSeason": {
+    "region": "CN",
+    "season": "S12 微光",
+    "effectiveDate": "2026-11-05",
+    "auditedAt": "2026-12-14",
+    "rule": "Research leads are not active map points. Season review status blocks promotion until current-client confirmation. Special modes remain separate and must not inherit ordinary-mode positions."
+  }
 }
