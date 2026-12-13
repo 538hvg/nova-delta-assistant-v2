@@ -10,7 +10,7 @@
   };
   function normalize(text){
     return String(text??'').normalize('NFKC').toLowerCase()
-      .replace(/[，。！？、,.!?；;：:]/g,' ').replace(/\\s+/g,' ').trim();
+      .replace(/[，。！？、,.!?；;：:]/g,' ').replace(/\s+/g,' ').trim();
   }
   function parseVoiceCommand(input){
     const text=normalize(input);
