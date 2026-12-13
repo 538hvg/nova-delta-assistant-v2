@@ -19,4 +19,7 @@ const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
 assert.ok(app.includes('function addPoint(p){if(!p||!mapCoordinatesReady())'), 'point creation must re-check map readiness');
 assert.ok(app.includes('const target=mapPoint(e);if(!target)'), 'world calibration anchors must reject missing map coordinates');
+assert.ok(app.includes("if(!mapCoordinatesReady()){$('routeText').textContent='无法生成地图路线"), 'route generation must require a valid loaded map image');
+assert.ok(app.includes('const next=mapPoint(e);if(next){Object.assign(p,next)'), 'marker dragging must ignore unavailable map coordinates');
+assert.ok(app.includes("if(!current().transitions.some(t=>t.verified))"), 'cross-floor route must require verified transitions');
 console.log('Map coordinate guard tests passed.');
