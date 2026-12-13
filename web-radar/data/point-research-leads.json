@@ -152,6 +152,27 @@
       "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
       "publishedAt": "2026-12-09",
       "notes": "国服官方公告。修复移动端长弓溪谷部分导致卡死的点位。相关位置需使用当前客户端重新确认。纵横巅峰赛为限时独立模式，非普通物资路线的默认模式。"
+    },
+    {
+      "id": "ie123-password-room-locations-2026-12-13",
+      "title": "三角洲行动每日密码（含六图位置说明）",
+      "url": "https://www.ie123.com/y/tool/sanjiaozhou.html?is_preload=1",
+      "publishedAt": "2026-12-13",
+      "notes": "第三方页面于2026-12-13 22:00更新，包含六图当日码及密码房位置描述。仅将位置文字作为交叉参考；当日密码值不复制到常驻数据库，位置仍须在国服当前客户端实测。"
+    },
+    {
+      "id": "delta-code-password-room-locations",
+      "title": "三角洲行动密码房位置 - 六张地图密码门在哪",
+      "url": "https://delta-code.cn/maps",
+      "publishedAt": "2026-12-13",
+      "notes": "第三方六图密码房位置汇总；页面自述位置最后核对日期为2026-10-10，因此只作为第二来源。巴克什位置需特别对照S12地图改版。"
+    },
+    {
+      "id": "delta-code-daily-password-2026-12-14",
+      "title": "三角洲行动每日密码 - 今日密码房门禁码",
+      "url": "https://delta-code.cn/daily-password",
+      "publishedAt": "2026-12-14",
+      "notes": "第三方每日密码页面，显示2026-12-14当天六图密码，并声明每天00:00北京时间更新。仅用于当日动态查询；绝不能将密码数字固化到永久点位数据，游戏内不一致时以客户端为准。"
     }
   ],
   "leads": [
@@ -2494,6 +2515,162 @@
         "status": "OLD_OR_UNDATED_SOURCES_RECHECK",
         "note": "当前线索来自2025年旧攻略及发布日期不明确的社区汇总，未证明与国服S12一致。官方11月26日曾修复入局加载异常，但该公告不证明物资点位变化；所有房卡和刷新位置仍需当前客户端复核。"
       }
+    },
+    {
+      "id": "zero-password-room",
+      "map": "零号大坝",
+      "category": "card",
+      "type": "key",
+      "name": "每日密码房候选：主变电站地下通道",
+      "area": "主变电站与游客中心之间",
+      "floor": "地下通道/管道",
+      "positionDescription": "主变电站右侧井盖或地下入口下行，沿地下管道/通道前进至密码门。不同图示入口参照有差异，需当前客户端核对。",
+      "spawnBehavior": "fixed",
+      "verification": "unverified",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "conflicts": [
+        "密码值每日刷新，本条只记录位置不保存密码数字。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "房间位置为第三方攻略线索，尚未映射到地图坐标。",
+      "seasonReview": {
+        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED",
+        "note": "位置线索来自第三方页面，尚未在国服S12客户端实测。每日密码按自然日刷新，本库不保存旧密码；开局前必须查询当天密码并以游戏内为准。"
+      }
+    },
+    {
+      "id": "longbow-password-room",
+      "map": "长弓溪谷",
+      "category": "card",
+      "type": "key",
+      "name": "每日密码房候选：右下角地下入口",
+      "area": "地图右下角废弃村庄下方",
+      "floor": "地下通道",
+      "positionDescription": "地图右下角废弃村庄下方、靠近右侧撤离点区域；从地下阶梯入口下行至地下通道尽头查找密码门。",
+      "spawnBehavior": "fixed",
+      "verification": "unverified",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "conflicts": [
+        "入口与撤离点相对位置描述较粗，需当前底图和客户端复核。",
+        "密码值每日刷新，本条只记录位置不保存密码数字。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12长弓地图调整及12月维护涉及部分卡死点；不得仅凭旧攻略路线导航。",
+      "seasonReview": {
+        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; RECHECK_AFTER_S12_FIXES",
+        "note": "位置线索来自第三方页面，尚未坐标化。长弓S12地图调整且官方11月26日、12月10日公告修复过局部卡死点，入口与通路必须当前客户端复核。每日密码不存入永久数据库。"
+      }
+    },
+    {
+      "id": "baksh-password-room",
+      "map": "巴克什",
+      "category": "card",
+      "type": "key",
+      "name": "每日密码房候选：大浴场北侧后勤通道",
+      "area": "大浴场/老浴场",
+      "floor": "地面层/后勤通道",
+      "positionDescription": "第三方资料指向大浴场（部分来源称老浴场）北侧或后勤通道附近；需按S12巴克什2.0当前布局重新找门。",
+      "spawnBehavior": "fixed",
+      "verification": "unverified",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "conflicts": [
+        "来源对浴场名称、门外/后勤通道的表述不完全一致。",
+        "巴克什S12改版，旧入口描述不能直接视为当前坐标。",
+        "密码值每日刷新，本条只记录位置不保存密码数字。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "本条仅为位置线索，不继承预改版图层、路线或模式数据。",
+      "seasonReview": {
+        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; S12_LAYOUT_RECHECK_REQUIRED",
+        "note": "巴克什S12地图/玩法重做。第三方位置线索对浴场名称及门外、后勤通道描述有差异；必须对照S12当前客户端逐项确认，不能按旧图定位。每日密码不存入永久数据库。"
+      }
+    },
+    {
+      "id": "space-city-password-room",
+      "map": "航天基地",
+      "category": "card",
+      "type": "key",
+      "name": "每日密码房候选：工业区组装室二楼",
+      "area": "地图右侧工业区/组装室",
+      "floor": "2F",
+      "positionDescription": "地图右侧工业区组装室二楼；部分攻略称其在牢二复活点附近，当前需按游戏内地标核对。",
+      "spawnBehavior": "fixed",
+      "verification": "unverified",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "conflicts": [
+        "部分资料对“牢二复活点”与组装室地标关系描述不清，需当前客户端核验。",
+        "密码值每日刷新，本条只记录位置不保存密码数字。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "不代表该区域其他刷新物资已确认。",
+      "seasonReview": {
+        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; COLLISION_RECHECK_REQUIRED",
+        "note": "位置线索来自第三方页面，楼层和地标关系尚未实测；航天基地官方11月26日修复过部分碰撞异常，需当前客户端确认可走通路。每日密码不存入永久数据库。"
+      }
+    },
+    {
+      "id": "tide-password-room",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "每日密码房候选：行政区一楼大厅",
+      "area": "监狱行政区",
+      "floor": "1F大厅楼梯转角",
+      "positionDescription": "行政区一楼大厅楼梯转角处查找密码门。",
+      "spawnBehavior": "fixed",
+      "verification": "unverified",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "conflicts": [
+        "位置尚未通过当前客户端实测。",
+        "密码值每日刷新，本条只记录位置不保存密码数字。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "当前线索不证明房内具体物资刷新内容。",
+      "seasonReview": {
+        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED",
+        "note": "位置线索来自第三方页面，尚未在国服S12客户端实测；官方11月26日公告提及潮汐监狱加载时间修复，但未宣称密码房坐标变化。每日密码不存入永久数据库。"
+      }
+    },
+    {
+      "id": "az3-password-room",
+      "map": "AZ3核电站",
+      "category": "card",
+      "type": "key",
+      "name": "每日密码房候选：海水处理区西侧玻璃房",
+      "area": "海水处理区西侧",
+      "floor": "地面层/独栋玻璃房",
+      "positionDescription": "海水处理区西侧独栋玻璃房附近查找密码门；当前资料没有证明普通AZ3与AZ3-超临界的密码房规则完全相同。",
+      "spawnBehavior": "fixed",
+      "verification": "unverified",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "conflicts": [
+        "普通AZ3与AZ3-超临界模式兼容性未经验证，不能跨模式套用。",
+        "密码值每日刷新，本条只记录位置不保存密码数字。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "不纳入超临界模式路线，除非单独实测确认。",
+      "seasonReview": {
+        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; SUPERCRITICAL_COMPATIBILITY_UNVERIFIED",
+        "note": "位置线索来自第三方页面，仅能视为普通AZ3的待核验候选。国服AZ3-超临界是独立限时模式，密码房位置和规则未独立确认，不能直接继承。每日密码不存入永久数据库。"
+      }
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -2557,5 +2734,16 @@
     "effectiveDate": "2026-11-05",
     "auditedAt": "2026-12-14",
     "rule": "Research leads are not active map points. Season review status blocks promotion until current-client confirmation. Special modes remain separate and must not inherit ordinary-mode positions."
+  },
+  "passwordRoomPolicy": {
+    "rule": "Daily four-digit passwords are volatile values and must never be stored as permanent POIs or committed to the static research catalog.",
+    "refresh": "Fetch a same-day source before each session; check date and map name; preserve leading zeros; final truth is the in-game keypad.",
+    "lastResearchDate": "2026-12-14",
+    "sources": [
+      "ie123-password-room-locations-2026-12-13",
+      "delta-code-password-room-locations",
+      "delta-code-daily-password-2026-12-14"
+    ],
+    "notes": "Six location leads have been added as unverified text only; none has x/y coordinates or a formal verification state."
   }
 }
