@@ -40,7 +40,9 @@ function validateDataset(data){
  const capture=data.capture||{};
  if(!Number.isFinite(capture.sample_rate_hz)||capture.sample_rate_hz<8000)errors.push('采样率缺失或无效');
  if(!Number.isInteger(capture.fft_size)||capture.fft_size<256)errors.push('FFT 窗口长度无效');
+ if(!Number.isInteger(capture.window_samples)||capture.window_samples!==capture.fft_size)errors.push('窗口样本数与 FFT 长度不一致');
  if(!Number.isFinite(capture.window_duration_ms)||capture.window_duration_ms<=0)errors.push('窗口时长无效');
+ else if(Number.isFinite(capture.sample_rate_hz)&&Number.isInteger(capture.window_samples)&&Math.abs(capture.window_duration_ms-capture.window_samples/capture.sample_rate_hz*1000)>.1)errors.push('窗口时长与采样率/样本数不一致');
  if(!Array.isArray(data.events))errors.push('events 必须是数组');
  else{
   const ids=new Set();let lastTime=-1;
@@ -49,10 +51,11 @@ function validateDataset(data){
    if(!event||typeof event!=='object'){errors.push(prefix+'记录无效');return}
    if(!Number.isInteger(event.event_index)||event.event_index<1||ids.has(event.event_index))errors.push(prefix+'编号缺失或重复');
    ids.add(event.event_index);
-   if(!Number.isFinite(event.elapsed_ms)||event.elapsed_ms<lastTime)errors.push(prefix+'时间戳无效或未按时间排序');
+   if(!Number.isFinite(event.elapsed_ms)||event.elapsed_ms<0||event.elapsed_ms<lastTime)errors.push(prefix+'时间戳无效或未按时间排序');
    else lastTime=event.elapsed_ms;
    if(event.label!==null&&!['human_player_footstep','ai_soldier_footstep','not_footstep','uncertain'].includes(event.label))errors.push(prefix+'标签不在允许列表');
    if(event.label!==null&&event.label_source!=='human')errors.push(prefix+'人工标签来源标记缺失');
+   if(event.label!==null&&(!Number.isFinite(event.labelled_elapsed_ms)||event.labelled_elapsed_ms<event.elapsed_ms))errors.push(prefix+'人工标注时间缺失或早于事件');
    const f=event.features||{};
    ['rms','peak','spectral_centroid','spectral_flux','low_band_ratio','mid_band_ratio','high_band_ratio','zero_crossing_rate'].forEach(key=>{
     if(!Number.isFinite(f[key]))errors.push(prefix+'特征 '+key+' 缺失或非有限数值');
@@ -60,7 +63,7 @@ function validateDataset(data){
    ['rms','peak','spectral_centroid','spectral_flux'].forEach(key=>{if(Number.isFinite(f[key])&&f[key]<0)errors.push(prefix+'特征 '+key+' 不能为负数')});
    ['low_band_ratio','mid_band_ratio','high_band_ratio','zero_crossing_rate'].forEach(key=>{if(Number.isFinite(f[key])&&(f[key]<0||f[key]>1))errors.push(prefix+'特征 '+key+' 超出 0–1 范围')});
    const ratios=['low_band_ratio','mid_band_ratio','high_band_ratio'].map(k=>f[k]);
-   if(ratios.every(Number.isFinite)&&Math.abs(ratios.reduce((x,y)=>x+y,0)-1)>.03)errors.push(prefix+'频段比例之和偏离 1');
+   if(ratios.every(Number.isFinite)){const total=ratios.reduce((x,y)=>x+y,0);if(total>.001&&Math.abs(total-1)>.03)errors.push(prefix+'频段比例之和偏离 1');}
   });
  }
  return {valid:errors.length===0,errors};
