@@ -77,6 +77,7 @@
       card.append(top);
       card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
       card.append(make('p',lead.positionDescription,'research-lead-description'));
+      if (lead.modeApplicability) card.append(make('div','模式适用性：'+lead.modeApplicability,'research-lead-warning'));
       if (lead.seasonReview?.note) card.append(make('div','赛季复核：'+lead.seasonReview.note,'research-lead-warning'));
       if (lead.conflicts?.length) card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
       const button = make('button','带入点位表单','research-lead-use');
