@@ -292,6 +292,41 @@
       "url": "https://www.dianjingfeng.com/gl/95871.html",
       "publishedAt": "2026-11-19",
       "notes": "社区攻略称外接数据卡正式实装后品质为紫色（早期爆料的小红说法有误），价值约1.8万；仅作为品质纠错线索，入游戏核对后再决定是否排除。"
+    },
+    {
+      "id": "cn-official-s12-collectible-rarity-2026-11-05",
+      "title": "国服S12「微光」11月5日更新公告：新增收集品品质",
+      "url": "https://store.steampowered.com/news/app/2507950/view/676261964507253470?l=schinese",
+      "publishedAt": "2026-11-05",
+      "notes": "官方确认S12新增收集品品质：红色为等离子切割机、中子探测器、王后棋子；金色为核电池；紫色为外接数据卡。此条仅用于官方物品品质和赛季存在性，不提供地图点位。"
+    },
+    {
+      "id": "queen-piece-normal-ops-report-2026-12-10",
+      "title": "S12赛季新红王后棋子普通烽火地带获取报告",
+      "url": "https://m.yaoqigh.com/article/2906",
+      "publishedAt": "2026-12-10",
+      "notes": "社区作者称在普通零号大坝保险箱摸到王后棋子，并报告大小保险箱、衣服可出；另有航天码头、监狱总裁区域露天拾取报告。文章说精确露天点位仍待进一步测试。此为社区报告，不是官方刷新表。"
+    },
+    {
+      "id": "queen-piece-zero-dam-outdoor-videos-2026-12-11-12",
+      "title": "王后棋子零号大坝露天刷新点视频",
+      "url": "https://www.douyin.com/video/7718270265281183481",
+      "publishedAt": "2026-12-12",
+      "notes": "短视频标题声称零号大坝有9个露天刷新位置；同日另一创作者视频标题声称12个。视频暂无可检索文字转录，因此保留数量冲突，不生成具体点位和坐标。"
+    },
+    {
+      "id": "queen-piece-space-city-outdoor-video-2026-12-12",
+      "title": "S12航天基地王后棋子露天刷新点位视频",
+      "url": "https://www.iqiyi.com/a_ekj37hbdnx.html",
+      "publishedAt": "2026-12-12",
+      "notes": "创作者节目列表包含2026-12-12航天基地王后棋子露天刷新点位专题。当前索引没有文字转录和精确位置，不能把它记为具体POI坐标。"
+    },
+    {
+      "id": "nuclear-battery-preseason-container-hints-2026-10-27",
+      "title": "S12预热：核电池等新藏品详情与出货位置（旧版社区线索）",
+      "url": "https://m.duote.com/tech/202610/883213.html",
+      "publishedAt": "2026-10-27",
+      "notes": "赛季上线前攻略提到核电池可能从航空箱、高级储物箱、野外物资堆、水泥车和士兵掉落盒获取。品质后来由国服官方确认为金色；容器渠道仍只是赛季前社区线索，必须当前客户端复核，不能据此生成固定地图点。"
     }
   ],
   "leads": [
@@ -3516,6 +3551,70 @@
       "modeRule": "AZ3 source does not specify difficulty or mode; do not inherit these leads to AZ3-Supercritical.",
       "coordinateStatus": "not-mapped",
       "notes": "7条是文字候选位置，不是NOVA已验证坐标或固定刷新保证。"
+    },
+    "queen-chess-piece": {
+      "item": "王后棋子",
+      "rarity": "red",
+      "officialRaritySource": "cn-official-s12-collectible-rarity-2026-11-05",
+      "regularOperationsAvailability": "COMMUNITY_REPORTED; NOT_INDEPENDENTLY_VERIFIED",
+      "reportedRegularOperationChannels": [
+        "大型保险箱",
+        "小型保险箱",
+        "衣服"
+      ],
+      "reportedOutdoorSpawns": {
+        "status": "REPORTED_RANDOM_BY_MAP; EXACT_POINTS_NOT_TRANSCRIBED",
+        "mapCoverageClaims": [
+          "社区报告称普通烽火地带各地图均有独立随机露天点位；尚无可核验的逐图坐标清单。"
+        ],
+        "specificVideoCoverage": {
+          "零号大坝": {
+            "reportedCounts": [
+              9,
+              12
+            ],
+            "status": "CONFLICTING_CREATOR_VIDEO_TITLES; NO_TRANSCRIPT"
+          },
+          "航天基地": {
+            "reportedDate": "2026-12-12",
+            "status": "VIDEO_TOPIC_INDEXED; NO_TRANSCRIPT"
+          },
+          "潮汐监狱": {
+            "reportedArea": "总裁相关区域",
+            "status": "COMMUNITY_PICKUP_REPORT_ONLY"
+          }
+        }
+      },
+      "peakMatchAcquisition": "社区报告称可通过纵横巅峰赛纵横币预选/兑换奖励；同一物品也被报告可在普通烽火地带获取，因此不能标成巅峰赛专属。",
+      "coordinateStatus": "not-mapped",
+      "independentSourceCount": 1,
+      "sourceIds": [
+        "cn-official-s12-collectible-rarity-2026-11-05",
+        "queen-piece-normal-ops-report-2026-12-10",
+        "queen-piece-zero-dam-outdoor-videos-2026-12-11-12",
+        "queen-piece-space-city-outdoor-video-2026-12-12"
+      ],
+      "rule": "加入红色目标筛选。普通模式保险箱/衣服渠道与露天点位目前为社区报告；不把创作者视频标题中的点位数量当作已确认坐标，不生成地图标记。"
+    },
+    "nuclear-battery": {
+      "item": "核电池",
+      "rarity": "gold",
+      "officialRaritySource": "cn-official-s12-collectible-rarity-2026-11-05",
+      "communityContainerHints": [
+        "航空箱",
+        "高级储物箱",
+        "野外物资堆",
+        "水泥车",
+        "AI士兵掉落盒"
+      ],
+      "channelEvidenceStatus": "PRESEASON_COMMUNITY_HINTS_ONLY; REQUIRES_CN_S12_IN_GAME_RECHECK",
+      "mapCoverage": "not-established",
+      "coordinateStatus": "not-mapped",
+      "sourceIds": [
+        "cn-official-s12-collectible-rarity-2026-11-05",
+        "nuclear-battery-preseason-container-hints-2026-10-27"
+      ],
+      "rule": "加入金色目标筛选。官方确认品质为金色；容器渠道来自赛季前社区攻略，必须通过国服当前客户端复核，不能当作已确认概率或地图专属点位。"
     }
   },
   "lootEligibility": {
@@ -3533,6 +3632,35 @@
         "status": "EXCLUDE_FROM_GOLD_PLUS_CANDIDATES_PENDING_IN_GAME_CONFIRMATION",
         "notes": "S12正式实装品质可能为紫色，不应沿用早期“小红”爆料；须以游戏内品质颜色为准。"
       }
-    ]
+    ],
+    "confirmedOfficialS12Items": [
+      {
+        "item": "王后棋子",
+        "rarity": "red",
+        "sourceId": "cn-official-s12-collectible-rarity-2026-11-05"
+      },
+      {
+        "item": "核电池",
+        "rarity": "gold",
+        "sourceId": "cn-official-s12-collectible-rarity-2026-11-05"
+      },
+      {
+        "item": "等离子切割机",
+        "rarity": "red",
+        "sourceId": "cn-official-s12-collectible-rarity-2026-11-05"
+      },
+      {
+        "item": "中子探测器",
+        "rarity": "red",
+        "sourceId": "cn-official-s12-collectible-rarity-2026-11-05"
+      },
+      {
+        "item": "外接数据卡",
+        "rarity": "purple",
+        "sourceId": "cn-official-s12-collectible-rarity-2026-11-05",
+        "includeInGoldRedFilter": false
+      }
+    ],
+    "notes": "S12 official CN rarity list overrides pre-season leaks: Queen Chess Piece red, Nuclear Battery gold, Plasma Cutter red, Neutron Detector red, External Data Card purple. Rarity confirmation is separate from spawn location and mode verification."
   }
 }
