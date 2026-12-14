@@ -24,6 +24,20 @@
     return 'recheck';
   }
 
+  // Heuristic issue tags help reviewers sort conflicts; they do not resolve them.
+  function conflictKinds(lead) {
+    const text = (lead.conflicts || []).join(' ') + ' ' + (lead.positionDescription || '');
+    const kinds = [];
+    if (/模式|超临界|普通AZ3|适用性|MODE_UNSPECIFIED/.test(text)) kinds.push('模式适用性');
+    if (/楼层|1F|2F|一楼|二楼|三楼|桌面|位置|入口|通道|地标|参照物|方向/.test(text)) kinds.push('位置/楼层描述');
+    if (/数量|个核心点|逐项|拆出|数量差|计数/.test(text)) kinds.push('数量统计');
+    if (/刷新|概率|每局|固定|随机|密码值|每日/.test(text)) kinds.push('刷新机制');
+    if (/容器|房卡|大红|密钥|物资类型|分类/.test(text)) kinds.push('物资/点位类型');
+    if (/赛季|版本|改版|修复|当前布局|补丁|旧入口/.test(text)) kinds.push('版本时效');
+    if (!kinds.length && (lead.conflicts || []).length) kinds.push('其他待核对');
+    return kinds;
+  }
+
   function selectedMap() {
     const value = $('mapSelect')?.value;
     return MAPS.includes(value) ? value : '零号大坝';
@@ -117,6 +131,9 @@
     const recheckCount = mapLeads.filter(lead => seasonBucket(lead) === 'recheck').length;
     const conflictCount = mapLeads.filter(lead => lead.conflicts?.length > 0).length;
     const multiSourceCount = mapLeads.filter(lead => (lead.sourceIds?.length || 0) > 1).length;
+    const issueCounts = new Map();
+    for (const lead of mapLeads) for (const kind of conflictKinds(lead)) issueCounts.set(kind, (issueCounts.get(kind) || 0) + 1);
+    const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count).join('、') || '暂无已登记冲突';
     const mapBreakdown = MAPS.filter(map => map !== '全部地图').map(map => {
       const count = dataset.leads.filter(lead => lead.map === map).length;
       return map + ' ' + count;
@@ -125,12 +142,12 @@
       ? '六图并行视图：当前筛选 ' + leads.length + ' / 共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + '、旧赛季/旧资料 ' + historicalCount +
         '、版本或实机待复核 ' + recheckCount + '；来源冲突 ' + conflictCount +
-        '、多来源 ' + multiSourceCount + '。分布：' + mapBreakdown +
+        '、多来源 ' + multiSourceCount + '。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
         '。全部仍未映射坐标、未实测确认。'
       : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
         recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
-        ' 条。全部仍未映射坐标、未实测确认。';
+        ' 条。冲突类型（启发式）：' + issueSummary + '。全部仍未映射坐标、未实测确认。';
     const list = $('researchLeadList');
     list.replaceChildren();
     if (!leads.length) {
@@ -154,7 +171,11 @@
       card.append(make('div', reviewLabel, 'research-lead-warning'));
       if (lead.modeApplicability) card.append(make('div','模式适用性：'+lead.modeApplicability,'research-lead-warning'));
       if (lead.seasonReview?.note) card.append(make('div','赛季复核：'+lead.seasonReview.note,'research-lead-warning'));
-      if (lead.conflicts?.length) card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
+      if (lead.conflicts?.length) {
+        const kinds = conflictKinds(lead);
+        card.append(make('div','待核对类型（自动归类，不代表已解决）：' + kinds.join('、'),'research-lead-warning'));
+        card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
+      }
       appendSourceDetails(card, lead);
       const button = make('button','带入点位表单','research-lead-use');
       button.type = 'button';
