@@ -373,6 +373,20 @@
       "url": "https://deltaforce.garena.com/en/news/announcement/GWPGVY",
       "publishedAt": "2026-11-07",
       "notes": "官方S12赛季更新公告；确认新增红色收藏品等赛季内容。公告未将这些新红色收藏品逐一绑定到AZ3地图专属刷新点，因此仅作赛季物品存在性/时效背景，不证明AZ3专属属性或具体点位。"
+    },
+    {
+      "id": "dfloadout-tide-prison-map-2026-12-09",
+      "title": "Tide Prison interactive supply map and floor layers",
+      "url": "https://dfloadout.gg/en/ban-do/nguc-giam-thuy-trieu",
+      "publishedAt": "2026-12-09",
+      "notes": "第三方互动地图于2026-12-03加入潮汐监狱、12-09新增室内实时定位；列出28类补给标记、1F至4F楼层及各类标记数量。可证明其地图数据库存在这些分类/标记，不等于国服官方坐标或当前每局实测；具体坐标须逐点对照游戏内。普通鸟窝分类与黄金鸟窝收集奖励链分开；后者不纳入NOVA资源路线。"
+    },
+    {
+      "id": "deltaforce-th-tide-keycards-2026-10-31",
+      "title": "All Tide Prison Keycards in Delta Force and Their Rooms",
+      "url": "https://deltaforce.th.gl/guides/all-tide-prison-keycards",
+      "publishedAt": "2026-10-31",
+      "notes": "社区数据整理称潮汐监狱有15种房卡、10把房间钥匙对应13个Locked Point标记；区分房卡刷新来源、门禁卡与钥匙房门标记。资料截至2026-10-31，早于S12；仅用于房卡/钥匙房目录查漏，不视为S12当前坐标实测。"
     }
   ],
   "leads": [
