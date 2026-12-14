@@ -202,7 +202,9 @@
       "title": "Zero Dam loot route and container counts",
       "url": "https://www.deltagamehub.com/maps/zero-dam-loot-route",
       "publishedAt": "2026-07-21",
-      "notes": "Community aggregate counts self-reported checked 2026-07-21. Mode-specific totals only; not room assignments and not S12 in-game verified."
+      "notes": "Delta Game Hub页面列出零号大坝普通行动280、机密行动278个物资标记，合计28类；页面标注最近核对2026-07-21，并称数量来自官方地图标记。包含开放、门卡、行动开启及随机候选容器，不能视为每局刷新数。与好游快爆图层的若干类别计数存在差异，需逐类核对模式、图层版本和类别命名；不直接导入坐标。",
+      "datasetCheckedAt": "2026-07-21",
+      "datasetScope": "ordinary_and_confidential_28_container_categories"
     },
     {
       "id": "SRC-ZD-003",
