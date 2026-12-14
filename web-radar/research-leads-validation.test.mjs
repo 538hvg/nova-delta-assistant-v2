@@ -126,7 +126,7 @@ assert.ok(tideFreeSafes.every(lead => lead.countMeaning.includes('not_additive_t
   'free-safe subset must not be double-counted or assigned guessed coordinates');
 const tideAviationCases = data.leads.filter(lead => lead.id.startsWith('tide-aviation-case-'));
 assert.equal(tideAviationCases.length, 6, 'six historical Tide Prison aviation-case locations must remain separately reviewable');
-assert.ok(tideAviationCases.every(lead => lead.seasonReview.status === 'S12_GUIDE_CANDIDATE_RECHECK_CLIENT' &&
+assert.ok(tideAviationCases.every(lead => lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
   lead.coordinateStatus === 'not-mapped'), 'historical aviation-case leads must remain unmapped and blocked pending S12 review');
 const tideKeyRooms = data.leads.filter(lead => lead.id.startsWith('tide-keyroom-'));
 assert.equal(tideKeyRooms.length, 13, 'thirteen Tide Prison keycard-use room candidates must remain separately reviewable');
