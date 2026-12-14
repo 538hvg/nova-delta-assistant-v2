@@ -115,6 +115,14 @@ assert.equal(quality.event_count,3);assert.equal(quality.labelled_count,2);asser
 const emptyQuality=summarizeDatasetQuality({events:[]});assert.equal(emptyQuality.event_count,0);assert.equal(emptyQuality.events_per_minute,null);
 const invalidQuality=summarizeDatasetQuality({events:[{elapsed_ms:10,label:null,features:{}}]});assert.equal(invalidQuality.invalid_core_feature_count,1,'missing core features are counted for quality review');
 
+const summarizeCaptureProfiles=sandbox.window.NovaAudioAnalysis.summarizeCaptureProfiles;
+const profileA={capture:{sample_rate_hz:48000,channel_count:2,fft_size:2048,window_samples:2048,source:'system_loopback'}};
+const profileB={capture:{sample_rate_hz:48000,channel_count:2,fft_size:2048,window_samples:2048,source:'system_loopback'}};
+const consistentProfiles=summarizeCaptureProfiles([profileA,profileB]);assert.equal(consistentProfiles.profile_count,1);assert.equal(consistentProfiles.needs_separate_review,false);
+const differentProfile={capture:{sample_rate_hz:44100,channel_count:1,fft_size:4096,window_samples:4096,source:'system_loopback'}};
+const mixedProfiles=summarizeCaptureProfiles([profileA,differentProfile]);assert.equal(mixedProfiles.profile_count,2);assert.ok(mixedProfiles.differing_fields.includes('sample_rate_hz'));assert.ok(mixedProfiles.differing_fields.includes('channel_count'));assert.equal(mixedProfiles.needs_separate_review,true);
+const missingProfile=summarizeCaptureProfiles([{capture:{}}]);assert.ok(missingProfile.unknown_fields.includes('sample_rate_hz'));assert.equal(missingProfile.needs_separate_review,true);
+
 const validateCollection=sandbox.window.NovaAudioAnalysis.validateCollection;
 const sessionA=structuredClone(validDataset);sessionA.dataset_id='session-a';sessionA.events[0].session_id='session-a';
 const sessionB=structuredClone(validDataset);sessionB.dataset_id='session-b';sessionB.events[0].session_id='session-b';
