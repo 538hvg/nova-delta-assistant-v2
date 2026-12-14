@@ -360,9 +360,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
     },
     {
       "id": "az3-card-old-academy",
@@ -387,9 +388,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
     },
     {
       "id": "az3-card-turbine-2f",
@@ -414,9 +416,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
     },
     {
       "id": "az3-card-turbine-3f",
@@ -442,9 +445,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
     },
     {
       "id": "az3-card-pressurized-water-reactor",
@@ -471,9 +475,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
     },
     {
       "id": "az3-card-stellarator",
@@ -500,9 +505,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
     },
     {
       "id": "az3-keyloose-spent-fuel-red-building",
@@ -1076,9 +1082,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-academy-platform",
@@ -1102,9 +1109,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-spent-fuel-red-house",
@@ -1128,9 +1136,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-spent-fuel-round-platform",
@@ -1154,9 +1163,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-power-left-shelf",
@@ -1180,9 +1190,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-power-middle-shelf",
@@ -1206,9 +1217,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-core-left-lift",
@@ -1232,9 +1244,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-core-round-console",
@@ -1258,9 +1271,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-sarcophagus-left-house",
@@ -1284,9 +1298,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-wastewater-office",
@@ -1310,9 +1325,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-wastewater-blue-tower",
@@ -1336,9 +1352,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-pwr-warehouse",
@@ -1362,9 +1379,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-seawater-underground-tank",
@@ -1388,9 +1406,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-stellarator-radiation-room",
@@ -1414,9 +1433,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "az3-red15-seawater-lower-underground",
@@ -1440,9 +1460,10 @@
         "status": "RECHECK_AFTER_S12_PATCHES; NOT_VERIFIED_FOR_SUPERCRITICAL",
         "note": "该批线索来源主要为2026年6—7月，早于国服S12；官方11月26日及12月3日公告修复过AZ3非预期可达/显示异常点位。仅作普通AZ3的历史候选，须按当前客户端复核；严禁直接套用到限时「AZ3-超临界」。"
       },
-      "candidateLocationPattern": "unknown",
-      "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
     },
     {
       "id": "zero-card-visitor-2f",
@@ -4107,6 +4128,6 @@
       "chance": "来源称该候选位置的内容概率出现，不保证每局刷新。",
       "unknown": "内容是否出现及其概率未知。"
     },
-    "note": "三个维度独立记录。旧spawnBehavior保留用于兼容；不得将固定候选位置解释为固定必刷。"
+    "note": "三个维度独立记录。旧spawnBehavior保留用于兼容；不得将固定候选位置解释为固定必刷。 对历史spawnBehavior为unknown的线索，若新增spawnEvidenceBasis，可基于明确的来源文字细化三个维度；旧字段保留unknown，不视为冲突。"
   }
 }
