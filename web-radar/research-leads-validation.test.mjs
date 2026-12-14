@@ -63,7 +63,7 @@ assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
   source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
   'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
-assert.equal(summary.total, 154, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates and ten historical Tide Prison red-loot candidates');
+assert.equal(summary.total, 160, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates and ten historical Tide Prison red-loot candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
@@ -120,6 +120,10 @@ assert.ok(data.leads.filter(lead => lead.id.endsWith('-password-room')).every(le
   'password-room research must remain text-only until manually verified');
 assert.ok(data.passwordRoomPolicy?.rule?.includes('never be stored as permanent'),
   'daily passwords must not be treated as permanent POI data');
+const tideAviationCases = data.leads.filter(lead => lead.id.startsWith('tide-aviation-case-'));
+assert.equal(tideAviationCases.length, 6, 'six historical Tide Prison aviation-case locations must remain separately reviewable');
+assert.ok(tideAviationCases.every(lead => lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
+  lead.coordinateStatus === 'not-mapped'), 'historical aviation-case leads must remain unmapped and blocked pending S12 review');
 const tideKeyRooms = data.leads.filter(lead => lead.id.startsWith('tide-keyroom-'));
 assert.equal(tideKeyRooms.length, 13, 'thirteen Tide Prison keycard-use room candidates must remain separately reviewable');
 assert.ok(tideKeyRooms.every(lead => lead.reviewFlags.includes('key_use_location_not_key_item_spawn') &&
