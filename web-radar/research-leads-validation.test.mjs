@@ -63,13 +63,13 @@ assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
   source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
   'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
-assert.equal(summary.total, 164, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates and ten historical Tide Prison red-loot candidates');
+assert.equal(summary.total, 173, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates and ten historical Tide Prison red-loot candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
   'every lead must explicitly state whether its game-mode applicability is known');
 const modeUnconfirmed = data.leads.filter(lead => lead.reviewFlags?.includes('mode_applicability_unconfirmed'));
-assert.equal(modeUnconfirmed.length, 140, 'the 124 legacy leads with unspecified modes must remain explicitly unconfirmed');
+assert.equal(modeUnconfirmed.length, 149, 'the 124 legacy leads with unspecified modes must remain explicitly unconfirmed');
 assert.ok(modeUnconfirmed.every(lead => lead.modeApplicability.includes('不默认归入')),
   'unspecified modes must not silently default to standard or limited modes');
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
@@ -132,6 +132,13 @@ const tideKeyRooms = data.leads.filter(lead => lead.id.startsWith('tide-keyroom-
 assert.equal(tideKeyRooms.length, 13, 'thirteen Tide Prison keycard-use room candidates must remain separately reviewable');
 assert.ok(tideKeyRooms.every(lead => lead.reviewFlags.includes('key_use_location_not_key_item_spawn') &&
   lead.coordinateStatus === 'not-mapped'), 'Tide Prison key-use doors must not be confused with key item spawns');
+const tideS12Red = data.leads.filter(lead => lead.id.startsWith('tide-red-s12-'));
+assert.equal(tideS12Red.length, 9, 'nine S12-period Tide Prison Sea Tears candidates must remain individually reviewable');
+assert.ok(tideS12Red.every(lead => lead.sourceIds.includes('51wan-tide-sea-tears-2026-12-04') &&
+  lead.seasonReview.status === 'S12_GUIDE_CANDIDATE_RECHECK_CLIENT' &&
+  lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified' &&
+  lead.reviewFlags.includes('mode_applicability_unconfirmed')),
+  'S12 Tide Prison red-loot candidates must remain sourced, unmapped, and explicitly unverified');
 const tideHistoricalRed = data.leads.filter(lead => lead.id.startsWith('tide-red-sea-tear-'));
 assert.equal(tideHistoricalRed.length, 10, 'ten historical Sea Tears candidate locations must remain individually reviewable');
 assert.ok(tideHistoricalRed.every(lead => lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
