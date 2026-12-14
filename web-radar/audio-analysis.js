@@ -10,7 +10,7 @@ function features(time,frequency,previous,sampleRate=48000){
  const binHz=sampleRate/Math.max(2,frequency.length*2);
  for(let i=0;i<frequency.length;i++){
   const db=frequency[i],mag=Number.isFinite(db)?Math.pow(10,db/20):0,power=mag*mag,hz=i*binHz;
-  total+=mag;weighted+=mag*i;
+  total+=mag;weighted+=mag*hz;
   if(hz>=80&&hz<400)low+=power;else if(hz>=400&&hz<2000)mid+=power;else if(hz>=2000&&hz<=8000)high+=power;
   if(previous)flux+=Math.max(0,mag-(previous[i]||0));
  }
