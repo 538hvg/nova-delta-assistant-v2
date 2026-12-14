@@ -110,7 +110,7 @@
   function repeatedPositionDescriptions(leads) {
     const groups = new Map();
     for (const lead of leads) {
-      const description = String(lead.positionDescription || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+      const description = String(lead.positionDescription || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
       if (!description) continue;
       const key = lead.map + '|' + description;
       const group = groups.get(key) || { map: lead.map, description, leads: [] };
@@ -119,6 +119,21 @@
     }
     return [...groups.values()].filter(group => group.leads.length > 1)
       .sort((a,b) => b.leads.length-a.leads.length || a.description.localeCompare(b.description,'zh-CN'));
+  }
+
+  function locationReviewReason(lead) {
+    const reasons = [];
+    if (lead.evidenceScope === 'pre_s12_map_candidate') reasons.push('S12前旧布局候选，当前巴克什2.0布局尚未复核');
+    if (lead.evidenceScope === 'area_only_candidate' || lead.locationPrecision === 'area_only') reasons.push('仅区域级证据，尚不足以落成精确POI');
+    if (/待核实|待确认/.test(String(lead.floor || ''))) reasons.push('楼层/垂直位置仍待核实');
+    if (/具体桌面待图示核实|当前需按游戏内地标核对|重新找门/.test(String(lead.positionDescription || ''))) reasons.push('原描述明确要求图示或当前客户端再次定位');
+    if (lead.locationPrecision === 'unresolved') reasons.push('具体房间或子位置尚未解决');
+    return [...new Set(reasons)];
+  }
+
+  function locationReviewItems(leads) {
+    return leads.map(lead => ({ lead, reasons: locationReviewReason(lead) }))
+      .filter(item => item.reasons.length > 0);
   }
 
   function datasetAudit(leads) {
@@ -307,6 +322,7 @@
     const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count + '条线索').join('、') || '暂无已登记冲突';
     const roots = conflictRoots(mapLeads);
     const positionTextClusters = repeatedPositionDescriptions(mapLeads);
+    const locationReviews = locationReviewItems(mapLeads);
     const conflictEntryCount = mapLeads.reduce((sum, lead) => sum + (lead.conflicts || []).length, 0);
     const repeatedRoots = roots.filter(root => root.leads.length > 1).length;
     const audit = datasetAudit(mapLeads);
@@ -361,6 +377,21 @@
       positionPanel.append(item);
     }
     list.append(positionPanel);
+    const locationPanel = make('section', null, 'research-location-review');
+    locationPanel.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #385064;border-radius:8px;background:#101d29';
+    locationPanel.append(make('strong', '定位精度 / 当前布局复核优先项（不自动改点位）'));
+    locationPanel.append(make('div', '按来源已明确标出的区域级证据、楼层待核实和旧布局/图示复核要求筛选。它们仍是研究线索，不是已确认坐标。', 'small'));
+    if (!locationReviews.length) locationPanel.append(make('div', '当前筛选没有命中已登记的定位复核标记。', 'small'));
+    for (const review of locationReviews) {
+      const lead = review.lead;
+      const item = make('div', null, 'research-conflict-root');
+      item.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid #293d50';
+      item.append(make('div', lead.map + ' · ' + lead.name + ' [' + lead.id + ']', 'research-lead-tag'));
+      item.append(make('div', [lead.area,lead.floor].filter(Boolean).join(' / ') + ' · ' + lead.positionDescription, 'research-lead-description'));
+      item.append(make('div', review.reasons.join('；'), 'research-lead-warning'));
+      locationPanel.append(item);
+    }
+    list.append(locationPanel);
     if (!leads.length) {
       list.append(make('div','没有匹配的文字线索。','small'));
       return;
