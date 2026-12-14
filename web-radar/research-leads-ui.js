@@ -42,7 +42,7 @@
   function conflictRoots(leads) {
     const roots = new Map();
     for (const lead of leads) for (const raw of lead.conflicts || []) {
-      const description = String(raw).trim().replace(/\\s+/g, ' ');
+      const description = String(raw).trim().replace(/\s+/g, ' ');
       if (!description) continue;
       const root = roots.get(description) || { description, leads: [], maps: new Set() };
       root.leads.push(lead);
