@@ -74,6 +74,7 @@
     const sourceIds = new Set(dataset.sources.map(source => source.id));
     const leadIds = new Set();
     let duplicateLeadIds = 0, missingSourceRefs = 0, leadsWithoutSources = 0, blankDescriptions = 0;
+    let missingSpawnDimensions = 0, invalidSpawnDimensions = 0, legacySpawnMismatches = 0;
     for (const lead of leads) {
       if (leadIds.has(lead.id)) duplicateLeadIds++;
       leadIds.add(lead.id);
@@ -81,8 +82,21 @@
       if (!refs.length) leadsWithoutSources++;
       if (refs.some(id => !sourceIds.has(id))) missingSourceRefs++;
       if (!String(lead.positionDescription || '').trim()) blankDescriptions++;
+      const locationOk = ['fixed_candidates','unknown'].includes(lead.candidateLocationPattern);
+      const selectionOk = ['random_subset','not_established','unknown'].includes(lead.perMatchSelection);
+      const availabilityOk = ['chance','unknown'].includes(lead.contentAvailability);
+      if (lead.candidateLocationPattern == null || lead.perMatchSelection == null || lead.contentAvailability == null) missingSpawnDimensions++;
+      else if (!locationOk || !selectionOk || !availabilityOk) invalidSpawnDimensions++;
+      const expected = lead.spawnBehavior === 'fixed'
+        ? ['fixed_candidates','not_established','unknown']
+        : lead.spawnBehavior === 'random'
+          ? ['fixed_candidates','random_subset','unknown']
+          : lead.spawnBehavior === 'chance'
+            ? ['fixed_candidates','not_established','chance']
+            : ['unknown','unknown','unknown'];
+      if (lead.candidateLocationPattern !== expected[0] || lead.perMatchSelection !== expected[1] || lead.contentAvailability !== expected[2]) legacySpawnMismatches++;
     }
-    return { duplicateLeadIds, missingSourceRefs, leadsWithoutSources, blankDescriptions };
+    return { duplicateLeadIds, missingSourceRefs, leadsWithoutSources, blankDescriptions, missingSpawnDimensions, invalidSpawnDimensions, legacySpawnMismatches };
   }
 
   function selectedMap() {
@@ -197,7 +211,9 @@
     const audit = datasetAudit(mapLeads);
     const auditSummary = '数据完整性：重复线索ID ' + audit.duplicateLeadIds +
       '、缺失来源引用 ' + audit.missingSourceRefs + '、无来源线索 ' + audit.leadsWithoutSources +
-      '、空位置描述 ' + audit.blankDescriptions + '。未被点位直接引用的来源可能是官方公告或背景资料，不自动视为错误。';
+      '、空位置描述 ' + audit.blankDescriptions + '；刷新维度缺失 ' + audit.missingSpawnDimensions +
+      '、枚举异常 ' + audit.invalidSpawnDimensions + '、旧字段映射不一致 ' + audit.legacySpawnMismatches +
+      '。未被点位直接引用的来源可能是官方公告或背景资料，不自动视为错误。';
     const mapBreakdown = MAPS.filter(map => map !== '全部地图').map(map => {
       const count = dataset.leads.filter(lead => lead.map === map).length;
       return map + ' ' + count;
