@@ -418,10 +418,22 @@
       const item = make('div', null, 'research-conflict-root');
       item.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid #293d50';
       item.append(make('div', group.map + ' · ' + group.area + ' · ' + group.floor + ' · ' + group.leads.length + ' 条', 'research-lead-tag'));
+      const sourceById = new Map((dataset.sources || []).map(source => [source.id, source]));
+      const sourceUrls = new Set();
+      let unresolvedSourceRefs = 0;
       for (const lead of group.leads) {
+        for (const sourceId of lead.sourceIds || []) {
+          const source = sourceById.get(sourceId);
+          if (!source || !source.url) unresolvedSourceRefs++;
+          else sourceUrls.add(source.url);
+        }
         item.append(make('div', lead.name + ' [' + lead.id + ']', 'research-lead-description'));
         item.append(make('div', lead.positionDescription + ' · 来源：' + (lead.sourceIds || []).join('、'), 'small'));
       }
+      const evidenceNote = sourceUrls.size <= 1
+        ? '证据独立性提醒：本组线索目前只对应 ' + sourceUrls.size + ' 个可识别来源网址，不能互相算作独立佐证。'
+        : '证据独立性提醒：本组对应 ' + sourceUrls.size + ' 个不同来源网址；不同网址仍不自动代表独立实测。';
+      item.append(make('div', evidenceNote + (unresolvedSourceRefs ? ' 另有 ' + unresolvedSourceRefs + ' 条来源引用无法解析。' : ''), 'research-lead-warning'));
       areaFloorPanel.append(item);
     }
     list.append(areaFloorPanel);
