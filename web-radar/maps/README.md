@@ -53,6 +53,9 @@ Older notes may mention the S12 23-record deployment kit. That is a superseded p
 ## Coordinate and version policy
 
 - Normalized image coordinates belong only to the exact image/layer they were calibrated against.
+- The Web Radar now binds each newly created manual point and live player position to the loaded image identity. Floor-layer identities include the registered layer ID, image path, declared dimensions, and SHA-256; full-map/overview identities include the normalized image path, dimensions, and a sampled pixel fingerprint.
+- Existing points without a matching image identity remain stored as legacy/community data but are hidden from the current image and excluded from route planning and cross-floor transition selection. Re-mark them on the matching current image; do not silently reuse old normalized coordinates.
+- The 18 Zero Dam community references documented in `data/point-catalog.json` are based on a 4096×3072 official overview screenshot, which is not the 1536×1536 JPEG placeholder declared in the current map manifest. They remain unbound until that exact image basis is recovered and independently checked.
 - Never transfer points between floors, buildings, map variants, or image versions without explicit calibration.
 - Verify current CN season geometry before promoting points or routes.
 - Baksh 2.0, the 2026-12-03 AZ3 landmark changes, and the Zero Dam Dam Crest rope route require current-client rechecks.
