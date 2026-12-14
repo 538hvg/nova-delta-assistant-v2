@@ -126,7 +126,7 @@ assert.ok(tideFreeSafes.every(lead => lead.countMeaning.includes('not_additive_t
   'free-safe subset must not be double-counted or assigned guessed coordinates');
 const tideAviationCases = data.leads.filter(lead => lead.id.startsWith('tide-aviation-case-'));
 assert.equal(tideAviationCases.length, 6, 'six historical Tide Prison aviation-case locations must remain separately reviewable');
-assert.ok(tideAviationCases.every(lead => lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
+assert.ok(tideAviationCases.every(lead => lead.seasonReview.status === 'S12_GUIDE_CANDIDATE_RECHECK_CLIENT' &&
   lead.coordinateStatus === 'not-mapped'), 'historical aviation-case leads must remain unmapped and blocked pending S12 review');
 const tideKeyRooms = data.leads.filter(lead => lead.id.startsWith('tide-keyroom-'));
 assert.equal(tideKeyRooms.length, 13, 'thirteen Tide Prison keycard-use room candidates must remain separately reviewable');
@@ -142,12 +142,12 @@ assert.ok(tideRegionInventories.every(lead =>
   lead.reviewFlags.includes('region_inventory_summary_not_individual_poi')),
   'regional inventory summaries must retain item details without being misrepresented as individual POIs or current spawns');
 const tideTypewriters = data.leads.filter(lead => lead.id.startsWith('tide-typewriter-'));
-assert.equal(tideTypewriters.length, 8, 'eight pre-S12 Remington typewriter candidate positions must remain separate');
+assert.equal(tideTypewriters.length, 8, 'eight Remington typewriter candidate positions must remain separate');
 assert.ok(tideTypewriters.every(lead => lead.category === 'valuable' &&
   lead.sourceIds.includes('51wan-tide-typewriter-2026-09-26') &&
   lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
   lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
-  'Remington typewriter candidates must remain historical, sourced, and unmapped');
+  'Remington typewriter candidates must remain S12-guide-sourced, unverified, and unmapped');
 const tideLargeSafeSummary = data.leads.find(lead => lead.id === 'tide-safe-distribution-summary');
 assert.ok(tideLargeSafeSummary?.aggregationLevel === 'region_inventory_summary' &&
   tideLargeSafeSummary.markerCountStatus === 'not_counted_to_avoid_double_counting' &&
