@@ -230,6 +230,15 @@ test('phone telemetry rejects stale, future, and out-of-order position packets',
   assert.equal(api.isFreshTelemetry({capturedAt:3399},null,5200,1800),false);
   assert.equal(api.isFreshTelemetry({sourceId:'legacy'},null,5200,1800),false);
 });
+test('phone telemetry requires an exact match with the PC source map image identity',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const imageKey='map:zero-dam:sha256:abc';
+  assert.equal(api.isTelemetryImageCompatible({coordinateImageKey:imageKey},imageKey),true);
+  assert.equal(api.isTelemetryImageCompatible({coordinateImageKey:'map:zero-dam:sha256:old'},imageKey),false);
+  assert.equal(api.isTelemetryImageCompatible({coordinateImageKey:''},imageKey),false);
+  assert.equal(api.isTelemetryImageCompatible({},imageKey),false);
+  assert.equal(api.isTelemetryImageCompatible({coordinateImageKey:imageKey},''),false);
+});
 test('view changes clear stale PC live markers but preserve manual markers',()=>{
   const api=globalThis.NovaMinimapVision;
   assert.equal(api.clearLivePlayerOnViewChange({source:'PC游戏画面',sourceId:'pc-a',capturedAt:9000}),null);
