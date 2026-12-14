@@ -34,13 +34,20 @@
   }
 
   // Heuristic issue tags help reviewers sort conflicts; they do not resolve them.
-  function spawnBehaviorLabel(lead) {
+  function legacySpawnBehaviorLabel(lead) {
     switch (lead.spawnBehavior) {
-      case 'fixed': return '位置机制：固定位置候选（不代表每局必有物资/密码房可用）';
-      case 'random': return '位置机制：候选点随机抽取（不代表本点每局刷新）';
-      case 'chance': return '位置机制：概率刷新（不保证每局出现）';
-      default: return '位置机制：未知/未确认（不按固定刷新处理）';
+      case 'fixed': return '旧版位置机制：固定位置候选（不代表每局必有物资/密码房可用）';
+      case 'random': return '旧版位置机制：候选点随机抽取（不代表本点每局刷新）';
+      case 'chance': return '旧版位置机制：概率刷新（不保证每局出现）';
+      default: return '旧版位置机制：未知/未确认（不按固定刷新处理）';
     }
+  }
+
+  function locationPrecisionLabel(lead) {
+    if (lead.locationPrecision === 'area_only') return '位置精度：仅区域级线索，未达到具体桌面/容器定位；需要图像或当前客户端证据';
+    if (lead.locationPrecision === 'room_or_subarea') return '位置精度：房间/子区域级，仍未映射精确坐标';
+    if (lead.locationPrecision === 'unresolved') return '位置精度：房间边界或具体位置未解决';
+    return '';
   }
 
   function conflictKinds(lead) {
@@ -262,6 +269,8 @@
       card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
       card.append(make('p',lead.positionDescription,'research-lead-description'));
       card.append(make('div', spawnBehaviorLabel(lead), 'research-lead-warning'));
+      const precisionLabel = locationPrecisionLabel(lead);
+      if (precisionLabel) card.append(make('div', precisionLabel, 'research-lead-warning'));
       const reviewBucket = seasonBucket(lead);
       const reviewLabel = reviewBucket === 's12' ? '资料状态：S12时期来源线索（仍待实测）' :
         reviewBucket === 'historical' ? '资料状态：旧赛季/旧资料（不应直接用于当前路线）' :
