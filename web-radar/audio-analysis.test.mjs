@@ -41,10 +41,14 @@ const currentDataset=structuredClone(validDataset);currentDataset.schema='nova-a
 assert.equal(validateDataset(currentDataset).valid,true,'v4 samples declare spectral centroid units');
 const provenanceDataset=structuredClone(currentDataset);provenanceDataset.schema='nova-audio-events-v5';provenanceDataset.capture.source='system_loopback';provenanceDataset.capture.channel_count=2;
 assert.equal(validateDataset(provenanceDataset).valid,true,'v5 samples declare system-loopback provenance and channel count');
-const unconfirmedSource=structuredClone(provenanceDataset);delete unconfirmedSource.capture.source_confirmation;
+const legacyV5=structuredClone(provenanceDataset);delete legacyV5.capture.source_confirmation;
+assert.equal(validateDataset(legacyV5).valid,true,'previous v5 datasets remain importable');
+const unconfirmedSource=structuredClone(provenanceDataset);unconfirmedSource.schema='nova-audio-events-v6';delete unconfirmedSource.capture.source_confirmation;
 assert.ok(validateDataset(unconfirmedSource).errors.some(x=>x.includes('用户已确认')),'v5 samples require explicit user attestation of system-audio selection');
 const missingCaptureSource=structuredClone(provenanceDataset);delete missingCaptureSource.capture.source;
 assert.ok(validateDataset(missingCaptureSource).errors.some(x=>x.includes('系统回环')),'v5 samples without capture provenance are rejected');
+const attestedV6=structuredClone(provenanceDataset);attestedV6.schema='nova-audio-events-v6';attestedV6.capture.source_confirmation='user_attested_system_audio';
+assert.equal(validateDataset(attestedV6).valid,true,'v6 datasets accept explicit source attestation');
 const invalidChannelCount=structuredClone(provenanceDataset);invalidChannelCount.capture.channel_count=0;
 assert.ok(validateDataset(invalidChannelCount).errors.some(x=>x.includes('声道数')),'invalid audio channel metadata is rejected');
 const missingCentroidUnit=structuredClone(currentDataset);delete missingCentroidUnit.feature_units;
