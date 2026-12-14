@@ -148,8 +148,9 @@ function draw(){
  if(state.player&&(state.player.layerId||'')===(current().layerId||'')){const a=pos(state.player);ctx.strokeStyle='#42d7ee';ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x,a.y,14,0,Math.PI*2);ctx.stroke();if(Number.isFinite(state.player.heading)){const angle=(state.player.heading-90)*Math.PI/180,tip=22,base=9;ctx.beginPath();ctx.moveTo(a.x+Math.cos(angle)*tip,a.y+Math.sin(angle)*tip);ctx.lineTo(a.x+Math.cos(angle+2.45)*base,a.y+Math.sin(angle+2.45)*base);ctx.lineTo(a.x+Math.cos(angle-2.45)*base,a.y+Math.sin(angle-2.45)*base);ctx.closePath();ctx.fillStyle='#ff4058';ctx.fill();}ctx.fillStyle='#42d7ee';ctx.fillText('我',a.x+14,a.y+4)}
  $('empty').classList.toggle('hide',!!img);
 }
+function mapCoordinateMode(){return window.NovaMapCoordinateGuard?.getMapCoordinateMode({imageLoaded:!!baseImage(),layerSelected:!!activeLayer(),layerImageLoadState})||'blocked-no-image'}
 function mapCoordinatesReady(){return window.NovaMapCoordinateGuard?.canUseMapCoordinates({imageLoaded:!!baseImage(),layerSelected:!!activeLayer(),layerImageLoadState})===true}
-function updateMapCoordinateStatus(){const el=$('mapCoordinateStatus');if(!el)return;const layer=activeLayer();if(!baseImage())el.textContent='地图坐标操作已锁定：当前没有可用底图，空白网格不能生成地图坐标。';else if(layer&&layerImageLoadState!=='ready')el.textContent='地图坐标操作已锁定：当前楼层图片尚未通过加载与尺寸核验。';else el.textContent='地图坐标操作可用：当前底图已加载。请注意，底图可用不等于点位已在游戏中核验。';}
+function updateMapCoordinateStatus(){const el=$('mapCoordinateStatus');if(!el)return;const layer=activeLayer(),mode=mapCoordinateMode();if(mode==='blocked-no-image')el.textContent='地图坐标操作已锁定：当前没有可用底图，空白网格不能生成地图坐标。';else if(mode==='blocked-layer-image')el.textContent='地图坐标操作已锁定：当前楼层图片尚未通过加载与尺寸核验。';else if(mode==='layer-local-uv')el.textContent='楼层图片已加载：手动标记仅保存为当前楼层图片的局部坐标；图层校准仍为 PENDING，不能直接套用到全图或其他楼层。小地图定位须另行建立锚点并实战验证。';else el.textContent='全图/总览图片已加载：手动标记仅保存为当前图片的局部坐标，不代表已核实的游戏世界坐标。小地图自动定位须完成锚点校准并实战验证。';}
 function mapPoint(ev){if(!mapCoordinatesReady())return null;const r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;const img=baseImage(),fit=Math.min(r.width/img.width,r.height/img.height),s=fit*scale,iw=img.width*s,ih=img.height*s,rx=(r.width-iw)/2+offset.x,ry=(r.height-ih)/2+offset.y;return{x:Math.max(0,Math.min(1,(x-rx)/iw)),y:Math.max(0,Math.min(1,(y-ry)/ih))}}
 function hit(ev){const p=mapPoint(ev);if(!p)return null;return visiblePoints().find(q=>Math.hypot(q.x-p.x,q.y-p.y)<.035)}
 function list(){refreshTransitionEditor();const box=$('pointList');box.innerHTML='';const points=visiblePoints();if(!points.length){box.innerHTML='<div class="small">当前图层暂无点位</div>';return}points.forEach(p=>{const row=document.createElement('div');row.className='point';row.innerHTML='<span class="dot"></span><div class="meta"><strong></strong><small></small></div><button>删</button>';row.querySelector('.dot').style.background=colors[p.type];row.querySelector('strong').textContent=p.name;row.querySelector('small').title=p.source||'';row.querySelector('small').textContent=({valuable:'特产大红',card:'刷卡点',outdoor:'露天刷新',other:'辅助点位'})[p.category||'other']+' · '+({fixed:'固定刷新',random:'随机刷新',chance:'概率刷新',unknown:'刷新机制待核实'})[p.spawnBehavior||'unknown']+' · '+({loot:'物资点',key:'房卡 / 门禁',extract:'撤离点',spawn:'出生点',landmark:'地标',player:'当前位置'})[p.type]+' · '+Math.round(p.x*100)+'%, '+Math.round(p.y*100)+'%'+(p.mode&&p.mode!=='all'?' · '+({normal:'普通',confidential:'机密',classified:'绝密'}[p.mode]||p.mode):'')+(p.floor?' · '+p.floor:'')+(p.subtype?' · '+p.subtype:'')+(p.condition?' · '+p.condition:'')+' · '+({unverified:'待核验',community:'社区资料',verified:'已实测核验'}[p.verification||'unverified'])+(p.source?' · '+p.source:'');row.querySelector('button').onclick=()=>{state.points=state.points.filter(x=>x.id!==p.id);state.route=state.route.filter(x=>x!==p.id);if(state.player?.id===p.id)state.player=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};row.onclick=e=>{if(e.target.tagName==='BUTTON')return;selected=p.id;draw()};box.append(row)})}
@@ -185,7 +186,7 @@ function loadImage(){
   image=null;
   if(layer){layerImageLoadState='missing';$('layerStatus').textContent='楼层底图缺失或无法解码：'+message+'；该层校准暂不可用。';refreshCalibrationStatus()}
   else{$('empty').innerHTML='<b>底图暂不可用</b>默认全图与可用总览图均无法加载，请检查地图资源包。'}
-  draw();
+  draw();updateMapCoordinateStatus();
  };
  const finish=(im,validationLayer,statusText)=>{
   if(generation!==imageLoadGeneration)return;
@@ -199,7 +200,7 @@ function loadImage(){
   image=im;
   if(layer){layerImageLoadState='ready';$('layerStatus').textContent='底图已加载并通过尺寸核验：'+layer.building+' '+layer.floor+' · '+im.naturalWidth+'×'+im.naturalHeight+'。';refreshCalibrationStatus()}
   else if(statusText)$('layerStatus').textContent=statusText;
-  draw();
+  draw();updateMapCoordinateStatus();
  };
  const loadOverviewFallback=()=>{
   const overview=layerManifest.find(x=>x.map===state.map&&(x.floor==='总览'||x.building==='全图总览'));
