@@ -50,6 +50,16 @@
     return '';
   }
 
+  function evidenceScopeLabel(lead) {
+    if (lead.evidenceScope !== 'room_level_candidate') return '';
+    const freshness = lead.sourceFreshness === 'pre_s12_or_undated' ? '来源时效：S12前或未登记日期' : '来源时效：待核对';
+    const status = lead.currentClientStatus === 'not_rechecked' ? '当前客户端：尚未复核' : '当前客户端：状态未知';
+    const count = lead.countMeaning === 'unresolved_do_not_include_in_count'
+      ? '数量口径：类型/房间未厘清，不纳入数量统计'
+      : '数量口径：攻略估算，不代表单局固定刷新数量';
+    return '证据范围：仅房间级候选；' + freshness + '；' + status + '；' + count;
+  }
+
   function conflictKinds(lead) {
     const text = (lead.conflicts || []).join(' ');
     const kinds = [];
@@ -119,7 +129,7 @@
       if (category !== 'all' && lead.category !== category) return false;
       if (seasonFilter !== 'all' && seasonBucket(lead) !== seasonFilter) return false;
       if (!query) return true;
-      return [lead.name,lead.area,lead.floor,lead.positionDescription,lead.notes,...(lead.conflicts||[])]
+      return [lead.name,lead.area,lead.floor,lead.positionDescription,lead.notes,lead.evidenceScope,lead.sourceFreshness,lead.currentClientStatus,lead.countMeaning,...(lead.conflicts||[])]
         .filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
     });
   }
@@ -271,6 +281,8 @@
       card.append(make('div', spawnBehaviorLabel(lead), 'research-lead-warning'));
       const precisionLabel = locationPrecisionLabel(lead);
       if (precisionLabel) card.append(make('div', precisionLabel, 'research-lead-warning'));
+      const evidenceLabel = evidenceScopeLabel(lead);
+      if (evidenceLabel) card.append(make('div', evidenceLabel, 'research-lead-warning'));
       const reviewBucket = seasonBucket(lead);
       const reviewLabel = reviewBucket === 's12' ? '资料状态：S12时期来源线索（仍待实测）' :
         reviewBucket === 'historical' ? '资料状态：旧赛季/旧资料（不应直接用于当前路线）' :
