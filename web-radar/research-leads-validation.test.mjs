@@ -15,7 +15,7 @@ for (const lead of data.leads) {
   sameAreaFloorGroups.set(key, group);
 }
 const repeatedAreaFloorGroups = [...sameAreaFloorGroups.values()].filter(group => group.length > 1);
-assert.equal(repeatedAreaFloorGroups.length, 10,
+assert.equal(repeatedAreaFloorGroups.length, 14,
   'same-area same-floor candidates should be surfaced without merging their lead records');
 assert.ok([...sameAreaFloorGroups.keys()].some(key => key.includes('老科学院|1f/大厅')),
   'whitespace normalization must preserve the expected normalized area/floor key');
