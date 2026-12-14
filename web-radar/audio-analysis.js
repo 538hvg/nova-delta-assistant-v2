@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const api={};
-function features(time,frequency,previous,sampleRate=48000){
+function features(time,frequency,previous,sampleRate=48000,previousRms=null){
  let sum=0,peak=0,weighted=0,total=0,flux=0,low=0,mid=0,high=0,crossings=0,logMagnitude=0,binCount=0;
  for(let i=0;i<time.length;i++){
   const v=time[i];sum+=v*v;peak=Math.max(peak,Math.abs(v));
@@ -16,7 +16,8 @@ function features(time,frequency,previous,sampleRate=48000){
  }
  const bandTotal=low+mid+high;
  const rms=Math.sqrt(sum/Math.max(1,time.length));
- return {rms,peak,crest_factor:rms>0?peak/rms:0,spectral_flatness:binCount&&total>0?Math.exp(logMagnitude/binCount)/(total/binCount):0,centroid:total?weighted/total:0,flux:previous?flux/Math.max(1,frequency.length):0,
+ const hasPreviousRms=Number.isFinite(previousRms)&&previousRms>=0;
+ return {rms,peak,rms_delta:hasPreviousRms?rms-previousRms:0,rms_ratio:hasPreviousRms?rms/Math.max(previousRms,1e-6):1,crest_factor:rms>0?peak/rms:0,spectral_flatness:binCount&&total>0?Math.exp(logMagnitude/binCount)/(total/binCount):0,centroid:total?weighted/total:0,flux:previous?flux/Math.max(1,frequency.length):0,
   low_band_ratio:bandTotal?low/bandTotal:0,mid_band_ratio:bandTotal?mid/bandTotal:0,high_band_ratio:bandTotal?high/bandTotal:0,
   zero_crossing_rate:crossings/Math.max(1,time.length-1)};
 }
@@ -108,7 +109,7 @@ function init(){
  box.innerHTML='<b>游戏声音观察（独立授权）</b><div class="small" id="audioObserveStatus">默认关闭。仅本机分析声学特征，不录音、不上传原始声音。</div><label class="small" style="display:block;margin-top:7px"><input id="audioObserveSourceConfirm" type="checkbox"> 我会在系统共享弹窗中选择游戏窗口/屏幕，并明确勾选“共享系统音频”（不是浏览器标签页音频）。</label><div class="small">注意：浏览器不能可靠验证音频轨道来自哪里；此项是人工确认，不是自动鉴定。</div><div class="row" style="margin-top:8px"><button type="button" id="audioObserveStart">开启声音分析</button><button type="button" id="audioObserveStop" disabled>停止声音分析</button><button type="button" id="audioObserveExport" disabled>导出本场特征</button><button type="button" id="audioObserveExportBundle" disabled>导出合并数据集</button></div><div class="row" style="margin-top:8px"><label class="small">导入历史标注 JSON（可多选） <input id="audioObserveImport" type="file" accept="application/json,.json" multiple></label></div><div class="small" id="audioObserveLibrary" style="margin-top:5px">尚未导入历史场次；数据只保存在当前页面内存中。</div><div class="small" id="audioObserveCount" style="margin-top:6px">尚无事件样本。</div><div class="small" id="audioObserveSequences" style="margin-top:5px">尚无连续事件组。</div><div id="audioObserveEvents" style="margin-top:8px">等待声音事件。</div>';
  const anchor=$('captureStatus');if(anchor)anchor.insertAdjacentElement('afterend',box);else panel.appendChild(box);
  const status=$('audioObserveStatus'),list=$('audioObserveEvents'),sequencePanel=$('audioObserveSequences'),start=$('audioObserveStart'),sourceConfirm=$('audioObserveSourceConfirm'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),bundleButton=$('audioObserveExportBundle'),importInput=$('audioObserveImport'),library=$('audioObserveLibrary'),count=$('audioObserveCount');
- let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
+ let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastRms=null,lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
  let samples=[],eventTimes=[],sessionSampleRate=0,sessionChannelCount=null,sessionId=null,importedSessions=[];
  function updateCount(){
   const labeled=samples.filter(x=>x.label!==null).length;
@@ -126,11 +127,11 @@ function init(){
  }
  function addEvent(x,now){
   eventIndex++;const elapsed=Math.round(now-sessionStartedAt);eventTimes.push(elapsed);
-  const record={session_id:sessionId,event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),crest_factor:Number(x.crest_factor.toFixed(4)),spectral_flatness:Number(x.spectral_flatness.toFixed(5)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
+  const record={session_id:sessionId,event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),rms_delta:Number(x.rms_delta.toFixed(6)),rms_ratio:Number(x.rms_ratio.toFixed(4)),crest_factor:Number(x.crest_factor.toFixed(4)),spectral_flatness:Number(x.spectral_flatness.toFixed(5)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
   samples.push(record);
   const row=document.createElement('div');row.style.cssText='margin-top:8px;padding:7px;border:1px solid #315168;border-radius:6px';
   const summary=document.createElement('div');
-  summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 峰均比 '+x.crest_factor.toFixed(2)+' · 平坦度 '+x.spectral_flatness.toFixed(3)+' · 质心 '+x.centroid.toFixed(1)+'Hz · 通量 '+x.flux.toFixed(4);
+  summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 帧间变化 '+(x.rms_delta>=0?'+':'')+x.rms_delta.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 峰均比 '+x.crest_factor.toFixed(2)+' · 平坦度 '+x.spectral_flatness.toFixed(3)+' · 质心 '+x.centroid.toFixed(1)+'Hz · 通量 '+x.flux.toFixed(4);
   const rhythm=document.createElement('div');rhythm.className='small';const hint=rhythmHint(eventTimes);rhythm.textContent=hint.interval_ms?'事件间隔均值 '+hint.interval_ms+'ms · 规律度 '+hint.regularity+'（非分类结果）':hint.note;
   const group=document.createElement('div');group.className='row';group.style.marginTop='5px';
   [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['枪声','gunfire'],['爆炸','explosion'],['载具声','vehicle'],['环境声','ambient_noise'],['其他声音','other_sound'],['不确定','uncertain']].forEach(([label,value])=>{
@@ -143,7 +144,8 @@ function init(){
   if(!analyser||!context)return;
   const time=new Float32Array(analyser.fftSize),spectrum=new Float32Array(analyser.frequencyBinCount);
   analyser.getFloatTimeDomainData(time);analyser.getFloatFrequencyData(spectrum);
-  const x=features(time,spectrum,lastSpectrum,context.sampleRate),now=performance.now();
+  const x=features(time,spectrum,lastSpectrum,context.sampleRate,lastRms),now=performance.now();
+  lastRms=x.rms;
   lastSpectrum=new Float32Array(spectrum.length);
   for(let i=0;i<spectrum.length;i++)lastSpectrum[i]=Number.isFinite(spectrum[i])?Math.pow(10,spectrum[i]/20):0;
   const transientLike=isTransientSignal(x,noiseFloor);
@@ -167,14 +169,14 @@ function init(){
    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('浏览器不支持 Web Audio API');
    context=new Ctx();sessionSampleRate=context.sampleRate;sessionChannelCount=Number.isInteger(tracks[0].getSettings?.().channelCount)?tracks[0].getSettings().channelCount:null;await context.resume();
    source=context.createMediaStreamSource(new MediaStream(tracks));analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0;source.connect(analyser);
-   samples=[];eventTimes=[];eventIndex=0;sessionId=makeId('session');lastSpectrum=null;lastEventAt=-Infinity;noiseFloor=.008;sessionStartedAt=performance.now();list.textContent='等待声音事件。';updateCount();
+   samples=[];eventTimes=[];eventIndex=0;sessionId=makeId('session');lastSpectrum=null;lastRms=null;lastEventAt=-Infinity;noiseFloor=.008;sessionStartedAt=performance.now();list.textContent='等待声音事件。';updateCount();
    start.disabled=true;stop.disabled=false;status.textContent='已取得音频轨道；只分析短时特征，不保存录音。';raf=requestAnimationFrame(frame);
   }catch(error){cleanup();status.textContent='声音采集未启动：'+(error.message||error.name)}
  });
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v6',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',source_confirmation:'user_attested_system_audio',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Crest factor is peak/RMS; spectral flatness is the geometric/arithmetic mean ratio of spectral magnitudes. Both are descriptive frame features, not footstep or interference classifiers. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),sequence_groups:groupEventSequences(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v6',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',source_confirmation:'user_attested_system_audio',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. RMS delta and ratio compare the current frame with the immediately previous frame; they describe frame-to-frame level change, not a sound class. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Crest factor is peak/RMS; spectral flatness is the geometric/arithmetic mean ratio of spectral magnitudes. Both are descriptive frame features, not footstep or interference classifiers. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),sequence_groups:groupEventSequences(eventTimes),events:samples};
   const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
