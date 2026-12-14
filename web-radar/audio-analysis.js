@@ -178,7 +178,15 @@ function summarizeCrossSessionLabelConflicts(sessions){
 }
 function validateCollection(data){
  const errors=[];if(!data||data.collection_schema!=='nova-audio-collection-v1'||!Array.isArray(data.sessions))return {valid:false,errors:['不支持的合并数据集格式']};
- const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
+ const ids=new Set();data.sessions.forEach((session,index)=>{
+  const prefix='场次 '+(index+1)+'：';
+  if(!session||typeof session!=='object'||Array.isArray(session)){errors.push(prefix+'记录必须是对象');return}
+  const result=validateDataset(session);if(!result.valid)errors.push(prefix+result.errors.join('；'));
+  const id=typeof session.dataset_id==='string'?session.dataset_id.trim():'';
+  if(!id)errors.push(prefix+'场次 ID 缺失或无效');
+  else if(ids.has(id))errors.push(prefix+'场次 ID 重复');
+  else ids.add(id);
+ });
  return {valid:errors.length===0,errors};
 }
 api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.summarizeDatasetQuality=summarizeDatasetQuality;api.summarizeCaptureProfiles=summarizeCaptureProfiles;api.summarizeLabelReview=summarizeLabelReview;api.summarizeCrossSessionLabelConflicts=summarizeCrossSessionLabelConflicts;api.validateCollection=validateCollection;
