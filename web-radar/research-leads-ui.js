@@ -11,6 +11,15 @@
   let dataset = null;
   let searchText = '';
   let category = 'all';
+  let seasonFilter = 'all';
+
+  // "S12 lead" means the source is S12-era/current-season reporting only;
+  // it is still a research lead and always requires in-game verification.
+  function seasonBucket(lead) {
+    const status = String(lead.seasonReview?.status || '');
+    return /CURRENT_S12|CN_S12_MULTI_SITE|GUIDE_AND_AGGREGATE_SUPPORTED_S12|CROSS_SOURCE_ROOM_CANDIDATE_S12/.test(status)
+      ? 's12' : 'historical';
+  }
 
   function selectedMap() {
     const value = $('mapSelect')?.value;
@@ -22,6 +31,7 @@
     return dataset.leads.filter(lead => {
       if (lead.map !== selectedMap()) return false;
       if (category !== 'all' && lead.category !== category) return false;
+      if (seasonFilter !== 'all' && seasonBucket(lead) !== seasonFilter) return false;
       if (!query) return true;
       return [lead.name,lead.area,lead.floor,lead.positionDescription,lead.notes,...(lead.conflicts||[])]
         .filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
@@ -61,7 +71,8 @@
     if (!panel || !dataset) return;
     const leads = matchingLeads();
     const summary = $('researchLeadSummary');
-    summary.textContent = selectedMap() + '：' + leads.length + ' 条候选（全库 ' + dataset.leads.length + ' 条，均未映射坐标；国服' + (dataset.currentSeason?.season || '赛季待核验') + '，候选均需按卡片提示复核）';
+    const s12Count = dataset.leads.filter(lead => seasonBucket(lead) === 's12').length;
+    summary.textContent = selectedMap() + '：' + leads.length + ' 条候选（全库 ' + dataset.leads.length + ' 条；其中 S12 时期线索 ' + s12Count + ' 条；全部未映射坐标，仍需实机复核）';
     const list = $('researchLeadList');
     list.replaceChildren();
     if (!leads.length) {
@@ -77,6 +88,7 @@
       card.append(top);
       card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
       card.append(make('p',lead.positionDescription,'research-lead-description'));
+      card.append(make('div', seasonBucket(lead) === 's12' ? '资料时间：S12时期线索（未实测）' : '资料时间：历史/版本待复核（不应直接用于当前路线）', 'research-lead-warning'));
       if (lead.modeApplicability) card.append(make('div','模式适用性：'+lead.modeApplicability,'research-lead-warning'));
       if (lead.seasonReview?.note) card.append(make('div','赛季复核：'+lead.seasonReview.note,'research-lead-warning'));
       if (lead.conflicts?.length) card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
@@ -108,6 +120,13 @@
     }
     filter.addEventListener('change',() => {category=filter.value;render()});
     panel.append(filter);
+    const season = make('select');
+    season.id = 'researchLeadSeasonFilter';
+    for (const [value,label] of [['all','全部赛季线索'],['s12','仅看 S12 时期线索（仍待实测）'],['historical','历史/旧版本待复核']]) {
+      const option = make('option',label); option.value=value; season.append(option);
+    }
+    season.addEventListener('change',() => {seasonFilter=season.value;render()});
+    panel.append(season);
     const summary = make('div','正在加载研究线索…','small');
     summary.id = 'researchLeadSummary';
     panel.append(summary);
