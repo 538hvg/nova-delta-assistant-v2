@@ -38,5 +38,5 @@ assert.ok(app.includes('function currentCoordinateImageKey()'), 'each loaded map
 assert.ok(app.includes('coordinateImageKey:imageKey'), 'new manual points must be bound to the image they were placed on');
 assert.ok(app.includes('coordinateImageKey:currentCoordinateImageKey()'), 'live PC telemetry must be bound to the active image');
 assert.ok(app.includes('pointBelongsToImage(p,imageKey)'), 'points from another image version must be excluded from the visible point set');
-assert.ok(app.includes('另有 '+ '"'), 'legacy unbound coordinates must be disclosed to the user');
+assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
 console.log('Map coordinate guard tests passed.');
