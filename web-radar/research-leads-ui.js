@@ -106,6 +106,21 @@
     return [...roots.values()].sort((a,b) => b.leads.length-a.leads.length || a.description.localeCompare(b.description,'zh-CN'));
   }
 
+  // Exact normalized position-text matches are review candidates only; never merge POIs.
+  function repeatedPositionDescriptions(leads) {
+    const groups = new Map();
+    for (const lead of leads) {
+      const description = String(lead.positionDescription || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+      if (!description) continue;
+      const key = lead.map + '|' + description;
+      const group = groups.get(key) || { map: lead.map, description, leads: [] };
+      group.leads.push(lead);
+      groups.set(key, group);
+    }
+    return [...groups.values()].filter(group => group.leads.length > 1)
+      .sort((a,b) => b.leads.length-a.leads.length || a.description.localeCompare(b.description,'zh-CN'));
+  }
+
   function datasetAudit(leads) {
     const sourceIds = new Set(dataset.sources.map(source => source.id));
     const leadIds = new Set();
@@ -291,6 +306,7 @@
     for (const lead of mapLeads) for (const kind of conflictKinds(lead)) issueCounts.set(kind, (issueCounts.get(kind) || 0) + 1);
     const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count + '条线索').join('、') || '暂无已登记冲突';
     const roots = conflictRoots(mapLeads);
+    const positionTextClusters = repeatedPositionDescriptions(mapLeads);
     const conflictEntryCount = mapLeads.reduce((sum, lead) => sum + (lead.conflicts || []).length, 0);
     const repeatedRoots = roots.filter(root => root.leads.length > 1).length;
     const audit = datasetAudit(mapLeads);
@@ -331,6 +347,20 @@
       rootPanel.append(item);
     }
     list.append(rootPanel);
+    const positionPanel = make('section', null, 'research-position-text-clusters');
+    positionPanel.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #385064;border-radius:8px;background:#101d29';
+    positionPanel.append(make('strong', '相同位置描述候选（仅文本匹配）'));
+    positionPanel.append(make('div', '同一地图内位置描述文字完全一致时列在一起，供人工核对；不同区域、楼层或子位置仍分别保留，绝不自动合并。', 'small'));
+    if (!positionTextClusters.length) positionPanel.append(make('div', '当前筛选没有相同描述候选组。', 'small'));
+    for (const group of positionTextClusters) {
+      const item = make('div', null, 'research-conflict-root');
+      item.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid #293d50';
+      item.append(make('div', group.map + ' · ' + group.leads.length + ' 条线索', 'research-lead-tag'));
+      item.append(make('div', group.description, 'research-lead-description'));
+      item.append(make('div', group.leads.map(lead => lead.name + ' [' + lead.id + '] · ' + [lead.area,lead.floor].filter(Boolean).join(' / ')).join('；'), 'small'));
+      positionPanel.append(item);
+    }
+    list.append(positionPanel);
     if (!leads.length) {
       list.append(make('div','没有匹配的文字线索。','small'));
       return;
