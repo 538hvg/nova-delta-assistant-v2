@@ -26,7 +26,7 @@
 
   // Heuristic issue tags help reviewers sort conflicts; they do not resolve them.
   function conflictKinds(lead) {
-    const text = (lead.conflicts || []).join(' ') + ' ' + (lead.positionDescription || '');
+    const text = (lead.conflicts || []).join(' ');
     const kinds = [];
     if (/模式|超临界|普通AZ3|适用性|MODE_UNSPECIFIED/.test(text)) kinds.push('模式适用性');
     if (/楼层|1F|2F|一楼|二楼|三楼|桌面|位置|入口|通道|地标|参照物|方向/.test(text)) kinds.push('位置/楼层描述');
@@ -36,6 +36,21 @@
     if (/赛季|版本|改版|修复|当前布局|补丁|旧入口/.test(text)) kinds.push('版本时效');
     if (!kinds.length && (lead.conflicts || []).length) kinds.push('其他待核对');
     return kinds;
+  }
+
+  function datasetAudit(leads) {
+    const sourceIds = new Set(dataset.sources.map(source => source.id));
+    const leadIds = new Set();
+    let duplicateLeadIds = 0, missingSourceRefs = 0, leadsWithoutSources = 0, blankDescriptions = 0;
+    for (const lead of leads) {
+      if (leadIds.has(lead.id)) duplicateLeadIds++;
+      leadIds.add(lead.id);
+      const refs = lead.sourceIds || [];
+      if (!refs.length) leadsWithoutSources++;
+      if (refs.some(id => !sourceIds.has(id))) missingSourceRefs++;
+      if (!String(lead.positionDescription || '').trim()) blankDescriptions++;
+    }
+    return { duplicateLeadIds, missingSourceRefs, leadsWithoutSources, blankDescriptions };
   }
 
   function selectedMap() {
@@ -133,7 +148,11 @@
     const multiSourceCount = mapLeads.filter(lead => (lead.sourceIds?.length || 0) > 1).length;
     const issueCounts = new Map();
     for (const lead of mapLeads) for (const kind of conflictKinds(lead)) issueCounts.set(kind, (issueCounts.get(kind) || 0) + 1);
-    const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count).join('、') || '暂无已登记冲突';
+    const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count + '条线索').join('、') || '暂无已登记冲突';
+    const audit = datasetAudit(mapLeads);
+    const auditSummary = '数据完整性：重复线索ID ' + audit.duplicateLeadIds +
+      '、缺失来源引用 ' + audit.missingSourceRefs + '、无来源线索 ' + audit.leadsWithoutSources +
+      '、空位置描述 ' + audit.blankDescriptions + '。未被点位直接引用的来源可能是官方公告或背景资料，不自动视为错误。';
     const mapBreakdown = MAPS.filter(map => map !== '全部地图').map(map => {
       const count = dataset.leads.filter(lead => lead.map === map).length;
       return map + ' ' + count;
@@ -143,11 +162,11 @@
         ' 条；S12时期来源 ' + s12Count + '、旧赛季/旧资料 ' + historicalCount +
         '、版本或实机待复核 ' + recheckCount + '；来源冲突 ' + conflictCount +
         '、多来源 ' + multiSourceCount + '。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
-        '。全部仍未映射坐标、未实测确认。'
+        '。' + auditSummary + '全部仍未映射坐标、未实测确认。'
       : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
         recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
-        ' 条。冲突类型（启发式）：' + issueSummary + '。全部仍未映射坐标、未实测确认。';
+        ' 条。冲突类型（启发式）：' + issueSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
     const list = $('researchLeadList');
     list.replaceChildren();
     if (!leads.length) {
