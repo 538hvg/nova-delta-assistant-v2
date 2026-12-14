@@ -423,6 +423,9 @@
   }
   // Reject delayed/out-of-order telemetry so an old packet cannot move the
   // phone marker backwards or clear a newer position after a reconnect.
+  function isTelemetryImageCompatible(next,currentImageKey) {
+    return !!next&&typeof next.coordinateImageKey==='string'&&next.coordinateImageKey.length>0&&next.coordinateImageKey===currentImageKey;
+  }
   function isFreshTelemetry(next,current,now=Date.now(),maxAge=1800) {
     if(!next||!Number.isFinite(next.capturedAt)||!Number.isFinite(now)||!Number.isFinite(maxAge)||maxAge<0)return false;
     const age=now-next.capturedAt;
@@ -531,5 +534,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,shouldAcceptTelemetrySource,clearLivePlayerOnViewChange,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={isTelemetryImageCompatible,detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,shouldAcceptTelemetrySource,clearLivePlayerOnViewChange,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
