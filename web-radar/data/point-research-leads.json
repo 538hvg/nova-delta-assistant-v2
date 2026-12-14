@@ -565,6 +565,13 @@
       "url": "https://www.gc.com.cn/game/sjzxdchaoxijianyupaodao.htm",
       "publishedAt": null,
       "notes": "页面未标注明确发布日期，站点页脚版权信息为2025。描述东部海域有小保险×3、高级储物箱×4、登山包×1、高级旅行箱×1、抽屉×2、手提箱×1、普通鸟窝×2及若干三角蚌；施工区电脑×1、抽屉×3、弹药箱×1和两个露天高价值候选位置；另有放风平台、电梯井、水动力渠、停尸房、潜艇室和黑潮控制室的区域资源摘要。属于未注明发布日期的旧攻略/区域汇总，不作为S12当前坐标或每局保证刷新；只用于查漏，所有楼层/位置需当前国服客户端复核。协议箱、黄金鸟窝奖励链不收录。"
+    },
+    {
+      "id": "51wan-tide-typewriter-2026-09-26",
+      "title": "51WAN：潮汐监狱雷明顿打字机8处候选刷新位置",
+      "url": "https://www.51wan.com/gonglue/goqt1949/",
+      "publishedAt": "2026-09-26",
+      "notes": "2026-09-26第三方攻略称雷明顿打字机在8个固定候选位置中每局随机出现1至2个。正文列出7个区域标题，其中中控供电房后方两个沙发分别可刷，按两个独立候选位置拆分为8项。资料早于国服S12（2026-11-05），不是当前客户端实测；仅作历史查漏。"
     }
   ],
   "leads": [
@@ -6994,6 +7001,375 @@
         "桌面大红刷新候选×1",
         "接取黑潮任务后AI兵盒×4（条件性）"
       ]
+    },
+    {
+      "id": "tide-typewriter-warden-secret-door",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "典狱长办公室暗门内部",
+      "floor": "楼层未确认（暗门内部）",
+      "positionDescription": "典狱长办公室电脑解锁暗门后，进入内部右侧区域；攻略配图指示的具体桌面/台面仍需对照原图与当前客户端。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-warden-collection-room",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "典狱长收藏室",
+      "floor": "楼层未确认（收藏室）",
+      "positionDescription": "使用典狱长收藏室房卡进入后，左侧展台位置。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-office-basement",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "办公室负一楼",
+      "floor": "负一层",
+      "positionDescription": "从办公室负一楼左侧缺口出去，木板堆附近。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-admin-first-floor",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "行政区一楼",
+      "floor": "1F",
+      "positionDescription": "行政区一楼两个房间中，非破坏铁门的另一个房间；具体房间名/桌面仍需图示核实。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-control-power-left-sofa",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "中控供电房后方左侧沙发",
+      "floor": "2F（左侧沙发）",
+      "positionDescription": "中控供电房上二楼，解除供电桌子后方两个沙发之一（左侧候选；左右按攻略图示待核）。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-control-power-right-sofa",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "中控供电房后方右侧沙发",
+      "floor": "2F（右侧沙发）",
+      "positionDescription": "中控供电房上二楼，解除供电桌子后方两个沙发之一（右侧候选；左右按攻略图示待核）。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-cell-c-second-floor",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "牢房C区",
+      "floor": "2F",
+      "positionDescription": "牢房C区二楼旁边无需钥匙的房间内床铺上；床下另有非洲之星线索，但不是打字机点位。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-typewriter-laundry-shower",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "雷明顿打字机地图专属大红刷新候选",
+      "area": "洗衣房前方淋浴池",
+      "floor": "楼层未确认（淋浴区）",
+      "positionDescription": "洗衣房前方淋浴池左侧几个小隔间内；具体隔间尚未从图示数字化。",
+      "sourceIds": [
+        "51wan-tide-typewriter-2026-09-26"
+      ],
+      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "conflicts": [
+        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
+        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
+        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "historical_fixed_candidate_location_not_verified_per_match_spawn_count",
+      "currentClientStatus": "not_rechecked",
+      "spawnEvidenceBasis": "pre_s12_third_party_typewriter_location_guide"
+    },
+    {
+      "id": "tide-region-large-safe-distribution",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "大保险箱区域分布汇总候选",
+      "area": "全图核心区域",
+      "floor": "多楼层/水下；来源未逐项标楼层",
+      "positionDescription": "按18183攻略的区域参照关系记录大保险箱分布：以核心区总裁大保险为中心，地图左侧卸货区1个、办公区1个，地图右侧禁闭区2个；以生活区洗衣房大保险为中心，水动力渠1个、食堂1个；以黑潮电梯井底部水中大保险为中心，西侧2个、东侧2个。合计为来源报告的10个大保险区域位置描述；这是分区汇总，不是10个已定位坐标。",
+      "spawnBehavior": "unknown",
+      "verification": "unverified",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "conflicts": [
+        "来源早于国服S12，未在当前国服客户端复核。",
+        "来源使用相对参照区域描述，未提供逐个保险箱的精确房间、楼层或坐标。",
+        "与DFLoadout 15个Safe图层、GameWith房间清单和现有免费保险箱子集统计口径不同，不得直接相加。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_REGION_SUMMARY_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12；只作区域查漏汇总，当前客户端和模式适用性未核验。"
+      },
+      "candidateLocationPattern": "regional_inventory_summary_no_individual_marker",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "spawnEvidenceBasis": "undated_guide_regional_inventory_summary",
+      "modeApplicability": "来源未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "mode_applicability_unconfirmed",
+        "historical_region_summary",
+        "region_inventory_summary_not_individual_poi",
+        "not_mapped",
+        "current_client_recheck_required"
+      ],
+      "aggregationLevel": "region_inventory_summary",
+      "markerCountStatus": "not_counted_to_avoid_double_counting",
+      "countMeaning": "historical_large_safe_region_distribution_summary_not_individual_mapped_poi",
+      "inventorySummary": [
+        "核心区参照总裁大保险：卸货区×1、办公区×1、禁闭区×2",
+        "生活区参照洗衣房大保险：水动力渠×1、食堂×1",
+        "黑潮电梯井底部水下大保险：西侧×2、东侧×2",
+        "来源合计报告10个区域位置；未给逐点坐标/具体房间"
+      ],
+      "notes": "来自2026-07-27第三方攻略，早于国服S12。来源以参照地标描述大保险箱区域分布，但没有给出逐点坐标/逐房间名称；只作为历史查漏汇总，不能当作当前S12已验证的10个雷达POI。"
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
