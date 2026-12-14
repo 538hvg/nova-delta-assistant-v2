@@ -156,6 +156,11 @@ const sessionB=structuredClone(validDataset);sessionB.dataset_id='session-b';ses
 assert.equal(validateDataset(sessionA).valid,true,'session-scoped event IDs are accepted');
 assert.equal(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[sessionA,sessionB]}).valid,true,'separate sessions may reuse event_index values');
 assert.ok(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[sessionA,sessionA]}).errors.some(x=>x.includes('重复')),'duplicate session IDs are rejected');
+assert.ok(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[sessionA,null]}).errors.some(x=>x.includes('记录必须是对象')),'null session entries are rejected without throwing');
+const blankSession=structuredClone(sessionA);blankSession.dataset_id='   ';
+assert.ok(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[blankSession]}).errors.some(x=>x.includes('ID 缺失或无效')),'whitespace-only session IDs are rejected');
+const trimmedDuplicate=structuredClone(sessionB);trimmedDuplicate.dataset_id=' session-a ';
+assert.ok(validateCollection({collection_schema:'nova-audio-collection-v1',sessions:[sessionA,trimmedDuplicate]}).errors.some(x=>x.includes('ID 重复')),'session IDs that differ only by surrounding whitespace are treated as duplicates');
 const mismatchedSession=structuredClone(sessionA);mismatchedSession.events[0].session_id='session-other';
 assert.ok(validateDataset(mismatchedSession).errors.some(x=>x.includes('场次 ID')),'events cannot be assigned to another session');
 
