@@ -26,6 +26,7 @@ assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadStat
 assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'mismatch' }), false);
 assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'ready' }), true);
 const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const server = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
 assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
 assert.ok(app.includes('function addPoint(p){if(!p||!mapCoordinatesReady())'), 'point creation must re-check map readiness');
 assert.ok(app.includes('const target=mapPoint(e);if(!target)'), 'world calibration anchors must reject missing map coordinates');
@@ -39,4 +40,9 @@ assert.ok(app.includes('coordinateImageKey:imageKey'), 'new manual points must b
 assert.ok(app.includes('coordinateImageKey:currentCoordinateImageKey()'), 'live PC telemetry must be bound to the active image');
 assert.ok(app.includes('pointBelongsToImage(p,imageKey)'), 'points from another image version must be excluded from the visible point set');
 assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
+assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点位"), 'legacy point warning must remain visible even when current-image points exist');
+assert.ok(app.includes("p.coordinateImageKey.length>2048"), 'workspace imports must cap image identity field size');
+assert.ok(app.includes("m.player.coordinateImageKey.length>2048"), 'workspace imports must cap player image identity field size');
+assert.ok(server.includes('validImageCoordinateKey(point.coordinateImageKey)'), 'server validation must preserve only bounded point image identities');
+assert.ok(server.includes('!validImageCoordinateKey(map.player.coordinateImageKey)'), 'server validation must bound player image identity fields');
 console.log('Map coordinate guard tests passed.');
