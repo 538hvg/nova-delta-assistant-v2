@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const coverage = JSON.parse(readFileSync(path.join(ROOT, 'data/resource-category-coverage.json'), 'utf8'));
+const leads = JSON.parse(readFileSync(path.join(ROOT, 'data/point-research-leads.json'), 'utf8'));
+
+assert.equal(coverage.schemaVersion, 1);
+assert.equal(coverage.status, 'audit-checklist');
+assert.equal(coverage.maps.length, 6, 'coverage checklist must include all six maps');
+assert.equal(coverage.categories.length, 28, 'resource taxonomy should retain all 28 audit categories');
+assert.equal(new Set(coverage.categories.map(item => item.id)).size, 28, 'category IDs must be unique');
+assert.equal(new Set(coverage.maps.map(item => item.map)).size, 6, 'map names must be unique');
+for (const map of coverage.maps) {
+  assert.equal(map.categories.length, coverage.categories.length, map.map + ' must have every category');
+  assert.equal(new Set(map.categories.map(item => item.categoryId)).size, coverage.categories.length,
+    map.map + ' must not omit or duplicate a category');
+  for (const row of map.categories) {
+    assert.ok(coverage.categories.some(item => item.id === row.categoryId),
+      map.map + ' references an unknown category: ' + row.categoryId);
+    assert.ok(['not_audited','audited','not_present_verified'].includes(row.status),
+      'invalid category audit status: ' + row.status);
+  }
+}
+assert.equal(coverage.maps.reduce((sum, map) => sum + map.categories.length, 0), 168,
+  'six maps × 28 categories should yield 168 audit rows');
+assert.equal(coverage.exclusions.includes('协议箱及其奖励链'), true);
+assert.equal(coverage.exclusions.includes('黄金鸟窝及其收集/奖励链'), true);
+assert.equal(coverage.existingDatasetSnapshot.leadCount, leads.leads.length,
+  'snapshot lead count must match the current research-lead dataset');
+assert.equal(coverage.existingDatasetSnapshot.sourceCount, leads.sources.length,
+  'snapshot source count must match the current source registry');
+assert.deepEqual(coverage.existingDatasetSnapshot.leadCategoryCounts, {
+  card: leads.leads.filter(lead => lead.category === 'card').length,
+  valuable: leads.leads.filter(lead => lead.category === 'valuable').length,
+  container: leads.leads.filter(lead => lead.category === 'container').length
+}, 'snapshot category counts must match the source dataset');
+console.log('Six-map resource coverage checklist validated: 6 maps, 28 categories, 168 audit rows.');
