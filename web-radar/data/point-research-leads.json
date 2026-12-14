@@ -387,6 +387,27 @@
       "url": "https://deltaforce.th.gl/guides/all-tide-prison-keycards",
       "publishedAt": "2026-10-31",
       "notes": "社区数据整理称潮汐监狱有15种房卡、10把房间钥匙对应13个Locked Point标记；区分房卡刷新来源、门禁卡与钥匙房门标记。资料截至2026-10-31，早于S12；仅用于房卡/钥匙房目录查漏，不视为S12当前坐标实测。"
+    },
+    {
+      "id": "deltagamehub-longbow-keycards-2026-07-21",
+      "title": "Longbow Valley keycards and locked-room baseline",
+      "url": "https://www.deltagamehub.com/maps/longbow-keycards",
+      "publishedAt": "2026-07-21",
+      "notes": "社区页面称17张常见房卡（含1张坠机事件限定）、48个普通/机密门后容器。页面明确声明位置和坐标为长弓2.0前基线，官方9月版本改动后必须重校；不可当作当前S12坐标。"
+    },
+    {
+      "id": "deltagamehub-longbow-safes-2026-07-21",
+      "title": "Longbow Valley safes and small safes 2.0 review status",
+      "url": "https://www.deltagamehub.com/maps/longbow-safes",
+      "publishedAt": "2026-07-21",
+      "notes": "社区页面列出8个保险柜标记（3个门卡固定+5随机）及10个小保险箱标记（1个门卡固定+9随机），合计18个；页面明确所有位置为长弓2.0前基线，S11改版后须重新校准。数量是旧版地图标记，不是当前每局刷新数量。"
+    },
+    {
+      "id": "ntgame-space-base-guide-2026",
+      "title": "Space Base map guide: fixed safes and hacking computers",
+      "url": "https://ntgame.com/en/delta-force/maps-space-base/",
+      "publishedAt": "unknown",
+      "notes": "社区地图攻略称航天基地常规难度有5个大保险箱、绝密额外增加2个，以及4个骇客电脑；属于地图概览级数量线索，没有提供NOVA可直接导入的逐点坐标，模式/版本范围需国服客户端核实。"
     }
   ],
   "leads": [
