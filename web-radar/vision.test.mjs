@@ -380,3 +380,38 @@ test('calibration requires distributed anchors across both minimap and world map
   const targetCluster=[[20,15,.50,.50],[290,18,.52,.50],[24,160,.50,.52],[285,155,.52,.52]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
   assert.equal(api.hasCalibrationCoverage(targetCluster,320,180),false);
 });
+
+function greenDisc(img,cx,cy,radius=7){
+  for(let y=-radius;y<=radius;y++)for(let x=-radius;x<=radius;x++){
+    if(x*x+y*y>radius*radius)continue;
+    const i=((cy+y)*img.width+(cx+x))*4;
+    img.data[i]=30;img.data[i+1]=220;img.data[i+2]=55;img.data[i+3]=255;
+  }
+}
+test('green player badge detector finds one compact centered marker without inventing heading',()=>{
+  const api=globalThis.NovaMinimapVision,img=image();
+  greenDisc(img,80,60);
+  const result=api.detectGreenPlayerMarker(img);
+  assert.ok(result);
+  assert.equal(result.detected,true);
+  assert.ok(Math.abs(result.x-.5)<.02);
+  assert.ok(Math.abs(result.y-.5)<.02);
+  assert.equal(result.heading,null,'a compass heading is not fabricated without a pointer');
+  assert.equal(api.isReliableHeading(result),false);
+});
+test('green player badge detector fails closed on two equally plausible centered candidates',()=>{
+  const api=globalThis.NovaMinimapVision,img=image();
+  greenDisc(img,75,60);greenDisc(img,85,60);
+  assert.equal(api.detectGreenPlayerMarker(img),null);
+});
+test('green player badge detector rejects non-green and oversized HUD blocks',()=>{
+  const api=globalThis.NovaMinimapVision,plain=image(),block=image();
+  for(let y=53;y<=67;y++)for(let x=73;x<=87;x++){
+    const i=(y*plain.width+x)*4;plain.data[i]=245;plain.data[i+1]=245;plain.data[i+2]=245;plain.data[i+3]=255;
+  }
+  for(let y=45;y<75;y++)for(let x=65;x<95;x++){
+    const i=(y*block.width+x)*4;block.data[i]=20;block.data[i+1]=230;block.data[i+2]=40;block.data[i+3]=255;
+  }
+  assert.equal(api.detectGreenPlayerMarker(plain),null);
+  assert.equal(api.detectGreenPlayerMarker(block),null);
+});
