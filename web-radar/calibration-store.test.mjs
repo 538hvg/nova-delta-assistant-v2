@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const context={};
+vm.runInNewContext(fs.readFileSync(new URL('./calibration-store.js',import.meta.url),'utf8'),context);
+const store=context.NovaCalibrationStore;
+
+test('calibration resets when exact image signature changes',()=>{
+ const state={};
+ let slot=store.getCalibrationSlot(state,'__base__','overview:image-A');
+ slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1});
+ slot.transform={rms:.001};
+ slot=store.getCalibrationSlot(state,'__base__','overview:image-B');
+ assert.equal(slot.pairs.length,0);
+ assert.equal(slot.transform,null);
+ assert.equal(slot.signature,'overview:image-B');
+});
+
+test('calibration remains stable for the same image and is isolated per layer',()=>{
+ const state={};
+ const a=store.getCalibrationSlot(state,'layer-a','sha:A');
+ a.pairs.push({sx:2,sy:2,tx:.2,ty:.2});
+ const same=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(same.pairs.length,1);
+ const b=store.getCalibrationSlot(state,'layer-b','sha:B');
+ assert.equal(b.pairs.length,0);
+});
+
+test('legacy base calibration is migrated only into base slot',()=>{
+ const state={calibrationPairs:[{sx:1,sy:1,tx:.2,ty:.2}],calibration:{rms:.01}};
+ const base=store.getCalibrationSlot(state,'','');
+ assert.equal(base.pairs.length,1);
+ assert.equal(base.transform.rms,.01);
+ const floor=store.getCalibrationSlot(state,'floor-1','sha:floor');
+ assert.equal(floor.pairs.length,0);
+});
