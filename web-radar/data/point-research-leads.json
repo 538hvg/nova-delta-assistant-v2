@@ -2990,7 +2990,7 @@
         "smzdm-tide-cards-2026"
       ],
       "spawnBehavior": "unknown",
-      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "notes": "来源仅提供区域级房卡/高价值物资候选线索，原文发布日期未登记；未核对当前S12客户端，不能作为精确坐标、确定刷新点或单局刷新数量。需取得原图/视频并在当前客户端逐项复核。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "conflicts": [],
@@ -3002,7 +3002,17 @@
       "perMatchSelection": "unknown",
       "contentAvailability": "unknown",
       "locationPrecision": "area_only",
-      "visualEvidenceRequired": true
+      "visualEvidenceRequired": true,
+      "evidenceScope": "area_only_candidate",
+      "sourceFreshness": "undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "area_only_evidence",
+        "source_date_unregistered",
+        "current_client_recheck_required",
+        "not_precise_poi"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "tide-valuable-lead-west-yard-top",
@@ -3017,7 +3027,7 @@
         "smzdm-tide-cards-2026"
       ],
       "spawnBehavior": "unknown",
-      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "notes": "来源仅提供区域级房卡/高价值物资候选线索，原文发布日期未登记；未核对当前S12客户端，不能作为精确坐标、确定刷新点或单局刷新数量。需取得原图/视频并在当前客户端逐项复核。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "conflicts": [],
@@ -3029,7 +3039,17 @@
       "perMatchSelection": "unknown",
       "contentAvailability": "unknown",
       "locationPrecision": "area_only",
-      "visualEvidenceRequired": true
+      "visualEvidenceRequired": true,
+      "evidenceScope": "area_only_candidate",
+      "sourceFreshness": "undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "area_only_evidence",
+        "source_date_unregistered",
+        "current_client_recheck_required",
+        "not_precise_poi"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "tide-valuable-lead-admin-door-table",
@@ -3044,7 +3064,7 @@
         "smzdm-tide-cards-2026"
       ],
       "spawnBehavior": "unknown",
-      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "notes": "来源仅提供区域级房卡/高价值物资候选线索，原文发布日期未登记；未核对当前S12客户端，不能作为精确坐标、确定刷新点或单局刷新数量。需取得原图/视频并在当前客户端逐项复核。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "conflicts": [],
@@ -3056,7 +3076,17 @@
       "perMatchSelection": "unknown",
       "contentAvailability": "unknown",
       "locationPrecision": "area_only",
-      "visualEvidenceRequired": true
+      "visualEvidenceRequired": true,
+      "evidenceScope": "area_only_candidate",
+      "sourceFreshness": "undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "area_only_evidence",
+        "source_date_unregistered",
+        "current_client_recheck_required",
+        "not_precise_poi"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "tide-valuable-lead-cell-south-lockers",
@@ -3071,7 +3101,7 @@
         "smzdm-tide-cards-2026"
       ],
       "spawnBehavior": "unknown",
-      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "notes": "来源仅提供区域级房卡/高价值物资候选线索，原文发布日期未登记；未核对当前S12客户端，不能作为精确坐标、确定刷新点或单局刷新数量。需取得原图/视频并在当前客户端逐项复核。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "conflicts": [],
@@ -3083,7 +3113,17 @@
       "perMatchSelection": "unknown",
       "contentAvailability": "unknown",
       "locationPrecision": "area_only",
-      "visualEvidenceRequired": true
+      "visualEvidenceRequired": true,
+      "evidenceScope": "area_only_candidate",
+      "sourceFreshness": "undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "area_only_evidence",
+        "source_date_unregistered",
+        "current_client_recheck_required",
+        "not_precise_poi"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "tide-valuable-lead-canteen-wash",
@@ -3098,7 +3138,7 @@
         "smzdm-tide-cards-2026"
       ],
       "spawnBehavior": "unknown",
-      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "notes": "来源仅提供区域级房卡/高价值物资候选线索，原文发布日期未登记；未核对当前S12客户端，不能作为精确坐标、确定刷新点或单局刷新数量。需取得原图/视频并在当前客户端逐项复核。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "conflicts": [],
@@ -3110,7 +3150,17 @@
       "perMatchSelection": "unknown",
       "contentAvailability": "unknown",
       "locationPrecision": "area_only",
-      "visualEvidenceRequired": true
+      "visualEvidenceRequired": true,
+      "evidenceScope": "area_only_candidate",
+      "sourceFreshness": "undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "area_only_evidence",
+        "source_date_unregistered",
+        "current_client_recheck_required",
+        "not_precise_poi"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "tide-valuable-lead-screened-rest",
@@ -3125,7 +3175,7 @@
         "smzdm-tide-cards-2026"
       ],
       "spawnBehavior": "unknown",
-      "notes": "来源只提供区域级线索，尚不能作为准确的大红刷新点；需进一步查阅图示/视频。",
+      "notes": "来源仅提供区域级房卡/高价值物资候选线索，原文发布日期未登记；未核对当前S12客户端，不能作为精确坐标、确定刷新点或单局刷新数量。需取得原图/视频并在当前客户端逐项复核。",
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
       "conflicts": [],
@@ -3137,7 +3187,17 @@
       "perMatchSelection": "unknown",
       "contentAvailability": "unknown",
       "locationPrecision": "area_only",
-      "visualEvidenceRequired": true
+      "visualEvidenceRequired": true,
+      "evidenceScope": "area_only_candidate",
+      "sourceFreshness": "undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "area_only_evidence",
+        "source_date_unregistered",
+        "current_client_recheck_required",
+        "not_precise_poi"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "zero-password-room",
