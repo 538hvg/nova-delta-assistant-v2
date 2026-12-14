@@ -1473,8 +1473,11 @@
         },
         {
           "categoryId": "aviation_storage",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "新增6处2025-07-25旧攻略航空箱位置候选：电梯井水下路线2处、卸货区出生点附近2处、卸货区右侧左水道中段1处、水动力渠撤离点左侧通道1处。仅为历史文字位置，未映射坐标，必须国服S12逐点复核。",
+          "evidenceSources": [
+            "17173-tide-underwater-aviation-cases-2025-07-25"
+          ]
         },
         {
           "categoryId": "outdoor_supply_box",
@@ -1717,12 +1720,12 @@
   "existingDatasetSnapshot": {
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
-    "leadCount": 154,
-    "sourceCount": 69,
+    "leadCount": 160,
+    "sourceCount": 70,
     "leadCategoryCounts": {
       "card": 79,
       "valuable": 68,
-      "container": 7
+      "container": 13
     },
     "note": "现有研究线索与地图图层数量均不等于已完成当前赛季逐点坐标核验；覆盖审核与具体POI线索分开。长弓溪谷2.0前数量仅作历史对照。普通鸟窝单独列类，黄金鸟窝及其奖励链仍排除。"
   },
