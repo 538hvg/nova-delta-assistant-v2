@@ -45,6 +45,7 @@ function validateDataset(data){
  if(data.dataset_id!==undefined&&(typeof data.dataset_id!=='string'||!data.dataset_id.trim()))errors.push('数据集 ID 无效');
  const capture=data.capture||{};
  if(provenanceFeatureSchema&&capture.source!=='system_loopback')errors.push('v5 必须声明系统回环音频来源');
+ if(provenanceFeatureSchema&&capture.source_confirmation!=='user_attested_system_audio')errors.push('v5 必须记录用户已确认选择系统音频；浏览器无法独立验证来源');
  if(capture.channel_count!==undefined&&(!Number.isInteger(capture.channel_count)||capture.channel_count<1||capture.channel_count>8))errors.push('音频声道数无效');
  if(!Number.isFinite(capture.sample_rate_hz)||capture.sample_rate_hz<8000)errors.push('采样率缺失或无效');
  if(!Number.isInteger(capture.fft_size)||capture.fft_size<256)errors.push('FFT 窗口长度无效');
@@ -88,9 +89,9 @@ function init(){
  const panel=$('pcCapturePanel');
  if(!panel||!$('captureStart')||$('novaAudioObserver'))return;
  const box=document.createElement('section');box.id='novaAudioObserver';box.className='notice full';box.style.marginTop='12px';
- box.innerHTML='<b>游戏声音观察（独立授权）</b><div class="small" id="audioObserveStatus">默认关闭。仅本机分析声学特征，不录音、不上传原始声音。</div><div class="row" style="margin-top:8px"><button type="button" id="audioObserveStart">开启声音分析</button><button type="button" id="audioObserveStop" disabled>停止声音分析</button><button type="button" id="audioObserveExport" disabled>导出本场特征</button><button type="button" id="audioObserveExportBundle" disabled>导出合并数据集</button></div><div class="row" style="margin-top:8px"><label class="small">导入历史标注 JSON（可多选） <input id="audioObserveImport" type="file" accept="application/json,.json" multiple></label></div><div class="small" id="audioObserveLibrary" style="margin-top:5px">尚未导入历史场次；数据只保存在当前页面内存中。</div><div class="small" id="audioObserveCount" style="margin-top:6px">尚无事件样本。</div><div id="audioObserveEvents" style="margin-top:8px">等待声音事件。</div>';
+ box.innerHTML='<b>游戏声音观察（独立授权）</b><div class="small" id="audioObserveStatus">默认关闭。仅本机分析声学特征，不录音、不上传原始声音。</div><label class="small" style="display:block;margin-top:7px"><input id="audioObserveSourceConfirm" type="checkbox"> 我会在系统共享弹窗中选择游戏窗口/屏幕，并明确勾选“共享系统音频”（不是浏览器标签页音频）。</label><div class="small">注意：浏览器不能可靠验证音频轨道来自哪里；此项是人工确认，不是自动鉴定。</div><div class="row" style="margin-top:8px"><button type="button" id="audioObserveStart">开启声音分析</button><button type="button" id="audioObserveStop" disabled>停止声音分析</button><button type="button" id="audioObserveExport" disabled>导出本场特征</button><button type="button" id="audioObserveExportBundle" disabled>导出合并数据集</button></div><div class="row" style="margin-top:8px"><label class="small">导入历史标注 JSON（可多选） <input id="audioObserveImport" type="file" accept="application/json,.json" multiple></label></div><div class="small" id="audioObserveLibrary" style="margin-top:5px">尚未导入历史场次；数据只保存在当前页面内存中。</div><div class="small" id="audioObserveCount" style="margin-top:6px">尚无事件样本。</div><div id="audioObserveEvents" style="margin-top:8px">等待声音事件。</div>';
  const anchor=$('captureStatus');if(anchor)anchor.insertAdjacentElement('afterend',box);else panel.appendChild(box);
- const status=$('audioObserveStatus'),list=$('audioObserveEvents'),start=$('audioObserveStart'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),bundleButton=$('audioObserveExportBundle'),importInput=$('audioObserveImport'),library=$('audioObserveLibrary'),count=$('audioObserveCount');
+ const status=$('audioObserveStatus'),list=$('audioObserveEvents'),start=$('audioObserveStart'),sourceConfirm=$('audioObserveSourceConfirm'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),bundleButton=$('audioObserveExportBundle'),importInput=$('audioObserveImport'),library=$('audioObserveLibrary'),count=$('audioObserveCount');
  let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
  let samples=[],eventTimes=[],sessionSampleRate=0,sessionChannelCount=null,sessionId=null,importedSessions=[];
  function updateCount(){
@@ -135,6 +136,7 @@ function init(){
  }
  start.addEventListener('click',async()=>{
   if(stream)return;
+  if(!sourceConfirm?.checked){status.textContent='请先确认你将选择游戏窗口/屏幕并勾选系统音频；否则不要把样本标记为系统回环。';return;}
   if(!navigator.mediaDevices?.getDisplayMedia){status.textContent='浏览器不支持系统音频共享；请使用电脑最新版 Chrome/Edge 和 localhost 页面。';return}
   start.disabled=true;status.textContent='请在共享弹窗中选择游戏窗口/屏幕，并明确勾选系统音频。';
   try{
@@ -153,7 +155,7 @@ function init(){
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v5',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v5',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',source_confirmation:'user_attested_system_audio',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
   const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
