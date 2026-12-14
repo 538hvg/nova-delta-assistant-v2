@@ -1336,12 +1336,13 @@
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "DFLoadout英文与中文潮汐监狱页面正文均列25个Small Safe/小保险箱图层标记（2026-12-15复核）；GameWith 2026-11-26图示另确认典狱长收藏室小保险×1，并在地图南侧、东侧水下探索图标出小型金库。图层数量不是每局保证刷新，图示点尚未逐个数字化，国服坐标/模式待核。",
+          "note": "DFLoadout英文与中文潮汐监狱页面正文均列25个Small Safe/小保险箱图层标记（2026-12-15复核）；GameWith 2026-11-26图示另确认典狱长收藏室小保险×1，并在地图南侧、东侧水下探索图标出小型金库。图层数量不是每局保证刷新，图示点尚未逐个数字化，国服坐标/模式待核。 补充一条未注明发布日期的红手指旧攻略区域汇总：东部海域另报告小保险×3。该数量可能与互动地图图层重叠，不能相加；仅作历史查漏线索，国服S12未复核。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
             "dfloadout-tide-prison-current-2026-12-09",
             "gamewith-tide-prison-keyrooms-2026-11-26",
-            "dfloadout-tide-prison-map-zh-2026-12-09"
+            "dfloadout-tide-prison-map-zh-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         },
         {
@@ -1430,20 +1431,22 @@
         {
           "categoryId": "storage_container",
           "status": "candidate_found",
-          "note": "DFLoadout列25个Premium Storage Box标记；GameWith攻略报告食堂洗碗间高级储物箱×1、水位控制室储物箱×1。不同箱型名称保留，不将两者强行合并。",
+          "note": "DFLoadout列25个Premium Storage Box标记；GameWith攻略报告食堂洗碗间高级储物箱×1、水位控制室储物箱×1。不同箱型名称保留，不将两者强行合并。 红手指未注明发布日期的旧攻略称东部海域有高级储物箱×4；DFLoadout另列25个Premium Storage Box图层。两者口径/范围可能不同，不能相加；具体位置和S12适用性未核。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
             "dfloadout-tide-prison-current-2026-12-09",
-            "gamewith-tide-prison-keyrooms-2026-11-26"
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
           "status": "candidate_found",
-          "note": "互动地图列出20个Drawer标记；楼层/具体家具位置尚未导入NOVA点位库。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记20个抽屉。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "互动地图列出20个Drawer标记；楼层/具体家具位置尚未导入NOVA点位库。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记20个抽屉。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有抽屉×2、施工区有抽屉×3；DFLoadout列20个Drawer图层。旧攻略区域汇总仅作查漏，不作为S12坐标。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         },
         {
@@ -1458,19 +1461,21 @@
         {
           "categoryId": "backpack",
           "status": "candidate_found",
-          "note": "互动地图列出23个Climbing Bag标记；按攀爬包容器登记，不与电脑包混淆。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记23个登山包；另有7个电脑包，电脑包单独保留子类型。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "互动地图列出23个Climbing Bag标记；按攀爬包容器登记，不与电脑包混淆。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记23个登山包；另有7个电脑包，电脑包单独保留子类型。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有登山包×1；DFLoadout列23个Climbing Bag图层。仅作区域查漏线索，不代表额外新增点或每局刷新。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         },
         {
           "categoryId": "suitcase",
           "status": "candidate_found",
-          "note": "互动地图分别列出26个Premium Suitcase、28个Travel Bag和22个Briefcase标记；三类必须保留独立名称，不合并为同一种箱子。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图分别标记26个高级旅行箱、28个旅行袋、22个手提箱、10个飞行箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "互动地图分别列出26个Premium Suitcase、28个Travel Bag和22个Briefcase标记；三类必须保留独立名称，不合并为同一种箱子。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图分别标记26个高级旅行箱、28个旅行袋、22个手提箱、10个飞行箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有高级旅行箱×1；DFLoadout列26个Premium Suitcase图层。类别名称近似但需保留来源口径，不相加。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         },
         {
@@ -1512,21 +1517,23 @@
         {
           "categoryId": "map_specific_container",
           "status": "candidate_found",
-          "note": "DFLoadout英文与中文互动地图正文均列31个DF Clam/三角蚌图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，分别标注三角蚌及相邻容器；已登记为3个分区图示组，尚未把图中每个粉色标记数字化为独立POI，也未提取可套用到底图的坐标。国服当前模式/刷新机制待实测。",
+          "note": "DFLoadout英文与中文互动地图正文均列31个DF Clam/三角蚌图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，分别标注三角蚌及相邻容器；已登记为3个分区图示组，尚未把图中每个粉色标记数字化为独立POI，也未提取可套用到底图的坐标。国服当前模式/刷新机制待实测。 DFLoadout英文与中文互动地图正文均列31个DF Clam/三角蚌图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，已登记为3个分区图示组。红手指未注明发布日期的旧攻略还称东部海域有若干三角蚌；仅作历史查漏，不拆为当前确定POI。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
             "dfloadout-tide-prison-current-2026-12-09",
             "gamewith-tide-prison-keyrooms-2026-11-26",
-            "dfloadout-tide-prison-map-zh-2026-12-09"
+            "dfloadout-tide-prison-map-zh-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         },
         {
           "categoryId": "bird_nest",
           "status": "candidate_found",
-          "note": "互动地图列出10个普通Bird Nest标记。仅按普通可搜刮容器记录；黄金鸟窝及其收集/奖励链不纳入。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记10个普通鸟窝；黄金鸟窝奖励链排除。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "互动地图列出10个普通Bird Nest标记。仅按普通可搜刮容器记录；黄金鸟窝及其收集/奖励链不纳入。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记10个普通鸟窝；黄金鸟窝奖励链排除。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有普通鸟窝×2；DFLoadout列10个Bird Nest图层。仅收录普通鸟窝，黄金鸟窝及奖励链排除。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
           ]
         }
       ],
@@ -1735,7 +1742,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 176,
-    "sourceCount": 73,
+    "sourceCount": 74,
     "leadCategoryCounts": {
       "card": 79,
       "valuable": 77,
@@ -1755,6 +1762,7 @@
     "潮汐监狱2026-12-04攻略新增9处S12期间海洋之泪文字候选并附地图圈点/实景图；与2026-07旧10处候选可能重叠，分别保留来源，不合并计为19个独立刷新点。全部仍未映射坐标、未完成国服当前客户端复核。",
     "潮汐监狱GameWith 2026-11-26攻略进一步给出6间钥匙房的房内容器清单，以及4处三级权限卡门的保险箱/背包/高级储物箱汇总。后三项没有逐门ID映射，不分配到具体房间；日文区服与国服当前模式适用性仍待核。",
     "潮汐监狱GameWith 2026-11-26水下探索图分为监狱内部、地图南侧、地图东侧三部分，分别登记为水下三角蚌分区图示组。暂不把图中粉色标记直接等同独立POI数量；小型金库与三角蚌分开记录。",
-    "DFLoadout潮汐监狱中文页面（2026-12-15复核）与英文页面正文的图层数一致：三角蚌31、小保险箱25；此前搜索摘要中的32为摘要误读，不作为数据。两者均是第三方图层标记数量，不代表每局刷新数或国服实测坐标。"
+    "DFLoadout潮汐监狱中文页面（2026-12-15复核）与英文页面正文的图层数一致：三角蚌31、小保险箱25；此前搜索摘要中的32为摘要误读，不作为数据。两者均是第三方图层标记数量，不代表每局刷新数或国服实测坐标。",
+    "红手指潮汐监狱野区资源分布页未注明发布日期（页脚版权为2025），报告东部海域、施工区、放风平台、水动力渠、停尸房、潜艇室及黑潮控制室的区域容器汇总。因发布时间与S12适用性不明，只作为历史查漏来源，不新增当前已验证POI、不与DFLoadout图层标记数相加。"
   ]
 }
