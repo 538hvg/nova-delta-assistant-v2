@@ -123,6 +123,11 @@ const differentProfile={capture:{sample_rate_hz:44100,channel_count:1,fft_size:4
 const mixedProfiles=summarizeCaptureProfiles([profileA,differentProfile]);assert.equal(mixedProfiles.profile_count,2);assert.ok(mixedProfiles.differing_fields.includes('sample_rate_hz'));assert.ok(mixedProfiles.differing_fields.includes('channel_count'));assert.equal(mixedProfiles.needs_separate_review,true);
 const missingProfile=summarizeCaptureProfiles([{capture:{}}]);assert.ok(missingProfile.unknown_fields.includes('sample_rate_hz'));assert.equal(missingProfile.needs_separate_review,true);
 
+const summarizeLabelReview=sandbox.window.NovaAudioAnalysis.summarizeLabelReview;
+const reviewStats=summarizeLabelReview([{label:'human_player_footstep',review_status:'confirmed'},{label:'human_player_footstep',review_status:'needs_review'},{label:'ai_soldier_footstep',review_status:'pending'},{label:'uncertain',review_status:'confirmed'},{label:null}]);
+assert.equal(reviewStats.confirmed_count,2);assert.equal(reviewStats.flagged_count,1);assert.equal(reviewStats.pending_review_count,1);assert.equal(reviewStats.unlabelled_count,1);assert.equal(reviewStats.agreement_rate,0.667);assert.equal(reviewStats.by_label.human_player_footstep.flagged,1);
+const legacyReview=summarizeLabelReview([{label:'gunfire'}]);assert.equal(legacyReview.legacy_unreviewed_count,1,'legacy human labels remain readable and are not falsely marked reviewed');assert.equal(legacyReview.agreement_rate,null);
+
 const validateCollection=sandbox.window.NovaAudioAnalysis.validateCollection;
 const sessionA=structuredClone(validDataset);sessionA.dataset_id='session-a';sessionA.events[0].session_id='session-a';
 const sessionB=structuredClone(validDataset);sessionB.dataset_id='session-b';sessionB.events[0].session_id='session-b';
