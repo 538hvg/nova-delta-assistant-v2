@@ -408,6 +408,55 @@
       "url": "https://ntgame.com/en/delta-force/maps-space-base/",
       "publishedAt": "unknown",
       "notes": "社区地图攻略称航天基地常规难度有5个大保险箱、绝密额外增加2个，以及4个骇客电脑；属于地图概览级数量线索，没有提供NOVA可直接导入的逐点坐标，模式/版本范围需国服客户端核实。"
+    },
+    {
+      "id": "timesaver-brakkesh-2-0-keycards-2026-11-17",
+      "title": "Brakkesh 2.0 map guide and keycard room distribution",
+      "url": "https://timesaver.gg/blog/delta-force-brakkesh-map-loot-extraction-guide",
+      "publishedAt": "2026-11-17",
+      "notes": "S12巴克什2.0攻略：地图18张地图房卡，8张位于重做后的新巴别塔，4张皇家博物馆周边，其他分布于大浴场、蓝调山城、樱桃小镇和蓝汀旅馆。社区卡点数据，巴别塔内部资料可能早于2.0，必须复核；18张卡不等于18个门或18个刷新点。"
+    },
+    {
+      "id": "thgl-brakkesh-keycards-2026-10-31",
+      "title": "Brakkesh keycard database and locked door inventory",
+      "url": "https://deltaforce.th.gl/guides/all-brakkesh-keycards",
+      "publishedAt": "2026-10-31",
+      "notes": "社区数据库称18张巴克什地图房卡（17张开房、1张开巴别塔门禁）以及34个Locked Point门标记；另有一张巴克什万能钥匙卡。页面早于S12巴别塔改版，仅作为卡种/门禁目录查漏，不作为当前门位实测。"
+    },
+    {
+      "id": "senseos-official-interactive-map-index-2026-11-05",
+      "title": "Delta Force interactive map index and marker taxonomy",
+      "url": "https://senseos.gg/wiki/delta-force/interactive-map/",
+      "publishedAt": "2026-11-05",
+      "notes": "整理Level Infinite官方互动地图的容器/出生/撤离/首领标记分类。其明示位置来自Genesis赛季图层，因此Brakkesh 2.0、Space City 2.0等后续改版需复核；可用来核对容器类别是否遗漏，不可直接当作当前坐标。"
+    },
+    {
+      "id": "dgh-brakkesh-safes-current-map",
+      "title": "Brakkesh safe and small safe map marker inventory",
+      "url": "https://www.deltagamehub.com/maps/brakkesh-safes",
+      "publishedAt": "unknown",
+      "notes": "页面按普通/机密分别列保险柜标记：普通11大保险柜+13小保险箱，机密19大保险柜+22小保险箱；区分固定、门卡、行动奖励及随机候选。具体是否与当前国服客户端完全同步未证实，随机标记不能当作每局保证刷新。"
+    },
+    {
+      "id": "dgh-space-base-keycards-current-map",
+      "title": "Space Base keycard rooms and gated container inventory",
+      "url": "https://www.deltagamehub.com/maps/space-base-keycards",
+      "publishedAt": "unknown",
+      "notes": "航天基地房卡目录：3张通道卡、9张物资房卡；按官方公开地图区域统计机密32个、绝密44个门卡后容器。页面明确这些是区域级统计，不将容器数误解为单张卡固定产出。"
+    },
+    {
+      "id": "dgh-space-base-loot-route-current-map",
+      "title": "Space Base loot container map and difficulty counts",
+      "url": "https://deltagamehub.com/maps/space-base-loot-route",
+      "publishedAt": "2026-08-15",
+      "notes": "航天基地地图容器目录：机密239个、绝密294个容器标记；按区域/出生点分组，并区分无需前置、门卡、行动开启容器。页面较S12早，且地图改动/碰撞修复后需复核；计数是地图数据库标记，不是每局刷新数量。"
+    },
+    {
+      "id": "deltaforce-maps-space-city-marker-taxonomy-2026",
+      "title": "Space City interactive loot map and container categories",
+      "url": "https://deltaforce-maps.com/space-city",
+      "publishedAt": "unknown",
+      "notes": "航天基地互动地图标记类别含门禁、武器弹药、医疗、包箱、服务器、电脑、隐藏物资、保险箱和小保险箱等；作为类别查漏参考。图层版本和当前国服客户端一致性未证实，逐点仍需核验。"
     }
   ],
   "leads": [
