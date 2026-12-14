@@ -79,10 +79,15 @@ const mismatchedSession=structuredClone(sessionA);mismatchedSession.events[0].se
 assert.ok(validateDataset(mismatchedSession).errors.some(x=>x.includes('场次 ID')),'events cannot be assigned to another session');
 
 const isTransient=sandbox.window.NovaAudioAnalysis.isTransient;
+const isTransientSignal=sandbox.window.NovaAudioAnalysis.isTransientSignal;
 const rhythm=sandbox.window.NovaAudioAnalysis.rhythmHint;
 const updateNoiseFloor=sandbox.window.NovaAudioAnalysis.updateNoiseFloor;
 const baseline=.008;
 assert.equal(updateNoiseFloor(baseline,.04,true),baseline,'candidate transients must not contaminate the adaptive noise floor');
+const strongPeak={rms:.03,peak:.08,flux:.003};
+assert.equal(isTransientSignal(strongPeak,baseline),true,'strong transient-like frames are detected independently of event cooldown');
+assert.equal(isTransient(strongPeak,baseline,100,200),false,'cooldown suppresses duplicate event records');
+assert.equal(updateNoiseFloor(baseline,strongPeak.rms,isTransientSignal(strongPeak,baseline)),baseline,'transient-like frames during cooldown must not contaminate the noise floor');
 assert.ok(updateNoiseFloor(baseline,.004,false)<baseline,'quiet non-candidate frames lower the noise floor');
 assert.ok(updateNoiseFloor(baseline,.02,false)>baseline,'ordinary non-candidate ambience can slowly raise the noise floor');
 assert.equal(updateNoiseFloor(baseline,NaN,false),baseline*.985,'invalid RMS input is treated as zero rather than poisoning the baseline');
