@@ -148,7 +148,7 @@ assert.ok(tideTypewriters.every(lead => lead.category === 'valuable' &&
   lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
   lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
   'Remington typewriter candidates must remain historical, sourced, and unmapped');
-const tideLargeSafeSummary = data.leads.find(lead => lead.id === 'tide-region-large-safe-distribution');
+const tideLargeSafeSummary = data.leads.find(lead => lead.id === 'tide-safe-distribution-summary');
 assert.ok(tideLargeSafeSummary?.aggregationLevel === 'region_inventory_summary' &&
   tideLargeSafeSummary.markerCountStatus === 'not_counted_to_avoid_double_counting' &&
   tideLargeSafeSummary.coordinateStatus === 'not-mapped' &&
