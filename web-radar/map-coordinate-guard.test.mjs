@@ -32,6 +32,7 @@ assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadStat
 assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'ready' }), true);
 const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const server = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
+const pointCatalog = fs.readFileSync(path.join(root, 'point-catalog.js'), 'utf8');
 assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
 assert.ok(app.includes('function addPoint(p){if(!p||!mapCoordinatesReady())'), 'point creation must re-check map readiness');
 assert.ok(app.includes('const target=mapPoint(e);if(!target)'), 'world calibration anchors must reject missing map coordinates');
@@ -54,4 +55,7 @@ assert.ok(app.includes("p.coordinateImageKey.length>2048"), 'workspace imports m
 assert.ok(app.includes("m.player.coordinateImageKey.length>2048"), 'workspace imports must cap player image identity field size');
 assert.ok(server.includes('validImageCoordinateKey(point.coordinateImageKey)'), 'server validation must preserve only bounded point image identities');
 assert.ok(server.includes('!validImageCoordinateKey(map.player.coordinateImageKey)'), 'server validation must bound player image identity fields');
+assert.ok(pointCatalog.includes("p.coordinateImageKey.length>2048"), 'point catalog import must bound image identity field size');
+assert.ok(pointCatalog.includes("...(typeof record.coordinateImageKey==='string'?{coordinateImageKey:record.coordinateImageKey}:{})"), 'point catalog import must preserve image-bound coordinate identity');
+assert.ok(pointCatalog.includes("...(typeof point.coordinateImageKey==='string'?{coordinateImageKey:point.coordinateImageKey}:{})"), 'point catalog export must preserve image-bound coordinate identity');
 console.log('Map coordinate guard tests passed.');
