@@ -5596,7 +5596,7 @@
         "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
         "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
       },
-      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "modeApplicability": "攻略未明确当前国服模式适用性，模式未知，不默认归入常驻普通模式或限时模式；需S12客户端复核。",
       "reviewFlags": [
         "pre_s12_historical_candidate",
         "current_client_recheck_required",
@@ -5633,7 +5633,7 @@
         "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
         "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
       },
-      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "modeApplicability": "攻略未明确当前国服模式适用性，模式未知，不默认归入常驻普通模式或限时模式；需S12客户端复核。",
       "reviewFlags": [
         "pre_s12_historical_candidate",
         "current_client_recheck_required",
@@ -5670,7 +5670,7 @@
         "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
         "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
       },
-      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "modeApplicability": "攻略未明确当前国服模式适用性，模式未知，不默认归入常驻普通模式或限时模式；需S12客户端复核。",
       "reviewFlags": [
         "pre_s12_historical_candidate",
         "current_client_recheck_required",
@@ -5707,7 +5707,7 @@
         "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
         "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
       },
-      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "modeApplicability": "攻略未明确当前国服模式适用性，模式未知，不默认归入常驻普通模式或限时模式；需S12客户端复核。",
       "reviewFlags": [
         "pre_s12_historical_candidate",
         "current_client_recheck_required",
@@ -5744,7 +5744,7 @@
         "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
         "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
       },
-      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "modeApplicability": "攻略未明确当前国服模式适用性，模式未知，不默认归入常驻普通模式或限时模式；需S12客户端复核。",
       "reviewFlags": [
         "pre_s12_historical_candidate",
         "current_client_recheck_required",
@@ -5781,7 +5781,7 @@
         "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
         "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
       },
-      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "modeApplicability": "攻略未明确当前国服模式适用性，模式未知，不默认归入常驻普通模式或限时模式；需S12客户端复核。",
       "reviewFlags": [
         "pre_s12_historical_candidate",
         "current_client_recheck_required",
