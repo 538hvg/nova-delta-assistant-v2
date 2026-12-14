@@ -912,23 +912,38 @@
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已有15处专属大红候选点线索，但主要来自S10攻略；S12官方确认新增红色收藏品，不等于确认这些旧点位仍有效或新物品属于AZ3专属。",
+          "evidenceSources": [
+            "vgo-az3-red-223085-2026-06-30",
+            "cn-official-s12-aurora-2026-11-07"
+          ]
         },
         {
           "categoryId": "generic_red_outdoor",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已发现S12中子探测器3处AZ3露天候选点，但来源为单篇转载攻略，且普通AZ3/超临界模式适用性未说明。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
         },
         {
           "categoryId": "valuable_container_loot",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "S12攻略提到航空箱、高级储物箱、放射性储物箱可能出现中子探测器；概率与模式适用性尚未实测。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
         },
         {
           "categoryId": "keycard_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已有6处Key72房卡固定刷新位置候选，资料主要为S10攻略；需S12当前客户端逐点复核。",
+          "evidenceSources": [
+            "18183-2026-06-26",
+            "ali213-2026-06-22",
+            "vgo-az3-card-223738-2026-07-04"
+          ]
         },
         {
           "categoryId": "ordinary_key_spawn",
@@ -937,38 +952,58 @@
         },
         {
           "categoryId": "key_rooms",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已收录红/金/紫卡房间名称与部分用途线索；各房间当前门禁规则、收益容器和通路仍需核对。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
         },
         {
           "categoryId": "daily_code_room",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已有海水处理区西侧玻璃房位置候选；每日密码值不写入数据库，普通AZ3与超临界规则是否一致未确认。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
         },
         {
           "categoryId": "safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "部分Key72房间攻略提及大保险箱，但没有形成全图逐房间容器清点。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
         },
         {
           "categoryId": "small_safe",
           "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "note": "当前AZ3线索尚未形成可定位的小保险箱清单。",
+          "evidenceSources": []
         },
         {
           "categoryId": "server",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "部分Key72房间说明提及服务器，但尚无逐房间位置/数量清单。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
         },
         {
           "categoryId": "computer",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "Key72房间资料提及骇客电脑；需与服务器、电脑机箱分别登记。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
         },
         {
           "categoryId": "pc_case",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "有S12攻略称机箱可能出中子探测器，但未提供AZ3具体机箱点位或模式适用性。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
         },
         {
           "categoryId": "weapon_crate",
@@ -1043,14 +1078,20 @@
         {
           "categoryId": "hidden_cache",
           "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "note": "当前没有足够可靠的AZ3常驻隐藏资源点位清单。",
+          "evidenceSources": []
         },
         {
           "categoryId": "map_specific_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已出现放射性储物箱等AZ3专属容器类别线索；需逐项确认国服当前赛季是否常驻及精确位置。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
         }
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "第一轮公开来源查漏；不是当前客户端实测"
     }
   ],
   "exclusions": [
