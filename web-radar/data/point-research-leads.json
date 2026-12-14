@@ -123,7 +123,9 @@
       "title": "VGO article 223085 (legacy source reference; title/category association unresolved)",
       "url": "https://www.vgover.com/zh-tw/news/223085",
       "publishedAt": "2026-06-30",
-      "notes": "Legacy research leads reference this ID as a card-point source, while the source registry also records the same URL under a red-loot article ID. Kept as an explicit unresolved alias rather than silently merging or reclassifying the evidence."
+      "notes": "与vgo-az3-red-223085-2026-06-30指向完全相同URL（VGO news/223085）；这是同一网页的重复来源记录，不构成第二个独立来源。保留本ID以避免破坏现有lead引用。",
+      "canonicalSourceId": "vgo-az3-red-223085-2026-06-30",
+      "sourceIdentityStatus": "duplicate_record_same_url"
     },
     {
       "id": "cn-official-s12-micro-light-2026-11-05",
@@ -137,21 +139,27 @@
       "title": "11月26日更新公告丨合金装备联动＆黑潮爆破新赛季开启",
       "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
       "publishedAt": "2026-11-25",
-      "notes": "国服官方公告。修复涉及AZ3非预期可达位置、潮汐监狱加载、航天基地碰撞、长弓溪谷钻石皇后酒店异常卡死、巴克什蓝汀旅馆碰撞、零号大坝地下通道物资落点等。对应区域和路线必须复核。"
+      "notes": "国服官方公告。修复涉及AZ3非预期可达位置、潮汐监狱加载、航天基地碰撞、长弓溪谷钻石皇后酒店异常卡死、巴克什蓝汀旅馆碰撞、零号大坝地下通道物资落点等。对应区域和路线必须复核。 当前URL为Steam公告列表页而非该日期公告的独立永久链接；日期和具体公告身份应以标题/发布时间二次核对，不能把相同列表URL当作同一篇公告或独立链接证据。",
+      "urlPrecision": "announcement_listing_page",
+      "sourceIdentityStatus": "distinct_date_claim_same_listing_url"
     },
     {
       "id": "cn-official-patch-2026-12-03",
       "title": "12月3日更新公告丨烽火世界杯庆典进行中＆蝶-临界剂量即将上线",
       "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
       "publishedAt": "2026-12-02",
-      "notes": "国服官方公告。修复AZ3部分显示异常点位，以及零号大坝坝顶绳索弱网状态下可到达非预期位置的问题。不得继续沿用未经复核的坝顶绳索路线和受影响AZ3标记。"
+      "notes": "国服官方公告。修复AZ3部分显示异常点位，以及零号大坝坝顶绳索弱网状态下可到达非预期位置的问题。不得继续沿用未经复核的坝顶绳索路线和受影响AZ3标记。 当前URL为Steam公告列表页而非该日期公告的独立永久链接；日期和具体公告身份应以标题/发布时间二次核对，不能把相同列表URL当作同一篇公告或独立链接证据。",
+      "urlPrecision": "announcement_listing_page",
+      "sourceIdentityStatus": "distinct_date_claim_same_listing_url"
     },
     {
       "id": "cn-official-patch-2026-12-10",
       "title": "12月10日更新公告丨纵横巅峰赛本周开启＆季中平衡性调整",
       "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
       "publishedAt": "2026-12-09",
-      "notes": "国服官方公告（2026-12-09发布）。修复移动端长弓溪谷部分导致卡死的点位。另确认纵横巅峰赛为2026-12-11至2027-01-11的限时独立玩法（每日12:00至次日02:00），独立段位匹配、战备限制；该模式移除非洲之心、海洋之泪等收集品并加入巅峰赛专属收集品。巅峰赛掉落/奖励不得混入普通烽火地带常驻物资库或路线规划。 官方同一公告另明确在烽火地带新增1×2王后棋子；这证明该藏品属于烽火地带新增内容，不能因巅峰赛也有收集品记录机制而误标为巅峰赛专属。"
+      "notes": "国服官方公告（2026-12-09发布）。修复移动端长弓溪谷部分导致卡死的点位。另确认纵横巅峰赛为2026-12-11至2027-01-11的限时独立玩法（每日12:00至次日02:00），独立段位匹配、战备限制；该模式移除非洲之心、海洋之泪等收集品并加入巅峰赛专属收集品。巅峰赛掉落/奖励不得混入普通烽火地带常驻物资库或路线规划。 官方同一公告另明确在烽火地带新增1×2王后棋子；这证明该藏品属于烽火地带新增内容，不能因巅峰赛也有收集品记录机制而误标为巅峰赛专属。 当前URL为Steam公告列表页而非该日期公告的独立永久链接；日期和具体公告身份应以标题/发布时间二次核对，不能把相同列表URL当作同一篇公告或独立链接证据。",
+      "urlPrecision": "announcement_listing_page",
+      "sourceIdentityStatus": "distinct_date_claim_same_listing_url"
     },
     {
       "id": "ie123-password-room-locations-2026-12-13",
@@ -242,35 +250,45 @@
       "title": "三角洲行动S12露天大红等离子切割机位置细讲",
       "url": "https://www.w12z.com/art/9330.html",
       "publishedAt": "2026-11-18",
-      "notes": "列出零号大坝四处等离子切割机露天概率刷新点：行政楼停车场东侧房间、坝顶滑索右侧房间、水泥厂办公室、丢包撤离管道中段。页面与其他转载内容高度相似，暂不视为独立实测。"
+      "notes": "列出零号大坝四处等离子切割机露天概率刷新点：行政楼停车场东侧房间、坝顶滑索右侧房间、水泥厂办公室、丢包撤离管道中段。页面与其他转载内容高度相似，暂不视为独立实测。",
+      "sourceClusterId": "zero-dam-plasma-four-location-reports",
+      "independenceStatus": "not_established"
     },
     {
       "id": "dailiantong-plasma-zero-dam-2026-11-18",
       "title": "三角洲S12微光赛季：零号大坝等离子切割机露天速刷点位",
       "url": "https://www.dailiantong.com/news/content_442259.html",
       "publishedAt": "2026-11-18",
-      "notes": "列出与其他站点相同的零号大坝四处候选。转载/同源关系未知，不能简单按独立来源计数。"
+      "notes": "列出与其他站点相同的零号大坝四处候选。转载/同源关系未知，不能简单按独立来源计数。",
+      "sourceClusterId": "zero-dam-plasma-four-location-reports",
+      "independenceStatus": "not_established"
     },
     {
       "id": "3dm-plasma-zero-dam-2026-11-17",
       "title": "三角洲大坝等离子切割机刷新点",
       "url": "https://shouyou.3dmgame.com/gl/642910.html",
       "publishedAt": "2026-11-17",
-      "notes": "列出零号大坝四处等离子切割机露天概率刷新点及工具柜/航空箱等容器渠道。内容与其他攻略相近，当前客户端仍待核验。"
+      "notes": "列出零号大坝四处等离子切割机露天概率刷新点及工具柜/航空箱等容器渠道。内容与其他攻略相近，当前客户端仍待核验。",
+      "sourceClusterId": "zero-dam-plasma-four-location-reports",
+      "independenceStatus": "not_established"
     },
     {
       "id": "youxia-plasma-zero-dam-2026-11-17",
       "title": "三角洲大坝等离子切割机高爆率点位大全",
       "url": "https://m-ali.gamehub.homes/news/gl2611/1826675.html",
       "publishedAt": "2026-11-17",
-      "notes": "列出零号大坝四处候选位置：行政楼停车场东侧房间、坝顶滑索右侧房间、水泥厂办公室、丢包撤离管道中段。与其他站点文字相似，可能为同源转载。"
+      "notes": "列出零号大坝四处候选位置：行政楼停车场东侧房间、坝顶滑索右侧房间、水泥厂办公室、丢包撤离管道中段。与其他站点文字相似，可能为同源转载。",
+      "sourceClusterId": "zero-dam-plasma-four-location-reports",
+      "independenceStatus": "not_established"
     },
     {
       "id": "yxss-plasma-zero-dam-2026-11-23",
       "title": "三角洲行动等离子切割机点位攻略",
       "url": "https://www.yxss.com/gl/158779.html",
       "publishedAt": "2026-11-23",
-      "notes": "11月23日文章重新整理零号大坝四处位置，并说明露天点随机刷新；内容与同系列攻略高度相似，来源独立性未知。"
+      "notes": "11月23日文章重新整理零号大坝四处位置，并说明露天点随机刷新；内容与同系列攻略高度相似，来源独立性未知。",
+      "sourceClusterId": "zero-dam-plasma-four-location-reports",
+      "independenceStatus": "not_established"
     },
     {
       "id": "youxia-plasma-az3-2026-11-17",
@@ -3859,7 +3877,12 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "五篇攻略均列出相同四处区域；转载/同源关系未厘清，来源条数不能视为五份独立实测。",
+      "reviewFlags": [
+        "source_independence_unverified"
+      ]
     },
     {
       "id": "zero-plasma-dam-crest-zipline-room",
@@ -3892,7 +3915,12 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "五篇攻略均列出相同四处区域；转载/同源关系未厘清，来源条数不能视为五份独立实测。",
+      "reviewFlags": [
+        "source_independence_unverified"
+      ]
     },
     {
       "id": "zero-plasma-cement-office",
@@ -3925,7 +3953,12 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "五篇攻略均列出相同四处区域；转载/同源关系未厘清，来源条数不能视为五份独立实测。",
+      "reviewFlags": [
+        "source_independence_unverified"
+      ]
     },
     {
       "id": "zero-plasma-dropbag-pipe-mid",
@@ -3958,7 +3991,12 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "五篇攻略均列出相同四处区域；转载/同源关系未厘清，来源条数不能视为五份独立实测。",
+      "reviewFlags": [
+        "source_independence_unverified"
+      ]
     },
     {
       "id": "az3-plasma-spent-fuel-red-house",
