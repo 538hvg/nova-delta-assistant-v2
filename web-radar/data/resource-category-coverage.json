@@ -565,16 +565,15 @@
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "needs_current_verification",
-          "note": "有13条测距仪专属大红历史候选线索，但来源发布于S12前（2026-10-15），巴克什2.0布局后尚未复核，不能作为当前点位。",
-          "evidenceSources": [
-            "700g-baksh-rangefinder-2026-10-15"
-          ]
+          "status": "no_reliable_lead",
+          "note": "目前没有可靠证据证明巴克什存在地图专属大红常驻露天刷新点；旧测距仪线索属于S12前布局，不能当作2.0当前点位。",
+          "evidenceSources": []
         },
         {
           "categoryId": "generic_red_outdoor",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "新资料主要提供容器和门禁标记，未给出可确认的当前巴克什2.0普通大红露天点位。",
+          "evidenceSources": []
         },
         {
           "categoryId": "valuable_container_loot",
@@ -586,18 +585,30 @@
         },
         {
           "categoryId": "keycard_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "地图房卡目录列出18张地图房卡（另有万能卡），但卡片清单不是物品刷新点清单；需要逐张卡核对当前刷新来源。",
+          "evidenceSources": [
+            "timesaver-brakkesh-2-0-keycards-2026-11-17",
+            "thgl-brakkesh-keycards-2026-10-31"
+          ]
         },
         {
           "categoryId": "ordinary_key_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已找到房卡与锁门目录，但普通钥匙物品刷新位置尚无可靠完整清单；不能将门卡房间当作钥匙刷新点。",
+          "evidenceSources": [
+            "timesaver-brakkesh-2-0-keycards-2026-11-17",
+            "thgl-brakkesh-keycards-2026-10-31"
+          ]
         },
         {
           "categoryId": "key_rooms",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "18张地图房卡中17张用于开房、1张用于巴别塔门禁；8张卡关联新巴别塔，4张关联皇家博物馆周边。巴别塔内部需按2.0重做布局复核。",
+          "evidenceSources": [
+            "timesaver-brakkesh-2-0-keycards-2026-11-17",
+            "thgl-brakkesh-keycards-2026-10-31"
+          ]
         },
         {
           "categoryId": "daily_code_room",
@@ -610,88 +621,154 @@
         },
         {
           "categoryId": "safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "社区地图目录列普通11个、机密19个大保险柜标记；属于地图标记数，需核对当前国服地图图层及固定/门卡/随机属性。",
+          "evidenceSources": [
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "small_safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "社区地图目录列普通13个、机密22个小保险箱标记；随机候选、门卡点和行动奖励必须分开，不能视作每局固定刷新。",
+          "evidenceSources": [
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "server",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季官方互动地图目录曾标4个服务器标记；巴别塔2.0和中控区改版后，旧位置需要逐层复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "computer",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季官方互动地图目录曾标7个电脑终端；后续地图改版和碰撞修复后需要重校。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "pc_case",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季官方互动地图目录曾标11个电脑机箱；不是当前S12实测数量，须逐点复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "weapon_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记5个普通武器箱、18个大型武器箱；仅作容器类别与旧版基线参考。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "ammo_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记18个弹药箱；后续版本位置需复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "tool_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记15个工具柜；后续版本位置需复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "large_toolbox",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记34个大型工具箱；仅旧版图层数量，不能作为当前2.0数量。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "medical_supply_pile",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记9至10个医疗物资堆（不同难度略有差异）；需当前客户端复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "medical_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记15个医疗箱；需复核S12后楼层/通路与标记。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "storage_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记高级储物箱等容器，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "drawer_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记抽屉柜，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "locker",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记储物柜，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "backpack",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层区分登山包、电脑包等容器；旧标记不能直接视为当前位置。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "suitcase",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层分别标记旅行包、手提箱和高级手提箱；三类保留独立，位置待2.0复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "delivery_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层曾标43个快递箱；仅旧版标记数量，不是当前刷新保证。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "aviation_storage",
@@ -700,23 +777,39 @@
         },
         {
           "categoryId": "outdoor_supply_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记野外物资箱，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "hidden_cache",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层有隐藏物资标记，但未证明巴克什2.0当前每个标记仍存在。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "map_specific_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季图层中包含鸟窝、隐藏物资等地图标记；未发现可确认的巴克什2.0独占容器机制。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         },
         {
           "categoryId": "bird_nest",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层曾标12个普通鸟窝；仅保留普通容器候选，不含黄金鸟窝奖励链，需核对2.0布局。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
         }
       ],
       "auditUpdatedAt": "2026-12-15",
@@ -728,13 +821,13 @@
         {
           "categoryId": "map_exclusive_red",
           "status": "no_reliable_lead",
-          "note": "尚无可靠证据证明航天基地有专属地图大红；王后棋子S12露天视频线索不等于地图专属属性。",
+          "note": "现有互动地图资源图层未证明航天基地有地图专属大红；不能把地图标记中的Rare Spawn直接等同专属大红。",
           "evidenceSources": []
         },
         {
           "categoryId": "generic_red_outdoor",
           "status": "needs_current_verification",
-          "note": "有S12王后棋子航天基地露天刷新视频标题，但没有可检索文字转录或具体位置；暂不生成POI。",
+          "note": "已有王后棋子露天视频线索，但缺少可核对的具体地点文字/坐标；暂不生成POI。",
           "evidenceSources": [
             "queen-piece-space-city-outdoor-video-2026-12-12"
           ]
@@ -742,18 +835,18 @@
         {
           "categoryId": "valuable_container_loot",
           "status": "candidate_found",
-          "note": "已找到大保险箱、骇客电脑等高价值容器/交互点的地图级数量线索；不代表物资必出或已定位全部点。",
+          "note": "地图资料按区域列出239/294个容器标记，并有门卡后高价值容器分类；不代表大红必出或单局全部刷新。",
           "evidenceSources": [
-            "ntgame-space-base-guide-2026"
+            "dgh-space-base-loot-route-current-map",
+            "dgh-space-base-keycards-current-map"
           ]
         },
         {
           "categoryId": "keycard_spawn",
           "status": "needs_current_verification",
-          "note": "已有宿舍、离心机室、蓝室、总裁办公室等房卡候选攻略；来源跨S10/S11，官方11月26日修复碰撞异常后需逐点复核。",
+          "note": "社区卡目录整理3张通道卡、9张物资房卡；这是卡种/房间目录，不是12个物品刷新点。",
           "evidenceSources": [
-            "ali213-space-cards-2026-01",
-            "51wan-space-cards-2026-10"
+            "dgh-space-base-keycards-current-map"
           ]
         },
         {
@@ -764,10 +857,9 @@
         {
           "categoryId": "key_rooms",
           "status": "candidate_found",
-          "note": "已发现宿舍、蓝室、离心机室、总裁办公室及中控员工通道等门禁房线索；当前钥匙需求与房内容器仍需核对。",
+          "note": "按宿舍、中控、工业区、浮力室、蓝室、黑室拆分门卡区域；机密32个、绝密44个门卡后容器是区域总数，不代表单张卡固定产出。",
           "evidenceSources": [
-            "ali213-space-cards-2026-01",
-            "51wan-space-cards-2026-10"
+            "dgh-space-base-keycards-current-map"
           ]
         },
         {
@@ -782,73 +874,116 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "社区地图概览称常规难度有5个大保险箱、绝密额外增加2个；没有逐点坐标，难度口径须当前国服核实。",
+          "note": "航天基地容器图层包含保险箱；现有地图级攻略另有大保险箱数量线索，但仍需区分门卡后容器与可直接开启点。",
           "evidenceSources": [
-            "ntgame-space-base-guide-2026"
+            "dgh-space-base-loot-route-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
           ]
         },
         {
           "categoryId": "small_safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图分类包含小保险箱标记；尚未完成当前国服逐点和难度数量核验。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "server",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "蓝室、黑室等区域的门卡后容器目录包含服务器；需与普通电脑、机箱分开统计。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "computer",
           "status": "candidate_found",
-          "note": "社区地图概览称有4个骇客电脑；未提供可直接导入的逐点坐标，需区分普通电脑终端。",
+          "note": "互动地图分类包含电脑终端标记；航天基地区域目录亦有服务器和电子资源，但尚无当前逐点完整坐标表。",
           "evidenceSources": [
-            "ntgame-space-base-guide-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
           ]
         },
         {
           "categoryId": "pc_case",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "工业区等门卡后容器目录包含电脑机箱；互动地图亦单独标记Computer Case。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "weapon_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "蓝室等门卡后容器目录包含大武器箱与普通武器箱；容器数量按区域统计，尚未转换成完整逐点坐标。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "ammo_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图包含弹药箱分类，航天基地容器路线图覆盖军用容器类别；尚未完成逐点核对。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "tool_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "中控区门卡后容器目录含工具柜；当前仅确认类别/区域候选。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "large_toolbox",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "蓝室门卡后容器目录含大工具盒；当前未完成逐个坐标和楼层清单。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "medical_supply_pile",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图包含医疗物资堆标记；尚未逐点核对当前楼层。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "medical_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "浮力室门卡后容器目录含医疗包；互动地图另有医疗箱分类，需逐点复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "storage_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "中控、工业区及黑室门卡后容器目录包含高级储物箱；需与普通储物箱区分。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "drawer_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "工业区门卡后容器目录包含抽屉柜；未完成逐点坐标清单。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "locker",
@@ -857,18 +992,30 @@
         },
         {
           "categoryId": "backpack",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "宿舍和浮力室门卡后容器目录包含登山包；需与电脑包和旅行包分开。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "suitcase",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "宿舍、浮力室门卡后容器目录含高级旅行箱；互动地图也区分旅行包、手提箱等容器。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "delivery_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "工业区门卡后容器目录含快递箱；未完成逐点坐标清单。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "aviation_storage",
@@ -877,23 +1024,36 @@
         },
         {
           "categoryId": "outdoor_supply_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "航天基地地图路线工具按野外隐藏箱/军用物资分类；需要确认具体容器名与点位。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "hidden_cache",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图分类包含隐藏物资标记；当前未完成逐点位置核对。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "map_specific_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "互动地图有Rare Spawn、Cement Truck等其他标记，但尚不能确认哪些属于当前国服常驻可搜刮专属容器。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         },
         {
           "categoryId": "bird_nest",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
+          "status": "candidate_found",
+          "note": "互动地图分类包含普通Bird Nest容器；只保留普通鸟窝，不含黄金鸟窝收集/奖励链。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
         }
       ],
       "auditUpdatedAt": "2026-12-15",
@@ -1328,7 +1488,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 131,
-    "sourceCount": 53,
+    "sourceCount": 60,
     "leadCategoryCounts": {
       "card": 66,
       "valuable": 58,
