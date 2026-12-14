@@ -38,11 +38,14 @@ function validateDataset(data){
  if(!data||typeof data!=='object')return {valid:false,errors:['数据必须是对象']};
  const legacyFeatureSchema=data.schema==='nova-audio-events-v3';
  const currentFeatureSchema=data.schema==='nova-audio-events-v4';
- if(!legacyFeatureSchema&&!currentFeatureSchema)errors.push('不支持的特征 schema');
- if(currentFeatureSchema&&data.feature_units?.spectral_centroid!=='Hz')errors.push('v4 频谱质心单位必须明确为 Hz');
+ const provenanceFeatureSchema=data.schema==='nova-audio-events-v5';
+ if(!legacyFeatureSchema&&!currentFeatureSchema&&!provenanceFeatureSchema)errors.push('不支持的特征 schema');
+ if((currentFeatureSchema||provenanceFeatureSchema)&&data.feature_units?.spectral_centroid!=='Hz')errors.push('v4/v5 频谱质心单位必须明确为 Hz');
  if(data.dataset_schema!=='nova-audio-dataset-v1')errors.push('不支持的数据集 schema');
  if(data.dataset_id!==undefined&&(typeof data.dataset_id!=='string'||!data.dataset_id.trim()))errors.push('数据集 ID 无效');
  const capture=data.capture||{};
+ if(provenanceFeatureSchema&&capture.source!=='system_loopback')errors.push('v5 必须声明系统回环音频来源');
+ if(capture.channel_count!==undefined&&(!Number.isInteger(capture.channel_count)||capture.channel_count<1||capture.channel_count>8))errors.push('音频声道数无效');
  if(!Number.isFinite(capture.sample_rate_hz)||capture.sample_rate_hz<8000)errors.push('采样率缺失或无效');
  if(!Number.isInteger(capture.fft_size)||capture.fft_size<256)errors.push('FFT 窗口长度无效');
  if(!Number.isInteger(capture.window_samples)||capture.window_samples!==capture.fft_size)errors.push('窗口样本数与 FFT 长度不一致');
@@ -89,7 +92,7 @@ function init(){
  const anchor=$('captureStatus');if(anchor)anchor.insertAdjacentElement('afterend',box);else panel.appendChild(box);
  const status=$('audioObserveStatus'),list=$('audioObserveEvents'),start=$('audioObserveStart'),stop=$('audioObserveStop'),exportButton=$('audioObserveExport'),bundleButton=$('audioObserveExportBundle'),importInput=$('audioObserveImport'),library=$('audioObserveLibrary'),count=$('audioObserveCount');
  let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
- let samples=[],eventTimes=[],sessionSampleRate=0,sessionId=null,importedSessions=[];
+ let samples=[],eventTimes=[],sessionSampleRate=0,sessionChannelCount=null,sessionId=null,importedSessions=[];
  function updateCount(){
   const labeled=samples.filter(x=>x.label!==null).length;
   count.textContent='候选 '+samples.length+' 条 · 已标注 '+labeled+' 条 · '+rhythmHint(eventTimes).note;
@@ -141,7 +144,7 @@ function init(){
    tracks.forEach(track=>track.addEventListener('ended',()=>{cleanup();status.textContent='系统音频共享已结束。'},{once:true}));
    stream.getVideoTracks().forEach(track=>track.stop());
    const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('浏览器不支持 Web Audio API');
-   context=new Ctx();sessionSampleRate=context.sampleRate;await context.resume();
+   context=new Ctx();sessionSampleRate=context.sampleRate;sessionChannelCount=Number.isInteger(tracks[0].getSettings?.().channelCount)?tracks[0].getSettings().channelCount:null;await context.resume();
    source=context.createMediaStreamSource(new MediaStream(tracks));analyser=context.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0;source.connect(analyser);
    samples=[];eventTimes=[];eventIndex=0;sessionId=makeId('session');lastSpectrum=null;lastEventAt=-Infinity;noiseFloor=.008;sessionStartedAt=performance.now();list.textContent='等待声音事件。';updateCount();
    start.disabled=true;stop.disabled=false;status.textContent='已取得音频轨道；只分析短时特征，不保存录音。';raf=requestAnimationFrame(frame);
@@ -150,7 +153,7 @@ function init(){
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v4',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v5',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
   const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
@@ -166,7 +169,7 @@ function init(){
   });
   bundleButton.addEventListener('click',()=>{
    const sessions=importedSessions.slice();
-   if(samples.length){const current={schema:'nova-audio-events-v4',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
+   if(samples.length){const current={schema:'nova-audio-events-v5',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
    const payload={collection_schema:'nova-audio-collection-v1',created_at:new Date().toISOString(),notice:'Merged feature-only datasets. Each session retains its own capture metadata and event numbering; no raw audio.',sessions};
    const validation=validateCollection(payload);if(!validation.valid){status.textContent='合并导出被拦截：'+validation.errors.join('；');return}
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nova-audio-collection-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
