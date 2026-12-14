@@ -197,3 +197,15 @@ Sources checked 2026-12-14:
 - Run #1071 completed successfully. All job steps passed, including route/floor tests, calibration identity, voice/audio, point-catalog and coordinate guards, browser syntax, floor-layer asset audit and strict-gate tests, minimap vision, six-map research-lead integrity, LAN sync/persistence smoke tests, and basemap inventory/strict-gate tests.
 - The basemap strict-gate test passing means the test correctly enforces the missing-asset release gate; it does **not** mean the six full-map JPEGs are present. The runtime map asset audit remains 0/6 on the branch until authorized original images are actually committed.
 - PR #4 remains open and draft. No merge was performed.
+
+
+## Original-image retrieval limits — 2026-12-14 second pass
+
+- GGGuides' Zero Dam zoom page says its publisher-render source is delivered as a tile set up to zoom level 6, described as a 16,384 px sheet. It explicitly distinguishes those publisher tiles from the site's own redrawn overview. The overview shown on the hub is centred, rotated and cropped around the playable area, so it must not be assumed to share the publisher image's raw pixel coordinate frame.
+- The GGGuides hub identifies publisher-render images for all six map families and says Tide Prison/AZ3 come from the Chinese-server deployment. However, indexed page content exposes no raw source URL, tile manifest, pixel dimensions for each map, or explicit reuse licence. The page being able to serve an image with acknowledgement is not evidence that NOVA may redistribute it.
+- The official global mapswiki search result currently exposes Dam, Forest, Space City and Brakkesh only. It confirms a publisher-hosted reference, but not the full CN six-map asset set or S12 coordinate freshness.
+- TH.GL's map hub reports six maps and a 2026-12-10 update, including Longbow Valley, but this is a third-party interactive product. Its current marker/index freshness does not establish CN S12 validity or permission to copy its map tiles/data.
+
+**Decision:** no basemap binary or coordinate was imported in this pass. Keep the six-JPEG release gate blocked. The next viable retrieval step is to inspect the original publisher tool's network-delivered tile/source assets and rights/terms, then independently verify the Chinese-server images for Longbow Valley, Tide Prison and AZ3. Do not copy GGGuides/TH.GL-hosted files or reconstruct a NOVA basemap from their cached images without permission.
+
+Sources checked 2026-12-14: GGGuides hub and Zero Dam zoom page; official global mapswiki; TH.GL six-map hub.
