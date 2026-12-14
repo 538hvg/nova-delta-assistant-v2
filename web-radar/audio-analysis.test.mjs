@@ -39,6 +39,12 @@ const validDataset={
 assert.equal(validateDataset(validDataset).valid,true,'legacy v3 human-labelled samples remain importable');
 const currentDataset=structuredClone(validDataset);currentDataset.schema='nova-audio-events-v4';currentDataset.feature_units={spectral_centroid:'Hz'};
 assert.equal(validateDataset(currentDataset).valid,true,'v4 samples declare spectral centroid units');
+const provenanceDataset=structuredClone(currentDataset);provenanceDataset.schema='nova-audio-events-v5';provenanceDataset.capture.source='system_loopback';provenanceDataset.capture.channel_count=2;
+assert.equal(validateDataset(provenanceDataset).valid,true,'v5 samples declare system-loopback provenance and channel count');
+const missingCaptureSource=structuredClone(provenanceDataset);delete missingCaptureSource.capture.source;
+assert.ok(validateDataset(missingCaptureSource).errors.some(x=>x.includes('系统回环')),'v5 samples without capture provenance are rejected');
+const invalidChannelCount=structuredClone(provenanceDataset);invalidChannelCount.capture.channel_count=0;
+assert.ok(validateDataset(invalidChannelCount).errors.some(x=>x.includes('声道数')),'invalid audio channel metadata is rejected');
 const missingCentroidUnit=structuredClone(currentDataset);delete missingCentroidUnit.feature_units;
 assert.ok(validateDataset(missingCentroidUnit).errors.some(x=>x.includes('单位')),'v4 samples without centroid units are rejected');
 const silenceBands=structuredClone(validDataset);silenceBands.events[0].features.low_band_ratio=0;silenceBands.events[0].features.mid_band_ratio=0;silenceBands.events[0].features.high_band_ratio=0;
