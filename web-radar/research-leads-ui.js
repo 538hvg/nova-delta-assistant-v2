@@ -229,6 +229,8 @@
     const recheckCount = mapLeads.filter(lead => seasonBucket(lead) === 'recheck').length;
     const conflictCount = mapLeads.filter(lead => lead.conflicts?.length > 0).length;
     const multiSourceCount = mapLeads.filter(lead => (lead.sourceIds?.length || 0) > 1).length;
+    const modeUnconfirmedCount = mapLeads.filter(lead => (lead.reviewFlags || []).includes('mode_applicability_unconfirmed')).length;
+    const undatedSourceCount = dataset.sources.filter(source => source.publicationDateStatus === 'not_registered').length;
     const spawnCounts = { fixedCandidates: 0, randomSubset: 0, chance: 0, unknown: 0 };
     for (const lead of mapLeads) {
       if (lead.candidateLocationPattern === 'fixed_candidates') spawnCounts.fixedCandidates++;
@@ -259,12 +261,11 @@
       ? '六图并行视图：当前筛选 ' + leads.length + ' / 共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + '、旧赛季/旧资料 ' + historicalCount +
         '、版本或实机待复核 ' + recheckCount + '；来源冲突 ' + conflictCount +
-        '、多来源 ' + multiSourceCount + '；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
+        '、多来源 ' + multiSourceCount + '；模式适用性未确认 ' + modeUnconfirmedCount + ' 条；来源日期未登记 ' + undatedSourceCount + ' 条（全库）；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
         '。' + spawnSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。'
       : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
-        recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
-        ' 条；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。' + spawnSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
+        recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount + ' 条；模式适用性未确认 ' + modeUnconfirmedCount + ' 条；来源日期未登记 ' + undatedSourceCount + ' 条（全库）；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。' + spawnSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
     const list = $('researchLeadList');
     list.replaceChildren();
     const rootPanel = make('section', null, 'research-conflict-roots');
