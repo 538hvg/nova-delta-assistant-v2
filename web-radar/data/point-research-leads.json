@@ -572,6 +572,13 @@
       "url": "https://www.51wan.com/gonglue/goqt1949/",
       "publishedAt": "2026-09-26",
       "notes": "2026-09-26第三方攻略称雷明顿打字机在8个固定候选位置中每局随机出现1至2个。正文列出7个区域标题，其中中控供电房后方两个沙发分别可刷，按两个独立候选位置拆分为8项。资料早于国服S12（2026-11-05），不是当前客户端实测；仅作历史查漏。"
+    },
+    {
+      "id": "yxss-tide-typewriter-2026-11-23",
+      "title": "搜搜游戏：潮汐监狱雷明顿打字机七处区域点位攻略",
+      "url": "https://www.yxss.com/gl/158775.html",
+      "publishedAt": "2026-11-23",
+      "notes": "2026-11-23发布，处于国服S12期间。正文列出7个区域标题，其中中控供电房二楼桌后两个沙发均为观察点，因此对应8个候选位置；进一步描述暗门内浅木矮柜、收藏室左展台、负一楼木板堆旁低台、行政区浅色桌、牢房C区二楼靠墙下铺、淋浴左侧隔间。站点免责声明称内容来自网友、不代表平台核实；可作为S12期间第三方位置线索，但不是当前国服实机验证。"
     }
   ],
   "leads": [
@@ -7010,15 +7017,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "典狱长办公室暗门内部",
       "floor": "楼层未确认（暗门内部）",
-      "positionDescription": "典狱长办公室电脑解锁暗门后，进入内部右侧区域；攻略配图指示的具体桌面/台面仍需对照原图与当前客户端。",
+      "positionDescription": "典狱长办公室电脑解锁暗门后，检查内部右侧木饰板房间靠墙的浅木色矮柜柜面。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7027,12 +7035,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7050,15 +7058,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "典狱长收藏室",
       "floor": "楼层未确认（收藏室）",
-      "positionDescription": "使用典狱长收藏室房卡进入后，左侧展台位置。",
+      "positionDescription": "使用典狱长收藏室房卡进入后查看左侧展台；墙上蓝色屏幕可作定位参照。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7067,12 +7076,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7090,15 +7099,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "办公室负一楼",
       "floor": "负一层",
-      "positionDescription": "从办公室负一楼左侧缺口出去，木板堆附近。",
+      "positionDescription": "进入办公室下方负一楼，沿左侧缺口到木板堆附近，检查受灯光照亮的低台。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7107,12 +7117,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7130,15 +7140,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "行政区一楼",
       "floor": "1F",
-      "positionDescription": "行政区一楼两个房间中，非破坏铁门的另一个房间；具体房间名/桌面仍需图示核实。",
+      "positionDescription": "行政区一楼两间房中，需破坏铁门的房间之外的另一间；查看灰色沙发之间的浅色桌面。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7147,12 +7158,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7170,15 +7181,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "中控供电房后方左侧沙发",
       "floor": "2F（左侧沙发）",
-      "positionDescription": "中控供电房上二楼，解除供电桌子后方两个沙发之一（左侧候选；左右按攻略图示待核）。",
+      "positionDescription": "中控供电房二楼，解除供电操作桌后方两个蓝色沙发之一（左侧候选；左右方向以原图复核）。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7187,12 +7199,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7210,15 +7222,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "中控供电房后方右侧沙发",
       "floor": "2F（右侧沙发）",
-      "positionDescription": "中控供电房上二楼，解除供电桌子后方两个沙发之一（右侧候选；左右按攻略图示待核）。",
+      "positionDescription": "中控供电房二楼，解除供电操作桌后方两个蓝色沙发之一（右侧候选；左右方向以原图复核）。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7227,12 +7240,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7250,15 +7263,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "牢房C区",
       "floor": "2F",
-      "positionDescription": "牢房C区二楼旁边无需钥匙的房间内床铺上；床下另有非洲之星线索，但不是打字机点位。",
+      "positionDescription": "牢房C区二楼，二级监狱权限卡刷新点旁边的免费房间；查看靠墙下铺床面。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7267,12 +7281,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
@@ -7290,15 +7304,16 @@
       "name": "雷明顿打字机地图专属大红刷新候选",
       "area": "洗衣房前方淋浴池",
       "floor": "楼层未确认（淋浴区）",
-      "positionDescription": "洗衣房前方淋浴池左侧几个小隔间内；具体隔间尚未从图示数字化。",
+      "positionDescription": "洗衣房前方淋浴区，淋浴池左侧小隔间；需走到隔间开口处检查。",
       "sourceIds": [
-        "51wan-tide-typewriter-2026-09-26"
+        "51wan-tide-typewriter-2026-09-26",
+        "yxss-tide-typewriter-2026-11-23"
       ],
-      "notes": "来自2026-09-26第三方攻略。该来源早于国服S12，称8个候选位置每局随机出现1至2个；此条为历史位置线索，不代表当前S12仍有效，也不代表每局都会出现。攻略有配图但尚未把图像中的精确落点映射到NOVA底图。",
+      "notes": "来自2026-09-26攻略与2026-11-23 S12期间第三方攻略的重复候选线索。11月23日攻略进一步描述家具/床铺等子位置，但站点免责声明不代表核实，仍未由当前国服客户端逐点验证，也未映射到NOVA底图。",
       "conflicts": [
-        "来源发表于2026-09-26，早于国服S12（2026-11-05），当前版本/布局未复核。",
-        "18183于2026-07-27只称有8个固定点但未列出位置；17173于2025-11-20列出7个且位置集合不同，攻略之间存在来源/版本差异。",
-        "本条是区域内候选描述，不含可导入地图坐标；需当前国服客户端逐点核实。"
+        "2026-09-26来源早于国服S12；2026-11-23来源虽处于S12期间，但为第三方网友攻略且带免责声明，不能视为官方或实机验证。",
+        "攻略按7个区域标题描述，其中中控供电房桌后两个沙发分别为候选，因此拆为8个位置；未确认每局刷新数量与当前模式适用性。",
+        "没有可直接导入NOVA底图的地图坐标；需当前国服客户端逐点核实。"
       ],
       "verification": "unverified",
       "coordinateStatus": "not-mapped",
@@ -7307,12 +7322,12 @@
       "perMatchSelection": "source_claim_random_1_to_2_of_8_not_independently_verified",
       "contentAvailability": "chance",
       "seasonReview": {
-        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
-        "note": "来源发表于2026-09-26，早于国服S12；仅作历史候选，必须在当前国服客户端逐点复核后才能升级。"
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "2026-11-23第三方攻略处于国服S12期间并重复描述该区域候选，但未完成国服当前客户端/模式实测；只作为S12期间攻略候选。"
       },
       "modeApplicability": "攻略称为潮汐监狱固定候选，但未明确国服当前模式/难度适用性；不默认归入S12常驻模式。",
       "reviewFlags": [
-        "pre_s12_historical_candidate",
+        "s12_guide_candidate",
         "current_client_recheck_required",
         "not_precise_poi",
         "mode_applicability_unconfirmed",
