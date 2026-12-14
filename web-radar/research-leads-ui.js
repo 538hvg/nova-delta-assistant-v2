@@ -13,6 +13,15 @@
   let category = 'all';
   let seasonFilter = 'all';
 
+  // Spawn behavior is split into independent axes: candidate locations, per-match selection, and content availability.
+  function spawnBehaviorLabel(lead) {
+    const location = lead.candidateLocationPattern === 'fixed_candidates' ? '候选位置：固定候选集合' : '候选位置：未知';
+    const selection = lead.perMatchSelection === 'random_subset' ? '每局选择：从候选集合随机抽取部分位置' :
+      lead.perMatchSelection === 'not_established' ? '每局选择：来源未说明是否抽选子集' : '每局选择：未知';
+    const availability = lead.contentAvailability === 'chance' ? '内容出现：概率刷新，不保证每局出现' : '内容出现：未知/未确认';
+    return location + '；' + selection + '；' + availability;
+  }
+
   // A season label is a source/review hint, never proof that a point is active.
   // Keep patch-recheck leads separate from both S12-era reports and clearly older sources.
   function seasonBucket(lead) {
@@ -169,10 +178,16 @@
     const recheckCount = mapLeads.filter(lead => seasonBucket(lead) === 'recheck').length;
     const conflictCount = mapLeads.filter(lead => lead.conflicts?.length > 0).length;
     const multiSourceCount = mapLeads.filter(lead => (lead.sourceIds?.length || 0) > 1).length;
-    const spawnCounts = { fixed: 0, random: 0, chance: 0, unknown: 0 };
-    for (const lead of mapLeads) spawnCounts[spawnCounts[lead.spawnBehavior] == null ? 'unknown' : lead.spawnBehavior]++;
-    const spawnSummary = '刷新机制：固定位置候选 ' + spawnCounts.fixed + '、随机候选点 ' + spawnCounts.random +
-      '、概率刷新 ' + spawnCounts.chance + '、未知 ' + spawnCounts.unknown + '（固定位置不等于每局必刷）';
+    const spawnCounts = { fixedCandidates: 0, randomSubset: 0, chance: 0, unknown: 0 };
+    for (const lead of mapLeads) {
+      if (lead.candidateLocationPattern === 'fixed_candidates') spawnCounts.fixedCandidates++;
+      else spawnCounts.unknown++;
+      if (lead.perMatchSelection === 'random_subset') spawnCounts.randomSubset++;
+      if (lead.contentAvailability === 'chance') spawnCounts.chance++;
+    }
+    const spawnSummary = '刷新机制拆分：固定候选位置 ' + spawnCounts.fixedCandidates +
+      '、每局随机抽选子集 ' + spawnCounts.randomSubset + '、内容概率出现 ' + spawnCounts.chance +
+      '、候选位置未知 ' + spawnCounts.unknown + '。这些是来源描述分类，不是实测刷新率。';
     const issueCounts = new Map();
     for (const lead of mapLeads) for (const kind of conflictKinds(lead)) issueCounts.set(kind, (issueCounts.get(kind) || 0) + 1);
     const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count + '条线索').join('、') || '暂无已登记冲突';
