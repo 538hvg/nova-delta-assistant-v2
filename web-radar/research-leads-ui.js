@@ -25,6 +25,15 @@
   }
 
   // Heuristic issue tags help reviewers sort conflicts; they do not resolve them.
+  function spawnBehaviorLabel(lead) {
+    switch (lead.spawnBehavior) {
+      case 'fixed': return '位置机制：固定位置候选（不代表每局必有物资/密码房可用）';
+      case 'random': return '位置机制：候选点随机抽取（不代表本点每局刷新）';
+      case 'chance': return '位置机制：概率刷新（不保证每局出现）';
+      default: return '位置机制：未知/未确认（不按固定刷新处理）';
+    }
+  }
+
   function conflictKinds(lead) {
     const text = (lead.conflicts || []).join(' ');
     const kinds = [];
@@ -160,6 +169,10 @@
     const recheckCount = mapLeads.filter(lead => seasonBucket(lead) === 'recheck').length;
     const conflictCount = mapLeads.filter(lead => lead.conflicts?.length > 0).length;
     const multiSourceCount = mapLeads.filter(lead => (lead.sourceIds?.length || 0) > 1).length;
+    const spawnCounts = { fixed: 0, random: 0, chance: 0, unknown: 0 };
+    for (const lead of mapLeads) spawnCounts[spawnCounts[lead.spawnBehavior] == null ? 'unknown' : lead.spawnBehavior]++;
+    const spawnSummary = '刷新机制：固定位置候选 ' + spawnCounts.fixed + '、随机候选点 ' + spawnCounts.random +
+      '、概率刷新 ' + spawnCounts.chance + '、未知 ' + spawnCounts.unknown + '（固定位置不等于每局必刷）';
     const issueCounts = new Map();
     for (const lead of mapLeads) for (const kind of conflictKinds(lead)) issueCounts.set(kind, (issueCounts.get(kind) || 0) + 1);
     const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count + '条线索').join('、') || '暂无已登记冲突';
@@ -179,11 +192,11 @@
         ' 条；S12时期来源 ' + s12Count + '、旧赛季/旧资料 ' + historicalCount +
         '、版本或实机待复核 ' + recheckCount + '；来源冲突 ' + conflictCount +
         '、多来源 ' + multiSourceCount + '；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
-        '。' + auditSummary + '全部仍未映射坐标、未实测确认。'
+        '。' + spawnSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。'
       : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
         recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
-        ' 条；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
+        ' 条；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。' + spawnSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
     const list = $('researchLeadList');
     list.replaceChildren();
     const rootPanel = make('section', null, 'research-conflict-roots');
@@ -216,6 +229,7 @@
       card.append(top);
       card.append(make('div',[lead.area,lead.floor].filter(Boolean).join(' · '),'small'));
       card.append(make('p',lead.positionDescription,'research-lead-description'));
+      card.append(make('div', spawnBehaviorLabel(lead), 'research-lead-warning'));
       const reviewBucket = seasonBucket(lead);
       const reviewLabel = reviewBucket === 's12' ? '资料状态：S12时期来源线索（仍待实测）' :
         reviewBucket === 'historical' ? '资料状态：旧赛季/旧资料（不应直接用于当前路线）' :
