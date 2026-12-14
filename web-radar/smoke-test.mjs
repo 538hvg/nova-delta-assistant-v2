@@ -928,7 +928,7 @@ try {
   });
   assert.equal((await delayedLossResponse.json()).ignored, true, 'older loss event must not clear a recovered position');
   const replayFreshResponse = await postTelemetry({
-    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.45, y: 0.64,
+    sourceId: 'pc-game-capture', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.45, y: 0.64,
     confidence: 0.93, capturedAt: Date.now()
   });
   assert.equal(replayFreshResponse.status, 200, 'fresh position should be accepted immediately before reconnect replay');
