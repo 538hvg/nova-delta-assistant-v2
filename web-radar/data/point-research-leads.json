@@ -1983,7 +1983,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-bathhouse",
@@ -2008,7 +2017,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-market-medical",
@@ -2033,7 +2051,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-lanting-hotel",
@@ -2058,7 +2085,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-museum",
@@ -2083,7 +2119,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-doctor-task-vault",
@@ -2108,7 +2153,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-babel-pull-room",
@@ -2133,7 +2187,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-ocean-gym",
@@ -2158,7 +2221,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-interrogation-1",
@@ -2183,7 +2255,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-observation-left-room",
@@ -2208,7 +2289,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-tower-top-extract",
@@ -2233,7 +2323,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-tower-top-airdrop",
@@ -2258,7 +2357,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "baksh-rangefinder-tower-top-safe",
@@ -2283,7 +2391,16 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "pre_s12_map_candidate",
+      "sourceFreshness": "pre_s12",
+      "currentClientStatus": "not_rechecked_after_baksh_2_0",
+      "reviewFlags": [
+        "historical_layout_candidate",
+        "baksh_2_0_recheck_required",
+        "not_current_route_data"
+      ],
+      "countMeaning": "candidate_area_list_not_verified_per_match_count"
     },
     {
       "id": "space-card-dorm3-2f",
