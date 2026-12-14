@@ -29,6 +29,7 @@ test('browser voice UI executes map switch and marker commands', () => {
     getElementById: get
   };
   let recognition;
+  let speechPauseCalls=0,speechResumeCalls=0;
   class FakeRecognition {
     constructor(){ recognition=this; }
     start(){ this.onstart?.(); }
@@ -38,7 +39,7 @@ test('browser voice UI executes map switch and marker commands', () => {
   const window = {
     NovaVoice: undefined,
     SpeechRecognition: FakeRecognition,
-    speechSynthesis: { speak: utterance => utterance.onend?.() },
+    speechSynthesis: { speak: utterance => utterance.onend?.(), pause(){speechPauseCalls++}, resume(){speechResumeCalls++} },
     isSecureContext: true,
     addEventListener(){},
   };
@@ -63,4 +64,9 @@ test('browser voice UI executes map switch and marker commands', () => {
 
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'标记当前位置'}],{isFinal:true})]});
   assert.equal(get('setPlayer').clicked,1);
+
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'暂停播报'}],{isFinal:true})]});
+  assert.equal(speechPauseCalls,1,'voice pause command must pause the active browser speech engine');
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'恢复播报'}],{isFinal:true})]});
+  assert.equal(speechResumeCalls,1,'voice resume command must resume the browser speech engine');
 });
