@@ -61,7 +61,8 @@ assert.equal(sharedListingGroups.length, 1, 'the three dated official patch clai
 assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
   'unreferenced background sources must remain registered rather than being deleted');
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
-  source.sourceFreshness === 'undated'), 'undated source registry entries must remain visibly undated');
+  source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
+  'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
 assert.equal(summary.total, 131, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
@@ -71,8 +72,9 @@ const modeUnconfirmed = data.leads.filter(lead => lead.reviewFlags?.includes('mo
 assert.equal(modeUnconfirmed.length, 124, 'the 124 legacy leads with unspecified modes must remain explicitly unconfirmed');
 assert.ok(modeUnconfirmed.every(lead => lead.modeApplicability.includes('不默认归入')),
   'unspecified modes must not silently default to standard or limited modes');
-assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source => source.sourceFreshness === 'undated'),
-  'sources without a registered publication date must remain explicitly undated');
+assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
+  source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
+  'sources without a registered publication date must remain explicitly undated while retaining known legacy dataset vintage');
 
 assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped'),
   'research leads must not be presented as verified coordinates');
