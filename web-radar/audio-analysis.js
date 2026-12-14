@@ -106,7 +106,7 @@ function init(){
   samples.push(record);
   const row=document.createElement('div');row.style.cssText='margin-top:8px;padding:7px;border:1px solid #315168;border-radius:6px';
   const summary=document.createElement('div');
-  summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 质心 '+x.centroid.toFixed(1)+' · 通量 '+x.flux.toFixed(4);
+  summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 质心 '+x.centroid.toFixed(1)+'Hz · 通量 '+x.flux.toFixed(4);
   const rhythm=document.createElement('div');rhythm.className='small';const hint=rhythmHint(eventTimes);rhythm.textContent=hint.interval_ms?'事件间隔均值 '+hint.interval_ms+'ms · 规律度 '+hint.regularity+'（非分类结果）':hint.note;
   const group=document.createElement('div');group.className='row';group.style.marginTop='5px';
   [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['非脚步','not_footstep'],['不确定','uncertain']].forEach(([label,value])=>{
