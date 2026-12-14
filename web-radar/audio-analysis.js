@@ -107,6 +107,9 @@ function validateDataset(data){
    if(event.label!==null&&!['human_player_footstep','ai_soldier_footstep','gunfire','explosion','vehicle','ambient_noise','other_sound','uncertain'].includes(event.label))errors.push(prefix+'标签不在允许列表');
    if(event.label!==null&&event.label_source!=='human')errors.push(prefix+'人工标签来源标记缺失');
    if(event.label!==null&&(!Number.isFinite(event.labelled_elapsed_ms)||event.labelled_elapsed_ms<event.elapsed_ms))errors.push(prefix+'人工标注时间缺失或早于事件');
+   if(event.review_status!==undefined&&!['pending','confirmed','needs_review'].includes(event.review_status))errors.push(prefix+'复核状态无效');
+   if(event.reviewed_elapsed_ms!==undefined&&(!Number.isFinite(event.reviewed_elapsed_ms)||!Number.isFinite(event.labelled_elapsed_ms)||event.reviewed_elapsed_ms<event.labelled_elapsed_ms))errors.push(prefix+'复核时间无效或早于人工标注');
+   if(event.label!==null&&['confirmed','needs_review'].includes(event.review_status)&&!Number.isFinite(event.reviewed_elapsed_ms))errors.push(prefix+'已复核记录缺少有效复核时间');
    const f=event.features||{};
    if(f.spectral_flatness!==undefined&&(!Number.isFinite(f.spectral_flatness)||f.spectral_flatness<0||f.spectral_flatness>1))errors.push(prefix+'特征 spectral_flatness 超出 0–1 范围或无效');
    if(f.rms_delta!==undefined&&!Number.isFinite(f.rms_delta))errors.push(prefix+'特征 rms_delta 必须是有限数值');
