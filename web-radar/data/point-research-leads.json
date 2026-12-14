@@ -31,8 +31,10 @@
       "id": "deltaforcetools-az3-red-2026",
       "title": "Delta Force AZ3 Nuclear Power Plant Knife Run Guide",
       "url": "https://deltaforcetools.gg/blog/delta-force-az3-nuclear-power-plant-knife-run-guide",
-      "publishedAt": "",
-      "notes": "英文攻略声称15处露天大红候选点，现阶段只作线索来源；需与其他攻略及当前赛季实机核对。"
+      "publishedAt": "unknown",
+      "notes": "英文攻略声称15处露天大红候选点，现阶段只作线索来源；需与其他攻略及当前赛季实机核对。",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "vgo-az3-red-223085-2026-06-30",
@@ -59,8 +61,10 @@
       "id": "gamewith-az3-map-2026",
       "title": "AZ3（メルトダウン）地图攻略",
       "url": "https://gamewith.jp/deltaforce/565727",
-      "publishedAt": "",
-      "notes": "近期日文地图攻略，列出14出生点、撤离点及7处刷卡房/门禁用途，可作地图结构和房卡用途交叉核对。"
+      "publishedAt": "unknown",
+      "notes": "近期日文地图攻略，列出14出生点、撤离点及7处刷卡房/门禁用途，可作地图结构和房卡用途交叉核对。",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "18183-zero-dam-cards-2026-07-24",
@@ -115,8 +119,10 @@
       "id": "smzdm-tide-cards-2026",
       "title": "全地图露天房卡刷新点位解析（潮汐监狱）",
       "url": "https://post.smzdm.com/p/a82ee40q/",
-      "publishedAt": "",
-      "notes": "攻略汇总称潮汐监狱有6个露天房卡点，位置分布于放风区、牢区、食堂、屏蔽区休息区；与2025年六点攻略存在位置描述差异。"
+      "publishedAt": "unknown",
+      "notes": "攻略汇总称潮汐监狱有6个露天房卡点，位置分布于放风区、牢区、食堂、屏蔽区休息区；与2025年六点攻略存在位置描述差异。",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "vgo-az3-card-223085-2026-06-30",
@@ -187,7 +193,9 @@
       "title": "Zero Dam interactive map",
       "url": "https://deltaforcedb.com/maps/zerodam/",
       "publishedAt": "unknown",
-      "notes": "Community interactive map. Retrieved 2026-12-12; reports multiple map layers and container markers, but version scope is unconfirmed. Aggregate/reference only; no individual coordinate import."
+      "notes": "Community interactive map. Retrieved 2026-12-12; reports multiple map layers and container markers, but version scope is unconfirmed. Aggregate/reference only; no individual coordinate import.",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "SRC-ZD-002",
@@ -208,14 +216,18 @@
       "title": "Zero Dam administrative building loot guide",
       "url": "https://post.smzdm.com/p/aomlqorm/",
       "publishedAt": "unknown",
-      "notes": "Player guide with room-level descriptions including West Wing Monitoring Room, Control Room, Office, Infirmary and East Wing rooms. Exact marker IDs, counts and currentness require in-game verification."
+      "notes": "Player guide with room-level descriptions including West Wing Monitoring Room, Control Room, Office, Infirmary and East Wing rooms. Exact marker IDs, counts and currentness require in-game verification.",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "SRC-ZD-005",
       "title": "Zero Dam keycards",
       "url": "https://deltaforce.arenyze.com/maps/zero-dam",
       "publishedAt": "unknown",
-      "notes": "Community keycard catalog; useful for room identity cross-check, not proof of electronic container subtype or exact coordinates."
+      "notes": "Community keycard catalog; useful for room identity cross-check, not proof of electronic container subtype or exact coordinates.",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "SRC-ZD-006",
@@ -229,7 +241,9 @@
       "title": "Zero Dam keycard room container counts",
       "url": "https://www.deltagamehub.com/maps/zero-dam-keycards",
       "publishedAt": "unknown",
-      "notes": "Community locked-container counts by region and difficulty; not equal to keycard room count and not a room-specific electronic POI list."
+      "notes": "Community locked-container counts by region and difficulty; not equal to keycard room count and not a room-specific electronic POI list.",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "undated"
     },
     {
       "id": "SRC-ZD-008",
@@ -381,7 +395,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "unknown",
-      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-card-old-academy",
@@ -409,7 +427,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "unknown",
-      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-card-turbine-2f",
@@ -437,7 +459,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "unknown",
-      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-card-turbine-3f",
@@ -466,7 +492,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "unknown",
-      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-card-pressurized-water-reactor",
@@ -496,7 +526,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "unknown",
-      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-card-stellarator",
@@ -526,7 +560,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "unknown",
-      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。"
+      "spawnEvidenceBasis": "多份攻略给出具体房间/桌面候选位置；来源未明确该房卡每局出现概率或保证，故只标固定候选位置，内容出现未知。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-spent-fuel-red-building",
@@ -551,7 +589,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-spent-fuel-sculpture",
@@ -576,7 +618,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-academy-hall-left",
@@ -601,7 +647,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-academy-hall-right",
@@ -626,7 +676,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-academy-radiation-3f",
@@ -651,7 +705,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-power-left-control",
@@ -676,7 +734,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-power-storage",
@@ -701,7 +763,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-power-right-room",
@@ -726,7 +792,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-core-wash-hole",
@@ -751,7 +821,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-core-round-pit",
@@ -776,7 +850,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-turbine-control-2f",
@@ -801,7 +879,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-core-shutdown-control",
@@ -826,7 +908,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-coffin-zipline",
@@ -851,7 +937,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-coffin-corridor",
@@ -876,7 +966,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-wastewater-office",
@@ -901,7 +995,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-pwr-warehouse-2f",
@@ -926,7 +1024,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-pwr-pit",
@@ -951,7 +1053,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-pwr-control-2f",
@@ -976,7 +1082,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-stellarator-2f",
@@ -1001,7 +1111,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-seawater-catwalk",
@@ -1026,7 +1140,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-seawater-bridge",
@@ -1051,7 +1169,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-keyloose-seawater-basement",
@@ -1076,7 +1198,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "random_subset",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-transport-decon",
@@ -1103,7 +1229,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-academy-platform",
@@ -1130,7 +1260,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-spent-fuel-red-house",
@@ -1157,7 +1291,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-spent-fuel-round-platform",
@@ -1184,7 +1322,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-power-left-shelf",
@@ -1211,7 +1353,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-power-middle-shelf",
@@ -1238,7 +1384,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-core-left-lift",
@@ -1265,7 +1415,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-core-round-console",
@@ -1292,7 +1446,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-sarcophagus-left-house",
@@ -1319,7 +1477,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-wastewater-office",
@@ -1346,7 +1508,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-wastewater-blue-tower",
@@ -1373,7 +1539,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-pwr-warehouse",
@@ -1400,7 +1570,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-seawater-underground-tank",
@@ -1427,7 +1601,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-stellarator-radiation-room",
@@ -1454,7 +1632,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-red15-seawater-lower-underground",
@@ -1481,7 +1663,11 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance",
-      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。"
+      "spawnEvidenceBasis": "来源将该条列为15处专属大红候选点之一，并明确说明不代表每局必出；只据此标为固定候选位置+概率出现，不代表当前赛季实测有效。",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-visitor-2f",
@@ -1508,7 +1694,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-visitor-1f-front",
@@ -1535,7 +1725,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-admin-east-library",
@@ -1562,7 +1756,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-admin-vault",
@@ -1589,7 +1787,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-small-power-2f",
@@ -1616,7 +1818,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-main-power-1f",
@@ -1643,7 +1849,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-main-power-tech",
@@ -1670,7 +1880,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-cement-office",
@@ -1697,7 +1911,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-cement-cart",
@@ -1724,7 +1942,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-card-barracks-2f",
@@ -1751,7 +1973,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-power-inner-room",
@@ -1776,7 +2002,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-crash-plane-event",
@@ -1801,7 +2031,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-fishing-village-no-event",
@@ -1826,7 +2060,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-checkpoint",
@@ -1851,7 +2089,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-blue-bay-frontdesk",
@@ -1876,7 +2118,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-queen-hotel-fountain",
@@ -1901,7 +2147,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-queen-hotel-restroom",
@@ -1926,7 +2176,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-queen-hotel-king",
@@ -1951,7 +2205,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-card-s11-queen-hotel-spade",
@@ -1976,7 +2234,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "baksh-rangefinder-blue-city-east-house",
@@ -2008,9 +2270,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-bathhouse",
@@ -2042,9 +2306,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-market-medical",
@@ -2076,9 +2342,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-lanting-hotel",
@@ -2110,9 +2378,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-museum",
@@ -2144,9 +2414,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-doctor-task-vault",
@@ -2178,9 +2450,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-babel-pull-room",
@@ -2212,9 +2486,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-ocean-gym",
@@ -2246,9 +2522,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-interrogation-1",
@@ -2280,9 +2558,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-observation-left-room",
@@ -2314,9 +2594,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-tower-top-extract",
@@ -2348,9 +2630,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-tower-top-airdrop",
@@ -2382,9 +2666,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "baksh-rangefinder-tower-top-safe",
@@ -2416,9 +2702,11 @@
       "reviewFlags": [
         "historical_layout_candidate",
         "baksh_2_0_recheck_required",
-        "not_current_route_data"
+        "not_current_route_data",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "space-card-dorm3-2f",
@@ -2443,7 +2731,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-card-centrifuge-1f-glass",
@@ -2468,7 +2760,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-card-blue-room-2f",
@@ -2493,7 +2789,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-card-president-office-front",
@@ -2518,7 +2818,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-card-president-office-inner",
@@ -2543,7 +2847,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-card-command-staff-corridor",
@@ -2568,7 +2876,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-card-black-market-server",
@@ -2593,7 +2905,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-card-library",
@@ -2618,7 +2934,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-card-west-yard-elevator",
@@ -2643,7 +2963,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-card-admin-vault-door",
@@ -2668,7 +2992,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-card-cell-south-1f-cabinet",
@@ -2693,7 +3021,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-card-cell-south-2f-cabinet",
@@ -2718,7 +3050,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-card-cell-middle-mattress",
@@ -2743,7 +3079,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-centrifuge-1f-medbed",
@@ -2768,7 +3108,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-centrifuge-1f-switch",
@@ -2793,7 +3137,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-centrifuge-2f-desk",
@@ -2818,7 +3166,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-centrifuge-2f-door-desk",
@@ -2843,7 +3195,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-centrifuge-server",
@@ -2868,7 +3224,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-dock-outside",
@@ -2893,7 +3253,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-dock-inside",
@@ -2918,7 +3282,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-dock-2f-computer",
@@ -2943,7 +3311,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-dock-2f-window",
@@ -2968,7 +3340,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-red-s10-dock-bar",
@@ -2993,7 +3369,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-valuable-lead-library-outdoor",
@@ -3028,9 +3408,11 @@
         "area_only_evidence",
         "source_date_unregistered",
         "current_client_recheck_required",
-        "not_precise_poi"
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "tide-valuable-lead-west-yard-top",
@@ -3065,9 +3447,11 @@
         "area_only_evidence",
         "source_date_unregistered",
         "current_client_recheck_required",
-        "not_precise_poi"
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "tide-valuable-lead-admin-door-table",
@@ -3102,9 +3486,11 @@
         "area_only_evidence",
         "source_date_unregistered",
         "current_client_recheck_required",
-        "not_precise_poi"
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "tide-valuable-lead-cell-south-lockers",
@@ -3139,9 +3525,11 @@
         "area_only_evidence",
         "source_date_unregistered",
         "current_client_recheck_required",
-        "not_precise_poi"
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "tide-valuable-lead-canteen-wash",
@@ -3176,9 +3564,11 @@
         "area_only_evidence",
         "source_date_unregistered",
         "current_client_recheck_required",
-        "not_precise_poi"
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "tide-valuable-lead-screened-rest",
@@ -3213,9 +3603,11 @@
         "area_only_evidence",
         "source_date_unregistered",
         "current_client_recheck_required",
-        "not_precise_poi"
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "candidate_area_list_not_verified_per_match_count"
+      "countMeaning": "candidate_area_list_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-password-room",
@@ -3243,7 +3635,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "longbow-password-room",
@@ -3272,7 +3668,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "baksh-password-room",
@@ -3302,7 +3702,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "space-city-password-room",
@@ -3331,7 +3735,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "tide-password-room",
@@ -3360,7 +3768,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-password-room",
@@ -3389,7 +3801,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-electronic-west-monitor-cases",
@@ -3422,9 +3838,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "guide_estimate_not_verified_per_match_count"
+      "countMeaning": "guide_estimate_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-electronic-west-control-servers",
@@ -3458,9 +3876,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "guide_estimate_not_verified_per_match_count"
+      "countMeaning": "guide_estimate_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-electronic-west-control-computer",
@@ -3494,9 +3914,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "guide_estimate_not_verified_per_match_count"
+      "countMeaning": "guide_estimate_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-electronic-west-office-case",
@@ -3529,9 +3951,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "guide_estimate_not_verified_per_match_count"
+      "countMeaning": "guide_estimate_not_verified_per_match_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-electronic-west-lever-room-unresolved",
@@ -3567,9 +3991,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "unresolved_do_not_include_in_count"
+      "countMeaning": "unresolved_do_not_include_in_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-electronic-east-equipment-room-unresolved",
@@ -3605,9 +4031,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "unresolved_do_not_include_in_count"
+      "countMeaning": "unresolved_do_not_include_in_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-electronic-east-archive-room-unresolved",
@@ -3643,9 +4071,11 @@
       "currentClientStatus": "not_rechecked",
       "reviewFlags": [
         "room_candidate_only",
-        "current_client_recheck_required"
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed"
       ],
-      "countMeaning": "unresolved_do_not_include_in_count"
+      "countMeaning": "unresolved_do_not_include_in_count",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
       "id": "zero-neutron-barracks-hacker-room",
@@ -3673,7 +4103,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-neutron-cement-task-room",
@@ -3701,7 +4135,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-neutron-main-substation-switch-room",
@@ -3729,7 +4167,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-neutron-small-substation-building",
@@ -3757,7 +4199,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-neutron-west-spawn-one",
@@ -3786,7 +4232,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-neutron-transport-warehouse",
@@ -3815,7 +4265,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "az3-neutron-stone-coffin-zipline-platform",
@@ -3844,7 +4298,11 @@
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
-      "contentAvailability": "chance"
+      "contentAvailability": "chance",
+      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed"
+      ]
     },
     {
       "id": "zero-plasma-admin-parking-east",
