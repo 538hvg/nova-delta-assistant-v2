@@ -39,6 +39,11 @@ assert.ok(az3.categories.some(row => row.categoryId === 'keycard_spawn' && row.s
   'AZ3 Key72 card candidates should be visible as found but unverified');
 assert.ok(az3.categories.every(row => row.status !== 'audited' && row.status !== 'not_present_verified'),
   'no AZ3 category may be called fully verified without current-client evidence');
+const zeroDam = coverage.maps.find(map => map.map === '零号大坝');
+assert.ok(zeroDam.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'no_reliable_lead'),
+  'Zero Dam must not be mislabeled as having map-exclusive red loot without reliable evidence');
+assert.ok(zeroDam.categories.some(row => row.categoryId === 'generic_red_outdoor' && row.status === 'candidate_found'),
+  'Zero Dam S12 generic red outdoor candidates must remain separate from map-exclusive red loot');
 assert.equal(coverage.existingDatasetSnapshot.leadCount, leads.leads.length,
   'snapshot lead count must match the current research-lead dataset');
 assert.equal(coverage.existingDatasetSnapshot.sourceCount, leads.sources.length,
