@@ -32,6 +32,11 @@ function rhythmHint(times){
  const cv=Math.sqrt(variance)/mean;
  return {interval_ms:Math.round(mean),regularity:Number(Math.max(0,1-cv).toFixed(3)),note:cv<.22?'节奏较规律（仅提示，不代表脚步确认）':cv<.5?'节奏有一定规律（仅提示）':'节奏变化较大（仅提示）'};
 }
+function groupEventSequences(times,maxGapMs=1600){
+ const sorted=(Array.isArray(times)?times:[]).filter(Number.isFinite).slice().sort((a,b)=>a-b),groups=[];
+ for(const time of sorted){let group=groups[groups.length-1];if(!group||time-group.end_ms>maxGapMs){group={start_ms:time,end_ms:time,count:1,event_times:[time]};groups.push(group)}else{group.end_ms=time;group.count++;group.event_times.push(time)}}
+ return groups.map(group=>{const rhythm=rhythmHint(group.event_times);return {start_ms:group.start_ms,end_ms:group.end_ms,duration_ms:group.end_ms-group.start_ms,event_count:group.count,interval_ms:rhythm.interval_ms,regularity:rhythm.regularity,note:'仅按时间间隔分组；不代表脚步确认或真人/AI分类'}});
+}
 function makeId(prefix){return prefix+'-'+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));}
 function validateDataset(data){
  const errors=[];
@@ -84,7 +89,7 @@ function validateCollection(data){
  const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransient=isTransient;api.rhythmHint=rhythmHint;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
+api.features=features;api.isTransient=isTransient;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
@@ -97,7 +102,7 @@ function init(){
  let samples=[],eventTimes=[],sessionSampleRate=0,sessionChannelCount=null,sessionId=null,importedSessions=[];
  function updateCount(){
   const labeled=samples.filter(x=>x.label!==null).length;
-  count.textContent='候选 '+samples.length+' 条 · 已标注 '+labeled+' 条 · '+rhythmHint(eventTimes).note;
+  const groups=groupEventSequences(eventTimes);count.textContent='候选 '+samples.length+' 条 · 已标注 '+labeled+' 条 · 时间序列 '+groups.length+' 组 · '+rhythmHint(eventTimes).note;
   exportButton.disabled=samples.length===0;bundleButton.disabled=samples.length===0&&importedSessions.length===0;library.textContent='已导入 '+importedSessions.length+' 场历史标注；仅保存在本页面内存中。';
  }
  function cleanup(){
@@ -172,7 +177,7 @@ function init(){
   });
   bundleButton.addEventListener('click',()=>{
    const sessions=importedSessions.slice();
-   if(samples.length){const current={schema:'nova-audio-events-v5',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
+   if(samples.length){const current={schema:'nova-audio-events-v6',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',source_confirmation:'user_attested_system_audio',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
    const payload={collection_schema:'nova-audio-collection-v1',created_at:new Date().toISOString(),notice:'Merged feature-only datasets. Each session retains its own capture metadata and event numbering; no raw audio.',sessions};
    const validation=validateCollection(payload);if(!validation.valid){status.textContent='合并导出被拦截：'+validation.errors.join('；');return}
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nova-audio-collection-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
