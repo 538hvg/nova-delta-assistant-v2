@@ -6,8 +6,8 @@ const summary = validateResearchLeads(data);
 
 const sameAreaFloorGroups = new Map();
 for (const lead of data.leads) {
-  const area = String(lead.area || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
-  const floor = String(lead.floor || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+  const area = String(lead.area || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+  const floor = String(lead.floor || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
   if (!area || !floor) continue;
   const key = [lead.map, area, floor].join('|');
   const group = sameAreaFloorGroups.get(key) || [];
@@ -17,6 +17,8 @@ for (const lead of data.leads) {
 const repeatedAreaFloorGroups = [...sameAreaFloorGroups.values()].filter(group => group.length > 1);
 assert.equal(repeatedAreaFloorGroups.length, 10,
   'same-area same-floor candidates should be surfaced without merging their lead records');
+assert.ok([...sameAreaFloorGroups.keys()].some(key => key.includes('老科学院|1f/大厅')),
+  'whitespace normalization must preserve the expected normalized area/floor key');
 assert.ok(repeatedAreaFloorGroups.some(group =>
   group.some(lead => lead.id === 'az3-keyloose-academy-hall-left') &&
   group.some(lead => lead.id === 'az3-keyloose-academy-hall-right')),
