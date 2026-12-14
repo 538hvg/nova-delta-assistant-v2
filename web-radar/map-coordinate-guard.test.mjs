@@ -43,7 +43,9 @@ assert.ok(app.includes('手动标记仅保存为当前楼层图片的局部坐�
 assert.ok(app.includes('不代表已核实的游戏世界坐标'), 'overview coordinates must not be described as verified world coordinates');
 assert.ok(app.includes('function currentCoordinateImageKey()'), 'each loaded map or layer image must have a stable coordinate identity');
 assert.ok(app.includes('coordinateImageKey:imageKey'), 'new manual points must be bound to the image they were placed on');
-assert.ok(app.includes('coordinateImageKey:currentCoordinateImageKey()'), 'live PC telemetry must be bound to the active image');
+assert.ok(app.includes("coordinateImageKey:currentCoordinateImageKey(),heading,confidence,sourceId,capturedAt:filtered.timestamp"), 'PC telemetry must transmit its source map image identity');
+assert.ok(app.includes('isTelemetryImageCompatible(v,currentCoordinateImageKey())'), 'phone must reject telemetry from a different map image identity');
+assert.ok(app.includes('coordinateImageKey:v.coordinateImageKey'), 'phone must retain the verified source image identity rather than relabel coordinates');
 assert.ok(app.includes('pointBelongsToImage(p,imageKey)'), 'points from another image version must be excluded from the visible point set');
 assert.ok(app.includes('function coordinateImageKeyForLayer(layerId)'), 'cross-floor endpoints must resolve their own layer image identity');
 assert.ok(app.includes('p.coordinateImageKey===coordinateImageKeyForLayer(p.layerId)'), 'cross-floor endpoints must match their own layer, not the selected layer');
@@ -54,6 +56,8 @@ assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点�
 assert.ok(app.includes("p.coordinateImageKey.length>2048"), 'workspace imports must cap image identity field size');
 assert.ok(app.includes("m.player.coordinateImageKey.length>2048"), 'workspace imports must cap player image identity field size');
 assert.ok(server.includes('validImageCoordinateKey(point.coordinateImageKey)'), 'server validation must preserve only bounded point image identities');
+assert.ok(server.includes("typeof value?.coordinateImageKey === 'string' && value.coordinateImageKey.length > 0 && validImageCoordinateKey(value.coordinateImageKey)"), 'server must require a bounded source image identity for position telemetry');
+assert.ok(server.includes('coordinateImageKey:value.coordinateImageKey'), 'server telemetry replay must preserve source image identity');
 assert.ok(server.includes('!validImageCoordinateKey(map.player.coordinateImageKey)'), 'server validation must bound player image identity fields');
 assert.ok(pointCatalog.includes("p.coordinateImageKey.length>2048"), 'point catalog import must bound image identity field size');
 assert.ok(pointCatalog.includes("...(typeof record.coordinateImageKey==='string'?{coordinateImageKey:record.coordinateImageKey}:{})"), 'point catalog import must preserve image-bound coordinate identity');
