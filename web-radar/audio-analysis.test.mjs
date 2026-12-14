@@ -49,6 +49,7 @@ const missingCaptureSource=structuredClone(provenanceDataset);delete missingCapt
 assert.ok(validateDataset(missingCaptureSource).errors.some(x=>x.includes('系统回环')),'v5 samples without capture provenance are rejected');
 const attestedV6=structuredClone(provenanceDataset);attestedV6.schema='nova-audio-events-v6';attestedV6.capture.source_confirmation='user_attested_system_audio';
 assert.equal(validateDataset(attestedV6).valid,true,'v6 datasets accept explicit source attestation');
+for (const label of ['gunfire','explosion','vehicle','ambient_noise','other_sound']) { const sample=structuredClone(attestedV6);sample.events[0].label=label;sample.events[0].label_source='human';sample.events[0].labelled_elapsed_ms=500;assert.equal(validateDataset(sample).valid,true,'v6 accepts interference label '+label); }
 const invalidChannelCount=structuredClone(provenanceDataset);invalidChannelCount.capture.channel_count=0;
 assert.ok(validateDataset(invalidChannelCount).errors.some(x=>x.includes('声道数')),'invalid audio channel metadata is rejected');
 const missingCentroidUnit=structuredClone(currentDataset);delete missingCentroidUnit.feature_units;
