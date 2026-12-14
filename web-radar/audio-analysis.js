@@ -165,12 +165,20 @@ function summarizeLabelReview(events){
  const reviewed=summary.confirmed_count+summary.flagged_count;summary.agreement_rate=reviewed?Number((summary.confirmed_count/reviewed).toFixed(3)):null;
  return summary;
 }
+function summarizeCrossSessionLabelConflicts(sessions){
+ const buckets=new Map();let labelled=0,skippedMissingFeatures=0;
+ const keyFor=event=>{const f=event?.features||{};const required=['spectral_flatness','spectral_centroid','crest_factor','zero_crossing_rate','low_band_ratio','mid_band_ratio','high_band_ratio'];if(required.some(k=>!Number.isFinite(f[k])))return null;const dominant=f.low_band_ratio>=f.mid_band_ratio&&f.low_band_ratio>=f.high_band_ratio?'low':f.mid_band_ratio>=f.high_band_ratio?'mid':'high';return [f.envelope_shape||'unknown',Math.round(f.spectral_flatness*10),Math.round(Math.log10(Math.max(1,f.spectral_centroid))*2),Math.round(f.crest_factor),Math.round(f.zero_crossing_rate*10),dominant].join('|')};
+ for(const session of Array.isArray(sessions)?sessions:[]){const sid=session?.dataset_id||session?.session_id||'unknown-session';for(const event of Array.isArray(session?.events)?session.events:[]){if(!event?.label)continue;labelled++;const key=keyFor(event);if(!key){skippedMissingFeatures++;continue}if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push({session_id:sid,event_index:event.event_index??null,label:event.label,review_status:event.review_status||'unreviewed'});}}
+ const conflicts=[];for(const [fingerprint,rows] of buckets){const sessionIds=new Set(rows.map(x=>x.session_id));if(sessionIds.size<2)continue;const labels=[...new Set(rows.map(x=>x.label))];if(labels.length<2)continue;conflicts.push({fingerprint,session_count:sessionIds.size,event_count:rows.length,labels,examples:rows.slice(0,6)});}
+ conflicts.sort((a,b)=>b.session_count-a.session_count||b.event_count-a.event_count);
+ return {labelled_event_count:labelled,comparable_event_count:labelled-skippedMissingFeatures,skipped_missing_features:skippedMissingFeatures,conflict_group_count:conflicts.length,conflicts,notice:'这是粗粒度声学特征相似但人工标签不同的候选冲突，不代表两段声音实际相同；需回听原始录音确认。'};
+}
 function validateCollection(data){
  const errors=[];if(!data||data.collection_schema!=='nova-audio-collection-v1'||!Array.isArray(data.sessions))return {valid:false,errors:['不支持的合并数据集格式']};
  const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.summarizeDatasetQuality=summarizeDatasetQuality;api.summarizeCaptureProfiles=summarizeCaptureProfiles;api.summarizeLabelReview=summarizeLabelReview;api.validateCollection=validateCollection;
+api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.summarizeDatasetQuality=summarizeDatasetQuality;api.summarizeCaptureProfiles=summarizeCaptureProfiles;api.summarizeLabelReview=summarizeLabelReview;api.summarizeCrossSessionLabelConflicts=summarizeCrossSessionLabelConflicts;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
@@ -185,7 +193,7 @@ function init(){
   const quality=summarizeDatasetQuality({events:samples});
   const groups=groupEventSequences(eventTimes),review=summarizeLabelReview(samples);count.textContent='复核确认 '+review.confirmed_count+' · 待复核 '+review.pending_review_count+' · 需复查 '+review.flagged_count+' · 旧标注未复核 '+review.legacy_unreviewed_count+' · 候选 '+quality.event_count+' 条 · 已标注 '+quality.labelled_count+' 条 · 未标注 '+quality.unlabelled_count+' 条 · 核心特征缺失 '+quality.invalid_core_feature_count+' 条 · 时间序列 '+groups.length+' 组 · '+rhythmHint(eventTimes).note;
   sequencePanel.textContent=groups.length?'最近 '+Math.min(4,groups.length)+' 组（仅按时间分组，不判断声音类别）：\n'+groups.slice(-4).map((g,i)=>'第 '+(groups.length-Math.min(4,groups.length)+i+1)+' 组：'+g.event_count+' 个候选事件 · 持续 '+(g.duration_ms/1000).toFixed(2)+' 秒'+(g.interval_ms!==null?' · 平均间隔 '+g.interval_ms+'ms':'')+(g.regularity!==null?' · 节奏规律度 '+g.regularity:'')).join('\n'):'尚无连续事件组。';
-  exportButton.disabled=samples.length===0;bundleButton.disabled=samples.length===0&&importedSessions.length===0;const captureProfiles=summarizeCaptureProfiles(importedSessions);library.textContent='已导入 '+importedSessions.length+' 场历史标注；录音配置 '+captureProfiles.profile_count+' 种。'+captureProfiles.note+' 仅保存在本页面内存中。';
+  exportButton.disabled=samples.length===0;bundleButton.disabled=samples.length===0&&importedSessions.length===0;const captureProfiles=summarizeCaptureProfiles(importedSessions),conflicts=summarizeCrossSessionLabelConflicts(importedSessions);library.textContent='已导入 '+importedSessions.length+' 场历史标注；录音配置 '+captureProfiles.profile_count+' 种。'+captureProfiles.note+' 跨场次标签冲突候选 '+conflicts.conflict_group_count+' 组（需回听确认）。仅保存在本页面内存中。';
  }
  function cleanup(){
   if(raf)cancelAnimationFrame(raf);raf=0;
