@@ -59,3 +59,10 @@ assert.ok(pointCatalog.includes("p.coordinateImageKey.length>2048"), 'point cata
 assert.ok(pointCatalog.includes("...(typeof record.coordinateImageKey==='string'?{coordinateImageKey:record.coordinateImageKey}:{})"), 'point catalog import must preserve image-bound coordinate identity');
 assert.ok(pointCatalog.includes("...(typeof point.coordinateImageKey==='string'?{coordinateImageKey:point.coordinateImageKey}:{})"), 'point catalog export must preserve image-bound coordinate identity');
 console.log('Map coordinate guard tests passed.');
+
+test('automatic minimap telemetry requires a loaded base map as well as a ready floor image',()=>{
+  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+  assert.match(html,/const mapImageReady=!!baseImage\(\)&&!!baseImage\(\)\.naturalWidth&&!!baseImage\(\)\.naturalHeight/);
+  assert.match(html,/const floorImageReady=mapImageReady&&\(!activeLayer\(\)\|\|layerImageLoadState==='ready'\)/);
+  assert.match(html,/probe\?\.detected&&cal\.calibration&&floorImageReady&&motionAccepted/);
+});
