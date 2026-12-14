@@ -64,7 +64,7 @@ function validateDataset(data){
    ids.add(event.event_index);
    if(!Number.isFinite(event.elapsed_ms)||event.elapsed_ms<0||event.elapsed_ms<lastTime)errors.push(prefix+'时间戳无效或未按时间排序');
    else lastTime=event.elapsed_ms;
-   if(event.label!==null&&!['human_player_footstep','ai_soldier_footstep','not_footstep','uncertain'].includes(event.label))errors.push(prefix+'标签不在允许列表');
+   if(event.label!==null&&!['human_player_footstep','ai_soldier_footstep','gunfire','explosion','vehicle','ambient_noise','other_sound','uncertain'].includes(event.label))errors.push(prefix+'标签不在允许列表');
    if(event.label!==null&&event.label_source!=='human')errors.push(prefix+'人工标签来源标记缺失');
    if(event.label!==null&&(!Number.isFinite(event.labelled_elapsed_ms)||event.labelled_elapsed_ms<event.elapsed_ms))errors.push(prefix+'人工标注时间缺失或早于事件');
    const f=event.features||{};
@@ -117,7 +117,7 @@ function init(){
   summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 质心 '+x.centroid.toFixed(1)+'Hz · 通量 '+x.flux.toFixed(4);
   const rhythm=document.createElement('div');rhythm.className='small';const hint=rhythmHint(eventTimes);rhythm.textContent=hint.interval_ms?'事件间隔均值 '+hint.interval_ms+'ms · 规律度 '+hint.regularity+'（非分类结果）':hint.note;
   const group=document.createElement('div');group.className='row';group.style.marginTop='5px';
-  [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['非脚步','not_footstep'],['不确定','uncertain']].forEach(([label,value])=>{
+  [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['枪声','gunfire'],['爆炸','explosion'],['载具声','vehicle'],['环境声','ambient_noise'],['其他声音','other_sound'],['不确定','uncertain']].forEach(([label,value])=>{
    const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='width:auto;min-height:30px;padding:4px 7px;font-size:12px';
    button.addEventListener('click',()=>{if(record.label!==null)return;record.label=value;record.label_source='human';record.labelled_elapsed_ms=Math.round(performance.now()-sessionStartedAt);for(const b of group.children)b.disabled=true;group.textContent='人工标注：'+label;updateCount()});group.appendChild(button);
   });
