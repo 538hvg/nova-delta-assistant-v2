@@ -537,6 +537,13 @@
       "url": "https://news.17173.com/content/07252025/175701750.shtml",
       "publishedAt": "2025-07-25",
       "notes": "2025-07-25旧攻略列出6处航空箱候选：电梯井水下路线经过第1箱后穿管道的第2箱；卸货区出生点附近第3、4箱；卸货区右侧左水道中段第5箱；水动力渠撤离点左侧小通道第6箱。另列水下保险箱候选。资料为旧赛季且缺精确坐标，不能当作S12当前点位或每局必刷数量。"
+    },
+    {
+      "id": "51wan-tide-sea-tears-2026-12-04",
+      "title": "51WAN：潮汐监狱海洋之泪刷新点位汇总",
+      "url": "https://www.51wan.com/gonglue/gllr2687/",
+      "publishedAt": "2026-12-04",
+      "notes": "2026-12-04发布的攻略列出9处海洋之泪候选，并附地图圈点与实景图：监狱西北淋浴室储物柜、黑潮潜艇区3F桌面、黑潮管道区C4/H3三级权限房、医疗实验区东侧生物实验室手术台、禁闭区南/北侧房间角落、医疗实验区中控室破译设备左侧桌面、行政区1F拉闸对面桌面。发布日期落在国服S12期间，但攻略并非官方/国服实机验证；刷新机制、难度/模式适用性和当前客户端状态仍需核验。与2026-07旧攻略的部分区域可能重叠，不得把两批候选数量相加为独立刷新点。只记录文字，不复制带水印地图图片。"
     }
   ],
   "leads": [
@@ -5920,6 +5927,340 @@
       ],
       "countMeaning": "four_free_safe_locations_reported_as_a_subset_not_additive_to_15_safe_markers",
       "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-s12-shower-locker",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "监狱西北淋浴室",
+      "floor": "室内；具体楼层未标明",
+      "positionDescription": "淋浴室入口附近储物柜处；攻略地图圈点并配有柜体实景图。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped",
+        "possible_overlap_with_2026_07_bathhouse_candidate"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-submarine-3f-desk",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "黑潮任务潜艇区",
+      "floor": "3F",
+      "positionDescription": "室内桌面；攻略描述从电梯井底层沿南侧水路进入黑潮片区，再上楼梯到3F。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-blacktide-c4-room",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "黑潮任务管道区C4房间",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "C4房间内桌面；进入房间需要三级权限卡。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-blacktide-h3-room",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "黑潮任务管道区H3房间",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "H3房间内桌面；进入房间需要三级权限卡。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-bio-lab-surgery-table",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "医疗实验区东侧生物实验室",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "生物实验室手术台处；攻略称需二级权限卡，高等级权限卡可通用开启低级房门。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-solitary-south-room",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "禁闭区南侧房间",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "房间内部角落；攻略称需三级权限卡解锁。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-solitary-north-room",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "禁闭区北侧房间",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "房间内部角落；攻略称需三级权限卡解锁。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-medical-control-console",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "医疗实验区中控室",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "管道破译设备左侧桌面。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-red-s12-admin-lever-opposite-desk",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪S12刷新候选",
+      "area": "行政区南侧",
+      "floor": "1F",
+      "positionDescription": "拉闸开关正对面的桌面。",
+      "sourceIds": [
+        "51wan-tide-sea-tears-2026-12-04"
+      ],
+      "notes": "来自2026-12-04发布的51WAN攻略，配有地图圈点与实景图。属于国服S12期间的第三方攻略候选，不是官方确认或实机复核结果；不推断坐标、每局刷新数、固定刷新机制或掉率。与2026-07旧攻略可能存在区域重叠，保留为独立来源线索，需对照原图并在当前客户端核实。",
+      "conflicts": [
+        "第三方攻略尚未由国服当前客户端复核。",
+        "与2026-07旧攻略中的部分区域可能重叠，不能把来源条数直接相加为独立刷新点。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "unknown",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "S12_GUIDE_CANDIDATE_RECHECK_CLIENT",
+        "note": "攻略发布日期为2026-12-04，处于国服S12期间；但未独立确认国服当前客户端、难度及刷新机制，仅作为S12期间候选位置。"
+      },
+      "modeApplicability": "来源指向潮汐监狱搜索玩法；国服S12普通烽火地带及具体难度/模式适用性未实机确认。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "s12_guide_candidate",
+        "current_client_recheck_required",
+        "mode_applicability_unconfirmed",
+        "not_mapped"
+      ],
+      "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
