@@ -61,4 +61,4 @@ assert.deepEqual(coverage.existingDatasetSnapshot.leadCategoryCounts, {
   valuable: leads.leads.filter(lead => lead.category === 'valuable').length,
   container: leads.leads.filter(lead => lead.category === 'container').length
 }, 'snapshot category counts must match the source dataset');
-console.log('Six-map resource coverage checklist validated: 6 maps, 28 categories, 168 audit rows.');
+console.log('Six-map resource coverage checklist validated: 6 maps, 29 categories, 174 audit rows.');
