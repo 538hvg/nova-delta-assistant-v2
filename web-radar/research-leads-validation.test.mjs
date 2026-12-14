@@ -145,7 +145,7 @@ const tideTypewriters = data.leads.filter(lead => lead.id.startsWith('tide-typew
 assert.equal(tideTypewriters.length, 8, 'eight Remington typewriter candidate positions must remain separate');
 assert.ok(tideTypewriters.every(lead => lead.category === 'valuable' &&
   lead.sourceIds.includes('51wan-tide-typewriter-2026-09-26') &&
-  lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
+  lead.seasonReview.status === 'S12_GUIDE_CANDIDATE_RECHECK_CLIENT' &&
   lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
   'Remington typewriter candidates must remain S12-guide-sourced, unverified, and unmapped');
 const tideLargeSafeSummary = data.leads.find(lead => lead.id === 'tide-safe-distribution-summary');
