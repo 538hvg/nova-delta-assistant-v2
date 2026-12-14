@@ -60,9 +60,6 @@ assert.ok(pointCatalog.includes("...(typeof record.coordinateImageKey==='string'
 assert.ok(pointCatalog.includes("...(typeof point.coordinateImageKey==='string'?{coordinateImageKey:point.coordinateImageKey}:{})"), 'point catalog export must preserve image-bound coordinate identity');
 console.log('Map coordinate guard tests passed.');
 
-test('automatic minimap telemetry requires a loaded base map as well as a ready floor image',()=>{
-  const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
-  assert.match(html,/const mapImageReady=!!baseImage\(\)&&!!baseImage\(\)\.naturalWidth&&!!baseImage\(\)\.naturalHeight/);
-  assert.match(html,/const floorImageReady=mapImageReady&&\(!activeLayer\(\)\|\|layerImageLoadState==='ready'\)/);
-  assert.match(html,/probe\?\.detected&&cal\.calibration&&floorImageReady&&motionAccepted/);
-});
+assert.ok(app.includes('const mapImageReady=!!baseImage()&&!!baseImage().naturalWidth&&!!baseImage().naturalHeight'), 'automatic minimap telemetry must require a loaded base map');
+assert.ok(app.includes("const floorImageReady=mapImageReady&&(!activeLayer()||layerImageLoadState==='ready')"), 'selected floor image must also be ready');
+assert.ok(app.includes('probe?.detected&&cal.calibration&&floorImageReady&&motionAccepted'), 'telemetry mapping must be gated by image readiness');
