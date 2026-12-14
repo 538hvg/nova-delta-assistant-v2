@@ -19,7 +19,7 @@ const empty=f(new Float32Array(0),new Float32Array(0),null);
 assert.equal(empty.rms,0);assert.equal(empty.peak,0);assert.equal(empty.crest_factor,0);assert.equal(empty.spectral_flatness,0);assert.equal(empty.centroid,0);
 const silentBins=f(new Float32Array([0,0]),new Float32Array([-Infinity,NaN]),new Float32Array([0,0]));
 assert.equal(silentBins.centroid,0);assert.equal(silentBins.flux,0);assert.equal(silentBins.crest_factor,0);assert.equal(silentBins.spectral_flatness,0);
-assert.deepEqual(Object.keys(loud).sort(),['centroid','crest_factor','flux','high_band_ratio','low_band_ratio','mid_band_ratio','peak','rms','spectral_flatness','zero_crossing_rate']);
+assert.deepEqual(Object.keys(loud).sort(),['centroid','crest_factor','flux','high_band_ratio','low_band_ratio','mid_band_ratio','peak','rms','rms_delta','rms_ratio','spectral_flatness','zero_crossing_rate']);
 assert.equal(loud.zero_crossing_rate,1,'alternating samples have a crossing at every interval');
 const bandSpectrum=new Float32Array(1024).fill(-Infinity);
 bandSpectrum[4]=0;bandSpectrum[43]=0;bandSpectrum[213]=0;
@@ -35,6 +35,15 @@ const broadbandFlatness=f(new Float32Array([0,0]),broadbandSpectrum,null).spectr
 assert.ok(tonalFlatness<broadbandFlatness,'a concentrated tone has lower spectral flatness than broadband energy');
 assert.ok(Math.abs(broadbandFlatness-1)<1e-9,'equal spectral magnitudes have flatness near one');
 
+const risingFrame=f(new Float32Array([.4,-.4,.4,-.4]),new Float32Array([-20,-10,-30]),null,48000,.1);
+assert.ok(risingFrame.rms_delta>0,'RMS delta reports a frame-level rise');
+assert.ok(risingFrame.rms_ratio>1,'RMS ratio reports a frame-level increase');
+const fallingFrame=f(new Float32Array([.05,-.05,.05,-.05]),new Float32Array([-20,-10,-30]),null,48000,.2);
+assert.ok(fallingFrame.rms_delta<0,'RMS delta reports a frame-level fall');
+assert.ok(fallingFrame.rms_ratio<1,'RMS ratio reports a frame-level decrease');
+assert.equal(loud.rms_delta,0,'first frame has no prior-frame delta');
+assert.equal(loud.rms_ratio,1,'first frame uses neutral ratio when no previous RMS exists');
+
 const validateDataset=sandbox.window.NovaAudioAnalysis.validateDataset;
 const validDataset={
  schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',
@@ -45,6 +54,12 @@ const validDataset={
 assert.equal(validateDataset(validDataset).valid,true,'legacy v3 human-labelled samples remain importable');
 const flatnessDataset=structuredClone(validDataset);flatnessDataset.events[0].features.spectral_flatness=.5;
 assert.equal(validateDataset(flatnessDataset).valid,true,'spectral flatness is accepted when present and in range');
+const temporalFeatures=structuredClone(validDataset);temporalFeatures.events[0].features.rms_delta=-.02;temporalFeatures.events[0].features.rms_ratio=.7;
+assert.equal(validateDataset(temporalFeatures).valid,true,'optional frame-to-frame RMS features are accepted');
+const invalidRmsRatio=structuredClone(validDataset);invalidRmsRatio.events[0].features.rms_ratio=-1;
+assert.ok(validateDataset(invalidRmsRatio).errors.some(x=>x.includes('rms_ratio')),'negative RMS ratio is rejected');
+const invalidRmsDelta=structuredClone(validDataset);invalidRmsDelta.events[0].features.rms_delta=NaN;
+assert.ok(validateDataset(invalidRmsDelta).errors.some(x=>x.includes('rms_delta')),'non-finite RMS delta is rejected');
 const invalidFlatness=structuredClone(validDataset);invalidFlatness.events[0].features.spectral_flatness=1.5;
 assert.ok(validateDataset(invalidFlatness).errors.some(x=>x.includes('spectral_flatness')),'invalid spectral flatness values are rejected');
 const currentDataset=structuredClone(validDataset);currentDataset.schema='nova-audio-events-v4';currentDataset.feature_units={spectral_centroid:'Hz'};
