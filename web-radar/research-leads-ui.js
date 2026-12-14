@@ -9,6 +9,7 @@
     return node;
   };
   let dataset = null;
+  let coverage = null;
   let searchText = '';
   let category = 'all';
   let seasonFilter = 'all';
@@ -310,6 +311,43 @@
     $('pointName').focus();
     $('pointName').scrollIntoView({behavior:'smooth',block:'center'});
   }
+  function renderCoverage() {
+    const panel = $('resourceCoveragePanel');
+    if (!panel) return;
+    panel.replaceChildren();
+    panel.append(make('strong', '六图资源类别覆盖清单'));
+    if (!coverage || !Array.isArray(coverage.maps) || !Array.isArray(coverage.categories)) {
+      panel.append(make('div', '覆盖清单加载中或不可用；现有研究线索不代表类别已收齐。', 'small'));
+      return;
+    }
+    const selected = selectedMap();
+    const maps = coverage.maps.filter(entry => selected === '全部地图' || entry.map === selected);
+    const rows = maps.flatMap(entry => entry.categories || []);
+    const pending = rows.filter(row => row.status !== 'audited').length;
+    const total = rows.length;
+    panel.append(make('div', '当前范围：' + (selected === '全部地图' ? '六张地图' : selected) +
+      ' · 待逐类核查 ' + pending + ' / ' + total + ' 项。未核查不代表该地图有或没有该类资源。', 'notice full'));
+    panel.append(make('div', '类别清单来自公开互动地图的资源分类目录，仅作查漏索引；每个点仍需核对国服当前赛季、具体楼层/子位置和来源，不能直接当作已验证坐标。', 'small'));
+    for (const entry of maps) {
+      const details = make('details');
+      details.style.cssText = 'margin:8px 0;padding:8px;border:1px solid #293d50;border-radius:7px';
+      const summary = make('summary', entry.map + ' · ' +
+        (entry.categories || []).filter(row => row.status === 'audited').length + ' / ' +
+        (entry.categories || []).length + ' 类已完成审核');
+      summary.style.cursor = 'pointer';
+      details.append(summary);
+      for (const row of entry.categories || []) {
+        const category = (coverage.categories || []).find(item => item.id === row.categoryId);
+        const line = make('div', (category ? category.name : row.categoryId) + '：' +
+          (row.status === 'audited' ? '已完成分类核查' : '待核查') +
+          (row.note ? ' · ' + row.note : ''), 'small');
+        line.style.cssText = 'padding:3px 0;border-top:1px solid #1d3040';
+        details.append(line);
+      }
+      panel.append(details);
+    }
+  }
+
   function render() {
     const panel = $('researchLeadPanel');
     if (!panel || !dataset) return;
@@ -362,6 +400,7 @@
       : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
         recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount + ' 条；模式适用性未确认 ' + modeUnconfirmedCount + ' 条；来源日期未登记 ' + undatedSourceCount + ' 条（全库）；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。' + spawnSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
+    renderCoverage();
     const list = $('researchLeadList');
     list.replaceChildren();
     const rootPanel = make('section', null, 'research-conflict-roots');
@@ -512,6 +551,10 @@
     const notice = make('div','选择一条候选后，将描述带入左侧点位表单。','notice full');
     notice.id = 'researchLeadNotice';
     panel.append(notice);
+    const coveragePanel = make('section', null, 'research-resource-coverage');
+    coveragePanel.id = 'resourceCoveragePanel';
+    coveragePanel.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #385064;border-radius:8px;background:#101d29';
+    panel.append(coveragePanel);
     const list = make('div');
     list.id = 'researchLeadList';
     panel.append(list);
@@ -525,6 +568,13 @@
       if (!response.ok) throw new Error('HTTP ' + response.status);
       dataset = await response.json();
       if (!Array.isArray(dataset.leads) || !Array.isArray(dataset.sources)) throw new Error('资料格式无效');
+      try {
+        const coverageResponse = await fetch('/data/resource-category-coverage.json');
+        if (!coverageResponse.ok) throw new Error('HTTP ' + coverageResponse.status);
+        coverage = await coverageResponse.json();
+      } catch (coverageError) {
+        coverage = null;
+      }
       render();
     } catch (error) {
       const summary = $('researchLeadSummary');
