@@ -99,7 +99,7 @@ Stop the observer to release the capture tracks and audio context. It is disable
 
 ### Audio annotation dataset integrity
 
-- Exports retain feature schema `nova-audio-events-v3` and add dataset schema `nova-audio-dataset-v1`.
+- New exports use feature schema `nova-audio-events-v4` and dataset schema `nova-audio-dataset-v1`. V4 explicitly declares spectral centroid units as Hz; legacy `nova-audio-events-v3` files remain importable and retain their original feature values.
 - Capture metadata records the actual browser audio sample rate, FFT/window sample count, and derived window duration. This helps compare feature files without implying different devices sound identical.
 - Each manual label records `label_source: human` and the elapsed time when the annotation was made. A candidate cannot be labelled twice.
 - Before download, a validator checks schema versions, capture metadata, unique event IDs, chronological timestamps, allowed labels, human-label provenance, finite feature values, feature ranges, and band-ratio consistency. Invalid files are blocked rather than silently exported.
