@@ -323,23 +323,41 @@
     const selected = selectedMap();
     const maps = coverage.maps.filter(entry => selected === '全部地图' || entry.map === selected);
     const rows = maps.flatMap(entry => entry.categories || []);
-    const pending = rows.filter(row => row.status !== 'audited').length;
+    const pending = rows.filter(row => !['audited','not_present_verified'].includes(row.status)).length;
+    const candidateCount = rows.filter(row => row.status === 'candidate_found').length;
+    const verifyCount = rows.filter(row => row.status === 'needs_current_verification').length;
+    const researchingCount = rows.filter(row => row.status === 'researching').length;
+    const noLeadCount = rows.filter(row => row.status === 'no_reliable_lead').length;
     const total = rows.length;
     panel.append(make('div', '当前范围：' + (selected === '全部地图' ? '六张地图' : selected) +
-      ' · 待逐类核查 ' + pending + ' / ' + total + ' 项。未核查不代表该地图有或没有该类资源。', 'notice full'));
+      ' · 待完成 ' + pending + ' / ' + total + ' 项；已有候选 ' + candidateCount +
+      '，待当前赛季复核 ' + verifyCount + '，研究中 ' + researchingCount +
+      '，暂无线索 ' + noLeadCount + '。未核查不代表该地图有或没有该类资源。', 'notice full'));
     panel.append(make('div', '类别清单来自公开互动地图的资源分类目录，仅作查漏索引；每个点仍需核对国服当前赛季、具体楼层/子位置和来源，不能直接当作已验证坐标。', 'small'));
     for (const entry of maps) {
       const details = make('details');
       details.style.cssText = 'margin:8px 0;padding:8px;border:1px solid #293d50;border-radius:7px';
-      const summary = make('summary', entry.map + ' · ' +
-        (entry.categories || []).filter(row => row.status === 'audited').length + ' / ' +
-        (entry.categories || []).length + ' 类已完成审核');
+      const mapRows = entry.categories || [];
+      const summary = make('summary', entry.map + ' · 候选 ' +
+        mapRows.filter(row => row.status === 'candidate_found').length + ' 类 · 待复核 ' +
+        mapRows.filter(row => row.status === 'needs_current_verification').length + ' 类 · 已核实 ' +
+        mapRows.filter(row => ['audited','not_present_verified'].includes(row.status)).length + ' 类');
       summary.style.cursor = 'pointer';
       details.append(summary);
       for (const row of entry.categories || []) {
         const category = (coverage.categories || []).find(item => item.id === row.categoryId);
+        const statusLabels = {
+          not_started: '未开始',
+          researching: '研究中',
+          candidate_found: '已发现候选，尚未确认点位',
+          needs_current_verification: '待当前赛季复核',
+          no_reliable_lead: '暂无可靠线索（不代表不存在）',
+          not_audited: '尚未核查',
+          audited: '已完成分类核查',
+          not_present_verified: '已核实该图无此类资源'
+        };
         const line = make('div', (category ? category.name : row.categoryId) + '：' +
-          (row.status === 'audited' ? '已完成分类核查' : '待核查') +
+          (statusLabels[row.status] || '状态待定义') +
           (row.note ? ' · ' + row.note : ''), 'small');
         line.style.cssText = 'padding:3px 0;border-top:1px solid #1d3040';
         details.append(line);
