@@ -59,10 +59,18 @@ function rhythmHint(times){
  const cv=Math.sqrt(variance)/mean;
  return {interval_ms:Math.round(mean),regularity:Number(Math.max(0,1-cv).toFixed(3)),note:cv<.22?'节奏较规律（仅提示，不代表脚步确认）':cv<.5?'节奏有一定规律（仅提示）':'节奏变化较大（仅提示）'};
 }
+function summarizeIntervals(times){
+ const sorted=(Array.isArray(times)?times:[]).filter(Number.isFinite).slice().sort((a,b)=>a-b),gaps=[];
+ for(let i=1;i<sorted.length;i++){const gap=sorted[i]-sorted[i-1];if(gap>0)gaps.push(gap)}
+ if(!gaps.length)return {interval_count:0,median_interval_ms:null,min_interval_ms:null,max_interval_ms:null,interval_cv:null};
+ const ordered=gaps.slice().sort((a,b)=>a-b),middle=Math.floor(ordered.length/2),median=ordered.length%2?ordered[middle]:(ordered[middle-1]+ordered[middle])/2;
+ const mean=gaps.reduce((sum,value)=>sum+value,0)/gaps.length,variance=gaps.reduce((sum,value)=>sum+(value-mean)*(value-mean),0)/gaps.length;
+ return {interval_count:gaps.length,median_interval_ms:Math.round(median),min_interval_ms:Math.min(...gaps),max_interval_ms:Math.max(...gaps),interval_cv:Number((Math.sqrt(variance)/mean).toFixed(3))};
+}
 function groupEventSequences(times,maxGapMs=1600){
  const sorted=(Array.isArray(times)?times:[]).filter(Number.isFinite).slice().sort((a,b)=>a-b),groups=[];
  for(const time of sorted){let group=groups[groups.length-1];if(!group||time-group.end_ms>maxGapMs){group={start_ms:time,end_ms:time,count:1,event_times:[time]};groups.push(group)}else{group.end_ms=time;group.count++;group.event_times.push(time)}}
- return groups.map(group=>{const rhythm=rhythmHint(group.event_times);return {start_ms:group.start_ms,end_ms:group.end_ms,duration_ms:group.end_ms-group.start_ms,event_count:group.count,interval_ms:rhythm.interval_ms,regularity:rhythm.regularity,rhythm_note:rhythm.note,note:'仅按时间间隔分组；不代表脚步确认或真人/AI分类'}});
+ return groups.map(group=>{const rhythm=rhythmHint(group.event_times),timing=summarizeIntervals(group.event_times);return {start_ms:group.start_ms,end_ms:group.end_ms,duration_ms:group.end_ms-group.start_ms,event_count:group.count,interval_ms:rhythm.interval_ms,regularity:rhythm.regularity,...timing,rhythm_note:rhythm.note,note:'仅按时间间隔分组；不代表脚步确认或真人/AI分类'}});
 }
 function makeId(prefix){return prefix+'-'+(window.crypto?.randomUUID?window.crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));}
 function validateDataset(data){
@@ -123,7 +131,7 @@ function validateCollection(data){
  const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
+api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
