@@ -300,6 +300,20 @@ test('position filter confirms a sustained relocation and resets after signal lo
 });
 
 
+
+test('position filter requires two consistent samples to reacquire after a tracking gap',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5,maxGapMs:1000});
+  const first=filter.update({x:.2,y:.2,timestamp:1000});
+  assert.equal(first.accepted,true);
+  const stale=filter.update({x:.8,y:.8,timestamp:2200});
+  assert.equal(stale.accepted,false);
+  assert.equal(stale.reason,'reacquire-pending');
+  const confirmed=filter.update({x:.81,y:.8,timestamp:2380});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+  assert.equal(confirmed.x,.81);
+});
+
 test('rejects thin line and sparse bright speckles in the center ROI',()=>{
   const api=globalThis.NovaMinimapVision;
   const line=image();for(let y=53;y<=67;y++)pixel(line,80,y);
