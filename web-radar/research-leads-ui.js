@@ -62,6 +62,13 @@
     if (lead.evidenceScope === 'pre_s12_map_candidate') {
       return '证据范围：S12前旧布局区域候选；巴克什2.0后未复核；不进入当前路线数据；候选区域列表不代表单局刷新数量';
     }
+    if (lead.evidenceScope === 'area_only_candidate') {
+      const freshness = lead.sourceFreshness === 'undated' ? '来源日期：未登记' : '来源日期：待核对';
+      const status = lead.currentClientStatus === 'not_rechecked' ? '当前客户端：尚未复核' : '当前客户端：状态未知';
+      const count = lead.countMeaning === 'candidate_area_list_not_verified_per_match_count'
+        ? '数量口径：区域候选清单，不代表单局刷新数量' : '数量口径：未确认';
+      return '证据范围：仅区域级候选，不能作为精确POI；' + freshness + '；' + status + '；' + count;
+    }
     return '';
   }
 
