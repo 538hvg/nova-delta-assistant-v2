@@ -1283,9 +1283,11 @@
         },
         {
           "categoryId": "valuable_container_loot",
-          "status": "no_reliable_lead",
-          "note": "目前可确认容器图层，但没有足够可靠的当前赛季高价值物资具体刷新点清单。",
-          "evidenceSources": []
+          "status": "needs_current_verification",
+          "note": "2026-07-27历史攻略列出海洋之泪10处露天刷新候选（含同一房间两个候选位），并称雷明顿打字机另有8个固定点但未给出逐点位置。该来源早于国服S12，且未获平台核实；所有位置仅作历史查漏，不能作为当前有效点位或每局刷新数。DFLoadout另提供容器分类标记，但不是高价值物品刷新实测。",
+          "evidenceSources": [
+            "18183-tide-red-loot-2026-07-27"
+          ]
         },
         {
           "categoryId": "keycard_spawn",
@@ -1714,11 +1716,11 @@
   "existingDatasetSnapshot": {
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
-    "leadCount": 131,
-    "sourceCount": 67,
+    "leadCount": 141,
+    "sourceCount": 68,
     "leadCategoryCounts": {
       "card": 66,
-      "valuable": 58,
+      "valuable": 68,
       "container": 7
     },
     "note": "现有研究线索与地图图层数量均不等于已完成当前赛季逐点坐标核验；覆盖审核与具体POI线索分开。长弓溪谷2.0前数量仅作历史对照。普通鸟窝单独列类，黄金鸟窝及其奖励链仍排除。"
@@ -1729,6 +1731,7 @@
     "零号大坝Delta Game Hub普通/机密28类容器统计与好游快爆图层标记存在多项数量差异；不取平均、不静默覆盖，按类别保留来源口径并待当前客户端逐点复核。",
     "零号大坝聚变赛季旧互动图层（SRC-ZD-009）保留历史类别数量用于查漏；该页明确提示坐标为聚变赛季版本，不能当作S12当前点位或刷新数。",
     "潮汐监狱DFLoadout图层2026-12-09更新，支持1F-4F并标记28类容器；仅作为点位查漏候选，国服模式/坐标仍需验证。",
-    "航天基地Delta Game Hub容器统计按机密/绝密及13个区域锚点汇总；数量不是逐点坐标，也不代表每局保证刷新。"
+    "航天基地Delta Game Hub容器统计按机密/绝密及13个区域锚点汇总；数量不是逐点坐标，也不代表每局保证刷新。",
+    "潮汐监狱2026-07-27攻略提供海洋之泪10处历史露天候选文字位置；该资料早于S12，已拆为未映射研究线索，必须当前客户端复核。雷明顿打字机虽称8个固定点，但来源未给出逐点位置，暂不虚构8条POI。"
   ]
 }
