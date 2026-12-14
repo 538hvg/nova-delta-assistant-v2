@@ -28,6 +28,12 @@ assert.ok(Math.abs(bands.low_band_ratio-1/3)<.001,'100 Hz component is assigned 
 assert.ok(Math.abs(bands.mid_band_ratio-1/3)<.001,'1 kHz component is assigned to the mid band');
 assert.ok(Math.abs(bands.high_band_ratio-1/3)<.001,'5 kHz component is assigned to the high band');
 assert.ok(Math.abs(bands.low_band_ratio+bands.mid_band_ratio+bands.high_band_ratio-1)<.001,'band ratios sum to one');
+const tonalSpectrum=new Float32Array(64).fill(-Infinity);tonalSpectrum[12]=0;
+const broadbandSpectrum=new Float32Array(64).fill(0);
+const tonalFlatness=f(new Float32Array([0,0]),tonalSpectrum,null).spectral_flatness;
+const broadbandFlatness=f(new Float32Array([0,0]),broadbandSpectrum,null).spectral_flatness;
+assert.ok(tonalFlatness<broadbandFlatness,'a concentrated tone has lower spectral flatness than broadband energy');
+assert.ok(Math.abs(broadbandFlatness-1)<1e-9,'equal spectral magnitudes have flatness near one');
 
 const validateDataset=sandbox.window.NovaAudioAnalysis.validateDataset;
 const validDataset={
@@ -37,6 +43,10 @@ const validDataset={
   features:{rms:.1,peak:.2,spectral_centroid:1200,spectral_flux:.03,low_band_ratio:.2,mid_band_ratio:.5,high_band_ratio:.3,zero_crossing_rate:.12}}]
 };
 assert.equal(validateDataset(validDataset).valid,true,'legacy v3 human-labelled samples remain importable');
+const flatnessDataset=structuredClone(validDataset);flatnessDataset.events[0].features.spectral_flatness=.5;
+assert.equal(validateDataset(flatnessDataset).valid,true,'spectral flatness is accepted when present and in range');
+const invalidFlatness=structuredClone(validDataset);invalidFlatness.events[0].features.spectral_flatness=1.5;
+assert.ok(validateDataset(invalidFlatness).errors.some(x=>x.includes('spectral_flatness')),'invalid spectral flatness values are rejected');
 const currentDataset=structuredClone(validDataset);currentDataset.schema='nova-audio-events-v4';currentDataset.feature_units={spectral_centroid:'Hz'};
 assert.equal(validateDataset(currentDataset).valid,true,'v4 samples declare spectral centroid units');
 const provenanceDataset=structuredClone(currentDataset);provenanceDataset.schema='nova-audio-events-v5';provenanceDataset.capture.source='system_loopback';provenanceDataset.capture.channel_count=2;
