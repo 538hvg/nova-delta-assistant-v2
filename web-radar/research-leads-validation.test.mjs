@@ -10,6 +10,25 @@ assert.ok(data.leads.every(lead => lead.verification === 'unverified' && lead.co
   'research leads must not be presented as verified coordinates');
 assert.ok(data.leads.some(lead => lead.conflicts.length > 0), 'known source conflicts must remain visible');
 assert.equal(data.currentSeason?.season, 'S12 微光', 'research leads must declare the CN S12 season basis');
+
+const peakMatch = data.s12LootRules?.modeSpecificRules?.['peak-match'];
+assert.equal(peakMatch?.status, 'LIMITED_MODE_EXCLUDED_FROM_STANDARD_LOOT_DB',
+  'limited peak-match loot rules must remain isolated from standard Operations');
+assert.deepEqual(peakMatch?.effectiveWindow, {
+  start: '2026-12-11', end: '2027-01-11', dailyHours: '12:00-02:00 next day', timezone: 'Asia/Shanghai'
+}, 'peak-match rules must retain their official time window and timezone');
+assert.ok(peakMatch?.sourceIds?.length && peakMatch.sourceIds.every(id =>
+  data.sources.some(source => source.id === id)),
+  'limited-mode rules must retain registered official sources');
+assert.ok(peakMatch?.officialChanges?.some(note => note.includes('巅峰赛专属收集品')),
+  'limited-mode exclusive collectibles must be explicitly isolated');
+const queenPiece = data.s12LootRules?.['queen-chess-piece'];
+assert.equal(queenPiece?.regularOperationsAvailability,
+  'OFFICIALLY_ADDED_TO_OPERATIONS; SPAWN_CHANNELS_UNVERIFIED',
+  'Queen Piece must not be mislabeled as peak-match exclusive; its exact spawn channels remain unverified');
+assert.ok(queenPiece?.sourceIds?.includes('cn-official-patch-2026-12-10'),
+  'Queen Piece standard Operations availability must cite the 12/10 official patch');
+
 assert.ok(data.leads.every(lead => lead.seasonReview?.note && lead.seasonReview?.status),
   'every lead must carry an explicit current-season review state');
 assert.ok(data.leads.some(lead => lead.map === '巴克什' && lead.seasonReview.status === 'PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT'),
