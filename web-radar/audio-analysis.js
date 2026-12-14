@@ -36,7 +36,10 @@ function makeId(prefix){return prefix+'-'+(window.crypto?.randomUUID?window.cryp
 function validateDataset(data){
  const errors=[];
  if(!data||typeof data!=='object')return {valid:false,errors:['数据必须是对象']};
- if(data.schema!=='nova-audio-events-v3')errors.push('不支持的特征 schema');
+ const legacyFeatureSchema=data.schema==='nova-audio-events-v3';
+ const currentFeatureSchema=data.schema==='nova-audio-events-v4';
+ if(!legacyFeatureSchema&&!currentFeatureSchema)errors.push('不支持的特征 schema');
+ if(currentFeatureSchema&&data.feature_units?.spectral_centroid!=='Hz')errors.push('v4 频谱质心单位必须明确为 Hz');
  if(data.dataset_schema!=='nova-audio-dataset-v1')errors.push('不支持的数据集 schema');
  if(data.dataset_id!==undefined&&(typeof data.dataset_id!=='string'||!data.dataset_id.trim()))errors.push('数据集 ID 无效');
  const capture=data.capture||{};
@@ -147,7 +150,7 @@ function init(){
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v4',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};
   const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
@@ -163,7 +166,7 @@ function init(){
   });
   bundleButton.addEventListener('click',()=>{
    const sessions=importedSessions.slice();
-   if(samples.length){const current={schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_note:'Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
+   if(samples.length){const current={schema:'nova-audio-events-v4',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),events:samples};sessions.push(current)}
    const payload={collection_schema:'nova-audio-collection-v1',created_at:new Date().toISOString(),notice:'Merged feature-only datasets. Each session retains its own capture metadata and event numbering; no raw audio.',sessions};
    const validation=validateCollection(payload);if(!validation.valid){status.textContent='合并导出被拦截：'+validation.errors.join('；');return}
    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nova-audio-collection-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
