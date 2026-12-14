@@ -4,6 +4,14 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
 
+const repeatedTideDescription = data.leads.filter(lead =>
+  lead.map === '潮汐监狱' && lead.positionDescription === '桌面区域，房卡候选。');
+assert.equal(repeatedTideDescription.length, 2,
+  'identical generic descriptions in Tide Prison must be surfaced as a text-match review cluster');
+assert.notEqual(repeatedTideDescription[0].area, repeatedTideDescription[1].area,
+  'matching text must not collapse distinct areas into one point');
+assert.notEqual(repeatedTideDescription[0].floor, repeatedTideDescription[1].floor,
+  'matching text must preserve distinct floor/sub-area descriptions');
 const sourceUse = new Set(data.leads.flatMap(lead => lead.sourceIds || []));
 const urlGroups = new Map();
 for (const source of data.sources) {
