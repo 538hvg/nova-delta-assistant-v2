@@ -128,6 +128,13 @@ const reviewStats=summarizeLabelReview([{label:'human_player_footstep',review_st
 assert.equal(reviewStats.confirmed_count,2);assert.equal(reviewStats.flagged_count,1);assert.equal(reviewStats.pending_review_count,1);assert.equal(reviewStats.unlabelled_count,1);assert.equal(reviewStats.agreement_rate,0.667);assert.equal(reviewStats.by_label.human_player_footstep.flagged,1);
 const legacyReview=summarizeLabelReview([{label:'gunfire'}]);assert.equal(legacyReview.legacy_unreviewed_count,1,'legacy human labels remain readable and are not falsely marked reviewed');assert.equal(legacyReview.agreement_rate,null);
 
+const summarizeCrossSessionLabelConflicts=sandbox.window.NovaAudioAnalysis.summarizeCrossSessionLabelConflicts;
+const similarFeatures={spectral_flatness:.4,spectral_centroid:1200,crest_factor:3,zero_crossing_rate:.2,low_band_ratio:.2,mid_band_ratio:.6,high_band_ratio:.2,envelope_shape:'multi_pulse'};
+const conflictSummary=summarizeCrossSessionLabelConflicts([{dataset_id:'s1',events:[{event_index:1,label:'human_player_footstep',features:similarFeatures}]},{dataset_id:'s2',events:[{event_index:2,label:'ai_soldier_footstep',features:{...similarFeatures,spectral_flatness:.41}}]}]);
+assert.equal(conflictSummary.conflict_group_count,1,'similar cross-session features with different human labels should be flagged');assert.equal(conflictSummary.conflicts[0].session_count,2);assert.ok(conflictSummary.notice.includes('不代表两段声音实际相同'));
+const noConflict=summarizeCrossSessionLabelConflicts([{dataset_id:'s1',events:[{label:'gunfire',features:similarFeatures}]},{dataset_id:'s2',events:[{label:'gunfire',features:similarFeatures}]}]);assert.equal(noConflict.conflict_group_count,0);
+const missingConflict=summarizeCrossSessionLabelConflicts([{dataset_id:'s1',events:[{label:'gunfire',features:{}}]}]);assert.equal(missingConflict.skipped_missing_features,1);
+
 const validateCollection=sandbox.window.NovaAudioAnalysis.validateCollection;
 const sessionA=structuredClone(validDataset);sessionA.dataset_id='session-a';sessionA.events[0].session_id='session-a';
 const sessionB=structuredClone(validDataset);sessionB.dataset_id='session-b';sessionB.events[0].session_id='session-b';
