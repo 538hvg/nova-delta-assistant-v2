@@ -1322,10 +1322,11 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "第三方当前互动地图列出15个Safe标记；包含标记层数量，不等于每局必刷或当前客户端实测坐标。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记15个保险箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "DFLoadout互动地图列出15个Safe图层标记；GameWith 2026-11-26攻略另明确提到4个免费保险箱，并以地图/实景图片标出：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是Safe标记的子集/不同统计口径，不能与15相加为19；逐点坐标和国服适配仍需复核。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1720,12 +1721,12 @@
   "existingDatasetSnapshot": {
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
-    "leadCount": 160,
+    "leadCount": 164,
     "sourceCount": 70,
     "leadCategoryCounts": {
       "card": 79,
       "valuable": 68,
-      "container": 13
+      "container": 17
     },
     "note": "现有研究线索与地图图层数量均不等于已完成当前赛季逐点坐标核验；覆盖审核与具体POI线索分开。长弓溪谷2.0前数量仅作历史对照。普通鸟窝单独列类，黄金鸟窝及其奖励链仍排除。"
   },
