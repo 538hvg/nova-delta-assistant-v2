@@ -80,6 +80,12 @@ assert.ok(validateDataset(mismatchedSession).errors.some(x=>x.includes('场次 I
 
 const isTransient=sandbox.window.NovaAudioAnalysis.isTransient;
 const rhythm=sandbox.window.NovaAudioAnalysis.rhythmHint;
+const updateNoiseFloor=sandbox.window.NovaAudioAnalysis.updateNoiseFloor;
+const baseline=.008;
+assert.equal(updateNoiseFloor(baseline,.04,true),baseline,'candidate transients must not contaminate the adaptive noise floor');
+assert.ok(updateNoiseFloor(baseline,.004,false)<baseline,'quiet non-candidate frames lower the noise floor');
+assert.ok(updateNoiseFloor(baseline,.02,false)>baseline,'ordinary non-candidate ambience can slowly raise the noise floor');
+assert.equal(updateNoiseFloor(baseline,NaN,false),baseline*.985,'invalid RMS input is treated as zero rather than poisoning the baseline');
 assert.equal(isTransient({rms:.03,peak:.08,flux:.003},.008,100,200),false,'cooldown blocks near-duplicate peaks');
 assert.equal(isTransient({rms:.03,peak:.08,flux:.003},.008,100,500),true,'strong transient outside cooldown is retained');
 assert.equal(isTransient({rms:.005,peak:.01,flux:.0001},.008,0,500),false,'quiet frames are ignored');
