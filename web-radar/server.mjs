@@ -82,6 +82,10 @@ const bundledMapFiles = Object.fromEntries(Object.entries(mapManifest.maps || {}
 const layerManifest = validateLayerManifest(JSON.parse(fs.readFileSync(path.join(ROOT, 'maps', 'layers.manifest.json'), 'utf8')), allowedMaps);
 const layerById = new Map((layerManifest.layers || []).map(layer => [layer.id, layer]));
 const allowedPointTypes = new Set(['loot','key','extract','spawn','landmark']);
+function validImageCoordinateKey(value) {
+  return value == null || (typeof value === 'string' && value.length <= 2048);
+}
+
 function validWorkspace(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state) ||
       !allowedMaps.has(state.map || '零号大坝') ||
@@ -99,6 +103,7 @@ function validWorkspace(state) {
         allowedPointTypes.has(point.type) &&
         Number.isFinite(point.x) && point.x >= 0 && point.x <= 1 &&
         Number.isFinite(point.y) && point.y >= 0 && point.y <= 1 &&
+        validImageCoordinateKey(point.coordinateImageKey) &&
         (point.mode == null || ['all','normal','confidential','classified'].includes(point.mode)) &&
         (point.floor == null || (typeof point.floor === 'string' && point.floor.length <= 80)) &&
         (point.layerId == null || (typeof point.layerId === 'string' && point.layerId.length > 0 && point.layerId.length <= 128 &&
@@ -133,6 +138,7 @@ function validWorkspace(state) {
     }
     if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1 ||
+        !validImageCoordinateKey(map.player.coordinateImageKey) ||
         (map.player.layerId != null && map.player.layerId !== '' && (typeof map.player.layerId !== 'string' || layerById.get(map.player.layerId)?.map !== name)))) return false;
     return map.image == null || typeof map.image === 'string';
   });
