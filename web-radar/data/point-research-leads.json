@@ -516,6 +516,13 @@
       "notes": "第三方整理的官方地图标记数量。机密239、绝密294容器标记；无需前置188/231；门卡容器32/44；行动开启容器19/19。28类数量表分别区分电脑、电脑机箱、服务器、电脑包、医疗包、医疗物资堆、实验服、弹药箱、普通/大型武器箱、工具柜、大工具盒、鸟窝、藏匿物、野外物资箱、衣服、旅行袋、高级旅行箱、手提箱、登山包、储物柜、高级储物箱、航空储物箱、快递箱、抽屉柜、垃圾箱。页面按13个官方区域锚点聚合；区域归属不等于楼层/入口或精确导航。统计日期较早，需当前客户端复核。",
       "sourceFreshness": "2026-07-21 third-party dataset",
       "modeScope": "Space City/航天基地 Operations Confidential and Classified"
+    },
+    {
+      "id": "18183-tide-red-loot-2026-07-27",
+      "title": "潮汐监狱高价值物资点位：海洋之泪与雷明顿打字机候选",
+      "url": "https://www.18183.com/gonglue/202607/5sbgtvva.html",
+      "publishedAt": "2026-07-27",
+      "notes": "2026-07-27第三方攻略：列出海洋之泪10个露天刷新候选位置，并称雷明顿打字机有8个固定刷新点，但没有给出打字机8点的逐点位置。另描述大保险箱集中区域。该资料早于国服S12，来源注明内容来自网络且不代表平台核实；所有点位仅作历史查漏，不可直接进入当前路线或标记为S12有效。"
     }
   ],
   "leads": [
@@ -4695,6 +4702,376 @@
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
       "contentAvailability": "chance"
+    },
+    {
+      "id": "tide-red-sea-tear-bathhouse-cabinet",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "生活区澡堂",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "澡堂柜子下方",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-elevator-shaft-platform",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "电梯井下方",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "电梯井下方小台子",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-level3-prison-vault-a",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "三级监狱卡房",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "卡房内大保险箱对角位置（候选A）",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-level3-prison-vault-b",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "三级监狱卡房",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "卡房内大保险箱对角位置（候选B）",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-gheros-judgment-room",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "格赫罗斯审判卡房",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "卡房内部；具体桌面/柜面未说明",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-medical-cart-under-block",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "三监楼下",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "医疗小推车附近",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-medical-power-switch-table",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "医疗区",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "供电闸旁桌子",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-deep-office-small-table",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "办公区深处",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "深处小桌子",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-top-floor-office",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "办公区顶层",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "顶层办公间；攻略未写明房间内具体家具",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-red-sea-tear-warden-office-flowerpot",
+      "map": "潮汐监狱",
+      "category": "valuable",
+      "type": "loot",
+      "name": "海洋之泪露天刷新候选",
+      "area": "典狱长办公室",
+      "floor": "攻略未标明具体楼层",
+      "positionDescription": "大保险箱右侧花盆",
+      "sourceIds": [
+        "18183-tide-red-loot-2026-07-27"
+      ],
+      "notes": "来自2026-07-27第三方历史攻略所列10处候选之一。该攻略早于国服S12，且页面声明内容来自网络、不代表平台核实；仅保留为历史查漏线索，不能当作S12有效坐标或每局必刷点。具体楼层、地图版本及当前刷新机制均未确认。",
+      "conflicts": [
+        "资料为S12前历史攻略，未在当前客户端复核。",
+        "文章只给出文字地标，没有可直接导入的坐标。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "来源发表于2026-07-27，早于国服S12（2026-11-05）；只作为历史候选点，必须在当前国服客户端逐点复核后才能升级。"
+      },
+      "modeApplicability": "未确认：攻略未明确国服当前模式适用性，不默认归入S12常驻模式。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
