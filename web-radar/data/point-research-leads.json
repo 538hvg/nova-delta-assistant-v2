@@ -327,6 +327,13 @@
       "url": "https://m.duote.com/tech/202610/883213.html",
       "publishedAt": "2026-10-27",
       "notes": "赛季上线前攻略提到核电池可能从航空箱、高级储物箱、野外物资堆、水泥车和士兵掉落盒获取。品质后来由国服官方确认为金色；容器渠道仍只是赛季前社区线索，必须当前客户端复核，不能据此生成固定地图点。"
+    },
+    {
+      "id": "cn-official-peak-match-mode-details-2026-12-11",
+      "title": "有奖活动｜烽火新玩法，谁能称霸纵横巅峰赛？（官方账号说明）",
+      "url": "https://www.taptap.cn/app/330259/topic?type=official",
+      "publishedAt": "2026-12-11",
+      "notes": "《三角洲行动》官方入驻账号对已上线纵横巅峰赛的玩法说明：局内仅消耗哈夫币，带入装备和消耗品对局结束后全部返还，局内获取物资无法带出对局。用于确认该限时模式不构成普通烽火地带物资带出/收益路线。"
     }
   ],
   "leads": [
@@ -3628,12 +3635,22 @@
         },
         "officialChanges": [
           "移除非洲之心、海洋之泪等收集品",
-          "加入巅峰赛专属收集品"
+          "加入巅峰赛专属收集品",
+          "官方上线说明确认：巅峰赛局内获取物资无法带出对局，带入装备与消耗品对局结束后返还"
         ],
-        "rule": "不得将巅峰赛专属掉落、收集品或模式规则继承到普通烽火地带地图点位、物资路线或刷新统计。",
+        "rule": "巅峰赛为独立限时竞技模式，局内获取物资无法带出、带入装备与消耗品赛后返还；不得将其掉落、收集品、奖励或模式规则继承到普通烽火地带地图点位、物资带出收益统计或路线规划。",
         "sourceIds": [
-          "cn-official-patch-2026-12-10"
-        ]
+          "cn-official-patch-2026-12-10",
+          "cn-official-peak-match-mode-details-2026-12-11"
+        ],
+        "entryRequirement": {
+          "operationsLevel": 60,
+          "sourceIds": [
+            "cn-official-patch-2026-12-10"
+          ]
+        },
+        "lootCarryOut": "DISABLED",
+        "loadoutReturn": "RETURNED_AFTER_MATCH"
       }
     }
   },
