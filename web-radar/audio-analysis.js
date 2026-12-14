@@ -155,8 +155,8 @@ function init(){
  let stream=null,context=null,source=null,analyser=null,raf=0,lastSpectrum=null,lastRms=null,rmsHistory=[],lastEventAt=-Infinity,noiseFloor=.008,eventIndex=0,sessionStartedAt=0;
  let samples=[],eventTimes=[],sessionSampleRate=0,sessionChannelCount=null,sessionId=null,importedSessions=[];
  function updateCount(){
-  const labeled=samples.filter(x=>x.label!==null).length;
-  const groups=groupEventSequences(eventTimes);count.textContent='候选 '+samples.length+' 条 · 已标注 '+labeled+' 条 · 时间序列 '+groups.length+' 组 · '+rhythmHint(eventTimes).note;
+  const quality=summarizeDatasetQuality({events:samples});
+  const groups=groupEventSequences(eventTimes);count.textContent='候选 '+quality.event_count+' 条 · 已标注 '+quality.labelled_count+' 条 · 未标注 '+quality.unlabelled_count+' 条 · 核心特征缺失 '+quality.invalid_core_feature_count+' 条 · 时间序列 '+groups.length+' 组 · '+rhythmHint(eventTimes).note;
   sequencePanel.textContent=groups.length?'最近 '+Math.min(4,groups.length)+' 组（仅按时间分组，不判断声音类别）：\n'+groups.slice(-4).map((g,i)=>'第 '+(groups.length-Math.min(4,groups.length)+i+1)+' 组：'+g.event_count+' 个候选事件 · 持续 '+(g.duration_ms/1000).toFixed(2)+' 秒'+(g.interval_ms!==null?' · 平均间隔 '+g.interval_ms+'ms':'')+(g.regularity!==null?' · 节奏规律度 '+g.regularity:'')).join('\n'):'尚无连续事件组。';
   exportButton.disabled=samples.length===0;bundleButton.disabled=samples.length===0&&importedSessions.length===0;library.textContent='已导入 '+importedSessions.length+' 场历史标注；仅保存在本页面内存中。';
  }
