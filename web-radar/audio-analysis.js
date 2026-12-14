@@ -126,12 +126,24 @@ function validateDataset(data){
  }
  return {valid:errors.length===0,errors};
 }
+function summarizeDatasetQuality(data){
+ const events=Array.isArray(data?.events)?data.events:[],labels={},times=[];let labelled=0,invalidFeatureRows=0;
+ for(const event of events){
+  const label=event?.label===null||event?.label===undefined?'unlabelled':event.label;
+  labels[label]=(labels[label]||0)+1;if(label!=='unlabelled')labelled++;
+  if(Number.isFinite(event?.elapsed_ms))times.push(event.elapsed_ms);
+  const f=event?.features||{};
+  if(!Number.isFinite(f.rms)||!Number.isFinite(f.peak)||!Number.isFinite(f.spectral_centroid)||!Number.isFinite(f.spectral_flux))invalidFeatureRows++;
+ }
+ const duration=times.length>1?Math.max(...times)-Math.min(...times):0;
+ return {event_count:events.length,labelled_count:labelled,unlabelled_count:events.length-labelled,label_counts:labels,invalid_core_feature_count:invalidFeatureRows,span_ms:duration,events_per_minute:duration>0?Number((events.length*60000/duration).toFixed(2)):null,quality_note:events.length?'统计描述样本完整度与标签分布，不代表分类准确率':'暂无事件样本'};
+}
 function validateCollection(data){
  const errors=[];if(!data||data.collection_schema!=='nova-audio-collection-v1'||!Array.isArray(data.sessions))return {valid:false,errors:['不支持的合并数据集格式']};
  const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
+api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.summarizeDatasetQuality=summarizeDatasetQuality;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
