@@ -84,6 +84,8 @@ function validateDataset(data){
    if(event.label!==null&&(!Number.isFinite(event.labelled_elapsed_ms)||event.labelled_elapsed_ms<event.elapsed_ms))errors.push(prefix+'人工标注时间缺失或早于事件');
    const f=event.features||{};
    if(f.spectral_flatness!==undefined&&(!Number.isFinite(f.spectral_flatness)||f.spectral_flatness<0||f.spectral_flatness>1))errors.push(prefix+'特征 spectral_flatness 超出 0–1 范围或无效');
+   if(f.rms_delta!==undefined&&!Number.isFinite(f.rms_delta))errors.push(prefix+'特征 rms_delta 必须是有限数值');
+   if(f.rms_ratio!==undefined&&(!Number.isFinite(f.rms_ratio)||f.rms_ratio<0))errors.push(prefix+'特征 rms_ratio 必须是非负有限数值');
    ['rms','peak','spectral_centroid','spectral_flux','low_band_ratio','mid_band_ratio','high_band_ratio','zero_crossing_rate'].forEach(key=>{
     if(!Number.isFinite(f[key]))errors.push(prefix+'特征 '+key+' 缺失或非有限数值');
    });
