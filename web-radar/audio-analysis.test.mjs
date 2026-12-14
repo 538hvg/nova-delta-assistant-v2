@@ -41,6 +41,8 @@ const currentDataset=structuredClone(validDataset);currentDataset.schema='nova-a
 assert.equal(validateDataset(currentDataset).valid,true,'v4 samples declare spectral centroid units');
 const provenanceDataset=structuredClone(currentDataset);provenanceDataset.schema='nova-audio-events-v5';provenanceDataset.capture.source='system_loopback';provenanceDataset.capture.channel_count=2;
 assert.equal(validateDataset(provenanceDataset).valid,true,'v5 samples declare system-loopback provenance and channel count');
+const unconfirmedSource=structuredClone(provenanceDataset);delete unconfirmedSource.capture.source_confirmation;
+assert.ok(validateDataset(unconfirmedSource).errors.some(x=>x.includes('用户已确认')),'v5 samples require explicit user attestation of system-audio selection');
 const missingCaptureSource=structuredClone(provenanceDataset);delete missingCaptureSource.capture.source;
 assert.ok(validateDataset(missingCaptureSource).errors.some(x=>x.includes('系统回环')),'v5 samples without capture provenance are rejected');
 const invalidChannelCount=structuredClone(provenanceDataset);invalidChannelCount.capture.channel_count=0;
