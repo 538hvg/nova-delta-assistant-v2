@@ -40,6 +40,18 @@ assert.ok(tide.categories.some(row => row.categoryId === 'bird_nest' && row.stat
 assert.ok(tide.categories.some(row => row.categoryId === 'key_rooms' && row.status === 'candidate_found'),
   'Tide Prison locked-room keycard inventory should be included as candidate evidence');
 
+const baksh = coverage.maps.find(map => map.map === '巴克什');
+assert.ok(baksh.categories.some(row => row.categoryId === 'key_rooms' && row.status === 'candidate_found'),
+  'Brakkesh 2.0 keycard room inventory should be represented as candidate evidence');
+assert.ok(baksh.categories.some(row => row.categoryId === 'safe' && row.status === 'candidate_found'),
+  'Brakkesh safe marker inventory should be represented without claiming per-raid spawns');
+assert.ok(baksh.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'no_reliable_lead'),
+  'pre-S12 rangefinder locations must not be treated as current Brakkesh-exclusive red loot');
+const spaceCity = coverage.maps.find(map => map.map === '航天基地');
+assert.ok(spaceCity.categories.some(row => row.categoryId === 'key_rooms' && row.status === 'candidate_found'),
+  'Space City gated container inventory should be represented by area, not assigned to individual cards');
+assert.ok(spaceCity.categories.some(row => row.categoryId === 'valuable_container_loot' && row.status === 'candidate_found'),
+  'Space City difficulty container counts should be represented as map markers, not guaranteed spawns');
 const az3 = coverage.maps.find(map => map.map === 'AZ3核电站');
 assert.ok(az3.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'needs_current_verification'),
   'AZ3 specialty red candidates must not be treated as current-season verified');
