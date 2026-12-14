@@ -160,6 +160,28 @@
     };
   }
 
+  // Source registry health is separate from lead-level evidence quality.
+  // Shared URLs can represent aliases or distinct dated claims on a listing page.
+  function sourceRegistryAudit() {
+    const used = new Set(dataset.leads.flatMap(lead => lead.sourceIds || []));
+    const byUrl = new Map();
+    for (const source of dataset.sources) {
+      const group = byUrl.get(source.url) || [];
+      group.push(source);
+      byUrl.set(source.url, group);
+    }
+    const groups = [...byUrl.values()];
+    return {
+      unreferencedSources: dataset.sources.filter(source => !used.has(source.id)).length,
+      duplicateAliasGroups: groups.filter(group => group.length > 1 &&
+        group.some(source => source.sourceIdentityStatus === 'duplicate_record_same_url')).length,
+      sharedListingGroups: groups.filter(group => group.length > 1 &&
+        group.some(source => source.sourceIdentityStatus === 'distinct_date_claim_same_listing_url')).length,
+      undatedSources: dataset.sources.filter(source =>
+        source.publicationDateStatus === 'not_registered' || !source.publishedAt || source.publishedAt === 'unknown').length
+    };
+  }
+
   function selectedMap() {
     const value = $('mapSelect')?.value;
     return MAPS.includes(value) ? value : '零号大坝';
@@ -277,7 +299,7 @@
       '、缺失来源引用 ' + audit.missingSourceRefs + '、无来源线索 ' + audit.leadsWithoutSources +
       '、空位置描述 ' + audit.blankDescriptions + '；刷新维度缺失 ' + audit.missingSpawnDimensions +
       '、枚举异常 ' + audit.invalidSpawnDimensions + '、旧字段映射不一致 ' + audit.legacySpawnMismatches +
-      '。未被点位直接引用的来源可能是官方公告或背景资料，不自动视为错误。';
+      '。来源登记：未被点位直接引用 ' + sourceAudit.unreferencedSources + ' 条（可能是背景资料）；完全重复别名组 ' + sourceAudit.duplicateAliasGroups + ' 组；同一公告列表页的不同日期声明组 ' + sourceAudit.sharedListingGroups + ' 组；日期未登记 ' + sourceAudit.undatedSources + ' 条。未引用来源不自动视为错误。';
     const mapBreakdown = MAPS.filter(map => map !== '全部地图').map(map => {
       const count = dataset.leads.filter(lead => lead.map === map).length;
       return map + ' ' + count;
