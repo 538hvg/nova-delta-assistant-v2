@@ -4,6 +4,27 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
 
+const sameAreaFloorGroups = new Map();
+for (const lead of data.leads) {
+  const area = String(lead.area || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+  const floor = String(lead.floor || '').trim().replace(/\\s+/g, ' ').toLocaleLowerCase();
+  if (!area || !floor) continue;
+  const key = [lead.map, area, floor].join('|');
+  const group = sameAreaFloorGroups.get(key) || [];
+  group.push(lead);
+  sameAreaFloorGroups.set(key, group);
+}
+const repeatedAreaFloorGroups = [...sameAreaFloorGroups.values()].filter(group => group.length > 1);
+assert.equal(repeatedAreaFloorGroups.length, 10,
+  'same-area same-floor candidates should be surfaced without merging their lead records');
+assert.ok(repeatedAreaFloorGroups.some(group =>
+  group.some(lead => lead.id === 'az3-keyloose-academy-hall-left') &&
+  group.some(lead => lead.id === 'az3-keyloose-academy-hall-right')),
+  'the two distinct academy hall sides must remain separate review entries');
+assert.ok(repeatedAreaFloorGroups.some(group =>
+  group.some(lead => lead.id === 'zero-electronic-west-control-servers') &&
+  group.some(lead => lead.id === 'zero-electronic-west-control-computer')),
+  'servers and computer terminals in the same room must remain distinct container types');
 const areaOnlyLeads = data.leads.filter(lead =>
   lead.evidenceScope === 'area_only_candidate' || lead.locationPrecision === 'area_only');
 const unresolvedFloorLeads = data.leads.filter(lead => /待核实|待确认/.test(lead.floor || ''));
