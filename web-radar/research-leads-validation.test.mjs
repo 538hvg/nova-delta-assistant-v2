@@ -3,6 +3,24 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
+
+const sourceUse = new Set(data.leads.flatMap(lead => lead.sourceIds || []));
+const urlGroups = new Map();
+for (const source of data.sources) {
+  const group = urlGroups.get(source.url) || [];
+  group.push(source);
+  urlGroups.set(source.url, group);
+}
+const duplicateAliasGroups = [...urlGroups.values()].filter(group =>
+  group.length > 1 && group.some(source => source.sourceIdentityStatus === 'duplicate_record_same_url'));
+const sharedListingGroups = [...urlGroups.values()].filter(group =>
+  group.length > 1 && group.some(source => source.sourceIdentityStatus === 'distinct_date_claim_same_listing_url'));
+assert.equal(duplicateAliasGroups.length, 1, 'the repeated VGO article URL must be represented as one duplicate alias group');
+assert.equal(sharedListingGroups.length, 1, 'the three dated official patch claims sharing an announcement listing URL must remain a separate group');
+assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
+  'unreferenced background sources must remain registered rather than being deleted');
+assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
+  source.sourceFreshness === 'undated'), 'undated source registry entries must remain visibly undated');
 assert.equal(summary.total, 131, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
