@@ -82,6 +82,8 @@ jobs:
         run: node --test web-radar/vision.test.mjs
       - name: Run six-map research lead integrity tests
         run: node --test web-radar/research-leads-validation.test.mjs
+      - name: Validate six-map resource category coverage checklist
+        run: node --test web-radar/resource-category-coverage.test.mjs
       - name: Run radar sync and persistence smoke tests
         run: node web-radar/smoke-test.mjs
       - name: Audit available basemap assets and declared dimensions
