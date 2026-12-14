@@ -1326,7 +1326,7 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "DFLoadout互动地图列出15个Safe图层标记；GameWith 2026-11-26攻略另明确提到4个免费保险箱，并以地图/实景图片标出：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是Safe标记的子集/不同统计口径，不能与15相加为19；逐点坐标和国服适配仍需复核。",
+          "note": "GameWith 2026-11-26攻略列出6间钥匙房容器清单：典狱长收藏室大保险×2；生物样本室、复制室、审讯室、食堂洗碗间、水位控制室各大保险×1。另称4处三级监狱权限卡门每间大保险×1。均为日文区服攻略数量，未确认国服当前模式及每局刷新。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
             "dfloadout-tide-prison-current-2026-12-09",
@@ -1336,19 +1336,21 @@
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "互动地图列出25个Small Safe标记；需逐层核对具体位置、模式和标记准确性。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记25个小保险箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "DFLoadout列25个Small Safe图层标记；GameWith 2026-11-26攻略另称典狱长收藏室有小保险×1，并在水下探索地图标出小保险与三角蚌区域。图层数/房间清单不是每局保证刷新，国服坐标待核。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
           "categoryId": "server",
           "status": "candidate_found",
-          "note": "互动地图列出11个Server标记；不与电脑终端/机箱合并。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记11个服务器。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "DFLoadout列11个Server标记；GameWith钥匙房清单另报告生物样本室服务器×2、审讯室服务器×1。区服/模式适用性未实测，不与图层标记简单相加。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1363,10 +1365,11 @@
         {
           "categoryId": "pc_case",
           "status": "candidate_found",
-          "note": "互动地图列出17个Computer Case标记；不与电脑终端或电脑包合并。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记17个电脑机箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "DFLoadout列17个Computer Case标记；GameWith攻略报告审讯室内电脑机箱×2。具体摆放坐标未提取，国服需复核。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1390,9 +1393,10 @@
         {
           "categoryId": "tool_cabinet",
           "status": "candidate_found",
-          "note": "互动地图列出29个Tool Cabinet标记；具体坐标仍需逐点校验。",
+          "note": "DFLoadout列29个Tool Cabinet标记；GameWith攻略报告人偶复制室工具柜×1。房间数量不等于每局保证刷新。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1425,10 +1429,11 @@
         {
           "categoryId": "storage_container",
           "status": "candidate_found",
-          "note": "互动地图列出25个Premium Storage Box标记；只确认高级储物箱图层存在。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记25个高级储物箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "note": "DFLoadout列25个Premium Storage Box标记；GameWith攻略报告食堂洗碗间高级储物箱×1、水位控制室储物箱×1。不同箱型名称保留，不将两者强行合并。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
-            "dfloadout-tide-prison-current-2026-12-09"
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1478,10 +1483,11 @@
         },
         {
           "categoryId": "aviation_storage",
-          "status": "needs_current_verification",
-          "note": "新增6处2025-07-25旧攻略航空箱位置候选：电梯井水下路线2处、卸货区出生点附近2处、卸货区右侧左水道中段1处、水动力渠撤离点左侧通道1处。仅为历史文字位置，未映射坐标，必须国服S12逐点复核。",
+          "status": "candidate_found",
+          "note": "除6处2025旧攻略航空箱候选外，GameWith 2026-11-26攻略报告生物样本室有飞行箱（Flight Case）×1。该房间容器类型与旧攻略航空箱路线候选分开记录；国服适用性待核。",
           "evidenceSources": [
-            "17173-tide-underwater-aviation-cases-2025-07-25"
+            "17173-tide-underwater-aviation-cases-2025-07-25",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1743,6 +1749,7 @@
     "航天基地Delta Game Hub容器统计按机密/绝密及13个区域锚点汇总；数量不是逐点坐标，也不代表每局保证刷新。",
     "潮汐监狱2026-07-27攻略提供海洋之泪10处历史露天候选文字位置；该资料早于S12，已拆为未映射研究线索，必须当前客户端复核。雷明顿打字机虽称8个固定点，但来源未给出逐点位置，暂不虚构8条POI。",
     "复核DFLoadout潮汐监狱页面的完整图层清单后，确认是28个不同的补给类别，Small Safe只出现一次；页面另列14个出生点标记、5个撤离标记，并提供1F-4F筛选。搜索摘要曾出现Small Safe重复属于摘要呈现问题，不应登记为第29类。",
-    "潮汐监狱2026-12-04攻略新增9处S12期间海洋之泪文字候选并附地图圈点/实景图；与2026-07旧10处候选可能重叠，分别保留来源，不合并计为19个独立刷新点。全部仍未映射坐标、未完成国服当前客户端复核。"
+    "潮汐监狱2026-12-04攻略新增9处S12期间海洋之泪文字候选并附地图圈点/实景图；与2026-07旧10处候选可能重叠，分别保留来源，不合并计为19个独立刷新点。全部仍未映射坐标、未完成国服当前客户端复核。",
+    "潮汐监狱GameWith 2026-11-26攻略进一步给出6间钥匙房的房内容器清单，以及4处三级权限卡门的保险箱/背包/高级储物箱汇总。后三项没有逐门ID映射，不分配到具体房间；日文区服与国服当前模式适用性仍待核。"
   ]
 }
