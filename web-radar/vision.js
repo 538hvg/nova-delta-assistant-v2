@@ -462,9 +462,19 @@
     function update(point){
       if(!point||![point.x,point.y,point.timestamp].every(Number.isFinite)||point.x<0||point.x>1||point.y<0||point.y>1)return null;
       if(last&&point.timestamp<last.timestamp)return null;
-      if(!last||point.timestamp-last.timestamp>maxGapMs){
+      if(!last){
         last={x:point.x,y:point.y,timestamp:point.timestamp};pending=null;
         return {...last,accepted:true,confirmed:false};
+      }
+      if(point.timestamp-last.timestamp>maxGapMs){
+        // After a tracking gap, do not immediately trust a new visual candidate:
+        // require a second nearby frame before moving the live marker.
+        if(pending&&point.timestamp>=pending.timestamp&&point.timestamp-pending.timestamp<=maxGapMs&&Math.hypot(point.x-pending.x,point.y-pending.y)<=confirmRadius){
+          last={x:point.x,y:point.y,timestamp:point.timestamp};pending=null;
+          return {...last,accepted:true,confirmed:true};
+        }
+        pending={x:point.x,y:point.y,timestamp:point.timestamp};
+        return {x:last.x,y:last.y,timestamp:last.timestamp,accepted:false,reason:'reacquire-pending'};
       }
       const distance=Math.hypot(point.x-last.x,point.y-last.y);
       if(distance>maxStep){
