@@ -17,8 +17,10 @@
   // Keep patch-recheck leads separate from both S12-era reports and clearly older sources.
   function seasonBucket(lead) {
     const status = String(lead.seasonReview?.status || '');
-    if (/CURRENT_S12|CN_S12_MULTI_SITE|GUIDE_AND_AGGREGATE_SUPPORTED_S12|CROSS_SOURCE_ROOM_CANDIDATE_S12|S12_LAYOUT/.test(status)) return 's12';
+    // Any explicit recheck or verification warning takes precedence over an S12 label.
+    if (/RECHECK|NOT_VERIFIED|UNVERIFIED|MODE_UNSPECIFIED|NOT_MAPPED|COLLISION_RECHECK/.test(status)) return 'recheck';
     if (/PRE_S12|S11_|OLD_OR_UNDATED/.test(status)) return 'historical';
+    if (/CURRENT_S12|CN_S12_MULTI_SITE|GUIDE_AND_AGGREGATE_SUPPORTED_S12|CROSS_SOURCE_ROOM_CANDIDATE_S12/.test(status)) return 's12';
     return 'recheck';
   }
 
