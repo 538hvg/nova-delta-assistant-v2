@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA Delta Force six-map resource category coverage",
+  "purpose": "A completeness checklist for auditing resource categories on all six Warfare maps. This is a coverage plan, not a verified point database.",
+  "status": "audit-checklist",
+  "rules": [
+    "A category marked not_audited is not evidence that the category exists on that map or that it has no points.",
+    "Only add a point to the positioned map database after its map, floor, sub-location, current-mode applicability, source and coordinate are checked.",
+    "Keep map-exclusive red items separate from generic red loot candidates.",
+    "Do not infer fixed spawn, per-match selection, probability or guaranteed appearance from a guide's candidate list.",
+    "Do not count copied or syndicated guides as independent field verification.",
+    "Historical and expired event resources must remain outside current permanent-route data."
+  ],
+  "categories": [
+    {
+      "id": "map_exclusive_red",
+      "name": "地图特产大红",
+      "kind": "valuable",
+      "auditNote": "逐个记录特产名称、候选刷新位置及赛季有效性"
+    },
+    {
+      "id": "generic_red_outdoor",
+      "name": "普通大红露天候选",
+      "kind": "valuable",
+      "auditNote": "与地图特产分开；注明是否通用刷新"
+    },
+    {
+      "id": "valuable_container_loot",
+      "name": "容器内高价值物资候选",
+      "kind": "valuable",
+      "auditNote": "只记录有来源支持的容器类别和区域，不推断具体掉率"
+    },
+    {
+      "id": "keycard_spawn",
+      "name": "房卡刷新点",
+      "kind": "key",
+      "auditNote": "逐个记录建筑、楼层、具体桌面或子位置"
+    },
+    {
+      "id": "ordinary_key_spawn",
+      "name": "普通钥匙刷新点",
+      "kind": "key",
+      "auditNote": "与房卡、钥匙房入口分开登记"
+    },
+    {
+      "id": "key_rooms",
+      "name": "钥匙房及对应入口",
+      "kind": "key",
+      "auditNote": "记录房间位置、门卡/钥匙需求和房间内资源类别"
+    },
+    {
+      "id": "daily_code_room",
+      "name": "每日密码房",
+      "kind": "special",
+      "auditNote": "记录固定入口；密码本身属于动态信息"
+    },
+    {
+      "id": "safe",
+      "name": "保险箱",
+      "kind": "container",
+      "auditNote": "大保险箱与普通保险箱按游戏内类别区分"
+    },
+    {
+      "id": "small_safe",
+      "name": "小保险箱",
+      "kind": "container",
+      "auditNote": "不与大保险箱合并"
+    },
+    {
+      "id": "server",
+      "name": "服务器",
+      "kind": "container",
+      "auditNote": "单独记录服务器位置和数量口径"
+    },
+    {
+      "id": "computer",
+      "name": "电脑终端",
+      "kind": "container",
+      "auditNote": "与服务器、电脑机箱区分"
+    },
+    {
+      "id": "pc_case",
+      "name": "电脑机箱",
+      "kind": "container",
+      "auditNote": "按房间和子位置登记"
+    },
+    {
+      "id": "weapon_crate",
+      "name": "武器箱",
+      "kind": "container",
+      "auditNote": "不同尺寸/类型有明确证据时再细分"
+    },
+    {
+      "id": "ammo_crate",
+      "name": "弹药箱",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "tool_cabinet",
+      "name": "工具柜",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "large_toolbox",
+      "name": "大型工具盒",
+      "kind": "container",
+      "auditNote": "与普通收纳盒区分"
+    },
+    {
+      "id": "medical_supply_pile",
+      "name": "医疗物资堆",
+      "kind": "container",
+      "auditNote": "记录区域和具体位置"
+    },
+    {
+      "id": "medical_box",
+      "name": "医疗箱/药品保温箱",
+      "kind": "container",
+      "auditNote": "游戏内名称不同则分别登记"
+    },
+    {
+      "id": "storage_container",
+      "name": "储物箱/高级储物箱",
+      "kind": "container",
+      "auditNote": "普通与高级类别分开"
+    },
+    {
+      "id": "drawer_cabinet",
+      "name": "抽屉柜",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "locker",
+      "name": "储物柜/衣柜",
+      "kind": "container",
+      "auditNote": "按实际游戏内容器类型登记"
+    },
+    {
+      "id": "backpack",
+      "name": "登山包/背包",
+      "kind": "container",
+      "auditNote": "只记录固定或有证据的候选点"
+    },
+    {
+      "id": "suitcase",
+      "name": "手提箱/旅行箱",
+      "kind": "container",
+      "auditNote": "普通与高级旅行箱分开"
+    },
+    {
+      "id": "delivery_box",
+      "name": "快递箱",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "aviation_storage",
+      "name": "航空储物箱/航空箱",
+      "kind": "container",
+      "auditNote": "不把所有空投箱混作同一类别"
+    },
+    {
+      "id": "outdoor_supply_box",
+      "name": "野外物资箱",
+      "kind": "container",
+      "auditNote": "与露天大红点位分开"
+    },
+    {
+      "id": "hidden_cache",
+      "name": "藏匿物/隐藏资源",
+      "kind": "hidden",
+      "auditNote": "仅收录可复核的常驻内容"
+    },
+    {
+      "id": "map_specific_container",
+      "name": "地图专属容器/机制资源",
+      "kind": "special",
+      "auditNote": "如AZ3辐射废料箱、核燃料背包、屏蔽箱等，按地图实际存在情况登记"
+    }
+  ],
+  "maps": [
+    {
+      "map": "零号大坝",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "server",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "computer",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "locker",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "backpack",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        }
+      ]
+    },
+    {
+      "map": "长弓溪谷",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "server",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "computer",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "locker",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "backpack",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        }
+      ]
+    },
+    {
+      "map": "巴克什",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "server",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "computer",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "locker",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "backpack",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        }
+      ]
+    },
+    {
+      "map": "航天基地",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "server",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "computer",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "locker",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "backpack",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        }
+      ]
+    },
+    {
+      "map": "潮汐监狱",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "server",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "computer",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "locker",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "backpack",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        }
+      ]
+    },
+    {
+      "map": "AZ3核电站",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "server",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "computer",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "locker",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "backpack",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    "协议箱及其奖励链",
+    "黄金鸟窝及其收集/奖励链",
+    "已结束的限时活动专属刷新点",
+    "仅历史版本存在且当前赛季未复核的点位"
+  ],
+  "existingDatasetSnapshot": {
+    "sourceFile": "web-radar/data/point-research-leads.json",
+    "snapshotDate": "2026-12-15",
+    "leadCount": 131,
+    "sourceCount": 47,
+    "leadCategoryCounts": {
+      "card": 66,
+      "valuable": 58,
+      "container": 7
+    },
+    "note": "现有131条研究线索并不等于已完成以上28类资源的逐图清点；本清单有意将覆盖审核与具体POI线索分开。"
+  },
+  "referenceNotes": [
+    "第三方互动地图资源分类可作为查漏目录线索，不能直接视为当前国服实测坐标。",
+    "地图、模式、赛季和活动有效性必须逐项核实后才能进入当前路线数据。"
+  ]
+}
