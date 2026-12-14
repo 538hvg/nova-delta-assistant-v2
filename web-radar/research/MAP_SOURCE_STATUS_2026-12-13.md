@@ -170,3 +170,22 @@ No catalog point, coordinate, or route edge was promoted by this audit.
 - Server and workspace-import validators cap optional image identity strings at 2,048 characters. Regression tests cover matching/mismatching image identity, stale-point warnings and validation bounds.
 - Two newly surfaced Library images (`1000013174.webp`, `1000013175.webp`) were visually inspected and classified as character/season-stat screenshots, not map assets; neither was added to any map package.
 - Current map binaries remain a separate deployment blocker: six full-map JPEG basemaps are still missing from the branch, and the 27-layer WebP package remains local/Library material until imported and pushed. Image binding is a coordinate-safety guard, not map calibration or proof of game-world accuracy.
+
+
+## Publisher-render provenance lead — 2026-12-14 (follow-up)
+
+A current GGGuides map index explicitly distinguishes publisher-render imagery from its own annotation work:
+
+- It describes the six Operations map images (Zero Dam, Layali Grove, Brakkesh, Space City, Tide Prison and AZ-3) as the publisher's own render, served with acknowledgement.
+- It says the Zero Dam overview is recomposed around the playable area (centred, rotated and cropped); its separate annotated Zero Dam map is the site's own drawing. Do not confuse that annotated drawing with the publisher render.
+- It says Tide Prison and AZ-3 imagery came from the publisher's Chinese-server deployment of the map tool (df.qq.com), because those maps are not yet carried by the global map tool.
+- Its attribution names Tencent / Team Jade and says the imagery is reproduced with acknowledgement. This is useful provenance evidence, but acknowledgement is not itself a grant of a redistribution licence to NOVA.
+
+Official global map tool: https://www.playdeltaforce.com/act/mapswiki/?lang=en . Its currently indexed map selector exposes Dam, Forest, Space City and Brakkesh, so it does not alone provide all six CN map images. A current independent summary identifies the global tool imagery as Team Jade / Level Infinite's official map pictures, but warns that its marker coordinates are Genesis-season data; do not import those coordinates into CN S12.
+
+**Disposition:** upgrade GGGuides to a high-value provenance and retrieval lead, not an approved binary import source. The retrieved page does not expose verifiable original image URLs, source-file dimensions, tile manifests, or a reuse permission statement addressed to NOVA. No image binary was downloaded or added in this audit. Before any import, resolve each original publisher-render URL, inspect the actual file and dimensions/crop, record its SHA-256, confirm the right to reproduce it in this project, and calibrate against the exact image. Keep third-party annotated/reconstructed artwork out of the canonical basemap set.
+
+Sources checked 2026-12-14:
+- GGGuides map index: https://ggguides.uk/hot-games/delta-force/
+- Official global map tool: https://www.playdeltaforce.com/act/mapswiki/?lang=en
+- SenseOS provenance and Genesis-coordinate warning: https://senseos.gg/wiki/delta-force/interactive-map/
