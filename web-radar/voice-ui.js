@@ -20,7 +20,7 @@ const queue=window.NovaVoice.createSpeechQueue((message)=>new Promise(resolve=>{
  if(!synth){status.textContent='当前浏览器不支持语音播报';resolve();return}
  const utterance=new SpeechSynthesisUtterance(message);utterance.lang='zh-CN';utterance.rate=1.05;
  utterance.onend=resolve;utterance.onerror=resolve;synth.speak(utterance);
-}));
+}),{onPause:()=>synth?.pause(),onResume:()=>synth?.resume()});
 function say(message,level='ordinary'){queue.enqueue(message,level)}
 function setStatus(message){status.textContent=message}
 function stopListening(){if(recognition){try{recognition.stop()}catch{}}listening=false;mic.textContent='🎙 开始语音'}
