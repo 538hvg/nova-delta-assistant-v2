@@ -38,6 +38,20 @@
     return kinds;
   }
 
+  // Exact-text grouping exposes repeated root-issue wording without merging or resolving source records.
+  function conflictRoots(leads) {
+    const roots = new Map();
+    for (const lead of leads) for (const raw of lead.conflicts || []) {
+      const description = String(raw).trim().replace(/\\s+/g, ' ');
+      if (!description) continue;
+      const root = roots.get(description) || { description, leads: [], maps: new Set() };
+      root.leads.push(lead);
+      root.maps.add(lead.map);
+      roots.set(description, root);
+    }
+    return [...roots.values()].sort((a,b) => b.leads.length-a.leads.length || a.description.localeCompare(b.description,'zh-CN'));
+  }
+
   function datasetAudit(leads) {
     const sourceIds = new Set(dataset.sources.map(source => source.id));
     const leadIds = new Set();
@@ -149,6 +163,9 @@
     const issueCounts = new Map();
     for (const lead of mapLeads) for (const kind of conflictKinds(lead)) issueCounts.set(kind, (issueCounts.get(kind) || 0) + 1);
     const issueSummary = [...issueCounts].map(([kind,count]) => kind + ' ' + count + '条线索').join('、') || '暂无已登记冲突';
+    const roots = conflictRoots(mapLeads);
+    const conflictEntryCount = mapLeads.reduce((sum, lead) => sum + (lead.conflicts || []).length, 0);
+    const repeatedRoots = roots.filter(root => root.leads.length > 1).length;
     const audit = datasetAudit(mapLeads);
     const auditSummary = '数据完整性：重复线索ID ' + audit.duplicateLeadIds +
       '、缺失来源引用 ' + audit.missingSourceRefs + '、无来源线索 ' + audit.leadsWithoutSources +
@@ -161,14 +178,30 @@
       ? '六图并行视图：当前筛选 ' + leads.length + ' / 共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + '、旧赛季/旧资料 ' + historicalCount +
         '、版本或实机待复核 ' + recheckCount + '；来源冲突 ' + conflictCount +
-        '、多来源 ' + multiSourceCount + '。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
+        '、多来源 ' + multiSourceCount + '；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。分布：' + mapBreakdown +
         '。' + auditSummary + '全部仍未映射坐标、未实测确认。'
       : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
         ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
         recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
-        ' 条。冲突类型（启发式）：' + issueSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
+        ' 条；冲突描述 ' + conflictEntryCount + ' 条，按完全相同文本归并为 ' + roots.length + ' 类（重复类 ' + repeatedRoots + '）。冲突类型（启发式）：' + issueSummary + '。' + auditSummary + '全部仍未映射坐标、未实测确认。';
     const list = $('researchLeadList');
     list.replaceChildren();
+    const rootPanel = make('section', null, 'research-conflict-roots');
+    rootPanel.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #385064;border-radius:8px;background:#101d29';
+    const rootTitle = make('strong', '冲突根因聚类（完全相同文本）');
+    rootTitle.style.display = 'block';
+    rootPanel.append(rootTitle);
+    rootPanel.append(make('div', '只按冲突原文完全一致归组，不代表已确认是同一事实；不同表述可能仍指向同一问题。原始线索和冲突不会被删除。', 'small'));
+    for (const root of roots) {
+      const item = make('div', null, 'research-conflict-root');
+      item.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid #293d50';
+      item.append(make('div', '影响 ' + root.leads.length + ' 条线索 · ' + [...root.maps].join('、'), 'research-lead-tag'));
+      item.append(make('div', root.description, 'research-lead-description'));
+      const names = root.leads.map(lead => lead.name + ' [' + lead.id + ']').join('；');
+      item.append(make('div', names, 'small'));
+      rootPanel.append(item);
+    }
+    list.append(rootPanel);
     if (!leads.length) {
       list.append(make('div','没有匹配的文字线索。','small'));
       return;
