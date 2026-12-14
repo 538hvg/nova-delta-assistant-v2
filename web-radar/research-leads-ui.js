@@ -121,6 +121,22 @@
       .sort((a,b) => b.leads.length-a.leads.length || a.description.localeCompare(b.description,'zh-CN'));
   }
 
+  // Same map + normalized area + floor is a review cluster, not proof of one POI.
+  function sameAreaFloorClusters(leads) {
+    const groups = new Map();
+    for (const lead of leads) {
+      const area = String(lead.area || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+      const floor = String(lead.floor || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase();
+      if (!area || !floor) continue;
+      const key = [lead.map, area, floor].join('|');
+      const group = groups.get(key) || { map: lead.map, area: lead.area, floor: lead.floor, leads: [] };
+      group.leads.push(lead);
+      groups.set(key, group);
+    }
+    return [...groups.values()].filter(group => group.leads.length > 1)
+      .sort((a,b) => b.leads.length-a.leads.length || a.area.localeCompare(b.area,'zh-CN'));
+  }
+
   function locationReviewReason(lead) {
     const reasons = [];
     if (lead.evidenceScope === 'pre_s12_map_candidate') reasons.push('S12前旧布局候选，当前巴克什2.0布局尚未复核');
@@ -323,6 +339,7 @@
     const roots = conflictRoots(mapLeads);
     const positionTextClusters = repeatedPositionDescriptions(mapLeads);
     const locationReviews = locationReviewItems(mapLeads);
+    const sameAreaFloorGroups = sameAreaFloorClusters(mapLeads);
     const conflictEntryCount = mapLeads.reduce((sum, lead) => sum + (lead.conflicts || []).length, 0);
     const repeatedRoots = roots.filter(root => root.leads.length > 1).length;
     const audit = datasetAudit(mapLeads);
@@ -392,6 +409,22 @@
       locationPanel.append(item);
     }
     list.append(locationPanel);
+    const areaFloorPanel = make('section', null, 'research-area-floor-clusters');
+    areaFloorPanel.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #385064;border-radius:8px;background:#101d29';
+    areaFloorPanel.append(make('strong', '同区域 / 同楼层交叉核验候选'));
+    areaFloorPanel.append(make('div', '按地图、区域名和楼层文字归组。相同区域与楼层不代表同一个刷新点，也不代表不同类别可以合并；每条线索及其来源保持独立。', 'small'));
+    if (!sameAreaFloorGroups.length) areaFloorPanel.append(make('div', '当前筛选没有同区域同楼层候选组。', 'small'));
+    for (const group of sameAreaFloorGroups) {
+      const item = make('div', null, 'research-conflict-root');
+      item.style.cssText = 'margin-top:8px;padding-top:8px;border-top:1px solid #293d50';
+      item.append(make('div', group.map + ' · ' + group.area + ' · ' + group.floor + ' · ' + group.leads.length + ' 条', 'research-lead-tag'));
+      for (const lead of group.leads) {
+        item.append(make('div', lead.name + ' [' + lead.id + ']', 'research-lead-description'));
+        item.append(make('div', lead.positionDescription + ' · 来源：' + (lead.sourceIds || []).join('、'), 'small'));
+      }
+      areaFloorPanel.append(item);
+    }
+    list.append(areaFloorPanel);
     if (!leads.length) {
       list.append(make('div','没有匹配的文字线索。','small'));
       return;
