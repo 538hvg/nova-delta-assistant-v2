@@ -2,7 +2,7 @@
 'use strict';
 const api={};
 function features(time,frequency,previous,sampleRate=48000){
- let sum=0,peak=0,weighted=0,total=0,flux=0,low=0,mid=0,high=0,crossings=0;
+ let sum=0,peak=0,weighted=0,total=0,flux=0,low=0,mid=0,high=0,crossings=0,logMagnitude=0,binCount=0;
  for(let i=0;i<time.length;i++){
   const v=time[i];sum+=v*v;peak=Math.max(peak,Math.abs(v));
   if(i>0&&((time[i-1]<0&&v>=0)||(time[i-1]>=0&&v<0)))crossings++;
@@ -10,13 +10,13 @@ function features(time,frequency,previous,sampleRate=48000){
  const binHz=sampleRate/Math.max(2,frequency.length*2);
  for(let i=0;i<frequency.length;i++){
   const db=frequency[i],mag=Number.isFinite(db)?Math.pow(10,db/20):0,power=mag*mag,hz=i*binHz;
-  total+=mag;weighted+=mag*hz;
+  total+=mag;weighted+=mag*hz;logMagnitude+=Math.log(Math.max(mag,1e-12));binCount++;
   if(hz>=80&&hz<400)low+=power;else if(hz>=400&&hz<2000)mid+=power;else if(hz>=2000&&hz<=8000)high+=power;
   if(previous)flux+=Math.max(0,mag-(previous[i]||0));
  }
  const bandTotal=low+mid+high;
  const rms=Math.sqrt(sum/Math.max(1,time.length));
- return {rms,peak,crest_factor:rms>0?peak/rms:0,centroid:total?weighted/total:0,flux:previous?flux/Math.max(1,frequency.length):0,
+ return {rms,peak,crest_factor:rms>0?peak/rms:0,spectral_flatness:binCount&&total>0?Math.exp(logMagnitude/binCount)/(total/binCount):0,centroid:total?weighted/total:0,flux:previous?flux/Math.max(1,frequency.length):0,
   low_band_ratio:bandTotal?low/bandTotal:0,mid_band_ratio:bandTotal?mid/bandTotal:0,high_band_ratio:bandTotal?high/bandTotal:0,
   zero_crossing_rate:crossings/Math.max(1,time.length-1)};
 }
@@ -125,11 +125,11 @@ function init(){
  }
  function addEvent(x,now){
   eventIndex++;const elapsed=Math.round(now-sessionStartedAt);eventTimes.push(elapsed);
-  const record={session_id:sessionId,event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),crest_factor:Number(x.crest_factor.toFixed(4)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
+  const record={session_id:sessionId,event_index:eventIndex,elapsed_ms:elapsed,map:$('mapSelect')?.value||null,label:null,features:{rms:Number(x.rms.toFixed(6)),peak:Number(x.peak.toFixed(6)),crest_factor:Number(x.crest_factor.toFixed(4)),spectral_flatness:Number(x.spectral_flatness.toFixed(5)),spectral_centroid:Number(x.centroid.toFixed(3)),spectral_flux:Number(x.flux.toFixed(6)),low_band_ratio:Number(x.low_band_ratio.toFixed(5)),mid_band_ratio:Number(x.mid_band_ratio.toFixed(5)),high_band_ratio:Number(x.high_band_ratio.toFixed(5)),zero_crossing_rate:Number(x.zero_crossing_rate.toFixed(5))}};
   samples.push(record);
   const row=document.createElement('div');row.style.cssText='margin-top:8px;padding:7px;border:1px solid #315168;border-radius:6px';
   const summary=document.createElement('div');
-  summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 峰均比 '+x.crest_factor.toFixed(2)+' · 质心 '+x.centroid.toFixed(1)+'Hz · 通量 '+x.flux.toFixed(4);
+  summary.textContent='候选 #'+eventIndex+' · '+(elapsed/1000).toFixed(2)+'s · RMS '+x.rms.toFixed(3)+' · 峰值 '+x.peak.toFixed(3)+' · 峰均比 '+x.crest_factor.toFixed(2)+' · 平坦度 '+x.spectral_flatness.toFixed(3)+' · 质心 '+x.centroid.toFixed(1)+'Hz · 通量 '+x.flux.toFixed(4);
   const rhythm=document.createElement('div');rhythm.className='small';const hint=rhythmHint(eventTimes);rhythm.textContent=hint.interval_ms?'事件间隔均值 '+hint.interval_ms+'ms · 规律度 '+hint.regularity+'（非分类结果）':hint.note;
   const group=document.createElement('div');group.className='row';group.style.marginTop='5px';
   [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['枪声','gunfire'],['爆炸','explosion'],['载具声','vehicle'],['环境声','ambient_noise'],['其他声音','other_sound'],['不确定','uncertain']].forEach(([label,value])=>{
@@ -173,7 +173,7 @@ function init(){
  stop.addEventListener('click',()=>{cleanup();status.textContent='声音分析已停止；本次特征仍可导出。'});
  exportButton.addEventListener('click',()=>{
   if(!samples.length)return;
-  const payload={schema:'nova-audio-events-v6',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',source_confirmation:'user_attested_system_audio',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Crest factor is peak/RMS for the same frame and is descriptive only, not a footstep or interference classifier. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),sequence_groups:groupEventSequences(eventTimes),events:samples};
+  const payload={schema:'nova-audio-events-v6',dataset_schema:'nova-audio-dataset-v1',dataset_id:sessionId||makeId('session'),capture:{source:'system_loopback',source_confirmation:'user_attested_system_audio',channel_count:sessionChannelCount,sample_rate_hz:sessionSampleRate,fft_size:2048,window_samples:2048,window_duration_ms:sessionSampleRate?Number((2048/sessionSampleRate*1000).toFixed(3)):null},feature_units:{spectral_centroid:'Hz'},feature_note:'Spectral centroid is in Hz. Band ratios use 80–400 Hz, 400–2000 Hz, and 2000–8000 Hz; zero-crossing rate is frame-local. These features are not standalone footstep labels.',created_at:new Date().toISOString(),notice:'Feature-only human annotations; no raw audio. Crest factor is peak/RMS; spectral flatness is the geometric/arithmetic mean ratio of spectral magnitudes. Both are descriptive frame features, not footstep or interference classifiers. Labels are not model predictions.',rhythm_summary:rhythmHint(eventTimes),sequence_groups:groupEventSequences(eventTimes),events:samples};
   const validation=validateDataset(payload);if(!validation.valid){status.textContent='导出被拦截：'+validation.errors.join('；');return}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='nova-audio-events-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
