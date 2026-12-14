@@ -49,6 +49,27 @@ test('buildLayerPath uses only verified cross-floor transitions and shortest cos
   assert.deepEqual(result.nodes.map(n=>n.viaTransition),[null,'lift-up','lift-down']);
 });
 
+test('buildLayerPath ignores missing, oversized, and duplicate transition IDs',()=>{
+  const nodes=[{id:'a',layerId:'1f'},{id:'b',layerId:'2f'}];
+  assert.equal(api.buildLayerPath(nodes,[{from:'a',to:'b',cost:1,verified:true}],'a','b'),null);
+  assert.equal(api.buildLayerPath(nodes,[{id:'x'.repeat(129),from:'a',to:'b',cost:1,verified:true}],'a','b'),null);
+  const duplicates=[
+    {id:'same',from:'a',to:'b',cost:1,verified:true},
+    {id:'same',from:'a',to:'b',cost:2,verified:true}
+  ];
+  assert.equal(api.buildLayerPath(nodes,duplicates,'a','b'),null);
+});
+
+test('buildLayerPath ignores self-links and keeps transition IDs traceable',()=>{
+  const nodes=[{id:'a',layerId:'1f'},{id:'b',layerId:'2f'}];
+  const result=api.buildLayerPath(nodes,[
+    {id:'self',from:'a',to:'a',cost:0,verified:true},
+    {id:'valid',from:'a',to:'b',cost:3,verified:true}
+  ],'a','b');
+  assert.equal(result.totalCost,3);
+  assert.equal(result.nodes[1].viaTransition,'valid');
+});
+
 test('buildLayerPath returns null when no verified cross-floor path exists',()=>{
   const nodes=[{id:'a',layerId:'1f'},{id:'b',layerId:'2f'}];
   assert.equal(api.buildLayerPath(nodes,[{from:'a',to:'b',cost:1,verified:false}],'a','b'),null);
