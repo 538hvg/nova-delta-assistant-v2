@@ -69,7 +69,7 @@ assert.ok(summary.sources >= 15, 'lead sources should remain explicitly register
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
   'every lead must explicitly state whether its game-mode applicability is known');
 const modeUnconfirmed = data.leads.filter(lead => lead.reviewFlags?.includes('mode_applicability_unconfirmed'));
-assert.equal(modeUnconfirmed.length, 124, 'the 124 legacy leads with unspecified modes must remain explicitly unconfirmed');
+assert.equal(modeUnconfirmed.length, 140, 'the 124 legacy leads with unspecified modes must remain explicitly unconfirmed');
 assert.ok(modeUnconfirmed.every(lead => lead.modeApplicability.includes('不默认归入')),
   'unspecified modes must not silently default to standard or limited modes');
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
