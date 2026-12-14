@@ -529,7 +529,7 @@
       "title": "GameWith：潮汐监狱地图攻略与13处钥匙房位置",
       "url": "https://gamewith.jp/deltaforce/506858",
       "publishedAt": "2026-11-26",
-      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。"
+      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。 同页地图图片还标出4个免费保险箱的具体区域/楼层：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是独立子集线索，不应与DFLoadout 15个Safe图层标记简单相加；地图截图上的点位需国服复核。"
     },
     {
       "id": "17173-tide-underwater-aviation-cases-2025-07-25",
@@ -5775,6 +5775,150 @@
         "mode_applicability_unconfirmed"
       ],
       "countMeaning": "historical_location_candidate_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-free-safe-elevator-shaft-underwater",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "免费保险箱候选",
+      "area": "电梯井1F水下",
+      "floor": "1F",
+      "positionDescription": "电梯井1F水下区域；GameWith地图图示标记。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。",
+      "conflicts": [
+        "DFLoadout的15个Safe图层标记与GameWith的4个免费保险箱并非同一统计口径，不可直接相加。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "来源为2026-11-26更新攻略，但日文区服/当前国服适用性未实测；只作为楼层区域候选。"
+      },
+      "modeApplicability": "攻略面向高难度潮汐监狱；国服模式适用性需复核。",
+      "reviewFlags": [
+        "free_safe_subtype",
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "not_mapped"
+      ],
+      "countMeaning": "four_free_safe_locations_reported_as_a_subset_not_additive_to_15_safe_markers",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-free-safe-warden-office-window",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "免费保险箱候选",
+      "area": "典狱长办公室窗边",
+      "floor": "室内楼层未标明",
+      "positionDescription": "典狱长办公室窗边；GameWith地图图示标记。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。",
+      "conflicts": [
+        "DFLoadout的15个Safe图层标记与GameWith的4个免费保险箱并非同一统计口径，不可直接相加。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "来源为2026-11-26更新攻略，但日文区服/当前国服适用性未实测；只作为楼层区域候选。"
+      },
+      "modeApplicability": "攻略面向高难度潮汐监狱；国服模式适用性需复核。",
+      "reviewFlags": [
+        "free_safe_subtype",
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "not_mapped"
+      ],
+      "countMeaning": "four_free_safe_locations_reported_as_a_subset_not_additive_to_15_safe_markers",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-free-safe-warden-northwest-laundry-2f",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "免费保险箱候选",
+      "area": "典狱长西北侧洗衣房",
+      "floor": "室内楼层未标明",
+      "positionDescription": "典狱长西北侧2F洗衣房；GameWith地图图示标记。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。",
+      "conflicts": [
+        "DFLoadout的15个Safe图层标记与GameWith的4个免费保险箱并非同一统计口径，不可直接相加。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "来源为2026-11-26更新攻略，但日文区服/当前国服适用性未实测；只作为楼层区域候选。"
+      },
+      "modeApplicability": "攻略面向高难度潮汐监狱；国服模式适用性需复核。",
+      "reviewFlags": [
+        "free_safe_subtype",
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "not_mapped"
+      ],
+      "countMeaning": "four_free_safe_locations_reported_as_a_subset_not_additive_to_15_safe_markers",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-free-safe-cell-surveillance-3f",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "免费保险箱候选",
+      "area": "牢区监视室",
+      "floor": "室内楼层未标明",
+      "positionDescription": "牢区3F监视室；GameWith地图图示标记。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。",
+      "conflicts": [
+        "DFLoadout的15个Safe图层标记与GameWith的4个免费保险箱并非同一统计口径，不可直接相加。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "来源为2026-11-26更新攻略，但日文区服/当前国服适用性未实测；只作为楼层区域候选。"
+      },
+      "modeApplicability": "攻略面向高难度潮汐监狱；国服模式适用性需复核。",
+      "reviewFlags": [
+        "free_safe_subtype",
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "not_mapped"
+      ],
+      "countMeaning": "four_free_safe_locations_reported_as_a_subset_not_additive_to_15_safe_markers",
       "currentClientStatus": "not_rechecked"
     }
   ],
