@@ -9,7 +9,7 @@ export const EXPECTED_LEAD_COUNTS = Object.freeze({
   '长弓溪谷': 10,
   '巴克什': 14,
   '航天基地': 18,
-  '潮汐监狱': 58
+  '潮汐监狱': 69
 });
 const PREFIX_MAP = Object.freeze({
   az3: 'AZ3核电站',
