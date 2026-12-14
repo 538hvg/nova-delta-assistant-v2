@@ -529,7 +529,7 @@
       "title": "GameWith：潮汐监狱地图攻略与13处钥匙房位置",
       "url": "https://gamewith.jp/deltaforce/506858",
       "publishedAt": "2026-11-26",
-      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。 同页地图图片还标出4个免费保险箱的具体区域/楼层：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是独立子集线索，不应与DFLoadout 15个Safe图层标记简单相加；地图截图上的点位需国服复核。 同页房间资源说明：典狱长收藏室大保险×2+小保险×1；生物样本室大保险×1、服务器×2、飞行箱×1、白衣×1；人偶复制室大保险×1、工具柜×1；审讯室大保险×1、电脑机箱×2、服务器×1；食堂洗碗间大保险×1、高级储物箱×1；水位控制室大保险×1、储物箱×1。另称4处三级权限卡门各有大保险×1，3处另有登山包×1，1处另有高级储物箱×1，但未在文字中逐一对应门ID。所有内容均为日文区服攻略候选，国服需核验。"
+      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。 同页地图图片还标出4个免费保险箱的具体区域/楼层：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是独立子集线索，不应与DFLoadout 15个Safe图层标记简单相加；地图截图上的点位需国服复核。 同页房间资源说明：典狱长收藏室大保险×2+小保险×1；生物样本室大保险×1、服务器×2、飞行箱×1、白衣×1；人偶复制室大保险×1、工具柜×1；审讯室大保险×1、电脑机箱×2、服务器×1；食堂洗碗间大保险×1、高级储物箱×1；水位控制室大保险×1、储物箱×1。另称4处三级权限卡门各有大保险×1，3处另有登山包×1，1处另有高级储物箱×1，但未在文字中逐一对应门ID。所有内容均为日文区服攻略候选，国服需核验。 水下探索点位另有三张分区图：监狱内部 https://img.gamewith.jp/img/37a3ba3f4f5e6a78f0ace1523605bc46.png；地图南侧 https://img.gamewith.jp/img/b17213e93cee46f14c06404a0ca3da92.png；地图东侧 https://img.gamewith.jp/img/8f03219a846b1cf6df43efafbc4c9b90.png。图中分别标注三角蚌及多类水下容器。当前只登记三个水下分区图示组，不把视觉标记未经数字化就虚报为逐个POI或精确坐标。"
     },
     {
       "id": "17173-tide-underwater-aviation-cases-2025-07-25",
@@ -5921,12 +5921,12 @@
       "type": "loot",
       "name": "免费保险箱候选",
       "area": "典狱长西北侧洗衣房",
-      "floor": "室内楼层未标明",
+      "floor": "2F",
       "positionDescription": "典狱长西北侧2F洗衣房；GameWith地图图示标记。",
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。",
+      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。 楼层已按GameWith地图图示标题更正。",
       "conflicts": [
         "DFLoadout的15个Safe图层标记与GameWith的4个免费保险箱并非同一统计口径，不可直接相加。"
       ],
@@ -5957,12 +5957,12 @@
       "type": "loot",
       "name": "免费保险箱候选",
       "area": "牢区监视室",
-      "floor": "室内楼层未标明",
+      "floor": "3F",
       "positionDescription": "牢区3F监视室；GameWith地图图示标记。",
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。",
+      "notes": "2026-11-26更新的GameWith潮汐监狱攻略在免费保险箱章节配有地图标记与实景图。该条按图片文字标注拆为独立区域候选；未提取可导入坐标，国服当前模式与点位需实测。 楼层已按GameWith地图图示标题更正。",
       "conflicts": [
         "DFLoadout的15个Safe图层标记与GameWith的4个免费保险箱并非同一统计口径，不可直接相加。"
       ],
@@ -6319,6 +6319,129 @@
         "not_mapped"
       ],
       "countMeaning": "third_party_s12_guide_location_candidate_not_verified_per_match_count"
+    },
+    {
+      "id": "tide-underwater-clam-prison-zone",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "水下三角蚌点位组（地图图示）",
+      "area": "监狱内部水域",
+      "floor": "水下",
+      "positionDescription": "对应GameWith水下探索图的「监狱内」分区；图中以粉色标注三角蚌点，并同时标出工具柜、储物箱、上级收纳箱、飞行箱与金库等邻近参照物。逐个蚌标记数量尚未可靠清点，不能按图层数量当成每局刷新数。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "zone_cluster_from_map_illustration",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "CURRENT_GUIDE_VISUAL_CANDIDATE_RECHECK_CLIENT",
+        "note": "GameWith页面更新于2026-11-26，提供监狱内、地图南侧、地图东侧三张水下探索图；属于较新的第三方地图图示，不等于国服当前客户端实测。"
+      },
+      "modeApplicability": "GameWith潮汐监狱探索攻略；国服当前模式/难度适用性未实机确认，不默认归入常驻普通模式或限时模式。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "map_illustration_cluster",
+        "individual_markers_not_digitized",
+        "mode_applicability_unconfirmed",
+        "not_mapped",
+        "current_client_recheck_required"
+      ],
+      "visualReference": {
+        "pageUrl": "https://gamewith.jp/deltaforce/506858",
+        "imageUrl": "https://img.gamewith.jp/img/37a3ba3f4f5e6a78f0ace1523605bc46.png",
+        "section": "监狱内水下探索区",
+        "coordinateSystem": "source_image_pixels_only_not_game_map_coordinates"
+      },
+      "aggregationLevel": "zone_cluster_not_individual_poi",
+      "markerCountStatus": "not_counted_to_avoid_unverified_pin_total",
+      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count"
+    },
+    {
+      "id": "tide-underwater-clam-south-zone",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "水下三角蚌点位组（地图图示）",
+      "area": "地图南侧外海水域",
+      "floor": "水下",
+      "positionDescription": "对应GameWith水下探索图的「地图南侧」分区；图中同时标注三角蚌、小型金库、旅行包、工具柜、上级收纳箱及登山包。三角蚌与小型金库应分开记录，图示没有提供可直接套用到底图的坐标。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "zone_cluster_from_map_illustration",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "CURRENT_GUIDE_VISUAL_CANDIDATE_RECHECK_CLIENT",
+        "note": "GameWith页面更新于2026-11-26，提供监狱内、地图南侧、地图东侧三张水下探索图；属于较新的第三方地图图示，不等于国服当前客户端实测。"
+      },
+      "modeApplicability": "GameWith潮汐监狱探索攻略；国服当前模式/难度适用性未实机确认，不默认归入常驻普通模式或限时模式。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "map_illustration_cluster",
+        "individual_markers_not_digitized",
+        "mode_applicability_unconfirmed",
+        "not_mapped",
+        "current_client_recheck_required"
+      ],
+      "visualReference": {
+        "pageUrl": "https://gamewith.jp/deltaforce/506858",
+        "imageUrl": "https://img.gamewith.jp/img/b17213e93cee46f14c06404a0ca3da92.png",
+        "section": "地图南侧水下探索区",
+        "coordinateSystem": "source_image_pixels_only_not_game_map_coordinates"
+      },
+      "aggregationLevel": "zone_cluster_not_individual_poi",
+      "markerCountStatus": "not_counted_to_avoid_unverified_pin_total",
+      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count"
+    },
+    {
+      "id": "tide-underwater-clam-east-zone",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "水下三角蚌点位组（地图图示）",
+      "area": "地图东侧外海水域",
+      "floor": "水下",
+      "positionDescription": "对应GameWith水下探索图的「地图东侧」分区；图中标注多处三角蚌，并显示高级武器箱、上级收纳箱、工具柜、小型金库、普通储物箱等参照物。具体点位坐标与国服当前模式仍待核。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "zone_cluster_from_map_illustration",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "CURRENT_GUIDE_VISUAL_CANDIDATE_RECHECK_CLIENT",
+        "note": "GameWith页面更新于2026-11-26，提供监狱内、地图南侧、地图东侧三张水下探索图；属于较新的第三方地图图示，不等于国服当前客户端实测。"
+      },
+      "modeApplicability": "GameWith潮汐监狱探索攻略；国服当前模式/难度适用性未实机确认，不默认归入常驻普通模式或限时模式。",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "map_illustration_cluster",
+        "individual_markers_not_digitized",
+        "mode_applicability_unconfirmed",
+        "not_mapped",
+        "current_client_recheck_required"
+      ],
+      "visualReference": {
+        "pageUrl": "https://gamewith.jp/deltaforce/506858",
+        "imageUrl": "https://img.gamewith.jp/img/8f03219a846b1cf6df43efafbc4c9b90.png",
+        "section": "地图东侧水下探索区",
+        "coordinateSystem": "source_image_pixels_only_not_game_map_coordinates"
+      },
+      "aggregationLevel": "zone_cluster_not_individual_poi",
+      "markerCountStatus": "not_counted_to_avoid_unverified_pin_total",
+      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count"
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
