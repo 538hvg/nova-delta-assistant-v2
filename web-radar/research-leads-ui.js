@@ -136,6 +136,30 @@
     return { duplicateLeadIds, missingSourceRefs, leadsWithoutSources, blankDescriptions, missingSpawnDimensions, invalidSpawnDimensions, legacySpawnMismatches };
   }
 
+
+  // Source registry health is separate from lead-level evidence quality.
+  // Shared URLs can represent aliases or distinct dated claims on a listing page.
+  function sourceRegistryAudit() {
+    const used = new Set(dataset.leads.flatMap(lead => lead.sourceIds || []));
+    const byUrl = new Map();
+    for (const source of dataset.sources) {
+      const list = byUrl.get(source.url) || [];
+      list.push(source);
+      byUrl.set(source.url, list);
+    }
+    const duplicateAliasGroups = [...byUrl.values()].filter(group =>
+      group.length > 1 && group.some(source => source.sourceIdentityStatus === 'duplicate_record_same_url'));
+    const sharedListingGroups = [...byUrl.values()].filter(group =>
+      group.length > 1 && group.some(source => source.sourceIdentityStatus === 'distinct_date_claim_same_listing_url'));
+    return {
+      unreferencedSources: dataset.sources.filter(source => !used.has(source.id)).length,
+      duplicateAliasGroups: duplicateAliasGroups.length,
+      sharedListingGroups: sharedListingGroups.length,
+      undatedSources: dataset.sources.filter(source =>
+        source.publicationDateStatus === 'not_registered' || !source.publishedAt || source.publishedAt === 'unknown').length
+    };
+  }
+
   function selectedMap() {
     const value = $('mapSelect')?.value;
     return MAPS.includes(value) ? value : '零号大坝';
@@ -248,6 +272,7 @@
     const conflictEntryCount = mapLeads.reduce((sum, lead) => sum + (lead.conflicts || []).length, 0);
     const repeatedRoots = roots.filter(root => root.leads.length > 1).length;
     const audit = datasetAudit(mapLeads);
+    const sourceAudit = sourceRegistryAudit();
     const auditSummary = '数据完整性：重复线索ID ' + audit.duplicateLeadIds +
       '、缺失来源引用 ' + audit.missingSourceRefs + '、无来源线索 ' + audit.leadsWithoutSources +
       '、空位置描述 ' + audit.blankDescriptions + '；刷新维度缺失 ' + audit.missingSpawnDimensions +
