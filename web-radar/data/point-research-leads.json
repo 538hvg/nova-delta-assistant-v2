@@ -151,7 +151,7 @@
       "title": "12月10日更新公告丨纵横巅峰赛本周开启＆季中平衡性调整",
       "url": "https://steamcommunity.com/app/2507950/announcements/?l=schinese",
       "publishedAt": "2026-12-09",
-      "notes": "国服官方公告。修复移动端长弓溪谷部分导致卡死的点位。相关位置需使用当前客户端重新确认。纵横巅峰赛为限时独立模式，非普通物资路线的默认模式。"
+      "notes": "国服官方公告（2026-12-09发布）。修复移动端长弓溪谷部分导致卡死的点位。另确认纵横巅峰赛为2026-12-11至2027-01-11的限时独立玩法（每日12:00至次日02:00），独立段位匹配、战备限制；该模式移除非洲之心、海洋之泪等收集品并加入巅峰赛专属收集品。巅峰赛掉落/奖励不得混入普通烽火地带常驻物资库或路线规划。"
     },
     {
       "id": "ie123-password-room-locations-2026-12-13",
@@ -3614,6 +3614,26 @@
         "nuclear-battery-preseason-container-hints-2026-10-27"
       ],
       "rule": "加入金色目标筛选。官方确认品质为金色；容器渠道来自赛季前社区攻略，必须通过国服当前客户端复核，不能当作已确认概率或地图专属点位。"
+    },
+    "modeSpecificRules": {
+      "peak-match": {
+        "mode": "纵横巅峰赛",
+        "status": "LIMITED_MODE_EXCLUDED_FROM_STANDARD_LOOT_DB",
+        "effectiveWindow": {
+          "start": "2026-12-11",
+          "end": "2027-01-11",
+          "dailyHours": "12:00-02:00 next day",
+          "timezone": "Asia/Shanghai"
+        },
+        "officialChanges": [
+          "移除非洲之心、海洋之泪等收集品",
+          "加入巅峰赛专属收集品"
+        ],
+        "rule": "不得将巅峰赛专属掉落、收集品或模式规则继承到普通烽火地带地图点位、物资路线或刷新统计。",
+        "sourceIds": [
+          "cn-official-patch-2026-12-10"
+        ]
+      }
     }
   },
   "lootEligibility": {
