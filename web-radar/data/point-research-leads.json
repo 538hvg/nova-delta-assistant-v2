@@ -530,6 +530,13 @@
       "url": "https://gamewith.jp/deltaforce/506858",
       "publishedAt": "2026-11-26",
       "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。"
+    },
+    {
+      "id": "17173-tide-underwater-aviation-cases-2025-07-25",
+      "title": "潮汐监狱外围水下保险箱与航空箱点位",
+      "url": "https://news.17173.com/content/07252025/175701750.shtml",
+      "publishedAt": "2025-07-25",
+      "notes": "2025-07-25旧攻略列出6处航空箱候选：电梯井水下路线经过第1箱后穿管道的第2箱；卸货区出生点附近第3、4箱；卸货区右侧左水道中段第5箱；水动力渠撤离点左侧小通道第6箱。另列水下保险箱候选。资料为旧赛季且缺精确坐标，不能当作S12当前点位或每局必刷数量。"
     }
   ],
   "leads": [
@@ -5546,6 +5553,228 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-aviation-case-elevator-route-first",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "航空箱历史候选",
+      "area": "电梯井水下路线",
+      "floor": "水下/外围；具体层级未标明",
+      "positionDescription": "第1处航空箱；位于水下路线，文章未给楼层或精确坐标。",
+      "sourceIds": [
+        "17173-tide-underwater-aviation-cases-2025-07-25"
+      ],
+      "notes": "来自2025-07-25历史攻略的航空箱位置线索。原文给出相对路线/区域，没有可导入坐标；国服S12布局、可搜刮状态和刷新机制均未复核，仅作历史查漏。",
+      "conflicts": [
+        "旧赛季资料，不能直接视为当前赛季点位。",
+        "缺少地图坐标与楼层标注。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
+      },
+      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_location_candidate_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-aviation-case-elevator-route-second",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "航空箱历史候选",
+      "area": "电梯井水下路线",
+      "floor": "水下/外围；具体层级未标明",
+      "positionDescription": "第1处之后继续前游、穿过管道可见第2处航空箱。",
+      "sourceIds": [
+        "17173-tide-underwater-aviation-cases-2025-07-25"
+      ],
+      "notes": "来自2025-07-25历史攻略的航空箱位置线索。原文给出相对路线/区域，没有可导入坐标；国服S12布局、可搜刮状态和刷新机制均未复核，仅作历史查漏。",
+      "conflicts": [
+        "旧赛季资料，不能直接视为当前赛季点位。",
+        "缺少地图坐标与楼层标注。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
+      },
+      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_location_candidate_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-aviation-case-unloading-spawn-third",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "航空箱历史候选",
+      "area": "卸货区出生点",
+      "floor": "水下/外围；具体层级未标明",
+      "positionDescription": "出生点附近上爬两个箱体可见的航空箱候选之一。",
+      "sourceIds": [
+        "17173-tide-underwater-aviation-cases-2025-07-25"
+      ],
+      "notes": "来自2025-07-25历史攻略的航空箱位置线索。原文给出相对路线/区域，没有可导入坐标；国服S12布局、可搜刮状态和刷新机制均未复核，仅作历史查漏。",
+      "conflicts": [
+        "旧赛季资料，不能直接视为当前赛季点位。",
+        "缺少地图坐标与楼层标注。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
+      },
+      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_location_candidate_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-aviation-case-unloading-spawn-fourth",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "航空箱历史候选",
+      "area": "卸货区出生点",
+      "floor": "水下/外围；具体层级未标明",
+      "positionDescription": "从出生点附近下行后向左，经楼梯到顶部再向下可见的另一处航空箱。",
+      "sourceIds": [
+        "17173-tide-underwater-aviation-cases-2025-07-25"
+      ],
+      "notes": "来自2025-07-25历史攻略的航空箱位置线索。原文给出相对路线/区域，没有可导入坐标；国服S12布局、可搜刮状态和刷新机制均未复核，仅作历史查漏。",
+      "conflicts": [
+        "旧赛季资料，不能直接视为当前赛季点位。",
+        "缺少地图坐标与楼层标注。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
+      },
+      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_location_candidate_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-aviation-case-unloading-east-left-waterway",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "航空箱历史候选",
+      "area": "卸货区右侧左水道",
+      "floor": "水下/外围；具体层级未标明",
+      "positionDescription": "水道中段水下航空箱。",
+      "sourceIds": [
+        "17173-tide-underwater-aviation-cases-2025-07-25"
+      ],
+      "notes": "来自2025-07-25历史攻略的航空箱位置线索。原文给出相对路线/区域，没有可导入坐标；国服S12布局、可搜刮状态和刷新机制均未复核，仅作历史查漏。",
+      "conflicts": [
+        "旧赛季资料，不能直接视为当前赛季点位。",
+        "缺少地图坐标与楼层标注。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
+      },
+      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_location_candidate_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-aviation-case-hydraulic-extract-passage",
+      "map": "潮汐监狱",
+      "category": "container",
+      "type": "loot",
+      "name": "航空箱历史候选",
+      "area": "水动力渠撤离点",
+      "floor": "水下/外围；具体层级未标明",
+      "positionDescription": "撤离点左侧小通道内的航空箱。",
+      "sourceIds": [
+        "17173-tide-underwater-aviation-cases-2025-07-25"
+      ],
+      "notes": "来自2025-07-25历史攻略的航空箱位置线索。原文给出相对路线/区域，没有可导入坐标；国服S12布局、可搜刮状态和刷新机制均未复核，仅作历史查漏。",
+      "conflicts": [
+        "旧赛季资料，不能直接视为当前赛季点位。",
+        "缺少地图坐标与楼层标注。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "unknown",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12",
+        "note": "2025年旧攻略候选位置，需国服S12客户端复核后才能纳入当前路线。"
+      },
+      "modeApplicability": "攻略未明确当前国服模式适用性。",
+      "reviewFlags": [
+        "pre_s12_historical_candidate",
+        "current_client_recheck_required",
+        "not_precise_poi",
+        "mode_applicability_unconfirmed"
+      ],
+      "countMeaning": "historical_location_candidate_not_verified_per_match_count",
       "currentClientStatus": "not_rechecked"
     }
   ],
