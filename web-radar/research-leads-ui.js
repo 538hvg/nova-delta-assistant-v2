@@ -93,8 +93,9 @@
           ? ['fixed_candidates','random_subset','unknown']
           : lead.spawnBehavior === 'chance'
             ? ['fixed_candidates','not_established','chance']
-            : ['unknown','unknown','unknown'];
-      if (lead.candidateLocationPattern !== expected[0] || lead.perMatchSelection !== expected[1] || lead.contentAvailability !== expected[2]) legacySpawnMismatches++;
+            : null;
+      // Legacy "unknown" may be refined from explicit source wording; only enforce mappings for known legacy values.
+      if (expected && (lead.candidateLocationPattern !== expected[0] || lead.perMatchSelection !== expected[1] || lead.contentAvailability !== expected[2])) legacySpawnMismatches++;
     }
     return { duplicateLeadIds, missingSourceRefs, leadsWithoutSources, blankDescriptions, missingSpawnDimensions, invalidSpawnDimensions, legacySpawnMismatches };
   }
