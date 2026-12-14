@@ -44,6 +44,17 @@ assert.ok(fallingFrame.rms_ratio<1,'RMS ratio reports a frame-level decrease');
 assert.equal(loud.rms_delta,0,'first frame has no prior-frame delta');
 assert.equal(loud.rms_ratio,1,'first frame uses neutral ratio when no previous RMS exists');
 
+const describeEnvelope=sandbox.window.NovaAudioAnalysis.describeEnvelope;
+const risingEnvelope=describeEnvelope([.01,.02,.03,.05,.08,.12]);
+assert.equal(risingEnvelope.shape,'rising','an envelope peaking at the end is described as rising');
+const fallingEnvelope=describeEnvelope([.12,.08,.05,.03,.02,.01]);
+assert.equal(fallingEnvelope.shape,'falling','an envelope peaking at the start is described as falling');
+const steadyEnvelope=describeEnvelope([.02,.021,.019,.02,.02]);
+assert.equal(steadyEnvelope.shape,'steady','near-constant envelope is described as steady');
+const pulseEnvelope=describeEnvelope([.01,.08,.02,.01,.09,.02,.01]);
+assert.equal(pulseEnvelope.shape,'multi_pulse','multiple local peaks are described as multi-pulse');
+assert.equal(describeEnvelope([]).shape,'insufficient','empty envelope is marked insufficient');
+
 const validateDataset=sandbox.window.NovaAudioAnalysis.validateDataset;
 const validDataset={
  schema:'nova-audio-events-v3',dataset_schema:'nova-audio-dataset-v1',
@@ -54,6 +65,10 @@ const validDataset={
 assert.equal(validateDataset(validDataset).valid,true,'legacy v3 human-labelled samples remain importable');
 const flatnessDataset=structuredClone(validDataset);flatnessDataset.events[0].features.spectral_flatness=.5;
 assert.equal(validateDataset(flatnessDataset).valid,true,'spectral flatness is accepted when present and in range');
+const envelopeFeatures=structuredClone(validDataset);envelopeFeatures.events[0].features.envelope_shape='multi_pulse';envelopeFeatures.events[0].features.envelope_frame_count=12;envelopeFeatures.events[0].features.envelope_peak_position=.75;envelopeFeatures.events[0].features.envelope_pulse_count=2;
+assert.equal(validateDataset(envelopeFeatures).valid,true,'optional short-envelope descriptors are accepted');
+const invalidEnvelope=structuredClone(validDataset);invalidEnvelope.events[0].features.envelope_shape='footstep';
+assert.ok(validateDataset(invalidEnvelope).errors.some(x=>x.includes('envelope_shape')),'unknown envelope labels are rejected');
 const temporalFeatures=structuredClone(validDataset);temporalFeatures.events[0].features.rms_delta=-.02;temporalFeatures.events[0].features.rms_ratio=.7;
 assert.equal(validateDataset(temporalFeatures).valid,true,'optional frame-to-frame RMS features are accepted');
 const invalidRmsRatio=structuredClone(validDataset);invalidRmsRatio.events[0].features.rms_ratio=-1;
