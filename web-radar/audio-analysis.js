@@ -46,7 +46,7 @@ function validateDataset(data){
  if(data.dataset_id!==undefined&&(typeof data.dataset_id!=='string'||!data.dataset_id.trim()))errors.push('数据集 ID 无效');
  const capture=data.capture||{};
  if(provenanceFeatureSchema&&capture.source!=='system_loopback')errors.push('v5 必须声明系统回环音频来源');
- if(attestedFeatureSchema&&capture.source_confirmation!=='user_attested_system_audio')errors.push('v5 必须记录用户已确认选择系统音频；浏览器无法独立验证来源');
+ if(attestedFeatureSchema&&capture.source_confirmation!=='user_attested_system_audio')errors.push('v6 必须记录用户已确认选择系统音频；浏览器无法独立验证来源');
  if(capture.channel_count!==undefined&&(!Number.isInteger(capture.channel_count)||capture.channel_count<1||capture.channel_count>8))errors.push('音频声道数无效');
  if(!Number.isFinite(capture.sample_rate_hz)||capture.sample_rate_hz<8000)errors.push('采样率缺失或无效');
  if(!Number.isInteger(capture.fft_size)||capture.fft_size<256)errors.push('FFT 窗口长度无效');
