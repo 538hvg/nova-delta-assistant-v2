@@ -20,14 +20,25 @@ for (const map of coverage.maps) {
   for (const row of map.categories) {
     assert.ok(coverage.categories.some(item => item.id === row.categoryId),
       map.map + ' references an unknown category: ' + row.categoryId);
-    assert.ok(['not_audited','audited','not_present_verified'].includes(row.status),
+    assert.ok(['not_started','researching','candidate_found','needs_current_verification','no_reliable_lead','not_audited','audited','not_present_verified'].includes(row.status),
       'invalid category audit status: ' + row.status);
+    for (const sourceId of row.evidenceSources || []) {
+      assert.ok(leads.sources.some(source => source.id === sourceId),
+        map.map + ' references an unknown evidence source: ' + sourceId);
+    }
   }
 }
 assert.equal(coverage.maps.reduce((sum, map) => sum + map.categories.length, 0), 168,
   'six maps × 28 categories should yield 168 audit rows');
 assert.equal(coverage.exclusions.includes('协议箱及其奖励链'), true);
 assert.equal(coverage.exclusions.includes('黄金鸟窝及其收集/奖励链'), true);
+const az3 = coverage.maps.find(map => map.map === 'AZ3核电站');
+assert.ok(az3.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'needs_current_verification'),
+  'AZ3 specialty red candidates must not be treated as current-season verified');
+assert.ok(az3.categories.some(row => row.categoryId === 'keycard_spawn' && row.status === 'candidate_found'),
+  'AZ3 Key72 card candidates should be visible as found but unverified');
+assert.ok(az3.categories.every(row => row.status !== 'audited' && row.status !== 'not_present_verified'),
+  'no AZ3 category may be called fully verified without current-client evidence');
 assert.equal(coverage.existingDatasetSnapshot.leadCount, leads.leads.length,
   'snapshot lead count must match the current research-lead dataset');
 assert.equal(coverage.existingDatasetSnapshot.sourceCount, leads.sources.length,
