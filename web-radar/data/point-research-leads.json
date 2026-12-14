@@ -6359,7 +6359,10 @@
       },
       "aggregationLevel": "zone_cluster_not_individual_poi",
       "markerCountStatus": "not_counted_to_avoid_unverified_pin_total",
-      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count"
+      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count",
+      "conflicts": [
+        "分区图只展示水下点位标记，尚未完成逐标记数字化、国服实测或坐标校准。"
+      ]
     },
     {
       "id": "tide-underwater-clam-south-zone",
@@ -6400,7 +6403,10 @@
       },
       "aggregationLevel": "zone_cluster_not_individual_poi",
       "markerCountStatus": "not_counted_to_avoid_unverified_pin_total",
-      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count"
+      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count",
+      "conflicts": [
+        "分区图只展示水下点位标记，尚未完成逐标记数字化、国服实测或坐标校准。"
+      ]
     },
     {
       "id": "tide-underwater-clam-east-zone",
@@ -6441,7 +6447,10 @@
       },
       "aggregationLevel": "zone_cluster_not_individual_poi",
       "markerCountStatus": "not_counted_to_avoid_unverified_pin_total",
-      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count"
+      "countMeaning": "third_party_map_illustration_zone_cluster_not_per_match_spawn_count",
+      "conflicts": [
+        "分区图只展示水下点位标记，尚未完成逐标记数字化、国服实测或坐标校准。"
+      ]
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
