@@ -151,12 +151,26 @@ function summarizeCaptureProfiles(sessions){
  const unknown=fields.filter(field=>groups.some(group=>group[field]===null||group[field]==='unknown'));
  return {profile_count:groups.length,session_count:(Array.isArray(sessions)?sessions.length:0),profiles:groups,differing_fields:differences,unknown_fields:unknown,needs_separate_review:differences.length>0||unknown.length>0,note:differences.length?'录音条件不一致；训练或比较前应分组评估。':unknown.length?'部分录音条件缺失；不能假定样本完全可比。':'录音元数据一致；这不保证麦克风、系统混音或游戏音量相同。'};
 }
+function summarizeLabelReview(events){
+ const rows=Array.isArray(events)?events:[],summary={event_count:rows.length,labelled_count:0,unlabelled_count:0,pending_review_count:0,confirmed_count:0,flagged_count:0,legacy_unreviewed_count:0,agreement_rate:null,by_label:{}};
+ for(const event of rows){
+  if(event?.label===null||event?.label===undefined){summary.unlabelled_count++;continue}
+  summary.labelled_count++;const label=event.label;if(!summary.by_label[label])summary.by_label[label]={labelled:0,pending:0,confirmed:0,flagged:0,legacy_unreviewed:0};const group=summary.by_label[label];group.labelled++;
+  const state=event.review_status;
+  if(state==='confirmed'){summary.confirmed_count++;group.confirmed++}
+  else if(state==='needs_review'){summary.flagged_count++;group.flagged++}
+  else if(state==='pending'){summary.pending_review_count++;group.pending++}
+  else{summary.legacy_unreviewed_count++;group.legacy_unreviewed++}
+ }
+ const reviewed=summary.confirmed_count+summary.flagged_count;summary.agreement_rate=reviewed?Number((summary.confirmed_count/reviewed).toFixed(3)):null;
+ return summary;
+}
 function validateCollection(data){
  const errors=[];if(!data||data.collection_schema!=='nova-audio-collection-v1'||!Array.isArray(data.sessions))return {valid:false,errors:['不支持的合并数据集格式']};
  const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.summarizeDatasetQuality=summarizeDatasetQuality;api.summarizeCaptureProfiles=summarizeCaptureProfiles;api.validateCollection=validateCollection;
+api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.summarizeIntervals=summarizeIntervals;api.describeEnvelope=describeEnvelope;api.validateDataset=validateDataset;api.summarizeDatasetQuality=summarizeDatasetQuality;api.summarizeCaptureProfiles=summarizeCaptureProfiles;api.summarizeLabelReview=summarizeLabelReview;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
@@ -169,7 +183,7 @@ function init(){
  let samples=[],eventTimes=[],sessionSampleRate=0,sessionChannelCount=null,sessionId=null,importedSessions=[];
  function updateCount(){
   const quality=summarizeDatasetQuality({events:samples});
-  const groups=groupEventSequences(eventTimes);count.textContent='候选 '+quality.event_count+' 条 · 已标注 '+quality.labelled_count+' 条 · 未标注 '+quality.unlabelled_count+' 条 · 核心特征缺失 '+quality.invalid_core_feature_count+' 条 · 时间序列 '+groups.length+' 组 · '+rhythmHint(eventTimes).note;
+  const groups=groupEventSequences(eventTimes),review=summarizeLabelReview(samples);count.textContent='复核确认 '+review.confirmed_count+' · 待复核 '+review.pending_review_count+' · 需复查 '+review.flagged_count+' · 旧标注未复核 '+review.legacy_unreviewed_count+' · 候选 '+quality.event_count+' 条 · 已标注 '+quality.labelled_count+' 条 · 未标注 '+quality.unlabelled_count+' 条 · 核心特征缺失 '+quality.invalid_core_feature_count+' 条 · 时间序列 '+groups.length+' 组 · '+rhythmHint(eventTimes).note;
   sequencePanel.textContent=groups.length?'最近 '+Math.min(4,groups.length)+' 组（仅按时间分组，不判断声音类别）：\n'+groups.slice(-4).map((g,i)=>'第 '+(groups.length-Math.min(4,groups.length)+i+1)+' 组：'+g.event_count+' 个候选事件 · 持续 '+(g.duration_ms/1000).toFixed(2)+' 秒'+(g.interval_ms!==null?' · 平均间隔 '+g.interval_ms+'ms':'')+(g.regularity!==null?' · 节奏规律度 '+g.regularity:'')).join('\n'):'尚无连续事件组。';
   exportButton.disabled=samples.length===0;bundleButton.disabled=samples.length===0&&importedSessions.length===0;const captureProfiles=summarizeCaptureProfiles(importedSessions);library.textContent='已导入 '+importedSessions.length+' 场历史标注；录音配置 '+captureProfiles.profile_count+' 种。'+captureProfiles.note+' 仅保存在本页面内存中。';
  }
@@ -193,9 +207,11 @@ function init(){
   const group=document.createElement('div');group.className='row';group.style.marginTop='5px';
   [['真人玩家脚步','human_player_footstep'],['AI小兵脚步','ai_soldier_footstep'],['枪声','gunfire'],['爆炸','explosion'],['载具声','vehicle'],['环境声','ambient_noise'],['其他声音','other_sound'],['不确定','uncertain']].forEach(([label,value])=>{
    const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='width:auto;min-height:30px;padding:4px 7px;font-size:12px';
-   button.addEventListener('click',()=>{if(record.label!==null)return;record.label=value;record.label_source='human';record.labelled_elapsed_ms=Math.round(performance.now()-sessionStartedAt);for(const b of group.children)b.disabled=true;group.textContent='人工标注：'+label;updateCount()});group.appendChild(button);
+   button.addEventListener('click',()=>{if(record.label!==null)return;record.label=value;record.label_source='human';record.labelled_elapsed_ms=Math.round(performance.now()-sessionStartedAt);record.review_status='pending';group.textContent='人工标注：'+label+' · 待复核';group.querySelectorAll('button[data-label]').forEach(b=>b.disabled=true);reviewGroup.hidden=false;updateCount()});group.appendChild(button);
   });
-  row.append(summary,envelopeNote,rhythm,group);list.prepend(row);while(list.children.length>8)list.lastElementChild.remove();updateCount();
+  const reviewGroup=document.createElement('div');reviewGroup.className='row';reviewGroup.style.marginTop='5px';reviewGroup.hidden=true;
+  [['复核确认','confirmed'],['需要复查','needs_review']].forEach(([label,state])=>{const button=document.createElement('button');button.type='button';button.textContent=label;button.style.cssText='width:auto;min-height:28px;padding:3px 7px;font-size:12px';button.addEventListener('click',()=>{if(!record.label)return;record.review_status=state;record.reviewed_elapsed_ms=Math.round(performance.now()-sessionStartedAt);reviewGroup.textContent=state==='confirmed'?'复核状态：已确认':'复核状态：需要复查';updateCount()});reviewGroup.appendChild(button)});
+  row.append(summary,envelopeNote,rhythm,group,reviewGroup);list.prepend(row);while(list.children.length>8)list.lastElementChild.remove();updateCount();
  }
  function frame(){
   if(!analyser||!context)return;
