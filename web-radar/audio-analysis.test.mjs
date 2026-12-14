@@ -109,6 +109,12 @@ assert.ok(validateDataset(missingSource).errors.some(x=>x.includes('来源标记
 const badOrder=structuredClone(validDataset);badOrder.events.push({...badOrder.events[0],event_index:2,elapsed_ms:50});
 assert.ok(validateDataset(badOrder).errors.some(x=>x.includes('排序')),'out-of-order samples are rejected');
 
+const summarizeDatasetQuality=sandbox.window.NovaAudioAnalysis.summarizeDatasetQuality;
+const quality=summarizeDatasetQuality({events:[{elapsed_ms:0,label:'human_player_footstep',features:{rms:.1,peak:.2,spectral_centroid:1000,spectral_flux:.02}},{elapsed_ms:3000,label:null,features:{rms:.05,peak:.1,spectral_centroid:800,spectral_flux:.01}},{elapsed_ms:6000,label:'gunfire',features:{rms:.2,peak:.4,spectral_centroid:1500,spectral_flux:.08}}]});
+assert.equal(quality.event_count,3);assert.equal(quality.labelled_count,2);assert.equal(quality.unlabelled_count,1);assert.equal(quality.label_counts.human_player_footstep,1);assert.equal(quality.label_counts.gunfire,1);assert.equal(quality.span_ms,6000);assert.equal(quality.events_per_minute,30);assert.equal(quality.invalid_core_feature_count,0);
+const emptyQuality=summarizeDatasetQuality({events:[]});assert.equal(emptyQuality.event_count,0);assert.equal(emptyQuality.events_per_minute,null);
+const invalidQuality=summarizeDatasetQuality({events:[{elapsed_ms:10,label:null,features:{}}]});assert.equal(invalidQuality.invalid_core_feature_count,1,'missing core features are counted for quality review');
+
 const validateCollection=sandbox.window.NovaAudioAnalysis.validateCollection;
 const sessionA=structuredClone(validDataset);sessionA.dataset_id='session-a';sessionA.events[0].session_id='session-a';
 const sessionB=structuredClone(validDataset);sessionB.dataset_id='session-b';sessionB.events[0].session_id='session-b';
