@@ -10,6 +10,9 @@ const quiet=f(new Float32Array([0,0,0,0]),new Float32Array([-100,-100,-100]),nul
 assert.equal(quiet.rms,0);assert.equal(quiet.peak,0);assert.equal(quiet.flux,0);
 const loud=f(new Float32Array([1,-1,1,-1]),new Float32Array([-20,-10,-30]),null);
 assert.equal(loud.rms,1);assert.equal(loud.peak,1);assert.ok(loud.centroid>0);
+const singleTone=new Float32Array(1024).fill(-Infinity);singleTone[10]=0;
+const centroidHz=f(new Float32Array([0,0]),singleTone,null,48000).centroid;
+assert.ok(Math.abs(centroidHz-234.375)<.001,'spectral centroid is reported in Hz, not FFT-bin indices');
 const next=f(new Float32Array([0,0]),new Float32Array([-10,-5,-20]),new Float32Array([0.01,0.01,0.01]));
 assert.ok(next.flux>0);
 const empty=f(new Float32Array(0),new Float32Array(0),null);
