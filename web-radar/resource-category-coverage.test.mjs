@@ -10,8 +10,8 @@ const leads = JSON.parse(readFileSync(path.join(ROOT, 'data/point-research-leads
 assert.equal(coverage.schemaVersion, 1);
 assert.equal(coverage.status, 'audit-checklist');
 assert.equal(coverage.maps.length, 6, 'coverage checklist must include all six maps');
-assert.equal(coverage.categories.length, 28, 'resource taxonomy should retain all 28 audit categories');
-assert.equal(new Set(coverage.categories.map(item => item.id)).size, 28, 'category IDs must be unique');
+assert.equal(coverage.categories.length, 29, 'resource taxonomy should retain all 29 audit categories');
+assert.equal(new Set(coverage.categories.map(item => item.id)).size, 29, 'category IDs must be unique');
 assert.equal(new Set(coverage.maps.map(item => item.map)).size, 6, 'map names must be unique');
 for (const map of coverage.maps) {
   assert.equal(map.categories.length, coverage.categories.length, map.map + ' must have every category');
@@ -28,10 +28,18 @@ for (const map of coverage.maps) {
     }
   }
 }
-assert.equal(coverage.maps.reduce((sum, map) => sum + map.categories.length, 0), 168,
-  'six maps × 28 categories should yield 168 audit rows');
+assert.equal(coverage.maps.reduce((sum, map) => sum + map.categories.length, 0), 174,
+  'six maps × 29 categories should yield 174 audit rows');
 assert.equal(coverage.exclusions.includes('协议箱及其奖励链'), true);
 assert.equal(coverage.exclusions.includes('黄金鸟窝及其收集/奖励链'), true);
+assert.ok(coverage.categories.some(item => item.id === 'bird_nest' && item.name.includes('普通鸟窝')),
+  'ordinary bird nests must be tracked separately from excluded golden bird nest reward chains');
+const tide = coverage.maps.find(map => map.map === '潮汐监狱');
+assert.ok(tide.categories.some(row => row.categoryId === 'bird_nest' && row.status === 'candidate_found'),
+  'ordinary Tide Prison bird nest containers should remain distinct from golden bird nest reward chains');
+assert.ok(tide.categories.some(row => row.categoryId === 'key_rooms' && row.status === 'candidate_found'),
+  'Tide Prison locked-room keycard inventory should be included as candidate evidence');
+
 const az3 = coverage.maps.find(map => map.map === 'AZ3核电站');
 assert.ok(az3.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'needs_current_verification'),
   'AZ3 specialty red candidates must not be treated as current-season verified');
