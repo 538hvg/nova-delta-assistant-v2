@@ -487,6 +487,17 @@
       "url": "https://deltaforce-maps.com/zero-dam",
       "publishedAt": "2026-12-15",
       "notes": "互动地图按军事、民用、撤离、其他分组展示弹药箱、野外物资箱、大/普通武器箱、医疗物资、手提箱、登山包、电脑机箱、快递箱、抽屉、航空箱、垃圾箱、衣物、高级储物箱、高级旅行箱、服务器、储物箱、工具柜、旅行袋、鸟窝、水泥车、电脑、藏匿物、保险箱、小保险箱等图层。可用于补齐类别词表，不将未见于当前文本的数量或坐标自行推断。"
+    },
+    {
+      "id": "SRC-ZD-009",
+      "title": "Zero Dam layered interactive resource map (Fusion-season dataset)",
+      "url": "https://sjzdtz.treedom.cn/test/",
+      "publishedAt": "unknown",
+      "notes": "第三方分层互动地图。页面明确提示当前坐标信息为聚变赛季版本，更新日志涉及焰火/聚变赛季旧数据；搜索抓取可见零号大坝普通模式资源图层数量：保险柜15、小保险箱3、服务器9、电脑19、电脑机箱20、普通武器箱3、大武器箱11、弹药箱13、工具柜21、大工具盒24、医疗包9、医疗物资堆5、旅行袋23、手提箱8、储物柜13、高级储物箱2、抽屉柜6、登山包1、快递箱8、航空储物箱6、垃圾箱5、水泥车6、野外物资箱13、鸟窝22、藏匿物10、高级旅行箱6。由于版本明确过旧且普通模式口径，所有数字仅用于历史交叉查漏，不导入当前POI坐标或当前刷新数。",
+      "publicationDateStatus": "not_registered",
+      "sourceFreshness": "legacy_fusion_season_dataset",
+      "modeScope": "zero_dam_ordinary",
+      "versionScope": "Fusion-season legacy dataset"
     }
   ],
   "leads": [
