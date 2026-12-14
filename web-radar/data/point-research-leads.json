@@ -523,6 +523,13 @@
       "url": "https://www.18183.com/gonglue/202607/5sbgtvva.html",
       "publishedAt": "2026-07-27",
       "notes": "2026-07-27第三方攻略：列出海洋之泪10个露天刷新候选位置，并称雷明顿打字机有8个固定刷新点，但没有给出打字机8点的逐点位置。另描述大保险箱集中区域。该资料早于国服S12，来源注明内容来自网络且不代表平台核实；所有点位仅作历史查漏，不可直接进入当前路线或标记为S12有效。"
+    },
+    {
+      "id": "gamewith-tide-prison-keyrooms-2026-11-26",
+      "title": "GameWith：潮汐监狱地图攻略与13处钥匙房位置",
+      "url": "https://gamewith.jp/deltaforce/506858",
+      "publishedAt": "2026-11-26",
+      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。"
     }
   ],
   "leads": [
@@ -5071,6 +5078,474 @@
         "mode_applicability_unconfirmed"
       ],
       "countMeaning": "historical_candidate_location_not_verified_per_match_count",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-warehouse-surveillance",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：卸货区监视室",
+      "area": "卸货区中央",
+      "floor": "2F",
+      "positionDescription": "仓库区域监视室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-prison-server",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：监狱服务器房",
+      "area": "排水渠东南侧",
+      "floor": "1F",
+      "positionDescription": "监狱服务器房；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-top-floor-office",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：顶层办公室",
+      "area": "办公区西侧",
+      "floor": "3F",
+      "positionDescription": "顶层办公室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-doll-replication",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：人偶复制室",
+      "area": "办公区南侧",
+      "floor": "1F",
+      "positionDescription": "人偶复制室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-warden-collection",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：典狱长收藏室",
+      "area": "办公区南侧",
+      "floor": "2F",
+      "positionDescription": "典狱长收藏室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-health-check",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：监狱健康检查室",
+      "area": "医疗实验区南侧",
+      "floor": "1F",
+      "positionDescription": "监狱健康检查室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-interrogation",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：监狱审讯室",
+      "area": "医疗实验区东侧",
+      "floor": "2F",
+      "positionDescription": "监狱审讯室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-bio-sample",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：生物样本室",
+      "area": "医疗实验区东北侧",
+      "floor": "1F",
+      "positionDescription": "生物样本室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-canteen-wash",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：食堂洗碗间",
+      "area": "食堂东侧",
+      "floor": "1F",
+      "positionDescription": "食堂洗碗间；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-water-level-control",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：水位控制室",
+      "area": "潮汐控制室东侧",
+      "floor": "2F",
+      "positionDescription": "水位控制室；卡钥匙使用点。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-gheros-elevator",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：格赫罗斯审判卡房",
+      "area": "电梯井东北侧",
+      "floor": "1F",
+      "positionDescription": "格赫罗斯审判卡房；攻略称需击败典狱长取得对应卡钥匙。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-gheros-cell",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：格赫罗斯审判卡房",
+      "area": "牢区中央",
+      "floor": "1F",
+      "positionDescription": "格赫罗斯审判卡房；攻略称需击败典狱长取得对应卡钥匙。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
+      "currentClientStatus": "not_rechecked"
+    },
+    {
+      "id": "tide-keyroom-gheros-medical",
+      "map": "潮汐监狱",
+      "category": "card",
+      "type": "key",
+      "name": "钥匙房候选：格赫罗斯审判卡房",
+      "area": "医疗实验区东侧",
+      "floor": "2F",
+      "positionDescription": "格赫罗斯审判卡房；攻略称需击败典狱长取得对应卡钥匙。",
+      "sourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "conflicts": [
+        "区服版本一致性尚未确认。",
+        "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "fixed",
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "unknown",
+      "seasonReview": {
+        "status": "POST_S12_GUIDE_REGION_UNCONFIRMED",
+        "note": "攻略更新于国服S12上线后，但页面为日文区服攻略，不能据此确认国服点位/门禁完全一致；需在国服当前客户端逐门复核。"
+      },
+      "modeApplicability": "攻略标注Hard；国服潮汐监狱当前模式/门禁适用性待核实。",
+      "reviewFlags": [
+        "region_applicability_unconfirmed",
+        "current_client_recheck_required",
+        "key_use_location_not_key_item_spawn"
+      ],
+      "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
       "currentClientStatus": "not_rechecked"
     }
   ],
