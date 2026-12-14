@@ -187,23 +187,39 @@
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "当前没有可靠证据证明零号大坝存在地图专属大红；已知S12中子探测器与等离子切割机候选按普通/通用大红候选处理，不得标为零号大坝特产。",
+          "evidenceSources": []
         },
         {
           "categoryId": "generic_red_outdoor",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已有S12中子探测器4处露天概率刷新候选，以及等离子切割机4处候选；后者五篇相似攻略的独立性未建立，不能计作五份独立实测。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18",
+            "w12z-plasma-zero-dam-2026-11-18",
+            "dailiantong-plasma-zero-dam-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "youxia-plasma-zero-dam-2026-11-17",
+            "yxss-plasma-zero-dam-2026-11-23"
+          ]
         },
         {
           "categoryId": "valuable_container_loot",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "S12攻略称航空箱、高级储物箱可概率出现中子探测器；等离子切割机攻略还提及工具柜、航空箱等渠道。未核实掉率。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17"
+          ]
         },
         {
           "categoryId": "keycard_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已有游客中心、行政楼、小/大变电站、水泥厂、军营等房卡候选位置；来源自身存在点位数量/分区口径不一致，且为S12前攻略。",
+          "evidenceSources": [
+            "18183-zero-dam-cards-2026-07-24"
+          ]
         },
         {
           "categoryId": "ordinary_key_spawn",
@@ -212,13 +228,20 @@
         },
         {
           "categoryId": "key_rooms",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "现有房卡线索覆盖游客中心、行政楼地下金库、变电站、水泥厂和军营等钥匙房/门禁房区域；尚未完成全图房间目录核对。",
+          "evidenceSources": [
+            "18183-zero-dam-cards-2026-07-24"
+          ]
         },
         {
           "categoryId": "daily_code_room",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已记录主变电站与游客中心之间地下通道/管道的密码门候选入口；图示入口存在差异，须当前客户端定位。密码值只动态查询。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
         },
         {
           "categoryId": "safe",
@@ -232,18 +255,32 @@
         },
         {
           "categoryId": "server",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "行政楼西楼调控房有约2个服务器候选，属于房间级估计，未对应官方标记ID。",
+          "evidenceSources": [
+            "SRC-ZD-004",
+            "SRC-ZD-005",
+            "SRC-ZD-008"
+          ]
         },
         {
           "categoryId": "computer",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "行政楼西楼调控房有约1个电脑终端候选；与服务器和电脑机箱分开记录。",
+          "evidenceSources": [
+            "SRC-ZD-004",
+            "SRC-ZD-005",
+            "SRC-ZD-008"
+          ]
         },
         {
           "categoryId": "pc_case",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "行政楼西楼监视室约3个机箱、西楼办公室约1个候选；精确房间/标记对应关系仍需当前客户端复核。",
+          "evidenceSources": [
+            "SRC-ZD-004",
+            "SRC-ZD-008"
+          ]
         },
         {
           "categoryId": "weapon_crate",
@@ -257,8 +294,11 @@
         },
         {
           "categoryId": "tool_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "等离子切割机容器渠道攻略提及工具柜，但目前没有逐个工具柜位置清单。",
+          "evidenceSources": [
+            "3dm-plasma-zero-dam-2026-11-17"
+          ]
         },
         {
           "categoryId": "large_toolbox",
@@ -277,8 +317,11 @@
         },
         {
           "categoryId": "storage_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "S12中子探测器攻略提及高级储物箱可能出货；具体箱体位置和数量未整理。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
         },
         {
           "categoryId": "drawer_cabinet",
@@ -307,8 +350,11 @@
         },
         {
           "categoryId": "aviation_storage",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "S12中子探测器攻略提及航空箱可能出货；未形成逐个航空箱位置清单。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
         },
         {
           "categoryId": "outdoor_supply_box",
@@ -325,7 +371,9 @@
           "status": "not_audited",
           "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
         }
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "第一轮公开来源查漏；不是当前客户端实测"
     },
     {
       "map": "长弓溪谷",
