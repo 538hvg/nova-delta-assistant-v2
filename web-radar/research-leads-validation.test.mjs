@@ -22,6 +22,16 @@ assert.ok(peakMatch?.sourceIds?.length && peakMatch.sourceIds.every(id =>
   'limited-mode rules must retain registered official sources');
 assert.ok(peakMatch?.officialChanges?.some(note => note.includes('巅峰赛专属收集品')),
   'limited-mode exclusive collectibles must be explicitly isolated');
+
+assert.equal(peakMatch?.lootCarryOut, 'DISABLED',
+  'peak-match loot must not be treated as extractable Operations loot');
+assert.equal(peakMatch?.loadoutReturn, 'RETURNED_AFTER_MATCH',
+  'peak-match loadout return rules must remain mode-specific');
+assert.equal(peakMatch?.entryRequirement?.operationsLevel, 60,
+  'peak-match entry level must remain an explicit mode requirement');
+assert.ok(peakMatch?.sourceIds?.includes('cn-official-peak-match-mode-details-2026-12-11'),
+  'peak-match no-carryout rule must retain its official source');
+
 const queenPiece = data.s12LootRules?.['queen-chess-piece'];
 assert.equal(queenPiece?.regularOperationsAvailability,
   'OFFICIALLY_ADDED_TO_OPERATIONS; SPAWN_CHANNELS_UNVERIFIED',
