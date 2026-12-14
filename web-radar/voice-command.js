@@ -58,8 +58,8 @@
     }
     return {
       enqueue,
-      pause(){paused=true;queue=queue.filter(x=>x.level==='danger')},
-      resume(){paused=false},
+      pause(){paused=true;queue=queue.filter(x=>x.level==='danger');if(typeof options.onPause==='function')options.onPause()},
+      resume(){paused=false;if(typeof options.onResume==='function')options.onResume()},
       repeat(now=Date.now()){return lastMessage?enqueue(lastMessage,'navigation',now):false},
       clear(){queue=[]},
       get paused(){return paused},
