@@ -161,3 +161,12 @@ The checked-in `web-radar/data/point-catalog.json` currently contains **18 actua
 **Promotion decision:** keep the 18 records as community-only candidates. They are not independently tested in the current CN S12 client; extraction conditions and affected Dam Crest traversal assumptions need current-client review. Do not convert the catalog's external coverage counts into pins or claim that the six-map POI database is populated.
 
 No catalog point, coordinate, or route edge was promoted by this audit.
+
+
+## Web Radar image-coordinate binding and Library recheck — 2026-12-14
+
+- New manually created points and live player telemetry are bound to the exact image identity used to place/interpret them. Floor layers use map/layer ID, path, declared dimensions and manifest SHA-256; full-map/overview images use normalized source path, dimensions and a sampled pixel fingerprint.
+- Legacy/community coordinates without a matching image identity are retained in workspace data but are hidden from the active map, excluded from route ordering and excluded from cross-floor transition endpoints. The UI surfaces the count and asks for re-location rather than deleting them or assuming old normalized coordinates still line up.
+- Server and workspace-import validators cap optional image identity strings at 2,048 characters. Regression tests cover matching/mismatching image identity, stale-point warnings and validation bounds.
+- Two newly surfaced Library images (`1000013174.webp`, `1000013175.webp`) were visually inspected and classified as character/season-stat screenshots, not map assets; neither was added to any map package.
+- Current map binaries remain a separate deployment blocker: six full-map JPEG basemaps are still missing from the branch, and the 27-layer WebP package remains local/Library material until imported and pushed. Image binding is a coordinate-safety guard, not map calibration or proof of game-world accuracy.
