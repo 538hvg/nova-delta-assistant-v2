@@ -211,6 +211,7 @@ const server = http.createServer(async (req,res)=>{
       const validLayer = value?.layerId == null || value.layerId === '' ||
         (typeof value.layerId === 'string' && value.layerId.length <= 128 && layerById.get(value.layerId)?.map === value.map);
       const validPosition = validLayer && (isLost || (
+        typeof value?.coordinateImageKey === 'string' && value.coordinateImageKey.length > 0 && validImageCoordinateKey(value.coordinateImageKey) &&
         Number.isFinite(value?.x) && value.x >= 0 && value.x <= 1 &&
         Number.isFinite(value?.y) && value.y >= 0 && value.y <= 1 &&
         Number.isFinite(value?.confidence) && value.confidence >= 0 && value.confidence <= 1 &&
@@ -234,7 +235,7 @@ const server = http.createServer(async (req,res)=>{
       }
       const telemetry = isLost
         ? {type:'telemetry_lost',map:value.map,layerId:value.layerId||'',sourceId:value.sourceId,capturedAt,receivedAt:now}
-        : {type:'telemetry',map:value.map,layerId:value.layerId||'',x:value.x,y:value.y,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
+        : {type:'telemetry',map:value.map,layerId:value.layerId||'',x:value.x,y:value.y,coordinateImageKey:value.coordinateImageKey,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
       latestTelemetryBySource.set(sourceKey,{capturedAt,receivedAt:now,type:telemetry.type,payload:telemetry});
       if (latestTelemetryBySource.size > 256) {
         const oldestKey = latestTelemetryBySource.keys().next().value;
