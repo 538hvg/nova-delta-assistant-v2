@@ -2883,7 +2883,9 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "locationPrecision": "area_only",
+      "visualEvidenceRequired": true
     },
     {
       "id": "tide-valuable-lead-west-yard-top",
@@ -2908,7 +2910,9 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "locationPrecision": "area_only",
+      "visualEvidenceRequired": true
     },
     {
       "id": "tide-valuable-lead-admin-door-table",
@@ -2933,7 +2937,9 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "locationPrecision": "area_only",
+      "visualEvidenceRequired": true
     },
     {
       "id": "tide-valuable-lead-cell-south-lockers",
@@ -2958,7 +2964,9 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "locationPrecision": "area_only",
+      "visualEvidenceRequired": true
     },
     {
       "id": "tide-valuable-lead-canteen-wash",
@@ -2983,7 +2991,9 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "locationPrecision": "area_only",
+      "visualEvidenceRequired": true
     },
     {
       "id": "tide-valuable-lead-screened-rest",
@@ -3008,7 +3018,9 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "locationPrecision": "area_only",
+      "visualEvidenceRequired": true
     },
     {
       "id": "zero-password-room",
@@ -4129,5 +4141,11 @@
       "unknown": "内容是否出现及其概率未知。"
     },
     "note": "三个维度独立记录。旧spawnBehavior保留用于兼容；不得将固定候选位置解释为固定必刷。 对历史spawnBehavior为unknown的线索，若新增spawnEvidenceBasis，可基于明确的来源文字细化三个维度；旧字段保留unknown，不视为冲突。"
-  }
+  },
+  "locationPrecisionPolicy": {
+    "area_only": "来源仅支持区域级范围，不能转成精确桌面/容器坐标；需要地图图示、视频或当前客户端画面进一步定位。",
+    "room_or_subarea": "已能定位到房间或子区域，但仍未映射坐标；不得视为精确刷新点。",
+    "unresolved": "房间边界或具体位置仍不清楚。"
+  },
+  "locationPrecisionPolicyNote": "locationPrecision describes the precision of the source description, not coordinate accuracy or spawn verification. visualEvidenceRequired means visual or current-client evidence is needed before mapping."
 }
