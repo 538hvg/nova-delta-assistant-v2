@@ -196,7 +196,7 @@ function loadImage(){
   else{$('empty').innerHTML='<b>底图暂不可用</b>默认全图与可用总览图均无法加载，请检查地图资源包。'}
   draw();updateMapCoordinateStatus();list();updateCatalogCoverage();
  };
- const finish(im,validationLayer,statusText)=>{
+ const finish=(im,validationLayer,statusText)=>{
   if(generation!==imageLoadGeneration)return;
   if(validationLayer&&!window.NovaLayerImageValidation.matches(validationLayer,im.naturalWidth,im.naturalHeight)){
    image=null;
