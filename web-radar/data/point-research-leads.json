@@ -123,7 +123,7 @@
       "title": "VGO article 223085 (legacy source reference; title/category association unresolved)",
       "url": "https://www.vgover.com/zh-tw/news/223085",
       "publishedAt": "2026-06-30",
-      "notes": "与vgo-az3-red-223085-2026-06-30指向完全相同URL（VGO news/223085）；这是同一网页的重复来源记录，不构成第二个独立来源。保留本ID以避免破坏现有lead引用。",
+      "notes": "unresolved alias：该旧来源ID的标题/分类归属仍未解决；同时它与vgo-az3-red-223085-2026-06-30指向完全相同URL（VGO news/223085），属于同一网页的重复来源记录，不构成第二个独立来源。保留本ID以避免破坏现有lead引用。",
       "canonicalSourceId": "vgo-az3-red-223085-2026-06-30",
       "sourceIdentityStatus": "duplicate_record_same_url"
     },
