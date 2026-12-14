@@ -1336,11 +1336,12 @@
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "DFLoadout列25个Small Safe图层标记；GameWith 2026-11-26图示确认典狱长收藏室小保险×1，并在地图南侧水下探索图标出小型金库，在东侧水下图也标出小型金库。图层数量不是每局保证刷新，图示点尚未逐个数字化，国服坐标/模式待核。",
+          "note": "DFLoadout英文与中文潮汐监狱页面正文均列25个Small Safe/小保险箱图层标记（2026-12-15复核）；GameWith 2026-11-26图示另确认典狱长收藏室小保险×1，并在地图南侧、东侧水下探索图标出小型金库。图层数量不是每局保证刷新，图示点尚未逐个数字化，国服坐标/模式待核。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
             "dfloadout-tide-prison-current-2026-12-09",
-            "gamewith-tide-prison-keyrooms-2026-11-26"
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "dfloadout-tide-prison-map-zh-2026-12-09"
           ]
         },
         {
@@ -1511,11 +1512,12 @@
         {
           "categoryId": "map_specific_container",
           "status": "candidate_found",
-          "note": "DFLoadout互动地图列31个DF Clam图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，分别标注三角蚌及相邻容器；已登记为3个分区图示组，尚未把图中每个粉色标记数字化为独立POI，也未提取可套用到底图的坐标。国服当前模式/刷新机制待实测。",
+          "note": "DFLoadout英文与中文互动地图正文均列31个DF Clam/三角蚌图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，分别标注三角蚌及相邻容器；已登记为3个分区图示组，尚未把图中每个粉色标记数字化为独立POI，也未提取可套用到底图的坐标。国服当前模式/刷新机制待实测。",
           "evidenceSources": [
             "dfloadout-tide-prison-map-2026-12-09",
             "dfloadout-tide-prison-current-2026-12-09",
-            "gamewith-tide-prison-keyrooms-2026-11-26"
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "dfloadout-tide-prison-map-zh-2026-12-09"
           ]
         },
         {
@@ -1733,7 +1735,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 176,
-    "sourceCount": 72,
+    "sourceCount": 73,
     "leadCategoryCounts": {
       "card": 79,
       "valuable": 77,
@@ -1752,6 +1754,7 @@
     "复核DFLoadout潮汐监狱页面的完整图层清单后，确认是28个不同的补给类别，Small Safe只出现一次；页面另列14个出生点标记、5个撤离标记，并提供1F-4F筛选。搜索摘要曾出现Small Safe重复属于摘要呈现问题，不应登记为第29类。",
     "潮汐监狱2026-12-04攻略新增9处S12期间海洋之泪文字候选并附地图圈点/实景图；与2026-07旧10处候选可能重叠，分别保留来源，不合并计为19个独立刷新点。全部仍未映射坐标、未完成国服当前客户端复核。",
     "潮汐监狱GameWith 2026-11-26攻略进一步给出6间钥匙房的房内容器清单，以及4处三级权限卡门的保险箱/背包/高级储物箱汇总。后三项没有逐门ID映射，不分配到具体房间；日文区服与国服当前模式适用性仍待核。",
-    "潮汐监狱GameWith 2026-11-26水下探索图分为监狱内部、地图南侧、地图东侧三部分，分别登记为水下三角蚌分区图示组。暂不把图中粉色标记直接等同独立POI数量；小型金库与三角蚌分开记录。"
+    "潮汐监狱GameWith 2026-11-26水下探索图分为监狱内部、地图南侧、地图东侧三部分，分别登记为水下三角蚌分区图示组。暂不把图中粉色标记直接等同独立POI数量；小型金库与三角蚌分开记录。",
+    "DFLoadout潮汐监狱中文页面（2026-12-15复核）与英文页面正文的图层数一致：三角蚌31、小保险箱25；此前搜索摘要中的32为摘要误读，不作为数据。两者均是第三方图层标记数量，不代表每局刷新数或国服实测坐标。"
   ]
 }
