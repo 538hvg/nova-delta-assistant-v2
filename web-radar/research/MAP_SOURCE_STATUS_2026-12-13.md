@@ -189,3 +189,11 @@ Sources checked 2026-12-14:
 - GGGuides map index: https://ggguides.uk/hot-games/delta-force/
 - Official global map tool: https://www.playdeltaforce.com/act/mapswiki/?lang=en
 - SenseOS provenance and Genesis-coordinate warning: https://senseos.gg/wiki/delta-force/interactive-map/
+
+
+## CI confirmation after publisher-render provenance note — 2026-12-14
+
+- Documentation commit `092aa6a8b1f3ed9b5ae574bf1c4a319e65e3d88c` triggered Web Radar validation run #1071.
+- Run #1071 completed successfully. All job steps passed, including route/floor tests, calibration identity, voice/audio, point-catalog and coordinate guards, browser syntax, floor-layer asset audit and strict-gate tests, minimap vision, six-map research-lead integrity, LAN sync/persistence smoke tests, and basemap inventory/strict-gate tests.
+- The basemap strict-gate test passing means the test correctly enforces the missing-asset release gate; it does **not** mean the six full-map JPEGs are present. The runtime map asset audit remains 0/6 on the branch until authorized original images are actually committed.
+- PR #4 remains open and draft. No merge was performed.
