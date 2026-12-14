@@ -529,7 +529,7 @@
       "title": "GameWith：潮汐监狱地图攻略与13处钥匙房位置",
       "url": "https://gamewith.jp/deltaforce/506858",
       "publishedAt": "2026-11-26",
-      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。 同页地图图片还标出4个免费保险箱的具体区域/楼层：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是独立子集线索，不应与DFLoadout 15个Safe图层标记简单相加；地图截图上的点位需国服复核。"
+      "notes": "日文攻略最后更新2026-11-26，列出13处卡钥匙使用点及楼层/区域：卸货区监视室2F、排水渠东南监狱服务器1F、办公区西侧顶层办公室3F、办公区南侧人偶复制室1F、典狱长收藏室2F、医疗实验区健康检查室1F/审讯室2F/生物样本室1F、食堂洗碗间1F、潮汐控制室2F，以及3处格赫罗斯审判卡房（电梯井东北1F、牢区中央1F、医疗实验区东侧2F）。页面注明难度Hard。资料为日文区服攻略，国服门禁/布局一致性仍待核对；房卡使用点不等于房卡物品刷新点。 同页地图图片还标出4个免费保险箱的具体区域/楼层：电梯井1F水下、典狱长室窗边、典狱长西北侧2F洗衣房、牢区3F监视室。4个免费保险箱是独立子集线索，不应与DFLoadout 15个Safe图层标记简单相加；地图截图上的点位需国服复核。 同页房间资源说明：典狱长收藏室大保险×2+小保险×1；生物样本室大保险×1、服务器×2、飞行箱×1、白衣×1；人偶复制室大保险×1、工具柜×1；审讯室大保险×1、电脑机箱×2、服务器×1；食堂洗碗间大保险×1、高级储物箱×1；水位控制室大保险×1、储物箱×1。另称4处三级权限卡门各有大保险×1，3处另有登山包×1，1处另有高级储物箱×1，但未在文字中逐一对应门ID。所有内容均为日文区服攻略候选，国服需核验。"
     },
     {
       "id": "17173-tide-underwater-aviation-cases-2025-07-25",
@@ -5221,7 +5221,7 @@
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、工具柜×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
         "区服版本一致性尚未确认。",
         "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
@@ -5243,7 +5243,15 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
-      "currentClientStatus": "not_rechecked"
+      "currentClientStatus": "not_rechecked",
+      "roomLootSummary": [
+        "大保险箱×1",
+        "工具柜×1"
+      ],
+      "roomLootSourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "roomLootStatus": "third_party_guide_reported_unverified"
     },
     {
       "id": "tide-keyroom-warden-collection",
@@ -5257,7 +5265,7 @@
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×2、小保险箱×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
         "区服版本一致性尚未确认。",
         "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
@@ -5279,7 +5287,15 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
-      "currentClientStatus": "not_rechecked"
+      "currentClientStatus": "not_rechecked",
+      "roomLootSummary": [
+        "大保险箱×2",
+        "小保险箱×1"
+      ],
+      "roomLootSourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "roomLootStatus": "third_party_guide_reported_unverified"
     },
     {
       "id": "tide-keyroom-health-check",
@@ -5329,7 +5345,7 @@
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、电脑机箱×2、服务器×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
         "区服版本一致性尚未确认。",
         "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
@@ -5351,7 +5367,16 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
-      "currentClientStatus": "not_rechecked"
+      "currentClientStatus": "not_rechecked",
+      "roomLootSummary": [
+        "大保险箱×1",
+        "电脑机箱×2",
+        "服务器×1"
+      ],
+      "roomLootSourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "roomLootStatus": "third_party_guide_reported_unverified"
     },
     {
       "id": "tide-keyroom-bio-sample",
@@ -5365,7 +5390,7 @@
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、服务器×2、飞行箱（Flight Case）×1、白衣×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
         "区服版本一致性尚未确认。",
         "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
@@ -5387,7 +5412,17 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
-      "currentClientStatus": "not_rechecked"
+      "currentClientStatus": "not_rechecked",
+      "roomLootSummary": [
+        "大保险箱×1",
+        "服务器×2",
+        "飞行箱（Flight Case）×1",
+        "白衣×1"
+      ],
+      "roomLootSourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "roomLootStatus": "third_party_guide_reported_unverified"
     },
     {
       "id": "tide-keyroom-canteen-wash",
@@ -5401,7 +5436,7 @@
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、高级储物箱×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
         "区服版本一致性尚未确认。",
         "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
@@ -5423,7 +5458,15 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
-      "currentClientStatus": "not_rechecked"
+      "currentClientStatus": "not_rechecked",
+      "roomLootSummary": [
+        "大保险箱×1",
+        "高级储物箱×1"
+      ],
+      "roomLootSourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "roomLootStatus": "third_party_guide_reported_unverified"
     },
     {
       "id": "tide-keyroom-water-level-control",
@@ -5437,7 +5480,7 @@
       "sourceIds": [
         "gamewith-tide-prison-keyrooms-2026-11-26"
       ],
-      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
+      "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、储物箱×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
         "区服版本一致性尚未确认。",
         "第三处格赫罗斯审判卡房是否与其他两处同一把卡的可选门，需当前客户端确认。"
@@ -5459,7 +5502,15 @@
         "key_use_location_not_key_item_spawn"
       ],
       "countMeaning": "keycard_use_door_location_candidate_not_key_item_spawn",
-      "currentClientStatus": "not_rechecked"
+      "currentClientStatus": "not_rechecked",
+      "roomLootSummary": [
+        "大保险箱×1",
+        "储物箱×1"
+      ],
+      "roomLootSourceIds": [
+        "gamewith-tide-prison-keyrooms-2026-11-26"
+      ],
+      "roomLootStatus": "third_party_guide_reported_unverified"
     },
     {
       "id": "tide-keyroom-gheros-elevator",
@@ -6599,5 +6650,27 @@
     "room_or_subarea": "已能定位到房间或子区域，但仍未映射坐标；不得视为精确刷新点。",
     "unresolved": "房间边界或具体位置仍不清楚。"
   },
-  "locationPrecisionPolicyNote": "locationPrecision describes the precision of the source description, not coordinate accuracy or spawn verification. visualEvidenceRequired means visual or current-client evidence is needed before mapping."
+  "locationPrecisionPolicyNote": "locationPrecision describes the precision of the source description, not coordinate accuracy or spawn verification. visualEvidenceRequired means visual or current-client evidence is needed before mapping.",
+  "tidePrisonLevel3AccessRoomSummary": {
+    "sourceIds": [
+      "gamewith-tide-prison-keyrooms-2026-11-26"
+    ],
+    "reportedRoomCount": 4,
+    "reportedContents": {
+      "safe": {
+        "perRoom": 1,
+        "totalReported": 4
+      },
+      "climbingBag": {
+        "reportedInRooms": 3,
+        "perRoom": 1
+      },
+      "premiumStorageBox": {
+        "reportedInRooms": 1,
+        "perRoom": 1
+      }
+    },
+    "assignmentStatus": "not_assigned_to_individual_door_ids",
+    "notes": "GameWith攻略称4处三级监狱权限卡门内各有1个保险箱；其中3处另有1个登山包，另1处有1个高级储物箱。来源没有在文字中明确把后三项分配到具体门ID，因此不虚构对应房间。区服/模式需国服实测。"
+  }
 }
