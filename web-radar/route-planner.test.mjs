@@ -29,6 +29,14 @@ test('routeForLayer treats the base map as its own layer only',()=>{
   assert.deepEqual(api.routeForLayer(['floor'],points,''),[]);
 });
 
+test('overview sheets are not eligible for physical floor navigation',()=>{
+  assert.equal(api.isFloorNavigationLayer({building:'全图总览',floor:'总览'}),false);
+  assert.equal(api.isFloorNavigationLayer({building:'全图分层',floor:'总览'}),false);
+  assert.equal(api.isFloorNavigationLayer({building:'雷达站',floor:'1F'}),true);
+  assert.equal(api.isFloorNavigationLayer({building:'雷达站',floor:'B1'}),true);
+  assert.equal(api.isFloorNavigationLayer(null),false);
+});
+
 test('buildLayerPath uses only verified cross-floor transitions and shortest cost',()=>{
   const nodes=[
     {id:'start',layerId:'1f'},
