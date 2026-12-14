@@ -4,6 +4,16 @@ import { readResearchLeads, validateResearchLeads, EXPECTED_LEAD_COUNTS } from '
 const data = readResearchLeads();
 const summary = validateResearchLeads(data);
 
+const areaOnlyLeads = data.leads.filter(lead =>
+  lead.evidenceScope === 'area_only_candidate' || lead.locationPrecision === 'area_only');
+const unresolvedFloorLeads = data.leads.filter(lead => /待核实|待确认/.test(lead.floor || ''));
+const preS12LayoutLeads = data.leads.filter(lead => lead.evidenceScope === 'pre_s12_map_candidate');
+const explicitLocationRecheckLeads = data.leads.filter(lead =>
+  /具体桌面待图示核实|当前需按游戏内地标核对|重新找门/.test(lead.positionDescription || ''));
+assert.equal(areaOnlyLeads.length, 6, 'area-only Tide Prison evidence must remain in the location review queue');
+assert.equal(unresolvedFloorLeads.length, 3, 'unresolved floor descriptions must remain explicitly reviewable');
+assert.equal(preS12LayoutLeads.length, 13, 'pre-S12 Baksh candidates must remain excluded from current-layout assumptions');
+assert.equal(explicitLocationRecheckLeads.length, 3, 'leads that request image or in-client landmark checks must remain reviewable');
 const repeatedTideDescription = data.leads.filter(lead =>
   lead.map === '潮汐监狱' && lead.positionDescription === '桌面区域，房卡候选。');
 assert.equal(repeatedTideDescription.length, 2,
