@@ -391,13 +391,15 @@
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "目前没有可靠资料证明长弓溪谷存在地图专属大红刷新点。",
+          "evidenceSources": []
         },
         {
           "categoryId": "generic_red_outdoor",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "现有长弓资料主要涉及房卡/保险箱和坠机事件；尚无可确认的常驻普通大红露天点位清单。",
+          "evidenceSources": []
         },
         {
           "categoryId": "valuable_container_loot",
@@ -406,8 +408,12 @@
         },
         {
           "categoryId": "keycard_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "社区目录整理17张常见房卡（含1张坠机事件限定），但这不是17个房卡物品刷新点；S11 2.0改版后需逐点复核。",
+          "evidenceSources": [
+            "deltagamehub-longbow-keycards-2026-07-21",
+            "ali213-longbow-s11-cards-2026-09-16"
+          ]
         },
         {
           "categoryId": "ordinary_key_spawn",
@@ -416,23 +422,36 @@
         },
         {
           "categoryId": "key_rooms",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已找到雷达站、实验楼、皇后酒店及外围区域的房卡房间目录；门后容器和入口为2.0前后资料混合，当前须逐房核验。",
+          "evidenceSources": [
+            "deltagamehub-longbow-keycards-2026-07-21"
+          ]
         },
         {
           "categoryId": "daily_code_room",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已收录右下角废弃村庄下方地下通道密码房候选入口；仍需当前客户端核对入口和可走路径。每日密码不保存。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
         },
         {
           "categoryId": "safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "旧版地图数据列出8个保险柜标记：3个门卡固定、5个随机候选；该页面明确是长弓2.0前基线，不能当当前S12坐标。",
+          "evidenceSources": [
+            "deltagamehub-longbow-safes-2026-07-21"
+          ]
         },
         {
           "categoryId": "small_safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "旧版地图数据列出10个小保险箱标记：1个门卡固定、9个随机候选；长弓2.0改版后需重校。",
+          "evidenceSources": [
+            "deltagamehub-longbow-safes-2026-07-21"
+          ]
         },
         {
           "categoryId": "server",
@@ -531,18 +550,26 @@
         },
         {
           "categoryId": "bird_nest",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
+          "status": "needs_current_verification",
+          "note": "旧S11房卡攻略把皇后酒店喷泉旁鸟窝作为候选物品点；需核对是否普通鸟窝容器及S12后是否仍存在。黄金鸟窝奖励链不纳入。",
+          "evidenceSources": [
+            "ali213-longbow-s11-cards-2026-09-16"
+          ]
         }
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "公开资料第一轮查漏；候选不等于当前国服实测坐标"
     },
     {
       "map": "巴克什",
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "有13条测距仪专属大红历史候选线索，但来源发布于S12前（2026-10-15），巴克什2.0布局后尚未复核，不能作为当前点位。",
+          "evidenceSources": [
+            "700g-baksh-rangefinder-2026-10-15"
+          ]
         },
         {
           "categoryId": "generic_red_outdoor",
@@ -551,8 +578,11 @@
         },
         {
           "categoryId": "valuable_container_loot",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "测距仪攻略提供13条区域/房间级专属高价值物资候选；全都来自同一篇S12前攻略，当前布局未核验。",
+          "evidenceSources": [
+            "700g-baksh-rangefinder-2026-10-15"
+          ]
         },
         {
           "categoryId": "keycard_spawn",
@@ -571,8 +601,12 @@
         },
         {
           "categoryId": "daily_code_room",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已存在巴克什每日密码房入口文字线索，但位置与S12巴克什2.0布局尚未完成当前客户端核对。密码值不写入永久数据。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
         },
         {
           "categoryId": "safe",
@@ -684,30 +718,43 @@
           "status": "not_audited",
           "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "公开资料第一轮查漏；候选不等于当前国服实测坐标"
     },
     {
       "map": "航天基地",
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "尚无可靠证据证明航天基地有专属地图大红；王后棋子S12露天视频线索不等于地图专属属性。",
+          "evidenceSources": []
         },
         {
           "categoryId": "generic_red_outdoor",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "有S12王后棋子航天基地露天刷新视频标题，但没有可检索文字转录或具体位置；暂不生成POI。",
+          "evidenceSources": [
+            "queen-piece-space-city-outdoor-video-2026-12-12"
+          ]
         },
         {
           "categoryId": "valuable_container_loot",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已找到大保险箱、骇客电脑等高价值容器/交互点的地图级数量线索；不代表物资必出或已定位全部点。",
+          "evidenceSources": [
+            "ntgame-space-base-guide-2026"
+          ]
         },
         {
           "categoryId": "keycard_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已有宿舍、离心机室、蓝室、总裁办公室等房卡候选攻略；来源跨S10/S11，官方11月26日修复碰撞异常后需逐点复核。",
+          "evidenceSources": [
+            "ali213-space-cards-2026-01",
+            "51wan-space-cards-2026-10"
+          ]
         },
         {
           "categoryId": "ordinary_key_spawn",
@@ -716,18 +763,29 @@
         },
         {
           "categoryId": "key_rooms",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "已发现宿舍、蓝室、离心机室、总裁办公室及中控员工通道等门禁房线索；当前钥匙需求与房内容器仍需核对。",
+          "evidenceSources": [
+            "ali213-space-cards-2026-01",
+            "51wan-space-cards-2026-10"
+          ]
         },
         {
           "categoryId": "daily_code_room",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "已记录工业区组装室二楼密码房候选；楼层地标和通路需当前客户端确认。密码值每日动态查询。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
         },
         {
           "categoryId": "safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "社区地图概览称常规难度有5个大保险箱、绝密额外增加2个；没有逐点坐标，难度口径须当前国服核实。",
+          "evidenceSources": [
+            "ntgame-space-base-guide-2026"
+          ]
         },
         {
           "categoryId": "small_safe",
@@ -741,8 +799,11 @@
         },
         {
           "categoryId": "computer",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "社区地图概览称有4个骇客电脑；未提供可直接导入的逐点坐标，需区分普通电脑终端。",
+          "evidenceSources": [
+            "ntgame-space-base-guide-2026"
+          ]
         },
         {
           "categoryId": "pc_case",
@@ -834,7 +895,9 @@
           "status": "not_audited",
           "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "公开资料第一轮查漏；候选不等于当前国服实测坐标"
     },
     {
       "map": "潮汐监狱",
@@ -1265,7 +1328,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 131,
-    "sourceCount": 50,
+    "sourceCount": 53,
     "leadCategoryCounts": {
       "card": 66,
       "valuable": 58,
