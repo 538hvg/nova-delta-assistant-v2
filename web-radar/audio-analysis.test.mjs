@@ -142,6 +142,10 @@ assert.match(regular.note,/规律/);
 const irregular=rhythm([0,250,900,1300]);
 assert.ok(irregular.regularity<1);
 
+const summarizeIntervals=sandbox.window.NovaAudioAnalysis.summarizeIntervals;
+assert.deepEqual(JSON.parse(JSON.stringify(summarizeIntervals([0,300,700,1200]))),{interval_count:3,median_interval_ms:400,min_interval_ms:300,max_interval_ms:500,interval_cv:.204});
+assert.equal(summarizeIntervals([10]).median_interval_ms,null,'one event has no interval statistics');
+assert.equal(summarizeIntervals([5,5,5]).interval_count,0,'duplicate timestamps do not create zero-length intervals');
 const groupSequences=sandbox.window.NovaAudioAnalysis.groupEventSequences;
 const sequenceGroups=groupSequences([0,350,700,3100,3500,9000]);
 assert.equal(sequenceGroups.length,3,'large gaps split independent transient sequences');
