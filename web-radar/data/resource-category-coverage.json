@@ -913,7 +913,7 @@
         {
           "categoryId": "map_exclusive_red",
           "status": "needs_current_verification",
-          "note": "已有15处专属大红候选点线索，但主要来自S10攻略；S12官方确认新增红色收藏品，不等于确认这些旧点位仍有效或新物品属于AZ3专属。",
+          "note": "已有15处专属大红候选点线索，但主要来自S10攻略；S12官方确认新增红色收藏品，不等于确认这些旧点位仍有效或新物品属于AZ3专属。 官方S12公告仅证明赛季新增红色收藏品，不证明AZ3专属属性或旧候选点当前有效。",
           "evidenceSources": [
             "vgo-az3-red-223085-2026-06-30",
             "cn-official-s12-aurora-2026-11-07"
@@ -1104,7 +1104,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 131,
-    "sourceCount": 47,
+    "sourceCount": 48,
     "leadCategoryCounts": {
       "card": 66,
       "valuable": 58,
