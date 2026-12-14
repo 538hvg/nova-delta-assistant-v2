@@ -868,31 +868,36 @@ try {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
   });
   const futureTelemetryResponse = await postTelemetry({
-    sourceId: 'pc-future-clock', map: '零号大坝', x: 0.2, y: 0.3,
+    sourceId: 'pc-future-clock', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.2, y: 0.3,
     confidence: 0.9, capturedAt: telemetryBaseTime + 60_000
   });
   assert.equal(futureTelemetryResponse.status, 400, 'impossible future telemetry timestamps should be rejected');
   const staleTelemetryResponse = await postTelemetry({
-    sourceId: 'pc-stale-clock', map: '零号大坝', x: 0.2, y: 0.3,
+    sourceId: 'pc-stale-clock', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.2, y: 0.3,
     confidence: 0.9, capturedAt: telemetryBaseTime - 1801
   });
   assert.equal(staleTelemetryResponse.status, 400, 'stale telemetry must be rejected by the server before broadcast');
   const missingTimestampResponse = await postTelemetry({
-    sourceId: 'pc-missing-clock', map: '零号大坝', x: 0.2, y: 0.3, confidence: 0.9
+    sourceId: 'pc-missing-clock', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.2, y: 0.3, confidence: 0.9
   });
   assert.equal(missingTimestampResponse.status, 400, 'telemetry without a capture timestamp must be rejected');
   const invalidLayerTelemetryResponse = await postTelemetry({
-    sourceId: 'pc-invalid-layer', map: '零号大坝', layerId: 'not-a-real-floor', x: 0.2, y: 0.3,
+    sourceId: 'pc-invalid-layer', map: '零号大坝', coordinateImageKey: 'test-image-v1', layerId: 'not-a-real-floor', x: 0.2, y: 0.3,
     confidence: 0.9, capturedAt: telemetryBaseTime
   });
   assert.equal(invalidLayerTelemetryResponse.status, 400, 'telemetry for an unregistered floor layer must be rejected');
   const telemetryResponse = await postTelemetry({
-    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.42, y: 0.63,
+    sourceId: 'pc-game-capture', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.42, y: 0.63,
     confidence: 0.91, heading: 180, capturedAt: telemetryBaseTime
   });
   assert.equal(telemetryResponse.status, 200, 'valid PC game telemetry should be accepted');
+  const missingImageIdentityResponse = await postTelemetry({
+    sourceId: 'pc-no-image-identity', map: '零号大坝', x: 0.42, y: 0.63,
+    confidence: 0.91, capturedAt: telemetryBaseTime
+  });
+  assert.equal(missingImageIdentityResponse.status, 400, 'position telemetry without a source image identity must be rejected');
   const floorTelemetryResponse = await postTelemetry({
-    sourceId: 'pc-floor-game-capture', map: '长弓溪谷', layerId: 'longbow-radar-1f', x: 0.42, y: 0.63,
+    sourceId: 'pc-floor-game-capture', map: '长弓溪谷', coordinateImageKey: 'test-image-v1', layerId: 'longbow-radar-1f', x: 0.42, y: 0.63,
     confidence: 0.91, capturedAt: telemetryBaseTime
   });
   assert.equal(floorTelemetryResponse.status, 200, 'valid registered floor telemetry should be accepted');
@@ -907,13 +912,13 @@ try {
   });
   assert.equal(lostResponse.status, 200, 'lost tracking event should be accepted');
   const delayedFrameResponse = await postTelemetry({
-    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.1, y: 0.1,
+    sourceId: 'pc-game-capture', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.1, y: 0.1,
     confidence: 0.99, capturedAt: telemetryBaseTime + 5
   });
   assert.equal(delayedFrameResponse.status, 200, 'delayed telemetry should be safely acknowledged');
   assert.equal((await delayedFrameResponse.json()).ignored, true, 'older frame arriving after a loss event must be ignored');
   const recoveredResponse = await postTelemetry({
-    sourceId: 'pc-game-capture', map: '零号大坝', x: 0.45, y: 0.64,
+    sourceId: 'pc-game-capture', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.45, y: 0.64,
     confidence: 0.93, capturedAt: telemetryBaseTime + 20
   });
   assert.equal(recoveredResponse.status, 200, 'newer recovery telemetry should be accepted after a loss event');
@@ -937,7 +942,7 @@ try {
     if (part.done) break;
     replayText += new TextDecoder().decode(part.value);
   }
-  assert.ok(replayText.includes('"type":"telemetry"') && replayText.includes('"sourceId":"pc-game-capture"') && replayText.includes('"x":0.45'), 'reconnected SSE client should receive the latest fresh player position');
+  assert.ok(replayText.includes('"type":"telemetry"') && replayText.includes('"sourceId":"pc-game-capture"') && replayText.includes('"x":0.45') && replayText.includes('"coordinateImageKey":"test-image-v1"'), 'reconnected SSE client should receive the latest fresh player position with its source image identity');
   replayController.abort();
 
 
