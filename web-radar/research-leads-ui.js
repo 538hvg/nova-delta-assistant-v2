@@ -72,6 +72,13 @@
     return '';
   }
 
+  function sourceIndependenceLabel(lead) {
+    if (lead.sourceIndependenceStatus === 'not_established') {
+      return '来源独立性：未确认；相似攻略不能按独立实测来源累加';
+    }
+    return '';
+  }
+
   function conflictKinds(lead) {
     const text = (lead.conflicts || []).join(' ');
     const kinds = [];
@@ -295,6 +302,8 @@
       if (precisionLabel) card.append(make('div', precisionLabel, 'research-lead-warning'));
       const evidenceLabel = evidenceScopeLabel(lead);
       if (evidenceLabel) card.append(make('div', evidenceLabel, 'research-lead-warning'));
+      const independenceLabel = sourceIndependenceLabel(lead);
+      if (independenceLabel) card.append(make('div', independenceLabel, 'research-lead-warning'));
       const reviewBucket = seasonBucket(lead);
       const reviewLabel = reviewBucket === 's12' ? '资料状态：S12时期来源线索（仍待实测）' :
         reviewBucket === 'historical' ? '资料状态：旧赛季/旧资料（不应直接用于当前路线）' :
