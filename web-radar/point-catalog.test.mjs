@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+const context={};
+vm.runInNewContext(fs.readFileSync(new URL('./point-catalog.js',import.meta.url),'utf8'),context);
+const api=context.NovaPointCatalog;
+const layer={id:'zero-dam-b1',map:'零号大坝'};
+const record={id:'p1',map:'零号大坝',type:'loot',name:'候选点',x:0.25,y:0.75,source:'manual:verified-in-game',coordinateImageKey:'layer:'+JSON.stringify({map:'零号大坝',id:'zero-dam-b1',image:'/maps/layers/zero-dam-b1.webp',width:1536,height:1370,sha256:'abc'})};
+
+test('catalog export/import preserves exact image identity',()=>{
+ const workspace={map:'零号大坝',maps:{'零号大坝':{points:[{...record,layerId:layer.id,verification:'verified'}]}}};
+ const exported=api.exportCatalog(workspace);
+ assert.equal(exported.records[0].coordinateImageKey,record.coordinateImageKey);
+ const merged=api.mergeCatalog({map:'零号大坝',maps:{}},exported,[layer]);
+ assert.equal(merged.added,1);
+ assert.equal(merged.workspace.maps['零号大坝'].points[0].coordinateImageKey,record.coordinateImageKey);
+ assert.equal(merged.workspace.maps['零号大坝'].points[0].coordinateStatus,'image-local');
+});
+
+test('legacy points remain explicitly unbound after round trip',()=>{
+ const legacy={...record};delete legacy.coordinateImageKey;
+ const exported=api.exportCatalog({maps:{'零号大坝':{points:[legacy]}}});
+ assert.equal(Object.hasOwn(exported.records[0],'coordinateImageKey'),false);
+ const merged=api.mergeCatalog({maps:{}},exported,[layer]);
+ assert.equal(merged.workspace.maps['零号大坝'].points[0].coordinateStatus,'legacy-unbound');
+});
+
+test('duplicate IDs are skipped without overwriting existing points',()=>{
+ const existing={...record,coordinateImageKey:'layer:old'};
+ const merged=api.mergeCatalog({maps:{'零号大坝':{points:[existing]}}},{schemaVersion:1,records:[record]},[layer]);
+ assert.equal(merged.added,0);
+ assert.equal(merged.duplicates,1);
+ assert.equal(merged.workspace.maps['零号大坝'].points[0].coordinateImageKey,'layer:old');
+});
+
+test('rejects oversized image identity and invalid layer ownership',()=>{
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,coordinateImageKey:'x'.repeat(2049)}]},[layer]),/图片身份字段无效/);
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,layerId:'other-map-layer'}]},[layer]),/楼层 ID 不存在/);
+});
+
+test('rejects duplicate IDs and invalid coordinate bounds',()=>{
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[record,{...record}]},[layer]),/重复 ID/);
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,x:1.2}]},[layer]),/坐标必须/);
+});
