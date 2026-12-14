@@ -44,6 +44,10 @@ jobs:
         run: node --check web-radar/audio-analysis.js
       - name: Test browser audio feature extraction
         run: node --test web-radar/audio-analysis.test.mjs
+      - name: Check point catalog syntax
+        run: node --check web-radar/point-catalog.js
+      - name: Test point catalog import/export and image identity
+        run: node --test web-radar/point-catalog.test.mjs
       - name: Check map coordinate guard syntax
         run: node --check web-radar/map-coordinate-guard.js
       - name: Test map coordinate readiness guard
