@@ -63,7 +63,7 @@ assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
   source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
   'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
-assert.equal(summary.total, 131, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates');
+assert.equal(summary.total, 141, 'the research registry should preserve the collected leads plus seven Zero Dam electronic-room candidates and ten historical Tide Prison red-loot candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
@@ -120,6 +120,11 @@ assert.ok(data.leads.filter(lead => lead.id.endsWith('-password-room')).every(le
   'password-room research must remain text-only until manually verified');
 assert.ok(data.passwordRoomPolicy?.rule?.includes('never be stored as permanent'),
   'daily passwords must not be treated as permanent POI data');
+const tideHistoricalRed = data.leads.filter(lead => lead.id.startsWith('tide-red-sea-tear-'));
+assert.equal(tideHistoricalRed.length, 10, 'ten historical Sea Tears candidate locations must remain individually reviewable');
+assert.ok(tideHistoricalRed.every(lead => lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
+  lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
+  'historical Tide Prison red-loot locations must remain unmapped and blocked pending S12 review');
 const electronicCandidates = data.leads.filter(lead => lead.category === 'container');
 assert.equal(electronicCandidates.length, 7, 'seven Zero Dam electronic-room research leads should be retained');
 assert.ok(electronicCandidates.every(lead =>
