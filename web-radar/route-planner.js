@@ -50,6 +50,11 @@
     return route.slice();
   }
 
+  // Overview sheets are visual references, not physical floors; never route between them and floor layers.
+  function isFloorNavigationLayer(layer){
+    return !!layer && typeof layer==='object' && layer.floor!=='总览' && layer.building!=='全图总览' && layer.kind!=='overview';
+  }
+
   function buildLayerPath(nodes,transitions,startId,endId){
     if(!Array.isArray(nodes)||!Array.isArray(transitions))return null;
     const byId=new Map();
@@ -100,5 +105,5 @@
     return {nodes:path,totalCost:costs.get(endId)};
   }
 
-  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath,routeForLayer};
+  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath,routeForLayer,isFloorNavigationLayer};
 })(typeof globalThis!=='undefined'?globalThis:this);
