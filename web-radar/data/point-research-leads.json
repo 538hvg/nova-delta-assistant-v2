@@ -498,6 +498,24 @@
       "sourceFreshness": "legacy_fusion_season_dataset",
       "modeScope": "zero_dam_ordinary",
       "versionScope": "Fusion-season legacy dataset"
+    },
+    {
+      "id": "dfloadout-tide-prison-current-2026-12-09",
+      "title": "潮汐监狱互动地图：楼层与28类物资图层",
+      "url": "https://dfloadout.gg/en/ban-do/nguc-giam-thuy-trieu",
+      "publishedAt": "2026-12-09",
+      "notes": "第三方互动地图12月3日加入潮汐监狱，12月9日更新室内定位，支持1F至4F。图层标记数量：保险箱15、小保险箱25、隐藏物资5、抽屉20、储物柜7、大工具盒21、电脑8、电脑机箱17、登山包23、大武器箱17、弹药箱16、服务器11、高级储物箱25、工具柜29、高级旅行箱26、飞行箱10、快递箱47、旅行袋28、鸟窝10、手提箱22、DF Clam31、厕所20、普通武器箱5、医疗包11、医疗物资堆7、野外物资箱15、衣服26、电脑包7。为地图标记，不代表每局刷新；楼层筛选存在，但搜索摘要未提供每个点的逐项坐标。模式/国服版本一致性仍需核验。",
+      "sourceFreshness": "current_interactive_map_updated_2026-12-09",
+      "modeScope": "Tide Prison Hard map layers; mode details to verify"
+    },
+    {
+      "id": "dgh-space-base-loot-route-crosscheck-2026-07-21",
+      "title": "航天基地容器分类与机密/绝密数量表",
+      "url": "https://www.deltagamehub.com/maps/space-base-loot-route",
+      "publishedAt": "2026-07-21",
+      "notes": "第三方整理的官方地图标记数量。机密239、绝密294容器标记；无需前置188/231；门卡容器32/44；行动开启容器19/19。28类数量表分别区分电脑、电脑机箱、服务器、电脑包、医疗包、医疗物资堆、实验服、弹药箱、普通/大型武器箱、工具柜、大工具盒、鸟窝、藏匿物、野外物资箱、衣服、旅行袋、高级旅行箱、手提箱、登山包、储物柜、高级储物箱、航空储物箱、快递箱、抽屉柜、垃圾箱。页面按13个官方区域锚点聚合；区域归属不等于楼层/入口或精确导航。统计日期较早，需当前客户端复核。",
+      "sourceFreshness": "2026-07-21 third-party dataset",
+      "modeScope": "Space City/航天基地 Operations Confidential and Classified"
     }
   ],
   "leads": [
