@@ -22,6 +22,7 @@ function validateCatalog(value,layers){
   if(p.verification!=null&&!VERIFICATIONS.includes(p.verification))throw new Error(label+'：核验状态无效');
   if(p.category!=null&&!CATEGORIES.includes(p.category))throw new Error(label+'：重点分类无效');
   if(p.spawnBehavior!=null&&!SPAWN_BEHAVIORS.includes(p.spawnBehavior))throw new Error(label+'：刷新机制无效');
+  if(p.coordinateImageKey!=null&&(typeof p.coordinateImageKey!=='string'||p.coordinateImageKey.length>2048))throw new Error(label+'：图片身份字段无效');
   const count=(counts.get(p.map)||0)+1;counts.set(p.map,count);
   if(count>2000)throw new Error(p.map+'：单张地图最多允许 2000 个点位');
   const identity=p.map+'|'+p.id;
@@ -41,7 +42,7 @@ function mergeCatalog(workspace,catalog,layers){
   const map=next.maps[record.map]||(next.maps[record.map]={image:null,points:[],route:[],player:null});
   if(!Array.isArray(map.points))map.points=[];
   if(map.points.some(point=>point.id===record.id)){duplicates++;continue;}
-  const point={id:record.id,type:record.type,name:record.name,x:record.x,y:record.y,mode:record.mode||'all',floor:record.floor||'',layerId:record.layerId||null,subtype:record.subtype||'',condition:record.condition||'',source:record.source,verification:record.verification||'unverified',category:record.category||'other',spawnBehavior:record.spawnBehavior||'unknown',updatedAt:Number.isFinite(record.updatedAt)?record.updatedAt:Date.now()};
+  const point={id:record.id,type:record.type,name:record.name,x:record.x,y:record.y,mode:record.mode||'all',floor:record.floor||'',layerId:record.layerId||null,subtype:record.subtype||'',condition:record.condition||'',source:record.source,verification:record.verification||'unverified',category:record.category||'other',spawnBehavior:record.spawnBehavior||'unknown',...(typeof record.coordinateImageKey==='string'?{coordinateImageKey:record.coordinateImageKey}:{}),coordinateStatus:record.coordinateImageKey?'image-local':'legacy-unbound',updatedAt:Number.isFinite(record.updatedAt)?record.updatedAt:Date.now()};
   map.points.push(point);added++;
  }
  return {workspace:next,added,duplicates};
@@ -52,7 +53,7 @@ function exportCatalog(workspace){
   if(!MAPS.includes(mapName))continue;
   for(const point of map.points||[]){
    if(!point||!TYPES.includes(point.type))continue;
-   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',layerId:point.layerId||null,subtype:point.subtype||'',condition:point.condition||'',source:point.source||'manual:user-entered',verification:point.verification||'unverified',category:CATEGORIES.includes(point.category)?point.category:'other',spawnBehavior:SPAWN_BEHAVIORS.includes(point.spawnBehavior)?point.spawnBehavior:'unknown',updatedAt:point.updatedAt||Date.now()});
+   records.push({id:point.id,map:mapName,type:point.type,name:point.name,x:point.x,y:point.y,mode:point.mode||'all',floor:point.floor||'',layerId:point.layerId||null,subtype:point.subtype||'',condition:point.condition||'',source:point.source||'manual:user-entered',verification:point.verification||'unverified',category:CATEGORIES.includes(point.category)?point.category:'other',spawnBehavior:SPAWN_BEHAVIORS.includes(point.spawnBehavior)?point.spawnBehavior:'unknown',...(typeof point.coordinateImageKey==='string'?{coordinateImageKey:point.coordinateImageKey}:{}),updatedAt:point.updatedAt||Date.now()});
   }
  }
  return {schemaVersion:1,generatedAt:new Date().toISOString(),coordinateSystem:'normalized-map-image-0-to-1',records};
