@@ -19,11 +19,14 @@ function features(time,frequency,previous,sampleRate=48000){
   low_band_ratio:bandTotal?low/bandTotal:0,mid_band_ratio:bandTotal?mid/bandTotal:0,high_band_ratio:bandTotal?high/bandTotal:0,
   zero_crossing_rate:crossings/Math.max(1,time.length-1)};
 }
-function isTransient(x,noiseFloor,lastEventAt,now){
- return x.rms>Math.max(.018,noiseFloor*2.8)&&x.peak>Math.max(.055,noiseFloor*6)&&x.flux>.0018&&now-lastEventAt>=280;
+function isTransientSignal(x,noiseFloor){
+ return x.rms>Math.max(.018,noiseFloor*2.8)&&x.peak>Math.max(.055,noiseFloor*6)&&x.flux>.0018;
 }
-function updateNoiseFloor(noiseFloor,rms,isCandidate){
- if(isCandidate)return noiseFloor;
+function isTransient(x,noiseFloor,lastEventAt,now){
+ return isTransientSignal(x,noiseFloor)&&now-lastEventAt>=280;
+}
+function updateNoiseFloor(noiseFloor,rms,isTransientLike){
+ if(isTransientLike)return noiseFloor;
  const level=Number.isFinite(rms)?Math.max(0,Math.min(rms,.04)):0;
  return noiseFloor*.985+level*.015;
 }
@@ -94,7 +97,7 @@ function validateCollection(data){
  const ids=new Set();data.sessions.forEach((session,index)=>{const result=validateDataset(session);if(!result.valid)errors.push('场次 '+(index+1)+'：'+result.errors.join('；'));if(!session.dataset_id||ids.has(session.dataset_id))errors.push('场次 '+(index+1)+'：场次 ID 缺失或重复');ids.add(session.dataset_id)});
  return {valid:errors.length===0,errors};
 }
-api.features=features;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
+api.features=features;api.isTransientSignal=isTransientSignal;api.isTransient=isTransient;api.updateNoiseFloor=updateNoiseFloor;api.rhythmHint=rhythmHint;api.groupEventSequences=groupEventSequences;api.validateDataset=validateDataset;api.validateCollection=validateCollection;
 function init(){
  const $=id=>document.getElementById(id);
  const panel=$('pcCapturePanel');
@@ -141,8 +144,9 @@ function init(){
   const x=features(time,spectrum,lastSpectrum,context.sampleRate),now=performance.now();
   lastSpectrum=new Float32Array(spectrum.length);
   for(let i=0;i<spectrum.length;i++)lastSpectrum[i]=Number.isFinite(spectrum[i])?Math.pow(10,spectrum[i]/20):0;
-  const candidate=isTransient(x,noiseFloor,lastEventAt,now);
-  noiseFloor=updateNoiseFloor(noiseFloor,x.rms,candidate);
+  const transientLike=isTransientSignal(x,noiseFloor);
+  const candidate=transientLike&&now-lastEventAt>=280;
+  noiseFloor=updateNoiseFloor(noiseFloor,x.rms,transientLike);
   if(candidate){lastEventAt=now;addEvent(x,now)}
   status.textContent='本机声音分析 '+(context.state==='running'?'运行中':'已暂停')+' · 候选事件 '+eventIndex+'。枪声/爆炸等也可能触发，不能视为脚步。';
   raf=requestAnimationFrame(frame);
