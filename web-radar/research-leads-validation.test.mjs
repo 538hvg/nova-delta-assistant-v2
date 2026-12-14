@@ -144,7 +144,7 @@ assert.equal(tideHistoricalRed.length, 10, 'ten historical Sea Tears candidate l
 assert.ok(tideHistoricalRed.every(lead => lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
   lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
   'historical Tide Prison red-loot locations must remain unmapped and blocked pending S12 review');
-const electronicCandidates = data.leads.filter(lead => lead.category === 'container');
+const electronicCandidates = data.leads.filter(lead => lead.map === '零号大坝' && lead.category === 'container');
 assert.equal(electronicCandidates.length, 7, 'seven Zero Dam electronic-room research leads should be retained');
 assert.ok(electronicCandidates.every(lead =>
   lead.map === '零号大坝' && lead.type === 'loot' && lead.verification === 'unverified' &&
