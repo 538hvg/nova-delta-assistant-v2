@@ -97,6 +97,7 @@ assert.equal(sequenceGroups.length,3,'large gaps split independent transient seq
 assert.equal(sequenceGroups[0].event_count,3,'nearby events form one time sequence');
 assert.equal(sequenceGroups[0].duration_ms,700,'sequence duration spans first to last event');
 assert.equal(sequenceGroups[0].interval_ms,350,'sequence reports average event interval');
+assert.equal(sequenceGroups[0].rhythm_note,rhythm([0,350,700]).note,'sequence exposes its non-classifying rhythm hint');
 assert.match(sequenceGroups[0].note,/不代表脚步确认/,'time grouping must not claim semantic classification');
 assert.equal(groupSequences([123])[0].event_count,1,'a single transient remains a one-event group');
 assert.equal(groupSequences([]).length,0,'empty input yields no groups');
