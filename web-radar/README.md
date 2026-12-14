@@ -71,6 +71,9 @@ Automatic positioning remains experimental and has not been validated against re
 - Do not invent coordinates. Text research leads are not map coordinates or confirmed spawn guarantees.
 - Only current-season, current-mode information may enter the active route database after verification. Historical or time-limited material must remain clearly labeled and excluded from route planning.
 - Keep calibration scoped to the exact map image, building, floor, crop, and capture geometry.
+- New manual points and PC position telemetry carry an image-identity key. Floor-layer keys include the registered layer ID, path, dimensions, and manifest SHA-256; full-map keys include the normalized image path, dimensions, and a sampled pixel fingerprint.
+- Points and player coordinates without a matching key for the currently loaded image are preserved in workspace data but excluded from the visible map, route ordering, and cross-floor transition endpoints. Re-mark legacy points on the current image rather than silently carrying their old normalized coordinates forward.
+- The 18 Zero Dam community-reference points use a 4096×3072 official-overview coordinate basis and are not automatically bound to the 1536×1536 map slot or any overview fallback. They remain pending re-location until the exact source image is restored and checked.
 - Do not connect floors without a verified stair/elevator/ladder transition.
 - Do not include protocol containers or Golden Bird Nest reward chains in the active database.
 - Zero Dam has no confirmed map-exclusive red-tier item; ordinary random red-item candidates must not be mislabeled as Zero Dam exclusives.
