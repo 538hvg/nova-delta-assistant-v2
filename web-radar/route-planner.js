@@ -59,13 +59,17 @@
     }
     if(!byId.has(startId)||!byId.has(endId))return null;
     const edges=new Map([...byId.keys()].map(id=>[id,[]]));
+    // A route must be traceable to one unambiguous, explicitly identified transition.
+    // If an ID is duplicated, ignore every edge using that ID rather than guessing.
+    const idCounts=new Map();
+    for(const edge of transitions)if(edge&&typeof edge.id==='string'&&edge.id.length>0&&edge.id.length<=128)idCounts.set(edge.id,(idCounts.get(edge.id)||0)+1);
     for(const edge of transitions){
-      if(!edge||edge.verified!==true||!byId.has(edge.from)||!byId.has(edge.to))continue;
+      if(!edge||typeof edge.id!=='string'||!edge.id||edge.id.length>128||idCounts.get(edge.id)!==1||edge.verified!==true||!byId.has(edge.from)||!byId.has(edge.to)||edge.from===edge.to)continue;
       if(byId.get(edge.from).layerId===byId.get(edge.to).layerId)continue;
       const cost=edge.cost;
       if(!Number.isFinite(cost)||cost<0||cost>100000)continue;
-      edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id||null});
-      edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id||null});
+      edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id});
+      edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id});
     }
     const costs=new Map([[startId,0]]),previous=new Map(),visited=new Set();
     while(true){
