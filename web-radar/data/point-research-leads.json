@@ -3221,7 +3221,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "guide_estimate_not_verified_per_match_count"
     },
     {
       "id": "zero-electronic-west-control-servers",
@@ -3249,7 +3257,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "guide_estimate_not_verified_per_match_count"
     },
     {
       "id": "zero-electronic-west-control-computer",
@@ -3277,7 +3293,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "guide_estimate_not_verified_per_match_count"
     },
     {
       "id": "zero-electronic-west-office-case",
@@ -3304,7 +3328,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "guide_estimate_not_verified_per_match_count"
     },
     {
       "id": "zero-electronic-west-lever-room-unresolved",
@@ -3334,7 +3366,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "unresolved_do_not_include_in_count"
     },
     {
       "id": "zero-electronic-east-equipment-room-unresolved",
@@ -3364,7 +3404,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "unresolved_do_not_include_in_count"
     },
     {
       "id": "zero-electronic-east-archive-room-unresolved",
@@ -3394,7 +3442,15 @@
       },
       "candidateLocationPattern": "unknown",
       "perMatchSelection": "unknown",
-      "contentAvailability": "unknown"
+      "contentAvailability": "unknown",
+      "evidenceScope": "room_level_candidate",
+      "sourceFreshness": "pre_s12_or_undated",
+      "currentClientStatus": "not_rechecked",
+      "reviewFlags": [
+        "room_candidate_only",
+        "current_client_recheck_required"
+      ],
+      "countMeaning": "unresolved_do_not_include_in_count"
     },
     {
       "id": "zero-neutron-barracks-hacker-room",
