@@ -256,188 +256,208 @@
         {
           "categoryId": "safe",
           "status": "needs_current_verification",
-          "note": "好游快爆资源图层列出保险箱15个标记；该页面未在文本中拆分普通/机密、固定门卡/随机候选，也未逐点列出坐标，先作为数量线索待模式复核。",
+          "note": "好游快爆资源图层列出保险箱15个标记；该页面未在文本中拆分普通/机密、固定门卡/随机候选，也未逐点列出坐标，先作为数量线索待模式复核。 交叉核对补充：Delta Game Hub旧数据表：普通/机密15/15；好游快爆文本图层15个，数量一致但门卡/随机拆分未知。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
-            "3839-zero-dam-resource-layer-counts-2026-12-15"
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "small_safe",
           "status": "needs_current_verification",
-          "note": "好游快爆图层列出小保险箱5个标记；与保险箱分开统计，但模式/难度和逐点位置尚未从页面文本确认。",
+          "note": "好游快爆图层列出小保险箱5个标记；与保险箱分开统计，但模式/难度和逐点位置尚未从页面文本确认。 交叉核对补充：Delta Game Hub旧数据表：普通/机密3/5；好游快爆图层5个。普通行动数量冲突，需核查。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
-            "3839-zero-dam-resource-layer-counts-2026-12-15"
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "server",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出服务器9个标记；Delta Force Maps也确认服务器为独立容器图层。当前先记录图层数量，尚未提取逐个房间坐标及模式分支。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出服务器9个标记；Delta Force Maps也确认服务器为独立容器图层。当前先记录图层数量，尚未提取逐个房间坐标及模式分支。 交叉核对补充：Delta Game Hub旧数据表：普通/机密9/9；好游快爆图层9个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "SRC-ZD-004",
             "SRC-ZD-005",
             "SRC-ZD-008",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "computer",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出电脑19个标记；电脑终端与服务器、电脑机箱分开统计。逐点区域/楼层尚未提取。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出电脑19个标记；电脑终端与服务器、电脑机箱分开统计。逐点区域/楼层尚未提取。 交叉核对补充：Delta Game Hub旧数据表：普通/机密17/17；好游快爆图层19个。数量冲突，需核查。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "SRC-ZD-004",
             "SRC-ZD-005",
             "SRC-ZD-008",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "pc_case",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出电脑机箱22个标记；不可与电脑终端合并。尚未取得逐点房间/楼层清单。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出电脑机箱22个标记；不可与电脑终端合并。尚未取得逐点房间/楼层清单。 交叉核对补充：Delta Game Hub旧数据表：普通/机密18/20；好游快爆图层22个。数量冲突，需核查。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "SRC-ZD-004",
             "SRC-ZD-008",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "weapon_crate",
           "status": "candidate_found",
-          "note": "好游快爆图层分别列出普通武器箱4个、大武器箱11个；当前29类审核表暂未将大武器箱拆成独立类别，故保留两种子类型数量，不能只按普通武器箱总数理解。",
+          "note": "好游快爆图层分别列出普通武器箱4个、大武器箱11个；当前29类审核表暂未将大武器箱拆成独立类别，故保留两种子类型数量，不能只按普通武器箱总数理解。 交叉核对补充：Delta Game Hub普通/机密普通武器箱3/4、大武器箱11/11；好游快爆分别4和11。普通行动普通武器箱计数冲突，且必须保留大小箱子子类型。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "ammo_crate",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出弹药箱13个标记；模式/难度分支及逐点区域仍需核对。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出弹药箱13个标记；模式/难度分支及逐点区域仍需核对。 交叉核对补充：Delta Game Hub普通/机密13/13；好游快爆13个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "tool_cabinet",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出工具柜21个标记；等离子切割机容器渠道线索不等于这些工具柜每局必刷高价值物资。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出工具柜21个标记；等离子切割机容器渠道线索不等于这些工具柜每局必刷高价值物资。 交叉核对补充：Delta Game Hub普通/机密17/17；好游快爆21个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3dm-plasma-zero-dam-2026-11-17",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "large_toolbox",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出大工具盒24个标记；逐点坐标和模式分支尚未拆出。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出大工具盒24个标记；逐点坐标和模式分支尚未拆出。 交叉核对补充：Delta Game Hub普通/机密21/21；好游快爆24个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "medical_supply_pile",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出医疗物资堆7个标记；另有医疗包9个标记，医疗包归入医疗箱/医疗容器待细分名称，不能与医疗物资堆合并。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出医疗物资堆7个标记；另有医疗包9个标记，医疗包归入医疗箱/医疗容器待细分名称，不能与医疗物资堆合并。 交叉核对补充：Delta Game Hub普通/机密5/7；好游快爆7个。普通行动数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
-            "3839-zero-dam-resource-layer-counts-2026-12-15"
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "medical_box",
           "status": "candidate_found",
-          "note": "好游快爆图层列出医疗包9个标记；原工具分类名称与游戏内医疗箱/药品保温箱可能不完全一一对应，先作为医疗容器候选，需图标核验。",
+          "note": "好游快爆图层列出医疗包9个标记；原工具分类名称与游戏内医疗箱/药品保温箱可能不完全一一对应，先作为医疗容器候选，需图标核验。 交叉核对补充：Delta Game Hub医疗包9/9；好游快爆医疗包9个。类别名称是否等同游戏内医疗箱仍需核验。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
-            "3839-zero-dam-resource-layer-counts-2026-12-15"
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "storage_container",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出高级储物箱2个标记；需与普通储物箱分开，页面文本未列普通储物箱数量。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出高级储物箱2个标记；需与普通储物箱分开，页面文本未列普通储物箱数量。 交叉核对补充：Delta Game Hub高级储物箱普通/机密1/1；好游快爆图层2个。数量冲突，需确认是否同一类别。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "dailiantong-s12-neutron-open-spawns-2026-11-18",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出抽屉柜6个标记；未提取逐点坐标。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出抽屉柜6个标记；未提取逐点坐标。 交叉核对补充：Delta Game Hub普通/机密抽屉柜4/4；好游快爆6个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "locker",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出储物柜13个标记；该分类与抽屉柜分开。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出储物柜13个标记；该分类与抽屉柜分开。 交叉核对补充：Delta Game Hub普通/机密储物柜13/5；好游快爆13个。机密行动数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "backpack",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出旅行袋23个、登山包1个标记；两种包类分别保留，当前审核类别暂合并展示但后续应拆分子类型。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出旅行袋23个、登山包1个标记；两种包类分别保留，当前审核类别暂合并展示但后续应拆分子类型。 交叉核对补充：Delta Game Hub登山包1/1、旅行袋18/18；好游快爆登山包1、旅行袋23。登山包一致，旅行袋数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "suitcase",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出高级旅行箱6个、手提箱9个标记；需保持高级旅行箱与手提箱子类型区别，尚未提取逐点位置。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出高级旅行箱6个、手提箱9个标记；需保持高级旅行箱与手提箱子类型区别，尚未提取逐点位置。 交叉核对补充：Delta Game Hub高级旅行箱6/6、手提箱8/9；好游快爆高级旅行箱6、手提箱9。手提箱普通行动数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "delivery_box",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出快递箱8个标记；逐点坐标尚未提取。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出快递箱8个标记；逐点坐标尚未提取。 交叉核对补充：Delta Game Hub普通/机密快递箱5/5；好游快爆8个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "aviation_storage",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出航空储物箱6个标记；与普通高级储物箱分开。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出航空储物箱6个标记；与普通高级储物箱分开。 交叉核对补充：Delta Game Hub普通/机密航空储物箱6/6；好游快爆6个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "dailiantong-s12-neutron-open-spawns-2026-11-18",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "outdoor_supply_box",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出野外物资箱13个标记；与露天大红刷新候选是不同图层。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出野外物资箱13个标记；与露天大红刷新候选是不同图层。 交叉核对补充：Delta Game Hub普通/机密12/12；好游快爆13个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
           "categoryId": "hidden_cache",
-          "status": "candidate_found",
-          "note": "好游快爆图层列出藏匿物10个标记；垃圾箱5个、水泥车6个另作子类/地图机制容器，不并入藏匿物数量。",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出藏匿物10个标记；垃圾箱5个、水泥车6个另作子类/地图机制容器，不并入藏匿物数量。 交叉核对补充：Delta Game Hub普通/机密藏匿物10/10；好游快爆10个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         },
         {
@@ -452,15 +472,16 @@
         {
           "categoryId": "bird_nest",
           "status": "candidate_found",
-          "note": "好游快爆图层列出普通鸟窝22个标记；仅记录普通鸟窝容器，黄金鸟窝及其奖励链排除。",
+          "note": "好游快爆图层列出普通鸟窝22个标记；仅记录普通鸟窝容器，黄金鸟窝及其奖励链排除。 交叉核对补充：Delta Game Hub普通/机密22/22；好游快爆22个。仅普通鸟窝，黄金鸟窝奖励链排除。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
-            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002"
           ]
         }
       ],
       "auditUpdatedAt": "2026-12-15",
-      "auditScope": "第一轮公开来源查漏；不是当前客户端实测"
+      "auditScope": "零号大坝28类容器清单与两套第三方地图标记交叉核对；统计口径冲突保留，非国服逐点实测"
     },
     {
       "map": "长弓溪谷",
@@ -1636,6 +1657,7 @@
   },
   "referenceNotes": [
     "第三方互动地图资源分类可作为查漏目录线索，不能直接视为当前国服实测坐标。",
-    "地图、模式、赛季和活动有效性必须逐项核实后才能进入当前路线数据。"
+    "地图、模式、赛季和活动有效性必须逐项核实后才能进入当前路线数据。",
+    "零号大坝Delta Game Hub普通/机密28类容器统计与好游快爆图层标记存在多项数量差异；不取平均、不静默覆盖，按类别保留来源口径并待当前客户端逐点复核。"
   ]
 }
