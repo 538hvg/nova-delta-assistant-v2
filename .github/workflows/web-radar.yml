@@ -28,6 +28,8 @@ jobs:
         run: node --test web-radar/route-planner.test.mjs
       - name: Check map/floor calibration store syntax
         run: node --check web-radar/calibration-store.js
+      - name: Test calibration image identity invalidation
+        run: node --test web-radar/calibration-store.test.mjs
       - name: Check local minimap vision syntax
         run: node --check web-radar/vision.js
       - name: Check voice command module syntax
