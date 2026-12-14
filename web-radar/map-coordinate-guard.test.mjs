@@ -9,6 +9,11 @@ const source = fs.readFileSync(path.join(root, 'map-coordinate-guard.js'), 'utf8
 const context = {};
 vm.runInNewContext(source, context);
 const canUse = context.NovaMapCoordinateGuard.canUseMapCoordinates;
+const getMode = context.NovaMapCoordinateGuard.getMapCoordinateMode;
+assert.equal(getMode({ imageLoaded: false }), 'blocked-no-image');
+assert.equal(getMode({ imageLoaded: true, layerSelected: false }), 'map-local-uv');
+assert.equal(getMode({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'pending' }), 'blocked-layer-image');
+assert.equal(getMode({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'ready' }), 'layer-local-uv');
 assert.equal(canUse({ imageLoaded: false, layerSelected: false, layerImageLoadState: 'none' }), false);
 assert.equal(canUse({ imageLoaded: true, layerSelected: false, layerImageLoadState: 'none' }), true);
 assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadState: 'pending' }), false);
@@ -22,4 +27,6 @@ assert.ok(app.includes('const target=mapPoint(e);if(!target)'), 'world calibrati
 assert.ok(app.includes("if(!mapCoordinatesReady()){$('routeText').textContent='无法生成地图路线"), 'route generation must require a valid loaded map image');
 assert.ok(app.includes('const next=mapPoint(e);if(next){Object.assign(p,next)'), 'marker dragging must ignore unavailable map coordinates');
 assert.ok(app.includes("if(!current().transitions.some(t=>t.verified))"), 'cross-floor route must require verified transitions');
+assert.ok(app.includes('手动标记仅保存为当前楼层图片的局部坐标'), 'floor-layer coordinates must be labelled as layer-local, not globally calibrated');
+assert.ok(app.includes('不代表已核实的游戏世界坐标'), 'overview coordinates must not be described as verified world coordinates');
 console.log('Map coordinate guard tests passed.');
