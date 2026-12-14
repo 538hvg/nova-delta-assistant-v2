@@ -100,6 +100,15 @@ const inconsistentWindow=structuredClone(validDataset);inconsistentWindow.captur
 assert.ok(validateDataset(inconsistentWindow).errors.some(x=>x.includes('时长与采样率')),'inconsistent capture metadata is rejected');
 const missingLabelTime=structuredClone(validDataset);delete missingLabelTime.events[0].labelled_elapsed_ms;
 assert.ok(validateDataset(missingLabelTime).errors.some(x=>x.includes('标注时间')),'human labels require annotation timestamps');
+const invalidReviewState=structuredClone(validDataset);invalidReviewState.events[0].review_status='approved';
+assert.ok(validateDataset(invalidReviewState).errors.some(x=>x.includes('复核状态')),'unknown review states are rejected');
+const missingReviewTime=structuredClone(validDataset);missingReviewTime.events[0].review_status='confirmed';
+assert.ok(validateDataset(missingReviewTime).errors.some(x=>x.includes('缺少有效复核时间')),'confirmed labels require a review timestamp');
+const earlyReviewTime=structuredClone(validDataset);earlyReviewTime.events[0].review_status='needs_review';earlyReviewTime.events[0].reviewed_elapsed_ms=499;
+assert.ok(validateDataset(earlyReviewTime).errors.some(x=>x.includes('早于人工标注')),'review timestamps cannot precede annotation timestamps');
+for(const state of ['confirmed','needs_review']){const reviewed=structuredClone(validDataset);reviewed.events[0].review_status=state;reviewed.events[0].reviewed_elapsed_ms=600;assert.equal(validateDataset(reviewed).valid,true,'valid timestamp is accepted for review state '+state)}
+const pendingReview=structuredClone(validDataset);pendingReview.events[0].review_status='pending';
+assert.equal(validateDataset(pendingReview).valid,true,'pending review does not require a completed review timestamp');
 const duplicate={...validDataset,events:[...validDataset.events,{...validDataset.events[0]}]};
 assert.ok(validateDataset(duplicate).errors.some(x=>x.includes('重复')),'duplicate event IDs are rejected');
 const badFeature=structuredClone(validDataset);badFeature.events[0].features.high_band_ratio=2;
