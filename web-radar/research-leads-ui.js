@@ -38,6 +38,43 @@
         .filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
     });
   }
+  function appendSourceDetails(card, lead) {
+    const sourceMap = new Map(dataset.sources.map(source => [source.id, source]));
+    const section = make('div', null, 'research-lead-sources');
+    section.style.cssText = 'margin-top:7px;padding-top:7px;border-top:1px solid #24384a;font-size:11px;color:#a9bdcc';
+    const heading = make('strong', '来源明细（' + (lead.sourceIds || []).length + ' 条登记来源）');
+    heading.style.display = 'block';
+    heading.style.marginBottom = '4px';
+    section.append(heading);
+    for (const id of lead.sourceIds || []) {
+      const source = sourceMap.get(id);
+      const row = make('div', null);
+      row.style.cssText = 'margin:4px 0;line-height:1.5;overflow-wrap:anywhere';
+      if (!source) {
+        row.textContent = '未解析来源：' + id;
+      } else {
+        const title = make('a', source.title || id);
+        title.href = source.url;
+        title.target = '_blank';
+        title.rel = 'noopener noreferrer';
+        title.style.color = '#75d8e7';
+        row.append(title);
+        const date = source.publishedAt ? ' · ' + source.publishedAt : ' · 发布时间未登记';
+        row.append(make('span', date));
+        if (source.notes) {
+          const note = make('div', source.notes);
+          note.style.cssText = 'color:#91a6b8;margin-left:8px';
+          row.append(note);
+        }
+      }
+      section.append(row);
+    }
+    if ((lead.sourceIds || []).length > 1) {
+      section.append(make('div', '注意：多条来源可能互相转载，不等于多次独立实测。', 'research-lead-warning'));
+    }
+    card.append(section);
+  }
+
   function fillPointForm(lead) {
     const sourceMap = new Map(dataset.sources.map(source => [source.id, source]));
     const sourceText = (lead.sourceIds || []).map(id => {
@@ -105,6 +142,7 @@
       if (lead.modeApplicability) card.append(make('div','模式适用性：'+lead.modeApplicability,'research-lead-warning'));
       if (lead.seasonReview?.note) card.append(make('div','赛季复核：'+lead.seasonReview.note,'research-lead-warning'));
       if (lead.conflicts?.length) card.append(make('div','存在来源冲突：'+lead.conflicts.join('；'),'research-lead-warning'));
+      appendSourceDetails(card, lead);
       const button = make('button','带入点位表单','research-lead-use');
       button.type = 'button';
       button.addEventListener('click',() => fillPointForm(lead));
