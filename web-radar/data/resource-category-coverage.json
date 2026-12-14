@@ -1305,9 +1305,10 @@
         {
           "categoryId": "key_rooms",
           "status": "candidate_found",
-          "note": "社区钥匙目录称10把房间钥匙对应13个Locked Point标记；逐个房间和当前门禁仍需复核。",
+          "note": "已拆出13处钥匙卡使用门/房间候选（含卸货区监视室、监狱服务器房、顶层办公室、人偶复制室、典狱长收藏室、医疗实验区多间、食堂洗碗间、水位控制室及3处格赫罗斯审判卡房），楼层/分区来自2026-11-26日文攻略。它们是钥匙使用位置，不是钥匙物品刷新点；国服版本一致性需复核。",
           "evidenceSources": [
-            "deltaforce-th-tide-keycards-2026-10-31"
+            "deltaforce-th-tide-keycards-2026-10-31",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
           ]
         },
         {
@@ -1716,10 +1717,10 @@
   "existingDatasetSnapshot": {
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
-    "leadCount": 141,
-    "sourceCount": 68,
+    "leadCount": 154,
+    "sourceCount": 69,
     "leadCategoryCounts": {
-      "card": 66,
+      "card": 79,
       "valuable": 68,
       "container": 7
     },
