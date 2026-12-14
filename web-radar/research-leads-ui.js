@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const MAPS = ['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站'];
+  const MAPS = ['全部地图','零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站'];
   const $ = id => document.getElementById(id);
   const make = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -30,7 +30,7 @@
     if (!dataset) return [];
     const query = searchText.trim().toLocaleLowerCase();
     return dataset.leads.filter(lead => {
-      if (lead.map !== selectedMap()) return false;
+      if (selectedMap() !== '全部地图' && lead.map !== selectedMap()) return false;
       if (category !== 'all' && lead.category !== category) return false;
       if (seasonFilter !== 'all' && seasonBucket(lead) !== seasonFilter) return false;
       if (!query) return true;
@@ -109,16 +109,26 @@
     if (!panel || !dataset) return;
     const leads = matchingLeads();
     const summary = $('researchLeadSummary');
-    const mapLeads = dataset.leads.filter(lead => lead.map === selectedMap());
+    const mapLeads = dataset.leads.filter(lead => selectedMap() === '全部地图' || lead.map === selectedMap());
     const s12Count = mapLeads.filter(lead => seasonBucket(lead) === 's12').length;
     const historicalCount = mapLeads.filter(lead => seasonBucket(lead) === 'historical').length;
     const recheckCount = mapLeads.filter(lead => seasonBucket(lead) === 'recheck').length;
     const conflictCount = mapLeads.filter(lead => lead.conflicts?.length > 0).length;
     const multiSourceCount = mapLeads.filter(lead => (lead.sourceIds?.length || 0) > 1).length;
-    summary.textContent = selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
-      ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
-      recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
-      ' 条。全部仍未映射坐标、未实测确认。';
+    const mapBreakdown = MAPS.filter(map => map !== '全部地图').map(map => {
+      const count = dataset.leads.filter(lead => lead.map === map).length;
+      return map + ' ' + count;
+    }).join(' · ');
+    summary.textContent = selectedMap() === '全部地图'
+      ? '六图并行视图：当前筛选 ' + leads.length + ' / 共 ' + mapLeads.length +
+        ' 条；S12时期来源 ' + s12Count + '、旧赛季/旧资料 ' + historicalCount +
+        '、版本或实机待复核 ' + recheckCount + '；来源冲突 ' + conflictCount +
+        '、多来源 ' + multiSourceCount + '。分布：' + mapBreakdown +
+        '。全部仍未映射坐标、未实测确认。'
+      : selectedMap() + '：当前筛选 ' + leads.length + ' 条 / 本图共 ' + mapLeads.length +
+        ' 条；S12时期来源 ' + s12Count + ' 条、旧赛季/旧资料 ' + historicalCount + ' 条、版本或实机待复核 ' +
+        recheckCount + ' 条；有来源冲突 ' + conflictCount + ' 条、多来源 ' + multiSourceCount +
+        ' 条。全部仍未映射坐标、未实测确认。';
     const list = $('researchLeadList');
     list.replaceChildren();
     if (!leads.length) {
@@ -128,6 +138,7 @@
     for (const lead of leads) {
       const card = make('div',null,'research-lead-card');
       const top = make('div',null,'research-lead-top');
+      if (selectedMap() === '全部地图') top.append(make('span',lead.map,'research-lead-tag'));
       top.append(make('strong',lead.name));
       const categoryLabel = lead.category === 'valuable' ? '大红候选' : lead.category === 'container' ? '电子容器候选' : '房卡候选';
       top.append(make('span',categoryLabel,'research-lead-tag'));
