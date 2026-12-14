@@ -63,13 +63,13 @@ assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
   source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
   'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
-assert.equal(summary.total, 187, 'the research registry should preserve all collected candidates, including seven Zero Dam electronic-room leads and nine S12-period Tide Prison red-loot candidates');
+assert.equal(summary.total, 196, 'the research registry should preserve all collected candidates, including seven Zero Dam electronic-room leads and nine S12-period Tide Prison red-loot candidates');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
   'every lead must explicitly state whether its game-mode applicability is known');
 const modeUnconfirmed = data.leads.filter(lead => lead.reviewFlags?.includes('mode_applicability_unconfirmed'));
-assert.equal(modeUnconfirmed.length, 163, 'all 149 leads with unconfirmed mode applicability must remain explicitly unconfirmed');
+assert.equal(modeUnconfirmed.length, 172, 'all leads with unconfirmed mode applicability must remain explicitly unconfirmed');
 assert.ok(modeUnconfirmed.every(lead => lead.modeApplicability.includes('不默认归入')),
   'unspecified modes must not silently default to standard or limited modes');
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
@@ -141,6 +141,19 @@ assert.ok(tideRegionInventories.every(lead =>
   lead.inventorySummary?.length && lead.reviewFlags.includes('historical_source_undated') &&
   lead.reviewFlags.includes('region_inventory_summary_not_individual_poi')),
   'regional inventory summaries must retain item details without being misrepresented as individual POIs or current spawns');
+const tideTypewriters = data.leads.filter(lead => lead.id.startsWith('tide-typewriter-'));
+assert.equal(tideTypewriters.length, 8, 'eight pre-S12 Remington typewriter candidate positions must remain separate');
+assert.ok(tideTypewriters.every(lead => lead.category === 'valuable' &&
+  lead.sourceIds.includes('51wan-tide-typewriter-2026-09-26') &&
+  lead.seasonReview.status === 'PRE_S12_HISTORICAL_CANDIDATE_RECHECK_S12' &&
+  lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
+  'Remington typewriter candidates must remain historical, sourced, and unmapped');
+const tideLargeSafeSummary = data.leads.find(lead => lead.id === 'tide-region-large-safe-distribution');
+assert.ok(tideLargeSafeSummary?.aggregationLevel === 'region_inventory_summary' &&
+  tideLargeSafeSummary.markerCountStatus === 'not_counted_to_avoid_double_counting' &&
+  tideLargeSafeSummary.coordinateStatus === 'not-mapped' &&
+  tideLargeSafeSummary.inventorySummary?.length,
+  'large-safe regional distribution must remain a summary, not ten mapped POIs');
 const tideUnderwaterZones = data.leads.filter(lead => lead.id.startsWith('tide-underwater-clam-'));
 assert.equal(tideUnderwaterZones.length, 3, 'Tide Prison underwater clam map illustrations must be preserved as three distinct zone groups');
 assert.ok(tideUnderwaterZones.every(lead => lead.aggregationLevel === 'zone_cluster_not_individual_poi' &&
