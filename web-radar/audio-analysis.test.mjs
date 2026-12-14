@@ -36,7 +36,11 @@ const validDataset={
  events:[{event_index:1,elapsed_ms:120,map:'zero-dam',label:'human_player_footstep',label_source:'human',labelled_elapsed_ms:500,
   features:{rms:.1,peak:.2,spectral_centroid:1200,spectral_flux:.03,low_band_ratio:.2,mid_band_ratio:.5,high_band_ratio:.3,zero_crossing_rate:.12}}]
 };
-assert.equal(validateDataset(validDataset).valid,true,'well-formed human-labelled sample is accepted');
+assert.equal(validateDataset(validDataset).valid,true,'legacy v3 human-labelled samples remain importable');
+const currentDataset=structuredClone(validDataset);currentDataset.schema='nova-audio-events-v4';currentDataset.feature_units={spectral_centroid:'Hz'};
+assert.equal(validateDataset(currentDataset).valid,true,'v4 samples declare spectral centroid units');
+const missingCentroidUnit=structuredClone(currentDataset);delete missingCentroidUnit.feature_units;
+assert.ok(validateDataset(missingCentroidUnit).errors.some(x=>x.includes('单位')),'v4 samples without centroid units are rejected');
 const silenceBands=structuredClone(validDataset);silenceBands.events[0].features.low_band_ratio=0;silenceBands.events[0].features.mid_band_ratio=0;silenceBands.events[0].features.high_band_ratio=0;
 assert.equal(validateDataset(silenceBands).valid,true,'zero in-band energy is valid and must not block export');
 const inconsistentWindow=structuredClone(validDataset);inconsistentWindow.capture.window_duration_ms=100;
