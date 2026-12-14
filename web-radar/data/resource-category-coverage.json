@@ -1016,10 +1016,11 @@
         {
           "categoryId": "valuable_container_loot",
           "status": "candidate_found",
-          "note": "地图资料按区域列出239/294个容器标记，并有门卡后高价值容器分类；不代表大红必出或单局全部刷新。",
+          "note": "地图资料按区域列出239/294个容器标记，并有门卡后高价值容器分类；不代表大红必出或单局全部刷新。 交叉来源补充：机密239、绝密294容器标记，其中无需前置188/231，门卡容器32/44，行动开启容器19/19；区域汇总，不是精确POI列表。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
-            "dgh-space-base-keycards-current-map"
+            "dgh-space-base-keycards-current-map",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
@@ -1055,169 +1056,193 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "航天基地容器图层包含保险箱；现有地图级攻略另有大保险箱数量线索，但仍需区分门卡后容器与可直接开启点。",
+          "note": "航天基地容器图层包含保险箱；现有地图级攻略另有大保险箱数量线索，但仍需区分门卡后容器与可直接开启点。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "互动地图分类包含小保险箱标记；尚未完成当前国服逐点和难度数量核验。",
+          "note": "互动地图分类包含小保险箱标记；尚未完成当前国服逐点和难度数量核验。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "server",
           "status": "candidate_found",
-          "note": "蓝室、黑室等区域的门卡后容器目录包含服务器；需与普通电脑、机箱分开统计。",
+          "note": "蓝室、黑室等区域的门卡后容器目录包含服务器；需与普通电脑、机箱分开统计。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "computer",
           "status": "candidate_found",
-          "note": "互动地图分类包含电脑终端标记；航天基地区域目录亦有服务器和电子资源，但尚无当前逐点完整坐标表。",
+          "note": "互动地图分类包含电脑终端标记；航天基地区域目录亦有服务器和电子资源，但尚无当前逐点完整坐标表。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "pc_case",
           "status": "candidate_found",
-          "note": "工业区等门卡后容器目录包含电脑机箱；互动地图亦单独标记Computer Case。",
+          "note": "工业区等门卡后容器目录包含电脑机箱；互动地图亦单独标记Computer Case。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "weapon_crate",
           "status": "candidate_found",
-          "note": "蓝室等门卡后容器目录包含大武器箱与普通武器箱；容器数量按区域统计，尚未转换成完整逐点坐标。",
+          "note": "蓝室等门卡后容器目录包含大武器箱与普通武器箱；容器数量按区域统计，尚未转换成完整逐点坐标。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "ammo_crate",
           "status": "candidate_found",
-          "note": "互动地图包含弹药箱分类，航天基地容器路线图覆盖军用容器类别；尚未完成逐点核对。",
+          "note": "互动地图包含弹药箱分类，航天基地容器路线图覆盖军用容器类别；尚未完成逐点核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "tool_cabinet",
           "status": "candidate_found",
-          "note": "中控区门卡后容器目录含工具柜；当前仅确认类别/区域候选。",
+          "note": "中控区门卡后容器目录含工具柜；当前仅确认类别/区域候选。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "large_toolbox",
           "status": "candidate_found",
-          "note": "蓝室门卡后容器目录含大工具盒；当前未完成逐个坐标和楼层清单。",
+          "note": "蓝室门卡后容器目录含大工具盒；当前未完成逐个坐标和楼层清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "medical_supply_pile",
           "status": "candidate_found",
-          "note": "互动地图包含医疗物资堆标记；尚未逐点核对当前楼层。",
+          "note": "互动地图包含医疗物资堆标记；尚未逐点核对当前楼层。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "medical_box",
           "status": "candidate_found",
-          "note": "浮力室门卡后容器目录含医疗包；互动地图另有医疗箱分类，需逐点复核。",
+          "note": "浮力室门卡后容器目录含医疗包；互动地图另有医疗箱分类，需逐点复核。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "storage_container",
           "status": "candidate_found",
-          "note": "中控、工业区及黑室门卡后容器目录包含高级储物箱；需与普通储物箱区分。",
+          "note": "中控、工业区及黑室门卡后容器目录包含高级储物箱；需与普通储物箱区分。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
           "status": "candidate_found",
-          "note": "工业区门卡后容器目录包含抽屉柜；未完成逐点坐标清单。",
+          "note": "工业区门卡后容器目录包含抽屉柜；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "locker",
           "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
         },
         {
           "categoryId": "backpack",
           "status": "candidate_found",
-          "note": "宿舍和浮力室门卡后容器目录包含登山包；需与电脑包和旅行包分开。",
+          "note": "宿舍和浮力室门卡后容器目录包含登山包；需与电脑包和旅行包分开。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "suitcase",
           "status": "candidate_found",
-          "note": "宿舍、浮力室门卡后容器目录含高级旅行箱；互动地图也区分旅行包、手提箱等容器。",
+          "note": "宿舍、浮力室门卡后容器目录含高级旅行箱；互动地图也区分旅行包、手提箱等容器。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "delivery_box",
           "status": "candidate_found",
-          "note": "工业区门卡后容器目录含快递箱；未完成逐点坐标清单。",
+          "note": "工业区门卡后容器目录含快递箱；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "aviation_storage",
           "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
         },
         {
           "categoryId": "outdoor_supply_box",
           "status": "candidate_found",
-          "note": "航天基地地图路线工具按野外隐藏箱/军用物资分类；需要确认具体容器名与点位。",
+          "note": "航天基地地图路线工具按野外隐藏箱/军用物资分类；需要确认具体容器名与点位。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
           "categoryId": "hidden_cache",
           "status": "candidate_found",
-          "note": "互动地图分类包含隐藏物资标记；当前未完成逐点位置核对。",
+          "note": "互动地图分类包含隐藏物资标记；当前未完成逐点位置核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         },
         {
@@ -1231,14 +1256,15 @@
         {
           "categoryId": "bird_nest",
           "status": "candidate_found",
-          "note": "互动地图分类包含普通Bird Nest容器；只保留普通鸟窝，不含黄金鸟窝收集/奖励链。",
+          "note": "互动地图分类包含普通Bird Nest容器；只保留普通鸟窝，不含黄金鸟窝收集/奖励链。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
           "evidenceSources": [
-            "deltaforce-maps-space-city-marker-taxonomy-2026"
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
           ]
         }
       ],
       "auditUpdatedAt": "2026-12-15",
-      "auditScope": "公开资料第一轮查漏；候选不等于当前国服实测坐标"
+      "auditScope": "补入机密/绝密28类容器数量与区域分布来源；按区域汇总，不等于逐点坐标"
     },
     {
       "map": "潮汐监狱",
@@ -1293,57 +1319,64 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "第三方当前互动地图列出15个Safe标记；包含标记层数量，不等于每局必刷或当前客户端实测坐标。",
+          "note": "第三方当前互动地图列出15个Safe标记；包含标记层数量，不等于每局必刷或当前客户端实测坐标。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记15个保险箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "互动地图列出25个Small Safe标记；需逐层核对具体位置、模式和标记准确性。",
+          "note": "互动地图列出25个Small Safe标记；需逐层核对具体位置、模式和标记准确性。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记25个小保险箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "server",
           "status": "candidate_found",
-          "note": "互动地图列出11个Server标记；不与电脑终端/机箱合并。",
+          "note": "互动地图列出11个Server标记；不与电脑终端/机箱合并。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记11个服务器。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "computer",
           "status": "candidate_found",
-          "note": "互动地图列出8个Computer标记；与服务器、电脑机箱分开。",
+          "note": "互动地图列出8个Computer标记；与服务器、电脑机箱分开。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记8台电脑。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "pc_case",
           "status": "candidate_found",
-          "note": "互动地图列出17个Computer Case标记；不与电脑终端或电脑包合并。",
+          "note": "互动地图列出17个Computer Case标记；不与电脑终端或电脑包合并。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记17个电脑机箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "weapon_crate",
           "status": "candidate_found",
-          "note": "互动地图分别列出17个Large Weapon Crate及5个Weapon Crates标记；两种层级名称保留，不直接合并为22个同质点位。",
+          "note": "互动地图分别列出17个Large Weapon Crate及5个Weapon Crates标记；两种层级名称保留，不直接合并为22个同质点位。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图分别标记17个大武器箱、5个普通武器箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "ammo_crate",
           "status": "candidate_found",
-          "note": "互动地图列出16个Ammo Crate标记；具体楼层/点位尚未导入NOVA点位库。",
+          "note": "互动地图列出16个Ammo Crate标记；具体楼层/点位尚未导入NOVA点位库。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记16个弹药箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
@@ -1357,73 +1390,82 @@
         {
           "categoryId": "large_toolbox",
           "status": "candidate_found",
-          "note": "互动地图列出21个Large Toolbox标记；需逐点核对楼层与实际可搜刮状态。",
+          "note": "互动地图列出21个Large Toolbox标记；需逐点核对楼层与实际可搜刮状态。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记21个大工具盒。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "medical_supply_pile",
           "status": "candidate_found",
-          "note": "互动地图列出7个Pile of Medical Supplies标记；未导入具体楼层坐标。",
+          "note": "互动地图列出7个Pile of Medical Supplies标记；未导入具体楼层坐标。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记7个医疗物资堆。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "medical_box",
           "status": "candidate_found",
-          "note": "互动地图列出11个Med Kit标记；与医疗物资堆分开。未发现药品保温箱图层。",
+          "note": "互动地图列出11个Med Kit标记；与医疗物资堆分开。未发现药品保温箱图层。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记11个医疗包。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "storage_container",
           "status": "candidate_found",
-          "note": "互动地图列出25个Premium Storage Box标记；只确认高级储物箱图层存在。",
+          "note": "互动地图列出25个Premium Storage Box标记；只确认高级储物箱图层存在。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记25个高级储物箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
           "status": "candidate_found",
-          "note": "互动地图列出20个Drawer标记；楼层/具体家具位置尚未导入NOVA点位库。",
+          "note": "互动地图列出20个Drawer标记；楼层/具体家具位置尚未导入NOVA点位库。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记20个抽屉。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "locker",
           "status": "candidate_found",
-          "note": "互动地图列出7个Locker标记；不与普通抽屉柜合并。",
+          "note": "互动地图列出7个Locker标记；不与普通抽屉柜合并。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记7个储物柜。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "backpack",
           "status": "candidate_found",
-          "note": "互动地图列出23个Climbing Bag标记；按攀爬包容器登记，不与电脑包混淆。",
+          "note": "互动地图列出23个Climbing Bag标记；按攀爬包容器登记，不与电脑包混淆。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记23个登山包；另有7个电脑包，电脑包单独保留子类型。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "suitcase",
           "status": "candidate_found",
-          "note": "互动地图分别列出26个Premium Suitcase、28个Travel Bag和22个Briefcase标记；三类必须保留独立名称，不合并为同一种箱子。",
+          "note": "互动地图分别列出26个Premium Suitcase、28个Travel Bag和22个Briefcase标记；三类必须保留独立名称，不合并为同一种箱子。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图分别标记26个高级旅行箱、28个旅行袋、22个手提箱、10个飞行箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "delivery_box",
           "status": "candidate_found",
-          "note": "互动地图列出47个Courier Carton标记；需要逐楼层导入和校验。",
+          "note": "互动地图列出47个Courier Carton标记；需要逐楼层导入和校验。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记47个快递箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
@@ -1434,38 +1476,42 @@
         {
           "categoryId": "outdoor_supply_box",
           "status": "candidate_found",
-          "note": "互动地图列出15个Field Supply Box标记；仍需确认是否都属于室外/野外箱，不据英文名称推断实际位置。",
+          "note": "互动地图列出15个Field Supply Box标记；仍需确认是否都属于室外/野外箱，不据英文名称推断实际位置。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记15个野外物资箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "hidden_cache",
           "status": "candidate_found",
-          "note": "互动地图列出5个Hidden Stash标记；这是普通隐藏储藏点，不等于黄金鸟窝奖励链。",
+          "note": "互动地图列出5个Hidden Stash标记；这是普通隐藏储藏点，不等于黄金鸟窝奖励链。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记5个隐藏物资。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "map_specific_container",
           "status": "candidate_found",
-          "note": "互动地图另列31个DF Clam标记及20个Toilet标记；先作为地图特有可搜刮对象线索，需确认游戏内资源定义，避免把普通场景物件全算资源。",
+          "note": "互动地图另列31个DF Clam标记及20个Toilet标记；先作为地图特有可搜刮对象线索，需确认游戏内资源定义，避免把普通场景物件全算资源。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记31个DF Clam及20个厕所；资源定义需确认，暂不作为已确认可搜刮物资。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         },
         {
           "categoryId": "bird_nest",
           "status": "candidate_found",
-          "note": "互动地图列出10个普通Bird Nest标记。仅按普通可搜刮容器记录；黄金鸟窝及其收集/奖励链不纳入。",
+          "note": "互动地图列出10个普通Bird Nest标记。仅按普通可搜刮容器记录；黄金鸟窝及其收集/奖励链不纳入。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记10个普通鸟窝；黄金鸟窝奖励链排除。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
           "evidenceSources": [
-            "dfloadout-tide-prison-map-2026-12-09"
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
           ]
         }
       ],
       "auditUpdatedAt": "2026-12-15",
-      "auditScope": "第三方互动地图分类/标记清点与房卡目录查漏；不是国服当前客户端逐点实测"
+      "auditScope": "依据12月9日更新互动地图补录容器类别与标记数量；仍需逐点坐标和国服模式核验"
     },
     {
       "map": "AZ3核电站",
@@ -1669,7 +1715,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 131,
-    "sourceCount": 65,
+    "sourceCount": 67,
     "leadCategoryCounts": {
       "card": 66,
       "valuable": 58,
@@ -1681,6 +1727,8 @@
     "第三方互动地图资源分类可作为查漏目录线索，不能直接视为当前国服实测坐标。",
     "地图、模式、赛季和活动有效性必须逐项核实后才能进入当前路线数据。",
     "零号大坝Delta Game Hub普通/机密28类容器统计与好游快爆图层标记存在多项数量差异；不取平均、不静默覆盖，按类别保留来源口径并待当前客户端逐点复核。",
-    "零号大坝聚变赛季旧互动图层（SRC-ZD-009）保留历史类别数量用于查漏；该页明确提示坐标为聚变赛季版本，不能当作S12当前点位或刷新数。"
+    "零号大坝聚变赛季旧互动图层（SRC-ZD-009）保留历史类别数量用于查漏；该页明确提示坐标为聚变赛季版本，不能当作S12当前点位或刷新数。",
+    "潮汐监狱DFLoadout图层2026-12-09更新，支持1F-4F并标记28类容器；仅作为点位查漏候选，国服模式/坐标仍需验证。",
+    "航天基地Delta Game Hub容器统计按机密/绝密及13个区域锚点汇总；数量不是逐点坐标，也不代表每局保证刷新。"
   ]
 }
