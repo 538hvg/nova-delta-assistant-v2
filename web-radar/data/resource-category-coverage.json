@@ -179,6 +179,12 @@
       "name": "地图专属容器/机制资源",
       "kind": "special",
       "auditNote": "如AZ3辐射废料箱、核燃料背包、屏蔽箱等，按地图实际存在情况登记"
+    },
+    {
+      "id": "bird_nest",
+      "name": "普通鸟窝容器（不含黄金鸟窝奖励链）",
+      "kind": "container",
+      "auditNote": "仅收录普通鸟窝作为可搜刮容器；黄金鸟窝及其收集/奖励链明确排除。"
     }
   ],
   "maps": [
@@ -370,6 +376,11 @@
           "categoryId": "map_specific_container",
           "status": "not_audited",
           "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
       ],
       "auditUpdatedAt": "2026-12-15",
@@ -517,6 +528,11 @@
           "categoryId": "map_specific_container",
           "status": "not_audited",
           "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
       ]
     },
@@ -662,6 +678,11 @@
           "categoryId": "map_specific_container",
           "status": "not_audited",
           "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
       ]
     },
@@ -807,6 +828,11 @@
           "categoryId": "map_specific_container",
           "status": "not_audited",
           "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
       ]
     },
@@ -815,23 +841,29 @@
       "categories": [
         {
           "categoryId": "map_exclusive_red",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "当前来源没有证据证明潮汐监狱存在地图专属大红露天刷新点。",
+          "evidenceSources": []
         },
         {
           "categoryId": "generic_red_outdoor",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "当前来源没有给出潮汐监狱普通大红露天刷新点的可靠S12位置清单。",
+          "evidenceSources": []
         },
         {
           "categoryId": "valuable_container_loot",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "no_reliable_lead",
+          "note": "目前可确认容器图层，但没有足够可靠的当前赛季高价值物资具体刷新点清单。",
+          "evidenceSources": []
         },
         {
           "categoryId": "keycard_spawn",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "15种房卡目录不能证明地图上15个房卡物品刷新点；房卡物品来源需与Locked Point门标记分开调查。",
+          "evidenceSources": [
+            "deltaforce-th-tide-keycards-2026-10-31"
+          ]
         },
         {
           "categoryId": "ordinary_key_spawn",
@@ -840,98 +872,155 @@
         },
         {
           "categoryId": "key_rooms",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "社区钥匙目录称10把房间钥匙对应13个Locked Point标记；逐个房间和当前门禁仍需复核。",
+          "evidenceSources": [
+            "deltaforce-th-tide-keycards-2026-10-31"
+          ]
         },
         {
           "categoryId": "daily_code_room",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "needs_current_verification",
+          "note": "互动地图提供今日密码入口链接并标注多个楼层；尚未独立确认密码房具体门位置。密码值每日动态查询，不入永久库。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "第三方当前互动地图列出15个Safe标记；包含标记层数量，不等于每局必刷或当前客户端实测坐标。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "small_safe",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出25个Small Safe标记；需逐层核对具体位置、模式和标记准确性。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "server",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出11个Server标记；不与电脑终端/机箱合并。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "computer",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出8个Computer标记；与服务器、电脑机箱分开。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "pc_case",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出17个Computer Case标记；不与电脑终端或电脑包合并。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "weapon_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图分别列出17个Large Weapon Crate及5个Weapon Crates标记；两种层级名称保留，不直接合并为22个同质点位。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "ammo_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出16个Ammo Crate标记；具体楼层/点位尚未导入NOVA点位库。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "tool_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出29个Tool Cabinet标记；具体坐标仍需逐点校验。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "large_toolbox",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出21个Large Toolbox标记；需逐点核对楼层与实际可搜刮状态。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "medical_supply_pile",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出7个Pile of Medical Supplies标记；未导入具体楼层坐标。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "medical_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出11个Med Kit标记；与医疗物资堆分开。未发现药品保温箱图层。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "storage_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出25个Premium Storage Box标记；只确认高级储物箱图层存在。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "drawer_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出20个Drawer标记；楼层/具体家具位置尚未导入NOVA点位库。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "locker",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出7个Locker标记；不与普通抽屉柜合并。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "backpack",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出23个Climbing Bag标记；按攀爬包容器登记，不与电脑包混淆。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "suitcase",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图分别列出26个Premium Suitcase、28个Travel Bag和22个Briefcase标记；三类必须保留独立名称，不合并为同一种箱子。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "delivery_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出47个Courier Carton标记；需要逐楼层导入和校验。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "aviation_storage",
@@ -940,20 +1029,39 @@
         },
         {
           "categoryId": "outdoor_supply_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出15个Field Supply Box标记；仍需确认是否都属于室外/野外箱，不据英文名称推断实际位置。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "hidden_cache",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图列出5个Hidden Stash标记；这是普通隐藏储藏点，不等于黄金鸟窝奖励链。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         },
         {
           "categoryId": "map_specific_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "互动地图另列31个DF Clam标记及20个Toilet标记；先作为地图特有可搜刮对象线索，需确认游戏内资源定义，避免把普通场景物件全算资源。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "candidate_found",
+          "note": "互动地图列出10个普通Bird Nest标记。仅按普通可搜刮容器记录；黄金鸟窝及其收集/奖励链不纳入。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
         }
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "第三方互动地图分类/标记清点与房卡目录查漏；不是国服当前客户端逐点实测"
     },
     {
       "map": "AZ3核电站",
@@ -1136,6 +1244,11 @@
           "evidenceSources": [
             "dailiantong-s12-neutron-open-spawns-2026-11-18"
           ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
         }
       ],
       "auditUpdatedAt": "2026-12-15",
@@ -1152,7 +1265,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-15",
     "leadCount": 131,
-    "sourceCount": 48,
+    "sourceCount": 50,
     "leadCategoryCounts": {
       "card": 66,
       "valuable": 58,
