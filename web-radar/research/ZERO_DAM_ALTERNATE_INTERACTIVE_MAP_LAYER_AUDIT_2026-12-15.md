@@ -95,3 +95,26 @@ SenseOS 对官方地图工具的 Genesis 赛季转录显示：Zero Dam Easy 为 
 - Delta Force Database 未公开逐点坐标与每个类别的 marker identity。
 
 当前可确认的是“类别结构不完全一致”，而不是“少了某些确定点位”。后续核对需按容器语义建立 taxonomy 映射，并逐点确认，不按总数差额补点。
+
+
+## 2026-12-15 第二轮交叉核验：官方旧转录与 TH.GL Aurora 页面
+
+### 官方地图转录（历史基准）
+SenseOS 在 2026-11-05 转录的官方地图工具仍给出 Zero Dam Easy 280、Normal 278 个容器标记；页面明确提示这是 Genesis 赛季位置，不保证后续赛季地图改动仍适用。其 28 类容器包括 Locker 与 Climbing Bag，而本页 Delta Force Database 的 26 个容器图层没有这两个独立分类。
+
+### TH.GL 当前页面（Aurora 来源）
+TH.GL 零号大坝地图搜索索引显示：页面最后更新 2026-11-30；提供分层地图、5/5 撤离与出生图层、12/12 POI 图层、8/29 Loot Containers 图层。TH.GL 2026-11-30 更新日志明确称地图标记和区域标签已按 Season Aurora 刷新；2026-12-10 又更新了 26 个 marker 图标，但说明 marker positions 未改变。
+
+这提供了一个较新的 Aurora 版本交叉核验来源，但本轮搜索摘要没有给出每类容器的点数和单点 X/Y，因此不能据此补出坐标或计数。
+
+### 当前分类差异处理
+- Delta Force Database：26 个容器类别、268 个容器 marker。
+- SenseOS/官方地图旧转录：28 个容器类别，Easy 280 / Normal 278；Genesis 旧版位置。
+- TH.GL：29 个 Loot Containers 图层类别（地图页筛选器摘要），Aurora 更新；当前摘要没有逐类 marker 数。
+
+这三者不是同一口径。NOVA taxonomy 先保留来源原始类别名，再建立候选同义词映射；Locker、Climbing Bag、Suitcase/Premium Suitcase、Stash/Hidden Stash 等类别在未逐点确认前不得合并或补数。
+
+## 来源状态更新
+- Delta Force Database：marker 总数与图层数量可复算；社区数据，逐点坐标未取到，版本未确认。
+- SenseOS：官方工具转录的历史 Genesis 计数；只做旧版参照，不参与 S12 导航。
+- TH.GL：Season Aurora 更新说明明确；可用于最新分类和区域名称交叉核对，但本轮没有逐点坐标/逐类计数导出。
