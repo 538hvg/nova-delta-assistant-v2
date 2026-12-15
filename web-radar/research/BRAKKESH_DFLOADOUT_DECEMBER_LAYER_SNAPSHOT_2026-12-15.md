@@ -17,7 +17,7 @@ This makes DFLoadout a stronger current map-layer reference than the Genesis-sea
 
 | Category | DFLoadout marker count |
 |---|---:|
-| Safe | 21 |
+| Safe | 19 |
 | Hidden Stash | 12 |
 | Drawer | 15 |
 | Locker | 15 |
@@ -51,7 +51,7 @@ The page exposes 27 category layers. The counts above are layer marker totals on
 
 | Category | SenseOS older Normal | DFLoadout current page | Difference |
 |---|---:|---:|---:|
-| Safe | 19 | 21 | +2 |
+| Safe | 19 | 19 | 0 |
 | Small Safe | 22 | 22 | 0 |
 | Computer | 7 | 8 | +1 |
 | Computer Case | 11 | 12 | +1 |
@@ -83,7 +83,7 @@ Important limitation: the text extraction exposes the floor selector and categor
 
 Delta Game Hub's safe page says its data check date is 2026-07-21 and lists 24 Normal safe/small-safe markers (11 safe + 13 small safe) and 41 Hard/Confidential markers (19 safe + 22 small safe), with fixed, keycard, action-reward and random-candidate distinctions.
 
-DFLoadout's 2026-12-15 accessible Normal page instead shows 21 Safe + 22 Small Safe = 43 category markers. This is a source-level discrepancy of two Safe markers against the older official-map transcription and Delta Game Hub's Normal total. Do not overwrite the older source or assert that the two extra markers are new S12 spawns. Store both observations with source/date/difficulty and seek point-level comparison.
+A fresh direct page read on 2026-12-15 shows 19 Safe + 22 Small Safe = 41 category markers, matching the older SenseOS Normal Safe + Small Safe aggregate of 41. Delta Game Hub's Normal safe-page total is 24, because it reports a differently scoped safe/small-safe candidate list with its own fixed/access/random categories. The earlier draft of this file incorrectly transcribed Safe as 21; corrected here after re-opening the current DFLoadout page. This removes the supposed +2 Safe discrepancy. Remaining category differences (for example Computer 7 vs 7, Large Toolbox 34 vs 34, Clothing 15 vs 15) should be compared using like-for-like labels and difficulty.
 
 ## Radar data implications
 
@@ -101,7 +101,7 @@ For actual point records, store floor and coordinate only when visible in a map 
 
 1. Royal Museum's B1/1F/2F floor selector and indoor live-position support are confirmed as DFLoadout tool features.
 2. The current DFLoadout Brakkesh Normal page exposes 27 supply layers; this differs from the older 28-category Genesis transcription and THGL's 29-category taxonomy.
-3. The current source's 21 Safe markers differ from older Normal counts of 19. This discrepancy is unresolved.
+3. The current page shows 19 Safe + 22 Small Safe = 41, matching the older SenseOS Normal aggregate. An earlier 21-Safe transcription was an error and has been corrected.
 4. The current page is a stronger candidate for S12 map pin extraction, but its accessible text does not disclose per-marker coordinates or per-floor counts.
 5. The next work item is to capture the actual interactive map layer/point list by floor, starting with Museum B1, 1F, and 2F, and compare each safe/container pin with Delta Game Hub's legacy candidate list.
 
