@@ -82,3 +82,16 @@
 
 - Delta Force Database map index: https://deltaforcedb.com/maps/
 - Zero Dam Interactive Map: https://deltaforcedb.com/maps/zerodam/
+
+
+## 与官方地图转录分类的差异核对（补充）
+
+SenseOS 对官方地图工具的 Genesis 赛季转录显示：Zero Dam Easy 为 280 个容器标记、Normal 为 278 个容器标记；其 28 类表中包含 Locker、Climbing Bag、Premium Suitcase 等分类。Delta Force Database 本页列出 26 个容器图层、268 个容器标记，未单列 Locker 与 Climbing Bag，并使用 Suitcase、Stash 等不同名称。
+
+因此不能把本页 268 解释为官方 280/278 的“缺失 10–12 个点位”，因为：
+- 来源、数据版本和地图口径不同；
+- 类别命名/合并方式不同；
+- 官方转录为 Genesis 赛季，非 S12 当前数据；
+- Delta Force Database 未公开逐点坐标与每个类别的 marker identity。
+
+当前可确认的是“类别结构不完全一致”，而不是“少了某些确定点位”。后续核对需按容器语义建立 taxonomy 映射，并逐点确认，不按总数差额补点。
