@@ -1,0 +1,82 @@
+# 零号大坝替代互动地图图层审计（2026-12-15）
+
+## 本轮发现
+
+新增独立交叉核验来源：Delta Force Database 的 Zero Dam Operations Interactive Map。
+
+页面公开显示：
+- 316 markers
+- 35 layers
+- 10 linked data
+- Mode: Operations
+
+页面图层可见分类与数量：
+
+### 撤离与出生
+- Industrial Elevator：3
+- Paid Extract：1
+- Random Extract：2
+- Conditional Extract：2
+- Normal Extract：2
+- Spawn：14
+
+### 容器
+- Safe：15
+- Computer：18
+- Server：9
+- Travel Bag：18
+- Small Safebox：3
+- Weapon Crate：3
+- Computer Case：18
+- Large Weapon Crate：11
+- Ammo Crate：13
+- Tool Cabinet：17
+- Large Tool Box：21
+- Lab Coat：11
+- Clothing：11
+- Military Medkit：9
+- Medical Pile：5
+- Briefcase：8
+- Premium Storage：3
+- Drawers：4
+- Courier Carton：5
+- Flight Case：6
+- Dumpster：5
+- Field Supply：12
+- Bird Nest：22
+- Stash：10
+- Suitcase：5
+- Cement Truck：6
+
+### 额外标记
+- Keycard Door：12
+- Boss：6
+- Secret Crate：6
+
+## 重要解释
+
+1. 316 是该站点页面的 marker 总量指标，页面还单独列出 35 layers；不能把 316 直接解释为容器数量或每局刷新数量。
+2. 容器类别统计来自该页面的图层控件。其分类命名与官方地图/其他第三方存在差异，例如 Large Weapon Crate、LG Weapon Crate、Small Safebox、Small Safe 等，需要建立统一 taxonomy 映射，不能仅凭名称合并。
+3. 页面显示 Bird Nest 与 Secret Crate；本项目不纳入协议箱/黄金鸟窝奖励链。普通 Bird Nest 是否纳入需按普通容器定义核验；Secret Crate 暂不纳入正式资源路线，待确认是否属于排除项。
+4. 页面公开文本没有显示单个 marker 的 X/Y、楼层和逐点名称，因此本轮只记录类别层统计，不生成任何坐标。
+5. 地图索引中 Brakkesh、Layali Grove、Space City、Tide Prison 显示 0 markers / 0 categories；这表示该数据库当前页面没有可见标记数据，不代表游戏地图没有资源。
+6. 本页面是社区贡献数据，非官方数据。未确认是否针对 S12 Aurora 国服完成逐点复核；先标记 source_only / version_unverified。
+
+## 与现有零号大坝数据的关系
+
+- 不覆盖此前已记录的官方图层/第三方分类审计。
+- 作为独立来源加入来源矩阵，用于发现类别遗漏、名称差异和数量冲突。
+- 不将该站点数量与官方图层、DFCarry、TH.GL 数量相加。
+- 后续如取得逐点 marker 及其坐标，需要记录 source、mode、category、x/y、coordinate system、floor、capture date 和 verification status，再决定是否进入 NOVA 可导航数据库。
+
+## 当前项目决策
+
+- 可用于零号大坝容器 taxonomy 交叉核验。
+- 不可直接作为 S12 当前点位坐标库。
+- 不可据此生成导航路线。
+- 继续优先寻找可公开查看的单点坐标或用户原始地图截图，并逐点录入自有数据。
+
+## Source
+
+- Delta Force Database map index: https://deltaforcedb.com/maps/
+- Zero Dam Interactive Map: https://deltaforcedb.com/maps/zerodam/
