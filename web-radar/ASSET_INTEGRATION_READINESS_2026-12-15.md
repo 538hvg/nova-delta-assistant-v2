@@ -31,19 +31,18 @@ There is a material version mismatch between the active GitHub branch and the la
 - Branch manifest: 24 layers, five map families.
 - Later Library audit: 27 layers, six map families.
 
-The Library archive inventory currently available for this work contains the 24-layer integration ZIP and the separate three-image overview recovery ZIP, but not a ZIP named `NOVA_Web_Radar_27_Layer_Import_20261214.zip`. Therefore the branch's README reference to that 27-layer package is not independently reproducible from the currently accessible Library archive set.
+The previously referenced `NOVA_Web_Radar_27_Layer_Import_20261214.zip` was not present in the accessible Library archive inventory. To resolve this, a new combined package `NOVA_Web_Radar_27_Layer_Import_20261215.zip` was assembled from the verified 24-layer archive and the separate three-image overview recovery archive. It contains 27 manifest records; all 27 referenced images were decoded and their SHA-256 values rechecked. Package SHA-256: `2446ea98cf0c86f729b845db1a2100f06affce975827b76a8d12796c46bfda70`. The package is prepared for download/import but has not yet been executed on Windows or committed to the branch.
 
 Do not treat the later 27-layer audit as proof that the active GitHub branch contains those assets. Do not claim the branch is at 27 layers until the exact package is obtained, imported, and checked on this branch.
 
 ## Release blockers
 
-1. Reconcile the branch's 24-layer manifest with the later 27-layer Library package/inventory.
-2. Import the three overview records and images only after verifying the exact package contents and hashes.
-3. Commit all 27 image binaries and the matching manifest together; the current branch does not bundle the registered layer binaries.
-4. Restore and commit the six full-map JPEG basemaps; the branch manifest registers them, but the binaries are absent (0/6).
-5. Run strict layer and basemap audits on the resulting branch.
-6. Keep all calibration PENDING until the correct live-game geometry is aligned and independently checked.
-7. Only after calibration, add source-backed current-season POIs and verified walkable route edges.
+1. Import the newly assembled 27-layer package on Windows and inspect the manifest/image diff.
+2. Commit all 27 image binaries and the matching manifest together; the current branch does not bundle the registered layer binaries.
+3. Restore and commit the six full-map JPEG basemaps; the branch manifest registers them, but the binaries are absent (0/6).
+4. Run strict layer and basemap audits on the resulting branch.
+5. Keep all calibration PENDING until the correct live-game geometry is aligned and independently checked.
+6. Only after calibration, add source-backed current-season POIs and verified walkable route edges.
 
 ## Safety of navigation data
 
