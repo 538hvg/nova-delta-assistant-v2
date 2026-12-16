@@ -6,8 +6,14 @@
     for(const point of points){total+=distance(previous,point);previous=point}
     return total;
   }
-  function buildRoute(points,origin){
+  function buildRoute(points,origin,endpointId){
     const remaining=points.slice(),ordered=[];
+    let endpoint=null;
+    if(endpointId!==undefined&&endpointId!==null&&endpointId!==''){
+      const index=remaining.findIndex(point=>point&&point.id===endpointId&&point.type==='extract');
+      if(index<0)return [];
+      endpoint=remaining.splice(index,1)[0];
+    }
     let current=origin||null;
     if(!current&&remaining.length){current=remaining.shift();ordered.push(current)}
     while(remaining.length){
@@ -38,6 +44,7 @@
         }
       }
     }
+    if(endpoint)ordered.push(endpoint);
     return ordered;
   }
 
