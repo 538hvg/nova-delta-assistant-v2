@@ -99,3 +99,26 @@ test('buildLayerPath rejects malformed or ambiguous node collections',()=>{
   assert.equal(api.buildLayerPath([{id:'a'}],[],'a','a'),null);
   assert.equal(api.buildLayerPath([{id:'a',layerId:'1f'}],[],'a','missing'),null);
 });
+
+
+test('buildRoute keeps an explicitly selected extraction point as the final stop',()=>{
+  const points=[
+    {id:'loot-near',type:'loot',x:1,y:0},
+    {id:'loot-far',type:'loot',x:9,y:0},
+    {id:'extract',type:'extract',x:10,y:0}
+  ];
+  const route=api.buildRoute(points,{x:0,y:0},'extract');
+  assert.deepEqual(route.map(p=>p.id),['loot-near','loot-far','extract']);
+  assert.equal(route.at(-1).type,'extract');
+});
+
+test('buildRoute refuses an endpoint that is not an extraction point',()=>{
+  const points=[{id:'loot',type:'loot',x:1,y:0}];
+  assert.deepEqual(api.buildRoute(points,{x:0,y:0},'loot'),[]);
+  assert.deepEqual(api.buildRoute(points,{x:0,y:0},'missing'),[]);
+});
+
+test('buildRoute with no explicit endpoint preserves existing behavior',()=>{
+  const points=[{id:'a',x:8,y:0},{id:'b',x:1,y:0},{id:'c',x:2,y:0}];
+  assert.deepEqual(api.buildRoute(points,{x:0,y:0}).map(p=>p.id),['b','c','a']);
+});
