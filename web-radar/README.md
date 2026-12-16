@@ -112,3 +112,10 @@ Stop the observer to release the capture tracks and audio context. It is disable
 - Combined exports preserve each session's original capture metadata, timestamps, labels, and per-session event numbering. Legacy `nova-audio-dataset-v1` exports without a dataset ID are assigned a local import ID.
 - Imported sessions remain in page memory only and are lost on refresh unless the user exports the combined JSON. Import/export never uploads audio or feature data.
 
+## Space City asset and point-catalog audit (2026-12-16)
+
+The repository currently has a Space City overview entry in `maps/manifest.json`, but the floor-layer manifest contains **24 layers across five maps and zero Space City floor layers**. The 24 layer entries are marked `available-in-integration-package-not-committed`; this is not proof that the image binaries are present in the repository. The overview manifest records the six map image paths, but each image must still pass the strict asset audit before being treated as a committed, usable asset.
+
+The committed `data/point-catalog.json` contains **18 positioned records, all for Zero Dam; it contains zero Space City records**. Its Space City reference counts (591 POIs / 589 active / 476 icons) are third-party directory statistics, not NOVA-imported points. The research-leads file contains 196 text-only leads, including 18 Space City leads; they remain unverified and unmapped. Some Space City leads refer to older-season high-value locations, so they must be season-reviewed before any future inclusion. Research leads are not map markers and must never be assigned guessed coordinates.
+
+The map catalog and point-catalog validator both recognize the Chinese map label `航天基地`; the floor-layer manifest currently has no entry for that map. Do not create placeholder floors or route edges to make the counts appear complete. Next steps are to reconcile actual image binaries against the manifests, obtain/verify usable Space City floor imagery, then calibrate it independently before publishing any floor-scoped points or walkable transitions.
