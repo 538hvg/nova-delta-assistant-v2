@@ -17,8 +17,18 @@ assert.deepEqual([1,2,3,4,5].map(retry.delayForAttempt),[1000,2000,4000,8000,160
 assert.equal(retry.delayForAttempt(0),null,'retry attempt zero must be rejected');
 assert.equal(retry.delayForAttempt(6),null,'retries beyond the configured maximum must stop');
 assert.equal(retry.delayForAttempt(1.5),null,'fractional retry attempts must be rejected');
+const draftSandbox={localStorage:{values:new Map(),setItem(key,value){this.values.set(key,value)},getItem(key){return this.values.get(key)??null},removeItem(key){this.values.delete(key)}}};
+draftSandbox.globalThis=draftSandbox;
+vm.runInNewContext(await readFile(path.join(root,'workspace-draft-store.js'),'utf8'),draftSandbox);
+await draftSandbox.NovaWorkspaceDraftStore.save('room:12345678',{schemaVersion:1,map:'零号大坝',dirtyMapNames:['零号大坝']});
+assert.equal((await draftSandbox.NovaWorkspaceDraftStore.load('room:12345678')).map,'零号大坝','offline workspace drafts should survive a page reload through the storage fallback');
+await draftSandbox.NovaWorkspaceDraftStore.clear('room:12345678');
+assert.equal(await draftSandbox.NovaWorkspaceDraftStore.load('room:12345678'),null,'successful sync should clear the saved local draft');
 const html=await readFile(path.join(root,'index.html'),'utf8');
 assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
+assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
+assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
+assert.ok(html.includes('restoreLocalDraft(v.state)'),'initial sync should restore unsynced edits after a page reload');
 assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
 assert.ok(html.includes('if(localEditVersion===version)dirtyMapNames.clear()'),'dirty maps must only clear after an unchanged successful sync');
