@@ -23,6 +23,7 @@ assert.ok(html.includes("window.addEventListener('online'"),'network recovery mu
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
 assert.ok(html.includes('if(localEditVersion===version)dirtyMapNames.clear()'),'dirty maps must only clear after an unchanged successful sync');
 assert.ok(html.includes('if(saveTimer||syncInFlight||dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state);return}'),'remote snapshots must preserve dirty local maps even while a failed save is waiting for retry');
+assert.ok(html.includes('if(v.state){if(dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state)}else{applyRemote(v.state)}}else mergeBundledCatalog();'),'initial connection must preserve dirty local maps when reconnecting in the same page');
 }
 {
 const mergeSandbox={};
