@@ -229,8 +229,12 @@ function loadImage(){
  else loadOverviewFallback();
 }
 $('clearMap').onclick=()=>{if(!confirm('清空当前地图的全部点位和路线？'))return;state.points=[];state.route=[];state.player=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};
+let lastLiveReroutePosition=null;
 function rerouteFromLivePlayer(){
- if(!state.route.length||!playerOnCurrentImage())return false;
+ const livePlayer=playerOnCurrentImage();
+ if(!state.route.length||!livePlayer)return false;
+ // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
+ if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
  const points=visiblePoints(),byId=new Map(points.map(p=>[p.id,p]));
  const previous=state.route.map(id=>byId.get(id)).filter(Boolean);
  const endpoint=previous.at(-1);
@@ -238,8 +242,11 @@ function rerouteFromLivePlayer(){
  const targets=previous.slice(0,-1).filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract');
  const ordered=window.NovaRoutePlanner.buildRoute([...targets,endpoint],playerOnCurrentImage(),endpoint.id);
  if(!ordered.length)return false;
- state.route=ordered.map(p=>p.id);saveCurrent();
- const distance=window.NovaRoutePlanner.routeLength(playerOnCurrentImage(),ordered);
+ const nextRoute=ordered.map(p=>p.id),sameRoute=nextRoute.length===state.route.length&&nextRoute.every((id,index)=>id===state.route[index]);
+ lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
+ if(sameRoute)return false;
+ state.route=nextRoute;saveCurrent();
+ const distance=window.NovaRoutePlanner.routeLength(livePlayer,ordered);
  $('routeText').textContent='实时位置更新：路线已按当前位置重新排序 → '+ordered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。直线总距离 '+distance.toFixed(3)+'（归一化地图单位）；仅为点位顺序，不代表实际可通行路径。';
  return true;
 }
