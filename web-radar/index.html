@@ -235,7 +235,8 @@ function rerouteFromLivePlayer(){
  if(!state.route.length||!livePlayer)return false;
  // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
  if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
- const points=visiblePoints(),byId=new Map(points.map(p=>[p.id,p]));
+ // Keep every existing route target during live rerouting; display filters must not silently delete it.
+ const points=state.points.filter(p=>(p.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(p)),byId=new Map(points.map(p=>[p.id,p]));
  const previous=state.route.map(id=>byId.get(id)).filter(Boolean);
  const endpoint=previous.at(-1);
  if(!endpoint||endpoint.type!=='extract')return false;
