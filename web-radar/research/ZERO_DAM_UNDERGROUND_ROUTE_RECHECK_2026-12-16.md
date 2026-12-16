@@ -111,3 +111,38 @@
 ### 新增来源
 - GameWith，《零号ダムのマップ攻略》，本轮检索显示约两周前更新；含地下入口列表、南侧通道单向描述：https://gamewith.jp/deltaforce/471092
 - 游侠网，《三角洲行动地下通道位置》，2025-11-20：https://3g.ali213.net/gl/html/1717267.html
+
+
+## 2026-12-16 新增中文地图资料交叉核对
+
+本轮新增核对了近期更新的中文 B站游戏 Wiki，以及近期更新的英文社区地图资料。它们补充了两个需要分开建档的地下路线目标，避免把“地下通道”误当成单一入口或单一用途。
+
+### F. 水泥厂井盖/地下物资箱路线
+- 中文 Wiki 的水泥厂区域说明：找到井盖后下去，再走楼梯上行，检查左手房间。
+- 这条线索描述的是“井盖下行—楼梯上行—左手房间”的局部路线，与之前水泥厂二楼房间、灰布标志、滑索的攻略描述暂时不能确认是否同一支线。
+- 处理：新增独立路线候选 CEMENT_PLANT_MANHOLE_LEAD；只登记井盖、楼梯、左手房间三个地标，具体坐标、楼层和与其他地下路线的连接均待核验。
+- 用户要求不研究卡房内部容器；本条也不扩展记录房间内物资容器。
+
+### G. 主变电站东侧每日密码房通道
+- 近期英文社区攻略描述：主变电站右侧有每日密码房入口，路线从混凝土楼梯下行，经过低矮通道爬行，到达带密码键盘的门；密码每日变化。
+- 该资料提供了清楚的地标顺序，但来源为 Garena 服务器攻略，不等同于当前国服实机确认。
+- 处理：新增独立候选 SUBSTATION_DAILY_CODE_TUNNEL_LEAD；只登记混凝土楼梯、低矮爬行段、密码门三个路线节点。每日密码本身不写入地图静态数据。
+- 资料称该通道狭窄且单向；方向规则仍须在当前国服验证后才能用于自动寻路。
+
+### H. 多区域地下连通关系的总证据
+- 中文 Wiki 的行政区索引将“地下通道、金库、工业电梯”列为关联地点；水泥厂条目另列井盖下行路线；军营条目关联管道区域和维修管道。
+- 英文社区攻略概括地下管道/通道连接多个区域，并提及通往密码房的路线。
+- 这些资料支持“地下网络包含多个分区/用途”，但不提供足够精确的逐段连接图。行政区地下网络、水泥厂井盖路线、主变电站密码房路线、军营维修管道必须暂时分开，不自动互相连线。
+
+### 新增路线候选清单
+| 候选 ID | 地标顺序 | 当前状态 |
+|---|---|---|
+| CEMENT_PLANT_MANHOLE_LEAD | 井盖 → 楼梯上行 → 左手房间 | UNVERIFIED_ROUTE_LEAD |
+| SUBSTATION_DAILY_CODE_TUNNEL_LEAD | 混凝土楼梯 → 低矮爬行段 → 每日密码门 | UNVERIFIED_ROUTE_LEAD |
+| ADMIN_UNDERGROUND_ONE_WAY_LEAD | 南侧入口 → 行政区地下区域 | UNVERIFIED_ROUTE_LEAD，单向属性待实机确认 |
+| CENTRAL_ROCK_SLIDE_OR_STAIRS_LEAD | 中央岩山入口 → 滑索或右侧楼梯分支 | UNVERIFIED_ROUTE_LEAD |
+| BARRACKS_MAINTENANCE_PIPE_LEAD | 军营 ↔ 维修管道区域 | UNVERIFIED_ROUTE_LEAD |
+
+### 来源补充
+- B站游戏 Wiki，零号大坝页面，近期更新（本轮检索显示 3 天前）：https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D
+- DFCarry，《Delta Force Zero Dam Guide: Safes, Routes and Extracts》，2026-11-27；Garena 服务器攻略，密码房通道线索仅作参考：https://dfcarry.com/delta-force-zero-dam-guide
