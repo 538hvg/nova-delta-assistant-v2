@@ -117,6 +117,7 @@ function validWorkspace(state) {
     const pointIds = new Set();
     for (const point of map.points) { if (pointIds.has(point.id)) return false; pointIds.add(point.id); }
     if (!map.route.every(id => typeof id === 'string' && id.length <= 128 && pointIds.has(id))) return false;
+    if (map.visitedPointIds != null && (!Array.isArray(map.visitedPointIds) || map.visitedPointIds.length > 2000 || new Set(map.visitedPointIds).size !== map.visitedPointIds.length || !map.visitedPointIds.every(id => typeof id === 'string' && pointIds.has(id)))) return false;
     const routeLayers = new Set(map.route.map(id => map.points.find(point => point.id === id)?.layerId || ''));
     if (routeLayers.size > 1) return false;
     if (map.transitions != null) {
