@@ -60,8 +60,8 @@ for (const categoryId of ['locker','aviation_storage']) {
 }
 const spaceDockSource = leads.sources.find(source => source.id === '17173-space-base-dock-containers-2026-02-13');
 assert.ok(spaceDockSource, 'domestic 17173 dock guide must be registered');
-const spaceDockLeads = leads.leads.filter(lead => lead.map === '航天基地' && lead.sourceIds.includes(spaceDockSource.id));
-assert.equal(spaceDockLeads.length, 14, 'Space Base dock guide should yield 14 separately scoped location leads');
+const spaceDockLeads = leads.supplementalCandidates.spaceBaseDock.items;
+assert.equal(spaceDockLeads.length, 14, 'Space Base dock guide should yield 14 separately scoped supplemental location leads');
 assert.ok(spaceDockLeads.every(lead => lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
   'historical dock guide leads must remain unpositioned and unverified');
 assert.ok(spaceDockLeads.some(lead => /哈德森击败后/.test(lead.name)), 'boss-gated office loot must remain conditional');
