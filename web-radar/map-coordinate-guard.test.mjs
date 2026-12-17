@@ -38,7 +38,9 @@ assert.ok(app.includes('function addPoint(p){if(!p||!mapCoordinatesReady())'), '
 assert.ok(app.includes('const target=mapPoint(e);if(!target)'), 'world calibration anchors must reject missing map coordinates');
 assert.ok(app.includes("if(!mapCoordinatesReady()){$('routeText').textContent='无法生成地图路线"), 'route generation must require a valid loaded map image');
 assert.ok(app.includes('const next=mapPoint(e);if(next){Object.assign(p,next)'), 'marker dragging must ignore unavailable map coordinates');
-assert.ok(app.includes("if(!current().transitions.some(t=>t.verified))"), 'cross-floor route must require verified transitions');
+assert.ok(app.includes('NovaFloorTransitionGraph.buildFloorTransitionGraph'), 'cross-floor route must assemble verified transitions into the shared A* graph');
+assert.ok(app.includes('NovaWalkableRouteGraph.findPath(built.graph,from,to'), 'cross-floor route must use the same A* path engine as same-floor routes');
+assert.ok(app.includes('transitionPoints(mode)'), 'cross-floor endpoints must be filtered by selected difficulty mode');
 assert.ok(app.includes('手动标记仅保存为当前楼层图片的局部坐标'), 'floor-layer coordinates must be labelled as layer-local, not globally calibrated');
 assert.ok(app.includes('不代表已核实的游戏世界坐标'), 'overview coordinates must not be described as verified world coordinates');
 assert.ok(app.includes('function currentCoordinateImageKey()'), 'each loaded map or layer image must have a stable coordinate identity');
