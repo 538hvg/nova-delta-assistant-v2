@@ -359,7 +359,7 @@ function loadImage(){
  }else if(layer){fail('当前楼层未配置底图地址')}
  else loadOverviewFallback();
 }
-$('clearMap').onclick=()=>{if(!confirm('清空当前地图的全部点位和路线？'))return;current().pointTombstones=Array.isArray(current().pointTombstones)?current().pointTombstones:[];const deletedAt=Date.now();for(const point of state.points)if(!current().pointTombstones.some(item=>item.id===point.id))current().pointTombstones.push({id:point.id,deletedAt});state.points=[];state.route=[];state.player=null;current().visitedPointIds=[];current().transitions=[];selected=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};
+$('clearMap').onclick=()=>{if(!confirm('清空当前地图的全部点位和路线？'))return;current().pointTombstones=Array.isArray(current().pointTombstones)?current().pointTombstones:[];const deletedAt=Date.now();for(const point of state.points){const existing=current().pointTombstones.find(item=>item.id===point.id);if(existing)existing.deletedAt=deletedAt;else current().pointTombstones.push({id:point.id,deletedAt});}state.points=[];state.route=[];state.player=null;current().visitedPointIds=[];current().transitions=[];selected=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};
 let lastLiveReroutePosition=null;
 function rerouteFromLivePlayer(){
  const livePlayer=playerOnCurrentImage();
