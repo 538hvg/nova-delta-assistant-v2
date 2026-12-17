@@ -22,9 +22,11 @@ assert.equal(get({ startsAt: '2027-01-02', endsAt: '2027-01-01' }, Date.now()).s
 
 const activity = JSON.parse(await readFile(path.join(root, 'data/winter-2026-activity.json'), 'utf8'));
 const html = await readFile(path.join(root, 'index.html'), 'utf8');
-const selector = html.match(/<select id="mapSelect">([\\s\\S]*?)<\\/select>/);
-assert.ok(selector, 'radar map selector must exist');
-const mapOptions = [...selector[1].matchAll(/<option(?: value="[^"]*")?>([^<]+)<\\/option>/g)].map(x => x[1]);
+const selectorStart = html.indexOf('<select id="mapSelect">');
+const selectorEnd = html.indexOf('</select>', selectorStart);
+assert.ok(selectorStart >= 0 && selectorEnd > selectorStart, 'radar map selector must exist');
+const selector = html.slice(selectorStart, selectorEnd);
+const mapOptions = selector.split('<option').slice(1).map(part => part.slice(part.indexOf('>') + 1).trim()).filter(Boolean);
 for (const map of activity.officialRules.mapCoverage.included) {
   assert.ok(mapOptions.includes(map), 'activity map name must match the radar selector: ' + map);
 }
