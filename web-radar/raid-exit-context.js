@@ -1,6 +1,14 @@
 (function(root){
 'use strict';
-const MAP_MODES={\n '零号大坝':['normal','confidential','classified'],\n '长弓溪谷':['normal','confidential','classified'],\n '巴克什':['normal','confidential','classified'],\n '航天基地':['normal','confidential','classified'],\n '潮汐监狱':['normal','confidential','classified'],\n 'AZ3核电站':['normal','confidential','supercritical']\n};\nfunction validateRaidExitContext(context,{map,mode,season,points}={}){
+const MAP_MODES={
+ '零号大坝':['normal','confidential','classified'],
+ '长弓溪谷':['normal','confidential','classified'],
+ '巴克什':['normal','confidential','classified'],
+ '航天基地':['normal','confidential','classified'],
+ '潮汐监狱':['normal','confidential','classified'],
+ 'AZ3核电站':['normal','confidential','supercritical']
+};
+function validateRaidExitContext(context,{map,mode,season,points}={}){
  if(!context||typeof context!=='object'||context.schemaVersion!==1)throw new Error('本局撤离清单版本无效');
  if(context.map!==map||context.mode!==mode||context.season!==season)throw new Error('本局撤离清单与当前地图、模式或赛季不一致');
  if(!MAP_MODES[context.map]||!MAP_MODES[context.map].includes(context.mode))throw new Error('本局地图或行动模式不在当前六图模式目录中');
