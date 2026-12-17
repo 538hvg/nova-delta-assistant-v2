@@ -21,8 +21,19 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
  }
  return {status:'ok',pathNodes,pathEdges,totalCost,warnings,startConnected:!!start,needsStartConnection:!start};
 }
-function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,graphApi){
+function defaultPriority(point){
+ if(!point)return 0;
+ if(point.type==='extract')return -100;
+ if(point.category==='valuable')return 4;
+ if(point.category==='card'||point.type==='key')return 3;
+ if(point.category==='outdoor')return 2;
+ return 1;
+}
+function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,graphApi,options={}){
  if(!graph||!Array.isArray(targets)||!endpoint||!graphApi||typeof graphApi.findPath!=='function')return {status:'invalid'};
+ const priorityOf=typeof options.priorityOf==='function'?options.priorityOf:defaultPriority;
+ const detourRatio=Number.isFinite(options.detourRatio)?Math.max(0,Math.min(3,options.detourRatio)):0.5;
+ const detourFloor=Number.isFinite(options.detourFloor)?Math.max(0,options.detourFloor):0.15;
  const nodeIds=new Set((graph.nodes||[]).map(node=>node.id));
  const objectives=targets.filter(point=>point&&point.id!==endpoint.id);
  for(const point of [...objectives,endpoint])if(!nodeIds.has(point.id))return {status:'missing-node',pointId:point.id};
@@ -44,12 +55,18 @@ function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,gr
   return result;
  }
  while(remaining.size){
-  let best=null,bestPath=null,bestCost=Infinity;
+  const candidates=[];
   for(const candidate of remaining.values()){
    const path=connectPreview(graph,current,candidate,graphApi);
-   if(path&&path.totalCost<bestCost){best=candidate;bestPath=path;bestCost=path.totalCost}
+   if(path)candidates.push({point:candidate,path,cost:path.totalCost,priority:Number(priorityOf(candidate))||0});
   }
-  if(!best)return {status:'unreachable',fromId:current?.id||null,toId:null,remainingIds:[...remaining.keys()]};
+  if(!candidates.length)return {status:'unreachable',fromId:current?.id||null,toId:null,remainingIds:[...remaining.keys()]};
+  const cheapest=Math.min(...candidates.map(item=>item.cost));
+  const detourLimit=cheapest+Math.max(detourFloor,cheapest*detourRatio);
+  const reasonable=candidates.filter(item=>item.cost<=detourLimit+1e-9);
+  const pool=reasonable.length?reasonable:candidates;
+  pool.sort((a,b)=>b.priority-a.priority||a.cost-b.cost||String(a.point.id).localeCompare(String(b.point.id)));
+  const best=pool[0].point;
   const path=connect(current,best);
   if(!path)return {status:'unreachable',fromId:current.id,toId:best.id};
   ordered.push(best);remaining.delete(best.id);current=best;
@@ -65,5 +82,5 @@ function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,gr
 function connectPreview(graph,from,to,graphApi){
  return graphApi.findPath(graph,from.id,to.id,{map:graph.map,mode:graph.mode,season:graph.season,imageKeys:graph.coordinateImageKeys});
 }
-root.NovaRoutePathBuilder={buildObjectivePath,buildRoadAwareObjectiveRoute};
+root.NovaRoutePathBuilder={buildObjectivePath,buildRoadAwareObjectiveRoute,defaultPriority};
 })(typeof globalThis!=='undefined'?globalThis:this);
