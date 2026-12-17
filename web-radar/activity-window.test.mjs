@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const sandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'activity-window.js'), 'utf8'), sandbox);
+const get = sandbox.NovaActivityWindow.getWindowState;
+const base = { startsAt: '2026-12-18T00:00:00+08:00', endsAtExclusive: '2027-01-11T00:00:00+08:00' };
+assert.equal(get(base, new Date('2026-12-17T23:59:59+08:00')).state, 'upcoming');
+assert.equal(get(base, new Date('2026-12-18T00:00:00+08:00')).state, 'active');
+assert.equal(get(base, new Date('2027-01-10T23:59:59+08:00')).state, 'active');
+assert.equal(get(base, new Date('2027-01-11T00:00:00+08:00')).state, 'expired');
+const sub = { startsAt: '2026-12-18', endsAt: '2027-01-03' };
+assert.equal(get(sub, new Date('2026-12-18T00:00:00+08:00')).state, 'active');
+assert.equal(get(sub, new Date('2027-01-03T23:59:59+08:00')).state, 'active');
+assert.equal(get(sub, new Date('2027-01-04T00:00:00+08:00')).state, 'expired');
+assert.equal(get({ startsAt: 'bad', endsAt: 'also-bad' }, Date.now()).state, 'unknown');
+assert.equal(get({ startsAt: '2027-01-02', endsAt: '2027-01-01' }, Date.now()).state, 'unknown');
+console.log('Activity-window tests passed.');
