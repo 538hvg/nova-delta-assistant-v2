@@ -44,3 +44,39 @@ test('road-aware ordering fails closed when extraction is unreachable',()=>{
  assert.equal(result.fromId,'loot');
  assert.equal(result.toId,'exit');
 });
+
+test('prioritizes valuable loot when its detour stays within the configured budget',()=>{
+ const g={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img'},
+ nodes:['spawn','near','valuable','exit'].map((id,i)=>({id,x:i/4,y:.1,layerId:'',coordinateImageKey:'img',source:'test'})),
+ edges:[
+ {id:'sn',from:'spawn',to:'near',kind:'walk',verified:true,cost:.1},
+ {id:'sv',from:'spawn',to:'valuable',kind:'walk',verified:true,cost:.2},
+ {id:'nv',from:'near',to:'valuable',kind:'walk',verified:true,cost:.1},
+ {id:'ve',from:'valuable',to:'exit',kind:'walk',verified:true,cost:.1},
+ {id:'ne',from:'near',to:'exit',kind:'walk',verified:true,cost:.5}]};
+ const targets=[{id:'near',type:'loot',category:'other'},{id:'valuable',type:'loot',category:'valuable'}];
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,targets,{id:'exit'},{id:'spawn'},targets,api);
+ assert.equal(result.status,'ok');
+ assert.deepEqual(result.orderedPoints.map(p=>p.id),['valuable','near','exit']);
+});
+test('does not make a long detour solely for a high-priority loot point',()=>{
+ const g={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img'},
+ nodes:['spawn','near','valuable','exit'].map((id,i)=>({id,x:i/4,y:.1,layerId:'',coordinateImageKey:'img',source:'test'})),
+ edges:[
+ {id:'sn',from:'spawn',to:'near',kind:'walk',verified:true,cost:.1},
+ {id:'sv',from:'spawn',to:'valuable',kind:'walk',verified:true,cost:2},
+ {id:'nv',from:'near',to:'valuable',kind:'walk',verified:true,cost:1.9},
+ {id:'ve',from:'valuable',to:'exit',kind:'walk',verified:true,cost:.1},
+ {id:'ne',from:'near',to:'exit',kind:'walk',verified:true,cost:.5}]};
+ const targets=[{id:'near',type:'loot',category:'other'},{id:'valuable',type:'loot',category:'valuable'}];
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,targets,{id:'exit'},{id:'spawn'},targets,api);
+ assert.equal(result.status,'ok');
+ assert.deepEqual(result.orderedPoints.map(p=>p.id),['near','valuable','exit']);
+});
+test('priority tiers use only catalog fields and keep extraction last',()=>{
+ assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'valuable'}),4);
+ assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'key',category:'other'}),3);
+ assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'outdoor'}),2);
+ assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'other'}),1);
+ assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'extract'}),-100);
+});
