@@ -8,7 +8,8 @@ assert.equal(audit.schemaVersion,1);
 assert.equal(audit.status,'research-audit-not-positioned');
 assert.equal(audit.maps.length,6);
 assert.equal(new Set(audit.maps.map(x=>x.map)).size,6);
-assert.ok(audit.rules.some(x=>x.includes('本局游戏内撤离面板')));
+assert.ok(audit.coordinatePolicy.includes('本局游戏内撤离面板始终为最终依据'));
+assert.ok(audit.rules.some(x=>x.includes('本局撤离面板')));
 for(const map of audit.maps){
   assert.ok(map.spawnAudit&&map.exitAudit,map.map+' must separate spawn and exit audits');
   for(const mode of Object.keys(map.spawnAudit)){
