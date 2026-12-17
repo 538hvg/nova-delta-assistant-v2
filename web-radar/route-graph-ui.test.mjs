@@ -100,3 +100,11 @@ test('new round reset clears per-raid exits, visited loot and stale route but ke
  assert.match(html,/current\(\)\.raidContext=null;current\(\)\.raidSessionId=null;current\(\)\.raidSessionKey=null;current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
  assert.match(html,/地图校准已保留/);
 });
+
+test('per-raid spawn and extraction selectors exclude points belonging to other modes',()=>{
+ const editor=html.slice(html.indexOf('function refreshRaidExitEditor(){'),html.indexOf('function refreshRouteEndpointOptions(){'));
+ const endpoints=html.slice(html.indexOf('function refreshRouteEndpointOptions(){'),html.indexOf('function list(){'));
+ assert.match(editor,/p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode/);
+ assert.match(endpoints,/modePoints=visiblePoints\(\)\.filter\(p=>p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode\)/);
+ assert.match(endpoints,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
+});
