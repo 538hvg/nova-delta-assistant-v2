@@ -30,6 +30,10 @@ jobs:
         run: node --check web-radar/walkable-route-graph.js
       - name: Test verified walkable graph A* routing
         run: node --test web-radar/walkable-route-graph.test.mjs
+      - name: Check A* objective path builder syntax
+        run: node --check web-radar/route-path-builder.js
+      - name: Test A* objective path assembly
+        run: node --test web-radar/route-path-builder.test.mjs
       - name: Check route graph store syntax
         run: node --check web-radar/route-graph-store.js
       - name: Test route graph persistence and map/mode/season isolation
