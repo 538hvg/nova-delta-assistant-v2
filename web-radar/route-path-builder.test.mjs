@@ -47,7 +47,7 @@ test('road-aware ordering fails closed when extraction is unreachable',()=>{
 
 test('prioritizes valuable loot when its detour stays within the configured budget',()=>{
  const g={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img'},
- nodes:['spawn','near','valuable','exit'].map((id,i)=>({id,x:i/4,y:.1,layerId:'',coordinateImageKey:'img',source:'test'})),
+ nodes:['spawn','near','valuable','exit'].map(id=>({id,x:0,y:0,layerId:'',coordinateImageKey:'img',source:'test'})),
  edges:[
  {id:'sn',from:'spawn',to:'near',kind:'walk',verified:true,cost:.1},
  {id:'sv',from:'spawn',to:'valuable',kind:'walk',verified:true,cost:.2},
@@ -61,7 +61,7 @@ test('prioritizes valuable loot when its detour stays within the configured budg
 });
 test('does not make a long detour solely for a high-priority loot point',()=>{
  const g={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img'},
- nodes:['spawn','near','valuable','exit'].map((id,i)=>({id,x:i/4,y:.1,layerId:'',coordinateImageKey:'img',source:'test'})),
+ nodes:['spawn','near','valuable','exit'].map(id=>({id,x:0,y:0,layerId:'',coordinateImageKey:'img',source:'test'})),
  edges:[
  {id:'sn',from:'spawn',to:'near',kind:'walk',verified:true,cost:.1},
  {id:'sv',from:'spawn',to:'valuable',kind:'walk',verified:true,cost:2},
