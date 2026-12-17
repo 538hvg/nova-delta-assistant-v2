@@ -58,6 +58,19 @@ for (const categoryId of ['locker','aviation_storage']) {
   assert.ok(row.evidenceSources.includes('17173-space-base-dock-containers-2026-02-13'), 'Space City ' + categoryId + ' should cite the domestic dock guide');
   assert.match(row.note, /不等于逐点坐标/, 'Space City category evidence must not be mistaken for calibrated points');
 }
+const longbowAviation = coverage.maps.find(map => map.map === '长弓溪谷').categories.find(row => row.categoryId === 'aviation_storage');
+assert.equal(longbowAviation.status, 'candidate_found', 'Longbow aviation-storage category should have sourced historical marker evidence');
+assert.ok(longbowAviation.evidenceSources.includes('dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18'));
+assert.match(longbowAviation.note, /2.0前历史基线/);
+assert.match(longbowAviation.note, /不可直接用于导航/);
+const brakkeshAviation = baksh.categories.find(row => row.categoryId === 'aviation_storage');
+assert.equal(brakkeshAviation.status, 'candidate_found', 'Brakkesh aviation-storage category should have sourced map-marker evidence');
+assert.ok(brakkeshAviation.evidenceSources.includes('dgh-brakkesh-aviation-storage-2026-07-21'));
+assert.match(brakkeshAviation.note, /巴克什2.0改版后未逐点复核/);
+assert.match(brakkeshAviation.note, /不可直接导航/);
+for (const sourceId of ['dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18', 'dgh-brakkesh-aviation-storage-2026-07-21']) {
+  assert.ok(leads.sources.some(source => source.id === sourceId), 'aviation-storage evidence source must be registered: ' + sourceId);
+}
 const spaceDockSource = leads.sources.find(source => source.id === '17173-space-base-dock-containers-2026-02-13');
 assert.ok(spaceDockSource, 'domestic 17173 dock guide must be registered');
 const spaceDockLeads = leads.supplementalCandidates.spaceBaseDock.items;
