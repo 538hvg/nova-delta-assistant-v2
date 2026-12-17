@@ -52,6 +52,19 @@ assert.ok(spaceCity.categories.some(row => row.categoryId === 'key_rooms' && row
   'Space City gated container inventory should be represented by area, not assigned to individual cards');
 assert.ok(spaceCity.categories.some(row => row.categoryId === 'valuable_container_loot' && row.status === 'candidate_found'),
   'Space City difficulty container counts should be represented as map markers, not guaranteed spawns');
+for (const categoryId of ['locker','aviation_storage']) {
+  const row = spaceCity.categories.find(item => item.categoryId === categoryId);
+  assert.equal(row.status, 'candidate_found', 'Space City ' + categoryId + ' should be recorded as an evidenced container category');
+  assert.ok(row.evidenceSources.includes('17173-space-base-dock-containers-2026-02-13'), 'Space City ' + categoryId + ' should cite the domestic dock guide');
+  assert.match(row.note, /不等于逐点坐标/, 'Space City category evidence must not be mistaken for calibrated points');
+}
+const spaceDockSource = leads.sources.find(source => source.id === '17173-space-base-dock-containers-2026-02-13');
+assert.ok(spaceDockSource, 'domestic 17173 dock guide must be registered');
+const spaceDockLeads = leads.leads.filter(lead => lead.map === '航天基地' && lead.sourceIds.includes(spaceDockSource.id));
+assert.equal(spaceDockLeads.length, 14, 'Space Base dock guide should yield 14 separately scoped location leads');
+assert.ok(spaceDockLeads.every(lead => lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified'),
+  'historical dock guide leads must remain unpositioned and unverified');
+assert.ok(spaceDockLeads.some(lead => /哈德森击败后/.test(lead.name)), 'boss-gated office loot must remain conditional');
 const az3 = coverage.maps.find(map => map.map === 'AZ3核电站');
 assert.ok(az3.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'needs_current_verification'),
   'AZ3 specialty red candidates must not be treated as current-season verified');
