@@ -245,7 +245,7 @@
       "exitAudit": {
         "normal": {
           "status": "relationship-samples-required",
-          "description": "普通/机密常规撤离受出生点影响的线索需逐局采样；本局撤离面板为准。"
+          "description": "普通模式存在东西侧出生与对侧常规撤离的公开攻略线索；尚未完成国服当前赛季逐局验证及逐点映射。不可仅凭出生侧自动指定撤离点，必须以本局游戏内撤离面板为准。"
         },
         "confidential": {
           "status": "relationship-samples-required",
@@ -259,6 +259,21 @@
       "constraints": [
         "超临界路网、出生和撤离历史与普通/机密完全隔离。",
         "2026-12-02点位显示修复后需做回归核验。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "az3-normal-opposite-side-exit-lead-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://www.18183.com/gonglue/202607/m08d2287.html",
+          "sourceUpdatedAt": "2026-07-27",
+          "corroboratingSourceUrl": "https://tw.dfcarry.com/delta-force-az3-guide",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "公开攻略线索称AZ3普通模式出生点分布东西两侧，常规撤离倾向出现在出生点对侧；DFCarry近期地图指南亦列出14个出生点并描述对侧常规撤离。该指南标注Garena S12/繁中资料，不能直接证明国服本局点位与撤离激活状态。",
+          "confidence": "cross-region-community-lead",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为国服当前赛季逐局采样线索；不得仅凭出生侧自动指定撤离点或启动导航。普通模式本局可用撤离必须以本局游戏内撤离面板为准；机密与超临界不得套用。"
+        }
       ]
     }
   ],
