@@ -108,7 +108,8 @@ function validRouteGraph(graph,mapName) {
         (node.layerId != null && (typeof node.layerId !== 'string' || node.layerId.length > 128)) ||
         typeof node.coordinateImageKey !== 'string' || !node.coordinateImageKey || node.coordinateImageKey.length > 2048 ||
         typeof node.source !== 'string' || !node.source.trim() || node.source.length > 500 ||
-        graph.coordinateImageKeys[node.layerId || ''] !== node.coordinateImageKey ||\n        (node.layerId != null && node.layerId !== '' && layerById.get(node.layerId)?.map !== mapName)) return false;
+        graph.coordinateImageKeys[node.layerId || ''] !== node.coordinateImageKey ||
+        (node.layerId != null && node.layerId !== '' && layerById.get(node.layerId)?.map !== mapName)) return false;
     nodes.set(node.id,node);
   }
   const edgeIds = new Set();
