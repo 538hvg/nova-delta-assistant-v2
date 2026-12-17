@@ -247,7 +247,7 @@
         {
           "categoryId": "daily_code_room",
           "status": "needs_current_verification",
-          "note": "已记录主变电站与游客中心之间地下通道/管道的密码门候选入口；图示入口存在差异，须当前客户端定位。密码值只动态查询。",
+          "note": "仅保留每日密码房门/入口位置作为点位信息；不研究或记录地下通道、管道拓扑及行走路线。密码值只动态查询，入口位置仍需当前客户端核对。",
           "evidenceSources": [
             "ie123-password-room-locations-2026-12-13",
             "delta-code-password-room-locations"
@@ -555,7 +555,7 @@
         {
           "categoryId": "daily_code_room",
           "status": "needs_current_verification",
-          "note": "已收录右下角废弃村庄下方地下通道密码房候选入口；仍需当前客户端核对入口和可走路径。每日密码不保存。",
+          "note": "仅保留每日密码房门/入口位置作为点位信息；不研究或记录地下通道、管道拓扑及行走路线。密码值不保存，入口位置仍需当前客户端核对。",
           "evidenceSources": [
             "ie123-password-room-locations-2026-12-13",
             "delta-code-password-room-locations"
