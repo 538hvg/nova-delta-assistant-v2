@@ -86,7 +86,57 @@
       "treeLocations": [],
       "airdropLocations": [],
       "status": "current-guide-leads-exist-not-georeferenced",
-      "notes": "已有本轮攻略文字候选；坐标和实战刷新尚未验证。"
+      "notes": "2026-12-08攻略列出8处空投候选地标；网页声明内容来源于网络，且本轮官方未公布固定刷新坐标。仅作为搜索线索，不绘制地图标记，需本轮实战确认。",
+      "guideLeads": [
+        {
+          "type": "暖冬空投候选区域",
+          "label": "超星车站右侧小桥",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "火车站两条铁轨之间空地",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "荒废村庄左侧雷区旁",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "蓝港码头左侧大门前公路",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "钻石皇后酒店上方山丘",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "检查站左侧小桥尽头",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "沙径牧场右上方、通往坠机之地的公路",
+          "confidence": "攻略文字线索",
+          "verified": false
+        },
+        {
+          "type": "暖冬空投候选区域",
+          "label": "变电站左侧公路",
+          "confidence": "攻略文字线索",
+          "verified": false
+        }
+      ]
     },
     {
       "map": "巴克什",
@@ -170,6 +220,16 @@
         "12月18日至1月3日活动时间"
       ],
       "caveat": "当前抓取到的是Steam公告聚合页，使用其可见公告正文，后续应替换为单篇公告永久链接。"
+    },
+    {
+      "id": "longbow-winter-airdrop-leads-2026-12-08",
+      "type": "community-guide",
+      "publishedAt": "2026-12-08",
+      "url": "https://m.duote.com/tech/202602/881225.html",
+      "supports": [
+        "长弓溪谷8处暖冬空投候选地标"
+      ],
+      "caveat": "攻略页面注明内容来源于网络；其活动结束日期与官方活动期不一致，因此仅采用地标作为待核线索，不采用其活动日期、刷新机制或坐标。"
     }
   ],
   "updatedAt": "2026-12-18",
