@@ -36,7 +36,7 @@ test('danger and terrain penalties contribute to route cost and warnings',()=>{
   {id:'bc',from:'b',to:'c',kind:'walk',verified:true,cost:0.4}
  ]);
  const result=api.findPath(g,'a','c',expected);
- assert.equal(result.totalCost,1.2);
+ assert.ok(Math.abs(result.totalCost-1.2)<1e-9);
  assert.deepEqual(result.warnings,[{edgeId:'ab',type:'danger',penalty:0.3}]);
 });
 
