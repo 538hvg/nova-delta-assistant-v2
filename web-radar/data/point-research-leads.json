@@ -642,6 +642,13 @@
       "url": "https://dfcarry.com/tw/delta-force-brakkesh-guide",
       "publishedAt": "2026-12-01",
       "notes": "跨区服S12指南描述巴克什2.0改版及部分国服社区反馈；部分细节非官方公告确认，且撤离/出生经验不可视为国服实测。用于提醒旧巴克什点位需复核，不作为当前国服坐标或自动导航证据。"
+    },
+    {
+      "id": "dfloadout-daily-password-six-maps-2026-12-17",
+      "title": "DFLoadout 六地图每日密码动态页（2026-12-17更新）",
+      "url": "https://dfloadout.gg/zh",
+      "publishedAt": "2026-12-17",
+      "notes": "第三方动态页面显示六地图每日密码，页面标注更新于2026-12-17 07:00。只用于开局前临时查询；不得把密码数字写入常驻点位、静态JSON或提交记录。查询时必须核对当天日期、地图名并保留前导零；最终以国服当局密码键盘为准。该页面更新时间早于2026-12-18，不能把其密码视为今天已验证。"
     }
   ],
   "leads": [
@@ -7543,13 +7550,14 @@
   "passwordRoomPolicy": {
     "rule": "Daily four-digit passwords are volatile values and must never be stored as permanent POIs or committed to the static research catalog.",
     "refresh": "Fetch a same-day source before each session; check date and map name; preserve leading zeros; final truth is the in-game keypad.",
-    "lastResearchDate": "2026-12-14",
+    "lastResearchDate": "2026-12-17",
     "sources": [
       "ie123-password-room-locations-2026-12-13",
       "delta-code-password-room-locations",
-      "delta-code-daily-password-2026-12-14"
+      "delta-code-daily-password-2026-12-14",
+      "dfloadout-daily-password-six-maps-2026-12-17"
     ],
-    "notes": "Six location leads have been added as unverified text only; none has x/y coordinates or a formal verification state."
+    "notes": "六张地图入口仅保留未验证文字线索，未映射坐标。新增DFLoadout动态页作为每日密码临时查询来源；其最新可见更新时间为2026-12-17，早于当前日期，必须重新取得当日数据并以游戏内键盘为准。"
   },
   "electronicContainerPolicy": {
     "rule": "Electronic-room candidates are text-only research leads until current-client confirmation. Do not create POI coordinates, assume every container always spawns, or sum regional and room-level aggregates.",
