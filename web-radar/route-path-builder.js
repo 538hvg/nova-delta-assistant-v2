@@ -79,8 +79,20 @@ function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,gr
  ordered.push(endpoint);
  return {status:'ok',orderedPoints:ordered,pathNodes,pathEdges,totalCost,warnings,startConnected:!!start,needsStartConnection:!start};
 }
+function findNearestGraphNode(graph,position,maxDistance=.025){
+ if(!graph||!position||!Number.isFinite(position.x)||!Number.isFinite(position.y)||!Number.isFinite(maxDistance)||maxDistance<0)return null;
+ const layerId=position.layerId||'',imageKey=position.coordinateImageKey;
+ if(typeof imageKey!=='string'||!imageKey||graph.coordinateImageKeys?.[layerId]!==imageKey)return null;
+ let best=null;
+ for(const node of graph.nodes||[]){
+  if((node.layerId||'')!==layerId||node.coordinateImageKey!==imageKey||!Number.isFinite(node.x)||!Number.isFinite(node.y))continue;
+  const distance=Math.hypot(node.x-position.x,node.y-position.y);
+  if(distance<=maxDistance&&(!best||distance<best.distance))best={node,distance};
+ }
+ return best;
+}
 function connectPreview(graph,from,to,graphApi){
  return graphApi.findPath(graph,from.id,to.id,{map:graph.map,mode:graph.mode,season:graph.season,imageKeys:graph.coordinateImageKeys});
 }
-root.NovaRoutePathBuilder={buildObjectivePath,buildRoadAwareObjectiveRoute,defaultPriority};
+root.NovaRoutePathBuilder={buildObjectivePath,buildRoadAwareObjectiveRoute,defaultPriority,findNearestGraphNode};
 })(typeof globalThis!=='undefined'?globalThis:this);
