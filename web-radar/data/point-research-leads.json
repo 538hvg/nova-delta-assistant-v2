@@ -621,6 +621,27 @@
       "url": "https://www.deltagamehub.com/maps/brakkesh-loot-route",
       "publishedAt": "2026-07-21",
       "notes": "第三方地图标记表列出航空储物箱普通7、机密7。数量来自官方地图标记整理，页面另提示标记可能包含门卡/行动开启/随机候选；巴克什2.0改版后未逐点复核。仅作为类别存在与历史数量查漏，不等于当前S12逐局刷新数或坐标，不能直接导航。"
+    },
+    {
+      "id": "18183-keycard-pack-guide-2026-06-01",
+      "title": "18183钥匙卡获取攻略：区分钥匙卡自选包与局内刷新",
+      "url": "https://www.18183.com/gonglue/202606/8946694.html",
+      "publishedAt": "2026-06-01",
+      "notes": "国内攻略说明零号大坝、长弓溪谷、巴克什钥匙卡自选包的获取方式与卡种。该来源讲的是账号限购礼包获取，不是地图内普通钥匙或房卡刷新坐标；不得将卡种目录/礼包选项当成野生刷新点。早于国服S12，仅作机制边界参考。"
+    },
+    {
+      "id": "dfcarry-longbow-2-0-map-revision-guide-2026-11-26",
+      "title": "DFCarry长弓溪谷2.0地图与搜刮路线指南（跨区服）",
+      "url": "https://tw.dfcarry.com/delta-force-layali-grove-guide",
+      "publishedAt": "2026-11-26",
+      "notes": "跨区服S12前后版本指南说明长弓溪谷2.0重做出生点、边界、河道与物资分布；强调2026年9月前攻略的出生/撤离/资源位置需重核。用于版本风险提示，不提供国服S12逐点坐标，不能直接导航。"
+    },
+    {
+      "id": "dfcarry-brakkesh-s12-2-0-map-revision-guide-2026-12",
+      "title": "DFCarry巴克什2.0 S12地图与出生点指南（跨区服）",
+      "url": "https://dfcarry.com/tw/delta-force-brakkesh-guide",
+      "publishedAt": "2026-12-01",
+      "notes": "跨区服S12指南描述巴克什2.0改版及部分国服社区反馈；部分细节非官方公告确认，且撤离/出生经验不可视为国服实测。用于提醒旧巴克什点位需复核，不作为当前国服坐标或自动导航证据。"
     }
   ],
   "leads": [
