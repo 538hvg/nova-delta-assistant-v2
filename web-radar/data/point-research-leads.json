@@ -7777,6 +7777,200 @@
     "coordinateStatus": "not-mapped",
     "currentClientStatus": "not-verified-for-CN-S12",
     "modeApplicability": "来源为S10期间攻略，当前S12普通/机密模式适用性未核实；不可直接进入当前自动导航。",
-    "notes": "24处仅是攻略候选位置集合，不是每局24个必刷点。专属密钥与普通钥匙、Key72房卡、钥匙房入口分层记录。"
+    "notes": "24处仅是攻略候选位置集合，不是每局24个必刷点。专属密钥与普通钥匙、Key72房卡、钥匙房入口分层记录。 18183攻略的24项逐条文字地标已转录为candidatePoints；其中第15项为首领概率掉落而非固定地图坐标，其余23项仍是未配准的文字地标。",
+    "candidatePoints": [
+      {
+        "id": "18183-01",
+        "area": "东区·海水处理区南侧黄色房屋内梯子下方",
+        "positionDescription": "进入黄色房屋，从梯子下楼，26号墙体下方。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-02",
+        "area": "东区·海水处理区西侧走廊",
+        "positionDescription": "黑色箱子上方。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-03",
+        "area": "东区·海水处理区北侧管道",
+        "positionDescription": "中心平台位置。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-04",
+        "area": "东区·仿星器研究所负一楼",
+        "positionDescription": "下楼后右手第二个房间桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-05",
+        "area": "东区·压水堆中心二楼",
+        "positionDescription": "桌面位置。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-06",
+        "area": "东区·压水堆池下水道",
+        "positionDescription": "有水时进入池中小道寻找。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-07",
+        "area": "东区·压水堆东北侧建筑二楼",
+        "positionDescription": "房间内左侧桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-08",
+        "area": "东区·废水堆放区",
+        "positionDescription": "入口右侧房间的右手桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-09",
+        "area": "中区·石棺顶部",
+        "positionDescription": "最顶层铁架蓝色箱子上方，需滑索到达。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-10",
+        "area": "中区·石棺内部",
+        "positionDescription": "从09点位进入石门向南，箱子上方。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-11",
+        "area": "中区·核心反应堆大坑底部",
+        "positionDescription": "黄色小灯旁。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-12",
+        "area": "中区·核心反应堆北侧房间",
+        "positionDescription": "桌面位置。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-13",
+        "area": "中区·核心反应堆二楼",
+        "positionDescription": "房间内左手桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-14",
+        "area": "中区·核心反应堆三楼",
+        "positionDescription": "最里侧房间实验台。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-15",
+        "area": "中区·首领随机掉落",
+        "positionDescription": "击败脑机特工后，战利品盒概率出现；不是固定地面点。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-16",
+        "area": "西区·应急火电站东北侧房间",
+        "positionDescription": "房间内右手桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-17",
+        "area": "西区·应急火电站西侧建筑01小门",
+        "positionDescription": "进入后右手操作台。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-18",
+        "area": "西区·应急火电站南侧房间",
+        "positionDescription": "箱子上方。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-19",
+        "area": "西区·乏燃料处理厂顶层N1房间",
+        "positionDescription": "右手桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-20",
+        "area": "西区·老科学院西侧广场",
+        "positionDescription": "金色地标建筑下方。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-21",
+        "area": "西区·乏燃料处理厂南侧建筑二楼",
+        "positionDescription": "房间内桌面。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-22",
+        "area": "西区·老科学院一楼前台南侧房间",
+        "positionDescription": "沙发上。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-23",
+        "area": "西区·老科学院三楼房间",
+        "positionDescription": "操作台上方。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      },
+      {
+        "id": "18183-24",
+        "area": "西区·老科学院一楼前台北侧房间",
+        "positionDescription": "左侧沙发上。",
+        "sourceId": "18183-az3-match-key-24-2026-07-27",
+        "coordinateStatus": "not-mapped",
+        "verification": "historical-unverified"
+      }
+    ]
   }
 }
