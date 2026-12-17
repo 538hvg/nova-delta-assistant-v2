@@ -189,8 +189,8 @@
       "map": "航天基地",
       "spawnAudit": {
         "normal": {
-          "status": "not-audited",
-          "description": "现有研究线索不足以建立当前普通模式出生点目录。"
+          "status": "conflicting-counts-needs-current-CN-S12",
+          "description": "航天基地普通模式当前出生点数量与逐点名单尚未建立。公开资料存在8点与9点两种说法：国内攻略多为旧版8点，互动地图资料列出9个坐标且标注机密/绝密；两者均不足以证明国服当前普通模式配置。禁止用机密/绝密出生点目录代替普通模式。"
         },
         "confidential": {
           "status": "candidate-found-needs-current-verification",
@@ -203,8 +203,8 @@
       },
       "exitAudit": {
         "normal": {
-          "status": "not-audited",
-          "description": "尚未建立普通模式出生/撤离对应关系。"
+          "status": "not-audited-mode-specific",
+          "description": "未找到足以确认国服当前普通模式逐局撤离点及出生点对应关系的可靠资料。直升机双闸、试车场丢包、火箭任务等公开条件主要来自机密/绝密攻略，不能直接套入普通模式；必须读取本局撤离面板。"
         },
         "confidential": {
           "status": "needs-current-verification",
@@ -217,6 +217,36 @@
       },
       "constraints": [
         "航天基地楼层图为自建图层；未校准前不生成跨层路线。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "space-base-s12-normal-spawn-count-conflict-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide-and-interactive-map",
+          "sourceUrl": "https://www.18183.com/gonglue/202601/j8a4btia.html",
+          "sourceUpdatedAt": "2026-01",
+          "corroboratingSourceUrl": "https://www.deltagamehub.com/maps/space-base-high-risk-route",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "secondarySourceUrl": "https://dfcarry.com/tw/delta-force-space-city-guide",
+          "secondarySourceObservedAt": "2026-12-18",
+          "claim": "国内攻略记载航天基地8个出生点；Delta Game Hub资料列出9个出生坐标，但其页面明确该组出生资料适用于机密/绝密；DFCarry近期跨区攻略又记载8个外围出生点。来源在版本、区服与模式上不一致，不能据此确定国服当前普通模式出生点总数或逐点位置。",
+          "confidence": "conflicting-community-data",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为资料冲突提示，不得生成普通模式出生点编号、坐标或导航。普通模式本局出生与撤离以游戏内实际地图和撤离面板为准；不得把机密/绝密数据套入普通模式。"
+        },
+        {
+          "id": "space-base-s12-exit-mode-isolation-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://www.deltagamehub.com/maps/space-base-high-risk-route",
+          "sourceUpdatedAt": "2026-08-22",
+          "corroboratingSourceUrl": "https://www.18183.com/gonglue/202601/j8a4btia.html",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "公开互动地图将直升机双闸、试车场丢包、火箭任务等三类特殊撤离标注在绝密数据中，并明确机密资料未列静态出口；国内攻略的撤离条件也主要基于机密/绝密。没有可靠证据证明这些条件可直接用于国服普通模式。",
+          "confidence": "mode-boundary-corroborated",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "只用于模式隔离与撤离面板校验；不得把直升机双闸、试车场丢包或火箭任务条件默认写入普通模式。普通模式仅按本局游戏内撤离面板规划。"
+        }
       ]
     },
     {
