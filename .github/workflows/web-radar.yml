@@ -30,6 +30,10 @@ jobs:
         run: node --check web-radar/walkable-route-graph.js
       - name: Test verified walkable graph A* routing
         run: node --test web-radar/walkable-route-graph.test.mjs
+      - name: Check route graph store syntax
+        run: node --check web-radar/route-graph-store.js
+      - name: Test route graph persistence and map/mode/season isolation
+        run: node --test web-radar/route-graph-store.test.mjs
       - name: Check map/floor calibration store syntax
         run: node --check web-radar/calibration-store.js
       - name: Test calibration image identity invalidation
