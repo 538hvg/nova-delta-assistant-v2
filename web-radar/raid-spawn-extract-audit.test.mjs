@@ -32,7 +32,11 @@ for(const map of audit.maps){
 }
 const zero=audit.maps.find(x=>x.map==='零号大坝');
 assert.equal(zero.spawnAudit.normal.candidateCount,14);
-assert.match(zero.exitAudit.normal.description,/不是一对一映射/);
+assert.match(zero.exitAudit.normal.description,/西区出生.*东区隧道.*东区出生.*西区公路/);
+assert.ok(Array.isArray(zero.sourceLeads)&&zero.sourceLeads.length>=2);
+assert.ok(zero.sourceLeads.every(x=>x.verification==='not-verified-for-current-S12'||x.verification==='not-verified-in-game-for-current-S12'));
+assert.ok(zero.sourceLeads.every(x=>x.usePolicy.includes('本局撤离面板')));
+
 const longbow=audit.maps.find(x=>x.map==='长弓溪谷');
 assert.match(longbow.spawnAudit.normal.status,/historical-only/);
 const tide=audit.maps.find(x=>x.map==='潮汐监狱');
