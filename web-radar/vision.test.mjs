@@ -285,6 +285,30 @@ test('position filter rejects out-of-order samples without resetting its accepte
   assert.ok(next.x>.3&&next.x<.34);
 });
 
+test('position filter never confirms a jump with duplicate or stale frame timestamps',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5});
+  const first=filter.update({x:.2,y:.2,timestamp:1000});
+  assert.equal(first.accepted,true);
+  const pending=filter.update({x:.8,y:.8,timestamp:1180});
+  assert.equal(pending.accepted,false);
+  assert.equal(filter.update({x:.81,y:.8,timestamp:1180}),null,'duplicate frame timestamps must be rejected');
+  assert.equal(filter.update({x:.81,y:.8,timestamp:1100}),null,'stale frame timestamps must be rejected');
+  const confirmed=filter.update({x:.81,y:.8,timestamp:1360});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+});
+
+test('position filter requires a newer frame to confirm reacquisition after a gap',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,maxGapMs:1000});
+  filter.update({x:.2,y:.2,timestamp:1000});
+  const pending=filter.update({x:.8,y:.8,timestamp:2200});
+  assert.equal(pending.reason,'reacquire-pending');
+  assert.equal(filter.update({x:.81,y:.8,timestamp:2200}),null);
+  const confirmed=filter.update({x:.81,y:.8,timestamp:2380});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+});
+
 test('position filter confirms a sustained relocation and resets after signal loss',()=>{
   const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5});
   filter.update({x:.2,y:.2,timestamp:1000});
