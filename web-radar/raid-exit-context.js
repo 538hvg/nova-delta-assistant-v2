@@ -1,9 +1,9 @@
 (function(root){
 'use strict';
-function validateRaidExitContext(context,{map,mode,season,points}={}){
+const MAP_MODES={\n '零号大坝':['normal','confidential','classified'],\n '长弓溪谷':['normal','confidential','classified'],\n '巴克什':['normal','confidential','classified'],\n '航天基地':['normal','confidential','classified'],\n '潮汐监狱':['normal','confidential','classified'],\n 'AZ3核电站':['normal','confidential','supercritical']\n};\nfunction validateRaidExitContext(context,{map,mode,season,points}={}){
  if(!context||typeof context!=='object'||context.schemaVersion!==1)throw new Error('本局撤离清单版本无效');
  if(context.map!==map||context.mode!==mode||context.season!==season)throw new Error('本局撤离清单与当前地图、模式或赛季不一致');
- if(context.mode==='supercritical'&&context.map!=='AZ3核电站')throw new Error('超临界模式仅适用于 AZ3 核电站');
+ if(!MAP_MODES[context.map]||!MAP_MODES[context.map].includes(context.mode))throw new Error('本局地图或行动模式不在当前六图模式目录中');
  if(context.source!=='in-raid-exit-panel'||context.confirmed!==true)throw new Error('撤离清单必须来自本局游戏内撤离界面确认');
  if(context.spawnPointId!==null&&typeof context.spawnPointId!=='string')throw new Error('出生点 ID 无效');
  if(!Array.isArray(context.availableExitIds)||context.availableExitIds.length>64||new Set(context.availableExitIds).size!==context.availableExitIds.length||!context.availableExitIds.every(id=>typeof id==='string'&&id.length>0&&id.length<=128))throw new Error('本局可用撤离点列表无效');
