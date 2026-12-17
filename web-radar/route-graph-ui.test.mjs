@@ -74,7 +74,14 @@ test('raid exit context is refreshed when map mode or season changes',()=>{
  assert.match(html,/routeGraphSeason'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
 });
 
+test('confirmed spawn-exit history is persisted and displayed as non-authoritative guidance',()=>{
+ assert.match(html,/<script src="\/raid-exit-history\.js"><\/script>/);
+ assert.match(html,/NovaRaidExitHistory\.recordObservation/);
+ assert.match(html,/NovaRaidExitHistory\.summarize/);
+ assert.match(html,/历史出现频率，不代表本局必然可用/);
+});
+
 test('new round reset clears per-raid exits, visited loot and stale route but keeps calibration',()=>{
- assert.match(html,/current\(\)\.raidContext=null;current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
+ assert.match(html,/current\(\)\.raidContext=null;current\(\)\.raidSessionId=null;current\(\)\.raidSessionKey=null;current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
  assert.match(html,/地图校准已保留/);
 });
