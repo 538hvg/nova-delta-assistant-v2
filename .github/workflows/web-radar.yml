@@ -40,6 +40,10 @@ jobs:
         run: node --test web-radar/route-graph-store.test.mjs
       - name: Test route graph editor and A* UI wiring
         run: node --test web-radar/route-graph-ui.test.mjs
+      - name: Check floor transition graph syntax
+        run: node --check web-radar/floor-transition-graph.js
+      - name: Test verified floor transition graph assembly
+        run: node --test web-radar/floor-transition-graph.test.mjs
       - name: Check map/floor calibration store syntax
         run: node --check web-radar/calibration-store.js
       - name: Test calibration image identity invalidation
