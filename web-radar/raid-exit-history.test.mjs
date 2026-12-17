@@ -38,3 +38,27 @@ test('supercritical history cannot be recorded outside AZ3',()=>{
  const invalid=context('raid-supercritical',{mode:'supercritical'});
  assert.throws(()=>recordObservation([],invalid,{recordedAt:300}),/无效的本局出生点/);
 });
+
+test('exit candidate ranking is isolated by map, mode, season and spawn',()=>{
+ const observations=[];
+ const add=(raidId,map,mode,season,spawnPointId,availableExitIds,recordedAt)=>observations.push({raidId,map,mode,season,spawnPointId,availableExitIds,source:'in-raid-exit-panel',confirmed:true,recordedAt});
+ add('d1','零号大坝','normal','S12','dam-west',['exit-a','exit-b'],1);
+ add('d2','零号大坝','normal','S12','dam-west',['exit-a'],2);
+ add('d3','零号大坝','normal','S12','dam-west',['exit-a'],3);
+ add('d4','零号大坝','normal','S12','dam-east',['exit-b'],4);
+ add('l1','长弓溪谷','normal','S12','longbow-north',['exit-c'],5);
+ add('l2','长弓溪谷','normal','S12','longbow-north',['exit-c','exit-d'],6);
+ add('a1','AZ3核电站','normal','S12','az3-east',['exit-e'],7);
+ add('a2','AZ3核电站','normal','S12','az3-east',['exit-f'],8);
+ const dam=rankExitCandidates(observations,{map:'零号大坝',mode:'normal',season:'S12',spawnPointId:'dam-west'});
+ assert.equal(dam.sampleCount,3);
+ assert.deepEqual(dam.ranked.map(x=>[x.id,x.count]),[['exit-a',3],['exit-b',1]]);
+ const damOtherSpawn=rankExitCandidates(observations,{map:'零号大坝',mode:'normal',season:'S12',spawnPointId:'dam-east'});
+ assert.deepEqual(damOtherSpawn.ranked.map(x=>x.id),['exit-b']);
+ const longbow=rankExitCandidates(observations,{map:'长弓溪谷',mode:'normal',season:'S12',spawnPointId:'longbow-north'});
+ assert.deepEqual(longbow.ranked.map(x=>[x.id,x.count]),[['exit-c',2],['exit-d',1]]);
+ const az3=rankExitCandidates(observations,{map:'AZ3核电站',mode:'normal',season:'S12',spawnPointId:'az3-east'});
+ assert.deepEqual(az3.ranked.map(x=>x.id),['exit-e','exit-f']);
+ const otherMode=rankExitCandidates(observations,{map:'零号大坝',mode:'confidential',season:'S12',spawnPointId:'dam-west'});
+ assert.equal(otherMode.sampleCount,0);
+});
