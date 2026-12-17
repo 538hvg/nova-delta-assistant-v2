@@ -65,11 +65,11 @@
           "mode": "normal",
           "sourceType": "community-wiki",
           "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
-          "sourceUpdatedAt": "2026-12-14",
           "claim": "当前可见地图档案仍展示14个东西侧出生点与常规撤离的对向关系。",
           "confidence": "recent-community-reference",
           "verification": "not-verified-in-game-for-current-S12",
-          "usePolicy": "可用于安排逐局核验，不升级为正式导航数据。"
+          "usePolicy": "可用于安排逐局核验，不升级为正式导航数据。",
+          "sourceObservedAt": "2026-12-18"
         }
       ]
     },
