@@ -27,7 +27,8 @@ test('unverified or zero-cost transitions never become automatic edges',()=>{
 });
 test('keeps valid same-floor walk edges from existing graph',()=>{
  const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-ac',from:'a',to:'c',kind:'walk',verified:true,cost:.4}]};
- const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[],existingGraph,imageKeys});
+ const withC=[...points,{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:withC,transitions:[],existingGraph,imageKeys});
  assert.ok(graph.edges.some(e=>e.id==='walk-ac'));
  assert.ok(graph.nodes.some(n=>n.id==='b'));
 });
