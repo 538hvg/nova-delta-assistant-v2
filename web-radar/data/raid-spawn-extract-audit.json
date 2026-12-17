@@ -81,6 +81,17 @@
           "confidence": "historical-community-lead",
           "verification": "not-verified-for-current-S12",
           "usePolicy": "仅作为当前赛季复核线索；不得自动推导本局可用撤离。最终仍以本局游戏内撤离面板为准。 最终以本局撤离面板为准。"
+        },
+        {
+          "id": "bw-zero-dam-normal-exit-conditions-crosscheck-2026-12-18",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
+          "sourceObservedAt": "2026-12-18",
+          "claim": "近期可见的零号大坝地图档案再次列出14处东西侧出生点，并细分普通模式撤离限制：西区公路常规撤离供东区出生使用，东区隧道常规撤离供西区出生使用；维修管道丢包撤离仅东区出生可用，坝顶负重撤离仅西区出生可用。该资料与既有东西侧对向关系线索一致，但仍属于社区地图档案，不能代替本局撤离面板，也不能把条件撤离误作常规撤离。",
+          "confidence": "recent-community-reference-cross-check",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为普通模式出生侧与撤离类型的查漏线索；不得自动决定本局出口或生成未经坐标校准的导航点。进入对局后仍以本局撤离面板和实际条件提示为准。"
         }
       ]
     },
