@@ -38,6 +38,8 @@ jobs:
         run: node --check web-radar/route-graph-store.js
       - name: Test route graph persistence and map/mode/season isolation
         run: node --test web-radar/route-graph-store.test.mjs
+      - name: Test route graph editor and A* UI wiring
+        run: node --test web-radar/route-graph-ui.test.mjs
       - name: Check map/floor calibration store syntax
         run: node --check web-radar/calibration-store.js
       - name: Test calibration image identity invalidation
