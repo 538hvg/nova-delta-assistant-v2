@@ -86,6 +86,50 @@ function validImageCoordinateKey(value) {
   return value == null || (typeof value === 'string' && value.length <= 2048);
 }
 
+function validRouteGraph(graph,mapName) {
+  if (!graph || typeof graph !== 'object' || Array.isArray(graph) ||
+      graph.schemaVersion !== 1 || graph.coordinateSystem !== 'normalized-image-uv' ||
+      graph.map !== mapName || !allowedMaps.has(graph.map) ||
+      !['normal','confidential','classified'].includes(graph.mode) ||
+      typeof graph.season !== 'string' || !graph.season.trim() || graph.season.length > 64 ||
+      !graph.coordinateImageKeys || typeof graph.coordinateImageKeys !== 'object' || Array.isArray(graph.coordinateImageKeys) ||
+      !Array.isArray(graph.nodes) || graph.nodes.length < 1 || graph.nodes.length > 20000 ||
+      !Array.isArray(graph.edges) || graph.edges.length > 60000 ||
+      (graph.updatedAt != null && (!Number.isFinite(graph.updatedAt) || graph.updatedAt < 0))) return false;
+  for (const [layer,key] of Object.entries(graph.coordinateImageKeys)) {
+    if (layer.length > 128 || typeof key !== 'string' || !key || key.length > 2048) return false;
+  }
+  const nodes = new Map();
+  for (const node of graph.nodes) {
+    if (!node || typeof node !== 'object' || Array.isArray(node) ||
+        typeof node.id !== 'string' || !node.id || node.id.length > 128 || nodes.has(node.id) ||
+        !Number.isFinite(node.x) || node.x < 0 || node.x > 1 ||
+        !Number.isFinite(node.y) || node.y < 0 || node.y > 1 ||
+        (node.layerId != null && (typeof node.layerId !== 'string' || node.layerId.length > 128)) ||
+        typeof node.coordinateImageKey !== 'string' || !node.coordinateImageKey || node.coordinateImageKey.length > 2048 ||
+        typeof node.source !== 'string' || !node.source.trim() || node.source.length > 500 ||
+        graph.coordinateImageKeys[node.layerId || ''] !== node.coordinateImageKey) return false;
+    nodes.set(node.id,node);
+  }
+  const edgeIds = new Set();
+  for (const edge of graph.edges) {
+    if (!edge || typeof edge !== 'object' || Array.isArray(edge) ||
+        typeof edge.id !== 'string' || !edge.id || edge.id.length > 128 || edgeIds.has(edge.id) ||
+        typeof edge.from !== 'string' || typeof edge.to !== 'string' || edge.from === edge.to ||
+        !nodes.has(edge.from) || !nodes.has(edge.to) || !['walk','transition'].includes(edge.kind) ||
+        typeof edge.verified !== 'boolean' || !Number.isFinite(edge.cost) || edge.cost <= 0 || edge.cost > 100000 ||
+        (edge.terrainPenalty != null && (!Number.isFinite(edge.terrainPenalty) || edge.terrainPenalty < 0 || edge.terrainPenalty > 100000)) ||
+        (edge.dangerPenalty != null && (!Number.isFinite(edge.dangerPenalty) || edge.dangerPenalty < 0 || edge.dangerPenalty > 100000)) ||
+        (edge.oneWay != null && typeof edge.oneWay !== 'boolean')) return false;
+    const from = nodes.get(edge.from), to = nodes.get(edge.to);
+    const sameLayer = (from.layerId || '') === (to.layerId || '');
+    if ((sameLayer && edge.kind !== 'walk') || (!sameLayer && (edge.kind !== 'transition' || edge.verified !== true))) return false;
+    if (sameLayer && edge.cost + (edge.terrainPenalty || 0) + (edge.dangerPenalty || 0) + 1e-9 < Math.hypot(from.x-to.x,from.y-to.y)) return false;
+    edgeIds.add(edge.id);
+  }
+  return true;
+}
+
 function validWorkspace(state) {
   if (!state || typeof state !== 'object' || Array.isArray(state) ||
       !allowedMaps.has(state.map || '零号大坝') ||
@@ -137,7 +181,7 @@ function validWorkspace(state) {
         transitionIds.add(transition.id);
       }
     }
-    if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
+    if (map.routeGraphs != null) {\n      if (!Array.isArray(map.routeGraphs) || map.routeGraphs.length > 18) return false;\n      const graphKeys = new Set();\n      for (const graph of map.routeGraphs) {\n        if (!validRouteGraph(graph,name)) return false;\n        const key = graph.mode + '::' + graph.season;\n        if (graphKeys.has(key)) return false;\n        graphKeys.add(key);\n      }\n    }\n    if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1 ||
         !validImageCoordinateKey(map.player.coordinateImageKey) ||
         (map.player.layerId != null && map.player.layerId !== '' && (typeof map.player.layerId !== 'string' || layerById.get(map.player.layerId)?.map !== name)))) return false;
