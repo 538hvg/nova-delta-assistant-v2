@@ -39,6 +39,12 @@ assert.ok(zero.sourceLeads.every(x=>x.usePolicy.includes('本局撤离面板')))
 
 const longbow=audit.maps.find(x=>x.map==='长弓溪谷');
 assert.match(longbow.spawnAudit.normal.status,/historical-only/);
+const longbowNormalLead=longbow.sourceLeads?.find(x=>x.id==='longbow-2-0-normal-exit-refresh-2026-12');
+assert.ok(longbowNormalLead,'Longbow 2.0 normal extraction version-safety lead must be recorded');
+assert.equal(longbowNormalLead.mode,'normal');
+assert.equal(longbowNormalLead.verification,'not-verified-in-game-for-current-CN-S12');
+assert.ok(longbowNormalLead.usePolicy.includes('本局游戏内撤离面板'));
+assert.ok(longbowNormalLead.usePolicy.includes('不得启动导航'));
 const tide=audit.maps.find(x=>x.map==='潮汐监狱');
 assert.match(tide.spawnAudit.normal.status,/conflicting-counts/);
 const az3=audit.maps.find(x=>x.map==='AZ3核电站');
