@@ -273,6 +273,10 @@
     if(!Array.isArray(pairs)||!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return false;
     const ps=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
     if(ps.length<3)return false;
+    // Source anchors must lie inside the captured minimap; destination anchors
+    // must be normalized coordinates on the active full-map image. Out-of-frame
+    // clicks are not calibration evidence, even if an affine fit has low RMS.
+    if(ps.some(p=>p.sx<0||p.sx>width||p.sy<0||p.sy>height||p.tx<0||p.tx>1||p.ty<0||p.ty>1))return false;
     const bounds=(key)=>{let lo=Infinity,hi=-Infinity;for(const p of ps){lo=Math.min(lo,p[key]);hi=Math.max(hi,p[key])}return hi-lo};
     const sourceMin=Number.isFinite(options.sourceMinSpan)?options.sourceMinSpan:.24;
     const targetMin=Number.isFinite(options.targetMinSpan)?options.targetMinSpan:.035;
