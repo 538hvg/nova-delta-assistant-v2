@@ -1,6 +1,4 @@
 import assert from 'node:assert/strict';
-const zeroDamKeyRooms = zeroDam.categories.find(row => row.categoryId === 'key_rooms');
-assert.match(zeroDamKeyRooms.note, /不整理零号大坝锁房内部容器或物资/);
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -62,6 +60,8 @@ assert.ok(az3.categories.some(row => row.categoryId === 'keycard_spawn' && row.s
 assert.ok(az3.categories.every(row => row.status !== 'audited' && row.status !== 'not_present_verified'),
   'no AZ3 category may be called fully verified without current-client evidence');
 const zeroDam = coverage.maps.find(map => map.map === '零号大坝');
+const zeroDamKeyRooms = zeroDam.categories.find(row => row.categoryId === 'key_rooms');
+assert.match(zeroDamKeyRooms.note, /不整理零号大坝锁房内部容器或物资/);
 assert.ok(zeroDam.categories.some(row => row.categoryId === 'map_exclusive_red' && row.status === 'no_reliable_lead'),
   'Zero Dam must not be mislabeled as having map-exclusive red loot without reliable evidence');
 assert.ok(zeroDam.categories.some(row => row.categoryId === 'generic_red_outdoor' && row.status === 'candidate_found'),
