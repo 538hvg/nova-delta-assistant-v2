@@ -59,6 +59,16 @@ assert.ok(az3.categories.some(row => row.categoryId === 'keycard_spawn' && row.s
   'AZ3 Key72 card candidates should be visible as found but unverified');
 assert.ok(az3.categories.every(row => row.status !== 'audited' && row.status !== 'not_present_verified'),
   'no AZ3 category may be called fully verified without current-client evidence');
+const az3LayerSource=leads.sources.find(source=>source.id==='dfloadout-az3-normal-layer-taxonomy-2026-12-18');
+assert.ok(az3LayerSource,'AZ3 current interactive map taxonomy source must be registered');
+assert.ok(az3LayerSource.url.includes('/az3'));
+for(const categoryId of ['small_safe','weapon_crate','ammo_crate','tool_cabinet','large_toolbox','medical_supply_pile','medical_box','storage_container','drawer_cabinet','locker','backpack','suitcase','delivery_box','aviation_storage','outdoor_supply_box','hidden_cache','bird_nest']){
+  const row=az3.categories.find(item=>item.categoryId===categoryId);
+  assert.equal(row.status,'candidate_found','AZ3 '+categoryId+' should be marked as a sourced map-layer candidate');
+  assert.ok(row.evidenceSources.includes(az3LayerSource.id),'AZ3 '+categoryId+' must cite the interactive map taxonomy');
+  assert.match(row.note,/第三方图层标记数量/,'AZ3 '+categoryId+' must not imply per-raid spawn counts');
+  assert.match(row.note,/不能据此生成自动导航/,'AZ3 '+categoryId+' must remain unpositioned until coordinate validation');
+}
 const zeroDam = coverage.maps.find(map => map.map === '零号大坝');
 const zeroDamKeyRooms = zeroDam.categories.find(row => row.categoryId === 'key_rooms');
 assert.match(zeroDamKeyRooms.note, /不整理零号大坝锁房内部容器或物资/);
