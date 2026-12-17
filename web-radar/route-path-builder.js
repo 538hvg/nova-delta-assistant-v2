@@ -12,7 +12,7 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
   if(i===0&&!start){pathNodes.push(sequence[i].id);continue}
   if(i===0) {pathNodes.push(sequence[i].id);continue}
   const from=sequence[i-1],to=sequence[i];
-  const result=graphApi.findPath(graph,from.id,to.id,{map:graph.map,mode:graph.mode,season:graph.season});
+  const result=graphApi.findPath(graph,from.id,to.id,{map:graph.map,mode:graph.mode,season:graph.season,imageKeys:graph.coordinateImageKeys});
   if(!result)return {status:'unreachable',fromId:from.id,toId:to.id,completedSegments:i-1};
   for(let j=1;j<result.nodes.length;j++)pathNodes.push(result.nodes[j].id);
   for(const edge of result.edges)pathEdges.push(edge.id);
