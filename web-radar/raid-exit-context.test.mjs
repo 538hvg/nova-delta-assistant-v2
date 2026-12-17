@@ -24,3 +24,8 @@ test('only valid spawn and extraction point IDs can enter the raid context',()=>
  const badExit=createRaidExitContext({...identity,availableExitIds:['loot-a'],confirmed:true});
  assert.throws(()=>validateRaidExitContext(badExit,{...identity,points}));
 });
+
+test('supercritical raid exit context is restricted to AZ3',()=>{
+ const context=createRaidExitContext({map:'零号大坝',mode:'supercritical',season:'S12',spawnPointId:'spawn-a',availableExitIds:['exit-a'],confirmed:true});
+ assert.throws(()=>validateRaidExitContext(context,{map:'零号大坝',mode:'supercritical',season:'S12',points}),/仅适用于 AZ3/);
+});
