@@ -27,6 +27,10 @@ test('legacy points remain explicitly unbound after round trip',()=>{
  assert.equal(merged.workspace.maps['零号大坝'].points[0].coordinateStatus,'legacy-unbound');
 });
 
+test('rejects empty image identity instead of mislabeling it image-local',()=>{
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,coordinateImageKey:''}]}),/图片身份字段无效/);
+});
+
 test('duplicate IDs are skipped without overwriting existing points',()=>{
  const existing={...record,coordinateImageKey:'layer:old'};
  const merged=api.mergeCatalog({maps:{'零号大坝':{points:[existing]}}},{schemaVersion:1,records:[record]},[layer]);
@@ -42,7 +46,7 @@ test('rejects oversized image identity and invalid layer ownership',()=>{
 
 test('rejects duplicate IDs and invalid coordinate bounds',()=>{
  assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[record,{...record}]},[layer]),/重复 ID/);
- assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,x:1.2}]},[layer]),/坐标必须/);
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,x:1.2}]}),/坐标必须/);
 });
 
 test('supports supercritical points only on AZ3',()=>{
