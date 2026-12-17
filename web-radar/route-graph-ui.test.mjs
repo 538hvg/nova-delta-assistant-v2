@@ -64,7 +64,7 @@ test('live position rerouting uses the verified A* graph and preserves the old r
 test('per-raid exit confirmation filters route endpoints and blocks unconfirmed planning',()=>{
  assert.match(html,/raid-exit-context\.js/);
  assert.match(html,/raidContextConfirm/);
- assert.match(html,/availableExits\(visiblePoints\(\),current\(\)\.raidContext,raidExitIdentity\(\)\)/);
+ assert.match(html,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
  assert.match(html,/raidResult\.status!==['"]confirmed['"]/);
  assert.match(html,/本局游戏内撤离界面/);
  assert.match(html,/本局出生点不会自动推断撤离点|出生点不会自动推断撤离点/);
