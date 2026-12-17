@@ -48,3 +48,15 @@ test('verified floor transitions are rebuilt per selected mode and season',()=>{
  assert.match(html,/refreshTransitionEditor\(\)/);
  assert.match(html,/floor-transition:/);
 });
+
+test('live position rerouting uses the verified A* graph and preserves the old route on failure',()=>{
+ const start=html.indexOf('function rerouteFromLivePlayer(){');
+ const end=html.indexOf('\n}',start);
+ assert.ok(start>=0&&end>start);
+ const body=html.slice(start,end);
+ assert.match(body,/findNearestGraphNode\(graph,livePlayer/);
+ assert.match(body,/buildRoadAwareObjectiveRoute\(graph,targets,endpoint,snap\.node/);
+ assert.match(body,/state\.routePath=nextPath/);
+ assert.match(body,/原路线保留/);
+ assert.doesNotMatch(body,/NovaRoutePlanner\.buildRoute/);
+});
