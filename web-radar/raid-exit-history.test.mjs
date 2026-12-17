@@ -23,6 +23,7 @@ test('summary isolates map, mode, season and spawn; counts exact combinations',(
  h=recordObservation(h,context('raid-other-spawn',{spawnPointId:'spawn-east'}),{recordedAt:201}).history;
  const result=summarize(h,{map:'零号大坝',mode:'normal',season:'S12',spawnPointId:'spawn-west-1'});
  assert.equal(result.sampleCount,3);assert.equal(result.combinations[0].count,3);assert.equal(result.combinations[0].label,'多次出现');
+ assert.deepEqual(result.exits.map(x=>[x.id,x.count]),[['exit-east',3],['exit-river',3]]);
 });
 test('one or two samples are labeled insufficient and never called a probability',()=>{
  let h=recordObservation([],context('raid-1'),{recordedAt:100}).history;
