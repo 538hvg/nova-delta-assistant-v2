@@ -1182,10 +1182,11 @@
         },
         {
           "categoryId": "locker",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "status": "candidate_found",
+          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。",
           "evidenceSources": [
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "17173-space-base-dock-containers-2026-02-13"
           ]
         },
         {
@@ -1220,10 +1221,11 @@
         },
         {
           "categoryId": "aviation_storage",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "status": "candidate_found",
+          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。",
           "evidenceSources": [
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "17173-space-base-dock-containers-2026-02-13"
           ]
         },
         {
