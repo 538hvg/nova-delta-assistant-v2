@@ -26,6 +26,10 @@ jobs:
         run: node --check web-radar/route-planner.js
       - name: Check per-raid exit context syntax
         run: node --check web-radar/raid-exit-context.js
+      - name: Check per-raid spawn-exit history syntax
+        run: node --check web-radar/raid-exit-history.js
+      - name: Test historical spawn-to-exit observations and isolation
+        run: node --test web-radar/raid-exit-history.test.mjs
       - name: Test per-raid spawn and extraction context
         run: node --test web-radar/raid-exit-context.test.mjs
       - name: Run route planner and floor transition tests
