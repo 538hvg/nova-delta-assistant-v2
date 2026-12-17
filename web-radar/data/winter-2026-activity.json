@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "datasetId": "winter-festival-2026",
   "title": "阿萨拉暖冬节活动情报",
-  "status": "research-only-not-rendered",
+  "status": "research-with-ui-panel",
   "timezone": "Asia/Shanghai",
   "eventWindow": {
     "startsAt": "2026-12-18T00:00:00+08:00",
@@ -172,5 +172,6 @@
       "caveat": "当前抓取到的是Steam公告聚合页，使用其可见公告正文，后续应替换为单篇公告永久链接。"
     }
   ],
-  "updatedAt": "2026-12-18"
+  "updatedAt": "2026-12-18",
+  "statusNote": "活动规则与地图范围已在雷达右侧显示；具体点位仍待当前赛季视频逐帧核验、底图配准与实战确认。"
 }
