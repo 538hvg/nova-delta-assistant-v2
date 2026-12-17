@@ -324,16 +324,16 @@ $('routeBuild').onclick=()=>{
  if(graph){
   try{
    window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()});
-   const result=window.NovaRoutePathBuilder.buildObjectivePath(graph,ordered,origin&&origin.id?origin:null,window.NovaWalkableRouteGraph);
+   const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,ordered,window.NovaWalkableRouteGraph);
    if(result.status!=='ok'){
     state.route=[];state.routePath=[];saveCurrent();draw();
     $('routeText').textContent=result.status==='missing-node'?'路网缺少目标节点：'+result.pointId+'。点击“同步当前图层点位”后，再补充已核实的道路连接。':result.status==='unreachable'?'没有已核实的可通行道路连接：'+result.fromId+' → '+result.toId+'。请先补齐道路；不会用直线冒充实际路线。':'路网数据不完整，暂时无法规划。';
     return;
    }
-   state.route=ordered.map(p=>p.id);state.routePath=result.pathNodes;saveCurrent();
-   const unverified=ordered.filter(p=>(p.verification||'unverified')!=='verified').length,random=ordered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
+   const roadOrdered=result.orderedPoints;state.route=roadOrdered.map(p=>p.id);state.routePath=result.pathNodes;saveCurrent();
+   const unverified=roadOrdered.filter(p=>(p.verification||'unverified')!=='verified').length,random=roadOrdered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
    const startNote=result.needsStartConnection?'当前位置尚未接入路网，A* 从首个目标节点开始计算；当前位置到首目标的路段未计算。':'已从路网起点计算。';
-   $('routeText').textContent='A* 可通行路线：'+ordered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.length?'路线包含 '+result.warnings.length+' 段危险代价，请注意风险。':'');
+   $('routeText').textContent='A* 可通行路线：'+roadOrdered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.length?'路线包含 '+result.warnings.length+' 段危险代价，请注意风险。':'');
    draw();scheduleSync();return;
   }catch(error){$('routeText').textContent='路网校验失败，已停止自动寻路：'+error.message;return}
  }
