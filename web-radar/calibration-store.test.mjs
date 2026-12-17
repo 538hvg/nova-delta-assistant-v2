@@ -28,11 +28,12 @@ test('calibration remains stable for the same image and is isolated per layer',(
  assert.equal(b.pairs.length,0);
 });
 
-test('legacy base calibration is migrated only into base slot',()=>{
+test('legacy calibration without an exact image identity is not reused',()=>{
  const state={calibrationPairs:[{sx:1,sy:1,tx:.2,ty:.2}],calibration:{rms:.01}};
  const base=store.getCalibrationSlot(state,'','');
- assert.equal(base.pairs.length,1);
- assert.equal(base.transform.rms,.01);
+ assert.equal(base.pairs.length,0);
+ assert.equal(base.transform,null);
+ assert.equal(base.signature,'');
  const floor=store.getCalibrationSlot(state,'floor-1','sha:floor');
  assert.equal(floor.pairs.length,0);
 });
