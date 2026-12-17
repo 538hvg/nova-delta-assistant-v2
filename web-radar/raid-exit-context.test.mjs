@@ -25,7 +25,7 @@ test('only valid spawn and extraction point IDs can enter the raid context',()=>
  assert.throws(()=>validateRaidExitContext(badExit,{...identity,points}));
 });
 
-test('supercritical raid exit context is restricted to AZ3',()=>{
+test('raid context rejects unsupported map and map-mode combinations',()=>{\n const unknown=createRaidExitContext({map:'未知地图',mode:'normal',season:'S12',availableExitIds:['exit-a'],confirmed:true});\n assert.throws(()=>validateRaidExitContext(unknown,{map:'未知地图',mode:'normal',season:'S12',points}),/六图模式目录/);\n const wrongMode=createRaidExitContext({map:'零号大坝',mode:'supercritical',season:'S12',availableExitIds:['exit-a'],confirmed:true});\n assert.throws(()=>validateRaidExitContext(wrongMode,{map:'零号大坝',mode:'supercritical',season:'S12',points}),/六图模式目录/);\n});\ntest('supercritical raid exit context is restricted to AZ3',()=>{
  const context=createRaidExitContext({map:'零号大坝',mode:'supercritical',season:'S12',spawnPointId:'spawn-a',availableExitIds:['exit-a'],confirmed:true});
  assert.throws(()=>validateRaidExitContext(context,{map:'零号大坝',mode:'supercritical',season:'S12',points}),/仅适用于 AZ3/);
 });
