@@ -74,6 +74,21 @@ test('raid exit context is refreshed when map mode or season changes',()=>{
  assert.match(html,/routeGraphSeason'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
 });
 
+test('supercritical mode is a separate selectable context for AZ3 exit history',()=>{
+ assert.match(html,/<option value="supercritical">超临界<\/option>/);
+ assert.match(html,/const identity=raidExitIdentity\(\)/);
+ assert.match(html,/mode:\$\('routeGraphMode'\)\.value/);
+});
+
+test('workspace export and import preserve raid exit history while round reset keeps it',()=>{
+ assert.match(html,/JSON\.stringify\(state,null,2\)/);
+ assert.match(html,/const v=validateWorkspace\(JSON\.parse\(r\.result\)\)/);
+ const reset=html.slice(html.indexOf("$('roundReset').addEventListener"),html.indexOf("$('mapSelect').addEventListener",html.indexOf("$('roundReset').addEventListener")));
+ assert.match(reset,/current\(\)\.raidContext=null/);
+ assert.doesNotMatch(reset,/raidExitHistory\s*=\s*\[\]/);
+ assert.match(html,/m\.raidExitHistory!==undefined/);
+});
+
 test('confirmed spawn-exit history is persisted and displayed as non-authoritative guidance',()=>{
  assert.match(html,/<script src="\/raid-exit-history\.js"><\/script>/);
  assert.match(html,/NovaRaidExitHistory\.recordObservation/);
