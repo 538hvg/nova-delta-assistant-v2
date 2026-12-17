@@ -60,3 +60,16 @@ test('live position rerouting uses the verified A* graph and preserves the old r
  assert.match(body,/原路线保留/);
  assert.doesNotMatch(body,/NovaRoutePlanner\.buildRoute/);
 });
+
+test('per-raid exit confirmation filters route endpoints and blocks unconfirmed planning',()=>{
+ assert.match(html,/raid-exit-context\.js/);
+ assert.match(html,/raidContextConfirm/);
+ assert.match(html,/availableExits\(visiblePoints\(\),current\(\)\.raidContext,raidExitIdentity\(\)\)/);
+ assert.match(html,/raidResult\.status!==['"]confirmed['"]/);
+ assert.match(html,/本局游戏内撤离界面/);
+ assert.match(html,/本局出生点不会自动推断撤离点|出生点不会自动推断撤离点/);
+});
+test('raid exit context is refreshed when map mode or season changes',()=>{
+ assert.match(html,/routeGraphMode'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
+ assert.match(html,/routeGraphSeason'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
+});
