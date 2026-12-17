@@ -4,10 +4,14 @@ function buildFloorTransitionGraph(input){
  const {map,mode,season,points,transitions,existingGraph,imageKeys}=input||{};
  if(typeof map!=='string'||!map||!['normal','confidential','classified'].includes(mode)||typeof season!=='string'||!season.trim()||!Array.isArray(points)||!Array.isArray(transitions)||!imageKeys||typeof imageKeys!=='object')throw Error('invalid floor transition graph input');
  const coordinateImageKeys={...(existingGraph?.coordinateImageKeys||{}),...imageKeys};
+ const suppliedPointIds=new Set(points.filter(point=>point&&typeof point.id==='string').map(point=>point.id));
+ const suppliedLayers=new Set(Object.keys(imageKeys));
  const nodes=new Map();
  for(const node of existingGraph?.nodes||[]){
   const layer=node.layerId||'';
-  if(coordinateImageKeys[layer]===node.coordinateImageKey)nodes.set(node.id,{...node,layerId:layer});
+  const layerStillCurrent=coordinateImageKeys[layer]===node.coordinateImageKey;
+  const nodeStillPresent=!suppliedLayers.has(layer)||suppliedPointIds.has(node.id);
+  if(layerStillCurrent&&nodeStillPresent)nodes.set(node.id,{...node,layerId:layer});
  }
  for(const point of points){
   if(!point||typeof point.id!=='string'||!point.id||!Number.isFinite(point.x)||!Number.isFinite(point.y))continue;
