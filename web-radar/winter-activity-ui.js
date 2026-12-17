@@ -49,6 +49,17 @@
         ? (map === '全部地图' ? '活动地图：' + eligible.join('、') : map + '：本图参与。') + '树下交互可获得对应品质暖冬物资与代币；特殊兵种概率掉落平安果。'
         : map + '：不在本轮平安果树活动范围内。', eligible.length ? '活动生效' : '不参与'));
 
+    (rules.upcoming || []).forEach(item => {
+      if (map !== '全部地图' && item.map && item.map !== map) return;
+      const startsAt = Date.parse(item.startsAt + 'T00:00:00+08:00');
+      const reached = Number.isFinite(startsAt) && Date.now() >= startsAt;
+      content.append(card(item.event + ' · ' + item.startsAt,
+        (item.map ? item.map + '：' : '') + (reached
+          ? '已到预告日期，尚未取得游戏内实况确认，不自动视为已开放。'
+          : '官方预告的后续活动；开始前不加入当前地图活动层。'),
+        reached ? '待实况确认' : '即将开启'));
+    });
+
     const additional = rules.additionalEvents || [];
     let shownSpecial = 0;
     additional.forEach(event => {
