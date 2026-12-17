@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "winter-festival-2026",
+  "title": "阿萨拉暖冬节活动情报",
+  "status": "research-only-not-rendered",
+  "timezone": "Asia/Shanghai",
+  "eventWindow": {
+    "startsAt": "2026-12-18T00:00:00+08:00",
+    "endsAtExclusive": "2027-01-11T00:00:00+08:00",
+    "endDateEvidence": "community-reported",
+    "endDateNote": "TapTap社区文章转述官方12月17日更新公告，称活动持续至2027-01-10 24:00；官方12月15日预告页未写结束日期。到期隐藏活动层前应再核对游戏内活动页或官方公告。"
+  },
+  "officialRules": {
+    "mapCoverage": {
+      "included": ["零号大坝", "长弓溪谷", "巴克什", "空间城", "AZ3核电站"],
+      "excluded": ["潮汐监狱"],
+      "description": "平安果树、暖冬平安果与暖冬空投活动适用于除潮汐监狱外的烽火地带地图。"
+    },
+    "appleTrees": "将平安果放在树下可获得对应品质暖冬物资；累计交互可领取暖冬代币。",
+    "specialSoldiers": "击败任意阵营特殊兵种有概率搜索到暖冬平安果。",
+    "airdrop": "打开暖冬空投仓可获得物资和平安果。",
+    "market": "低品质平安果可按规则兑换高品质平安果；阿萨拉极品平安果与极品笑脸平安果可1:1互换。",
+    "upcoming": [
+      {
+        "startsAt": "2026-12-25",
+        "event": "唐吉的神秘研究",
+        "map": "零号大坝"
+      },
+      {
+        "startsAt": "2027-01-01",
+        "event": "神秘平安果元旦累登、特饮调制回归"
+      }
+    ]
+  },
+  "mapResearch": [
+    {
+      "map": "零号大坝",
+      "activityEligible": true,
+      "treeLocations": [],
+      "airdropLocations": [],
+      "status": "eligible-location-not-currently-georeferenced",
+      "notes": "旧活动点位只允许作为历史候选，不升级为本轮确认点。"
+    },
+    {
+      "map": "长弓溪谷",
+      "activityEligible": true,
+      "treeLocations": [],
+      "airdropLocations": [],
+      "status": "current-guide-leads-exist-not-georeferenced",
+      "notes": "已有本轮攻略文字候选；坐标和实战刷新尚未验证。"
+    },
+    {
+      "map": "巴克什",
+      "activityEligible": true,
+      "treeLocations": [],
+      "airdropLocations": [],
+      "status": "current-guide-leads-exist-not-georeferenced",
+      "notes": "已有本轮攻略文字候选；坐标和实战刷新尚未验证。"
+    },
+    {
+      "map": "空间城",
+      "activityEligible": true,
+      "treeLocations": [],
+      "airdropLocations": [],
+      "status": "no-reliable-current-location-source-yet",
+      "notes": "不得借用航天基地或其他地图坐标。"
+    },
+    {
+      "map": "AZ3核电站",
+      "activityEligible": true,
+      "treeLocations": [],
+      "airdropLocations": [],
+      "status": "current-video-lead-frame-review-pending",
+      "notes": "2026-12-16视频标题同时提及圣诞空投与平安果树；目前未核实视频画面中的地图位置。"
+    },
+    {
+      "map": "潮汐监狱",
+      "activityEligible": false,
+      "treeLocations": [],
+      "airdropLocations": [],
+      "status": "excluded-by-official-event-scope",
+      "notes": "不创建本活动点位。"
+    }
+  ],
+  "coordinatePolicy": "本文件不包含坐标。不得从文字地标推导x/y；只有与当前地图图像完成配准并经实战确认的点位才可进入已确认活动图层。",
+  "expiryPolicy": "活动结束后隐藏活动图层，不删除常驻地图、房卡、出生点、撤离点和资源资料。",
+  "sources": [
+    {
+      "id": "official-winter-preview-2026-12-15",
+      "type": "official",
+      "publishedAt": "2026-12-15T18:28:12+08:00",
+      "url": "https://community-cn.honor.com/cngm/game/topicdetail/topicid-3769275236286464",
+      "supports": ["活动规则", "地图范围", "平安果树", "特殊兵种", "暖冬空投", "12月25日与1月1日预告"]
+    },
+    {
+      "id": "community-event-window-2026-12-17",
+      "type": "community-secondary",
+      "publishedAt": "2026-12-17",
+      "url": "https://www.taptap.cn/moment/882414135508206835?group_id=531928",
+      "supports": ["活动结束时间转述"],
+      "caveat": "结束日期并非已核实的官方公告原文。"
+    },
+    {
+      "id": "az3-winter-video-2026-12-16",
+      "type": "community-video-lead",
+      "publishedAt": "2026-12-16",
+      "url": "https://www.youtube.com/watch?v=1nkfrPyt62M",
+      "supports": ["AZ3平安果树与暖冬空投线索"],
+      "caveat": "尚未逐帧核对画面，不能录入地图坐标。"
+    }
+  ],
+  "updatedAt": "2026-12-18"
+}
