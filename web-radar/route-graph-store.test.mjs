@@ -50,3 +50,9 @@ test('remove only the selected mode and season graph',()=>{
  assert.equal(state.routeGraphs.length,1);
  assert.equal(state.routeGraphs[0].season,'S11');
 });
+
+test('supports supercritical graphs only for AZ3 and isolates them by mode',()=>{
+ const g=graph();g.map='AZ3核电站';g.mode='supercritical';
+ assert.equal(store.validateRouteGraph(g).mode,'supercritical');
+ assert.throws(()=>store.validateRouteGraph({...g,map:'零号大坝'}),/仅适用于 AZ3/);
+});
