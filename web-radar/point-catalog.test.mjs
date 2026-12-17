@@ -44,3 +44,9 @@ test('rejects duplicate IDs and invalid coordinate bounds',()=>{
  assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[record,{...record}]},[layer]),/重复 ID/);
  assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,x:1.2}]},[layer]),/坐标必须/);
 });
+
+test('supports supercritical points only on AZ3',()=>{
+ const az3={...record,id:'az3-supercritical',map:'AZ3核电站',mode:'supercritical'};
+ assert.equal(api.validateCatalog({schemaVersion:1,records:[az3]}).records.length,1);
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,mode:'supercritical'}]}),/仅适用于 AZ3/);
+});
