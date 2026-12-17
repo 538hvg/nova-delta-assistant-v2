@@ -14,8 +14,12 @@
     if(!Array.isArray(slot.pairs))slot.pairs=[];
     // A floor calibration belongs to one exact image identity. If its manifest
     // path, dimensions or content hash changes, old coordinates are unsafe.
-    if(typeof signature==='string'&&signature){
-      if(slot.signature!==signature){slot.pairs=[];slot.transform=null;slot.signature=signature;}
+    if(typeof signature!=='string'||!signature){
+      // Without an exact image identity, a previously fitted transform cannot
+      // be trusted. Keep the slot fail-closed until the image is identified.
+      slot.pairs=[];slot.transform=null;slot.signature='';
+    }else if(slot.signature!==signature){
+      slot.pairs=[];slot.transform=null;slot.signature=signature;
     }
     if(!Object.prototype.hasOwnProperty.call(slot,'transform'))slot.transform=null;
     return slot;
