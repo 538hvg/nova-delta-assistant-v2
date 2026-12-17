@@ -35,7 +35,7 @@ test('road-aware ordering minimizes verified path cost and keeps extraction last
  assert.deepEqual(result.orderedPoints.map(p=>p.id),['b','a','exit']);
  assert.equal(result.pathNodes[0],'spawn');
  assert.equal(result.pathNodes.at(-1),'exit');
- assert.equal(result.totalCost,.8);
+ assert.ok(Math.abs(result.totalCost-.8)<1e-9);
 });
 test('road-aware ordering fails closed when extraction is unreachable',()=>{
  const g=graph();g.edges=g.edges.filter(e=>e.id!=='le');
