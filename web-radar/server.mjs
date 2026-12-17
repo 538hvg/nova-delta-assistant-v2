@@ -181,7 +181,17 @@ function validWorkspace(state) {
         transitionIds.add(transition.id);
       }
     }
-    if (map.routeGraphs != null) {\n      if (!Array.isArray(map.routeGraphs) || map.routeGraphs.length > 18) return false;\n      const graphKeys = new Set();\n      for (const graph of map.routeGraphs) {\n        if (!validRouteGraph(graph,name)) return false;\n        const key = graph.mode + '::' + graph.season;\n        if (graphKeys.has(key)) return false;\n        graphKeys.add(key);\n      }\n    }\n    if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
+    if (map.routeGraphs != null) {
+      if (!Array.isArray(map.routeGraphs) || map.routeGraphs.length > 18) return false;
+      const graphKeys = new Set();
+      for (const graph of map.routeGraphs) {
+        if (!validRouteGraph(graph,name)) return false;
+        const key = graph.mode + '::' + graph.season;
+        if (graphKeys.has(key)) return false;
+        graphKeys.add(key);
+      }
+    }
+    if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1 ||
         !validImageCoordinateKey(map.player.coordinateImageKey) ||
         (map.player.layerId != null && map.player.layerId !== '' && (typeof map.player.layerId !== 'string' || layerById.get(map.player.layerId)?.map !== name)))) return false;
