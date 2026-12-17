@@ -985,7 +985,34 @@ try {
   assert.ok(!restartedText.includes('"type":"telemetry"') && !restartedText.includes('"type":"telemetry_lost"'), 'live telemetry must not be replayed after server restart because its in-memory freshness/order state was lost');
   restartedController.abort();
 
-  console.log('NOVA Web Radar smoke tests passed: route planner, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
+  const routeGraph = {
+    schemaVersion:1, coordinateSystem:'normalized-image-uv', map:'零号大坝', mode:'normal', season:'S12',
+    coordinateImageKeys:{'':'zero-dam-normal-s12-image-sha256'},
+    nodes:[
+      {id:'graph-a',x:.1,y:.1,layerId:'',coordinateImageKey:'zero-dam-normal-s12-image-sha256',source:'smoke-test'},
+      {id:'graph-b',x:.5,y:.1,layerId:'',coordinateImageKey:'zero-dam-normal-s12-image-sha256',source:'smoke-test'}
+    ],
+    edges:[{id:'graph-edge-ab',from:'graph-a',to:'graph-b',kind:'walk',verified:true,cost:.4}],
+    updatedAt:Date.now()
+  };
+  const graphWorkspace={map:'零号大坝',maps:{'零号大坝':{image:null,points:[],route:[],player:null,routeGraphs:[routeGraph]}}};
+  const graphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'route-graph-smoke-test',state:graphWorkspace})});
+  assert.equal(graphSave.status,200,'server should accept a valid map/mode/season-isolated route graph');
+  const graphLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
+  assert.deepEqual(graphLoaded.state.maps['零号大坝'].routeGraphs[0],routeGraph,'route graph should survive synchronized workspace persistence');
+  const staleGraphWorkspace=JSON.parse(JSON.stringify(graphWorkspace));
+  staleGraphWorkspace.maps['零号大坝'].routeGraphs[0].nodes[0].coordinateImageKey='stale-image-identity';
+  const staleGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'stale-route-graph-test',state:staleGraphWorkspace})});
+  assert.equal(staleGraphSave.status,400,'server must reject route graph nodes bound to a different image identity');
+  const unverifiedTransitionWorkspace=JSON.parse(JSON.stringify(graphWorkspace));
+  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].coordinateImageKeys['1F']='zero-dam-1f-image';
+  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].nodes.push({id:'graph-upper',x:.2,y:.2,layerId:'1F',coordinateImageKey:'zero-dam-1f-image',source:'smoke-test'});
+  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].edges.push({id:'unverified-stairs',from:'graph-a',to:'graph-upper',kind:'transition',verified:false,cost:2});
+  const unverifiedTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'unverified-route-transition-test',state:unverifiedTransitionWorkspace})});
+  assert.equal(unverifiedTransitionSave.status,400,'server must reject unverified cross-floor transitions from the automatic route graph');
+
+  console.log('NOVA Web Radar smoke tests passed: route planner, route graph persistence, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
+
 } finally {
   await stop();
   await rm(dataDir, { recursive: true, force: true });
