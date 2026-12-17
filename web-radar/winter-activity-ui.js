@@ -55,6 +55,14 @@
       const label = research.status === 'excluded-by-official-event-scope' ? '活动排除' :
         research.status.includes('not-georeferenced') || research.status.includes('pending') || research.status.includes('yet') ? '点位待核' : '资料状态';
       content.append(card('本图点位核验状态', research.notes || research.status, label));
+      if (research.guideLeads?.length) {
+        const leads = el('div', null, 'research-lead-card');
+        leads.append(el('strong', '攻略候选地标（未实测，不是地图坐标）'));
+        const list = el('ol', null, 'research-lead-description');
+        research.guideLeads.forEach(item => list.append(el('li', item.label + ' · ' + item.confidence)));
+        leads.append(list);
+        content.append(leads);
+      }
     } else {
       content.append(card('点位可信度',
         '活动地图范围已记录；树点与空投坐标仍须当前底图配准及实战确认，不会把攻略文字地标伪装成精确坐标。', '坐标待核'));
