@@ -2,6 +2,7 @@
 'use strict';
 const MAX_OBSERVATIONS=1000;
 function validObservation(item){
+ if(item&&item.mode==='supercritical'&&item.map!=='AZ3核电站')return false;
  return !!item&&typeof item==='object'&&typeof item.raidId==='string'&&item.raidId.length>0&&item.raidId.length<=128&&typeof item.map==='string'&&item.map.length>0&&typeof item.mode==='string'&&item.mode.length>0&&typeof item.season==='string'&&item.season.length>0&&typeof item.spawnPointId==='string'&&item.spawnPointId.length>0&&item.source==='in-raid-exit-panel'&&item.confirmed===true&&Array.isArray(item.availableExitIds)&&item.availableExitIds.length>0&&item.availableExitIds.length<=64&&new Set(item.availableExitIds).size===item.availableExitIds.length&&item.availableExitIds.every(id=>typeof id==='string'&&id.length>0&&id.length<=128)&&Number.isFinite(item.recordedAt)&&item.recordedAt>0;
 }
 function validateHistory(history){
