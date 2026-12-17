@@ -57,6 +57,19 @@ assert.ok(az3.categories.some(row => row.categoryId === 'map_exclusive_red' && r
   'AZ3 specialty red candidates must not be treated as current-season verified');
 assert.ok(az3.categories.some(row => row.categoryId === 'keycard_spawn' && row.status === 'candidate_found'),
   'AZ3 Key72 card candidates should be visible as found but unverified');
+const az3OrdinaryKey = az3.categories.find(row => row.categoryId === 'ordinary_key_spawn');
+assert.equal(az3OrdinaryKey.status, 'not_audited',
+  'AZ3 match-key file bags must not be misclassified as ordinary key spawns');
+assert.match(az3OrdinaryKey.note, /不属于普通钥匙\/房卡刷新/,
+  'AZ3 ordinary-key audit must distinguish the in-match key-file-bag mechanic');
+assert.equal(leads.az3MatchKeyMechanic.candidateLocationCount, 24,
+  'AZ3 match-key mechanic should preserve the sourced 24-location candidate set');
+assert.equal(leads.az3MatchKeyMechanic.currentClientStatus, 'not-verified-for-CN-S12',
+  'historical AZ3 key candidates must not be promoted to current-season verified points');
+for (const sourceId of leads.az3MatchKeyMechanic.sourceIds) {
+  assert.ok(leads.sources.some(source => source.id === sourceId),
+    'AZ3 match-key mechanic must cite registered sources: ' + sourceId);
+}
 assert.ok(az3.categories.every(row => row.status !== 'audited' && row.status !== 'not_present_verified'),
   'no AZ3 category may be called fully verified without current-client evidence');
 const az3LayerSource=leads.sources.find(source=>source.id==='dfloadout-az3-normal-layer-taxonomy-2026-12-18');
