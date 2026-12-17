@@ -3,6 +3,7 @@
 function validateRaidExitContext(context,{map,mode,season,points}={}){
  if(!context||typeof context!=='object'||context.schemaVersion!==1)throw new Error('本局撤离清单版本无效');
  if(context.map!==map||context.mode!==mode||context.season!==season)throw new Error('本局撤离清单与当前地图、模式或赛季不一致');
+ if(context.mode==='supercritical'&&context.map!=='AZ3核电站')throw new Error('超临界模式仅适用于 AZ3 核电站');
  if(context.source!=='in-raid-exit-panel'||context.confirmed!==true)throw new Error('撤离清单必须来自本局游戏内撤离界面确认');
  if(context.spawnPointId!==null&&typeof context.spawnPointId!=='string')throw new Error('出生点 ID 无效');
  if(!Array.isArray(context.availableExitIds)||context.availableExitIds.length>64||new Set(context.availableExitIds).size!==context.availableExitIds.length||!context.availableExitIds.every(id=>typeof id==='string'&&id.length>0&&id.length<=128))throw new Error('本局可用撤离点列表无效');
