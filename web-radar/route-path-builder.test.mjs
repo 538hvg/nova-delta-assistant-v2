@@ -80,3 +80,15 @@ test('priority tiers use only catalog fields and keep extraction last',()=>{
  assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'other'}),1);
  assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'extract'}),-100);
 });
+
+test('live position snaps only to a nearby graph node on the exact same floor image',()=>{
+ const graph={coordinateImageKeys:{L1:'image-one',L2:'image-two'},nodes:[
+  {id:'a',x:.5,y:.5,layerId:'L1',coordinateImageKey:'image-one'},
+  {id:'b',x:.501,y:.5,layerId:'L2',coordinateImageKey:'image-two'},
+  {id:'c',x:.9,y:.9,layerId:'L1',coordinateImageKey:'image-one'}]};
+ const found=globalThis.NovaRoutePathBuilder.findNearestGraphNode(graph,{x:.502,y:.5,layerId:'L1',coordinateImageKey:'image-one'},.01);
+ assert.equal(found.node.id,'a');
+ assert.ok(found.distance<.01);
+ assert.equal(globalThis.NovaRoutePathBuilder.findNearestGraphNode(graph,{x:.502,y:.5,layerId:'L2',coordinateImageKey:'image-one'},.01),null);
+ assert.equal(globalThis.NovaRoutePathBuilder.findNearestGraphNode(graph,{x:.7,y:.7,layerId:'L1',coordinateImageKey:'image-one'},.01),null);
+});
