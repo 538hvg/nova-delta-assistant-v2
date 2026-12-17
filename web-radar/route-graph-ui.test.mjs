@@ -16,7 +16,7 @@ test('exposes graph creation, mode/season isolation and manual road editing cont
  assert.match(html,/putRouteGraph/);
 });
 test('route generation calls A* path builder and refuses unreachable segments',()=>{
- assert.match(html,/NovaRoutePathBuilder\.buildObjectivePath/);
+ assert.match(html,/NovaRoutePathBuilder\.buildRoadAwareObjectiveRoute/);
  assert.match(html,/result\.status==='unreachable'/);
  assert.match(html,/不会用直线冒充实际路线/);
 });
