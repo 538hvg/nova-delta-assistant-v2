@@ -1624,9 +1624,11 @@
         },
         {
           "categoryId": "small_safe",
-          "status": "not_audited",
-          "note": "当前AZ3线索尚未形成可定位的小保险箱清单。",
-          "evidenceSources": []
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出4个小保险箱标记；当前AZ3线索尚未形成可定位的小保险箱清单。 2026-12-18复核补录：小保险箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "server",
@@ -1654,79 +1656,123 @@
         },
         {
           "categoryId": "weapon_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出18个大武器箱、3个普通武器箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：武器箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "ammo_crate",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出19个弹药箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：弹药箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "tool_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出51个工具柜标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：工具柜：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "large_toolbox",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出31个大工具盒标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：大工具盒：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "medical_supply_pile",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出14个医疗物资堆标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：医疗物资堆：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "medical_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出3个医疗包标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：医疗包：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "storage_container",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出11个高级储物箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：高级储物箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "drawer_cabinet",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出20个抽屉柜标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：抽屉柜：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "locker",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出31个储物柜标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：储物柜：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "backpack",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出5个登山包、10个电脑包标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：背包类：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "suitcase",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出11个高级旅行箱、46个旅行袋、17个手提箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：旅行箱类：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "delivery_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出82个快递箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：快递箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "aviation_storage",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出3个航空储物箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：航空储物箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "outdoor_supply_box",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；不代表该类别存在或不存在。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出19个野外物资箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：野外物资箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "hidden_cache",
-          "status": "not_audited",
-          "note": "当前没有足够可靠的AZ3常驻隐藏资源点位清单。",
-          "evidenceSources": []
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出35个藏匿物标记；当前没有足够可靠的AZ3常驻隐藏资源点位清单。 2026-12-18复核补录：藏匿物：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         },
         {
           "categoryId": "map_specific_container",
@@ -1738,12 +1784,15 @@
         },
         {
           "categoryId": "bird_nest",
-          "status": "not_audited",
-          "note": "尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。"
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出18个普通鸟窝标记；尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。 2026-12-18复核补录：普通鸟窝：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
         }
       ],
-      "auditUpdatedAt": "2026-12-15",
-      "auditScope": "第一轮公开来源查漏；不是当前客户端实测"
+      "auditUpdatedAt": "2026-12-18",
+      "auditScope": "补录DFLoadout AZ3普通模式60类物资图层分类及标记数；仅为第三方地图分类查漏，逐点坐标/国服适用性仍待核验"
     }
   ],
   "exclusions": [
@@ -1754,15 +1803,15 @@
   ],
   "existingDatasetSnapshot": {
     "sourceFile": "web-radar/data/point-research-leads.json",
-    "snapshotDate": "2026-12-15",
+    "snapshotDate": "2026-12-18",
     "leadCount": 196,
-    "sourceCount": 76,
+    "sourceCount": 77,
     "leadCategoryCounts": {
       "card": 79,
       "valuable": 85,
       "container": 32
     },
-    "note": "现有研究线索与地图图层数量均不等于已完成当前赛季逐点坐标核验；覆盖审核与具体POI线索分开。长弓溪谷2.0前数量仅作历史对照。普通鸟窝单独列类，黄金鸟窝及其奖励链仍排除。 本次新增11条潮汐监狱区域级资源汇总候选；这些是查漏用区域清单，不是11个已定位POI。 本次新增8条雷明顿打字机S12前历史候选（其中中控供电房两个沙发拆为两个位置）及1条大保险箱区域分布汇总；均未映射坐标，不是当前赛季已验证POI。"
+    "note": "现有研究线索与地图图层数量均不等于已完成当前赛季逐点坐标核验；覆盖审核与具体POI线索分开。长弓溪谷2.0前数量仅作历史对照。普通鸟窝单独列类，黄金鸟窝及其奖励链仍排除。 本次新增11条潮汐监狱区域级资源汇总候选；这些是查漏用区域清单，不是11个已定位POI。 本次新增8条雷明顿打字机S12前历史候选（其中中控供电房两个沙发拆为两个位置）及1条大保险箱区域分布汇总；均未映射坐标，不是当前赛季已验证POI。 2026-12-18补录DFLoadout AZ3普通模式互动图层分类与计数；17类从未审计更新为候选已发现，均为第三方图层标记，不是逐点坐标或实测刷新数。"
   },
   "referenceNotes": [
     "第三方互动地图资源分类可作为查漏目录线索，不能直接视为当前国服实测坐标。",
