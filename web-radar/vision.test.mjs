@@ -413,6 +413,8 @@ test('motion continuity guard rejects low confidence and implausible transforms'
   assert.equal(guard.update({dx:1,dy:1,confidence:.2},1000).accepted,false);
   assert.equal(guard.update({dx:30,dy:0,confidence:.9},1180).accepted,false);
   assert.equal(guard.update({dx:1,dy:0,scale:1.8,confidence:.9},1360).accepted,false);
+  assert.equal(guard.update({dx:1,dy:0,confidence:.9,rms:3.2},1540).accepted,false,'high-residual similarity fits must not rebase calibration');
+  assert.equal(guard.update({dx:1,dy:0,confidence:.9,rms:1.2},1720).accepted,true,'low-residual similarity fits remain eligible');
 });
 
 
