@@ -80,8 +80,8 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <section class="panel">
 <h3>目标清单 / OBJECTIVES</h3><div id="pointList"><div class="small">还没有点位。先导入地图，再添加点位。</div></div>
 <h4 style="margin:12px 0 6px;font-size:12px;color:#a9c2d5">本局出生 / 撤离确认</h4>
-<label for="raidSpawn">本局出生点（辅助记录）</label><select id="raidSpawn"><option value="">未确认 / 不适用</option></select>
-<div class="small">出生点不会自动推断撤离点。本局游戏内撤离列表才是最终依据。</div>
+<label for="raidSpawn">本局出生点（匹配历史撤离规律）</label><select id="raidSpawn"><option value="">未确认 / 不适用</option></select>
+<div class="small">不同出生点可能对应不同常规撤离组合。NOVA按同地图、模式、赛季和出生点的历史频率排列候选；不会自动判定本局可用性，本局游戏内撤离列表才是最终依据。</div>
 <label>本局游戏内显示的可用撤离点（逐项勾选）</label><div id="raidExitChecks" class="small">先标记当前地图的撤离点。</div>
 <div class="row" style="margin-top:8px"><button id="raidContextConfirm" class="primary">确认本局撤离清单</button><button id="raidContextClear">清除本局记录</button></div>
 <div id="raidContextStatus" class="small" style="margin-top:8px">尚未确认本局撤离清单；路线终点仅为地图候选点。</div>
@@ -202,7 +202,30 @@ function refreshRaidExitEditor(){
  const status=$('raidContextStatus'),result=window.NovaRaidExitContext.availableExits(points,context,identity);
  status.textContent=result.status==='confirmed'?'已确认本局撤离清单：'+result.exits.map(p=>p.name).join('、')+'。仅这些撤离点可作为本局终点。':result.status==='stale'?'旧记录已失效：'+result.reason+'。请按本局游戏内撤离列表重新确认。':'尚未确认本局撤离清单；目前显示的是地图候选撤离点，不代表本局可用。';refreshRaidExitHistory();
 }
-function refreshRouteEndpointOptions(){const select=$('routeEndpoint'),previous=select.value,identity=raidExitIdentity(),modePoints=visiblePoints().filter(p=>p.mode==null||p.mode==='all'||p.mode===identity.mode),allExits=modePoints.filter(p=>p.type==='extract'),contextResult=window.NovaRaidExitContext.availableExits(modePoints,current().raidContext,identity),exits=contextResult.status==='confirmed'?contextResult.exits:allExits;select.innerHTML='<option value="">先选择一个当前楼层撤离点</option>';exits.forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name+(p.verification==='verified'?'（已实测）':'（待核验）');select.append(option)});select.value=exits.some(p=>p.id===previous)?previous:'';select.disabled=!exits.length;if(contextResult.status!=='confirmed'&&exits.length){select.title='未确认本局撤离清单：候选撤离点不代表本局可用';}else select.title='仅显示本局已确认可用撤离点';}
+function refreshRouteEndpointOptions(){
+ const select=$('routeEndpoint'),previous=select.value,identity=raidExitIdentity(),modePoints=visiblePoints().filter(p=>p.mode==null||p.mode==='all'||p.mode===identity.mode),allExits=modePoints.filter(p=>p.type==='extract'),contextResult=window.NovaRaidExitContext.availableExits(modePoints,current().raidContext,identity);
+ let exits=contextResult.status==='confirmed'?contextResult.exits:allExits;
+ const spawnPointId=$('raidSpawn').value;
+ let ranking=null;
+ if(spawnPointId){
+  ranking=window.NovaRaidExitHistory.rankExitCandidates(current().raidExitHistory||[],{...identity,spawnPointId});
+  const counts=new Map(ranking.ranked.map(item=>[item.id,item.count]));
+  exits=exits.slice().sort((a,b)=>(counts.get(b.id)||0)-(counts.get(a.id)||0)||a.name.localeCompare(b.name));
+ }
+ select.innerHTML='<option value="">先选择一个当前楼层撤离点</option>';
+ exits.forEach(p=>{
+  const option=document.createElement('option');option.value=p.id;
+  const historyCount=ranking?.ranked.find(item=>item.id===p.id)?.count||0;
+  const historyLabel=historyCount?'（同出生点历史 '+historyCount+'/'+ranking.sampleCount+' 局）':'';
+  option.textContent=p.name+(p.verification==='verified'?'（已实测）':'（待核验）')+historyLabel;
+  select.append(option);
+ });
+ select.value=exits.some(p=>p.id===previous)?previous:'';
+ select.disabled=!exits.length;
+ select.title=contextResult.status==='confirmed'?'仅显示本局已确认可用撤离点':ranking?.sampleCount
+  ?'候选顺序按相同地图、模式、赛季和出生点的历史频率排列；不代表本局可用性'
+  :'未确认本局撤离清单：候选点不代表本局可用；确认出生点并积累历史后可辅助排序';
+}
 function list(){refreshRaidExitEditor();refreshRouteEndpointOptions();refreshTransitionEditor();refreshRouteGraphEditor();const box=$('pointList');box.innerHTML='';const points=visiblePoints(),pending=pendingImagePointCount();if(pending&&points.length){const notice=document.createElement('div');notice.className='small';notice.textContent='另有 '+pending+' 个旧/社区点位已保留，但未绑定当前图片，不会显示或参与路线；请在当前图片上重新定位。';box.append(notice)}if(!points.length){box.innerHTML='<div class="small">当前图片暂无已绑定点位。'+(pending?'另有 '+pending+' 个旧/社区点位仍保留在数据中，但未绑定到这张具体图片，不会绘制、用于路线或跨楼层通道；请在当前图片上重新定位后添加。':'请在当前图片上手动标记点位。')+'</div>';return}points.forEach(p=>{const row=document.createElement('div');row.className='point';row.innerHTML='<span class="dot"></span><div class="meta"><strong></strong><small></small></div><button class="visitToggle" type="button"></button><button class="deletePoint" type="button">删</button>';row.querySelector('.dot').style.background=colors[p.type];row.querySelector('strong').textContent=p.name+(current().visitedPointIds.includes(p.id)?' ✓ 已访问':'');row.querySelector('small').title=p.source||'';row.querySelector('small').textContent=({valuable:'特产大红',card:'刷卡点',outdoor:'露天刷新',other:'辅助点位'})[p.category||'other']+' · '+({fixed:'固定刷新',random:'随机刷新',chance:'概率刷新',unknown:'刷新机制待核实'})[p.spawnBehavior||'unknown']+' · '+({loot:'物资点',key:'房卡 / 门禁',extract:'撤离点',spawn:'出生点',landmark:'地标',player:'当前位置'})[p.type]+' · '+Math.round(p.x*100)+'%, '+Math.round(p.y*100)+'%'+(p.mode&&p.mode!=='all'?' · '+({normal:'普通',confidential:'机密',classified:'绝密'}[p.mode]||p.mode):'')+(p.floor?' · '+p.floor:'')+(p.subtype?' · '+p.subtype:'')+(p.condition?' · '+p.condition:'')+' · '+({unverified:'待核验',community:'社区资料',verified:'已实测核验'}[p.verification||'unverified'])+(p.source?' · '+p.source:'');const visitButton=row.querySelector('.visitToggle');visitButton.textContent=(p.type==='loot'||p.type==='key')?(current().visitedPointIds.includes(p.id)?'取消访问':'已访问'):'';visitButton.disabled=p.type!=='loot'&&p.type!=='key';visitButton.onclick=()=>{const visited=new Set(current().visitedPointIds);if(visited.has(p.id))visited.delete(p.id);else visited.add(p.id);current().visitedPointIds=[...visited];state.route=state.route.filter(id=>{const point=state.points.find(item=>item.id===id);return point?.type==='extract'||!visited.has(id)});state.routePath=[];saveCurrent();const routePoints=state.route.map(id=>state.points.find(item=>item.id===id)).filter(Boolean);$('routeText').textContent=routePoints.length?'已更新当前路线（已访问目标已移除）：'+routePoints.map((point,index)=>(index+1)+'. '+point.name+(point.type==='extract'?'（最终撤离点）':'')).join(' → ')+'。':'当前路线已无剩余目标；请重新生成路线并选择撤离终点。';list();draw();scheduleSync()};row.querySelector('.deletePoint').onclick=()=>{current().visitedPointIds=current().visitedPointIds.filter(id=>id!==p.id);current().transitions=current().transitions.filter(edge=>edge.from!==p.id&&edge.to!==p.id);state.points=state.points.filter(x=>x.id!==p.id);state.route=state.route.filter(x=>x!==p.id);state.routePath=(state.routePath||[]).filter(x=>x!==p.id);if(state.player?.id===p.id)state.player=null;if(selected===p.id)selected=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};row.onclick=e=>{if(e.target.tagName==='BUTTON')return;selected=p.id;draw()};box.append(row)})}
 function coordinateImageKeyForLayer(layerId){const layer=layerManifest.find(item=>item.id===layerId&&item.map===state.map);return layer?window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||'':''}
 function transitionPoints(mode=$('routeGraphMode').value){return current().points.filter(p=>{if(!p||typeof p.id!=='string'||!p.layerId||(p.mode!=null&&p.mode!=='all'&&p.mode!==mode))return false;const layer=layerManifest.find(item=>item.id===p.layerId&&item.map===state.map);return !!layer&&window.NovaRoutePlanner?.isFloorNavigationLayer(layer)===true&&!!layerAssetStatus.get(layer.id)?.available&&p.coordinateImageKey===coordinateImageKeyForLayer(p.layerId)})}
