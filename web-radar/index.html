@@ -91,7 +91,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <section class="panel">
 <h3>可通行路网 / WALKABLE ROUTE GRAPH</h3>
 <div class="small">先把当前底图上已经定位的点位同步为路网节点，再逐段添加道路。只有勾选“已实测核实”的道路才会进入 A* 自动寻路；未核实道路只保存、不导航。</div>
-<div class="row" style="margin-top:8px"><select id="routeGraphMode"><option value="normal">普通</option><option value="confidential">机密</option><option value="classified">绝密</option></select><input id="routeGraphSeason" value="S12" maxlength="64" aria-label="赛季" placeholder="赛季，例如 S12"></div>
+<div class="row" style="margin-top:8px"><select id="routeGraphMode"><option value="normal">普通</option><option value="confidential">机密</option><option value="classified">绝密</option><option value="supercritical">超临界</option></select><input id="routeGraphSeason" value="S12" maxlength="64" aria-label="赛季" placeholder="赛季，例如 S12"></div>
 <div class="row" style="margin-top:8px"><button id="routeGraphLoad">加载当前路网</button><button id="routeGraphSyncNodes" class="primary">同步当前图层点位</button></div>
 <div id="routeGraphStatus" class="small" style="margin-top:8px">尚未加载路网。路网按地图、模式、赛季分别保存。</div>
 <label>道路起点</label><select id="routeGraphFrom"></select>
