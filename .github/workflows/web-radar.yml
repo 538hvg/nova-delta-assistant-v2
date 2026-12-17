@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Check seasonal activity expiry helper
+        run: node --check web-radar/activity-window.js
+      - name: Test seasonal activity start and expiry boundaries
+        run: node --test web-radar/activity-window.test.mjs
       - name: Check server syntax
         run: node --check web-radar/server.mjs
       - name: Check shared route planner syntax
