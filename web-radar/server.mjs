@@ -158,9 +158,19 @@ function validWorkspace(state) {
         (point.source == null || (typeof point.source === 'string' && point.source.length <= 500)) &&
         (point.verification == null || ['unverified','community','verified'].includes(point.verification)) &&
         (point.category == null || ['valuable','card','outdoor','other'].includes(point.category)) &&
-        (point.spawnBehavior == null || ['fixed','random','chance','unknown'].includes(point.spawnBehavior)))) return false;
+        (point.spawnBehavior == null || ['fixed','random','chance','unknown'].includes(point.spawnBehavior)) &&
+        (point.updatedAt == null || (Number.isFinite(point.updatedAt) && point.updatedAt >= 0)))) return false;
     const pointIds = new Set();
     for (const point of map.points) { if (pointIds.has(point.id)) return false; pointIds.add(point.id); }
+    if (map.pointTombstones != null) {
+      if (!Array.isArray(map.pointTombstones) || map.pointTombstones.length > 12000) return false;
+      const tombstoneIds = new Set();
+      for (const item of map.pointTombstones) {
+        if (!item || typeof item.id !== 'string' || !item.id || item.id.length > 128 ||
+            !Number.isFinite(item.deletedAt) || item.deletedAt < 0 || tombstoneIds.has(item.id)) return false;
+        tombstoneIds.add(item.id);
+      }
+    }
     if (!map.route.every(id => typeof id === 'string' && id.length <= 128 && pointIds.has(id))) return false;
     if (map.visitedPointIds != null && (!Array.isArray(map.visitedPointIds) || map.visitedPointIds.length > 2000 || new Set(map.visitedPointIds).size !== map.visitedPointIds.length || !map.visitedPointIds.every(id => typeof id === 'string' && pointIds.has(id)))) return false;
     const routeLayers = new Set(map.route.map(id => map.points.find(point => point.id === id)?.layerId || ''));
