@@ -34,7 +34,7 @@ const zero=audit.maps.find(x=>x.map==='零号大坝');
 assert.equal(zero.spawnAudit.normal.candidateCount,14);
 assert.match(zero.exitAudit.normal.description,/西区出生.*东区隧道.*东区出生.*西区公路/);
 assert.ok(Array.isArray(zero.sourceLeads)&&zero.sourceLeads.length>=2);
-assert.ok(zero.sourceLeads.every(x=>['not-verified-for-current-S12','not-verified-in-game-for-current-S12'].includes(x.verification)));
+assert.ok(zero.sourceLeads.every(x=>['not-verified-for-current-S12','not-verified-in-game-for-current-S12','not-verified-in-game-for-current-CN-S12'].includes(x.verification)));
 const zeroNormalExitLead=zero.sourceLeads.find(x=>x.id==='bw-zero-dam-normal-exit-conditions-crosscheck-2026-12-18');
 assert.ok(zeroNormalExitLead,'Zero Dam normal exit condition cross-check must be recorded');
 assert.equal(zeroNormalExitLead.mode,'normal');
