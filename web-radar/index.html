@@ -320,21 +320,31 @@ function rerouteFromLivePlayer(){
  if(!state.route.length||!livePlayer)return false;
  // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
  if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
- // Keep every existing route target during live rerouting; display filters must not silently delete it.
- const points=state.points.filter(p=>(p.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(p)),byId=new Map(points.map(p=>[p.id,p]));
- const previous=state.route.map(id=>byId.get(id)).filter(Boolean);
- const endpoint=previous.at(-1);
- if(!endpoint||endpoint.type!=='extract')return false;
- const visited=new Set(current().visitedPointIds||[]);const targets=previous.slice(0,-1).filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract'&&!visited.has(p.id));
- const ordered=window.NovaRoutePlanner.buildRoute([...targets,endpoint],playerOnCurrentImage(),endpoint.id);
- if(!ordered.length)return false;
- const nextRoute=ordered.map(p=>p.id),sameRoute=nextRoute.length===state.route.length&&nextRoute.every((id,index)=>id===state.route[index]);
  lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
- if(sameRoute)return false;
- state.route=nextRoute;state.routePath=[];saveCurrent();
- const distance=window.NovaRoutePlanner.routeLength(livePlayer,ordered);
- $('routeText').textContent='实时位置更新：路线已按当前位置重新排序 → '+ordered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。直线总距离 '+distance.toFixed(3)+'（归一化地图单位）；仅为点位顺序，不代表实际可通行路径。';
- return true;
+ const graph=selectedRouteGraph();
+ if(!graph){$('routeText').textContent='实时位置已更新；当前模式 / 赛季尚无可用路网，保留原路线，不用直线假装自动导航。';return false}
+ try{
+  window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()});
+  const snap=window.NovaRoutePathBuilder.findNearestGraphNode(graph,livePlayer,.025);
+  if(!snap){$('routeText').textContent='实时位置已更新；附近 0.025 地图单位内没有同楼层、同底图身份的已核实路网节点，暂不改道。靠近已标注道路节点后会自动重算。';return false}
+  const graphNodeIds=new Set(graph.nodes.map(node=>node.id)),pointById=new Map(state.points.filter(point=>graphNodeIds.has(point.id)).map(point=>[point.id,point]));
+  const previous=state.route.map(id=>pointById.get(id)).filter(Boolean),endpoint=previous.at(-1);
+  if(!endpoint||endpoint.type!=='extract')return false;
+  const visited=new Set(current().visitedPointIds||[]);
+  const targets=previous.slice(0,-1).filter(point=>point.id!==snap.node.id&&point.type!=='spawn'&&point.type!=='landmark'&&point.type!=='player'&&point.type!=='extract'&&!visited.has(point.id));
+  const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,snap.node,targets,window.NovaWalkableRouteGraph);
+  if(result.status!=='ok'){
+   $('routeText').textContent=result.status==='missing-node'?'实时改道暂停：路网缺少目标节点 '+result.pointId+'；原路线保留。':result.status==='unreachable'?'实时改道暂停：已核实路网无法连接 '+result.fromId+' → '+result.toId+'；原路线保留。':'实时改道暂停：路网数据无效；原路线保留。';
+   return false;
+  }
+  const nextRoute=result.orderedPoints.map(point=>point.id),nextPath=result.pathNodes;
+  const sameRoute=nextRoute.length===state.route.length&&nextRoute.every((id,index)=>id===state.route[index]);
+  const samePath=nextPath.length===(state.routePath||[]).length&&nextPath.every((id,index)=>id===state.routePath[index]);
+  if(sameRoute&&samePath)return false;
+  state.route=nextRoute;state.routePath=nextPath;saveCurrent();draw();scheduleSync();
+  $('routeText').textContent='实时 A* 改道：'+result.orderedPoints.map((point,index)=>(index+1)+'. '+point.name+(point.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。已从最近的已核实路网节点重新计算，位置吸附误差 '+snap.distance.toFixed(3)+'；实际接近该节点的短距离未作为已核实道路绘制。累计路网代价 '+result.totalCost.toFixed(3)+'。'+(result.warnings.length?'注意：路线含危险代价路段 '+result.warnings.length+' 段。':'');
+  return true;
+ }catch(error){$('routeText').textContent='实时 A* 改道失败，原路线保留：'+error.message;return false}
 }
 $('routeBuild').onclick=()=>{
  if(!mapCoordinatesReady()){$('routeText').textContent='无法生成地图路线：当前底图或楼层图未通过加载与尺寸校验。';updateMapCoordinateStatus();return}
