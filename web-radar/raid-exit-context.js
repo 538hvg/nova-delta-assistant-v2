@@ -11,6 +11,7 @@ const MAP_MODES={
 function validateRaidExitContext(context,{map,mode,season,points}={}){
  if(!context||typeof context!=='object'||context.schemaVersion!==1)throw new Error('本局撤离清单版本无效');
  if(context.map!==map||context.mode!==mode||context.season!==season)throw new Error('本局撤离清单与当前地图、模式或赛季不一致');
+ if(context.mode==='supercritical'&&context.map!=='AZ3核电站')throw new Error('超临界模式仅适用于 AZ3 核电站');
  if(!MAP_MODES[context.map]||!MAP_MODES[context.map].includes(context.mode))throw new Error('本局地图或行动模式不在当前六图模式目录中');
  if(context.source!=='in-raid-exit-panel'||context.confirmed!==true)throw new Error('撤离清单必须来自本局游戏内撤离界面确认');
  if(context.spawnPointId!==null&&typeof context.spawnPointId!=='string')throw new Error('出生点 ID 无效');
