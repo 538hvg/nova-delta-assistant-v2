@@ -73,3 +73,8 @@ test('raid exit context is refreshed when map mode or season changes',()=>{
  assert.match(html,/routeGraphMode'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
  assert.match(html,/routeGraphSeason'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
 });
+
+test('new round reset clears per-raid exits, visited loot and stale route but keeps calibration',()=>{
+ assert.match(html,/current\(\)\.raidContext=null;current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
+ assert.match(html,/地图校准已保留/);
+});
