@@ -253,8 +253,8 @@
       "map": "潮汐监狱",
       "spawnAudit": {
         "normal": {
-          "status": "conflicting-counts-unresolved",
-          "description": "9个地表候选与14项（外部5/牢区9）统计口径冲突；分开保存，不强行合并。"
+          "status": "conflicting-counts-mode-and-scope-unresolved",
+          "description": "公开资料存在不同统计口径：2025年国内攻略记载14个出生点，但未能证明当前普通模式仍适用；2026年互动地图列出9个出生点，页面标注绝密行动，不能替代普通模式目录。现阶段将地表出生候选与牢区/越狱相关统计分开，不合并为单一总数；国服当前普通模式逐点清单仍待实测。"
         },
         "confidential": {
           "status": "not-audited",
@@ -268,7 +268,7 @@
       "exitAudit": {
         "normal": {
           "status": "needs-current-verification",
-          "description": "直升机/水下施工等旧攻略条件不能直接视为当前常规撤离；以本局面板为准。"
+          "description": "当前公开资料中的丢包、延迟直升机及管道闸门撤离描述主要来自旧攻略或绝密模式资料，不能证明当前国服普通模式开放条件、人数限制或出生点对应关系。普通模式只按本局游戏内撤离面板和现场交互提示规划；不建立地下通道拓扑。"
         },
         "classified": {
           "status": "needs-current-verification",
@@ -282,6 +282,31 @@
       "constraints": [
         "管道撤离只保留必要操作提示，不建立地下通道网络。",
         "地表出生与牢区逃生统计分开。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "tide-prison-14-spawn-historical-scope-lead-2026-12",
+          "mode": "normal",
+          "sourceType": "official-media-guide-historical",
+          "sourceUrl": "https://news.17173.com/content/08222025/182702349.shtml",
+          "sourceUpdatedAt": "2025-08-22",
+          "claim": "国内攻略记载潮汐监狱共有14个出生点，分布于监狱内外；该资料年代较早，且没有提供可直接对应当前国服普通模式的完整逐点清单，不能据此确认当前普通模式总数。",
+          "confidence": "historical-count-lead",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "只保留为历史数量线索；不得直接生成当前普通模式出生点编号、坐标或导航。地表出生与牢区/越狱统计分开记录，当前局以实际出生位置为准。"
+        },
+        {
+          "id": "tide-prison-9-spawn-classified-map-lead-2026-12",
+          "mode": "classified",
+          "sourceType": "interactive-map",
+          "sourceUrl": "https://deltagamehub.com/maps/tide-prison-extraction-capacity",
+          "sourceUpdatedAt": "2026-08-22",
+          "sourceObservedAt": "2026-12-18",
+          "claim": "互动地图页面标注绝密行动，列出9个出生点和2个撤离标记，并说明无独立楼层、水路连通及当前服务器验证；该9点目录不能作为国服普通模式出生点清单。",
+          "confidence": "mode-scoped-interactive-map-lead",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为绝密行动资料线索；不得将9点目录套用普通模式，不得据此自动推断普通模式撤离或生成未校准坐标。"
+        }
       ]
     },
     {
