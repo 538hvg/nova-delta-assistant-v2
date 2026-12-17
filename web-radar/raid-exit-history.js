@@ -38,7 +38,10 @@ function summarize(history,{map,mode,season,spawnPointId}={}){
  const groups=new Map();
  for(const item of observations){const key=item.availableExitIds.join('|');const group=groups.get(key)||{exitIds:item.availableExitIds.slice(),count:0,lastRecordedAt:0};group.count++;group.lastRecordedAt=Math.max(group.lastRecordedAt,item.recordedAt);groups.set(key,group)}
  const combinations=[...groups.values()].map(group=>({...group,frequency:observations.length?group.count/observations.length:0,label:group.count>=3?'多次出现':'样本不足'})).sort((a,b)=>b.count-a.count||a.exitIds.join('|').localeCompare(b.exitIds.join('|')));
- return {sampleCount:observations.length,combinations};
+ const exitCounts=new Map();
+ for(const item of observations)for(const id of item.availableExitIds)exitCounts.set(id,(exitCounts.get(id)||0)+1);
+ const exits=[...exitCounts.entries()].map(([id,count])=>({id,count,frequency:observations.length?count/observations.length:0,label:count>=3?'多次出现':'样本不足'})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id));
+ return {sampleCount:observations.length,combinations,exits};
 }
 function rankExitCandidates(history,{map,mode,season,spawnPointId}={}){
  validateHistory(history||[]);
