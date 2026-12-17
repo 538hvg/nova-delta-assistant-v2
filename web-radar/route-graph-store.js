@@ -1,11 +1,12 @@
 (function(root){
 'use strict';
-const MODES=['normal','confidential','classified'];
+const MODES=['normal','confidential','classified','supercritical'];
 const MAPS=['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站'];
 function identityKey(graph){return [graph.map,graph.mode,graph.season].join('::')}
 function validateRouteGraph(graph,expected){
  if(!graph||typeof graph!=='object'||Array.isArray(graph)||graph.schemaVersion!==1||graph.coordinateSystem!=='normalized-image-uv'||!MAPS.includes(graph.map)||!MODES.includes(graph.mode)||typeof graph.season!=='string'||!graph.season.trim()||graph.season.length>64||!graph.coordinateImageKeys||typeof graph.coordinateImageKeys!=='object'||Array.isArray(graph.coordinateImageKeys)||!Array.isArray(graph.nodes)||graph.nodes.length<1||graph.nodes.length>20000||!Array.isArray(graph.edges)||graph.edges.length>60000)throw Error('路网结构无效');
  if(expected&&(expected.map!==graph.map||expected.mode!==graph.mode||expected.season!==graph.season))throw Error('地图、模式或赛季不匹配');
+ if(graph.mode==='supercritical'&&graph.map!=='AZ3核电站')throw Error('超临界模式仅适用于 AZ3 核电站');
  const keys=graph.coordinateImageKeys;
  for(const [layer,key] of Object.entries(keys))if(layer.length>128||typeof key!=='string'||!key||key.length>2048)throw Error('底图身份清单无效');
  const nodes=new Map();
