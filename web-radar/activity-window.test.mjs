@@ -19,4 +19,22 @@ assert.equal(get(sub, new Date('2027-01-03T23:59:59+08:00')).state, 'active');
 assert.equal(get(sub, new Date('2027-01-04T00:00:00+08:00')).state, 'expired');
 assert.equal(get({ startsAt: 'bad', endsAt: 'also-bad' }, Date.now()).state, 'unknown');
 assert.equal(get({ startsAt: '2027-01-02', endsAt: '2027-01-01' }, Date.now()).state, 'unknown');
-console.log('Activity-window tests passed.');
+
+const activity = JSON.parse(await readFile(path.join(root, 'data/winter-2026-activity.json'), 'utf8'));
+const html = await readFile(path.join(root, 'index.html'), 'utf8');
+const selector = html.match(/<select id="mapSelect">([\\s\\S]*?)<\\/select>/);
+assert.ok(selector, 'radar map selector must exist');
+const mapOptions = [...selector[1].matchAll(/<option(?: value="[^"]*")?>([^<]+)<\\/option>/g)].map(x => x[1]);
+for (const map of activity.officialRules.mapCoverage.included) {
+  assert.ok(mapOptions.includes(map), 'activity map name must match the radar selector: ' + map);
+}
+for (const entry of activity.mapResearch) {
+  if (entry.map !== '全部地图') assert.ok(mapOptions.includes(entry.map), 'research map name must match the radar selector: ' + entry.map);
+}
+for (const event of activity.officialRules.additionalEvents) {
+  for (const map of event.specialAirdropMaps || []) {
+    assert.ok(mapOptions.includes(map), 'special event map name must match the radar selector: ' + map);
+  }
+}
+assert.ok(activity.officialRules.mapCoverage.excluded.includes('潮汐监狱'), 'Tide Prison must remain excluded from winter tree activities');
+\nconsole.log('Activity-window and map-name tests passed.');
