@@ -7,7 +7,8 @@
     for(const name of dirtyMapNames||[]){
       if(Object.prototype.hasOwnProperty.call(local.maps,name))maps[name]=local.maps[name];
     }
-    return {...remote,map:local.map,maps};
+    const activeMapIsDirty=(dirtyMapNames||[]).includes?.(local.map) || (dirtyMapNames instanceof Set && dirtyMapNames.has(local.map));
+    return {...remote,map:activeMapIsDirty?local.map:remote.map,maps};
   }
   root.NovaWorkspaceMerge={mergeRemotePreservingLocalMaps};
 })(typeof globalThis!=='undefined'?globalThis:this);
