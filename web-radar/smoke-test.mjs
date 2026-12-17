@@ -50,7 +50,8 @@ const remoteWorkspace={map:'零号大坝',maps:{
 }};
 const merged=merge(localWorkspace,remoteWorkspace,new Set(['巴克什']));
 assert.equal(merged.map,'巴克什','remote snapshots must not change the locally selected map during a pending edit');
-assert.equal(merged.maps['巴克什'].points[0].id,'active-local','the locally edited map must win a same-map conflict');
+assert.ok(merged.maps['巴克什'].points.some(point=>point.id==='active-local'),'the locally edited point must be retained');
+ assert.ok(merged.maps['巴克什'].points.some(point=>point.id==='remote-stale'),'non-conflicting remote points on the dirty map must also be retained');
 assert.equal(merged.maps['零号大坝'].points[0].id,'remote-update','unmodified maps must accept remote updates');
 assert.equal(merged.maps['长弓溪谷'].points[0].id,'remote-new-map','remote additions on other maps must be retained');
 assert.equal(remoteWorkspace.maps['巴克什'].points[0].id,'remote-stale','merge must not mutate the remote snapshot');
