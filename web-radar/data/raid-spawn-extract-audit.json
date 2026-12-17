@@ -33,7 +33,7 @@
       "exitAudit": {
         "normal": {
           "status": "relationship-samples-required",
-          "description": "历史线索为西侧出生偏向东侧隧道、东侧出生偏向西侧道路撤离；仅为方向级线索，不是一对一映射。必须以本局撤离面板确认。"
+          "description": "候选规律：西区出生可能对应东区隧道常规撤离，东区出生可能对应西区公路常规撤离；公开攻略有此方向线索，但尚未完成S12逐局验证，不是一对一或本局可用性判定。必须以本局撤离面板确认。"
         },
         "confidential": {
           "status": "not-audited",
@@ -47,6 +47,30 @@
       "constraints": [
         "坝顶绳索路线受2026-12-03修复影响，旧路线需复核。",
         "工业电梯开关条件存在来源冲突。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "bw-zerodam-normal-exit-lead-2026-09",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D%E6%99%AE%E9%80%9A",
+          "sourceUpdatedAt": "2026-09-06",
+          "claim": "西区出生候选对应东区隧道常规撤离；东区出生候选对应西区公路常规撤离。",
+          "confidence": "historical-community-lead",
+          "verification": "not-verified-for-current-S12",
+          "usePolicy": "仅作为复核线索，不作为本局可用撤离判定；进入对局后以游戏内撤离面板为准。"
+        },
+        {
+          "id": "bw-zerodam-normal-exit-lead-current-wiki",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
+          "sourceUpdatedAt": "2026-12-14",
+          "claim": "当前可见地图档案仍展示14个东西侧出生点与常规撤离的对向关系。",
+          "confidence": "recent-community-reference",
+          "verification": "not-verified-in-game-for-current-S12",
+          "usePolicy": "可用于安排逐局核验，不升级为正式导航数据。"
+        }
       ]
     },
     {
