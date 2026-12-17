@@ -104,7 +104,7 @@
       "exitAudit": {
         "normal": {
           "status": "relationship-samples-required",
-          "description": "普通模式出生点可能影响常规撤离集合；逐局以撤离面板为准，当前无足够逐点映射样本。"
+          "description": "长弓溪谷2.0调整出生位置与地图布局；旧版S11前22个出生点编号及其对向撤离关系不得直接迁移。S12公开攻略建议进图后按本局地图/撤离列表选择主撤离与备选；目前没有足够国服当前赛季逐点样本，必须以本局游戏内撤离面板为准。"
         },
         "confidential": {
           "status": "not-audited",
@@ -118,6 +118,21 @@
       "constraints": [
         "旧版出生点编号不得当作S12 2.0坐标。",
         "长弓溪谷水面/船只路线只记录地表通行，不扩展地下通道。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "longbow-2-0-normal-exit-refresh-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://paamu.com/zh-hant/games/delta-force/guides/layali-grove-routes-extraction/",
+          "sourceUpdatedAt": "2026-11-22",
+          "corroboratingSourceUrl": "https://www.deltagamehub.com/maps/longbow-valley-loot-route",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "S12长弓溪谷2.0攻略明确提示出生点已调整，旧影片起点与出口需重新核对，并建议按本局地图选择普通撤离与备选；旧版互动地图仍标注S11前22出生点/8出口，明确不作为2.0当前配置。没有来源足以确认国服当前逐点出生—撤离映射。",
+          "confidence": "current-version-caution-cross-region-guide",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅用于阻止旧版点位和路线误用，不提供出生侧推断或自动撤离指定。普通模式本局可用撤离必须以本局游戏内撤离面板为准；坐标校准前不得启动导航。"
+        }
       ]
     },
     {
