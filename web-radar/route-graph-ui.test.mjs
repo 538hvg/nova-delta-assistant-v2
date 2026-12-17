@@ -30,3 +30,21 @@ test('route graph only uses verified roads and current image-bound points',()=>{
  assert.match(html,/routeGraphVerified/);
  assert.match(html,/已核实道路/);
 });
+
+test('loads verified floor-transition graph builder before browser application code',()=>{
+ const graph=html.indexOf('<script src="/walkable-route-graph.js"></script>');
+ const floors=html.indexOf('<script src="/floor-transition-graph.js"></script>');
+ const app=html.indexOf('<script>\n(()=>{');
+ assert.ok(graph>=0&&floors>graph&&app>floors);
+});
+test('cross-floor route test uses the shared A* graph with image-bound floor nodes',()=>{
+ assert.match(html,/NovaFloorTransitionGraph\.buildFloorTransitionGraph/);
+ assert.match(html,/NovaWalkableRouteGraph\.findPath\(built\.graph,from,to/);
+ assert.match(html,/不会用直线代替通道/);
+ assert.match(html,/transitionVerified/);
+});
+test('verified floor transitions are rebuilt per selected mode and season',()=>{
+ assert.match(html,/transitionPoints\(mode=/);
+ assert.match(html,/refreshTransitionEditor\(\)/);
+ assert.match(html,/floor-transition:/);
+});
