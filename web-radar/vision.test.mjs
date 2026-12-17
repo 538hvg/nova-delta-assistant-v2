@@ -426,6 +426,10 @@ test('calibration requires distributed anchors across both minimap and world map
   assert.equal(api.hasCalibrationCoverage(line,320,180),false);
   const targetCluster=[[20,15,.50,.50],[290,18,.52,.50],[24,160,.50,.52],[285,155,.52,.52]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
   assert.equal(api.hasCalibrationCoverage(targetCluster,320,180),false);
+  const outsideSource=[[ -2,15,.08,.12],[290,18,.88,.16],[24,160,.12,.88],[285,155,.86,.84]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.hasCalibrationCoverage(outsideSource,320,180),false,'anchors outside the minimap capture must be rejected');
+  const outsideTarget=[[20,15,-.02,.12],[290,18,.88,.16],[24,160,.12,.88],[285,155,.86,.84]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.hasCalibrationCoverage(outsideTarget,320,180),false,'anchors outside normalized map bounds must be rejected');
 });
 
 function greenDisc(img,cx,cy,radius=7){
