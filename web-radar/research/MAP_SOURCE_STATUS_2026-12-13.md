@@ -225,3 +225,13 @@ Sources checked 2026-12-14:
 - Container format description: https://github.com/MapleEve/DF3dMapTool/blob/main/packages/dmap/FORMAT.md
 
 **Disposition:** this closes one research branch as a non-reusable asset source, but opens a strong architecture reference. The six full-map JPEG release gate remains blocked at 0/6; no third-party asset or coordinate was imported.
+
+## Existing floor-layer package recovered and hash-verified — 2026-12-18
+
+- Located the previously uploaded Library archive `nova-radar-24-layer-integration-20261211_2.zip` (7,332,442 bytes); no new user upload was required.
+- The archive contains the exact 24 canonical WebP layer files registered in the current branch manifest, plus 10 source-original WebP files. The package manifest registers 24 layers across AZ3, Longbow Valley, Baksh, Tide Prison, and Zero Dam; it does not add a Space City layer.
+- Independently checked every canonical image against the package manifest: **24/24 SHA-256 hashes match**. The branch manifest's 24 IDs, dimensions, and SHA-256 values match the package manifest; its asset status correctly remains `available-in-integration-package-not-committed`.
+- All 24 layers remain `PENDING` calibration. Presence and hash integrity do not verify map alignment, POI coordinates, spawn/extraction coordinates, or walkable routes.
+- This archive is a floor-layer package, not the six full-map basemaps. The six-JPEG basemap release gate remains blocked at 0/6.
+- The archive is recovered and verified in the Library, but its image binaries have **not** been committed to the GitHub branch by this documentation update. Do not report the layer assets as deployed or the release gate as passed.
+- Next implementation gate: import the exact 24 canonical files into `web-radar/maps/layers/`, run `node web-radar/layer-asset-audit.mjs --strict`, and verify the CI result. Keep source-original files as provenance/reference unless the integration requires them.
