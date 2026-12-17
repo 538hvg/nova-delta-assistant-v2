@@ -68,7 +68,7 @@
           "claim": "当前可见地图档案仍展示14个东西侧出生点与常规撤离的对向关系。",
           "confidence": "recent-community-reference",
           "verification": "not-verified-in-game-for-current-S12",
-          "usePolicy": "可用于安排逐局核验，不升级为正式导航数据。",
+          "usePolicy": "可用于安排逐局核验，不升级为正式导航数据；本局是否可用仍以游戏内撤离面板为准。",
           "sourceObservedAt": "2026-12-18"
         }
       ]
