@@ -34,7 +34,7 @@ test('invalid and duplicate observations are rejected',()=>{
  assert.throws(()=>validateHistory([{...context('x'),availableExitIds:['exit-a','exit-a'],recordedAt:100}]));
 });
 
-test('supercritical history cannot be recorded outside AZ3',()=>{
+test('history only accepts the six maps and their supported modes',()=>{\n const invalidMap=context('raid-invalid',{map:'未知地图'});\n assert.throws(()=>recordObservation([],invalidMap,{recordedAt:300}),/无效的本局出生点/);\n const invalidMode=context('raid-invalid-mode',{map:'零号大坝',mode:'supercritical'});\n assert.throws(()=>recordObservation([],invalidMode,{recordedAt:301}),/无效的本局出生点/);\n const az3=context('raid-az3-supercritical',{map:'AZ3核电站',mode:'supercritical'});\n assert.equal(recordObservation([],az3,{recordedAt:302}).recorded,true);\n});\ntest('supercritical history cannot be recorded outside AZ3',()=>{
  const invalid=context('raid-supercritical',{mode:'supercritical'});
  assert.throws(()=>recordObservation([],invalid,{recordedAt:300}),/无效的本局出生点/);
 });
