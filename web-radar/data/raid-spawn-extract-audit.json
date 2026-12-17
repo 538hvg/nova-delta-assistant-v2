@@ -155,7 +155,7 @@
       "exitAudit": {
         "normal": {
           "status": "relationship-samples-required",
-          "description": "尚无可靠出生点到常规撤离点逐项映射；以本局撤离面板为准。"
+          "description": "S12巴克什2.0重做后，公开资料显示新增/调整巴别塔相关拉闸撤离路线，且不同模式的浴场撤离适用性不同；旧版出口清单不可直接沿用。现无足够国服普通模式逐出生点映射样本，必须按本局游戏内撤离面板及条件提示确认。"
         },
         "confidential": {
           "status": "not-audited",
@@ -168,6 +168,21 @@
       },
       "constraints": [
         "S12巴别塔及区域布局变化，旧开关/路线资料不得直接导航。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "brakkesh-s12-2-0-exit-mode-caution-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://tw.dfcarry.com/delta-force-brakkesh-guide",
+          "sourceUpdatedAt": "2026-12-02",
+          "corroboratingSourceUrl": "https://www.deltagamehub.com/maps/brakkesh-extraction-route",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "S12巴克什2.0资料指出巴别塔区域和撤离结构有改动，并提及浴场拉闸撤离在机密/绝密之间适用性不同；另有旧版地图资料列出11个出生点和旧出口基线。来源不足以建立国服普通模式逐出生点撤离映射，旧版出口配置不得直接套用。",
+          "confidence": "cross-region-current-version-caution",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为版本变更与模式隔离线索；不得将机密/绝密撤离条件套入普通模式，也不得按出生点自动指定撤离。普通模式本局可用撤离必须以本局游戏内撤离面板为准。"
+        }
       ]
     },
     {
