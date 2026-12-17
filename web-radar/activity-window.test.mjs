@@ -39,4 +39,4 @@ for (const event of activity.officialRules.additionalEvents) {
   }
 }
 assert.ok(activity.officialRules.mapCoverage.excluded.includes('潮汐监狱'), 'Tide Prison must remain excluded from winter tree activities');
-\nconsole.log('Activity-window and map-name tests passed.');
+console.log('Activity-window and map-name tests passed.');
