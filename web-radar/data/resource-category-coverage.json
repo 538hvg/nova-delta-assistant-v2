@@ -1806,8 +1806,8 @@
   "existingDatasetSnapshot": {
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-18",
-    "leadCount": 196,
-    "sourceCount": 79,
+    "leadCount": 210,
+    "sourceCount": 80,
     "leadCategoryCounts": {
       "card": 79,
       "valuable": 85,
