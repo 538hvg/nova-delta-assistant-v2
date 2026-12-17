@@ -81,7 +81,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <h3>目标清单 / OBJECTIVES</h3><div id="pointList"><div class="small">还没有点位。先导入地图，再添加点位。</div></div>
 <h4 style="margin:12px 0 6px;font-size:12px;color:#a9c2d5">本局出生 / 撤离确认</h4>
 <label for="raidSpawn">本局出生点（匹配历史撤离规律）</label><select id="raidSpawn"><option value="">未确认 / 不适用</option></select>
-<div class="small">不同出生点可能对应不同常规撤离组合。NOVA按同地图、模式、赛季和出生点的历史频率排列候选；不会自动判定本局可用性，本局游戏内撤离列表才是最终依据。</div>
+<div class="small">出生点不会自动推断撤离点；不同出生点可能对应不同常规撤离组合。NOVA按同地图、模式、赛季和出生点的历史频率排列候选；不会自动判定本局可用性，本局游戏内撤离列表才是最终依据。</div>
 <label>本局游戏内显示的可用撤离点（逐项勾选）</label><div id="raidExitChecks" class="small">先标记当前地图的撤离点。</div>
 <div class="row" style="margin-top:8px"><button id="raidContextConfirm" class="primary">确认本局撤离清单</button><button id="raidContextClear">清除本局记录</button></div>
 <div id="raidContextStatus" class="small" style="margin-top:8px">尚未确认本局撤离清单；路线终点仅为地图候选点。</div>
