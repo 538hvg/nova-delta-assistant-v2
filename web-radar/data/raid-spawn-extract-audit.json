@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA 六图本局出生点与撤离点关系审计",
+  "status": "research-audit-not-positioned",
+  "coordinatePolicy": "本文件只记录研究范围、机制与证据状态，不含地图坐标；不得导入为POI，不得仅凭出生点自动判定本局撤离点。本局游戏内撤离面板始终为最终依据。",
+  "rules": [
+    "普通模式出生点可能改变常规撤离点集合；零号大坝、长弓溪谷、AZ3均需按本局出生点与撤离面板分别积累样本。",
+    "出生点名称/编号未与当前赛季底图逐一校准前，只保留候选身份，不生成导航坐标。",
+    "历史样本只描述已记录的出现组合，不等于概率，不覆盖当前局撤离面板。",
+    "模式、赛季、地图必须隔离；AZ3超临界与普通/机密行动不得混用。",
+    "社区攻略中的出生点数量和撤离条件如有冲突，保持待核验，不取平均、不推断。",
+    "潮汐监狱地表出生点与牢区/越狱相关出生统计分开记录；不研究地下通道拓扑。"
+  ],
+  "maps": [
+    {
+      "map": "零号大坝",
+      "spawnAudit": {
+        "normal": {
+          "status": "candidate-found-needs-id-calibration",
+          "candidateCount": 14,
+          "description": "历史候选分为西侧W1-W7、东侧E1-E7；官方点位ID映射和当前S12坐标未校准。",
+          "sourceScope": "community-and-historical"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "不可直接沿用普通模式出生/撤离关系。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "不可直接沿用普通模式出生/撤离关系。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "历史线索为西侧出生偏向东侧隧道、东侧出生偏向西侧道路撤离；仅为方向级线索，不是一对一映射。必须以本局撤离面板确认。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        }
+      },
+      "constraints": [
+        "坝顶绳索路线受2026-12-03修复影响，旧路线需复核。",
+        "工业电梯开关条件存在来源冲突。"
+      ]
+    },
+    {
+      "map": "长弓溪谷",
+      "spawnAudit": {
+        "normal": {
+          "status": "historical-only-needs-2.0-recheck",
+          "candidateCount": 22,
+          "description": "旧版S11前22个候选出生点，仅作查漏；2.0布局后不可直接复用。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "普通模式出生点可能影响常规撤离集合；逐局以撤离面板为准，当前无足够逐点映射样本。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        }
+      },
+      "constraints": [
+        "旧版出生点编号不得当作S12 2.0坐标。",
+        "长弓溪谷水面/船只路线只记录地表通行，不扩展地下通道。"
+      ]
+    },
+    {
+      "map": "巴克什",
+      "spawnAudit": {
+        "normal": {
+          "status": "candidate-found-needs-current-verification",
+          "candidateCount": 11,
+          "description": "历史候选ID：西侧101/102/103/104，东侧201/202/203/205/207/208及108；108未确认，S12重做后需逐点复核。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "尚无可靠出生点到常规撤离点逐项映射；以本局撤离面板为准。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        }
+      },
+      "constraints": [
+        "S12巴别塔及区域布局变化，旧开关/路线资料不得直接导航。"
+      ]
+    },
+    {
+      "map": "航天基地",
+      "spawnAudit": {
+        "normal": {
+          "status": "not-audited",
+          "description": "现有研究线索不足以建立当前普通模式出生点目录。"
+        },
+        "confidential": {
+          "status": "candidate-found-needs-current-verification",
+          "description": "旧候选点列表仅供查漏，模式与坐标仍待当前客户端确认。"
+        },
+        "classified": {
+          "status": "candidate-found-needs-current-verification",
+          "description": "旧候选点列表仅供查漏，模式与坐标仍待当前客户端确认。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "not-audited",
+          "description": "尚未建立普通模式出生/撤离对应关系。"
+        },
+        "confidential": {
+          "status": "needs-current-verification",
+          "description": "直升机双开关、火箭任务撤离等条件需逐局核验；不得用旧攻略替代本局撤离面板。"
+        },
+        "classified": {
+          "status": "needs-current-verification",
+          "description": "特殊撤离条件和等待时间以本局交互/倒计时为准。"
+        }
+      },
+      "constraints": [
+        "航天基地楼层图为自建图层；未校准前不生成跨层路线。"
+      ]
+    },
+    {
+      "map": "潮汐监狱",
+      "spawnAudit": {
+        "normal": {
+          "status": "conflicting-counts-unresolved",
+          "description": "9个地表候选与14项（外部5/牢区9）统计口径冲突；分开保存，不强行合并。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        },
+        "classified": {
+          "status": "candidate-found-needs-current-verification",
+          "description": "旧攻略候选数与当前模式适用性待核验。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "needs-current-verification",
+          "description": "直升机/水下施工等旧攻略条件不能直接视为当前常规撤离；以本局面板为准。"
+        },
+        "classified": {
+          "status": "needs-current-verification",
+          "description": "官方困难模式管道与直升机撤离需逐局确认；不记录地下通道拓扑。"
+        }
+      },
+      "constraints": [
+        "管道撤离只保留必要操作提示，不建立地下通道网络。",
+        "地表出生与牢区逃生统计分开。"
+      ]
+    },
+    {
+      "map": "AZ3核电站",
+      "spawnAudit": {
+        "normal": {
+          "status": "candidate-found-needs-current-verification",
+          "candidateCount": 14,
+          "description": "普通/机密候选东西各7个，内部ID AZ-W01-07/AZ-E01-07为研究占位符，坐标未校准。"
+        },
+        "confidential": {
+          "status": "candidate-found-needs-current-verification",
+          "candidateCount": 14,
+          "description": "普通/机密候选东西各7个，内部ID仅作研究占位符，坐标未校准。"
+        },
+        "supercritical": {
+          "status": "not-audited-mode-specific",
+          "description": "超临界模式出生/辐射机制必须独立研究，不能套用普通/机密出生点表。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "普通/机密常规撤离受出生点影响的线索需逐局采样；本局撤离面板为准。"
+        },
+        "confidential": {
+          "status": "relationship-samples-required",
+          "description": "独立于普通模式积累样本；本局撤离面板为准。"
+        },
+        "supercritical": {
+          "status": "dynamic-radiation-origin-dependent",
+          "description": "S12超临界撤离分布与本局随机辐射区来源方向相关；以本局辐射区与撤离面板确认，不能静态映射。"
+        }
+      },
+      "constraints": [
+        "超临界路网、出生和撤离历史与普通/机密完全隔离。",
+        "2026-12-02点位显示修复后需做回归核验。"
+      ]
+    }
+  ],
+  "nextCollectionProtocol": [
+    "每局进入地图后先记录地图/模式/赛季。",
+    "记录出生点时仅选择已在当前底图校准的出生点；未校准则不强行匹配。",
+    "逐项勾选本局游戏内撤离面板实际显示的可用撤离点。",
+    "确认后才写入历史组合；不足3局只标记样本不足。",
+    "积累样本后只显示出现次数，不称概率；当前局始终优先。"
+  ],
+  "updatedAt": "2026-12-17"
+}
