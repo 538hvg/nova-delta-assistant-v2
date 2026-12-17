@@ -26,7 +26,7 @@ const selectorStart = html.indexOf('<select id="mapSelect">');
 const selectorEnd = html.indexOf('</select>', selectorStart);
 assert.ok(selectorStart >= 0 && selectorEnd > selectorStart, 'radar map selector must exist');
 const selector = html.slice(selectorStart, selectorEnd);
-const mapOptions = selector.split('<option').slice(1).map(part => part.slice(part.indexOf('>') + 1).trim()).filter(Boolean);
+const mapOptions = selector.split('<option').slice(1).map(part => part.slice(part.indexOf('>') + 1, part.indexOf('</option>')).trim());
 for (const map of activity.officialRules.mapCoverage.included) {
   assert.ok(mapOptions.includes(map), 'activity map name must match the radar selector: ' + map);
 }
