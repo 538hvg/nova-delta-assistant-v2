@@ -7413,426 +7413,6 @@
         "来源合计报告10个区域位置；未给逐点坐标/具体房间"
       ],
       "notes": "来自2026-07-27第三方攻略，早于国服S12。来源以参照地标描述大保险箱区域分布，但没有给出逐点坐标/逐房间名称；只作为历史查漏汇总，不能当作当前S12已验证的10个雷达POI。"
-    },
-    {
-      "id": "space-dock-security-booth-loose-loot-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头西北保安亭桌面散落物",
-      "area": "码头",
-      "floor": "西北保安亭",
-      "positionDescription": "桌面概率散落物资；不是固定容器。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-1f-drawer-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头一楼抽屉柜",
-      "area": "码头",
-      "floor": "1F",
-      "positionDescription": "红色故障屏幕旁的抽屉柜。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-1f-suitcase-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头一楼手提箱",
-      "area": "码头",
-      "floor": "1F",
-      "positionDescription": "一楼通道尽头处的手提箱。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-1f-delivery-box-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头一楼快递箱",
-      "area": "码头",
-      "floor": "1F",
-      "positionDescription": "服务器前方的快递箱。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-1f-advanced-storage-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头一楼高级储物箱",
-      "area": "码头",
-      "floor": "1F",
-      "positionDescription": "东北侧紧闭门前的高级储物箱。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-2f-pc-case-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头二楼电脑机箱",
-      "area": "码头",
-      "floor": "2F",
-      "positionDescription": "右手桌子下方的电脑机箱。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-2f-travel-bag-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头二楼旅行包",
-      "area": "码头",
-      "floor": "2F",
-      "positionDescription": "左侧区域旅行包。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-2f-tool-cabinet-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头二楼工具柜",
-      "area": "码头",
-      "floor": "2F小平台通道",
-      "positionDescription": "爬梯上小平台后通道尽头的工具柜。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-2f-mountaineering-bag-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头二楼登山包",
-      "area": "码头",
-      "floor": "2F",
-      "positionDescription": "西南侧大窗户下方的登山包。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-2f-delivery-box-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头二楼快递箱",
-      "area": "码头",
-      "floor": "2F",
-      "positionDescription": "东南墙边桌子上的快递箱。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-core-advanced-suitcase-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "码头核心区高级旅行箱",
-      "area": "码头核心区",
-      "floor": "核心区通道",
-      "positionDescription": "东北方向的高级旅行箱。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-boss-office-advanced-storage-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "哈德森办公室高级储物箱",
-      "area": "码头核心区",
-      "floor": "办公室外/内区域",
-      "positionDescription": "办公室东北方向有高级储物箱；办公室是否开放受首领状态影响。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-boss-office-pc-drawer-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "哈德森办公室电脑与抽屉柜",
-      "area": "码头核心区",
-      "floor": "办公室",
-      "positionDescription": "办公桌电脑、玻璃旁抽屉柜；办公室入口与可搜索状态需看本局首领情况。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
-    },
-    {
-      "id": "space-dock-boss-reward-safe-2026-02",
-      "map": "航天基地",
-      "category": "container",
-      "type": "container",
-      "name": "哈德森击败后隔间保险箱",
-      "area": "码头核心区",
-      "floor": "办公室隔间",
-      "positionDescription": "仅击败哈德森进入办公室后可见的保险箱和高级储物箱，属于条件出现/访问，不可当作每局开放。",
-      "sourceIds": [
-        "17173-space-base-dock-containers-2026-02-13"
-      ],
-      "spawnBehavior": "fixed-location-container-or-conditional-access",
-      "verification": "unverified",
-      "coordinateStatus": "not-mapped",
-      "conflicts": [],
-      "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
-      "seasonReview": {
-        "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
-        "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed",
-        "coordinate_not_mapped"
-      ]
     }
   ],
   "nextValidation": "将每条线索与AZ3完整地图或对应建筑楼层图对齐；进入游戏核对赛季、模式、楼层和具体桌面位置，再由用户或校准流程确定归一化坐标。",
@@ -8403,5 +7983,433 @@
         "verification": "historical-unverified"
       }
     ]
+  },
+  "supplementalCandidates": {
+    "spaceBaseDock": {
+      "sourceId": "17173-space-base-dock-containers-2026-02-13",
+      "status": "unverified-supplemental-area-leads",
+      "items": [
+        {
+          "id": "space-dock-security-booth-loose-loot-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头西北保安亭桌面散落物",
+          "area": "码头",
+          "floor": "西北保安亭",
+          "positionDescription": "桌面概率散落物资；不是固定容器。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-1f-drawer-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头一楼抽屉柜",
+          "area": "码头",
+          "floor": "1F",
+          "positionDescription": "红色故障屏幕旁的抽屉柜。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-1f-suitcase-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头一楼手提箱",
+          "area": "码头",
+          "floor": "1F",
+          "positionDescription": "一楼通道尽头处的手提箱。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-1f-delivery-box-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头一楼快递箱",
+          "area": "码头",
+          "floor": "1F",
+          "positionDescription": "服务器前方的快递箱。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-1f-advanced-storage-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头一楼高级储物箱",
+          "area": "码头",
+          "floor": "1F",
+          "positionDescription": "东北侧紧闭门前的高级储物箱。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-2f-pc-case-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头二楼电脑机箱",
+          "area": "码头",
+          "floor": "2F",
+          "positionDescription": "右手桌子下方的电脑机箱。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-2f-travel-bag-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头二楼旅行包",
+          "area": "码头",
+          "floor": "2F",
+          "positionDescription": "左侧区域旅行包。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-2f-tool-cabinet-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头二楼工具柜",
+          "area": "码头",
+          "floor": "2F小平台通道",
+          "positionDescription": "爬梯上小平台后通道尽头的工具柜。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-2f-mountaineering-bag-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头二楼登山包",
+          "area": "码头",
+          "floor": "2F",
+          "positionDescription": "西南侧大窗户下方的登山包。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-2f-delivery-box-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头二楼快递箱",
+          "area": "码头",
+          "floor": "2F",
+          "positionDescription": "东南墙边桌子上的快递箱。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-core-advanced-suitcase-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "码头核心区高级旅行箱",
+          "area": "码头核心区",
+          "floor": "核心区通道",
+          "positionDescription": "东北方向的高级旅行箱。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-boss-office-advanced-storage-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "哈德森办公室高级储物箱",
+          "area": "码头核心区",
+          "floor": "办公室外/内区域",
+          "positionDescription": "办公室东北方向有高级储物箱；办公室是否开放受首领状态影响。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-boss-office-pc-drawer-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "哈德森办公室电脑与抽屉柜",
+          "area": "码头核心区",
+          "floor": "办公室",
+          "positionDescription": "办公桌电脑、玻璃旁抽屉柜；办公室入口与可搜索状态需看本局首领情况。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        },
+        {
+          "id": "space-dock-boss-reward-safe-2026-02",
+          "map": "航天基地",
+          "category": "container",
+          "type": "container",
+          "name": "哈德森击败后隔间保险箱",
+          "area": "码头核心区",
+          "floor": "办公室隔间",
+          "positionDescription": "仅击败哈德森进入办公室后可见的保险箱和高级储物箱，属于条件出现/访问，不可当作每局开放。",
+          "sourceIds": [
+            "17173-space-base-dock-containers-2026-02-13"
+          ],
+          "spawnBehavior": "fixed-location-container-or-conditional-access",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "conflicts": [],
+          "notes": "17173于2026-02-13发布的航天基地码头攻略文字地标；当前S12国服未逐局实测，未配准坐标，不可直接用于自动导航。",
+          "seasonReview": {
+            "status": "HISTORICAL_MAP_LAYOUT_LEAD_RECHECK_CURRENT_S12",
+            "note": "2026-02版本文字地标。仅作为容器/区域检索线索，不代表每局容器必定未被搜或首领办公室必定开放。"
+          },
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not_established",
+          "contentAvailability": "unknown",
+          "modeApplicability": "来源未明确国服当前各模式适用性，不默认套入普通/机密/绝密。",
+          "reviewFlags": [
+            "mode_applicability_unconfirmed",
+            "coordinate_not_mapped"
+          ]
+        }
+      ]
+    }
   }
 }
