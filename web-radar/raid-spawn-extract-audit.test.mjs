@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const ROOT=path.dirname(fileURLToPath(import.meta.url));
+const audit=JSON.parse(readFileSync(path.join(ROOT,'data/raid-spawn-extract-audit.json'),'utf8'));
+assert.equal(audit.schemaVersion,1);
+assert.equal(audit.status,'research-audit-not-positioned');
+assert.equal(audit.maps.length,6);
+assert.equal(new Set(audit.maps.map(x=>x.map)).size,6);
+assert.ok(audit.rules.some(x=>x.includes('本局游戏内撤离面板')));
+for(const map of audit.maps){
+  assert.ok(map.spawnAudit&&map.exitAudit,map.map+' must separate spawn and exit audits');
+  for(const mode of Object.keys(map.spawnAudit)){
+    assert.ok(map.spawnAudit[mode].status&&map.spawnAudit[mode].description,map.map+' '+mode+' spawn audit needs explicit status');
+  }
+  for(const mode of Object.keys(map.exitAudit)){
+    assert.ok(map.exitAudit[mode].status&&map.exitAudit[mode].description,map.map+' '+mode+' exit audit needs explicit status');
+  }
+  assert.ok(!JSON.stringify(map).includes('"x"')&&!JSON.stringify(map).includes('"y"'),'audit must not contain coordinates');
+}
+const zero=audit.maps.find(x=>x.map==='零号大坝');
+assert.equal(zero.spawnAudit.normal.candidateCount,14);
+assert.match(zero.exitAudit.normal.description,/不是一对一映射/);
+const longbow=audit.maps.find(x=>x.map==='长弓溪谷');
+assert.match(longbow.spawnAudit.normal.status,/historical-only/);
+const tide=audit.maps.find(x=>x.map==='潮汐监狱');
+assert.match(tide.spawnAudit.normal.status,/conflicting-counts/);
+const az3=audit.maps.find(x=>x.map==='AZ3核电站');
+assert.equal(az3.spawnAudit.supercritical.status,'not-audited-mode-specific');
+assert.match(az3.exitAudit.supercritical.status,/dynamic-radiation/);
+console.log('Six-map spawn/extraction audit validated: 6 maps, mode-separated, no coordinates.');
