@@ -58,7 +58,7 @@
           "claim": "西区出生候选对应东区隧道常规撤离；东区出生候选对应西区公路常规撤离。",
           "confidence": "historical-community-lead",
           "verification": "not-verified-for-current-S12",
-          "usePolicy": "仅作为复核线索，不作为本局可用撤离判定；进入对局后以游戏内撤离面板为准。"
+          "usePolicy": "仅作为复核线索，不作为本局可用撤离判定；最终以本局撤离面板为准。"
         },
         {
           "id": "bw-zerodam-normal-exit-lead-current-wiki",
