@@ -1005,8 +1005,8 @@ try {
   const staleGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'stale-route-graph-test',state:staleGraphWorkspace})});
   assert.equal(staleGraphSave.status,400,'server must reject route graph nodes bound to a different image identity');
   const unverifiedTransitionWorkspace=JSON.parse(JSON.stringify(graphWorkspace));
-  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].coordinateImageKeys['1F']='zero-dam-1f-image';
-  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].nodes.push({id:'graph-upper',x:.2,y:.2,layerId:'1F',coordinateImageKey:'zero-dam-1f-image',source:'smoke-test'});
+  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].coordinateImageKeys['zero-dam-1f']='zero-dam-1f-image';
+  unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].nodes.push({id:'graph-upper',x:.2,y:.2,layerId:'zero-dam-1f',coordinateImageKey:'zero-dam-1f-image',source:'smoke-test'});
   unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].edges.push({id:'unverified-stairs',from:'graph-a',to:'graph-upper',kind:'transition',verified:false,cost:2});
   const unverifiedTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'unverified-route-transition-test',state:unverifiedTransitionWorkspace})});
   assert.equal(unverifiedTransitionSave.status,400,'server must reject unverified cross-floor transitions from the automatic route graph');
