@@ -64,6 +64,12 @@ assert.match(az3OrdinaryKey.note, /不属于普通钥匙\/房卡刷新/,
   'AZ3 ordinary-key audit must distinguish the in-match key-file-bag mechanic');
 assert.equal(leads.az3MatchKeyMechanic.candidateLocationCount, 24,
   'AZ3 match-key mechanic should preserve the sourced 24-location candidate set');
+assert.equal(leads.az3MatchKeyMechanic.candidatePoints.length, 24,
+  'AZ3 match-key mechanic should retain all 24 transcribed historical candidates');
+assert.equal(leads.az3MatchKeyMechanic.candidatePoints.filter(point => point.coordinateStatus === 'not-mapped').length, 24,
+  'historical AZ3 key locations must remain unpositioned until map calibration');
+assert.ok(leads.az3MatchKeyMechanic.candidatePoints.some(point => point.area.includes('首领随机掉落')),
+  'boss drop must remain a conditional loot lead, not a fixed map coordinate');
 assert.equal(leads.az3MatchKeyMechanic.currentClientStatus, 'not-verified-for-CN-S12',
   'historical AZ3 key candidates must not be promoted to current-season verified points');
 for (const sourceId of leads.az3MatchKeyMechanic.sourceIds) {
