@@ -58,6 +58,13 @@ for (const categoryId of ['locker','aviation_storage']) {
   assert.ok(row.evidenceSources.includes('17173-space-base-dock-containers-2026-02-13'), 'Space City ' + categoryId + ' should cite the domestic dock guide');
   assert.match(row.note, /不等于逐点坐标/, 'Space City category evidence must not be mistaken for calibrated points');
 }
+for (const sourceId of ['18183-keycard-pack-guide-2026-06-01', 'dfcarry-longbow-2-0-map-revision-guide-2026-11-26', 'dfcarry-brakkesh-s12-2-0-map-revision-guide-2026-12']) {
+  assert.ok(leads.sources.some(source => source.id === sourceId), 'map revision / keycard boundary source must be registered: ' + sourceId);
+}
+const keycardPackSource = leads.sources.find(source => source.id === '18183-keycard-pack-guide-2026-06-01');
+assert.match(keycardPackSource.notes, /不是地图内普通钥匙或房卡刷新坐标/);
+assert.match(leads.sources.find(source => source.id === 'dfcarry-longbow-2-0-map-revision-guide-2026-11-26').notes, /不能直接导航/);
+assert.match(leads.sources.find(source => source.id === 'dfcarry-brakkesh-s12-2-0-map-revision-guide-2026-12').notes, /不作为当前国服坐标/);
 const longbowAviation = coverage.maps.find(map => map.map === '长弓溪谷').categories.find(row => row.categoryId === 'aviation_storage');
 assert.equal(longbowAviation.status, 'candidate_found', 'Longbow aviation-storage category should have sourced historical marker evidence');
 assert.ok(longbowAviation.evidenceSources.includes('dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18'));
