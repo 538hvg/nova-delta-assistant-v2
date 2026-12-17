@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Check workspace merge syntax
+        run: node --check web-radar/workspace-merge.js
+      - name: Test workspace merge conflict-preservation behavior
+        run: node --test web-radar/workspace-merge.test.mjs
       - name: Check seasonal activity expiry helper
         run: node --check web-radar/activity-window.js
       - name: Test seasonal activity start and expiry boundaries
