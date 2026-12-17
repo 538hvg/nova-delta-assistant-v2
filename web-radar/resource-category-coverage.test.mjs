@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+const zeroDamKeyRooms = zeroDam.categories.find(row => row.categoryId === 'key_rooms');
+assert.match(zeroDamKeyRooms.note, /不整理零号大坝锁房内部容器或物资/);
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
