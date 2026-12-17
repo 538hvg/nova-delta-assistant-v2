@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {validateHistory,recordObservation,summarize}=require('./raid-exit-history.js');
+const {validateHistory,recordObservation,summarize,rankExitCandidates}=require('./raid-exit-history.js');
 const context=(raidId,overrides={})=>({schemaVersion:1,raidId,map:'零号大坝',mode:'normal',season:'S12',spawnPointId:'spawn-west-1',availableExitIds:['exit-east','exit-river'],source:'in-raid-exit-panel',confirmed:true,...overrides});
 test('only explicitly confirmed spawn and exit combinations are recorded',()=>{
  const skipped=recordObservation([], {...context('no-spawn'),spawnPointId:null});
