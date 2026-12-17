@@ -359,7 +359,7 @@ $('routeBuild').onclick=()=>{
    const roadOrdered=result.orderedPoints;state.route=roadOrdered.map(p=>p.id);state.routePath=result.pathNodes;saveCurrent();
    const unverified=roadOrdered.filter(p=>(p.verification||'unverified')!=='verified').length,random=roadOrdered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
    const startNote=result.needsStartConnection?'当前位置尚未接入路网，A* 从首个目标节点开始计算；当前位置到首目标的路段未计算。':'已从路网起点计算。';
-   $('routeText').textContent='A* 可通行路线：'+roadOrdered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.length?'路线包含 '+result.warnings.length+' 段危险代价，请注意风险。':'');
+   $('routeText').textContent='A* 可通行路线：'+roadOrdered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。优先级：特产大红 > 刷卡点 / 钥匙 > 露天点 > 其他；高优先级仅在绕行合理时提前，避免为远处目标兜圈。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.length?'路线包含 '+result.warnings.length+' 段危险代价，请注意风险。':'');
    draw();scheduleSync();return;
   }catch(error){$('routeText').textContent='路网校验失败，已停止自动寻路：'+error.message;return}
  }
