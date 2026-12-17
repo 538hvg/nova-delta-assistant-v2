@@ -33,3 +33,8 @@ test('invalid and duplicate observations are rejected',()=>{
  assert.throws(()=>validateHistory([{...context('x'),recordedAt:100},{...context('x'),recordedAt:101}]));
  assert.throws(()=>validateHistory([{...context('x'),availableExitIds:['exit-a','exit-a'],recordedAt:100}]));
 });
+
+test('supercritical history cannot be recorded outside AZ3',()=>{
+ const invalid=context('raid-supercritical',{mode:'supercritical'});
+ assert.throws(()=>recordObservation([],invalid,{recordedAt:300}),/无效的本局出生点/);
+});
