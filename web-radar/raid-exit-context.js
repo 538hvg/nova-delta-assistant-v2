@@ -12,8 +12,8 @@ function validateRaidExitContext(context,{map,mode,season,points}={}){
  for(const id of context.availableExitIds)if(byId.get(id)?.type!=='extract')throw new Error('本局撤离清单引用了无效撤离点：'+id);
  return context;
 }
-function createRaidExitContext({map,mode,season,spawnPointId=null,availableExitIds,confirmed=false}){
- return {schemaVersion:1,map,mode,season,spawnPointId,availableExitIds:[...new Set(availableExitIds||[])],source:'in-raid-exit-panel',confirmed:confirmed===true};
+function createRaidExitContext({map,mode,season,raidId=null,spawnPointId=null,availableExitIds,confirmed=false}){
+ return {schemaVersion:1,raidId,map,mode,season,spawnPointId,availableExitIds:[...new Set(availableExitIds||[])],source:'in-raid-exit-panel',confirmed:confirmed===true};
 }
 function availableExits(points,context,identity){
  const exits=(points||[]).filter(point=>point.type==='extract');
