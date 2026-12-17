@@ -5,7 +5,7 @@
   const panel = document.createElement('section');
   panel.className = 'panel';
   panel.id = 'winterActivityPanel';
-  panel.innerHTML = '<h3>暖冬节情报 / WINTER EVENT</h3><div class="small" id="winterActivityStatus">正在读取活动资料…</div><label for="winterActivityMap">查看地图</label><select id="winterActivityMap"><option value="全部地图">全部地图</option><option>零号大坝</option><option>长弓溪谷</option><option>空间城</option><option>巴克什</option><option>潮汐监狱</option><option>AZ3核电站</option></select><div id="winterActivityContent"></div>';
+  panel.innerHTML = '<h3>暖冬节情报 / WINTER EVENT</h3><div class="small" id="winterActivityStatus">正在读取活动资料…</div><label for="winterActivityMap">查看地图</label><select id="winterActivityMap"><option value="全部地图">全部地图</option><option>零号大坝</option><option>长弓溪谷</option><option>航天基地</option><option>巴克什</option><option>潮汐监狱</option><option>AZ3核电站</option></select><div id="winterActivityContent"></div>';
   root.insertBefore(panel, root.firstChild);
   const status = panel.querySelector('#winterActivityStatus');
   const content = panel.querySelector('#winterActivityContent');
