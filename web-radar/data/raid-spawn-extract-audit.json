@@ -178,6 +178,10 @@
         "classified": {
           "status": "needs-current-verification",
           "description": "官方困难模式管道与直升机撤离需逐局确认；不记录地下通道拓扑。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "机密模式需独立记录本局撤离面板；不得沿用普通或绝密模式条件。"
         }
       },
       "constraints": [
