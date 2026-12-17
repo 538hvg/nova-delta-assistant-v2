@@ -31,7 +31,15 @@ function summarize(history,{map,mode,season,spawnPointId}={}){
  const combinations=[...groups.values()].map(group=>({...group,frequency:observations.length?group.count/observations.length:0,label:group.count>=3?'多次出现':'样本不足'})).sort((a,b)=>b.count-a.count||a.exitIds.join('|').localeCompare(b.exitIds.join('|')));
  return {sampleCount:observations.length,combinations};
 }
-const api={MAX_OBSERVATIONS,validateHistory,recordObservation,summarize};
+function rankExitCandidates(history,{map,mode,season,spawnPointId}={}){
+ validateHistory(history||[]);
+ const observations=(history||[]).filter(item=>item.map===map&&item.mode===mode&&item.season===season&&item.spawnPointId===spawnPointId);
+ const counts=new Map();
+ for(const item of observations)for(const id of item.availableExitIds)counts.set(id,(counts.get(id)||0)+1);
+ const ranked=[...counts.entries()].map(([id,count])=>({id,count,frequency:observations.length?count/observations.length:0})).sort((a,b)=>b.count-a.count||a.id.localeCompare(b.id));
+ return {sampleCount:observations.length,ranked};
+}
+const api={MAX_OBSERVATIONS,validateHistory,recordObservation,summarize,rankExitCandidates};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.NovaRaidExitHistory=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
