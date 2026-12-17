@@ -36,3 +36,14 @@ test('legacy base calibration is migrated only into base slot',()=>{
  const floor=store.getCalibrationSlot(state,'floor-1','sha:floor');
  assert.equal(floor.pairs.length,0);
 });
+
+test('calibration is invalidated when exact image identity is unavailable',()=>{
+ const state={};
+ const slot=store.getCalibrationSlot(state,'floor-1','sha:known');
+ slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1});
+ slot.transform={rms:.001};
+ const blocked=store.getCalibrationSlot(state,'floor-1','');
+ assert.equal(blocked.pairs.length,0);
+ assert.equal(blocked.transform,null);
+ assert.equal(blocked.signature,'');
+});
