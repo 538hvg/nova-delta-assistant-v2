@@ -741,7 +741,7 @@ try {
   const validPlayerFloorWorkspace = { map:'长弓溪谷', maps:{ '长弓溪谷':{ image:null, layerId:'longbow-radar-1f', points:[], route:[], player:{x:.4,y:.5,layerId:'longbow-radar-1f'} } } };
   const validPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sourceId:'valid-player-floor-test',state:validPlayerFloorWorkspace})
+    body:JSON.stringify({sourceId:'valid-player-floor-test',baseRevision:0,state:validPlayerFloorWorkspace})
   });
   assert.equal(validPlayerFloorSave.status,200,'server should accept current floor and player marker when both belong to the map');
 
@@ -751,7 +751,7 @@ try {
     {id:'transition-a',name:'雷达站楼梯口1F',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
     {id:'transition-b',name:'雷达站楼梯口2F',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
   ],route:[],transitions:[{id:'stairs-test',from:'transition-a',to:'transition-b',kind:'stairs',cost:5,verified:true}],player:null}}};
-  const validTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'transition-test',state:validTransitionState})});
+  const validTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'transition-test',baseRevision:1,state:validTransitionState})});
   assert.equal(validTransitionSave.status,200,'server should persist a verified transition between registered floors');
   const transitionLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
   assert.deepEqual(transitionLoaded.state.maps['长弓溪谷'].transitions,validTransitionState.maps['长弓溪谷'].transitions,'verified floor transitions should survive workspace GET round-trip');
@@ -791,6 +791,7 @@ try {
 
   const payload = {
     sourceId: 'smoke-test-device',
+    baseRevision: 2,
     state: { map: '零号大坝', maps: { '零号大坝': { image: null, points: [], route: [], player: null } } }
   };
   const saved = await fetch(base + '/api/state?pin=' + pin, {
@@ -800,6 +801,13 @@ try {
   });
   assert.equal(saved.status, 200, 'valid workspace should save');
   assert.equal((await saved.json()).revision, 3, 'workspace revision should include the valid floor/player ownership fixture save');
+
+  const missingRevisionSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'old-client-without-revision',state:payload.state})
+  });
+  assert.equal(missingRevisionSave.status,400,'server must require a base revision from every workspace writer');
+  assert.equal((await missingRevisionSave.json()).code,'BASE_REVISION_REQUIRED','missing revision should tell outdated clients to refresh');
 
   const loaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(loaded.sourceId, payload.sourceId, 'saved workspace should be readable');
@@ -832,6 +840,7 @@ try {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       sourceId: 'point-metadata-test',
+      baseRevision: 3,
       state: { map: '零号大坝', maps: { '零号大坝': {
         image: null, route: [], player: null, points: [metadataPoint]
       } } }
@@ -851,21 +860,21 @@ try {
   const concurrentSaves = await Promise.all(['a','b'].map(async suffix => {
     const response = await fetch(base + '/api/state?pin=' + pin, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(concurrentPayload(suffix))
+      body: JSON.stringify({...concurrentPayload(suffix),baseRevision:4})
     });
-    assert.equal(response.status, 200, 'concurrent workspace save should succeed');
-    return (await response.json()).revision;
+    return {status:response.status,body:await response.json()};
   }));
-  assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [5,6], 'concurrent saves must receive unique sequential revisions');
+  assert.deepEqual(concurrentSaves.map(item=>item.status).sort(), [200,409], 'only one concurrent client with the same base revision may save');
+  assert.equal(concurrentSaves.find(item=>item.status===200).body.revision,5,'the winning concurrent save must advance the revision exactly once');
   const concurrentLatest = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(concurrentLatest.revision, 6, 'latest workspace should expose the final concurrent revision');
+  assert.equal(concurrentLatest.revision, 5, 'latest workspace should expose the single winning concurrent revision');
   const staleRevisionSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sourceId:'stale-client',baseRevision:5,state:{map:'零号大坝',maps:{'零号大坝':{image:null,points:[{id:'stale-overwrite',name:'过期快照',type:'loot',x:.1,y:.1}],route:[],player:null}}}})
+    body:JSON.stringify({sourceId:'stale-client',baseRevision:4,state:{map:'零号大坝',maps:{'零号大坝':{image:null,points:[{id:'stale-overwrite',name:'过期快照',type:'loot',x:.1,y:.1}],route:[],player:null}}}})
   });
   assert.equal(staleRevisionSave.status,409,'server must reject a stale whole-workspace snapshot');
   const staleConflict = await staleRevisionSave.json();
-  assert.equal(staleConflict.latest.revision,6,'revision conflict must return the current server snapshot');
+  assert.equal(staleConflict.latest.revision,5,'revision conflict must return the current server snapshot');
   assert.ok(staleConflict.latest.state.maps['零号大坝'].points.some(point=>point.id==='concurrent-a'||point.id==='concurrent-b'),'stale save must not overwrite the newer concurrent workspace');
 
 
@@ -990,7 +999,7 @@ try {
   await stop();
   await start();
   const restored = await (await fetch(base + '/api/state?pin=' + pin)).json();
-  assert.equal(restored.revision, 6, 'workspace revision should survive server restart after concurrent saves');
+  assert.equal(restored.revision, 5, 'workspace revision should survive server restart after compare-and-swap saves');
   assert.equal(restored.state.map, '零号大坝', 'workspace should survive server restart');
   const restartedController = new AbortController();
   const restartedStream = await fetch(base + '/events?pin=' + pin, { signal: restartedController.signal });
@@ -1012,7 +1021,7 @@ try {
     updatedAt:Date.now()
   };
   const graphWorkspace={map:'零号大坝',maps:{'零号大坝':{image:null,points:[],route:[],player:null,routeGraphs:[routeGraph]}}};
-  const graphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'route-graph-smoke-test',state:graphWorkspace})});
+  const graphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'route-graph-smoke-test',baseRevision:5,state:graphWorkspace})});
   assert.equal(graphSave.status,200,'server should accept a valid map/mode/season-isolated route graph');
   const graphLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
   assert.deepEqual(graphLoaded.state.maps['零号大坝'].routeGraphs[0],routeGraph,'route graph should survive synchronized workspace persistence');
