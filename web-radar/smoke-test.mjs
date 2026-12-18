@@ -34,6 +34,11 @@ assert.ok(html.includes('connectRetryTimer=setTimeout'),'failed initial state fe
 assert.ok(html.includes("if(!eventSource){connectRetryAttempt=0;connect();return}"),'network recovery should restart pairing when the initial state fetch failed before SSE opened');
 assert.ok(html.includes('delayForAttempt(++connectRetryAttempt)'),'initial connection retries must use the bounded exponential retry policy');
 assert.ok(html.includes('baseRevision:syncRevision'),'workspace saves must carry the last observed server revision');
+assert.ok(html.includes("'server:'+location.origin+':'+pin"),'offline drafts must be isolated by pairing room');
+assert.ok(html.includes("draft.pin!==pin"),'a draft from another pairing room must never be restored');
+assert.ok(html.includes("problem.code==='BASE_REVISION_REQUIRED'"),'outdated clients must be told to refresh without clearing local drafts');
+assert.ok(html.includes("v.revision<=syncRevision"),'SSE reconnect snapshots must not overwrite a newer event already received');
+
 assert.ok(html.includes("if(r.status===409)"),'revision conflicts must merge the latest server workspace before retrying');
 assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must advance the client revision even when their workspace echo is skipped');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
@@ -808,6 +813,12 @@ try {
   });
   assert.equal(missingRevisionSave.status,400,'server must require a base revision from every workspace writer');
   assert.equal((await missingRevisionSave.json()).code,'BASE_REVISION_REQUIRED','missing revision should tell outdated clients to refresh');
+
+  const invalidRevisionSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'invalid-revision-client',baseRevision:-1,state:payload.state})
+  });
+  assert.equal(invalidRevisionSave.status,400,'server must reject negative revision tokens');
 
   const loaded = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(loaded.sourceId, payload.sourceId, 'saved workspace should be readable');
