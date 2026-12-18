@@ -40,3 +40,16 @@ for (const event of activity.officialRules.additionalEvents) {
 }
 assert.ok(activity.officialRules.mapCoverage.excluded.includes('潮汐监狱'), 'Tide Prison must remain excluded from winter tree activities');
 console.log('Activity-window and map-name tests passed.');
+
+for (const event of activity.officialRules.additionalEvents || []) {
+  assert.equal(get(event, new Date(event.startsAt + 'T00:00:00+08:00')).state, 'active',
+    event.name + ' must activate on its own start date');
+  assert.equal(get(event, new Date(event.endsAt + 'T23:59:59+08:00')).state, 'active',
+    event.name + ' must remain active through its own end date');
+  assert.equal(get(event, new Date(new Date(event.endsAt + 'T00:00:00+08:00').getTime() + 86400000)).state, 'expired',
+    event.name + ' must expire independently after its own end date');
+  assert.ok(!(event.specialAirdropMaps || []).includes('潮汐监狱'),
+    event.name + ' must not add Tide Prison to its special-airdrop map scope');
+}
+assert.ok(activity.officialRules.mapCoverage.excluded.includes('潮汐监狱'),
+  'Tide Prison must remain excluded from the main winter tree activity');
