@@ -16,8 +16,8 @@ function triangle(img,dir='up'){
 }
 test('persisted workspace snapshots strip transient PC telemetry but preserve manual player markers',()=>{
   const workspace={map:'零号大坝',maps:{
-    '零号大坝':{points:[],route:[],player:{x:.4,y:.5,source:'PC游戏画面',capturedAt:123}},
-    '长弓溪谷':{points:[],route:[],player:{x:.2,y:.3,source:'手动标记'}}
+    '零号大坝':{points:[],route:[],routePath:[{x:.4,y:.5}],player:{x:.4,y:.5,source:'PC游戏画面',capturedAt:123}},
+    '长弓溪谷':{points:[],route:[],routePath:[{x:.2,y:.3}],player:{x:.2,y:.3,source:'手动标记'}}
   }};
   const cleaned=globalThis.NovaMinimapVision.stripLiveTelemetryPlayers(workspace);
   assert.equal(cleaned.maps['零号大坝'].player,null);
