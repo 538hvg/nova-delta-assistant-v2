@@ -406,7 +406,7 @@ const server = http.createServer(async (req,res)=>{
   if (!file.startsWith(ROOT + path.sep)) return send(res,403,{error:'Forbidden'});
   fs.readFile(file,(err,data)=>{
     if(err)return send(res,404,'Not found','text/plain; charset=utf-8');
-    res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});
+    res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':path.basename(file)==='index.html'?'no-store':'no-cache','X-Content-Type-Options':'nosniff'});
     if(req.method==='HEAD')res.end();else res.end(data);
   });
 });
