@@ -23,3 +23,65 @@ test('draft cleanup refuses legacy or malformed snapshots when an exact version 
   assert.equal(matchesExpectedDraft({ pin: '12345678', savedAt: 1000 }, { pin: '12345678', savedAt: 1000, editVersion: 4 }), false);
   assert.equal(matchesExpectedDraft(null, { pin: '12345678', savedAt: 1000, editVersion: 4 }), false);
 });
+
+test('conflict snapshot survives save and reload through the localStorage fallback', async () => {
+  const values = new Map();
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: undefined });
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    setItem(key, value) { values.set(key, String(value)); },
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    removeItem(key) { values.delete(key); }
+  }});
+  try {
+    const key = 'server:http://localhost:8787:12345678:conflict';
+    const snapshot = {
+      schemaVersion: 1, pin: '12345678', origin: 'http://localhost:8787',
+      map: '零号大坝', dirtyMapNames: ['零号大坝'],
+      localMaps: { '零号大坝': { points: [{ id: 'local' }], route: [] } },
+      remoteState: { map: '零号大坝', maps: { '零号大坝': { points: [{ id: 'remote' }], route: [] } } },
+      remoteRevision: 12, savedAt: 2000, editVersion: 7
+    };
+    await globalThis.NovaWorkspaceDraftStore.save(key, snapshot);
+    assert.deepEqual(await globalThis.NovaWorkspaceDraftStore.load(key), snapshot);
+
+    assert.equal(await globalThis.NovaWorkspaceDraftStore.clear(key, {
+      pin: snapshot.pin, savedAt: snapshot.savedAt - 1, editVersion: snapshot.editVersion
+    }), false);
+    assert.deepEqual(await globalThis.NovaWorkspaceDraftStore.load(key), snapshot);
+
+    assert.equal(await globalThis.NovaWorkspaceDraftStore.clear(key, {
+      pin: snapshot.pin, savedAt: snapshot.savedAt, editVersion: snapshot.editVersion
+    }), true);
+    assert.equal(await globalThis.NovaWorkspaceDraftStore.load(key), null);
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'localStorage', previousStorage);
+    else delete globalThis.localStorage;
+    if (previousIndexedDB) Object.defineProperty(globalThis, 'indexedDB', previousIndexedDB);
+    else delete globalThis.indexedDB;
+  }
+});
+
+test('conflict backup reports failure when IndexedDB and localStorage are unavailable', async () => {
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: undefined });
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    setItem() { throw new Error('quota exceeded'); },
+    getItem() { return null; },
+    removeItem() {}
+  }});
+  try {
+    await assert.rejects(
+      globalThis.NovaWorkspaceDraftStore.save('conflict-test', { pin: '12345678', savedAt: 1 }),
+      /quota exceeded/
+    );
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'localStorage', previousStorage);
+    else delete globalThis.localStorage;
+    if (previousIndexedDB) Object.defineProperty(globalThis, 'indexedDB', previousIndexedDB);
+    else delete globalThis.indexedDB;
+  }
+});
+
