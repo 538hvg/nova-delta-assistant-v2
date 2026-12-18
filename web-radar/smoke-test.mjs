@@ -998,22 +998,27 @@ try {
     capturedAt: telemetryBaseTime + 15
   });
   assert.equal((await delayedLossResponse.json()).ignored, true, 'older loss event must not clear a recovered position');
+  const endedCaptureResponse = await postTelemetry({
+    type: 'telemetry_lost', sourceId: 'pc-old-capture', map: '零号大坝', capturedAt: Date.now()
+  });
+  assert.equal(endedCaptureResponse.status, 200, 'the previous capture session loss should be retained independently');
   const replayFreshResponse = await postTelemetry({
-    sourceId: 'pc-game-capture', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.45, y: 0.64,
+    sourceId: 'pc-new-capture', map: '零号大坝', coordinateImageKey: 'test-image-v1', x: 0.47, y: 0.64,
     confidence: 0.93, capturedAt: Date.now()
   });
-  assert.equal(replayFreshResponse.status, 200, 'fresh position should be accepted immediately before reconnect replay');
+  assert.equal(replayFreshResponse.status, 200, 'fresh position from the replacement capture should be accepted immediately before reconnect replay');
   const replayController = new AbortController();
   const replayStream = await fetch(base + '/events?pin=' + pin, { signal: replayController.signal });
   assert.equal(replayStream.status, 200, 'reconnected SSE client should open');
   const replayReader = replayStream.body.getReader();
   let replayText = '';
-  for (let i = 0; i < 8 && !replayText.includes('"x":0.45'); i++) {
+  for (let i = 0; i < 8 && !replayText.includes('"x":0.47'); i++) {
     const part = await replayReader.read();
     if (part.done) break;
     replayText += new TextDecoder().decode(part.value);
   }
-  assert.ok(replayText.includes('"type":"telemetry"') && replayText.includes('"sourceId":"pc-game-capture"') && replayText.includes('"x":0.45') && replayText.includes('"coordinateImageKey":"test-image-v1"'), 'reconnected SSE client should receive the latest fresh player position with its source image identity');
+  assert.ok(replayText.includes('"type":"telemetry"') && replayText.includes('"sourceId":"pc-new-capture"') && replayText.includes('"x":0.47') && replayText.includes('"coordinateImageKey":"test-image-v1"'), 'reconnected SSE client should receive the latest fresh player position with its source image identity');
+  assert.ok(replayText.includes('"type":"telemetry_lost"') && replayText.includes('"sourceId":"pc-old-capture"'), 'reconnected SSE client should also receive the ended previous capture source without confusing it with the new source');
   replayController.abort();
 
 
