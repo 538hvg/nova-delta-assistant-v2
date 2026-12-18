@@ -488,7 +488,7 @@ if(pcHost){
    captureStream=selectedStream;
    if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
    const track=captureStream.getVideoTracks()[0];
-   track.addEventListener('ended',stopCapture,{once:true});
+   track.addEventListener('ended',()=>{if(generation===captureGeneration&&captureStream===selectedStream)stopCapture()},{once:true});
    video.srcObject=captureStream;await video.play();assertCaptureSession(generation,track);cropRect=null;cropDrag=null;resetTrackingState();captureSourceId=crypto.randomUUID?.()||String(Math.random());$('cropStatus').textContent='小地图区域：请重新框选当前游戏窗口的小地图';drawCrop();
    await new Promise((resolve,reject)=>{
     let settled=false,timer=null;
