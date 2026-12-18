@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './route-progress.js';
 const derive=globalThis.NovaRouteProgress.deriveRouteProgress;
+const deriveModule=globalThis.NovaRouteProgress;
 const points=[
  {id:'loot-a',name:'行政楼保险柜',type:'loot'},
  {id:'key-a',name:'门禁卡点',type:'key'},
@@ -55,4 +56,11 @@ test('completed objectives without a selected extraction do not claim an extract
  assert.equal(result.status,'no-route');
  assert.equal(result.nextPoint,null);
  assert.equal(result.extractionReminder,false);
+});
+
+test('workspace route pruning removes a visited final loot stop but keeps a final extraction',()=>{
+ const lootOnly=deriveModule.pruneCompletedRouteIds(points,['loot-a'],['loot-a']);
+ assert.deepEqual(lootOnly,[],'a visited last objective must not be preserved just because it is last');
+ const withExit=deriveModule.pruneCompletedRouteIds(points,['loot-a','key-a','exit-a'],['loot-a','key-a']);
+ assert.deepEqual(withExit,['exit-a'],'the selected extraction remains the final stop');
 });
