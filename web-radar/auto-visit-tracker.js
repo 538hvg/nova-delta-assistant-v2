@@ -25,7 +25,11 @@
         validUnitCoordinate(point.x)&&validUnitCoordinate(point.y));
       eligible.sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y));
       const nearest=eligible[0];
-      if(!nearest||Math.hypot(nearest.x-player.x,nearest.y-player.y)>radius){
+      const nearestDistance=nearest?Math.hypot(nearest.x-player.x,nearest.y-player.y):Infinity;
+      const secondDistance=eligible[1]?Math.hypot(eligible[1].x-player.x,eligible[1].y-player.y):Infinity;
+      // If two eligible targets are effectively tied, location alone cannot tell
+      // which one was searched. Fail closed rather than marking the wrong point.
+      if(!nearest||nearestDistance>radius||Math.abs(secondDistance-nearestDistance)<=1e-6){
         candidates.clear();return [];
       }
       for(const id of candidates.keys())if(id!==nearest.id)candidates.delete(id);
