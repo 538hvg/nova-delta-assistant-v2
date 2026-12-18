@@ -407,7 +407,7 @@ $('routeBuild').onclick=()=>{
   const endpoint=layerPoints.find(p=>p.id===endpointId&&p.type==='extract');
  if(!endpoint){refreshRouteEndpointOptions();$('routeText').textContent='所选撤离点已不在当前地图 / 楼层，请重新选择。';return}
  const visited=new Set(current().visitedPointIds||[]),targets=layerPoints.filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract'&&p.id!==endpointId&&!visited.has(p.id));
- const activePlayer=playerOnCurrentImage(),spawn=layerPoints.find(p=>p.type==='spawn'),origin=(activePlayer&&(activePlayer.layerId||'')===(current().layerId||''))?activePlayer:spawn||null;
+ const activePlayer=playerOnCurrentImage(),confirmedSpawnId=current().raidContext?.spawnPointId,spawn=confirmedSpawnId?layerPoints.find(p=>p.id===confirmedSpawnId&&p.type==='spawn'):null,origin=(activePlayer&&(activePlayer.layerId||'')===(current().layerId||''))?activePlayer:spawn||null;
  const ordered=window.NovaRoutePlanner.buildRoute([...targets,endpoint],origin,endpointId);
  if(!ordered.length){$('routeText').textContent='无法生成路线：撤离终点无效。';return}
  const graph=selectedRouteGraph();
