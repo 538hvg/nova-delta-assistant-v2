@@ -19,6 +19,20 @@
     }
     return {ok:true};
   }
+  function buildRecoveryDraft(snapshot,draft,expected){
+    const check=validateSnapshot(snapshot,expected);
+    if(!check.ok)throw new Error('Cannot restore conflict: '+check.reason);
+    const base=draft&&draft.schemaVersion===1&&draft.pin===snapshot.pin&&draft.origin===snapshot.origin&&validRecord(draft.maps)?clone(draft):{
+      schemaVersion:1,pin:snapshot.pin,origin:snapshot.origin,map:snapshot.map,
+      dirtyMapNames:[],maps:{},savedAt:snapshot.savedAt,editVersion:snapshot.editVersion
+    };
+    const maps={...base.maps};
+    for(const name of snapshot.dirtyMapNames)maps[name]=clone(snapshot.localMaps[name]);
+    const dirtyMapNames=[...new Set([...(Array.isArray(base.dirtyMapNames)?base.dirtyMapNames:[]),...snapshot.dirtyMapNames])];
+    return {...base,map:snapshot.map||base.map,dirtyMapNames,maps,
+      savedAt:Math.max(Number.isFinite(base.savedAt)?base.savedAt:0,Number.isFinite(snapshot.savedAt)?snapshot.savedAt:0),
+      editVersion:Math.max(Number.isSafeInteger(base.editVersion)?base.editVersion:0,Number.isSafeInteger(snapshot.editVersion)?snapshot.editVersion:0)};
+  }
   function buildResolution(snapshot,choices,expected){
     const check=validateSnapshot(snapshot,expected);
     if(!check.ok)throw new Error('Cannot resolve conflict: '+check.reason);
@@ -34,5 +48,5 @@
     if(selected.includes(snapshot.map))workspace.map=snapshot.map;
     return {workspace,selectedLocalMaps:selected,remoteRevision:snapshot.remoteRevision};
   }
-  root.NovaSyncConflictResolution={validateSnapshot,buildResolution};
+  root.NovaSyncConflictResolution={validateSnapshot,buildResolution,buildRecoveryDraft};
 })(typeof globalThis!=='undefined'?globalThis:this);
