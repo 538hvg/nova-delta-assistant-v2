@@ -4,7 +4,13 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
  if(!graph||!Array.isArray(orderedPoints)||!orderedPoints.length||!graphApi||typeof graphApi.findPath!=='function')return {status:'invalid',reason:'missing-graph-or-objectives'};
  const graphNodes=new Map((graph.nodes||[]).map(node=>[node.id,node]));
  const nodeIds=new Set(graphNodes.keys());
- for(const point of orderedPoints)if(!point||!nodeIds.has(point.id))return {status:'missing-node',pointId:point?.id||null};
+ for(const point of orderedPoints){
+  if(!point||!nodeIds.has(point.id))return {status:'missing-node',pointId:point?.id||null};
+  const node=graphNodes.get(point.id);
+  if((point.layerId!=null&&(point.layerId||'')!==(node.layerId||''))||
+     (point.coordinateImageKey!=null&&point.coordinateImageKey!==node.coordinateImageKey)||
+     (point.mode!=null&&point.mode!=='all'&&point.mode!==graph.mode))return {status:'identity-mismatch',pointId:point.id};
+ }
  const originNode=origin&&graphNodes.get(origin.id);
  const originMatches=originNode&&
   (origin.layerId==null||(origin.layerId||'')===(originNode.layerId||''))&&
