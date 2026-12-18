@@ -56,3 +56,14 @@ test('supports supercritical graphs only for AZ3 and isolates them by mode',()=>
  assert.equal(store.validateRouteGraph(g).mode,'supercritical');
  assert.throws(()=>store.validateRouteGraph({...g,map:'零号大坝'}),/仅适用于 AZ3/);
 });
+
+test('validates route edge timestamps and deletion tombstones',()=>{
+ const g=graph();
+ g.edges[0].updatedAt=1760000000001;
+ g.edgeTombstones=[{id:'old-edge',deletedAt:1760000000002}];
+ assert.equal(store.validateRouteGraph(g),g);
+ const invalid=graph();invalid.edgeTombstones=[{id:'bad',deletedAt:-1}];
+ assert.throws(()=>store.validateRouteGraph(invalid),/删除记录/);
+ const invalidEdge=graph();invalidEdge.edges[0].updatedAt=NaN;
+ assert.throws(()=>store.validateRouteGraph(invalidEdge),/路网边/);
+});
