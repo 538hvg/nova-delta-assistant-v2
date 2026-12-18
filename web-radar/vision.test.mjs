@@ -273,6 +273,18 @@ test('stale telemetry-lost events cannot erase a newer phone position',()=>{
   assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8100},current),true);
 });
 
+test('position filter can require two consistent samples before the first live fix',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({requireInitialConfirmation:true,confirmRadius:.04,maxGapMs:1000});
+  const first=filter.update({x:.4,y:.6,timestamp:1000});
+  assert.equal(first.accepted,false);
+  assert.equal(first.reason,'initial-pending');
+  assert.equal(filter.update({x:.9,y:.1,timestamp:1180}).accepted,false,'a conflicting first candidate must not be promoted');
+  const confirmed=filter.update({x:.91,y:.1,timestamp:1360});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+  assert.equal(confirmed.x,.91);
+});
+
 test('position filter smooths normal movement and rejects a one-frame jump',()=>{
   const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.04,alpha:.5});
   const first=filter.update({x:.5,y:.5,timestamp:1000});
