@@ -24,6 +24,7 @@ function validateCatalog(value,layers){
   if(p.category!=null&&!CATEGORIES.includes(p.category))throw new Error(label+'：重点分类无效');
   if(p.spawnBehavior!=null&&!SPAWN_BEHAVIORS.includes(p.spawnBehavior))throw new Error(label+'：刷新机制无效');
   if(p.coordinateImageKey!=null&&(typeof p.coordinateImageKey!=='string'||!p.coordinateImageKey.trim()||p.coordinateImageKey.length>2048))throw new Error(label+'：图片身份字段无效，必须是非空且长度受限的身份值');
+  if(p.verification==='verified'&&(typeof p.coordinateImageKey!=='string'||!p.coordinateImageKey.trim()))throw new Error(label+'：已实测点位必须绑定当前地图图片身份；旧坐标或未绑定坐标不能标记为已实测');
   const count=(counts.get(p.map)||0)+1;counts.set(p.map,count);
   if(count>2000)throw new Error(p.map+'：单张地图最多允许 2000 个点位');
   const identity=p.map+'|'+p.id;
