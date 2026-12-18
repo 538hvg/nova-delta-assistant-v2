@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit,resolveRaidOrigin}=require('./raid-exit-context.js');
+const {validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit,resolveRaidOrigin,resolveSpawnSelection}=require('./raid-exit-context.js');
 const points=[{id:'spawn-a',type:'spawn'},{id:'exit-a',type:'extract'},{id:'exit-b',type:'extract'},{id:'loot-a',type:'loot'}];
 const identity={map:'零号大坝',mode:'normal',season:'S12'};
 test('per-raid exit list is explicit, unique and bound to map/mode/season',()=>{
@@ -49,4 +49,16 @@ test('route origin prefers live same-floor player position, then only the confir
  assert.equal(resolveRaidOrigin({raidContext:null,points:floorPoints,layerId:'ground'}),null,'must not guess the first spawn when this raid has no confirmed spawn');
  assert.equal(resolveRaidOrigin({raidContext:{spawnPointId:'spawn-upper'},points:floorPoints,layerId:'ground'}),null,'must not use a confirmed spawn from another floor');
  assert.equal(resolveRaidOrigin({raidContext:{spawnPointId:'missing'},points:floorPoints,layerId:'ground'}),null,'must reject a missing confirmed spawn');
+});
+
+test('spawn selector never carries a saved spawn across map, mode or season changes',()=>{
+ const points=[{id:'spawn-a',type:'spawn'},{id:'spawn-b',type:'spawn'}];
+ const identity={map:'零号大坝',mode:'normal',season:'S12'};
+ const context={...identity,spawnPointId:'spawn-a'};
+ assert.equal(resolveSpawnSelection({context,identity,spawnPoints:points,previousSelection:'spawn-b'}),'spawn-a');
+ assert.equal(resolveSpawnSelection({context,identity:{...identity,mode:'confidential'},spawnPoints:points,previousSelection:'spawn-b'}),'');
+ assert.equal(resolveSpawnSelection({context,identity:{...identity,map:'长弓溪谷'},spawnPoints:points,previousSelection:'spawn-b'}),'');
+ assert.equal(resolveSpawnSelection({context,identity:{...identity,season:'S13'},spawnPoints:points,previousSelection:'spawn-b'}),'');
+ assert.equal(resolveSpawnSelection({context:null,identity,spawnPoints:points,previousSelection:'spawn-b'}),'spawn-b','manual selection remains usable before a raid context is confirmed');
+ assert.equal(resolveSpawnSelection({context:{...identity,spawnPointId:'missing'},identity,spawnPoints:points,previousSelection:'spawn-b'}),'');
 });
