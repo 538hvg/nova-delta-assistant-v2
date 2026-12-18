@@ -54,3 +54,12 @@ test('supports supercritical points only on AZ3',()=>{
  assert.equal(api.validateCatalog({schemaVersion:1,records:[az3]}).records.length,1);
  assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,mode:'supercritical'}]}),/仅适用于 AZ3/);
 });
+
+test('Zero Dam community coordinates are scoped to normal-mode research only',()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL('./data/point-catalog.json',import.meta.url),'utf8'));
+ const zeroDam=catalog.records.filter(point=>point.map==='零号大坝');
+ assert.equal(zeroDam.length,18);
+ assert.ok(zeroDam.every(point=>point.mode==='normal'),'unverified community points must not be treated as shared across modes');
+ assert.ok(zeroDam.every(point=>point.verification==='community'),'community coordinates must not be promoted to in-game verified');
+ assert.match(catalog.coordinatePolicy.modeScopeNote,/ID.*S12.*未校准|IDs.*S12/i);
+});
