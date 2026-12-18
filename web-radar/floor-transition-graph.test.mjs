@@ -48,3 +48,14 @@ test('does not create transition edges between points on same floor',()=>{
  assert.equal(graph.edges.length,0);
  assert.deepEqual(skipped,['bad']);
 });
+
+test('carries point and transition update timestamps into graph records',()=>{
+ const timestamp=1760000000000;
+ const versionedPoints=points.map(point=>({...point,updatedAt:timestamp}));
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:versionedPoints,
+   transitions:[{id:'stairs-versioned',from:'a',to:'b',kind:'stairs',cost:2,verified:true,updatedAt:timestamp+1}],
+   imageKeys,existingGraph:{edgeTombstones:[{id:'removed-edge',deletedAt:timestamp+2}]}});
+ assert.equal(graph.nodes.find(node=>node.id==='a').updatedAt,timestamp);
+ assert.equal(graph.edges[0].updatedAt,timestamp+1);
+ assert.deepEqual(graph.edgeTombstones,[{id:'removed-edge',deletedAt:timestamp+2}]);
+});
