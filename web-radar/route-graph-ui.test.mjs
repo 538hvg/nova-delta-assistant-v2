@@ -69,9 +69,13 @@ test('per-raid exit confirmation filters route endpoints and blocks unconfirmed 
  assert.match(html,/本局游戏内撤离界面/);
  assert.match(html,/本局出生点不会自动推断撤离点|出生点不会自动推断撤离点/);
 });
-test('raid exit context is refreshed when map mode or season changes',()=>{
- assert.match(html,/routeGraphMode'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
- assert.match(html,/routeGraphSeason'\)\.addEventListener\('change',\(\)=>\{list\(\)\}\)/);
+test('route graph mode or season changes invalidate stale navigation paths and refresh raid exit context',()=>{
+ assert.match(html,/function invalidateRouteForGraphIdentityChange\(label\)/);
+ assert.match(html,/state\.routePath=\[\]/);
+ assert.match(html,/lastLiveReroutePosition=null/);
+ assert.match(html,/invalidateRouteForGraphIdentityChange\('行动模式'\)/);
+ assert.match(html,/invalidateRouteForGraphIdentityChange\('赛季'\)/);
+ assert.match(html,/list\(\);draw\(\);scheduleSync\(\)/);
 });
 
 test('supercritical mode is a separate selectable context for AZ3 exit history',()=>{
