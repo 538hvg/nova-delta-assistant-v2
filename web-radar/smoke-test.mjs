@@ -19,7 +19,8 @@ assert.deepEqual(Array.from(tracker.observe(frame(1000),[target],[],1000)),[],'f
 assert.deepEqual(Array.from(tracker.observe(frame(1000),[target],[],1200)),[],'replayed capture frame must not count as another confirmation');
 assert.deepEqual(Array.from(tracker.observe(frame(900),[target],[],1300)),[],'out-of-order capture frame must not count as another confirmation');
 assert.deepEqual(Array.from(tracker.observe(frame(1220),[target],[],1400)),[],'second distinct frame should continue the dwell candidate');
-assert.deepEqual(Array.from(tracker.observe(frame(1440),[target],[],1620)),['visit-target'],'only distinct fresh frames spanning the dwell window may confirm a visit');
+assert.deepEqual(Array.from(tracker.observe(frame(1440),[target],[],1620)),[],'two distinct frames are not enough to confirm a visit');
+assert.deepEqual(Array.from(tracker.observe(frame(1660),[target],[],1840)),['visit-target'],'only three distinct fresh frames spanning the dwell window may confirm a visit');
 tracker.reset();
 assert.deepEqual(Array.from(tracker.observe(frame(2000),[target],[],2000)),[],'reset should allow a new capture sequence to start');
 }
