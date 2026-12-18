@@ -107,5 +107,5 @@ test('visited objective count does not inflate when the point catalog has duplic
  const duplicated=[...points,{id:'loot-a',name:'重复资源点记录',type:'loot'}];
  const result=derive({points:duplicated,routeIds:['key-a','exit-a'],visitedIds:['loot-a','key-a'],hasPosition:true});
  assert.equal(result.visitedCount,1,'ambiguous IDs are excluded from the unique point index');
- assert.equal(result.remainingObjectives,1);
+ assert.equal(result.remainingObjectives,0,'the remaining unique key objective is already visited');
 });
