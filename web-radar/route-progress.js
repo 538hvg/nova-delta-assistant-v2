@@ -35,8 +35,10 @@
   // Synced route IDs are advisory. Drop unknown/ambiguous IDs and duplicate IDs;
   // only a final extraction is a valid route endpoint.
   const route=routeIds.map(id=>byId.get(id)).filter(Boolean);
-  const last=route[route.length-1];
-  const extraction=last?.type==='extract'?last:null;
+  // An extraction is valid only when the original final route ID resolves to it.
+  // Do not promote an earlier exit after a trailing unknown/ambiguous ID is dropped.
+  const finalRoutePoint=routeIds.length?byId.get(routeIds[routeIds.length-1]):null;
+  const extraction=finalRoutePoint?.type==='extract'?finalRoutePoint:null;
   const objectives=route.filter(point=>point.type!=='extract'&&
    !((point.type==='loot'||point.type==='key')&&visited.has(point.id)));
   const activeRoute=[...objectives,...(extraction?[extraction]:[])];
