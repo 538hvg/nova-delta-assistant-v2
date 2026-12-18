@@ -21,7 +21,7 @@
     const maps={...(remote.maps||{})};
     const selected=[];
     for(const name of snapshot.dirtyMapNames){
-      const choice=choices?.[name]||'local';
+      const choice=choices?.[name];
       if(choice==='local'){maps[name]=clone(snapshot.localMaps[name]);selected.push(name)}
       else if(choice!=='remote')throw new Error('Unknown conflict choice for '+name);
     }
