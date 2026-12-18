@@ -1,30 +1,46 @@
 (function(root){
  'use strict';
-
+ function indexUniquePoints(points){
+  const byId=new Map(),duplicates=new Set();
+  for(const point of Array.isArray(points)?points:[]){
+   if(!point||typeof point.id!=='string'||!point.id)continue;
+   if(byId.has(point.id)){byId.delete(point.id);duplicates.add(point.id);continue}
+   if(!duplicates.has(point.id))byId.set(point.id,point);
+  }
+  return byId;
+ }
+ function uniqueRouteIds(routeIds){
+  const seen=new Set(),result=[];
+  for(const id of Array.isArray(routeIds)?routeIds:[]){
+   if(typeof id!=='string'||!id||seen.has(id))continue;
+   seen.add(id);result.push(id);
+  }
+  return result;
+ }
  function pruneCompletedRouteIds(points,routeIds,visitedIds){
-  const byId=new Map((Array.isArray(points)?points:[]).filter(point=>point&&typeof point.id==='string').map(point=>[point.id,point]));
-  const visited=new Set(Array.isArray(visitedIds)?visitedIds:[]);
-  const ids=Array.isArray(routeIds)?routeIds:[];
+  const byId=indexUniquePoints(points),visited=new Set(Array.isArray(visitedIds)?visitedIds:[]);
+  const ids=uniqueRouteIds(routeIds);
   return ids.filter((id,index)=>{
    const point=byId.get(id);
    const finalExtraction=index===ids.length-1&&point?.type==='extract';
    const completedObjective=(point?.type==='loot'||point?.type==='key')&&visited.has(id);
-   return finalExtraction||!completedObjective;
+   return !!point&&(finalExtraction||!completedObjective);
   });
  }
  function deriveRouteProgress(input={}){
   const points=Array.isArray(input.points)?input.points:[];
-  const routeIds=Array.isArray(input.routeIds)?input.routeIds:[];
+  const routeIds=uniqueRouteIds(input.routeIds);
   const visited=new Set(Array.isArray(input.visitedIds)?input.visitedIds:[]);
-  const byId=new Map(points.filter(point=>point&&typeof point.id==='string').map(point=>[point.id,point]));
-  // Treat synced route IDs as advisory: completed loot/key objectives are skipped,
-  // while the chosen extraction endpoint is always retained as the final stop.
+  const byId=indexUniquePoints(points);
+  // Synced route IDs are advisory. Drop unknown/ambiguous IDs and duplicate IDs;
+  // only a final extraction is a valid route endpoint.
   const route=routeIds.map(id=>byId.get(id)).filter(Boolean);
-  const extraction=route.length&&route[route.length-1].type==='extract'?route[route.length-1]:null;
+  const last=route[route.length-1];
+  const extraction=last?.type==='extract'?last:null;
   const objectives=route.filter(point=>point.type!=='extract'&&
    !((point.type==='loot'||point.type==='key')&&visited.has(point.id)));
   const activeRoute=[...objectives,...(extraction?[extraction]:[])];
-  const visitedCount=points.filter(point=>(point.type==='loot'||point.type==='key')&&visited.has(point.id)).length;
+  const visitedCount=points.filter(point=>point&&(point.type==='loot'||point.type==='key')&&visited.has(point.id)).length;
   const nextPoint=objectives[0]||extraction||null;
   let status='no-route',label='尚未规划路线';
   if(activeRoute.length){
