@@ -11,7 +11,7 @@ function validateRouteGraph(graph,expected){
  for(const [layer,key] of Object.entries(keys))if(layer.length>128||typeof key!=='string'||!key||key.length>2048)throw Error('底图身份清单无效');
  const nodes=new Map();
  for(const n of graph.nodes){
-  if(!n||typeof n!=='object'||typeof n.id!=='string'||!n.id||n.id.length>128||nodes.has(n.id)||!Number.isFinite(n.x)||n.x<0||n.x>1||!Number.isFinite(n.y)||n.y<0||n.y>1||(n.layerId!=null&&(typeof n.layerId!=='string'||n.layerId.length>128))||typeof n.coordinateImageKey!=='string'||!n.coordinateImageKey||n.coordinateImageKey.length>2048||typeof n.source!=='string'||!n.source.trim()||n.source.length>500)throw Error('路网节点无效或重复');
+  if(!n||typeof n!=='object'||typeof n.id!=='string'||!n.id||n.id.length>128||nodes.has(n.id)||!Number.isFinite(n.x)||n.x<0||n.x>1||!Number.isFinite(n.y)||n.y<0||n.y>1||(n.layerId!=null&&(typeof n.layerId!=='string'||n.layerId.length>128))||typeof n.coordinateImageKey!=='string'||!n.coordinateImageKey||n.coordinateImageKey.length>2048||typeof n.source!=='string'||!n.source.trim()||n.source.length>500||(n.updatedAt!=null&&(!Number.isFinite(n.updatedAt)||n.updatedAt<0)))throw Error('路网节点无效或重复');
   const layer=n.layerId||'',key=keys[layer];
   if(typeof key!=='string'||key!==n.coordinateImageKey)throw Error('节点绑定的底图身份不匹配');
   nodes.set(n.id,n);
