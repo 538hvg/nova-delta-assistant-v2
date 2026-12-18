@@ -71,3 +71,23 @@ test('rejects verified points without a bound map-image identity',()=>{
  assert.equal(api.validateCatalog({schemaVersion:1,records:[{...unbound,verification:'community'}]},[layer]).records.length,1,
   'unverified community leads may be retained without becoming navigable points');
 });
+
+
+test('point visibility is isolated by active mode while all-mode points remain shared',()=>{
+ const match=api.pointMatchesMode;
+ const shared={mode:'all'},legacy={};
+ const normal={mode:'normal'},confidential={mode:'confidential'},classified={mode:'classified'},supercritical={mode:'supercritical'};
+ for(const mode of ['normal','confidential','classified']){
+  assert.equal(match(shared,mode,'零号大坝'),true);
+  assert.equal(match(legacy,mode,'零号大坝'),true);
+  assert.equal(match({mode:'normal'},mode,'零号大坝'),mode==='normal');
+  assert.equal(match(confidential,mode,'零号大坝'),mode==='confidential');
+  assert.equal(match(classified,mode,'零号大坝'),mode==='classified');
+  assert.equal(match(supercritical,mode,'AZ3核电站'),false);
+ }
+ assert.equal(match(supercritical,'supercritical','AZ3核电站'),true);
+ assert.equal(match(shared,'supercritical','AZ3核电站'),true);
+ assert.equal(match(normal,'supercritical','AZ3核电站'),false);
+ assert.equal(match(supercritical,'supercritical','零号大坝'),false);
+ assert.equal(match(normal,'unknown','零号大坝'),false);
+});
