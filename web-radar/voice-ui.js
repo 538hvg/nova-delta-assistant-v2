@@ -65,6 +65,21 @@ function execute(command){
   const names=(route.visitedPoints||[]).map(point=>point.name);
   say(names.length?'已经访问的点位有：'+names.slice(0,8).join('、')+(names.length>8?'，另外还有'+(names.length-8)+'个点位。':'。'):'当前路线还没有已确认访问的物资或门禁点。','navigation');break;
  }
+ case 'current_map':{
+  const route=window.NovaRouteStatus;
+  say(route?.map?'当前地图是'+route.map+'。':'当前地图信息暂不可用。','navigation');break;
+ }
+ case 'current_floor':{
+  const route=window.NovaRouteStatus;
+  say(!route?'当前楼层信息暂不可用。':route.floor?'当前选择的楼层是'+route.floor.label+'。':'当前处于全图模式，尚未选择独立楼层。','navigation');break;
+ }
+ case 'raid_exits':{
+  const route=window.NovaRouteStatus;
+  if(!route){say('本局撤离清单信息暂不可用。','navigation');break}
+  if(route.raidExitStatus!=='confirmed'){say(route.raidExitStatus==='stale'?'本局撤离清单已过期，请按游戏内当前显示重新确认。':'本局撤离清单尚未确认；地图上的候选撤离点不代表本局可用。','navigation');break}
+  const names=(route.raidExits||[]).map(point=>point.name);
+  say(names.length?'本局已确认可用的撤离点有：'+names.join('、')+'。':'本局撤离清单已确认，但没有可用撤离点记录。','navigation');break;
+ }
  case 'tracking_help':{
   const route=window.NovaRouteStatus;
   if(route?.trackingState==='lost'||route?.status==='position-lost')say('定位中断了。原路线目标和最终撤离点会保留；先等待电脑端恢复可靠定位，恢复后雷达会继续导航。定位未恢复前不要把旧位置当成当前位置。','navigation');
