@@ -128,7 +128,6 @@ const visionSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
 const vision = visionSandbox.NovaMinimapVision;
 assert.ok(vision && typeof vision.isFreshTelemetry === 'function', 'vision module should expose telemetry guards');
-assert.ok(radarHtml.includes('function autoVisitCandidatePoints(){')&&radarHtml.includes('pointMatchesMode(point,activeMode,state.map)===true'), 'automatic visit candidates must be isolated to the active raid mode as well as the current image and floor');
 
 const arrowFixture = heading => {
   const width=240,height=240,data=new Uint8ClampedArray(width*height*4);
@@ -414,6 +413,7 @@ assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
 const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
+ assert.ok(radarHtml.includes('function autoVisitCandidatePoints(){')&&radarHtml.includes('pointMatchesMode(point,activeMode,state.map)===true'), 'automatic visit candidates must be isolated to the active raid mode as well as the current image and floor');
 assert.ok(radarHtml.includes('/route-progress.js')&&radarHtml.includes('id="routeProgress"'), 'radar page should load and display explicit route execution progress');
 assert.ok(radarHtml.includes('deriveRouteProgress({points:state.points,routeIds:state.route,visitedIds:current().visitedPointIds||[],trackingState,hasPosition:!!playerOnCurrentImage()})'), 'route progress display must derive from current route, visited targets and live position state');
 assert.ok(radarHtml.includes('window.NovaVoiceUI?.say?.(announcement,\'navigation\')')&&radarHtml.includes('lastRouteVoiceAnnouncementKey'), 'route execution state changes should announce next stops and extraction once, without speaking on every redraw');
