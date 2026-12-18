@@ -666,6 +666,9 @@ async function stop() {
 
 try {
   await start();
+  const entryPageResponse = await fetch(base + '/');
+  assert.equal(entryPageResponse.status,200,'web radar entry page should load');
+  assert.equal(entryPageResponse.headers.get('cache-control'),'no-store','entry HTML must not be cached across sync protocol upgrades');
   const assetStatusResponse = await fetch(base + '/api/map-assets');
   assert.equal(assetStatusResponse.status, 200, 'map asset status endpoint should be available');
   const assetStatus = await assetStatusResponse.json();
