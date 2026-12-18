@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "project": "NOVA Web Radar",
+  "map": "零号大坝",
+  "server": "CN",
+  "seasonBaseline": "S12",
+  "reviewedAt": "2026-12-18",
+  "recordType": "RESEARCH_ONLY_NOT_PRODUCTION_POI",
+  "promotionPolicy": {
+    "productionEnabled": false,
+    "coordinatesAdded": false,
+    "routeEdgesAdded": false,
+    "requiresCurrentClientVisualCheck": true,
+    "requiresExactLayerImageCalibration": true,
+    "neverTreatCandidateCountsAsGuaranteedSpawns": true,
+    "excludeUndergroundPassageResearch": true,
+    "excludeDailyNumericPasswords": true
+  },
+  "candidateAggregates": [
+    {
+      "id": "ZD-S12-KEYCARD-CONTAINERS-AGG",
+      "category": "keycard_locked_containers",
+      "claims": {
+        "normal": 38,
+        "confidential": 35,
+        "officialRegionCount": 6,
+        "containerTypeExamples": ["保险柜", "服务器", "电脑"]
+      },
+      "regionClaims": [
+        {"region": "行政楼", "normalAndConfidentialAggregate": 20},
+        {"region": "大变电站", "normalAndConfidentialAggregate": 5},
+        {"region": "水泥厂", "normalAndConfidentialAggregate": 6},
+        {"region": "军营", "normalAndConfidentialAggregate": 2},
+        {"region": "游客中心", "normalAndConfidentialAggregate": 4},
+        {"region": "小变电站", "normalAndConfidentialAggregate": 1}
+      ],
+      "evidenceStatus": "COMMUNITY_AGGREGATE_UNVERIFIED",
+      "limitations": [
+        "Counts are source-reported mode aggregates, not individually enumerated coordinates.",
+        "Do not infer room interiors, exact door positions, floor assignments, or walkable access routes from the regional totals.",
+        "Source's current page may change; preserve retrieval date and recheck before production promotion."
+      ],
+      "sourceIds": ["SRC-ZD-S12-20261218-DGH-KEYCARD"]
+    },
+    {
+      "id": "ZD-S12-SAFE-CANDIDATES-AGG",
+      "category": "safe_and_small_safe_candidates",
+      "claims": {
+        "fixedKeycardSafeCandidates": 3,
+        "randomSafeCandidates": 12,
+        "smallSafeCandidates": 3,
+        "totalDisplayedMarkers": 18
+      },
+      "regionClaims": [
+        {"region": "军营", "candidateMarkerCount": 2},
+        {"region": "水泥厂", "candidateMarkerCount": 2},
+        {"region": "行政辖区", "candidateMarkerCount": 1},
+        {"region": "行政东楼", "candidateMarkerCount": 5},
+        {"region": "行政西楼", "candidateMarkerCount": 1},
+        {"region": "主变电站", "candidateMarkerCount": 4},
+        {"region": "游客中心", "candidateMarkerCount": 3},
+        {"region": "管道区域", "candidateMarkerCount": 0}
+      ],
+      "evidenceStatus": "COMMUNITY_AGGREGATE_UNVERIFIED",
+      "limitations": [
+        "Fixed keycard safe, random safe candidate, and small safe are separate categories.",
+        "Random candidates are possible spawn locations, not guaranteed spawns.",
+        "The 18 displayed markers must not be interpreted as 18 identical safes.",
+        "No individual marker coordinates or room interiors are imported."
+      ],
+      "sourceIds": ["SRC-ZD-S12-20261218-DGH-SAFES"]
+    }
+  ],
+  "textOnlyLeads": [
+    {
+      "id": "ZD-KEYCARD-LEAD-BARRACKS-2F",
+      "category": "keycard_item_spawn_candidate",
+      "locationText": "军营二楼电脑周边",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "sourceIds": ["SRC-ZD-20261214-51WAN"]
+    },
+    {
+      "id": "ZD-KEYCARD-LEAD-CEMENT-OFFICE",
+      "category": "keycard_item_spawn_candidate",
+      "locationText": "水泥厂办公室内小型桌台附近",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "sourceIds": ["SRC-ZD-20261214-51WAN"],
+      "accessNote": "来源描述该办公室需要自备房卡；具体门名与入口仍待核验。"
+    },
+    {
+      "id": "ZD-KEYCARD-LEAD-ADMIN-EAST-1F",
+      "category": "keycard_item_spawn_candidate",
+      "locationText": "行政楼东楼一楼",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "sourceIds": ["SRC-ZD-20261214-51WAN"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-ZD-S12-20261218-DGH-KEYCARD",
+      "title": "三角洲行动零号大坝房卡推荐：38处钥匙房物资与回本计算",
+      "url": "https://deltagamehub.com/maps/zero-dam-keycards",
+      "observedAt": "2026-12-18",
+      "sourceType": "COMMUNITY_INTERACTIVE_MAP",
+      "grade": "C",
+      "use": "Aggregate cross-check only; not a coordinate source."
+    },
+    {
+      "id": "SRC-ZD-S12-20261218-DGH-SAFES",
+      "title": "三角洲行动零号大坝保险柜位置：15个保险柜与3个小保险箱",
+      "url": "https://deltagamehub.com/maps/zero-dam-safes",
+      "observedAt": "2026-12-18",
+      "sourceType": "COMMUNITY_INTERACTIVE_MAP",
+      "grade": "C",
+      "use": "Candidate category and aggregate cross-check only; not a coordinate source."
+    },
+    {
+      "id": "SRC-ZD-20261214-51WAN",
+      "title": "三角洲行动零号大坝刷卡点位 钥匙房卡刷新位置一览",
+      "url": "https://www.51wan.com/gonglue/kxpg2736/",
+      "publishedAt": "2026-12-14",
+      "sourceType": "COMMUNITY_GUIDE",
+      "grade": "C",
+      "use": "Text-only candidate search leads; no map coordinates or route assumptions."
+    }
+  ],
+  "excludedOrDeferred": [
+    {
+      "topic": "地下通道、地下入口及其内部点位",
+      "reason": "Explicitly excluded from active NOVA research scope."
+    },
+    {
+      "topic": "每日密码数字",
+      "reason": "Dynamic and short-lived; never store in permanent map data."
+    },
+    {
+      "topic": "旧版本零号大坝保险柜与物资坐标",
+      "reason": "Historical coordinate frame and map-version mismatch risk."
+    }
+  ]
+}
