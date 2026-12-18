@@ -93,3 +93,15 @@ test('live position snaps only to a nearby graph node on the exact same floor im
  assert.equal(globalThis.NovaRoutePathBuilder.findNearestGraphNode(graph,{x:.502,y:.5,layerId:'L2',coordinateImageKey:'image-one'},.01),null);
  assert.equal(globalThis.NovaRoutePathBuilder.findNearestGraphNode(graph,{x:.7,y:.7,layerId:'L1',coordinateImageKey:'image-one'},.01),null);
 });
+
+test('keeps the selected extraction endpoint exactly once at the end even if targets contain it',()=>{
+ const g=graph();
+ const endpoint={id:'exit',type:'extract',name:'Selected exit'};
+ const targets=[{id:'loot',type:'loot',category:'valuable'},endpoint,{id:'exit',type:'extract',name:'duplicate exit'}];
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,targets,endpoint,{id:'spawn'},targets,api);
+ assert.equal(result.status,'ok');
+ assert.deepEqual(result.orderedPoints.map(point=>point.id),['loot','exit']);
+ assert.equal(result.orderedPoints.filter(point=>point.type==='extract').length,1);
+ assert.equal(result.orderedPoints.at(-1),endpoint);
+ assert.equal(result.pathNodes.at(-1),'exit');
+});
