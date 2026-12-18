@@ -370,12 +370,14 @@ const server = http.createServer(async (req,res)=>{
       if (Buffer.byteLength(JSON.stringify(value),'utf8') > MAX_BODY) return send(res,413,{error:'State too large'});
       // Compare the client's last observed revision inside the serialized write queue.
       // This prevents a delayed whole-workspace snapshot from overwriting newer data.
-      if (value.baseRevision !== undefined &&
-          (!Number.isSafeInteger(value.baseRevision) || value.baseRevision < 0)) {
+      if (value.baseRevision === undefined) {
+        return send(res,400,{error:'Client update required',code:'BASE_REVISION_REQUIRED'});
+      }
+      if (!Number.isSafeInteger(value.baseRevision) || value.baseRevision < 0) {
         return send(res,400,{error:'Invalid base revision'});
       }
       const save = persistQueue.catch(() => {}).then(async () => {
-        if (value.baseRevision !== undefined && value.baseRevision !== revision) {
+        if (value.baseRevision !== revision) {
           return {conflict:true,latest};
         }
         const next = {...value, revision: revision + 1, updatedAt: Date.now()};
