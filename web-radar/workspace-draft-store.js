@@ -52,20 +52,27 @@
   function matchesExpectedDraft(value,expected){
     return !!value&&!!expected&&typeof expected.pin==='string'&&value.pin===expected.pin&&Number.isFinite(expected.savedAt)&&value.savedAt===expected.savedAt&&(!Number.isSafeInteger(expected.editVersion)||value.editVersion===expected.editVersion);
   }
+  function isAtOrBeforeExpectedDraft(value,expected){
+    if(!value||!expected||typeof expected.pin!=='string'||value.pin!==expected.pin||!Number.isFinite(value.savedAt)||!Number.isFinite(expected.savedAt))return false;
+    if(value.savedAt<expected.savedAt)return true;
+    if(value.savedAt>expected.savedAt)return false;
+    if(Number.isSafeInteger(expected.editVersion)&&Number.isSafeInteger(value.editVersion))return value.editVersion<=expected.editVersion;
+    return matchesExpectedDraft(value,expected);
+  }
   async function clear(key,expected){
     if(typeof key!=='string'||!key)throw new TypeError('Draft key required');
     if(!expected){try{await runTransaction('readwrite',store=>store.delete(key))}catch{}try{root.localStorage?.removeItem(FALLBACK_PREFIX+key)}catch{}return true;}
     let cleared=false;
     try{cleared=await openDatabase().then(db=>new Promise((resolve,reject)=>{
       const tx=db.transaction(STORE_NAME,'readwrite'),store=tx.objectStore(STORE_NAME),request=store.get(key);let matched=false;
-      request.onsuccess=()=>{if(matchesExpectedDraft(request.result,expected)){matched=true;store.delete(key)}};
+      request.onsuccess=()=>{if(isAtOrBeforeExpectedDraft(request.result,expected)){matched=true;store.delete(key)}};
       request.onerror=()=>reject(request.error||new Error('Draft lookup failed'));
       tx.oncomplete=()=>resolve(matched);
       tx.onerror=()=>reject(tx.error||new Error('Draft clear transaction failed'));
       tx.onabort=()=>reject(tx.error||new Error('Draft clear transaction aborted'));
     }))}catch{}
-    try{const storageKey=FALLBACK_PREFIX+key,raw=root.localStorage?.getItem(storageKey);if(raw){const value=JSON.parse(raw);if(matchesExpectedDraft(value,expected)){root.localStorage.removeItem(storageKey);cleared=true;}}}catch{}
+    try{const storageKey=FALLBACK_PREFIX+key,raw=root.localStorage?.getItem(storageKey);if(raw){const value=JSON.parse(raw);if(isAtOrBeforeExpectedDraft(value,expected)){root.localStorage.removeItem(storageKey);cleared=true;}}}catch{}
     return cleared;
   }
-  root.NovaWorkspaceDraftStore={save,load,clear,matchesExpectedDraft};
+  root.NovaWorkspaceDraftStore={save,load,clear,matchesExpectedDraft,isAtOrBeforeExpectedDraft};
 })(typeof globalThis!=='undefined'?globalThis:this);
