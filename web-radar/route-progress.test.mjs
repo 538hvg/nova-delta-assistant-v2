@@ -64,3 +64,15 @@ test('workspace route pruning removes a visited final loot stop but keeps a fina
  const withExit=deriveModule.pruneCompletedRouteIds(points,['loot-a','key-a','exit-a'],['loot-a','key-a']);
  assert.deepEqual(withExit,['exit-a'],'the selected extraction remains the final stop');
 });
+
+test('tracking loss and recovery keep the original extraction while skipping completed objectives',()=>{
+ const lost=derive({points,routeIds:['loot-a','key-a','exit-a'],visitedIds:['loot-a'],trackingState:'lost',hasPosition:false});
+ assert.equal(lost.status,'position-lost');
+ assert.equal(lost.nextPoint.id,'key-a');
+ assert.equal(lost.extraction.id,'exit-a');
+ const recovered=derive({points,routeIds:['loot-a','key-a','exit-a'],visitedIds:['loot-a'],trackingState:'available',hasPosition:true});
+ assert.equal(recovered.status,'navigating');
+ assert.equal(recovered.nextPoint.id,'key-a');
+ assert.equal(recovered.extraction.id,'exit-a');
+ assert.equal(recovered.routeStopCount,2);
+});
