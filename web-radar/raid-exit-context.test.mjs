@@ -62,3 +62,22 @@ test('spawn selector never carries a saved spawn across map, mode or season chan
  assert.equal(resolveSpawnSelection({context:null,identity,spawnPoints:points,previousSelection:'spawn-b'}),'spawn-b','manual selection remains usable before a raid context is confirmed');
  assert.equal(resolveSpawnSelection({context:{...identity,spawnPointId:'missing'},identity,spawnPoints:points,previousSelection:'spawn-b'}),'');
 });
+
+
+test('raid exit validation rejects spawn and extraction IDs from another mode',()=>{
+ const mixed=[...points,{id:'spawn-confidential',type:'spawn',mode:'confidential'},{id:'exit-confidential',type:'extract',mode:'confidential'}];
+ const badSpawn=createRaidExitContext({...identity,spawnPointId:'spawn-confidential',availableExitIds:['exit-a'],confirmed:true});
+ assert.throws(()=>validateRaidExitContext(badSpawn,{...identity,points:mixed}),/其他模式|当前行动模式/);
+ const badExit=createRaidExitContext({...identity,spawnPointId:'spawn-a',availableExitIds:['exit-confidential'],confirmed:true});
+ assert.throws(()=>validateRaidExitContext(badExit,{...identity,points:mixed}),/其他模式/);
+ const result=availableExits(mixed,null,identity);
+ assert.deepEqual(result.exits.map(point=>point.id),['exit-a','exit-b']);
+});
+
+test('supercritical exit lists remain exclusive to AZ3 supercritical identity',()=>{
+ const az3={map:'AZ3核电站',mode:'supercritical',season:'S12'};
+ const mixed=[{id:'spawn-super',type:'spawn',mode:'supercritical'},{id:'exit-super',type:'extract',mode:'supercritical'},{id:'exit-normal',type:'extract',mode:'normal'}];
+ const context=createRaidExitContext({...az3,spawnPointId:'spawn-super',availableExitIds:['exit-super'],confirmed:true});
+ assert.deepEqual(availableExits(mixed,context,az3).exits.map(point=>point.id),['exit-super']);
+ assert.deepEqual(availableExits(mixed,null,{...az3,map:'零号大坝',mode:'normal'}).exits.map(point=>point.id),['exit-normal']);
+});
