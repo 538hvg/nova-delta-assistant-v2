@@ -8,6 +8,7 @@
     const maxGapMs=Number.isFinite(options.maxGapMs)?options.maxGapMs:700;
     const minDwellMs=Number.isFinite(options.minDwellMs)?options.minDwellMs:1200;
     const candidates=new Map();
+    let lastCapturedAt=null;
     function observe(player,points,visitedPointIds=[],now=Date.now()){
       if(!player||!Array.isArray(points)||!Number.isFinite(now)||
          !Number.isFinite(player.x)||!Number.isFinite(player.y)||
@@ -16,6 +17,9 @@
          !Number.isFinite(player.capturedAt)||now-player.capturedAt< -1000||now-player.capturedAt>1800){
         candidates.clear();return [];
       }
+      // A repeated or out-of-order capture frame is not a new dwell confirmation.
+      if(lastCapturedAt!==null&&player.capturedAt<=lastCapturedAt){candidates.clear();return []}
+      lastCapturedAt=player.capturedAt;
       const visited=new Set(Array.isArray(visitedPointIds)?visitedPointIds:[]);
       const eligible=points.filter(point=>point&&
         (point.type==='loot'||point.type==='key')&&point.autoVisitEligible===true&&typeof point.id==='string'&&
@@ -47,7 +51,7 @@
       candidates.set(nearest.id,{count,at:now,startedAt});
       return [];
     }
-    function reset(){candidates.clear()}
+    function reset(){candidates.clear();lastCapturedAt=null}
     return {observe,reset};
   }
   root.NovaAutoVisitTracker={createAutoVisitTracker};
