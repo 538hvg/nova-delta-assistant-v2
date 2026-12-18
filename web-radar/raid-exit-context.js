@@ -32,13 +32,19 @@ function resolveRaidOrigin({activePlayer=null,raidContext=null,points=[],layerId
  if(typeof spawnId!=='string'||!spawnId)return null;
  return (points||[]).find(point=>point.id===spawnId&&point.type==='spawn'&&(point.layerId||'')===(layerId||''))||null;
 }
+function resolveSpawnSelection({context=null,identity={},spawnPoints=[],previousSelection=''}={}){
+ const matchesIdentity=!!context&&context.map===identity.map&&context.mode===identity.mode&&context.season===identity.season;
+ if(matchesIdentity&&typeof context.spawnPointId==='string'&&spawnPoints.some(point=>point.id===context.spawnPointId&&point.type==='spawn'))return context.spawnPointId;
+ if(!context&&typeof previousSelection==='string'&&spawnPoints.some(point=>point.id===previousSelection&&point.type==='spawn'))return previousSelection;
+ return '';
+}
 function availableExits(points,context,identity){
  const exits=(points||[]).filter(point=>point.type==='extract');
  if(!context)return {status:'unconfirmed',exits};
  try{validateRaidExitContext(context,{...identity,points});return {status:'confirmed',exits:exits.filter(point=>context.availableExitIds.includes(point.id))}}
  catch(error){return {status:'stale',exits,reason:error.message}}
 }
-const api={validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit,resolveRaidOrigin};
+const api={validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit,resolveRaidOrigin,resolveSpawnSelection};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.NovaRaidExitContext=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
