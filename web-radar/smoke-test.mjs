@@ -37,6 +37,7 @@ assert.ok(html.includes('baseRevision:syncRevision'),'workspace saves must carry
 assert.ok(html.includes("'server:'+location.origin+':'+pin"),'offline drafts must be isolated by pairing room');
 assert.ok(html.includes('window.NovaRaidExitContext.isAllowedExit(raidResult,endpointId)'),'route building must reject endpoints outside the confirmed per-raid extraction allowlist');
 assert.ok(html.includes('NovaRaidExitContext.resolveRaidOrigin({activePlayer,raidContext:current().raidContext,points:layerPoints,layerId:current().layerId||\'\'})'),'route origin must use the shared resolver for live position and this raid confirmed spawn');
+assert.ok(html.includes('spawnSelect.value=window.NovaRaidExitContext.resolveSpawnSelection({context,identity,spawnPoints:spawns,previousSelection:oldSpawn})'),'spawn selector must clear saved selections when map, mode or season no longer matches');
 assert.ok(html.includes('NovaRaidExitContext.resolveRaidOrigin({activePlayer,raidContext:current().raidContext,points:layerPoints,layerId:current().layerId||\'\'})'),'route origin must use the shared resolver for live position and this raid confirmed spawn');
 assert.ok(html.includes("draft.pin!==pin"),'a draft from another pairing room must never be restored');
 assert.ok(html.includes("problem.code==='BASE_REVISION_REQUIRED'"),'outdated clients must be told to refresh without clearing local drafts');
