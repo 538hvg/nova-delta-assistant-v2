@@ -16,7 +16,7 @@
       }
       const visited=new Set(Array.isArray(visitedPointIds)?visitedPointIds:[]);
       const eligible=points.filter(point=>point&&
-        (point.type==='loot'||point.type==='key')&&typeof point.id==='string'&&
+        (point.type==='loot'||point.type==='key')&&point.autoVisitEligible===true&&typeof point.id==='string'&&
         !visited.has(point.id)&&(point.layerId||'')===(player.layerId||'')&&
         typeof player.coordinateImageKey==='string'&&player.coordinateImageKey.length>0&&
         point.coordinateImageKey===player.coordinateImageKey&&
