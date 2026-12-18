@@ -4,7 +4,12 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
  if(!graph||!Array.isArray(orderedPoints)||!orderedPoints.length||!graphApi||typeof graphApi.findPath!=='function')return {status:'invalid',reason:'missing-graph-or-objectives'};
  const nodeIds=new Set((graph.nodes||[]).map(node=>node.id));
  for(const point of orderedPoints)if(!point||!nodeIds.has(point.id))return {status:'missing-node',pointId:point?.id||null};
- const start=origin&&nodeIds.has(origin.id)?origin:null;
+ const originNode=origin&&graphNodes.get(origin.id);
+ const originMatches=originNode&&
+  (origin.layerId==null||(origin.layerId||'')===(originNode.layerId||''))&&
+  (origin.coordinateImageKey==null||origin.coordinateImageKey===originNode.coordinateImageKey)&&
+  (origin.mode==null||origin.mode==='all'||origin.mode===graph.mode);
+ const start=originMatches?origin:null;
  const sequence=start&&start.id!==orderedPoints[0].id?[start,...orderedPoints]:orderedPoints.slice();
  const pathNodes=[],pathEdges=[],warnings=[];
  let totalCost=0;
