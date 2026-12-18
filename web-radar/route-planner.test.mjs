@@ -112,6 +112,17 @@ test('buildRoute keeps an explicitly selected extraction point as the final stop
   assert.equal(route.at(-1).type,'extract');
 });
 
+test('buildRoute excludes alternative extraction points when one endpoint is selected',()=>{
+  const points=[
+    {id:'loot',type:'loot',x:1,y:0},
+    {id:'alternate-extract',type:'extract',x:2,y:0},
+    {id:'selected-extract',type:'extract',x:3,y:0}
+  ];
+  const route=api.buildRoute(points,{x:0,y:0},'selected-extract');
+  assert.deepEqual(route.map(point=>point.id),['loot','selected-extract']);
+  assert.equal(route.at(-1).id,'selected-extract');
+});
+
 test('buildRoute refuses an endpoint that is not an extraction point',()=>{
   const points=[{id:'loot',type:'loot',x:1,y:0}];
   assert.deepEqual(api.buildRoute(points,{x:0,y:0},'loot'),[]);
