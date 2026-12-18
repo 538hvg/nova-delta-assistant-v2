@@ -413,6 +413,8 @@ assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;sa
 assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;saveCurrent();scheduleSync();$('routeText').textContent='PC定位已丢失"), 'explicit telemetry loss must clear and persist stale route geometry and reset the reroute threshold');
 assert.ok(radarHtml.includes("['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();"), 'changing route graph mode or season must clear and persist stale A-star geometry before another live reroute');
 assert.ok(radarHtml.includes("$('routeText').textContent='路网模式或赛季已切换；旧 A* 路径已清除，请加载对应路网并重新规划。'"), 'route instructions must not keep describing a cleared A-star path after graph context changes');
+assert.ok(radarHtml.includes("availableExits(layerPoints,current().raidContext,identity)" )&&radarHtml.includes("isAllowedExit(raidResult,endpoint.id)"), 'live rerouting must revalidate the current raid extraction list before navigating');
+assert.ok(radarHtml.includes("本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停"), 'invalid raid extraction context must clear live route geometry and stop rerouting');
 assert.ok(radarHtml.includes('const telemetryLosses=new Map()'), 'browser must remember source loss fences for delayed telemetry');
 assert.ok(radarHtml.includes('isTelemetryAfterSourceLoss(v,telemetryLosses.get(v.sourceId))'), 'browser must reject delayed samples from a source already marked lost');
 assert.ok(radarHtml.includes('telemetryLosses.set(v.sourceId,{sourceId:v.sourceId,capturedAt:v.capturedAt})'), 'browser must record each source loss timestamp before accepting later samples');
