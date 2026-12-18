@@ -2,14 +2,15 @@
   'use strict';
   function createAutoVisitTracker(options={}){
     const radius=Number.isFinite(options.radius)?options.radius:0.012;
-    const confirmations=Number.isInteger(options.confirmations)?options.confirmations:3;
-    const minIntervalMs=Number.isFinite(options.minIntervalMs)?options.minIntervalMs:160;
+    const confirmations=Number.isInteger(options.confirmations)?options.confirmations:5;
+    const minIntervalMs=Number.isFinite(options.minIntervalMs)?options.minIntervalMs:200;
     const maxGapMs=Number.isFinite(options.maxGapMs)?options.maxGapMs:700;
+    const minDwellMs=Number.isFinite(options.minDwellMs)?options.minDwellMs:1200;
     const candidates=new Map();
     function observe(player,points,visitedPointIds=[],now=Date.now()){
       if(!player||!Array.isArray(points)||!Number.isFinite(now)||
          !Number.isFinite(player.x)||!Number.isFinite(player.y)||
-         !Number.isFinite(player.confidence)||player.confidence<0.72||
+         !Number.isFinite(player.confidence)||player.confidence<0.82||player.source!=='PC游戏画面'||
          !Number.isFinite(player.capturedAt)||now-player.capturedAt<0||now-player.capturedAt>1800){
         candidates.clear();return [];
       }
@@ -28,9 +29,11 @@
       for(const id of candidates.keys())if(id!==nearest.id)candidates.delete(id);
       const previous=candidates.get(nearest.id);
       if(previous&&now-previous.at<minIntervalMs)return [];
-      const count=previous&&now-previous.at<=maxGapMs?previous.count+1:1;
-      if(count>=confirmations){candidates.delete(nearest.id);return [nearest.id]}
-      candidates.set(nearest.id,{count,at:now});
+      const continuous=previous&&now-previous.at<=maxGapMs;
+      const count=continuous?previous.count+1:1;
+      const startedAt=continuous?previous.startedAt:now;
+      if(count>=confirmations&&now-startedAt>=minDwellMs){candidates.delete(nearest.id);return [nearest.id]}
+      candidates.set(nearest.id,{count,at:now,startedAt});
       return [];
     }
     function reset(){candidates.clear()}
