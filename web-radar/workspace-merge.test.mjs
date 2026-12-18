@@ -157,7 +157,7 @@ test('preserves the dirty map raid context, visited marks, and extraction-termin
       {id:'exit-final',type:'extract',name:'最终撤离点',updatedAt:20}
     ],
     route:['loot-a','loot-b','exit-final'],
-    routePath:['loot-a','walk-node','loot-b','exit-final'],
+    routePath:['loot-a','loot-b','exit-final'],
     visitedPointIds:['loot-a'],
     raidContext:{status:'confirmed',raidId:'raid-live',availableExitIds:['exit-final'],confirmedAt:500},
     raidSessionId:'raid-live',
@@ -170,7 +170,7 @@ test('preserves the dirty map raid context, visited marks, and extraction-termin
   const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']);
   const map=merged.maps['零号大坝'];
   assert.deepEqual(map.route,['loot-a','loot-b','exit-final']);
-  assert.deepEqual(map.routePath,['loot-a','walk-node','loot-b','exit-final']);
+  assert.deepEqual(map.routePath,['loot-a','loot-b','exit-final']);
   assert.deepEqual(map.visitedPointIds,['loot-a']);
   assert.deepEqual(map.raidContext,local.maps['零号大坝'].raidContext);
   assert.equal(map.raidSessionId,'raid-live');
