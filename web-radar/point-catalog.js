@@ -33,6 +33,11 @@ function validateCatalog(value,layers){
  }
  return value;
 }
+function pointMatchesMode(point,mode,map){
+ if(!point||!MODES.includes(mode)||!MAPS.includes(map))return false;
+ if(point.mode==='supercritical'&&map!=='AZ3核电站')return false;
+ return point.mode==null||point.mode==='all'||point.mode===mode;
+}
 function mergeCatalog(workspace,catalog,layers){
  validateCatalog(catalog,layers);
  const next=JSON.parse(JSON.stringify(workspace||{map:MAPS[0],maps:{}}));
@@ -60,5 +65,5 @@ function exportCatalog(workspace){
  }
  return {schemaVersion:1,generatedAt:new Date().toISOString(),coordinateSystem:'normalized-map-image-0-to-1',records};
 }
-root.NovaPointCatalog={MAPS,TYPES,MODES,VERIFICATIONS,CATEGORIES,SPAWN_BEHAVIORS,validateCatalog,mergeCatalog,exportCatalog};
+root.NovaPointCatalog={MAPS,TYPES,MODES,VERIFICATIONS,CATEGORIES,SPAWN_BEHAVIORS,validateCatalog,pointMatchesMode,mergeCatalog,exportCatalog};
 })(typeof window!=='undefined'?window:globalThis);
