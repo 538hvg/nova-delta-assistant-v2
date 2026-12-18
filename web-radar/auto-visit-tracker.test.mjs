@@ -56,3 +56,15 @@ test('a tracking gap restarts the dwell window',()=>{
   assert.deepEqual(tracker.observe(player(3000),points,[],3000),[]);
   assert.deepEqual(tracker.observe(player(3200),points,[],3200),['loot']);
 });
+
+test('auto visit only considers explicitly eligible individual points',()=>{
+  const tracker=create();
+  const ineligible=points.map(p=>({...p,autoVisitEligible:false}));
+  for(const at of [1000,1300,1600,1900,2200,2500]) assert.deepEqual(tracker.observe(player(at),ineligible,[],at),[]);
+  const eligible=points.map(p=>({...p,autoVisitEligible:p.id==='loot'}));
+  for(const at of [3000,3300,3600,3900,4200]){
+    const result=tracker.observe(player(at),eligible,[],at);
+    if(at<4200)assert.deepEqual(result,[]);
+    else assert.deepEqual(result,['loot']);
+  }
+});
