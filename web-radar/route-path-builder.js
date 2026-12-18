@@ -2,7 +2,8 @@
 'use strict';
 function buildObjectivePath(graph,orderedPoints,origin,graphApi){
  if(!graph||!Array.isArray(orderedPoints)||!orderedPoints.length||!graphApi||typeof graphApi.findPath!=='function')return {status:'invalid',reason:'missing-graph-or-objectives'};
- const nodeIds=new Set((graph.nodes||[]).map(node=>node.id));
+ const graphNodes=new Map((graph.nodes||[]).map(node=>[node.id,node]));
+ const nodeIds=new Set(graphNodes.keys());
  for(const point of orderedPoints)if(!point||!nodeIds.has(point.id))return {status:'missing-node',pointId:point?.id||null};
  const originNode=origin&&graphNodes.get(origin.id);
  const originMatches=originNode&&
@@ -58,7 +59,12 @@ function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,gr
   if((point.layerId!=null&&(point.layerId||'')!==(node.layerId||''))||(point.coordinateImageKey!=null&&point.coordinateImageKey!==node.coordinateImageKey))return {status:'identity-mismatch',pointId:point.id};
   if(point.mode!=null&&point.mode!=='all'&&point.mode!==graph.mode)return {status:'identity-mismatch',pointId:point.id};
  }
- const start=origin&&nodeIds.has(origin.id)?origin:null;
+ const originNode=origin&&graphNodes.get(origin.id);
+ const originMatches=originNode&&
+  (origin.layerId==null||(origin.layerId||'')===(originNode.layerId||''))&&
+  (origin.coordinateImageKey==null||origin.coordinateImageKey===originNode.coordinateImageKey)&&
+  (origin.mode==null||origin.mode==='all'||origin.mode===graph.mode);
+ const start=originMatches?origin:null;
  const remaining=new Map(objectives.map(point=>[point.id,point]));
  const ordered=[],pathNodes=[],pathEdges=[],warnings=[];
  let current=start||null,totalCost=0;
