@@ -403,7 +403,7 @@ $('routeBuild').onclick=()=>{
  if(raidResult.status!=='confirmed'){$('routeText').textContent='请先根据本局游戏内撤离界面，勾选并确认本局可用撤离点；出生点只作辅助，不能推断撤离点。';return}
 
  if(!endpointId){$('routeText').textContent='请先选择明确的撤离终点；没有可选撤离点时，请先在当前地图标记撤离点。';return}
- if(!raidResult.exits.some(exit=>exit.id===endpointId)){$('routeText').textContent='所选撤离点不在本局已确认的可用撤离清单中；请重新选择本局撤离点。';refreshRouteEndpointOptions();return}
+ if(!window.NovaRaidExitContext.isAllowedExit(raidResult,endpointId)){$('routeText').textContent='所选撤离点不在本局已确认的可用撤离清单中；请重新选择本局撤离点。';refreshRouteEndpointOptions();return}
   const endpoint=layerPoints.find(p=>p.id===endpointId&&p.type==='extract');
  if(!endpoint){refreshRouteEndpointOptions();$('routeText').textContent='所选撤离点已不在当前地图 / 楼层，请重新选择。';return}
  const visited=new Set(current().visitedPointIds||[]),targets=layerPoints.filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract'&&p.id!==endpointId&&!visited.has(p.id));
