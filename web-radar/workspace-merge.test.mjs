@@ -181,14 +181,14 @@ test('preserves the dirty map raid context, visited marks, and extraction-termin
 });
 
 test('does not restore a route objective whose point was deleted locally during a remote merge',()=>{
-  const local={map:'零号大坝',maps:{'零号大坝:{
+  const local={map:'零号大坝',maps:{'零号大坝':{
     points:[{id:'keep',type:'loot',updatedAt:20},{id:'exit',type:'extract',updatedAt:20}],
     pointTombstones:[{id:'removed',deletedAt:40}],
     route:['keep','removed','exit'],
     routePath:['keep','removed','exit'],
     visitedPointIds:['removed']
   }}};
-  const remote={map:'零号大坝',maps:{'零号大坝:{
+  const remote={map:'零号大坝',maps:{'零号大坝':{
     points:[{id:'keep',type:'loot',updatedAt:20},{id:'removed',type:'loot',updatedAt:30},{id:'exit',type:'extract',updatedAt:20}]
   }}};
   const map=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
