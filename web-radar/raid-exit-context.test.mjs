@@ -2,13 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {validateRaidExitContext,createRaidExitContext,availableExits}=require('./raid-exit-context.js');
+const {validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit}=require('./raid-exit-context.js');
 const points=[{id:'spawn-a',type:'spawn'},{id:'exit-a',type:'extract'},{id:'exit-b',type:'extract'},{id:'loot-a',type:'loot'}];
 const identity={map:'零号大坝',mode:'normal',season:'S12'};
 test('per-raid exit list is explicit, unique and bound to map/mode/season',()=>{
  const context=createRaidExitContext({...identity,spawnPointId:'spawn-a',availableExitIds:['exit-a'],confirmed:true});
  assert.equal(validateRaidExitContext(context,{...identity,points}),context);
  assert.deepEqual(availableExits(points,context,identity).exits.map(p=>p.id),['exit-a']);
+ assert.equal(isAllowedExit(availableExits(points,context,identity),'exit-a'),true);
+ assert.equal(isAllowedExit(availableExits(points,context,identity),'exit-b'),false);
+ assert.equal(isAllowedExit(availableExits(points,null,identity),'exit-a'),false);
+ assert.equal(isAllowedExit(availableExits(points,context,{...identity,season:'S13'}),'exit-a'),false);
  assert.throws(()=>validateRaidExitContext({...context,availableExitIds:['exit-a','exit-a']},{...identity,points}));
  assert.throws(()=>validateRaidExitContext(context,{...identity,mode:'confidential',points}));
 });
