@@ -531,7 +531,7 @@ test('position filter restarts a pending relocation after a long confirmation ga
   assert.equal(filter.update({x:.8,y:.8,timestamp:1180}).accepted,false);
   const afterGap=filter.update({x:.81,y:.8,timestamp:1800});
   assert.equal(afterGap.accepted,false);
-  assert.equal(afterGap.reason,'jump-pending');
+  assert.equal(afterGap.reason,'reacquire-pending','a gap beyond maxGapMs must restart position reacquisition');
   const confirmed=filter.update({x:.82,y:.8,timestamp:1980});
   assert.equal(confirmed.accepted,true);
   assert.equal(confirmed.confirmed,true);
