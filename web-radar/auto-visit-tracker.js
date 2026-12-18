@@ -23,6 +23,11 @@
         typeof player.coordinateImageKey==='string'&&player.coordinateImageKey.length>0&&
         point.coordinateImageKey===player.coordinateImageKey&&
         validUnitCoordinate(point.x)&&validUnitCoordinate(point.y));
+      const eligibleIds=new Set();
+      for(const point of eligible){
+        if(eligibleIds.has(point.id)){candidates.clear();return []}
+        eligibleIds.add(point.id);
+      }
       eligible.sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y));
       const nearest=eligible[0];
       const nearestDistance=nearest?Math.hypot(nearest.x-player.x,nearest.y-player.y):Infinity;
