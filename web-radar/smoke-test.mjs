@@ -408,6 +408,7 @@ assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point
 assert.ok(radarHtml.includes('/workspace-merge.js'), 'radar page should load the local/remote workspace merge module');
 assert.ok(radarHtml.includes('applyRemotePreservingLocalEdits(v.state)'), 'remote snapshots during local edits must be merged rather than dropped');
 assert.ok(radarHtml.includes('lastLiveReroutePosition=null;rerouteFromLivePlayer();'), 'marking a loot point visited should immediately request a fresh road-aware route from the live player position');
+assert.ok(radarHtml.includes("if(!state.route.length){if($('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失'))$('routeText').textContent='PC定位已恢复；当前没有待执行路线。';return false;}"), 'fresh telemetry should clear the paused message when tracking recovers but no route is active');
 assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;$('routeText').textContent='PC定位信号已丢失或过期"), 'telemetry expiry must clear stale route geometry and reset the reroute threshold');
 assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;$('routeText').textContent='PC定位已丢失"), 'explicit telemetry loss must clear stale route geometry and reset the reroute threshold');
 assert.ok(radarHtml.includes('dirtyMapNames.clear()'), 'successful synchronization should clear the dirty-map set only when no newer edits exist');
