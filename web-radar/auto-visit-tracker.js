@@ -1,5 +1,6 @@
 (function(root){
   'use strict';
+  function validUnitCoordinate(value){return Number.isFinite(value)&&value>=0&&value<=1}
   function createAutoVisitTracker(options={}){
     const radius=Number.isFinite(options.radius)?options.radius:0.012;
     const confirmations=Number.isInteger(options.confirmations)?options.confirmations:5;
@@ -10,7 +11,8 @@
     function observe(player,points,visitedPointIds=[],now=Date.now()){
       if(!player||!Array.isArray(points)||!Number.isFinite(now)||
          !Number.isFinite(player.x)||!Number.isFinite(player.y)||
-         !Number.isFinite(player.confidence)||player.confidence<0.82||player.source!=='PC游戏画面'||
+         !Number.isFinite(player.confidence)||player.confidence<0.82||player.confidence>1||
+         !validUnitCoordinate(player.x)||!validUnitCoordinate(player.y)||player.source!=='PC游戏画面'||
          !Number.isFinite(player.capturedAt)||now-player.capturedAt<0||now-player.capturedAt>1800){
         candidates.clear();return [];
       }
@@ -20,7 +22,7 @@
         !visited.has(point.id)&&(point.layerId||'')===(player.layerId||'')&&
         typeof player.coordinateImageKey==='string'&&player.coordinateImageKey.length>0&&
         point.coordinateImageKey===player.coordinateImageKey&&
-        Number.isFinite(point.x)&&Number.isFinite(point.y));
+        validUnitCoordinate(point.x)&&validUnitCoordinate(point.y));
       eligible.sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y));
       const nearest=eligible[0];
       if(!nearest||Math.hypot(nearest.x-player.x,nearest.y-player.y)>radius){
