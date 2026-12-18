@@ -9,24 +9,60 @@
     }
     return [...byRaidId.values()].sort((a,b)=>(a.recordedAt||0)-(b.recordedAt||0)||a.raidId.localeCompare(b.raidId)).slice(-1000);
   }
-  function mergePointRecords(localPoints,remotePoints,localTombstones,remoteTombstones){
-    const pointsById=new Map();
-    for(const point of [...(Array.isArray(remotePoints)?remotePoints:[]),...(Array.isArray(localPoints)?localPoints:[])]){
-      if(!point||typeof point.id!=='string'||!point.id)continue;
-      const previous=pointsById.get(point.id),stamp=Number.isFinite(point.updatedAt)?point.updatedAt:0,previousStamp=Number.isFinite(previous?.updatedAt)?previous.updatedAt:0;
-      if(!previous||stamp>=previousStamp)pointsById.set(point.id,point);
+  function mergeIdentifiedRecords(localItems,remoteItems,localTombstones,remoteTombstones){
+    const records=new Map();
+    for(const item of [...(Array.isArray(remoteItems)?remoteItems:[]),...(Array.isArray(localItems)?localItems:[])]){
+      if(!item||typeof item.id!=='string'||!item.id)continue;
+      const previous=records.get(item.id),stamp=Number.isFinite(item.updatedAt)?item.updatedAt:0,previousStamp=Number.isFinite(previous?.updatedAt)?previous.updatedAt:0;
+      if(!previous||stamp>=previousStamp)records.set(item.id,item);
     }
-    const tombstonesById=new Map();
-    for(const tombstone of [...(Array.isArray(remoteTombstones)?remoteTombstones:[]),...(Array.isArray(localTombstones)?localTombstones:[])]){
-      if(!tombstone||typeof tombstone.id!=='string'||!tombstone.id||!Number.isFinite(tombstone.deletedAt))continue;
-      const previous=tombstonesById.get(tombstone.id);
-      if(!previous||tombstone.deletedAt>=previous.deletedAt)tombstonesById.set(tombstone.id,tombstone);
+    const tombstones=new Map();
+    for(const item of [...(Array.isArray(remoteTombstones)?remoteTombstones:[]),...(Array.isArray(localTombstones)?localTombstones:[])]){
+      if(!item||typeof item.id!=='string'||!item.id||!Number.isFinite(item.deletedAt))continue;
+      const previous=tombstones.get(item.id);
+      if(!previous||item.deletedAt>=previous.deletedAt)tombstones.set(item.id,item);
     }
-    const points=[...pointsById.values()].filter(point=>{
-      const tombstone=tombstonesById.get(point.id),updatedAt=Number.isFinite(point.updatedAt)?point.updatedAt:0;
+    const items=[...records.values()].filter(item=>{
+      const tombstone=tombstones.get(item.id),updatedAt=Number.isFinite(item.updatedAt)?item.updatedAt:0;
       return !tombstone||updatedAt>tombstone.deletedAt;
     });
-    return {points,pointTombstones:[...tombstonesById.values()].sort((a,b)=>a.id.localeCompare(b.id))};
+    return {items,tombstones:[...tombstones.values()].sort((a,b)=>a.id.localeCompare(b.id))};
+  }
+  function mergePointRecords(localPoints,remotePoints,localTombstones,remoteTombstones){
+    const result=mergeIdentifiedRecords(localPoints,remotePoints,localTombstones,remoteTombstones);
+    return {points:result.items,pointTombstones:result.tombstones};
+  }
+  function graphIdentity(graph){return graph.map+'::'+graph.mode+'::'+graph.season}
+  function sameCoordinateIdentity(a,b){
+    return JSON.stringify(a.coordinateImageKeys||{})===JSON.stringify(b.coordinateImageKeys||{});
+  }
+  function mergeOneRouteGraph(localGraph,remoteGraph,pointIds,pointTombstones){
+    if(!sameCoordinateIdentity(localGraph,remoteGraph)){
+      const localStamp=Number.isFinite(localGraph.updatedAt)?localGraph.updatedAt:0;
+      const remoteStamp=Number.isFinite(remoteGraph.updatedAt)?remoteGraph.updatedAt:0;
+      return localStamp>=remoteStamp?localGraph:remoteGraph;
+    }
+    const nodeResult=mergeIdentifiedRecords(localGraph.nodes,remoteGraph.nodes,pointTombstones,[]);
+    const nodes=nodeResult.items.filter(node=>pointIds.has(node.id));
+    const nodeIds=new Set(nodes.map(node=>node.id));
+    const edgeResult=mergeIdentifiedRecords(localGraph.edges,remoteGraph.edges,localGraph.edgeTombstones,remoteGraph.edgeTombstones);
+    const edges=edgeResult.items.filter(edge=>nodeIds.has(edge.from)&&nodeIds.has(edge.to));
+    return {...remoteGraph,...localGraph,nodes,edges,edgeTombstones:edgeResult.tombstones,
+      updatedAt:Math.max(Number(localGraph.updatedAt)||0,Number(remoteGraph.updatedAt)||0)};
+  }
+  function mergeRouteGraphs(localGraphs,remoteGraphs,pointIds,pointTombstones){
+    const byKey=new Map();
+    for(const graph of Array.isArray(remoteGraphs)?remoteGraphs:[])if(graph&&graph.map&&graph.mode&&graph.season)byKey.set(graphIdentity(graph),graph);
+    for(const graph of Array.isArray(localGraphs)?localGraphs:[]){
+      if(!graph||!graph.map||!graph.mode||!graph.season)continue;
+      const key=graphIdentity(graph),previous=byKey.get(key);
+      byKey.set(key,previous?mergeOneRouteGraph(graph,previous,pointIds,pointTombstones):{
+        ...graph,
+        nodes:(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>pointIds.has(node.id)),
+        edges:(Array.isArray(graph.edges)?graph.edges:[]).filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to))
+      });
+    }
+    return [...byKey.values()].slice(-18);
   }
   function mergeRemotePreservingLocalMaps(local,remote,dirtyMapNames){
     if(!local||typeof local!=='object'||!remote||typeof remote!=='object'||
@@ -37,22 +73,21 @@
         const localMap=local.maps[name],remoteMap=remote.maps[name];
         if(remoteMap&&localMap&&typeof localMap==='object'&&typeof remoteMap==='object'){
           const mergedPoints=mergePointRecords(localMap.points,remoteMap.points,localMap.pointTombstones,remoteMap.pointTombstones);
-          maps[name]={...remoteMap,...localMap,...mergedPoints,raidExitHistory:mergeRaidExitHistory(localMap.raidExitHistory,remoteMap.raidExitHistory)};
           const pointIds=new Set(mergedPoints.points.map(point=>point.id));
+          const mergedTransitions=mergeIdentifiedRecords(localMap.transitions,remoteMap.transitions,localMap.transitionTombstones,remoteMap.transitionTombstones);
+          const transitions=mergedTransitions.items.filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to));
+          maps[name]={...remoteMap,...localMap,...mergedPoints,
+            raidExitHistory:mergeRaidExitHistory(localMap.raidExitHistory,remoteMap.raidExitHistory),
+            transitions,transitionTombstones:mergedTransitions.tombstones,
+            routeGraphs:mergeRouteGraphs(localMap.routeGraphs,remoteMap.routeGraphs,pointIds,mergedPoints.pointTombstones)};
           maps[name].route=(Array.isArray(localMap.route)?localMap.route:[]).filter(id=>pointIds.has(id));
           maps[name].routePath=(Array.isArray(localMap.routePath)?localMap.routePath:[]).filter(id=>pointIds.has(id));
           maps[name].visitedPointIds=(Array.isArray(localMap.visitedPointIds)?localMap.visitedPointIds:[]).filter(id=>pointIds.has(id));
-          maps[name].transitions=(Array.isArray(localMap.transitions)?localMap.transitions:[]).filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to));
-          maps[name].routeGraphs=(Array.isArray(localMap.routeGraphs)?localMap.routeGraphs:[]).map(graph=>{
-            const nodes=(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>pointIds.has(node.id));
-            const ids=new Set(nodes.map(node=>node.id));
-            return {...graph,nodes,edges:(Array.isArray(graph.edges)?graph.edges:[]).filter(edge=>ids.has(edge.from)&&ids.has(edge.to))};
-          }).filter(graph=>graph.nodes.length>0);
         }else maps[name]=localMap;
       }
     }
     const activeMapIsDirty=Array.from(dirtyMapNames||[]).includes(local.map);
     return {...remote,map:activeMapIsDirty?local.map:remote.map,maps};
   }
-  root.NovaWorkspaceMerge={mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords};
+  root.NovaWorkspaceMerge={mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs};
 })(typeof globalThis!=='undefined'?globalThis:this);
