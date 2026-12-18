@@ -105,3 +105,16 @@ test('keeps the selected extraction endpoint exactly once at the end even if tar
  assert.equal(result.orderedPoints.at(-1),endpoint);
  assert.equal(result.pathNodes.at(-1),'exit');
 });
+
+
+test('automatic route eligibility rejects unverified, community, legacy, and mismatched image points',()=>{
+ const eligible={id:'loot',type:'loot',verification:'verified',coordinateImageKey:'image-a',layerId:'L1',mode:'normal'};
+ const check=globalThis.NovaRoutePathBuilder.isVerifiedRoutePoint;
+ assert.equal(check(eligible,{imageKey:'image-a',layerId:'L1',mode:'normal'}),true);
+ assert.equal(check({...eligible,verification:'community'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,verification:'unverified'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,coordinateImageKey:''},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,coordinateImageKey:'image-b'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,layerId:'L2'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,mode:'confidential'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+});
