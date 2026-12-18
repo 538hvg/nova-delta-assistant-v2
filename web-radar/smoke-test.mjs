@@ -405,6 +405,8 @@ assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [{
 assert.throws(() => pointCatalog.validateCatalog({ schemaVersion: 1, records: [catalogFixture.records[0], catalogFixture.records[0]] }), /重复 ID/, 'duplicate IDs within a catalog should be rejected');
 const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
+assert.ok(radarHtml.includes('/route-progress.js')&&radarHtml.includes('id="routeProgress"'), 'radar page should load and display explicit route execution progress');
+assert.ok(radarHtml.includes('deriveRouteProgress({points:state.points,routeIds:state.route,visitedIds:current().visitedPointIds||[],trackingState,hasPosition:!!playerOnCurrentImage()})'), 'route progress display must derive from current route, visited targets and live position state');
 assert.ok(radarHtml.includes('/workspace-merge.js'), 'radar page should load the local/remote workspace merge module');
 assert.ok(radarHtml.includes('applyRemotePreservingLocalEdits(v.state)'), 'remote snapshots during local edits must be merged rather than dropped');
 assert.ok(radarHtml.includes('lastLiveReroutePosition=null;rerouteFromLivePlayer();'), 'marking a loot point visited should immediately request a fresh road-aware route from the live player position');
