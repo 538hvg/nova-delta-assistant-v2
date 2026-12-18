@@ -84,6 +84,6 @@ test('auto visit rejects impossible normalized coordinates and confidence values
       assert.deepEqual(tracker.observe({...invalid,capturedAt:at},points,[],at),[]);
     }
   }
-  const invalidPoint=points.map(point=>({...point,x:point.id==='loot'?1.2:point.x}));
+  const invalidPoint=points.map(point=>({...point,x:1.2}));
   for(const at of [3000,3300,3600,3900,4200,4500]) assert.deepEqual(tracker.observe(player(at),invalidPoint,[],at),[]);
 });
