@@ -182,7 +182,9 @@ function updateRouteProgress(){
  const trackingState=/^PC定位(信号已丢失|已丢失|暂不可用)/.test(message)?'lost':'available';
  const progress=window.NovaRouteProgress.deriveRouteProgress({points:state.points,routeIds:state.route,visitedIds:current().visitedPointIds||[],trackingState,hasPosition:!!playerOnCurrentImage()});
  // Publish the same derived state used by the progress panel so voice answers never guess or parse display text.
- window.NovaRouteStatus={status:progress.status,nextPoint:progress.nextPoint?{id:progress.nextPoint.id,name:progress.nextPoint.name}:null,extraction:progress.extraction?{id:progress.extraction.id,name:progress.extraction.name}:null,remainingObjectives:progress.remainingObjectives,visitedCount:progress.visitedCount,routeStopCount:progress.routeStopCount};
+ const visitedIds=new Set(current().visitedPointIds||[]);
+ const visitedPoints=state.points.filter(point=>visitedIds.has(point.id)&&['loot','key'].includes(point.type)).map(point=>({id:point.id,name:point.name||'未命名点位'}));
+ window.NovaRouteStatus={status:progress.status,trackingState,hasPosition:!!playerOnCurrentImage(),nextPoint:progress.nextPoint?{id:progress.nextPoint.id,name:progress.nextPoint.name}:null,extraction:progress.extraction?{id:progress.extraction.id,name:progress.extraction.name}:null,remainingObjectives:progress.remainingObjectives,visitedCount:progress.visitedCount,visitedPoints,routeStopCount:progress.routeStopCount};
  const next=progress.nextPoint?'下一站：'+progress.nextPoint.name:'暂无下一站';
  const extraction=progress.extraction?' · 最终撤离：'+progress.extraction.name:'';
  el.textContent=progress.label+' · 已访问 '+progress.visitedCount+' 个物资 / 门禁点 · 待完成目标 '+progress.remainingObjectives+' 个 · '+next+extraction;
