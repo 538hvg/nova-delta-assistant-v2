@@ -102,3 +102,10 @@ test('route pruning drops unknown and ambiguous IDs but preserves a valid final 
  const duplicated=[...points,{id:'key-a',name:'冲突门禁点',type:'key'}];
  assert.deepEqual(deriveModule.pruneCompletedRouteIds(duplicated,['missing','loot-a','key-a','exit-a'],['loot-a']),['exit-a']);
 });
+
+test('visited objective count does not inflate when the point catalog has duplicate IDs',()=>{
+ const duplicated=[...points,{id:'loot-a',name:'重复资源点记录',type:'loot'}];
+ const result=derive({points:duplicated,routeIds:['key-a','exit-a'],visitedIds:['loot-a','key-a'],hasPosition:true});
+ assert.equal(result.visitedCount,1,'ambiguous IDs are excluded from the unique point index');
+ assert.equal(result.remainingObjectives,1);
+});
