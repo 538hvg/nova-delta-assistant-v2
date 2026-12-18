@@ -46,7 +46,7 @@ assert.ok(app.includes('不代表已核实的游戏世界坐标'), 'overview coo
 assert.ok(app.includes('function currentCoordinateImageKey()'), 'each loaded map or layer image must have a stable coordinate identity');
 assert.ok(app.includes('coordinateImageKey:imageKey'), 'new manual points must be bound to the image they were placed on');
 assert.ok(app.includes("coordinateImageKey:currentCoordinateImageKey(),heading,confidence,sourceId:captureSourceId,capturedAt:filtered.timestamp"), 'PC telemetry must transmit its source map image identity and per-capture source identity');
-assert.ok(app.includes('isTelemetryImageCompatible(v,currentCoordinateImageKey())'), 'phone must reject telemetry from a different map image identity');
+assert.ok(app.includes("isTelemetryForCurrentView(v,state.map,current().layerId||'',currentCoordinateImageKey())"), 'phone must reject telemetry from a different map, floor or image identity');
 assert.ok(app.includes('coordinateImageKey:v.coordinateImageKey'), 'phone must retain the verified source image identity rather than relabel coordinates');
 assert.ok(app.includes('pointBelongsToImage(p,imageKey)'), 'points from another image version must be excluded from the visible point set');
 assert.ok(app.includes('function coordinateImageKeyForLayer(layerId)'), 'cross-floor endpoints must resolve their own layer image identity');
