@@ -49,11 +49,23 @@
     if(!root.localStorage)return null;
     try{const raw=root.localStorage.getItem(FALLBACK_PREFIX+key);return raw?JSON.parse(raw):null}catch{return null}
   }
-  async function clear(key){
+  function matchesExpectedDraft(value,expected){
+    return !!value&&!!expected&&typeof expected.pin==='string'&&value.pin===expected.pin&&Number.isFinite(expected.savedAt)&&value.savedAt===expected.savedAt&&(!Number.isSafeInteger(expected.editVersion)||value.editVersion===expected.editVersion);
+  }
+  async function clear(key,expected){
     if(typeof key!=='string'||!key)throw new TypeError('Draft key required');
-    try{await runTransaction('readwrite',store=>store.delete(key))}catch{}
-    try{root.localStorage?.removeItem(FALLBACK_PREFIX+key)}catch{}
-    return true;
+    if(!expected){try{await runTransaction('readwrite',store=>store.delete(key))}catch{}try{root.localStorage?.removeItem(FALLBACK_PREFIX+key)}catch{}return true;}
+    let cleared=false;
+    try{cleared=await openDatabase().then(db=>new Promise((resolve,reject)=>{
+      const tx=db.transaction(STORE_NAME,'readwrite'),store=tx.objectStore(STORE_NAME),request=store.get(key);let matched=false;
+      request.onsuccess=()=>{if(matchesExpectedDraft(request.result,expected)){matched=true;store.delete(key)}};
+      request.onerror=()=>reject(request.error||new Error('Draft lookup failed'));
+      tx.oncomplete=()=>resolve(matched);
+      tx.onerror=()=>reject(tx.error||new Error('Draft clear transaction failed'));
+      tx.onabort=()=>reject(tx.error||new Error('Draft clear transaction aborted'));
+    }))}catch{}
+    try{const storageKey=FALLBACK_PREFIX+key,raw=root.localStorage?.getItem(storageKey);if(raw){const value=JSON.parse(raw);if(matchesExpectedDraft(value,expected)){root.localStorage.removeItem(storageKey);cleared=true;}}}catch{}
+    return cleared;
   }
   root.NovaWorkspaceDraftStore={save,load,clear};
 })(typeof globalThis!=='undefined'?globalThis:this);
