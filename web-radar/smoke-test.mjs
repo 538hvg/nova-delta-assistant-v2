@@ -30,6 +30,9 @@ assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'br
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
 assert.ok(html.includes('restoreLocalDraft(v.state)'),'initial sync should restore unsynced edits after a page reload');
 assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
+assert.ok(html.includes('connectRetryTimer=setTimeout'),'failed initial state fetch should retry the first connection automatically');
+assert.ok(html.includes("if(!eventSource){connect();return}"),'network recovery should restart pairing when the initial state fetch failed before SSE opened');
+assert.ok(html.includes('connectRetryAttempt<=' )===false,'connection retries must use the shared bounded retry policy rather than an unbounded counter');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
 assert.ok(html.includes('if(localEditVersion===version){dirtyMapNames.clear();queueLocalDraftClear()}'),'dirty maps and their durable draft must only clear after an unchanged successful sync');
 assert.ok(html.includes('if(saveTimer||syncInFlight||dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state);return}'),'remote snapshots must preserve dirty local maps even while a failed save is waiting for retry');
