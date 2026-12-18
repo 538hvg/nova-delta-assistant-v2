@@ -11,9 +11,13 @@ const status=document.createElement('span');
 status.id='novaVoiceStatus';status.className='small';status.textContent='语音待命';
 const mic=document.createElement('button');
 mic.type='button';mic.id='novaVoiceMic';mic.textContent='🎙 开始语音';mic.style.cssText='width:auto;min-height:32px;padding:5px 10px;font-size:12px';
+const commandInput=document.createElement('input');
+commandInput.type='text';commandInput.id='novaVoiceCommandInput';commandInput.placeholder='输入指令 / 用键盘麦克风说话';commandInput.setAttribute?.('aria-label','雷达语音指令');commandInput.title='手机可使用输入法键盘上的麦克风转成文字，无需网页麦克风权限';commandInput.autocomplete='off';commandInput.style.cssText='width:190px;min-width:130px;min-height:32px;padding:5px 8px;font-size:12px';
+const commandSubmit=document.createElement('button');
+commandSubmit.type='button';commandSubmit.id='novaVoiceCommandSubmit';commandSubmit.textContent='执行';commandSubmit.style.cssText='width:auto;min-height:32px;padding:5px 10px;font-size:12px';
 const repeat=document.createElement('button');
 repeat.type='button';repeat.id='novaVoiceRepeat';repeat.textContent='重播';repeat.style.cssText='width:auto;min-height:32px;padding:5px 10px;font-size:12px';
-wrap.append(status,mic,repeat);header.insertBefore(wrap,header.lastElementChild);
+wrap.append(status,commandInput,commandSubmit,mic,repeat);header.insertBefore(wrap,header.lastElementChild);
 const synth=window.speechSynthesis;
 let recognition=null,listening=false,lastTranscript='';
 const queue=window.NovaVoice.createSpeechQueue((message)=>new Promise(resolve=>{
@@ -77,6 +81,9 @@ function startRecognition(){
   recognition.start();
  }catch(error){setStatus('无法启动麦克风：'+(error.message||error))}
 }
+function submitTextCommand(){const transcript=commandInput.value.trim();if(!transcript)return;lastTranscript=transcript;setStatus('输入指令：'+transcript);execute(window.NovaVoice.parseVoiceCommand(transcript));commandInput.value=''}
+commandSubmit.addEventListener('click',submitTextCommand);
+commandInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault?.();submitTextCommand()}});
 mic.addEventListener('click',()=>{if(listening)stopListening();else startRecognition()});
 repeat.addEventListener('click',()=>{if(queue.repeat())setStatus('正在重播上一条语音');else say('目前没有可重播的语音内容')});
 window.NovaVoiceUI={say,stop:stopListening,get listening(){return listening}};
