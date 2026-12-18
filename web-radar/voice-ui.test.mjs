@@ -29,7 +29,10 @@ test('browser voice UI executes map switch and marker commands', () => {
     getElementById: get
   };
   let recognition;
+  const spoken=[];
   let speechPauseCalls=0,speechResumeCalls=0;
+  let clock=0;
+  const FakeDate=class extends Date { static now(){return ++clock*3000;} };
   class FakeRecognition {
     constructor(){ recognition=this; }
     start(){ this.onstart?.(); }
@@ -39,11 +42,11 @@ test('browser voice UI executes map switch and marker commands', () => {
   const window = {
     NovaVoice: undefined,
     SpeechRecognition: FakeRecognition,
-    speechSynthesis: { speak: utterance => utterance.onend?.(), pause(){speechPauseCalls++}, resume(){speechResumeCalls++} },
+    speechSynthesis: { speak: utterance => {spoken.push(utterance.text);utterance.onend?.()}, pause(){speechPauseCalls++}, resume(){speechResumeCalls++} },
     isSecureContext: true,
     addEventListener(){},
   };
-  const context = {window,document,SpeechSynthesisUtterance:FakeUtterance,Event:class Event{constructor(type){this.type=type;}},setTimeout,clearTimeout};
+  const context = {window,document,SpeechSynthesisUtterance:FakeUtterance,Event:class Event{constructor(type){this.type=type;}},Date:FakeDate,setTimeout,clearTimeout};
   context.globalThis=context;
   vm.runInNewContext(fs.readFileSync(new URL('./voice-command.js',import.meta.url),'utf8'),context);
   vm.runInNewContext(fs.readFileSync(new URL('./voice-ui.js',import.meta.url),'utf8'),context);
