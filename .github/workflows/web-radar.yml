@@ -32,6 +32,10 @@ jobs:
         run: node --check web-radar/server.mjs
       - name: Check shared route planner syntax
         run: node --check web-radar/route-planner.js
+      - name: Check automatic visited-point tracker syntax
+        run: node --check web-radar/auto-visit-tracker.js
+      - name: Test confidence-gated automatic visited-point tracking
+        run: node --test web-radar/auto-visit-tracker.test.mjs
       - name: Check per-raid exit context syntax
         run: node --check web-radar/raid-exit-context.js
       - name: Check per-raid spawn-exit history syntax
