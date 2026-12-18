@@ -473,7 +473,12 @@
     let last=null,pending=null;
     function reset(){last=null;pending=null}
     function update(point){
-      if(!point||![point.x,point.y,point.timestamp].every(Number.isFinite)||point.x<0||point.x>1||point.y<0||point.y>1)return null;
+      if(!point||![point.x,point.y,point.timestamp].every(Number.isFinite)||point.x<0||point.x>1||point.y<0||point.y>1){
+        // An unusable frame breaks consecutive confirmation; keep the last accepted
+        // position, but never combine candidates from either side of bad telemetry.
+        pending=null;
+        return null;
+      }
       if(point.timestamp<=Math.max(last?.timestamp??-Infinity,pending?.timestamp??-Infinity))return null;
       if(!last){
         if(requireInitialConfirmation){
