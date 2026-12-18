@@ -151,3 +151,16 @@ test('ignores a route origin bound to a stale floor image or mode',()=>{
  assert.equal(wrongMode.status,'ok');
  assert.equal(wrongMode.startConnected,false);
 });
+
+
+test('objective path rejects ordered points bound to stale floor image or mode',()=>{
+ const g=graph();
+ const staleImage={id:'loot',layerId:'',coordinateImageKey:'old-image',mode:'normal'};
+ const staleFloor={id:'loot',layerId:'1F',coordinateImageKey:'img',mode:'normal'};
+ const wrongMode={id:'loot',layerId:'',coordinateImageKey:'img',mode:'confidential'};
+ for(const point of [staleImage,staleFloor,wrongMode]){
+  const result=globalThis.NovaRoutePathBuilder.buildObjectivePath(g,[point],{id:'spawn'},api);
+  assert.equal(result.status,'identity-mismatch');
+  assert.equal(result.pointId,'loot');
+ }
+});
