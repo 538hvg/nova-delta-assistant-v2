@@ -74,8 +74,10 @@
     }).slice(-18);
   }
   function raidSessionStamp(map){
-    const value=Number.isFinite(map?.raidSessionUpdatedAt)?map.raidSessionUpdatedAt:map?.raidContext?.confirmedAt;
-    return Number.isFinite(value)&&value>0?value:0;
+    const stored=map?.raidSessionUpdatedAt;
+    if(Number.isFinite(stored)&&stored>0)return stored;
+    const confirmed=map?.raidContext?.confirmedAt;
+    return Number.isFinite(confirmed)&&confirmed>0?confirmed:0;
   }
   function chooseRaidSession(localMap,remoteMap,pointIds,points){
     const localContext=localMap?.raidContext||null,remoteContext=remoteMap?.raidContext||null;
