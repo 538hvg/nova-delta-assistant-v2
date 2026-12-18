@@ -25,13 +25,14 @@ function validateRaidExitContext(context,{map,mode,season,points}={}){
 function createRaidExitContext({map,mode,season,raidId=null,spawnPointId=null,availableExitIds,confirmed=false}){
  return {schemaVersion:1,raidId,map,mode,season,spawnPointId,availableExitIds:[...new Set(availableExitIds||[])],source:'in-raid-exit-panel',confirmed:confirmed===true};
 }
+function isAllowedExit(result,endpointId){return !!result&&result.status==='confirmed'&&typeof endpointId==='string'&&result.exits.some(point=>point.id===endpointId)}
 function availableExits(points,context,identity){
  const exits=(points||[]).filter(point=>point.type==='extract');
  if(!context)return {status:'unconfirmed',exits};
  try{validateRaidExitContext(context,{...identity,points});return {status:'confirmed',exits:exits.filter(point=>context.availableExitIds.includes(point.id))}}
  catch(error){return {status:'stale',exits,reason:error.message}}
 }
-const api={validateRaidExitContext,createRaidExitContext,availableExits};
+const api={validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.NovaRaidExitContext=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
