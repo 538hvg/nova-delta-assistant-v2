@@ -368,15 +368,22 @@ function rerouteFromLivePlayer(){
  // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
  if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
  lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
+ const identity=raidExitIdentity(),layerId=current().layerId||'';
+ const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===identity.mode));
+ const raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,identity);
+ const previous=state.route.map(id=>layerPoints.find(point=>point.id===id)).filter(Boolean),endpoint=previous.at(-1);
+ if(raidResult.status!=='confirmed'||!endpoint||endpoint.type!=='extract'||!window.NovaRaidExitContext.isAllowedExit(raidResult,endpoint.id)){
+  state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();
+  $('routeText').textContent='本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停，请重新确认本局撤离点并生成路线。';
+  return false;
+ }
  const graph=selectedRouteGraph();
  if(!graph){$('routeText').textContent='实时位置已更新；当前模式 / 赛季尚无可用路网，保留原路线，不用直线假装自动导航。';return false}
  try{
-  window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()});
+  window.NovaRouteGraphStore.validateRouteGraph(graph,{map:identity.map,mode:identity.mode,season:identity.season});
   const snap=window.NovaRoutePathBuilder.findNearestGraphNode(graph,livePlayer,.025);
   if(!snap){$('routeText').textContent='实时位置已更新；附近 0.025 地图单位内没有同楼层、同底图身份的已核实路网节点，暂不改道。靠近已标注道路节点后会自动重算。';return false}
-  const graphNodeIds=new Set(graph.nodes.map(node=>node.id)),pointById=new Map(state.points.filter(point=>graphNodeIds.has(point.id)).map(point=>[point.id,point]));
-  const previous=state.route.map(id=>pointById.get(id)).filter(Boolean),endpoint=previous.at(-1);
-  if(!endpoint||endpoint.type!=='extract')return false;
+  const graphNodeIds=new Set(graph.nodes.map(node=>node.id)),pointById=new Map(layerPoints.filter(point=>graphNodeIds.has(point.id)).map(point=>[point.id,point]));
   const visited=new Set(current().visitedPointIds||[]);
   const targets=previous.slice(0,-1).filter(point=>point.id!==snap.node.id&&point.type!=='spawn'&&point.type!=='landmark'&&point.type!=='player'&&point.type!=='extract'&&!visited.has(point.id));
   const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,snap.node,targets,window.NovaWalkableRouteGraph);
