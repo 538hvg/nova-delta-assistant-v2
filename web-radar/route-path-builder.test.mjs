@@ -126,3 +126,14 @@ test('automatic route eligibility rejects unverified, community, legacy, and mis
  assert.equal(check(eligible,{imageKey:'image-a',mode:'normal'}),false);
  assert.equal(check(eligible,{imageKey:'image-a',layerId:'L1'}),false);
 });
+
+test('road-aware routing rejects target points bound to stale floor image or mode',()=>{
+ const g=graph();
+ const staleImage={id:'loot',type:'loot',layerId:'',coordinateImageKey:'old-image'};
+ const staleFloor={id:'loot',type:'loot',layerId:'1F',coordinateImageKey:'img'};
+ const wrongMode={id:'loot',type:'loot',layerId:'',coordinateImageKey:'img',mode:'confidential'};
+ const endpoint={id:'exit',type:'extract',layerId:'',coordinateImageKey:'img',mode:'normal'};
+ assert.equal(globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[staleImage],endpoint,{id:'spawn'},[],api).status,'identity-mismatch');
+ assert.equal(globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[staleFloor],endpoint,{id:'spawn'},[],api).status,'identity-mismatch');
+ assert.equal(globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[wrongMode],endpoint,{id:'spawn'},[],api).status,'identity-mismatch');
+});
