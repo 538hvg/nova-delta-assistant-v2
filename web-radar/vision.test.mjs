@@ -379,6 +379,17 @@ test('transforms compass headings through a rotated map calibration',()=>{
   assert.ok(Math.abs(api.transformHeading(rotated,0)-90)<1e-8);
   assert.ok(Math.abs(api.transformHeading(rotated,90)-180)<1e-8);
 });
+test('transforms compass headings through non-uniform affine scale and shear',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:1.7,b:.35,d:-.2,e:.8};
+  for(const heading of [0,37,90,181,270]){
+    const angle=heading*Math.PI/180,vx=Math.sin(angle),vy=-Math.cos(angle);
+    const x=transform.a*vx+transform.b*vy,y=transform.d*vx+transform.e*vy;
+    const expected=(Math.atan2(x,-y)*180/Math.PI+360)%360;
+    const actual=api.transformHeading(transform,heading);
+    assert.ok(Math.abs(((actual-expected+540)%360)-180)<1e-8,'heading '+heading+' must follow the full affine basis');
+  }
+});
 test('heading filter smooths across the zero-degree boundary',()=>{
   const filter=globalThis.NovaMinimapVision.createHeadingFilter({alpha:.5});
   assert.equal(filter.update(359),359);
