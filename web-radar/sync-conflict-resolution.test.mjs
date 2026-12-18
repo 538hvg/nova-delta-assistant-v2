@@ -14,3 +14,13 @@ test('route-edge conflicts require an explicit whole-map choice and never blend 
 test('recovery prefers the local map preserved in the conflict snapshot over an older draft',()=>{const s=makeSnapshot();s.savedAt=3000;s.editVersion=8;const olderDraft={schemaVersion:1,pin:s.pin,origin:s.origin,map:'航天基地',dirtyMapNames:['零号大坝','巴克什'],maps:{'零号大坝':{points:[{id:'stale'}],route:[]},'巴克什':{points:[{id:'other'}],route:[]}},savedAt:2000,editVersion:7};const recovered=globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,olderDraft,{pin:s.pin,origin:s.origin});assert.equal(recovered.maps['零号大坝'].points[0].id,'local');assert.equal(recovered.maps['长弓溪谷'].points[0].id,'local2');assert.equal(recovered.maps['巴克什'].points[0].id,'other');assert.deepEqual([...recovered.dirtyMapNames].sort(),['巴克什','零号大坝','长弓溪谷'].sort());assert.equal(recovered.savedAt,3000);assert.equal(recovered.editVersion,8)});
 test('recovery rejects a conflict snapshot from another room',()=>{const s=makeSnapshot();assert.throws(()=>globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,null,{pin:'87654321'}),/wrong-room/)});
 test('recovery rebuilds a missing ordinary draft entirely from the durable conflict snapshot',()=>{const s=makeSnapshot();s.savedAt=4000;s.editVersion=11;const recovered=globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,null,{pin:s.pin,origin:s.origin});assert.equal(recovered.pin,s.pin);assert.equal(recovered.origin,s.origin);assert.equal(recovered.maps['零号大坝'].points[0].id,'local');assert.equal(recovered.maps['长弓溪谷'].points[0].id,'local2');assert.deepEqual(recovered.dirtyMapNames,['零号大坝','长弓溪谷']);assert.equal(recovered.savedAt,4000);assert.equal(recovered.editVersion,11)});
+
+test('recovered draft is detached from the durable conflict snapshot',()=>{
+  const s=makeSnapshot();
+  const recovered=globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,null,{pin:s.pin,origin:s.origin});
+  recovered.maps['零号大坝'].points[0].id='edited-after-restore';
+  recovered.maps['长弓溪谷'].route.push({from:'x',to:'y'});
+  assert.equal(s.localMaps['零号大坝'].points[0].id,'local');
+  assert.deepEqual(s.localMaps['长弓溪谷'].route,[]);
+  assert.equal(s.remoteState.maps['零号大坝'].points[0].id,'remote');
+});
