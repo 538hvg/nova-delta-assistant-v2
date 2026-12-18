@@ -59,6 +59,19 @@ function execute(command){
   const route=window.NovaRouteStatus;
   say(route?.extraction?'当前路线选择的最终撤离点是'+route.extraction.name+'。':'当前路线尚未选择最终撤离点。','navigation');break;
  }
+ case 'visited_points':{
+  const route=window.NovaRouteStatus;
+  if(!route||route.status==='no-route'){say('当前没有活动路线记录。','navigation');break}
+  const names=(route.visitedPoints||[]).map(point=>point.name);
+  say(names.length?'已经访问的点位有：'+names.slice(0,8).join('、')+(names.length>8?'，另外还有'+(names.length-8)+'个点位。':'。'):'当前路线还没有已确认访问的物资或门禁点。','navigation');break;
+ }
+ case 'tracking_help':{
+  const route=window.NovaRouteStatus;
+  if(route?.trackingState==='lost'||route?.status==='position-lost')say('定位中断了。原路线目标和最终撤离点会保留；先等待电脑端恢复可靠定位，恢复后雷达会继续导航。定位未恢复前不要把旧位置当成当前位置。','navigation');
+  else if(route?.hasPosition)say('当前雷达有可用定位。若之后定位中断，原路线目标和撤离点会保留，等待电脑端恢复定位即可继续导航。','navigation');
+  else say('目前没有可靠的实时定位。请检查电脑端采集是否运行、地图和楼层是否匹配；定位恢复前不要依赖路线指示盲走。','navigation');
+  break;
+ }
  case 'navigate_extract':
   $('routeBuild')?.click();say('已请求规划当前目标路线。请在目标清单中选择并确认撤离点','navigation');break;
  case 'where_am_i':{
