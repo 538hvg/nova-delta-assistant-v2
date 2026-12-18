@@ -63,3 +63,11 @@ test('Zero Dam community coordinates are scoped to normal-mode research only',()
  assert.ok(zeroDam.every(point=>point.verification==='community'),'community coordinates must not be promoted to in-game verified');
  assert.match(catalog.coordinatePolicy.modeScopeNote,/ID.*S12.*未校准|IDs.*S12/i);
 });
+
+
+test('rejects verified points without a bound map-image identity',()=>{
+ const {coordinateImageKey,...unbound}=record;
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...unbound,verification:'verified'}]},[layer]),/已实测点位必须绑定当前地图图片身份/);
+ assert.equal(api.validateCatalog({schemaVersion:1,records:[{...unbound,verification:'community'}]},[layer]).records.length,1,
+  'unverified community leads may be retained without becoming navigable points');
+});
