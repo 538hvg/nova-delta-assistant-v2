@@ -248,6 +248,16 @@ test('phone telemetry requires an exact match with the PC source map image ident
   assert.equal(api.isTelemetryImageCompatible({},imageKey),false);
   assert.equal(api.isTelemetryImageCompatible({coordinateImageKey:imageKey},''),false);
 });
+test('telemetry is accepted only for the exact active map, floor, and coordinate image',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const packet={map:'零号大坝',layerId:'admin-1f',coordinateImageKey:'image:zero:1'};
+  assert.equal(api.isTelemetryForCurrentView(packet,'零号大坝','admin-1f','image:zero:1'),true);
+  assert.equal(api.isTelemetryForCurrentView(packet,'长弓溪谷','admin-1f','image:zero:1'),false,'another map must be rejected');
+  assert.equal(api.isTelemetryForCurrentView(packet,'零号大坝','admin-2f','image:zero:1'),false,'another floor must be rejected');
+  assert.equal(api.isTelemetryForCurrentView(packet,'零号大坝','admin-1f','image:zero:2'),false,'another coordinate image must be rejected');
+  assert.equal(api.isTelemetryForCurrentView({...packet,layerId:null},'零号大坝','','image:zero:1'),true,'base-map layer identity is normalized');
+});
+
 test('view changes clear stale PC live markers but preserve manual markers',()=>{
   const api=globalThis.NovaMinimapVision;
   assert.equal(api.clearLivePlayerOnViewChange({source:'PC游戏画面',sourceId:'pc-a',capturedAt:9000}),null);
