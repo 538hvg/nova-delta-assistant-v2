@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './route-progress.js';
+const derive=globalThis.NovaRouteProgress.deriveRouteProgress;
+const points=[
+ {id:'loot-a',name:'行政楼保险柜',type:'loot'},
+ {id:'key-a',name:'门禁卡点',type:'key'},
+ {id:'exit-a',name:'北侧撤离点',type:'extract'}
+];
+test('route progress distinguishes an active route from no route',()=>{
+ const result=derive({points,routeIds:[],visitedIds:[],hasPosition:false});
+ assert.equal(result.status,'no-route');
+ assert.equal(result.nextPoint,null);
+});
+test('route progress reports interruption while preserving remaining goals and extraction',()=>{
+ const result=derive({points,routeIds:['loot-a','key-a','exit-a'],visitedIds:[],trackingState:'lost',hasPosition:false});
+ assert.equal(result.status,'position-lost');
+ assert.equal(result.remainingObjectives,2);
+ assert.equal(result.extraction.id,'exit-a');
+ assert.equal(result.nextPoint.id,'loot-a');
+});
+test('route progress selects the next unvisited target and counts visited loot/key points',()=>{
+ const result=derive({points,routeIds:['key-a','exit-a'],visitedIds:['loot-a'],hasPosition:true});
+ assert.equal(result.status,'navigating');
+ assert.equal(result.visitedCount,1);
+ assert.equal(result.remainingObjectives,1);
+ assert.equal(result.nextPoint.id,'key-a');
+ assert.equal(result.extraction.id,'exit-a');
+});
+test('route progress labels extraction as the next stop only after all loot goals are done',()=>{
+ const result=derive({points,routeIds:['exit-a'],visitedIds:['loot-a','key-a'],hasPosition:true});
+ assert.equal(result.status,'extraction-next');
+ assert.equal(result.nextPoint.type,'extract');
+ assert.equal(result.remainingObjectives,0);
+});
+test('route progress waits for position rather than pretending navigation is active',()=>{
+ const result=derive({points,routeIds:['loot-a','exit-a'],visitedIds:[],hasPosition:false});
+ assert.equal(result.status,'waiting-position');
+ assert.equal(result.nextPoint.id,'loot-a');
+});
