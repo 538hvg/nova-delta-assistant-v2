@@ -46,6 +46,13 @@ assert.ok(html.includes("v.revision<=syncRevision"),'SSE reconnect snapshots mus
 assert.ok(html.includes("if(r.status===409)"),'revision conflicts must merge the latest server workspace before retrying');
 assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must advance the client revision even when their workspace echo is skipped');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
+assert.ok(html.includes('conflictBlocked=false'),'workspace sync must track unresolved revision conflicts');
+assert.ok(html.includes('if(!pin||syncInFlight||conflictBlocked)return'),'automatic workspace writes must stop while a conflict is unresolved');
+assert.ok(html.includes("':conflict',conflictSnapshot)"),'409 conflicts must persist a separate snapshot containing both local and remote versions');
+assert.ok(html.includes('conflictDraft.remoteState&&conflictDraft.localMaps'),'conflict recovery must validate the persisted two-sided snapshot');
+assert.ok(html.includes('maps:conflictDraft.localMaps'),'conflict recovery must restore the local side even if the ordinary draft write had not completed');
+assert.ok(html.includes('if(conflictBlocked)return'),'incoming remote workspace events must not mutate an unresolved local conflict');
+assert.ok(html.includes('if(generation!==connectGeneration||conflictBlocked||!Number.isSafeInteger(v.revision)'),'reconnect snapshots must not overwrite an unresolved conflict');
 assert.ok(html.includes('if(localEditVersion===version){const completedDraft=lastDraftSnapshot;dirtyMapNames.clear();queueLocalDraftClear(session,version,completedDraft)}'),'dirty maps and their exact durable draft snapshot must only clear after an unchanged successful sync');
 assert.ok(html.includes('if(saveTimer||syncInFlight||dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state);return}'),'remote snapshots must preserve dirty local maps even while a failed save is waiting for retry');
 assert.ok(html.includes('if(v.state){const restored=await restoreLocalDraft(v.state,{pin,generation});if(generation!==connectGeneration||pin!==sessionPin)return;if(!restored){if(dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state)}else{applyRemote(v.state)}}}else{const restored=await restoreLocalDraft(state,{pin,generation});if(generation!==connectGeneration||pin!==sessionPin)return;if(!restored)mergeBundledCatalog();}'),'initial connection must restore durable drafts only within the captured room and generation');
