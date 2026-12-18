@@ -14,7 +14,7 @@ class FakeElement {
   get lastElementChild() { return this.children.at(-1); }
 }
 
-test('browser voice UI executes map switch and marker commands', () => {
+test('browser voice UI executes map switch and marker commands', async () => {
   const elements = new Map();
   const get = id => { if(!elements.has(id))elements.set(id,new FakeElement()); return elements.get(id); };
   const header = new FakeElement('header');
@@ -81,6 +81,7 @@ test('browser voice UI executes map switch and marker commands', () => {
 
   window.NovaRouteStatus={status:'navigating',trackingState:'available',hasPosition:true,nextPoint:{id:'vault-a',name:'行政楼保险柜'},extraction:{id:'exit-a',name:'东侧撤离点'},remainingObjectives:2,visitedCount:1,visitedPoints:[{id:'loot-a',name:'水泥厂保险柜'},{id:'key-a',name:'行政楼门禁'}],routeStopCount:3};
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'我搜过哪些点'}],{isFinal:true})]});
+  await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('水泥厂保险柜')&&text.includes('行政楼门禁')),'voice must read the actual visited point names');
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'定位丢了怎么办'}],{isFinal:true})]});
   assert.ok(spoken.some(text=>text.includes('原路线目标和最终撤离点会保留')),'tracking recovery advice must explain route preservation');
@@ -90,5 +91,6 @@ test('browser voice UI executes map switch and marker commands', () => {
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'现在在哪一层'}],{isFinal:true})]});
   assert.ok(spoken.some(text=>text.includes('行政楼 二层')),'voice must report current selected floor');
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'本局撤离清单'}],{isFinal:true})]});
+  await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('东侧撤离点')&&text.includes('北部撤离点')),'voice must report only confirmed current-raid exits');
 });
