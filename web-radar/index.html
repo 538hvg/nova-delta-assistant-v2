@@ -295,8 +295,15 @@ function refreshRouteGraphEditor(){
  graph.edges.forEach(edge=>{const a=graph.nodes.find(n=>n.id===edge.from),b=graph.nodes.find(n=>n.id===edge.to),pa=current().points.find(p=>p.id===edge.from),pb=current().points.find(p=>p.id===edge.to),row=document.createElement('div');row.className='point';const meta=document.createElement('div');meta.className='meta';const strong=document.createElement('strong');strong.textContent=(pa?.name||a.id)+' → '+(pb?.name||b.id);const small=document.createElement('small');small.textContent='代价 '+edge.cost+' + 地形 '+(edge.terrainPenalty||0)+' + 危险 '+(edge.dangerPenalty||0)+' · '+(edge.verified?'已核实':'未核实（不导航）')+(edge.source?' · '+edge.source:'')+(edge.oneWay?' · 单向':' · 双向');meta.append(strong,small);const del=document.createElement('button');del.textContent='删';del.onclick=()=>{const deletedAt=Date.now();graph.edgeTombstones=Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[];const tombstone=graph.edgeTombstones.find(item=>item.id===edge.id);if(tombstone)tombstone.deletedAt=deletedAt;else graph.edgeTombstones.push({id:edge.id,deletedAt});graph.edges=graph.edges.filter(e=>e.id!==edge.id);graph.updatedAt=deletedAt;window.NovaRouteGraphStore.putRouteGraph(current(),graph,{map:state.map,mode:graph.mode,season:graph.season});scheduleSync();refreshRouteGraphEditor()};row.append(meta,del);box.append(row)});
 }
 $('raidSpawn').addEventListener('change',()=>{refreshRaidExitHistory();refreshRouteEndpointOptions()});
-$('routeGraphMode').addEventListener('change',()=>{list()});
-$('routeGraphSeason').addEventListener('change',()=>{list()});
+function invalidateRouteForGraphIdentityChange(label){
+ state.routePath=[];
+ lastLiveReroutePosition=null;
+ saveCurrent();
+ $('routeText').textContent=label+'已切换；旧导航线已清除，目标顺序保留。请确认本局撤离清单并按当前路网重新生成路线。';
+ list();draw();scheduleSync();
+}
+$('routeGraphMode').addEventListener('change',()=>{invalidateRouteForGraphIdentityChange('行动模式')});
+$('routeGraphSeason').addEventListener('change',()=>{invalidateRouteForGraphIdentityChange('赛季')});
 $('routeGraphLoad').onclick=()=>{const season=$('routeGraphSeason').value.trim();if(!season){$('routeGraphStatus').textContent='请填写赛季标识';return}const graph=selectedRouteGraph();if(!graph){$('routeGraphStatus').textContent='没有找到这套路网；先点击“同步当前图层点位”建立节点';refreshRouteGraphEditor();return}try{window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season});$('routeGraphStatus').textContent='已加载 '+graph.nodes.length+' 个节点、'+graph.edges.length+' 段道路；自动寻路只使用已核实道路。';refreshRouteGraphEditor()}catch(error){$('routeGraphStatus').textContent='路网校验失败：'+error.message}};
 $('routeGraphSyncNodes').onclick=()=>{
  if(!mapCoordinatesReady()){$('routeGraphStatus').textContent='当前底图 / 楼层图未通过加载校验，不能生成路网节点';return}
