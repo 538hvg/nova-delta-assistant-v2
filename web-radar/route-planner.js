@@ -6,7 +6,7 @@
     for(const point of points){total+=distance(previous,point);previous=point}
     return total;
   }
-  function priorityRank(point){return ({valuable:0,card:1,outdoor:2,other:3})[point?.category]??4}
+  function priorityRank(point){if(point?.type==='key')return 1;return ({valuable:0,card:1,outdoor:2,other:3})[point?.category]??4}
   function buildRoute(points,origin,endpointId){
     const remaining=points.slice(),ordered=[];
     let endpoint=null;
