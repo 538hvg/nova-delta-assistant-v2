@@ -414,6 +414,9 @@ assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;sa
 assert.ok(radarHtml.includes('const telemetryLosses=new Map()'), 'browser must remember source loss fences for delayed telemetry');
 assert.ok(radarHtml.includes('isTelemetryAfterSourceLoss(v,telemetryLosses.get(v.sourceId))'), 'browser must reject delayed samples from a source already marked lost');
 assert.ok(radarHtml.includes('telemetryLosses.set(v.sourceId,{sourceId:v.sourceId,capturedAt:v.capturedAt})'), 'browser must record each source loss timestamp before accepting later samples');
+assert.ok(radarHtml.includes('let captureSourceId=sourceId'), 'PC capture must track a session-specific telemetry source identity');
+assert.ok(radarHtml.includes("resetTrackingState();captureSourceId=crypto.randomUUID?.()||String(Math.random())"), 'starting a new PC capture must retire the previous source before creating a fresh identity');
+assert.ok(radarHtml.includes('sourceId:captureSourceId,capturedAt:filtered.timestamp'), 'position samples must be tagged with the active capture-session identity');
 assert.ok(radarHtml.includes("function stopCapture(){captureGeneration++;previewLoopGeneration++;previewFramePending=false;resetTrackingState();state.player=null;current().player=null;state.routePath=[];lastLiveReroutePosition=null;saveCurrent();$('routeText').textContent='PC采集已停止，实时定位和旧导航路径已清除；等待重新共享游戏窗口。';$('deviceInfo').textContent='PC采集已停止 · 等待重新连接';draw();scheduleSync();"), 'stopping or ending PC capture must immediately clear the local live player and stale route before relying on network telemetry');
 assert.ok(radarHtml.includes('dirtyMapNames.clear()'), 'successful synchronization should clear the dirty-map set only when no newer edits exist');
 assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
