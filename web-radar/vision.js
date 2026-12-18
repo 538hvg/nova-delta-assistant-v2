@@ -447,6 +447,11 @@
     // Keep one live PC source authoritative; only hand over after its marker expires.
     return !isFreshTelemetry(current,null,now,maxAge);
   }
+  function isTelemetryAfterSourceLoss(next,lost){
+    if(!next||!lost||typeof next.sourceId!=='string'||next.sourceId!==lost.sourceId||
+      !Number.isFinite(next.capturedAt)||!Number.isFinite(lost.capturedAt))return true;
+    return next.capturedAt>lost.capturedAt;
+  }
   function isCurrentTelemetryLoss(lost,current,map,layerId) {
     if(!lost||!current||typeof lost.sourceId!=='string'||lost.sourceId!==current.sourceId||
       !Number.isFinite(lost.capturedAt)||(Number.isFinite(current.capturedAt)&&lost.capturedAt<current.capturedAt))return false;
@@ -552,5 +557,5 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={isTelemetryImageCompatible,detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,shouldAcceptTelemetrySource,clearLivePlayerOnViewChange,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+  root.NovaMinimapVision={isTelemetryImageCompatible,detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,isTelemetryAfterSourceLoss,shouldAcceptTelemetrySource,clearLivePlayerOnViewChange,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
