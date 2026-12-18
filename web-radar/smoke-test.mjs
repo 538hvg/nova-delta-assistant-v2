@@ -719,27 +719,27 @@ try {
   const invalidLayerWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[{id:'bad-layer',name:'bad',type:'loot',x:.2,y:.3,layerId:'not-in-manifest'}], route:[], player:null } } };
   const invalidLayerSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sourceId:'test-client',state:invalidLayerWorkspace})
+    body:JSON.stringify({sourceId:'test-client',baseRevision:0,state:invalidLayerWorkspace})
   });
   assert.equal(invalidLayerSave.status,400,'server must reject unknown floor layer IDs');
   const wrongMapLayerWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[{id:'wrong-map-layer',name:'bad',type:'loot',x:.2,y:.3,layerId:'longbow-radar-1f'}], route:[], player:null } } };
   const wrongMapLayerSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sourceId:'test-client',state:wrongMapLayerWorkspace})
+    body:JSON.stringify({sourceId:'test-client',baseRevision:0,state:wrongMapLayerWorkspace})
   });
   assert.equal(wrongMapLayerSave.status,400,'server must reject a floor layer belonging to another map');
 
   const wrongMapCurrentFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, layerId:'longbow-radar-1f', points:[], route:[], player:null } } };
   const wrongMapCurrentFloorSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sourceId:'wrong-current-floor-test',state:wrongMapCurrentFloorWorkspace})
+    body:JSON.stringify({sourceId:'wrong-current-floor-test',baseRevision:0,state:wrongMapCurrentFloorWorkspace})
   });
   assert.equal(wrongMapCurrentFloorSave.status,400,'server must reject a current floor belonging to another map');
 
   const wrongMapPlayerFloorWorkspace = { map:'零号大坝', maps:{ '零号大坝':{ image:null, points:[], route:[], player:{x:.4,y:.5,layerId:'longbow-radar-1f'} } } };
   const wrongMapPlayerFloorSave = await fetch(base + '/api/state?pin=' + pin, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sourceId:'wrong-player-floor-test',state:wrongMapPlayerFloorWorkspace})
+    body:JSON.stringify({sourceId:'wrong-player-floor-test',baseRevision:0,state:wrongMapPlayerFloorWorkspace})
   });
   assert.equal(wrongMapPlayerFloorSave.status,400,'server must reject a player marker floor belonging to another map');
 
@@ -762,35 +762,35 @@ try {
   assert.deepEqual(transitionLoaded.state.maps['长弓溪谷'].transitions,validTransitionState.maps['长弓溪谷'].transitions,'verified floor transitions should survive workspace GET round-trip');
   const invalidTransitionKindState=JSON.parse(JSON.stringify(validTransitionState));
   invalidTransitionKindState.maps['长弓溪谷'].transitions[0].kind='teleporter';
-  const invalidTransitionKindSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-transition-kind-test',state:invalidTransitionKindState})});
+  const invalidTransitionKindSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-transition-kind-test',baseRevision:2,state:invalidTransitionKindState})});
   assert.equal(invalidTransitionKindSave.status,400,'server must reject unsupported floor transition kinds');
   const duplicateTransitionIdState=JSON.parse(JSON.stringify(validTransitionState));
   duplicateTransitionIdState.maps['长弓溪谷'].transitions.push({...duplicateTransitionIdState.maps['长弓溪谷'].transitions[0],from:'transition-b',to:'transition-a'});
-  const duplicateTransitionIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-transition-id-test',state:duplicateTransitionIdState})});
+  const duplicateTransitionIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-transition-id-test',baseRevision:2,state:duplicateTransitionIdState})});
   assert.equal(duplicateTransitionIdSave.status,400,'server must reject duplicate transition IDs');
   const duplicatePointIdState=JSON.parse(JSON.stringify(validTransitionState));
   duplicatePointIdState.maps['长弓溪谷'].points.push({...duplicatePointIdState.maps['长弓溪谷'].points[0]});
-  const duplicatePointIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-point-id-test',state:duplicatePointIdState})});
+  const duplicatePointIdSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'duplicate-point-id-test',baseRevision:2,state:duplicatePointIdState})});
   assert.equal(duplicatePointIdSave.status,400,'server must reject duplicate point IDs');
   const danglingRouteState=JSON.parse(JSON.stringify(validTransitionState));
   danglingRouteState.maps['长弓溪谷'].route=['missing-point'];
-  const danglingRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'dangling-route-test',state:danglingRouteState})});
+  const danglingRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'dangling-route-test',baseRevision:2,state:danglingRouteState})});
   assert.equal(danglingRouteSave.status,400,'server must reject routes referencing missing points');
   const mixedFloorRouteState=JSON.parse(JSON.stringify(validTransitionState));
   mixedFloorRouteState.maps['长弓溪谷'].route=['transition-a','transition-b'];
-  const mixedFloorRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'mixed-floor-route-test',state:mixedFloorRouteState})});
+  const mixedFloorRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'mixed-floor-route-test',baseRevision:2,state:mixedFloorRouteState})});
   assert.equal(mixedFloorRouteSave.status,400,'server must reject ordinary routes that mix coordinates from different floors');
   const invalidLayerTransitionState=JSON.parse(JSON.stringify(validTransitionState));
   invalidLayerTransitionState.maps['长弓溪谷'].points[0].layerId='not-registered-layer';
-  const invalidLayerTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-layer-transition-test',state:invalidLayerTransitionState})});
+  const invalidLayerTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-layer-transition-test',baseRevision:2,state:invalidLayerTransitionState})});
   assert.equal(invalidLayerTransitionSave.status,400,'server must reject transitions referencing unregistered floor layers');
   const sameFloorState=JSON.parse(JSON.stringify(validTransitionState));
   sameFloorState.maps['长弓溪谷'].points[1].layerId='longbow-radar-1f';
-  const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',state:sameFloorState})});
+  const sameFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'same-floor-test',baseRevision:2,state:sameFloorState})});
   assert.equal(sameFloorSave.status,400,'server must reject transitions whose endpoints are on the same floor');
   const missingTransitionState=JSON.parse(JSON.stringify(validTransitionState));
   missingTransitionState.maps['长弓溪谷'].transitions[0].to='missing-point';
-  const missingTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-transition-test',state:missingTransitionState})});
+  const missingTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-transition-test',baseRevision:2,state:missingTransitionState})});
   assert.equal(missingTransitionSave.status,400,'server must reject transitions referencing missing points');
 
 
@@ -834,6 +834,7 @@ try {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       sourceId: 'invalid-coordinate-test',
+      baseRevision: 3,
       state: { map: '零号大坝', maps: { '零号大坝': {
         image: null, route: [], player: null,
         points: [{ id: 'bad-point', name: 'Bad point', type: 'loot', x: 1.5, y: 0.5 }]
@@ -894,6 +895,7 @@ try {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
       sourceId: 'invalid-point-metadata-test',
+      baseRevision: 5,
       state: { map: '零号大坝', maps: { '零号大坝': {
         image: null, route: [], player: null,
         points: [{ ...metadataPoint, id: 'invalid-mode', mode: 'nightmare' }]
@@ -1038,13 +1040,13 @@ try {
   assert.deepEqual(graphLoaded.state.maps['零号大坝'].routeGraphs[0],routeGraph,'route graph should survive synchronized workspace persistence');
   const staleGraphWorkspace=JSON.parse(JSON.stringify(graphWorkspace));
   staleGraphWorkspace.maps['零号大坝'].routeGraphs[0].nodes[0].coordinateImageKey='stale-image-identity';
-  const staleGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'stale-route-graph-test',state:staleGraphWorkspace})});
+  const staleGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'stale-route-graph-test',baseRevision:6,state:staleGraphWorkspace})});
   assert.equal(staleGraphSave.status,400,'server must reject route graph nodes bound to a different image identity');
   const unverifiedTransitionWorkspace=JSON.parse(JSON.stringify(graphWorkspace));
   unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].coordinateImageKeys['zero-dam-1f']='zero-dam-1f-image';
   unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].nodes.push({id:'graph-upper',x:.2,y:.2,layerId:'zero-dam-1f',coordinateImageKey:'zero-dam-1f-image',source:'smoke-test'});
   unverifiedTransitionWorkspace.maps['零号大坝'].routeGraphs[0].edges.push({id:'unverified-stairs',from:'graph-a',to:'graph-upper',kind:'transition',verified:false,cost:2});
-  const unverifiedTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'unverified-route-transition-test',state:unverifiedTransitionWorkspace})});
+  const unverifiedTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'unverified-route-transition-test',baseRevision:6,state:unverifiedTransitionWorkspace})});
   assert.equal(unverifiedTransitionSave.status,400,'server must reject unverified cross-floor transitions from the automatic route graph');
 
   console.log('NOVA Web Radar smoke tests passed: route planner, route graph persistence, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
