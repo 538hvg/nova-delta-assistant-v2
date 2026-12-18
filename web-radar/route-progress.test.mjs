@@ -11,6 +11,7 @@ test('route progress distinguishes an active route from no route',()=>{
  const result=derive({points,routeIds:[],visitedIds:[],hasPosition:false});
  assert.equal(result.status,'no-route');
  assert.equal(result.nextPoint,null);
+ assert.equal(result.extractionReminder,false);
 });
 test('route progress reports interruption while preserving remaining goals and extraction',()=>{
  const result=derive({points,routeIds:['loot-a','key-a','exit-a'],visitedIds:[],trackingState:'lost',hasPosition:false});
@@ -27,14 +28,31 @@ test('route progress selects the next unvisited target and counts visited loot/k
  assert.equal(result.nextPoint.id,'key-a');
  assert.equal(result.extraction.id,'exit-a');
 });
+test('stale visited objectives are skipped while extraction remains the final stop',()=>{
+ const result=derive({points,routeIds:['loot-a','key-a','exit-a'],visitedIds:['loot-a'],hasPosition:true});
+ assert.equal(result.nextPoint.id,'key-a');
+ assert.equal(result.remainingObjectives,1);
+ assert.equal(result.routeStopCount,2);
+ assert.equal(result.extraction.id,'exit-a');
+});
 test('route progress labels extraction as the next stop only after all loot goals are done',()=>{
- const result=derive({points,routeIds:['exit-a'],visitedIds:['loot-a','key-a'],hasPosition:true});
+ const result=derive({points,routeIds:['loot-a','key-a','exit-a'],visitedIds:['loot-a','key-a'],hasPosition:true});
  assert.equal(result.status,'extraction-next');
  assert.equal(result.nextPoint.type,'extract');
  assert.equal(result.remainingObjectives,0);
+ assert.equal(result.routeStopCount,1);
+ assert.equal(result.extractionReminder,true);
+ assert.match(result.label,/物资目标已完成/);
 });
 test('route progress waits for position rather than pretending navigation is active',()=>{
  const result=derive({points,routeIds:['loot-a','exit-a'],visitedIds:[],hasPosition:false});
  assert.equal(result.status,'waiting-position');
  assert.equal(result.nextPoint.id,'loot-a');
+ assert.equal(result.extractionReminder,false);
+});
+test('completed objectives without a selected extraction do not claim an extraction reminder',()=>{
+ const result=derive({points,routeIds:['loot-a','key-a'],visitedIds:['loot-a','key-a'],hasPosition:true});
+ assert.equal(result.status,'no-route');
+ assert.equal(result.nextPoint,null);
+ assert.equal(result.extractionReminder,false);
 });
