@@ -34,7 +34,8 @@
   }
   function graphIdentity(graph){return graph.map+'::'+graph.mode+'::'+graph.season}
   function sameCoordinateIdentity(a,b){
-    return JSON.stringify(a.coordinateImageKeys||{})===JSON.stringify(b.coordinateImageKeys||{});
+    const stable=value=>Object.entries(value||{}).sort(([a],[b])=>a.localeCompare(b));
+    return JSON.stringify(stable(a.coordinateImageKeys))===JSON.stringify(stable(b.coordinateImageKeys));
   }
   function mergeOneRouteGraph(localGraph,remoteGraph,pointIds,pointTombstones){
     if(!sameCoordinateIdentity(localGraph,remoteGraph)){
@@ -62,7 +63,15 @@
         edges:(Array.isArray(graph.edges)?graph.edges:[]).filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to))
       });
     }
-    return [...byKey.values()].slice(-18);
+    return [...byKey.values()].map(graph=>{
+      const nodes=(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>pointIds.has(node.id));
+      const ids=new Set(nodes.map(node=>node.id));
+      const edgeTombstones=Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[];
+      const tombstoneById=new Map(edgeTombstones.map(item=>[item.id,item.deletedAt]));
+      const edges=(Array.isArray(graph.edges)?graph.edges:[]).filter(edge=>ids.has(edge.from)&&ids.has(edge.to)&&
+        (!tombstoneById.has(edge.id)||(Number.isFinite(edge.updatedAt)?edge.updatedAt:0)>tombstoneById.get(edge.id)));
+      return {...graph,nodes,edges,edgeTombstones};
+    }).slice(-18);
   }
   function mergeRemotePreservingLocalMaps(local,remote,dirtyMapNames){
     if(!local||typeof local!=='object'||!remote||typeof remote!=='object'||
