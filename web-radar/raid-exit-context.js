@@ -23,8 +23,8 @@ function validateRaidExitContext(context,{map,mode,season,points}={}){
  for(const id of context.availableExitIds){const exit=byId.get(id);if(exit?.type!=='extract'||!pointMatchesRaidMode(exit,context.mode))throw new Error('本局撤离清单引用了无效或其他模式的撤离点：'+id)}
  return context;
 }
-function createRaidExitContext({map,mode,season,raidId=null,spawnPointId=null,availableExitIds,confirmed=false}){
- return {schemaVersion:1,raidId,map,mode,season,spawnPointId,availableExitIds:[...new Set(availableExitIds||[])],source:'in-raid-exit-panel',confirmed:confirmed===true};
+function createRaidExitContext({map,mode,season,raidId=null,spawnPointId=null,availableExitIds,confirmed=false,confirmedAt=Date.now()}){
+ return {schemaVersion:1,raidId,map,mode,season,spawnPointId,availableExitIds:[...new Set(availableExitIds||[])],source:'in-raid-exit-panel',confirmed:confirmed===true,confirmedAt};
 }
 function isAllowedExit(result,endpointId){return !!result&&result.status==='confirmed'&&typeof endpointId==='string'&&result.exits.some(point=>point.id===endpointId)}
 function resolveRaidOrigin({activePlayer=null,raidContext=null,points=[],layerId=''}={}){
