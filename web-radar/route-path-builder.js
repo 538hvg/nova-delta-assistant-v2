@@ -45,9 +45,14 @@ function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,gr
  const priorityOf=typeof options.priorityOf==='function'?options.priorityOf:defaultPriority;
  const detourRatio=Number.isFinite(options.detourRatio)?Math.max(0,Math.min(3,options.detourRatio)):0.5;
  const detourFloor=Number.isFinite(options.detourFloor)?Math.max(0,options.detourFloor):0.15;
- const nodeIds=new Set((graph.nodes||[]).map(node=>node.id));
+ const graphNodes=new Map((graph.nodes||[]).map(node=>[node.id,node]));
  const objectives=targets.filter(point=>point&&point.id!==endpoint.id);
- for(const point of [...objectives,endpoint])if(!nodeIds.has(point.id))return {status:'missing-node',pointId:point.id};
+ for(const point of [...objectives,endpoint]){
+  const node=graphNodes.get(point.id);
+  if(!node)return {status:'missing-node',pointId:point.id};
+  if((point.layerId!=null&&(point.layerId||'')!==(node.layerId||''))||(point.coordinateImageKey!=null&&point.coordinateImageKey!==node.coordinateImageKey))return {status:'identity-mismatch',pointId:point.id};
+  if(point.mode!=null&&point.mode!=='all'&&point.mode!==graph.mode)return {status:'identity-mismatch',pointId:point.id};
+ }
  const start=origin&&nodeIds.has(origin.id)?origin:null;
  const remaining=new Map(objectives.map(point=>[point.id,point]));
  const ordered=[],pathNodes=[],pathEdges=[],warnings=[];
