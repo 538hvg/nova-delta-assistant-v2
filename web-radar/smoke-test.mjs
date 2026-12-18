@@ -520,7 +520,7 @@ for (const [label, mutate] of [
 }
 const workspaceValidatorMatch=radarHtml.match(/function validateWorkspace\(v\)\{[\s\S]*?return v\}/);
 assert.ok(workspaceValidatorMatch,'browser should expose a workspace import validator');
-const validateWorkspace=vm.runInNewContext('('+workspaceValidatorMatch[0]+')',{layerManifest:layerManifest.layers});
+const validateWorkspace=vm.runInNewContext('('+workspaceValidatorMatch[0]+')',{layerManifest:layerManifest.layers,window:{NovaRouteProgress:{pruneCompletedRouteIds:(points,route)=>route},NovaRaidExitHistory:{validateHistory:()=>true},NovaRouteGraphStore:null,NovaMapCoordinateGuard:null}});
 const importFixture={map:'长弓溪谷',maps:{'长弓溪谷':{points:[
   {id:'import-floor-a',name:'1F楼梯口',type:'landmark',x:.2,y:.2,layerId:'longbow-radar-1f'},
   {id:'import-floor-b',name:'2F楼梯口',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
