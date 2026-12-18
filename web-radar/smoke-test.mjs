@@ -65,8 +65,9 @@ assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync m
 assert.ok(html.includes('conflictBlocked=false'),'workspace sync must track unresolved revision conflicts');
 assert.ok(html.includes('if(!pin||syncInFlight||conflictBlocked)return'),'automatic workspace writes must stop while a conflict is unresolved');
 assert.ok(html.includes("':conflict',conflictSnapshot)"),'409 conflicts must persist a separate snapshot containing both local and remote versions');
-assert.ok(html.includes('conflictDraft.remoteState&&conflictDraft.localMaps'),'conflict recovery must validate the persisted two-sided snapshot');
-assert.ok(html.includes('maps:conflictDraft.localMaps'),'conflict recovery must restore the local side even if the ordinary draft write had not completed');
+const conflictRecoverySource=await readFile(path.join(root,'sync-conflict-resolution.js'),'utf8');
+assert.ok(conflictRecoverySource.includes('function buildRecoveryDraft(snapshot,draft,expected)')&&conflictRecoverySource.includes('validateSnapshot(snapshot,expected)'),'conflict recovery helper must validate the persisted two-sided snapshot');
+assert.ok(conflictRecoverySource.includes('maps[name]=clone(snapshot.localMaps[name])')&&html.includes('buildRecoveryDraft(conflictDraft,draft'),'conflict recovery must restore the local side even if the ordinary draft write had not completed');
 assert.ok(html.includes('if(conflictBlocked)return'),'incoming remote workspace events must not mutate an unresolved local conflict');
 assert.ok(html.includes('if(generation!==connectGeneration||conflictBlocked||!Number.isSafeInteger(v.revision)'),'reconnect snapshots must not overwrite an unresolved conflict');
 assert.ok(html.includes('id="syncConflictPanel"')&&html.includes('id="syncConflictChoices"'),'same-map conflicts must have a visible resolution panel');
