@@ -27,16 +27,16 @@
         "containerTypeExamples": ["保险柜", "服务器", "电脑"]
       },
       "regionClaims": [
-        {"region": "行政楼", "normalAndConfidentialAggregate": 20},
-        {"region": "大变电站", "normalAndConfidentialAggregate": 5},
-        {"region": "水泥厂", "normalAndConfidentialAggregate": 6},
-        {"region": "军营", "normalAndConfidentialAggregate": 2},
-        {"region": "游客中心", "normalAndConfidentialAggregate": 4},
-        {"region": "小变电站", "normalAndConfidentialAggregate": 1}
+        {"region": "行政楼", "displayedRegionCount": 20},
+        {"region": "大变电站", "displayedRegionCount": 5},
+        {"region": "水泥厂", "displayedRegionCount": 6},
+        {"region": "军营", "displayedRegionCount": 2},
+        {"region": "游客中心", "displayedRegionCount": 4},
+        {"region": "小变电站", "displayedRegionCount": 1}
       ],
       "evidenceStatus": "COMMUNITY_AGGREGATE_UNVERIFIED",
       "limitations": [
-        "Counts are source-reported mode aggregates, not individually enumerated coordinates.",
+        "Mode totals are reported separately as Normal 38 and Confidential 35. The displayed regional counts are retained as shown by the page and are not asserted to be per-mode counts.",
         "Do not infer room interiors, exact door positions, floor assignments, or walkable access routes from the regional totals.",
         "Source's current page may change; preserve retrieval date and recheck before production promotion."
       ],
