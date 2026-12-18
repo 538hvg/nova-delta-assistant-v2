@@ -426,6 +426,7 @@ assert.ok(radarHtml.includes("本局撤离记录已清除，旧路线和导航�
 assert.ok(radarHtml.includes('const telemetryLosses=new Map()'), 'browser must remember source loss fences for delayed telemetry');
 assert.ok(radarHtml.includes('isTelemetryAfterSourceLoss(v,telemetryLosses.get(v.sourceId))'), 'browser must reject delayed samples from a source already marked lost');
 assert.ok(radarHtml.includes('telemetryLosses.set(v.sourceId,{sourceId:v.sourceId,capturedAt:v.capturedAt})'), 'browser must record each source loss timestamp before accepting later samples');
+assert.ok(radarHtml.includes('const lossAt=Date.now();if(captureSourceId){telemetryLosses.set(captureSourceId,{sourceId:captureSourceId,capturedAt:lossAt'), 'local tracking resets must immediately fence delayed frames from the retired capture source');
 assert.ok(radarHtml.includes('let captureSourceId=sourceId'), 'PC capture must track a session-specific telemetry source identity');
 assert.ok(radarHtml.includes("track.addEventListener('ended',()=>{if(generation===captureGeneration&&captureStream===selectedStream)stopCapture()},{once:true})"), 'a delayed ended event from an old capture must not stop a newer capture session');
 assert.ok(radarHtml.includes("resetTrackingState();captureSourceId=crypto.randomUUID?.()||String(Math.random())"), 'starting a new PC capture must retire the previous source before creating a fresh identity');
