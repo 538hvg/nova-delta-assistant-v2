@@ -88,10 +88,12 @@ test('browser voice UI executes map switch and marker commands', async () => {
   assert.ok(spoken.some(text=>text.includes('原路线目标和最终撤离点会保留')),'tracking recovery advice must explain route preservation');
   window.NovaRouteStatus.map='零号大坝';window.NovaRouteStatus.floor={building:'行政楼',floor:'二层',label:'行政楼 二层'};window.NovaRouteStatus.raidExitStatus='confirmed';window.NovaRouteStatus.raidExits=[{id:'exit-a',name:'东侧撤离点'},{id:'exit-b',name:'北部撤离点'}];
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'当前地图是什么'}],{isFinal:true})]});
-  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'现在在哪一层'}],{isFinal:true})]});
-  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'本局撤离清单'}],{isFinal:true})]});
   await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('当前地图是零号大坝')),'voice must report current map');
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'现在在哪一层'}],{isFinal:true})]});
+  await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('行政楼 二层')),'voice must report current selected floor');
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'本局撤离清单'}],{isFinal:true})]});
+  await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('东侧撤离点')&&text.includes('北部撤离点')),'voice must report only confirmed current-raid exits');
 });
