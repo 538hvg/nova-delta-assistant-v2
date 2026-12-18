@@ -287,7 +287,7 @@ $('routeGraphAddEdge').onclick=()=>{
  graph.updatedAt=Date.now();
  try{window.NovaRouteGraphStore.putRouteGraph(current(),graph,{map:state.map,mode:graph.mode,season:graph.season});scheduleSync();refreshRouteGraphEditor();$('routeGraphStatus').textContent='道路已保存：'+(verified?'已核实，可参与 A*':'未核实，仅保存为候选，不参与 A*')}catch(error){graph.edges.pop();$('routeGraphStatus').textContent='道路保存失败：'+error.message}
 };
-['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{refreshRouteGraphEditor();refreshTransitionEditor();$('routeGraphStatus').textContent='模式或赛季已切换；点击“加载当前路网”读取对应数据'}));
+['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();refreshRouteGraphEditor();refreshTransitionEditor();$('routeGraphStatus').textContent='模式或赛季已切换；旧 A* 路径已清除，点击“加载当前路网”读取对应数据后重新规划'}));
 $('layerRouteBuild').onclick=()=>{
  const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),from=$('transitionFrom').value,to=$('transitionTo').value,points=transitionPoints(mode);
  if(!season){$('layerRouteText').textContent='请先填写当前赛季';return}
