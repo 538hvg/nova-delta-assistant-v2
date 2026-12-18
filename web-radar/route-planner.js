@@ -6,6 +6,7 @@
     for(const point of points){total+=distance(previous,point);previous=point}
     return total;
   }
+  function priorityRank(point){return ({valuable:0,card:1,outdoor:2,other:3})[point?.category]??4}
   function buildRoute(points,origin,endpointId){
     const remaining=points.slice(),ordered=[];
     let endpoint=null;
@@ -17,11 +18,14 @@
     let current=origin||null;
     if(!current&&remaining.length){current=remaining.shift();ordered.push(current)}
     while(remaining.length){
-      let bestIndex=0,bestDistance=Infinity;
-      for(let i=0;i<remaining.length;i++){
-        const candidate=distance(current,remaining[i]);
-        if(candidate<bestDistance){bestDistance=candidate;bestIndex=i}
-      }
+      let nearestDistance=Infinity;
+      for(const point of remaining)nearestDistance=Math.min(nearestDistance,distance(current,point));
+      // Prefer a higher-value objective only when it is reasonably close to the nearest stop.
+      // Coordinates are normalized; the 0.02 floor avoids unstable ratios at near-zero distances.
+      const detourLimit=nearestDistance*1.25+0.02;
+      const eligible=remaining.map((point,index)=>({point,index,distance:distance(current,point)})).filter(item=>item.distance<=detourLimit+1e-9);
+      eligible.sort((a,b)=>priorityRank(a.point)-priorityRank(b.point)||a.distance-b.distance||String(a.point.id||'').localeCompare(String(b.point.id||'')));
+      const bestIndex=eligible[0]?.index??0;
       current=remaining.splice(bestIndex,1)[0];
       ordered.push(current);
     }
@@ -35,7 +39,9 @@
             const after=k===ordered.length-1?null:ordered[k+1];
             const oldCost=distance(before,ordered[i])+(after?distance(ordered[k],after):0);
             const newCost=distance(before,ordered[k])+(after?distance(ordered[i],after):0);
-            if(newCost+1e-9<oldCost){
+            const segmentRanks=ordered.slice(i,k+1).map(priorityRank);
+            const samePriority=segmentRanks.every(rank=>rank===segmentRanks[0]);
+            if(samePriority&&newCost+1e-9<oldCost){
               const reversed=ordered.slice(i,k+1).reverse();
               ordered.splice(i,k-i+1,...reversed);
               improved=true;
@@ -112,5 +118,5 @@
     return {nodes:path,totalCost:costs.get(endId)};
   }
 
-  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath,routeForLayer,isFloorNavigationLayer};
+  root.NovaRoutePlanner={buildRoute,routeLength,distance,buildLayerPath,routeForLayer,isFloorNavigationLayer,priorityRank};
 })(typeof globalThis!=='undefined'?globalThis:this);
