@@ -86,7 +86,11 @@
     const localStamp=raidSessionStamp(localMap),remoteStamp=raidSessionStamp(remoteMap);
     let winner='local';
     if(remoteStamp>localStamp)winner='remote';
-    else if(remoteStamp===localStamp&&localId!==remoteId&&remoteId>localId)winner='remote';
+    else if(remoteStamp===localStamp&&localId!==remoteId){
+      if(!localId)winner='local';
+      else if(!remoteId)winner='remote';
+      else if(remoteId>localId)winner='remote';
+    }
     const selected=winner==='remote'?remoteMap:localMap;
     const context=selected?.raidContext||null;
     const route=(Array.isArray(selected?.route)?selected.route:[]).filter(id=>pointIds.has(id));
