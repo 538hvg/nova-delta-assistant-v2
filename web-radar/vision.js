@@ -498,12 +498,14 @@
     }
     return {update,reset};
   }
-  // Live PC telemetry is transient: never restore it from a persisted workspace snapshot.
+  // Live PC telemetry and A-star path geometry are transient: never restore them from a persisted workspace snapshot.
   function stripLiveTelemetryPlayers(workspace){
     if(!workspace||typeof workspace!=='object'||!workspace.maps||typeof workspace.maps!=='object')return workspace;
     const maps={...workspace.maps};
     for(const [name,map] of Object.entries(maps)){
-      if(map&&typeof map==='object'&&map.player?.source==='PC游戏画面')maps[name]={...map,player:null};
+      if(map&&typeof map==='object'&&(map.player?.source==='PC游戏画面'||Array.isArray(map.routePath))){
+        maps[name]={...map,player:map.player?.source==='PC游戏画面'?null:map.player,routePath:[]};
+      }
     }
     return {...workspace,maps};
   }
