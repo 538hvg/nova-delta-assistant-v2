@@ -175,6 +175,7 @@ function syncCurrent(){const m=current();state.points=m.points;state.route=m.rou
 function saveCurrent(){const m=current();m.points=state.points;m.route=state.route;m.routePath=state.routePath||[];m.player=state.player}
 function resize(){const r=$('mapShell').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
 function baseImage(){return image}
+let lastRouteVoiceAnnouncementKey='';
 function updateRouteProgress(){
  const el=$('routeProgress');if(!el||!window.NovaRouteProgress)return;
  const message=$('routeText').textContent;
@@ -183,6 +184,24 @@ function updateRouteProgress(){
  const next=progress.nextPoint?'下一站：'+progress.nextPoint.name:'暂无下一站';
  const extraction=progress.extraction?' · 最终撤离：'+progress.extraction.name:'';
  el.textContent=progress.label+' · 已访问 '+progress.visitedCount+' 个物资 / 门禁点 · 待完成目标 '+progress.remainingObjectives+' 个 · '+next+extraction;
+ // Speak only when the execution state or next stop changes; redraws must stay silent.
+ let announcementKey='';
+ let announcement='';
+ if(progress.status==='position-lost'){
+  announcementKey='position-lost';
+  announcement='PC定位中断，当前路线目标和最终撤离点已保留。';
+ }else if(progress.status==='navigating'&&progress.nextPoint){
+  announcementKey='navigating:'+progress.nextPoint.id;
+  announcement='下一站，'+progress.nextPoint.name+'。';
+ }else if(progress.status==='extraction-next'&&progress.extraction){
+  announcementKey='extraction-next:'+progress.extraction.id;
+  announcement='物资目标已完成，下一站是最终撤离点，'+progress.extraction.name+'。';
+ }
+ if(!announcementKey){lastRouteVoiceAnnouncementKey='';return}
+ if(announcementKey!==lastRouteVoiceAnnouncementKey){
+  lastRouteVoiceAnnouncementKey=announcementKey;
+  window.NovaVoiceUI?.say?.(announcement,'navigation');
+ }
 }
 function draw(){
  updateRouteProgress();
