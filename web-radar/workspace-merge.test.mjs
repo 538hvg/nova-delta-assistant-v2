@@ -147,3 +147,53 @@ test('does not combine route graphs that use different base-map identities',()=>
   assert.deepEqual(merged[0].nodes.map(x=>x.id),['b']);
   assert.deepEqual(merged[0].coordinateImageKeys,{'':'hash-b'});
 });
+
+
+test('preserves the dirty map raid context, visited marks, and extraction-terminated objective order',()=>{
+  const local={map:'零号大坝',maps:{'零号大坝':{
+    points:[
+      {id:'loot-a',type:'loot',name:'高价值物资',updatedAt:20},
+      {id:'loot-b',type:'loot',name:'钥匙点',updatedAt:20},
+      {id:'exit-final',type:'extract',name:'最终撤离点',updatedAt:20}
+    ],
+    route:['loot-a','loot-b','exit-final'],
+    routePath:['loot-a','walk-node','loot-b','exit-final'],
+    visitedPointIds:['loot-a'],
+    raidContext:{status:'confirmed',raidId:'raid-live',availableExitIds:['exit-final'],confirmedAt:500},
+    raidSessionId:'raid-live',
+    raidSessionKey:'raid-live-key'
+  }}};
+  const remote={map:'长弓溪谷',revision:21,maps:{
+    '零号大坝':{points:[{id:'remote-point',type:'loot',updatedAt:30}],route:[],visitedPointIds:[]},
+    '长弓溪谷':{points:[{id:'longbow-point'}]}
+  }};
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']);
+  const map=merged.maps['零号大坝'];
+  assert.deepEqual(map.route,['loot-a','loot-b','exit-final']);
+  assert.deepEqual(map.routePath,['loot-a','walk-node','loot-b','exit-final']);
+  assert.deepEqual(map.visitedPointIds,['loot-a']);
+  assert.deepEqual(map.raidContext,local.maps['零号大坝'].raidContext);
+  assert.equal(map.raidSessionId,'raid-live');
+  assert.equal(map.raidSessionKey,'raid-live-key');
+  assert.deepEqual(map.points.map(point=>point.id).sort(),['exit-final','loot-a','loot-b','remote-point']);
+  assert.equal(merged.map,'零号大坝');
+  assert.equal(merged.revision,21);
+});
+
+test('does not restore a route objective whose point was deleted locally during a remote merge',()=>{
+  const local={map:'零号大坝',maps:{'零号大坝:{
+    points:[{id:'keep',type:'loot',updatedAt:20},{id:'exit',type:'extract',updatedAt:20}],
+    pointTombstones:[{id:'removed',deletedAt:40}],
+    route:['keep','removed','exit'],
+    routePath:['keep','removed','exit'],
+    visitedPointIds:['removed']
+  }}};
+  const remote={map:'零号大坝',maps:{'零号大坝:{
+    points:[{id:'keep',type:'loot',updatedAt:20},{id:'removed',type:'loot',updatedAt:30},{id:'exit',type:'extract',updatedAt:20}]
+  }}};
+  const map=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(map.route,['keep','exit']);
+  assert.deepEqual(map.routePath,['keep','exit']);
+  assert.deepEqual(map.visitedPointIds,[]);
+  assert.deepEqual(map.points.map(point=>point.id).sort(),['exit','keep']);
+});
