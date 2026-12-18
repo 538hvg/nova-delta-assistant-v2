@@ -510,3 +510,29 @@ test('green player badge detector rejects non-green and oversized HUD blocks',()
   assert.equal(api.detectGreenPlayerMarker(plain),null);
   assert.equal(api.detectGreenPlayerMarker(block),null);
 });
+
+test('position filter does not confirm a relocation across an invalid telemetry frame',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5});
+  const first=filter.update({x:.2,y:.2,timestamp:1000});
+  assert.equal(first.accepted,true);
+  const pending=filter.update({x:.8,y:.8,timestamp:1180});
+  assert.equal(pending.accepted,false);
+  assert.equal(filter.update({x:1.2,y:.8,timestamp:1270}),null,'out-of-range telemetry must be rejected');
+  const afterInvalid=filter.update({x:.81,y:.8,timestamp:1360});
+  assert.equal(afterInvalid.accepted,false,'the first valid frame after corruption must only start a new candidate');
+  assert.equal(afterInvalid.reason,'jump-pending');
+  const confirmed=filter.update({x:.82,y:.8,timestamp:1540});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+});
+test('position filter restarts a pending relocation after a long confirmation gap',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5,maxGapMs:500});
+  filter.update({x:.2,y:.2,timestamp:1000});
+  assert.equal(filter.update({x:.8,y:.8,timestamp:1180}).accepted,false);
+  const afterGap=filter.update({x:.81,y:.8,timestamp:1800});
+  assert.equal(afterGap.accepted,false);
+  assert.equal(afterGap.reason,'jump-pending');
+  const confirmed=filter.update({x:.82,y:.8,timestamp:1980});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+});
