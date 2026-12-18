@@ -14,6 +14,8 @@
       const index=remaining.findIndex(point=>point&&point.id===endpointId&&point.type==='extract');
       if(index<0)return [];
       endpoint=remaining.splice(index,1)[0];
+      // When the user chooses an extraction, other exits are alternatives, not loot stops.
+      for(let i=remaining.length-1;i>=0;i--)if(remaining[i]?.type==='extract')remaining.splice(i,1);
     }
     let current=origin||null;
     if(!current&&remaining.length){current=remaining.shift();ordered.push(current)}
