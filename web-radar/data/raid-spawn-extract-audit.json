@@ -18,7 +18,7 @@
         "normal": {
           "status": "candidate-found-needs-id-calibration",
           "candidateCount": 14,
-          "description": "历史候选分为西侧W1-W7、东侧E1-E7；官方点位ID映射和当前S12坐标未校准。",
+          "description": "历史候选分为西侧W1-W7、东侧E1-E7；官方点位ID映射和当前S12坐标未校准。 当前点位目录中的14个社区坐标已限制为普通模式候选，不代表S12逐点校准完成。",
           "sourceScope": "community-and-historical"
         },
         "confidential": {
@@ -46,7 +46,8 @@
       },
       "constraints": [
         "坝顶绳索路线受2026-12-03修复影响，旧路线需复核。",
-        "工业电梯开关条件存在来源冲突。"
+        "工业电梯开关条件存在来源冲突。",
+        "point-catalog.json 中的14个社区出生点与4个社区撤离点仅保留为普通模式研究候选（mode=normal）；不得以 mode=all 暗示机密/绝密通用。点位ID、S12底图坐标及逐点撤离关系仍未完成游戏内校准，不能直接用于导航。"
       ],
       "sourceLeads": [
         {
