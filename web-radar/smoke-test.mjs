@@ -414,6 +414,9 @@ assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;sa
 assert.ok(radarHtml.includes("['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();"), 'changing route graph mode or season must clear and persist stale A-star geometry before another live reroute');
 assert.ok(radarHtml.includes("$('routeText').textContent='路网模式或赛季已切换；旧 A* 路径已清除，请加载对应路网并重新规划。'"), 'route instructions must not keep describing a cleared A-star path after graph context changes');
 assert.ok(radarHtml.includes("availableExits(layerPoints,current().raidContext,identity)" )&&radarHtml.includes("isAllowedExit(raidResult,endpoint.id)"), 'live rerouting must revalidate the current raid extraction list before navigating');
+assert.ok(radarHtml.includes('const clearLivePath=()=>{if((state.routePath||[]).length){state.routePath=[];saveCurrent();draw();scheduleSync()}}'), 'live reroute must persist removal of stale A-star geometry when verification fails');
+assert.ok(radarHtml.includes('clearLivePath();$(\'routeText\').textContent=\'实时位置已更新；当前模式 / 赛季尚无可用路网，已隐藏旧导航线'), 'missing route graph must hide stale A-star geometry rather than keep navigating from an old position');
+assert.ok(radarHtml.includes('clearLivePath();$(\'routeText\').textContent=\'实时位置已更新；附近 0.025 地图单位内没有同楼层'), 'missing nearby verified graph node must hide stale A-star geometry');
 assert.ok(radarHtml.includes("本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停"), 'invalid raid extraction context must clear live route geometry and stop rerouting');
 assert.ok(radarHtml.includes('const telemetryLosses=new Map()'), 'browser must remember source loss fences for delayed telemetry');
 assert.ok(radarHtml.includes('isTelemetryAfterSourceLoss(v,telemetryLosses.get(v.sourceId))'), 'browser must reject delayed samples from a source already marked lost');
