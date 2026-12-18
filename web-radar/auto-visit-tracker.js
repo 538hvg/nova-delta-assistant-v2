@@ -13,7 +13,7 @@
          !Number.isFinite(player.x)||!Number.isFinite(player.y)||
          !Number.isFinite(player.confidence)||player.confidence<0.82||player.confidence>1||
          !validUnitCoordinate(player.x)||!validUnitCoordinate(player.y)||player.source!=='PC游戏画面'||
-         !Number.isFinite(player.capturedAt)||now-player.capturedAt<0||now-player.capturedAt>1800){
+         !Number.isFinite(player.capturedAt)||now-player.capturedAt< -1000||now-player.capturedAt>1800){
         candidates.clear();return [];
       }
       const visited=new Set(Array.isArray(visitedPointIds)?visitedPointIds:[]);
