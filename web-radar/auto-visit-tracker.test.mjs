@@ -102,3 +102,14 @@ test('auto visit rejects impossible normalized coordinates and confidence values
   const invalidPoint=points.map(point=>({...point,x:1.2}));
   for(const at of [3000,3300,3600,3900,4200,4500]) assert.deepEqual(tracker.observe(player(at),invalidPoint,[],at),[]);
 });
+test('equidistant eligible targets never auto-mark an arbitrary point',()=>{
+  const tracker=create();
+  const tied=[
+    {...points[0],x:.495,y:.5},
+    {...points[1],x:.505,y:.5}
+  ];
+  for(const at of [1000,1200,1400,1600,1800,2000,2200]){
+    assert.deepEqual(tracker.observe(player(at),tied,[],at),[],
+      'ambiguous nearest targets must remain unvisited until location evidence distinguishes them');
+  }
+});
