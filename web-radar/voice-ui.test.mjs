@@ -83,6 +83,7 @@ test('browser voice UI executes map switch and marker commands', async () => {
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'我搜过哪些点'}],{isFinal:true})]});
   await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('水泥厂保险柜')&&text.includes('行政楼门禁')),'voice must read the actual visited point names');
+  window.NovaRouteStatus.trackingState='lost';window.NovaRouteStatus.status='position-lost';
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'定位丢了怎么办'}],{isFinal:true})]});
   await new Promise(resolve=>setImmediate(resolve));
   assert.ok(spoken.some(text=>text.includes('原路线目标和最终撤离点会保留')),'tracking recovery advice must explain route preservation');
