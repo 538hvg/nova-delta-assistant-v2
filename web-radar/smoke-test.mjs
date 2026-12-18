@@ -998,6 +998,9 @@ try {
     capturedAt: telemetryBaseTime + 15
   });
   assert.equal((await delayedLossResponse.json()).ignored, true, 'older loss event must not clear a recovered position');
+  // The endpoint deliberately caps telemetry at 12 requests per second per client IP.
+  // Let the preceding validation burst leave that window before testing source handover.
+  await new Promise(resolve => setTimeout(resolve, 1100));
   const endedCaptureResponse = await postTelemetry({
     type: 'telemetry_lost', sourceId: 'pc-old-capture', map: '零号大坝', capturedAt: Date.now()
   });
