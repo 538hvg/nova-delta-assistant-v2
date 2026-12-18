@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './workspace-draft-store.js';
 
-const { matchesExpectedDraft } = globalThis.NovaWorkspaceDraftStore;
+const { matchesExpectedDraft, isAtOrBeforeExpectedDraft } = globalThis.NovaWorkspaceDraftStore;
 
 test('draft cleanup matches the exact room and saved snapshot', () => {
   const stored = { pin: '12345678', savedAt: 1000, editVersion: 4 };
@@ -85,3 +85,22 @@ test('conflict backup reports failure when IndexedDB and localStorage are unavai
   }
 });
 
+
+test('cleanup recognizes stale copies but never removes a newer draft', () => {
+  const expected = { pin: '12345678', savedAt: 2000, editVersion: 7 };
+  assert.equal(isAtOrBeforeExpectedDraft(
+    { pin: '12345678', savedAt: 1999, editVersion: 99 }, expected
+  ), true);
+  assert.equal(isAtOrBeforeExpectedDraft(
+    { pin: '12345678', savedAt: 2000, editVersion: 6 }, expected
+  ), true);
+  assert.equal(isAtOrBeforeExpectedDraft(
+    { pin: '12345678', savedAt: 2000, editVersion: 8 }, expected
+  ), false);
+  assert.equal(isAtOrBeforeExpectedDraft(
+    { pin: '12345678', savedAt: 2001, editVersion: 1 }, expected
+  ), false);
+  assert.equal(isAtOrBeforeExpectedDraft(
+    { pin: '87654321', savedAt: 1999, editVersion: 1 }, expected
+  ), false);
+});
