@@ -28,3 +28,11 @@ test('stale async connection generations cannot continue', () => {
   assert.equal(globalThis.NovaSyncRetry.isCurrentGeneration(5, 5), true);
   assert.equal(globalThis.NovaSyncRetry.isCurrentGeneration(Number.NaN, 5), false);
 });
+
+test('sync responses are accepted only by the same room and connection generation', () => {
+  const session = { pin: '12345678', generation: 7 };
+  assert.equal(globalThis.NovaSyncRetry.isCurrentSession(session, { pin: '12345678', generation: 7 }), true);
+  assert.equal(globalThis.NovaSyncRetry.isCurrentSession(session, { pin: '87654321', generation: 7 }), false);
+  assert.equal(globalThis.NovaSyncRetry.isCurrentSession(session, { pin: '12345678', generation: 8 }), false);
+  assert.equal(globalThis.NovaSyncRetry.isCurrentSession({ pin: '', generation: 7 }, { pin: '', generation: 7 }), false);
+});
