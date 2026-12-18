@@ -36,3 +36,22 @@ test('route-edge conflicts require an explicit whole-map choice and never blend 
   assert.equal(local.workspace.maps['零号大坝'].route[0].to,'B');
   assert.equal(remote.workspace.maps['零号大坝'].route[0].to,'C');
 });
+
+test('recovery prefers the local map preserved in the conflict snapshot over an older draft',()=>{
+  const s=makeSnapshot();
+  s.savedAt=3000;s.editVersion=8;
+  const olderDraft={schemaVersion:1,pin:s.pin,origin:s.origin,map:'航天基地',
+    dirtyMapNames:['零号大坝'],maps:{'零号大坝':{points:[{id:'stale'}],route:[]},'巴克什':{points:[{id:'other'}],route:[]}},
+    savedAt:2000,editVersion:7};
+  const recovered=globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,olderDraft,{pin:s.pin,origin:s.origin});
+  assert.equal(recovered.maps['零号大坝'].points[0].id,'local');
+  assert.equal(recovered.maps['长弓溪谷'].points[0].id,'local2');
+  assert.equal(recovered.maps['巴克什'].points[0].id,'other');
+  assert.deepEqual(recovered.dirtyMapNames,['零号大坝','长弓溪谷','巴克什']);
+  assert.equal(recovered.savedAt,3000);
+  assert.equal(recovered.editVersion,8);
+});
+test('recovery rejects a conflict snapshot from another room',()=>{
+  const s=makeSnapshot();
+  assert.throws(()=>globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,null,{pin:'87654321'}),/wrong-room/);
+});
