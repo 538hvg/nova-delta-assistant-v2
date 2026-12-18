@@ -363,7 +363,8 @@ $('clearMap').onclick=()=>{if(!confirm('清空当前地图的全部点位和路�
 let lastLiveReroutePosition=null;
 function rerouteFromLivePlayer(){
  const livePlayer=playerOnCurrentImage();
- if(!state.route.length||!livePlayer)return false;
+ if(!livePlayer)return false;
+ if(!state.route.length){if($('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失'))$('routeText').textContent='PC定位已恢复；当前没有待执行路线。';return false;}
  // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
  if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
  lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
