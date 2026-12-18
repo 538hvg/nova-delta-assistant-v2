@@ -8,6 +8,7 @@ const MAP_MODES={
  '潮汐监狱':['normal','confidential','classified'],
  'AZ3核电站':['normal','confidential','supercritical']
 };
+function pointMatchesRaidMode(point,mode){return !!point&&(point.mode==null||point.mode==='all'||point.mode===mode)}
 function validateRaidExitContext(context,{map,mode,season,points}={}){
  if(!context||typeof context!=='object'||context.schemaVersion!==1)throw new Error('本局撤离清单版本无效');
  if(context.map!==map||context.mode!==mode||context.season!==season)throw new Error('本局撤离清单与当前地图、模式或赛季不一致');
@@ -18,8 +19,8 @@ function validateRaidExitContext(context,{map,mode,season,points}={}){
  if(!Array.isArray(context.availableExitIds)||context.availableExitIds.length>64||new Set(context.availableExitIds).size!==context.availableExitIds.length||!context.availableExitIds.every(id=>typeof id==='string'&&id.length>0&&id.length<=128))throw new Error('本局可用撤离点列表无效');
  if(!context.availableExitIds.length)throw new Error('至少确认一个本局可用撤离点');
  const byId=new Map((points||[]).map(point=>[point.id,point]));
- if(context.spawnPointId!==null&&byId.get(context.spawnPointId)?.type!=='spawn')throw new Error('本局出生点不在当前点位目录中');
- for(const id of context.availableExitIds)if(byId.get(id)?.type!=='extract')throw new Error('本局撤离清单引用了无效撤离点：'+id);
+ if(context.spawnPointId!==null){const spawn=byId.get(context.spawnPointId);if(spawn?.type!=='spawn'||!pointMatchesRaidMode(spawn,context.mode))throw new Error('本局出生点不在当前行动模式的点位目录中');}
+ for(const id of context.availableExitIds){const exit=byId.get(id);if(exit?.type!=='extract'||!pointMatchesRaidMode(exit,context.mode))throw new Error('本局撤离清单引用了无效或其他模式的撤离点：'+id)}
  return context;
 }
 function createRaidExitContext({map,mode,season,raidId=null,spawnPointId=null,availableExitIds,confirmed=false}){
@@ -39,12 +40,13 @@ function resolveSpawnSelection({context=null,identity={},spawnPoints=[],previous
  return '';
 }
 function availableExits(points,context,identity){
- const exits=(points||[]).filter(point=>point.type==='extract');
+ const scoped=(points||[]).filter(point=>pointMatchesRaidMode(point,identity.mode));
+ const exits=scoped.filter(point=>point.type==='extract');
  if(!context)return {status:'unconfirmed',exits};
- try{validateRaidExitContext(context,{...identity,points});return {status:'confirmed',exits:exits.filter(point=>context.availableExitIds.includes(point.id))}}
+ try{validateRaidExitContext(context,{...identity,points:scoped});return {status:'confirmed',exits:exits.filter(point=>context.availableExitIds.includes(point.id))}}
  catch(error){return {status:'stale',exits,reason:error.message}}
 }
-const api={validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit,resolveRaidOrigin,resolveSpawnSelection};
+const api={pointMatchesRaidMode,validateRaidExitContext,createRaidExitContext,availableExits,isAllowedExit,resolveRaidOrigin,resolveSpawnSelection};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.NovaRaidExitContext=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
