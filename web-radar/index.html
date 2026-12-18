@@ -235,7 +235,7 @@ function hit(ev){const p=mapPoint(ev);if(!p)return null;return visiblePoints().f
 function raidExitIdentity(){let mode=$('routeGraphMode').value;if(mode==='supercritical'&&state.map!=='AZ3核电站'){mode='normal';$('routeGraphMode').value='normal';$('routeGraphStatus').textContent='超临界模式仅适用于 AZ3 核电站，已切回普通模式。'}return {map:state.map,mode,season:$('routeGraphSeason').value.trim()}}
 function refreshRaidExitHistory(){const box=$('raidExitHistoryStatus'),spawnPointId=$('raidSpawn').value,identity=raidExitIdentity();if(!spawnPointId){box.textContent='选择本局出生点后，才显示该出生点在相同地图 / 模式 / 赛季下的历史记录。历史不会自动勾选撤离点。';return}try{const summary=window.NovaRaidExitHistory.summarize(current().raidExitHistory||[],{...identity,spawnPointId});if(!summary.sampleCount){box.textContent='该出生点暂无已确认样本。历史只从你逐局确认的游戏内撤离列表积累。';return}const exitNames=summary.exits.slice(0,5).map(item=>(current().points.find(p=>p.id===item.id)?.name||item.id)+'：'+item.count+'/'+summary.sampleCount+'局');box.textContent='历史样本 '+summary.sampleCount+' 局（同地图 / 模式 / 赛季 / 出生点）。单个撤离点出现频次：'+(exitNames.join('；')||'暂无')+'。常见撤离组合：'+summary.combinations.slice(0,3).map(item=>item.exitIds.map(id=>current().points.find(p=>p.id===id)?.name||id).join('、')+'（'+item.count+'局）').join('；')+'。仅为历史出现频率，不代表本局必然可用。'}catch(error){box.textContent='历史记录暂不可用：'+error.message}}
 function refreshRaidExitEditor(){
- const identity=raidExitIdentity(),points=current().points.filter(p=>(p.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(p)&&(p.mode==null||p.mode==='all'||p.mode===identity.mode)),spawns=points.filter(p=>p.type==='spawn'),exits=points.filter(p=>p.type==='extract'),spawnSelect=$('raidSpawn'),oldSpawn=spawnSelect.value;
+ const identity=raidExitIdentity(),points=current().points.filter(p=>(p.layerId||'')===(current().layerId||'')&&(p.mode==null||p.mode==='all'||p.mode===identity.mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(p,{imageKey:currentCoordinateImageKey(),layerId:current().layerId||'',mode:identity.mode})===true),spawns=points.filter(p=>p.type==='spawn'),exits=points.filter(p=>p.type==='extract'),spawnSelect=$('raidSpawn'),oldSpawn=spawnSelect.value;
  spawnSelect.innerHTML='<option value="">未确认 / 不适用</option>';spawns.forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;spawnSelect.append(option)});
  const context=current().raidContext;spawnSelect.value=window.NovaRaidExitContext.resolveSpawnSelection({context,identity,spawnPoints:spawns,previousSelection:oldSpawn});
  const checkBox=$('raidExitChecks');checkBox.innerHTML='';
@@ -244,7 +244,7 @@ function refreshRaidExitEditor(){
  status.textContent=result.status==='confirmed'?'已确认本局撤离清单：'+result.exits.map(p=>p.name).join('、')+'。仅这些撤离点可作为本局终点。':result.status==='stale'?'旧记录已失效：'+result.reason+'。请按本局游戏内撤离列表重新确认。':'尚未确认本局撤离清单；目前显示的是地图候选撤离点，不代表本局可用。';refreshRaidExitHistory();
 }
 function refreshRouteEndpointOptions(){
- const select=$('routeEndpoint'),previous=select.value,identity=raidExitIdentity(),modePoints=visiblePoints().filter(p=>p.mode==null||p.mode==='all'||p.mode===identity.mode),allExits=modePoints.filter(p=>p.type==='extract'),contextResult=window.NovaRaidExitContext.availableExits(modePoints,current().raidContext,identity);
+ const select=$('routeEndpoint'),previous=select.value,identity=raidExitIdentity(),modePoints=visiblePoints().filter(p=>(p.mode==null||p.mode==='all'||p.mode===identity.mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(p,{imageKey:currentCoordinateImageKey(),layerId:current().layerId||'',mode:identity.mode})===true),allExits=modePoints.filter(p=>p.type==='extract'),contextResult=window.NovaRaidExitContext.availableExits(modePoints,current().raidContext,identity);
  let exits=contextResult.status==='confirmed'?contextResult.exits:allExits;
  const spawnPointId=$('raidSpawn').value;
  let ranking=null;
@@ -302,7 +302,7 @@ $('routeGraphSyncNodes').onclick=()=>{
  if(!mapCoordinatesReady()){$('routeGraphStatus').textContent='当前底图 / 楼层图未通过加载校验，不能生成路网节点';return}
  const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),layerId=current().layerId||'',imageKey=currentCoordinateImageKey();
  if(!season||!imageKey){$('routeGraphStatus').textContent='赛季或当前底图身份无效';return}
- const sourcePoints=current().points.filter(p=>(p.layerId||'')===layerId&&p.verification==='verified'&&(p.mode==null||p.mode==='all'||p.mode===mode)&&pointBelongsToImage(p,imageKey));
+ const sourcePoints=current().points.filter(p=>(p.layerId||'')===layerId&&(p.mode==null||p.mode==='all'||p.mode===mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(p,{imageKey,layerId,mode})===true);
  const floorPoints=transitionPoints(mode),points=[...new Map([...sourcePoints,...floorPoints].map(p=>[p.id,p])).values()];
  if(points.length<2){$('routeGraphStatus').textContent='至少需要两个已绑定当前底图或楼层图的点位；旧坐标不会加入路网';return}
  const imageKeys={};
@@ -412,7 +412,7 @@ function rerouteFromLivePlayer(){
  lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
  const clearLivePath=()=>{if((state.routePath||[]).length){state.routePath=[];saveCurrent();draw();scheduleSync()}};
  const identity=raidExitIdentity(),layerId=current().layerId||'';
- const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&point.verification==='verified'&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===identity.mode));
+ const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&(point.mode==null||point.mode==='all'||point.mode===identity.mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(point,{imageKey:currentCoordinateImageKey(),layerId,mode:identity.mode})===true);
  const raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,identity);
  const routeIds=Array.isArray(state.route)?state.route:[],previous=routeIds.map(id=>layerPoints.find(point=>point.id===id)||null),endpoint=previous.at(-1);
  if(new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)||previous.slice(0,-1).some(point=>point.type==='extract')){
@@ -472,7 +472,7 @@ $('raidContextClear').onclick=()=>{
 };
 $('routeBuild').onclick=()=>{
  if(!mapCoordinatesReady()){$('routeText').textContent='无法生成地图路线：当前底图或楼层图未通过加载与尺寸校验。';updateMapCoordinateStatus();return}
- const layerPoints=visiblePoints().filter(point=>point.verification==='verified'),endpointId=$('routeEndpoint').value,raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,raidExitIdentity());
+ const layerPoints=visiblePoints().filter(point=>window.NovaRoutePathBuilder?.isVerifiedRoutePoint(point,{imageKey:currentCoordinateImageKey(),layerId:current().layerId||'',mode:$('routeGraphMode').value})===true),endpointId=$('routeEndpoint').value,raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,raidExitIdentity());
  if(raidResult.status!=='confirmed'){$('routeText').textContent='请先根据本局游戏内撤离界面，勾选并确认本局可用撤离点；出生点只作辅助，不能推断撤离点。';return}
 
  if(!endpointId){$('routeText').textContent='请先选择明确的撤离终点；没有可选撤离点时，请先在当前地图标记撤离点。';return}
