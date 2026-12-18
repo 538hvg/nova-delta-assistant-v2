@@ -108,7 +108,7 @@ test('keeps the selected extraction endpoint exactly once at the end even if tar
 
 
 test('automatic route eligibility rejects unverified, community, legacy, and mismatched image points',()=>{
- const eligible={id:'loot',type:'loot',verification:'verified',coordinateImageKey:'image-a',layerId:'L1',mode:'normal'};
+ const eligible={id:'loot',type:'loot',x:0.4,y:0.6,verification:'verified',coordinateImageKey:'image-a',layerId:'L1',mode:'normal'};
  const check=globalThis.NovaRoutePathBuilder.isVerifiedRoutePoint;
  assert.equal(check(eligible,{imageKey:'image-a',layerId:'L1',mode:'normal'}),true);
  assert.equal(check({...eligible,verification:'community'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
