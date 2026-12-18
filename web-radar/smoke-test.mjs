@@ -431,6 +431,7 @@ assert.ok(mapSwitchHandler.includes('saveCurrent();')&&mapSwitchHandler.includes
 const layerSwitchEnd=radarHtml.indexOf("$('mapFile').onchange=",layerSwitchStart);
 const layerSwitchHandler=radarHtml.slice(layerSwitchStart,layerSwitchEnd);
 assert.ok(layerSwitchHandler.includes("current().layerId=$('layerSelect').value||''"),'layer switch must persist the selected layer in the current map');
+assert.ok(layerSwitchHandler.includes('state.routePath=[]'), 'switching floors must clear the previous floor A-star path before saving the new floor state');
 assert.ok(layerSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'layer switch must discard routes containing points from another floor');
 assert.ok(layerSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)')&&layerSwitchHandler.includes("invalidateCalibration('楼层/建筑图层已切换')"),'layer switch must clear live telemetry and invalidate the active tracking baseline');
 assert.ok(radarHtml.includes('syncCurrent();refreshLayerOptions();const nextLayer=current().layerId||\'\';if(previousMap!==state.map||previousLayer!==nextLayer)resetRemoteTracking();refreshCalibrationStatus();loadImage();list();remoteApplying=false;'), 'remote workspace load should refresh calibration and reset tracking when map or floor changes');
