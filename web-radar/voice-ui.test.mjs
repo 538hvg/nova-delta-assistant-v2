@@ -78,4 +78,10 @@ test('browser voice UI executes map switch and marker commands', () => {
   assert.equal(speechPauseCalls,1,'voice pause command must pause the active browser speech engine');
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'恢复播报'}],{isFinal:true})]});
   assert.equal(speechResumeCalls,1,'voice resume command must resume the browser speech engine');
+
+  window.NovaRouteStatus={status:'navigating',trackingState:'available',hasPosition:true,nextPoint:{id:'vault-a',name:'行政楼保险柜'},extraction:{id:'exit-a',name:'东侧撤离点'},remainingObjectives:2,visitedCount:1,visitedPoints:[{id:'loot-a',name:'水泥厂保险柜'},{id:'key-a',name:'行政楼门禁'}],routeStopCount:3};
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'我搜过哪些点'}],{isFinal:true})]});
+  assert.ok(spoken.some(text=>text.includes('水泥厂保险柜')&&text.includes('行政楼门禁')),'voice must read the actual visited point names');
+  recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'定位丢了怎么办'}],{isFinal:true})]});
+  assert.ok(spoken.some(text=>text.includes('原路线目标和最终撤离点会保留')),'tracking recovery advice must explain route preservation');
 });
