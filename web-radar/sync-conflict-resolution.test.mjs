@@ -41,7 +41,7 @@ test('recovery prefers the local map preserved in the conflict snapshot over an 
   const s=makeSnapshot();
   s.savedAt=3000;s.editVersion=8;
   const olderDraft={schemaVersion:1,pin:s.pin,origin:s.origin,map:'航天基地',
-    dirtyMapNames:['零号大坝'],maps:{'零号大坝':{points:[{id:'stale'}],route:[]},'巴克什':{points:[{id:'other'}],route:[]}},
+    dirtyMapNames:['零号大坝','巴克什'],maps:{'零号大坝':{points:[{id:'stale'}],route:[]},'巴克什':{points:[{id:'other'}],route:[]}},
     savedAt:2000,editVersion:7};
   const recovered=globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,olderDraft,{pin:s.pin,origin:s.origin});
   assert.equal(recovered.maps['零号大坝'].points[0].id,'local');
