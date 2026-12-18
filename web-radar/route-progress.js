@@ -1,5 +1,17 @@
 (function(root){
  'use strict';
+
+ function pruneCompletedRouteIds(points,routeIds,visitedIds){
+  const byId=new Map((Array.isArray(points)?points:[]).filter(point=>point&&typeof point.id==='string').map(point=>[point.id,point]));
+  const visited=new Set(Array.isArray(visitedIds)?visitedIds:[]);
+  const ids=Array.isArray(routeIds)?routeIds:[];
+  return ids.filter((id,index)=>{
+   const point=byId.get(id);
+   const finalExtraction=index===ids.length-1&&point?.type==='extract';
+   const completedObjective=(point?.type==='loot'||point?.type==='key')&&visited.has(id);
+   return finalExtraction||!completedObjective;
+  });
+ }
  function deriveRouteProgress(input={}){
   const points=Array.isArray(input.points)?input.points:[];
   const routeIds=Array.isArray(input.routeIds)?input.routeIds:[];
@@ -28,5 +40,5 @@
    visitedCount,remainingObjectives:objectives.length,routeStopCount:activeRoute.length
   };
  }
- root.NovaRouteProgress={deriveRouteProgress};
+ root.NovaRouteProgress={deriveRouteProgress,pruneCompletedRouteIds};
 })(typeof globalThis!=='undefined'?globalThis:this);
