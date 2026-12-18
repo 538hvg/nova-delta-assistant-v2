@@ -36,7 +36,6 @@ jobs:
         run: node --check web-radar/route-progress.js
       - name: Test route execution progress states
         run: node --test web-radar/route-progress.test.mjs
-        run: node --check web-radar/route-planner.js
       - name: Check automatic visited-point tracker syntax
         run: node --check web-radar/auto-visit-tracker.js
       - name: Test confidence-gated automatic visited-point tracking
