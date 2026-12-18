@@ -184,7 +184,12 @@ function updateRouteProgress(){
  // Publish the same derived state used by the progress panel so voice answers never guess or parse display text.
  const visitedIds=new Set(current().visitedPointIds||[]);
  const visitedPoints=state.points.filter(point=>visitedIds.has(point.id)&&['loot','key'].includes(point.type)).map(point=>({id:point.id,name:point.name||'未命名点位'}));
- window.NovaRouteStatus={status:progress.status,trackingState,hasPosition:!!playerOnCurrentImage(),nextPoint:progress.nextPoint?{id:progress.nextPoint.id,name:progress.nextPoint.name}:null,extraction:progress.extraction?{id:progress.extraction.id,name:progress.extraction.name}:null,remainingObjectives:progress.remainingObjectives,visitedCount:progress.visitedCount,visitedPoints,routeStopCount:progress.routeStopCount};
+ const layer=activeLayer();
+ const mode=$('routeGraphMode')?.value||'normal';
+ const raidIdentity={map:state.map,mode:mode==='supercritical'&&state.map!=='AZ3核电站'?'normal':mode,season:$('routeGraphSeason')?.value.trim()||''};
+ const raidPoints=state.points.filter(point=>(point.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===raidIdentity.mode));
+ const raidExitState=window.NovaRaidExitContext?.availableExits(raidPoints,current().raidContext,raidIdentity)||{status:'unconfirmed',exits:[]};
+ window.NovaRouteStatus={status:progress.status,trackingState,hasPosition:!!playerOnCurrentImage(),map:state.map,floor:layer?{building:layer.building,floor:layer.floor,label:layer.building+' '+layer.floor}:null,layerSelected:!!layer,raidExitStatus:raidExitState.status,raidExits:(raidExitState.exits||[]).map(point=>({id:point.id,name:point.name||'未命名撤离点'})),nextPoint:progress.nextPoint?{id:progress.nextPoint.id,name:progress.nextPoint.name}:null,extraction:progress.extraction?{id:progress.extraction.id,name:progress.extraction.name}:null,remainingObjectives:progress.remainingObjectives,visitedCount:progress.visitedCount,visitedPoints,routeStopCount:progress.routeStopCount};
  const next=progress.nextPoint?'下一站：'+progress.nextPoint.name:'暂无下一站';
  const extraction=progress.extraction?' · 最终撤离：'+progress.extraction.name:'';
  el.textContent=progress.label+' · 已访问 '+progress.visitedCount+' 个物资 / 门禁点 · 待完成目标 '+progress.remainingObjectives+' 个 · '+next+extraction;
