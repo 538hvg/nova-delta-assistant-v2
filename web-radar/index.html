@@ -368,6 +368,7 @@ function rerouteFromLivePlayer(){
  // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
  if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
  lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
+ const clearLivePath=()=>{if((state.routePath||[]).length){state.routePath=[];saveCurrent();draw();scheduleSync()}};
  const identity=raidExitIdentity(),layerId=current().layerId||'';
  const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===identity.mode));
  const raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,identity);
@@ -378,16 +379,17 @@ function rerouteFromLivePlayer(){
   return false;
  }
  const graph=selectedRouteGraph();
- if(!graph){$('routeText').textContent='实时位置已更新；当前模式 / 赛季尚无可用路网，保留原路线，不用直线假装自动导航。';return false}
+ if(!graph){clearLivePath();$('routeText').textContent='实时位置已更新；当前模式 / 赛季尚无可用路网，已隐藏旧导航线；保留目标顺序但不绘制未经核实的路线。';return false}
  try{
   window.NovaRouteGraphStore.validateRouteGraph(graph,{map:identity.map,mode:identity.mode,season:identity.season});
   const snap=window.NovaRoutePathBuilder.findNearestGraphNode(graph,livePlayer,.025);
-  if(!snap){$('routeText').textContent='实时位置已更新；附近 0.025 地图单位内没有同楼层、同底图身份的已核实路网节点，暂不改道。靠近已标注道路节点后会自动重算。';return false}
-  const graphNodeIds=new Set(graph.nodes.map(node=>node.id)),pointById=new Map(layerPoints.filter(point=>graphNodeIds.has(point.id)).map(point=>[point.id,point]));
+  if(!snap){clearLivePath();$('routeText').textContent='实时位置已更新；附近 0.025 地图单位内没有同楼层、同底图身份的已核实路网节点，已隐藏旧导航线；靠近已标注道路节点后会自动重算。';return false}
+  const graphNodeIds=new Set(graph.nodes.map(node=>node.id));
   const visited=new Set(current().visitedPointIds||[]);
   const targets=previous.slice(0,-1).filter(point=>point.id!==snap.node.id&&point.type!=='spawn'&&point.type!=='landmark'&&point.type!=='player'&&point.type!=='extract'&&!visited.has(point.id));
   const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,snap.node,targets,window.NovaWalkableRouteGraph);
   if(result.status!=='ok'){
+   clearLivePath();
    $('routeText').textContent=result.status==='missing-node'?'实时改道暂停：路网缺少目标节点 '+result.pointId+'；原路线保留。':result.status==='unreachable'?'实时改道暂停：已核实路网无法连接 '+result.fromId+' → '+result.toId+'；原路线保留。':'实时改道暂停：路网数据无效；原路线保留。';
    return false;
   }
@@ -398,7 +400,7 @@ function rerouteFromLivePlayer(){
   state.route=nextRoute;state.routePath=nextPath;saveCurrent();draw();scheduleSync();
   $('routeText').textContent='实时 A* 改道：'+result.orderedPoints.map((point,index)=>(index+1)+'. '+point.name+(point.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。已从最近的已核实路网节点重新计算，位置吸附误差 '+snap.distance.toFixed(3)+'；实际接近该节点的短距离未作为已核实道路绘制。累计路网代价 '+result.totalCost.toFixed(3)+'。'+(result.warnings.length?'注意：路线含危险代价路段 '+result.warnings.length+' 段。':'');
   return true;
- }catch(error){$('routeText').textContent='实时 A* 改道失败，原路线保留：'+error.message;return false}
+ }catch(error){clearLivePath();$('routeText').textContent='实时 A* 改道失败，目标顺序保留但旧导航线已隐藏：'+error.message;return false}
 }
 $('raidContextConfirm').onclick=()=>{
  const identity=raidExitIdentity(),selected=[...$('raidExitChecks').querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value),spawnPointId=$('raidSpawn').value||null;
