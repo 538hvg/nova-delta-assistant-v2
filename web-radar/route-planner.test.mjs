@@ -122,3 +122,23 @@ test('buildRoute with no explicit endpoint preserves existing behavior',()=>{
   const points=[{id:'a',x:8,y:0},{id:'b',x:1,y:0},{id:'c',x:2,y:0}];
   assert.deepEqual(api.buildRoute(points,{x:0,y:0}).map(p=>p.id),['b','c','a']);
 });
+
+test('route planning prioritizes valuable and card points only within a bounded detour',()=>{
+  const near=[{id:'ordinary',category:'other',x:0.01,y:0},{id:'valuable',category:'valuable',x:0.02,y:0},{id:'card',category:'card',x:0.025,y:0},{id:'outdoor',category:'outdoor',x:0.03,y:0}];
+  const route=api.buildRoute(near,{x:0,y:0});
+  assert.equal(route[0].id,'valuable');
+  assert.equal(route[1].id,'card');
+  assert.equal(route[2].id,'outdoor');
+  const far=[{id:'near-ordinary',category:'other',x:0.01,y:0},{id:'far-valuable',category:'valuable',x:0.9,y:0}];
+  assert.equal(api.buildRoute(far,{x:0,y:0})[0].id,'near-ordinary','a distant valuable point must not force a large detour');
+});
+test('route priority order is not reversed by distance optimization',()=>{
+  const points=[
+    {id:'other',category:'other',x:0.01,y:0},
+    {id:'valuable',category:'valuable',x:0.02,y:0},
+    {id:'valuable-2',category:'valuable',x:0.03,y:0}
+  ];
+  const route=api.buildRoute(points,{x:0,y:0});
+  const ranks=route.map(api.priorityRank);
+  assert.deepEqual(ranks,[0,0,3]);
+});
