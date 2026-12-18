@@ -55,3 +55,16 @@ test('recovery rejects a conflict snapshot from another room',()=>{
   const s=makeSnapshot();
   assert.throws(()=>globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,null,{pin:'87654321'}),/wrong-room/);
 });
+
+test('recovery rebuilds a missing ordinary draft entirely from the durable conflict snapshot',()=>{
+  const s=makeSnapshot();
+  s.savedAt=4000;s.editVersion=11;
+  const recovered=globalThis.NovaSyncConflictResolution.buildRecoveryDraft(s,null,{pin:s.pin,origin:s.origin});
+  assert.equal(recovered.pin,s.pin);
+  assert.equal(recovered.origin,s.origin);
+  assert.equal(recovered.maps['零号大坝'].points[0].id,'local');
+  assert.equal(recovered.maps['长弓溪谷'].points[0].id,'local2');
+  assert.deepEqual(recovered.dirtyMapNames,['零号大坝','长弓溪谷']);
+  assert.equal(recovered.savedAt,4000);
+  assert.equal(recovered.editVersion,11);
+});
