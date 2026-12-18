@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 require('./workspace-merge.js');
-const {mergeRemotePreservingLocalMaps,mergePointRecords}=globalThis.NovaWorkspaceMerge;
+const {mergeRemotePreservingLocalMaps,mergePointRecords,mergeRaidExitHistory}=globalThis.NovaWorkspaceMerge;
 
 test('preserves unrelated remote maps while merging point IDs in a dirty map',()=>{
   const local={map:'零号大坝',maps:{'零号大坝':{points:[{id:'local',updatedAt:20}]},'长弓溪谷':{points:[]}}};
@@ -293,4 +293,14 @@ test('an explicit raid clear wins a same-timestamp conflict against an active se
     assert.deepEqual(map.route,[]);
     assert.deepEqual(map.routePath,[]);
   }
+});
+
+
+test('equal-time duplicate raid history observations merge deterministically across devices',()=>{
+  const a={raidId:'shared-raid',map:'零号大坝',mode:'normal',season:'S12',spawnPointId:'spawn-a',availableExitIds:['exit-a'],source:'in-raid-exit-panel',confirmed:true,recordedAt:100};
+  const b={raidId:'shared-raid',map:'零号大坝',mode:'normal',season:'S12',spawnPointId:'spawn-a',availableExitIds:['exit-b'],source:'in-raid-exit-panel',confirmed:true,recordedAt:100};
+  const ab=mergeRaidExitHistory([a],[b]);
+  const ba=mergeRaidExitHistory([b],[a]);
+  assert.deepEqual(ab,ba);
+  assert.equal(ab.length,1);
 });
