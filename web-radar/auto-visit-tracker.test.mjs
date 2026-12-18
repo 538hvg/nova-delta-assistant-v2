@@ -5,9 +5,9 @@ import './auto-visit-tracker.js';
 const create=globalThis.NovaAutoVisitTracker.createAutoVisitTracker;
 const player=(capturedAt=1000,confidence=.9)=>({x:.5,y:.5,layerId:'floor-a',coordinateImageKey:'image-a',capturedAt,confidence,source:'PC游戏画面'});
 const points=[
-  {id:'loot',type:'loot',x:.505,y:.5,layerId:'floor-a',coordinateImageKey:'image-a'},
-  {id:'key',type:'key',x:.51,y:.5,layerId:'floor-a',coordinateImageKey:'image-a'},
-  {id:'extract',type:'extract',x:.5,y:.5,layerId:'floor-a',coordinateImageKey:'image-a'}
+  {id:'loot',type:'loot',x:.505,y:.5,layerId:'floor-a',coordinateImageKey:'image-a',autoVisitEligible:true},
+  {id:'key',type:'key',x:.51,y:.5,layerId:'floor-a',coordinateImageKey:'image-a',autoVisitEligible:true},
+  {id:'extract',type:'extract',x:.5,y:.5,layerId:'floor-a',coordinateImageKey:'image-a',autoVisitEligible:false}
 ];
 
 test('auto visit requires repeated high-confidence proximity observations',()=>{
