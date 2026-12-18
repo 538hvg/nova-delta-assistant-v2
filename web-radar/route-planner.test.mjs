@@ -132,6 +132,18 @@ test('route planning prioritizes valuable and card points only within a bounded 
   const far=[{id:'near-ordinary',category:'other',x:0.01,y:0},{id:'far-valuable',category:'valuable',x:0.9,y:0}];
   assert.equal(api.buildRoute(far,{x:0,y:0})[0].id,'near-ordinary','a distant valuable point must not force a large detour');
 });
+test('key points share the card priority tier and unknown categories remain lowest',()=>{
+  assert.equal(api.priorityRank({type:'key',category:'other'}),1);
+  assert.equal(api.priorityRank({type:'loot',category:'card'}),1);
+  assert.equal(api.priorityRank({type:'loot',category:'unknown'}),4);
+  const route=api.buildRoute([
+    {id:'unknown',category:'unknown',x:.01,y:0},
+    {id:'ordinary',category:'other',x:.02,y:0},
+    {id:'key',type:'key',category:'other',x:.03,y:0}
+  ],{x:0,y:0});
+  assert.deepEqual(route.map(point=>point.id),['key','ordinary','unknown']);
+});
+
 test('route priority order is not reversed by distance optimization',()=>{
   const points=[
     {id:'other',category:'other',x:0.01,y:0},
