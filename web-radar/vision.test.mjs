@@ -22,6 +22,8 @@ test('persisted workspace snapshots strip transient PC telemetry but preserve ma
   const cleaned=globalThis.NovaMinimapVision.stripLiveTelemetryPlayers(workspace);
   assert.equal(cleaned.maps['零号大坝'].player,null);
   assert.deepEqual(cleaned.maps['长弓溪谷'].player,workspace.maps['长弓溪谷'].player);
+  assert.deepEqual(cleaned.maps['零号大坝'].routePath,[]);
+  assert.deepEqual(cleaned.maps['长弓溪谷'].routePath,[]);
   assert.equal(workspace.maps['零号大坝'].player.source,'PC游戏画面');
   assert.notEqual(cleaned,workspace);
 });
