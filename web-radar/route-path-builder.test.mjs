@@ -78,6 +78,7 @@ test('priority tiers use only catalog fields and keep extraction last',()=>{
  assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'key',category:'other'}),3);
  assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'outdoor'}),2);
  assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'other'}),1);
+ assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'loot',category:'unknown'}),0);
  assert.equal(globalThis.NovaRoutePathBuilder.defaultPriority({type:'extract'}),-100);
 });
 
