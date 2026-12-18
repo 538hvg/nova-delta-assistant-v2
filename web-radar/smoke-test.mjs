@@ -28,7 +28,7 @@ const html=await readFile(path.join(root,'index.html'),'utf8');
 assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
 assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
-assert.ok(html.includes('restoreLocalDraft(v.state)'),'initial sync should restore unsynced edits after a page reload');
+assert.ok(html.includes('restoreLocalDraft(v.state,{pin,generation})'),'initial sync should restore unsynced edits only for the captured pairing session');
 assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
 assert.ok(html.includes('connectRetryTimer=setTimeout'),'failed initial state fetch should retry the first connection automatically');
 assert.ok(html.includes("if(!eventSource){connectRetryAttempt=0;connect();return}"),'network recovery should restart pairing when the initial state fetch failed before SSE opened');
@@ -46,9 +46,9 @@ assert.ok(html.includes("v.revision<=syncRevision"),'SSE reconnect snapshots mus
 assert.ok(html.includes("if(r.status===409)"),'revision conflicts must merge the latest server workspace before retrying');
 assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must advance the client revision even when their workspace echo is skipped');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
-assert.ok(html.includes('if(localEditVersion===version){dirtyMapNames.clear();queueLocalDraftClear()}'),'dirty maps and their durable draft must only clear after an unchanged successful sync');
+assert.ok(html.includes('if(localEditVersion===version){const completedDraft=lastDraftSnapshot;dirtyMapNames.clear();queueLocalDraftClear(session,version,completedDraft)}'),'dirty maps and their exact durable draft snapshot must only clear after an unchanged successful sync');
 assert.ok(html.includes('if(saveTimer||syncInFlight||dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state);return}'),'remote snapshots must preserve dirty local maps even while a failed save is waiting for retry');
-assert.ok(html.includes('if(v.state){const restored=await restoreLocalDraft(v.state);if(!restored){if(dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state)}else{applyRemote(v.state)}}}else{const restored=await restoreLocalDraft(state);if(!restored)mergeBundledCatalog();}'),'initial connection must restore durable drafts and preserve same-page dirty maps');
+assert.ok(html.includes('if(v.state){const restored=await restoreLocalDraft(v.state,{pin,generation});if(generation!==connectGeneration||pin!==sessionPin)return;if(!restored){if(dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state)}else{applyRemote(v.state)}}}else{const restored=await restoreLocalDraft(state,{pin,generation});if(generation!==connectGeneration||pin!==sessionPin)return;if(!restored)mergeBundledCatalog();}'),'initial connection must restore durable drafts only within the captured room and generation');
 }
 {
 const mergeSandbox={};
