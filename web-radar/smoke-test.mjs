@@ -417,8 +417,8 @@ assert.ok(radarHtml.includes("$('routeText').textContent='路网模式或赛季�
 assert.ok(radarHtml.includes('previous=routeIds.map(id=>layerPoints.find(point=>point.id===id)||null)')&&radarHtml.includes("new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)||previous.slice(0,-1).some(point=>point.type==='extract')"), 'live rerouting must stop instead of silently dropping duplicate or stale route objectives');
 assert.ok(radarHtml.includes("availableExits(layerPoints,current().raidContext,identity)" )&&radarHtml.includes("isAllowedExit(raidResult,endpoint.id)"), 'live rerouting must revalidate the current raid extraction list before navigating');
 assert.ok(radarHtml.includes('const clearLivePath=()=>{if((state.routePath||[]).length){state.routePath=[];saveCurrent();draw();scheduleSync()}}'), 'live reroute must persist removal of stale A-star geometry when verification fails');
-assert.ok(radarHtml.includes('clearLivePath();$(\'routeText\').textContent=\'实时位置已更新；当前模式 / 赛季尚无可用路网，已隐藏旧导航线'), 'missing route graph must hide stale A-star geometry rather than keep navigating from an old position');
-assert.ok(radarHtml.includes('clearLivePath();$(\'routeText\').textContent=\'实时位置已更新；附近 0.025 地图单位内没有同楼层'), 'missing nearby verified graph node must hide stale A-star geometry');
+assert.ok(radarHtml.includes("clearLivePath();$('routeText').textContent=(wasPositionLost?'PC定位已恢复；':'实时位置已更新；')+'当前模式 / 赛季尚无可用路网，已隐藏旧导航线"), 'missing route graph must hide stale A-star geometry and accurately report position recovery');
+assert.ok(radarHtml.includes("clearLivePath();$('routeText').textContent=(wasPositionLost?'PC定位已恢复；':'实时位置已更新；')+'附近 0.025 地图单位内没有同楼层"), 'missing nearby verified graph node must hide stale A-star geometry and accurately report position recovery');
 assert.ok(radarHtml.includes("本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停"), 'invalid raid extraction context must clear live route geometry and stop rerouting');
 
 assert.ok(radarHtml.includes("state.route=[];state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();list();"), 'confirming a new raid extraction list must clear the previous raid route and navigation geometry');
