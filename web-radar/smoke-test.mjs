@@ -35,7 +35,8 @@ assert.ok(html.includes("if(!eventSource){connectRetryAttempt=0;connect();return
 assert.ok(html.includes('delayForAttempt(++connectRetryAttempt)'),'initial connection retries must use the bounded exponential retry policy');
 assert.ok(html.includes('baseRevision:syncRevision'),'workspace saves must carry the last observed server revision');
 assert.ok(html.includes("'server:'+location.origin+':'+pin"),'offline drafts must be isolated by pairing room');
-assert.ok(html.includes('raidResult.exits.some(exit=>exit.id===endpointId)'),'route building must reject endpoints outside the confirmed per-raid extraction allowlist');
+assert.ok(html.includes('window.NovaRaidExitContext.isAllowedExit(raidResult,endpointId)'),'route building must reject endpoints outside the confirmed per-raid extraction allowlist');
+assert.ok(html.includes("confirmedSpawnId=current().raidContext?.spawnPointId")&&html.includes("p.id===confirmedSpawnId&&p.type==='spawn'"),'route origin must use only the spawn point explicitly confirmed for this raid, never the first map spawn');
 assert.ok(html.includes("confirmedSpawnId=current().raidContext?.spawnPointId")&&html.includes("p.id===confirmedSpawnId&&p.type==='spawn'"),'route origin must use only the spawn point explicitly confirmed for this raid, never the first map spawn');
 assert.ok(html.includes("draft.pin!==pin"),'a draft from another pairing room must never be restored');
 assert.ok(html.includes("problem.code==='BASE_REVISION_REQUIRED'"),'outdated clients must be told to refresh without clearing local drafts');
