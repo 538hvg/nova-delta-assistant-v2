@@ -407,6 +407,7 @@ const radarHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(radarHtml.includes('/point-catalog.js'), 'radar page should load point catalog module');
 assert.ok(radarHtml.includes('/workspace-merge.js'), 'radar page should load the local/remote workspace merge module');
 assert.ok(radarHtml.includes('applyRemotePreservingLocalEdits(v.state)'), 'remote snapshots during local edits must be merged rather than dropped');
+assert.ok(radarHtml.includes('lastLiveReroutePosition=null;rerouteFromLivePlayer();'), 'marking a loot point visited should immediately request a fresh road-aware route from the live player position');
 assert.ok(radarHtml.includes('dirtyMapNames.clear()'), 'successful synchronization should clear the dirty-map set only when no newer edits exist');
 assert.ok(radarHtml.includes('/calibration-store.js'), 'radar page should load map/floor calibration store');
 assert.ok(radarHtml.includes('/layer-image-validation.js'), 'radar page should load floor image dimension validator');
