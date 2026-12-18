@@ -33,6 +33,9 @@ assert.ok(html.includes("window.addEventListener('online'"),'network recovery mu
 assert.ok(html.includes('connectRetryTimer=setTimeout'),'failed initial state fetch should retry the first connection automatically');
 assert.ok(html.includes("if(!eventSource){connectRetryAttempt=0;connect();return}"),'network recovery should restart pairing when the initial state fetch failed before SSE opened');
 assert.ok(html.includes('delayForAttempt(++connectRetryAttempt)'),'initial connection retries must use the bounded exponential retry policy');
+assert.ok(html.includes('baseRevision:syncRevision'),'workspace saves must carry the last observed server revision');
+assert.ok(html.includes("if(r.status===409)"),'revision conflicts must merge the latest server workspace before retrying');
+assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must advance the client revision even when their workspace echo is skipped');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
 assert.ok(html.includes('if(localEditVersion===version){dirtyMapNames.clear();queueLocalDraftClear()}'),'dirty maps and their durable draft must only clear after an unchanged successful sync');
 assert.ok(html.includes('if(saveTimer||syncInFlight||dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state);return}'),'remote snapshots must preserve dirty local maps even while a failed save is waiting for retry');
@@ -856,6 +859,15 @@ try {
   assert.deepEqual([...concurrentSaves].sort((a,b)=>a-b), [5,6], 'concurrent saves must receive unique sequential revisions');
   const concurrentLatest = await (await fetch(base + '/api/state?pin=' + pin)).json();
   assert.equal(concurrentLatest.revision, 6, 'latest workspace should expose the final concurrent revision');
+  const staleRevisionSave = await fetch(base + '/api/state?pin=' + pin, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({sourceId:'stale-client',baseRevision:5,state:{map:'零号大坝',maps:{'零号大坝':{image:null,points:[{id:'stale-overwrite',name:'过期快照',type:'loot',x:.1,y:.1}],route:[],player:null}}}})
+  });
+  assert.equal(staleRevisionSave.status,409,'server must reject a stale whole-workspace snapshot');
+  const staleConflict = await staleRevisionSave.json();
+  assert.equal(staleConflict.latest.revision,6,'revision conflict must return the current server snapshot');
+  assert.ok(staleConflict.latest.state.maps['零号大坝'].points.some(point=>point.id==='concurrent-a'||point.id==='concurrent-b'),'stale save must not overwrite the newer concurrent workspace');
+
 
 
   const invalidMetadata = await fetch(base + '/api/state?pin=' + pin, {
