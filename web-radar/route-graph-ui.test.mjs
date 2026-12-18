@@ -105,6 +105,6 @@ test('per-raid spawn and extraction selectors exclude points belonging to other 
  const editor=html.slice(html.indexOf('function refreshRaidExitEditor(){'),html.indexOf('function refreshRouteEndpointOptions(){'));
  const endpoints=html.slice(html.indexOf('function refreshRouteEndpointOptions(){'),html.indexOf('function list(){'));
  assert.match(editor,/p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode/);
- assert.match(endpoints,/modePoints=visiblePoints\(\)\.filter\(p=>p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode\)/);
+ assert.match(endpoints,/modePoints=visiblePoints\(\)\.filter\(p=>\(p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode\).*isVerifiedRoutePoint/);
  assert.match(endpoints,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
 });
