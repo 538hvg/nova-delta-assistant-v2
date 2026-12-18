@@ -117,4 +117,12 @@ test('automatic route eligibility rejects unverified, community, legacy, and mis
  assert.equal(check({...eligible,coordinateImageKey:'image-b'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
  assert.equal(check({...eligible,layerId:'L2'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
  assert.equal(check({...eligible,mode:'confidential'},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,x:NaN},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,x:1.01},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,y:-0.01},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,layerId:''},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check({...eligible,layerId:undefined},{imageKey:'image-a',layerId:'L1',mode:'normal'}),false);
+ assert.equal(check(eligible,{layerId:'L1',mode:'normal'}),false);
+ assert.equal(check(eligible,{imageKey:'image-a',mode:'normal'}),false);
+ assert.equal(check(eligible,{imageKey:'image-a',layerId:'L1'}),false);
 });
