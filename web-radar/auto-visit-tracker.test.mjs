@@ -69,3 +69,21 @@ test('auto visit only considers explicitly eligible individual points',()=>{
     else assert.deepEqual(result,['loot']);
   }
 });
+
+
+test('auto visit rejects impossible normalized coordinates and confidence values',()=>{
+  const tracker=create();
+  const invalidPlayers=[
+    {...player(1000),x:-0.01},
+    {...player(1000),y:1.01},
+    {...player(1000),x:NaN},
+    {...player(1000),confidence:1.01}
+  ];
+  for(const invalid of invalidPlayers){
+    for(const at of [1000,1300,1600,1900,2200,2500]){
+      assert.deepEqual(tracker.observe({...invalid,capturedAt:at},points,[],at),[]);
+    }
+  }
+  const invalidPoint=points.map(point=>({...point,x:point.id==='loot'?1.2:point.x}));
+  for(const at of [3000,3300,3600,3900,4200,4500]) assert.deepEqual(tracker.observe(player(at),invalidPoint,[],at),[]);
+});
