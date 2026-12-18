@@ -67,5 +67,5 @@
     try{const storageKey=FALLBACK_PREFIX+key,raw=root.localStorage?.getItem(storageKey);if(raw){const value=JSON.parse(raw);if(matchesExpectedDraft(value,expected)){root.localStorage.removeItem(storageKey);cleared=true;}}}catch{}
     return cleared;
   }
-  root.NovaWorkspaceDraftStore={save,load,clear};
+  root.NovaWorkspaceDraftStore={save,load,clear,matchesExpectedDraft};
 })(typeof globalThis!=='undefined'?globalThis:this);
