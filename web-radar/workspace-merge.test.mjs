@@ -272,3 +272,25 @@ test('merged raid route is cleared when its endpoint is not an allowed extractio
   assert.deepEqual(merged.route,[]);
   assert.deepEqual(merged.routePath,[]);
 });
+
+
+test('an explicit raid clear wins a same-timestamp conflict against an active session',()=>{
+  const active={map:'零号大坝',maps:{'零号大坝':{
+    points:[{id:'loot',type:'loot'},{id:'exit',type:'extract'}],
+    raidContext:{raidId:'active-raid',availableExitIds:['exit'],confirmed:true,confirmedAt:500},
+    raidSessionId:'active-raid',raidSessionKey:'active-key',raidSessionUpdatedAt:500,
+    route:['loot','exit'],routePath:['loot','exit'],visitedPointIds:['loot']
+  }}};
+  const cleared={map:'零号大坝',maps:{'零号大坝':{
+    points:[{id:'loot',type:'loot'},{id:'exit',type:'extract'}],
+    raidContext:null,raidSessionId:null,raidSessionKey:null,raidSessionUpdatedAt:500,
+    route:[],routePath:[],visitedPointIds:[]
+  }}};
+  for(const [local,remote] of [[active,cleared],[cleared,active]]){
+    const map=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+    assert.equal(map.raidContext,null);
+    assert.equal(map.raidSessionId,null);
+    assert.deepEqual(map.route,[]);
+    assert.deepEqual(map.routePath,[]);
+  }
+});
