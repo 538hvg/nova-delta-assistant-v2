@@ -372,7 +372,12 @@ function rerouteFromLivePlayer(){
  const identity=raidExitIdentity(),layerId=current().layerId||'';
  const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===identity.mode));
  const raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,identity);
- const previous=state.route.map(id=>layerPoints.find(point=>point.id===id)).filter(Boolean),endpoint=previous.at(-1);
+ const routeIds=Array.isArray(state.route)?state.route:[],previous=routeIds.map(id=>layerPoints.find(point=>point.id===id)||null),endpoint=previous.at(-1);
+ if(new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)){
+  clearLivePath();lastLiveReroutePosition=null;
+  $('routeText').textContent='当前路线包含重复点位或已不属于当前地图 / 楼层 / 底图 / 模式的点位；已隐藏旧导航线并暂停自动改道，请重新生成路线。';
+  return false;
+ }
  if(raidResult.status!=='confirmed'||!endpoint||endpoint.type!=='extract'||!window.NovaRaidExitContext.isAllowedExit(raidResult,endpoint.id)){
   state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();
   $('routeText').textContent='本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停，请重新确认本局撤离点并生成路线。';
