@@ -420,6 +420,9 @@ assert.ok(radarHtml.includes('const clearLivePath=()=>{if((state.routePath||[]).
 assert.ok(radarHtml.includes('clearLivePath();$(\'routeText\').textContent=\'实时位置已更新；当前模式 / 赛季尚无可用路网，已隐藏旧导航线'), 'missing route graph must hide stale A-star geometry rather than keep navigating from an old position');
 assert.ok(radarHtml.includes('clearLivePath();$(\'routeText\').textContent=\'实时位置已更新；附近 0.025 地图单位内没有同楼层'), 'missing nearby verified graph node must hide stale A-star geometry');
 assert.ok(radarHtml.includes("本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停"), 'invalid raid extraction context must clear live route geometry and stop rerouting');
+
+assert.ok(radarHtml.includes("state.route=[];state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();list();"), 'confirming a new raid extraction list must clear the previous raid route and navigation geometry');
+assert.ok(radarHtml.includes("本局撤离记录已清除，旧路线和导航线也已清除"), 'clearing raid extraction context must immediately clear stale route objectives and A-star geometry');
 assert.ok(radarHtml.includes('const telemetryLosses=new Map()'), 'browser must remember source loss fences for delayed telemetry');
 assert.ok(radarHtml.includes('isTelemetryAfterSourceLoss(v,telemetryLosses.get(v.sourceId))'), 'browser must reject delayed samples from a source already marked lost');
 assert.ok(radarHtml.includes('telemetryLosses.set(v.sourceId,{sourceId:v.sourceId,capturedAt:v.capturedAt})'), 'browser must record each source loss timestamp before accepting later samples');
