@@ -26,6 +26,8 @@ const queue=window.NovaVoice.createSpeechQueue((message)=>new Promise(resolve=>{
  utterance.onend=resolve;utterance.onerror=resolve;synth.speak(utterance);
 }),{onPause:()=>synth?.pause(),onResume:()=>synth?.resume()});
 function say(message,level='ordinary'){queue.enqueue(message,level)}
+// A fresh spoken answer supersedes queued stale answers/announcements; the active utterance finishes first.
+function answer(message){queue.clear();say(message,'navigation')}
 function setStatus(message){status.textContent=message}
 function stopListening(){if(recognition){try{recognition.stop()}catch{}}listening=false;mic.textContent='🎙 开始语音'}
 function execute(command){
@@ -49,42 +51,42 @@ function execute(command){
  case 'plan_route':$('routeBuild')?.click();say('已请求生成当前目标路线','navigation');break;
  case 'next_stop':{
   const route=window.NovaRouteStatus;
-  say(!route||route.status==='no-route'?'目前没有已规划的活动路线。':route.nextPoint?'下一站是'+route.nextPoint.name+'。':route.extraction?'下一站是最终撤离点，'+route.extraction.name+'。':'当前路线暂时没有可播报的下一站。','navigation');break;
+  answer(!route||route.status==='no-route'?'目前没有已规划的活动路线。':route.nextPoint?'下一站是'+route.nextPoint.name+'。':route.extraction?'下一站是最终撤离点，'+route.extraction.name+'。':'当前路线暂时没有可播报的下一站。');break;
  }
  case 'remaining_goals':{
   const route=window.NovaRouteStatus;
-  say(!route||route.status==='no-route'?'目前没有活动路线。':'还剩'+route.remainingObjectives+'个物资或门禁目标，已访问'+route.visitedCount+'个。','navigation');break;
+  answer(!route||route.status==='no-route'?'目前没有活动路线。':'还剩'+route.remainingObjectives+'个物资或门禁目标，已访问'+route.visitedCount+'个。');break;
  }
  case 'extraction_location':{
   const route=window.NovaRouteStatus;
-  say(route?.extraction?'当前路线选择的最终撤离点是'+route.extraction.name+'。':'当前路线尚未选择最终撤离点。','navigation');break;
+  answer(route?.extraction?'当前路线选择的最终撤离点是'+route.extraction.name+'。':'当前路线尚未选择最终撤离点。');break;
  }
  case 'visited_points':{
   const route=window.NovaRouteStatus;
-  if(!route||route.status==='no-route'){say('当前没有活动路线记录。','navigation');break}
+  if(!route||route.status==='no-route'){answer('当前没有活动路线记录。');break}
   const names=(route.visitedPoints||[]).map(point=>point.name);
-  say(names.length?'已经访问的点位有：'+names.slice(0,8).join('、')+(names.length>8?'，另外还有'+(names.length-8)+'个点位。':'。'):'当前路线还没有已确认访问的物资或门禁点。','navigation');break;
+  answer(names.length?'已经访问的点位有：'+names.slice(0,8).join('、')+(names.length>8?'，另外还有'+(names.length-8)+'个点位。':'。'):'当前路线还没有已确认访问的物资或门禁点。');break;
  }
  case 'current_map':{
   const route=window.NovaRouteStatus;
-  say(route?.map?'当前地图是'+route.map+'。':'当前地图信息暂不可用。','navigation');break;
+  answer(route?.map?'当前地图是'+route.map+'。':'当前地图信息暂不可用。');break;
  }
  case 'current_floor':{
   const route=window.NovaRouteStatus;
-  say(!route?'当前楼层信息暂不可用。':route.floor?'当前选择的楼层是'+route.floor.label+'。':'当前处于全图模式，尚未选择独立楼层。','navigation');break;
+  answer(!route?'当前楼层信息暂不可用。':route.floor?'当前选择的楼层是'+route.floor.label+'。':'当前处于全图模式，尚未选择独立楼层。');break;
  }
  case 'raid_exits':{
   const route=window.NovaRouteStatus;
-  if(!route){say('本局撤离清单信息暂不可用。','navigation');break}
-  if(route.raidExitStatus!=='confirmed'){say(route.raidExitStatus==='stale'?'本局撤离清单已过期，请按游戏内当前显示重新确认。':'本局撤离清单尚未确认；地图上的候选撤离点不代表本局可用。','navigation');break}
+  if(!route){answer('本局撤离清单信息暂不可用。');break}
+  if(route.raidExitStatus!=='confirmed'){answer(route.raidExitStatus==='stale'?'本局撤离清单已过期，请按游戏内当前显示重新确认。':'本局撤离清单尚未确认；地图上的候选撤离点不代表本局可用。');break}
   const names=(route.raidExits||[]).map(point=>point.name);
-  say(names.length?'本局已确认可用的撤离点有：'+names.join('、')+'。':'本局撤离清单已确认，但没有可用撤离点记录。','navigation');break;
+  answer(names.length?'本局已确认可用的撤离点有：'+names.join('、')+'。':'本局撤离清单已确认，但没有可用撤离点记录。');break;
  }
  case 'tracking_help':{
   const route=window.NovaRouteStatus;
-  if(route?.trackingState==='lost'||route?.status==='position-lost')say('定位中断了。原路线目标和最终撤离点会保留；先等待电脑端恢复可靠定位，恢复后雷达会继续导航。定位未恢复前不要把旧位置当成当前位置。','navigation');
-  else if(route?.hasPosition)say('当前雷达有可用定位。若之后定位中断，原路线目标和撤离点会保留，等待电脑端恢复定位即可继续导航。','navigation');
-  else say('目前没有可靠的实时定位。请检查电脑端采集是否运行、地图和楼层是否匹配；定位恢复前不要依赖路线指示盲走。','navigation');
+  if(route?.trackingState==='lost'||route?.status==='position-lost')answer('定位中断了。原路线目标和最终撤离点会保留；先等待电脑端恢复可靠定位，恢复后雷达会继续导航。定位未恢复前不要把旧位置当成当前位置。','navigation');
+  else if(route?.hasPosition)answer('当前雷达有可用定位。若之后定位中断，原路线目标和撤离点会保留，等待电脑端恢复定位即可继续导航。','navigation');
+  else answer('目前没有可靠的实时定位。请检查电脑端采集是否运行、地图和楼层是否匹配；定位恢复前不要依赖路线指示盲走。');
   break;
  }
  case 'navigate_extract':
