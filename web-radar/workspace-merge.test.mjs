@@ -96,3 +96,54 @@ test('caps merged raid history at the supported observation limit',()=>{
   assert.equal(merged.length,1000);
   assert.equal(merged[0].raidId,'raid-5');
 });
+
+test('merges floor transitions by ID and preserves deletions against stale snapshots',()=>{
+  const local={map:'零号大坝',maps:{'零号大坝':{
+    points:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],
+    transitions:[{id:'local-edge',from:'a',to:'b',updatedAt:200}],
+    transitionTombstones:[{id:'deleted-edge',deletedAt:300}]
+  }}};
+  const remote={map:'零号大坝',maps:{'零号大坝':{
+    points:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],
+    transitions:[
+      {id:'remote-edge',from:'c',to:'d',updatedAt:100},
+      {id:'deleted-edge',from:'a',to:'c',updatedAt:250}
+    ],
+    transitionTombstones:[]
+  }}};
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(merged.transitions.map(x=>x.id).sort(),['local-edge','remote-edge']);
+  assert.deepEqual(merged.transitionTombstones,[{id:'deleted-edge',deletedAt:300}]);
+});
+
+test('merges independent route graph edges and applies edge deletion tombstones',()=>{
+  const base={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',
+    coordinateImageKeys:{'':'base:sha256-a'},
+    nodes:[
+      {id:'a',x:0,y:0,layerId:'',coordinateImageKey:'base:sha256-a',source:'manual',updatedAt:10},
+      {id:'b',x:0.5,y:0,layerId:'',coordinateImageKey:'base:sha256-a',source:'manual',updatedAt:10},
+      {id:'c',x:0.5,y:0.5,layerId:'',coordinateImageKey:'base:sha256-a',source:'manual',updatedAt:10},
+      {id:'d',x:0,y:0.5,layerId:'',coordinateImageKey:'base:sha256-a',source:'manual',updatedAt:10}
+    ],edges:[],updatedAt:10};
+  const localGraph={...base,edges:[{id:'local-edge',from:'a',to:'b',kind:'walk',verified:true,cost:0.5,updatedAt:200}],
+    edgeTombstones:[{id:'deleted-edge',deletedAt:300}]};
+  const remoteGraph={...base,edges:[
+    {id:'remote-edge',from:'c',to:'d',kind:'walk',verified:true,cost:0.5,updatedAt:100},
+    {id:'deleted-edge',from:'a',to:'c',kind:'walk',verified:true,cost:0.8,updatedAt:250}
+  ]};
+  const merged=mergeRemotePreservingLocalMaps(
+    {map:'零号大坝',maps:{'零号大坝':{points:base.nodes,route:[],routeGraphs:[localGraph]}}},
+    {map:'零号大坝',maps:{'零号大坝':{points:base.nodes,route:[],routeGraphs:[remoteGraph]}}},
+    ['零号大坝']
+  ).maps['零号大坝'].routeGraphs[0];
+  assert.deepEqual(merged.edges.map(x=>x.id).sort(),['local-edge','remote-edge']);
+  assert.deepEqual(merged.edgeTombstones,[{id:'deleted-edge',deletedAt:300}]);
+});
+
+test('does not combine route graphs that use different base-map identities',()=>{
+  const graphA={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'hash-a'},nodes:[{id:'a'}],edges:[],updatedAt:100};
+  const graphB={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'hash-b'},nodes:[{id:'b'}],edges:[],updatedAt:200};
+  const merged=globalThis.NovaWorkspaceMerge.mergeRouteGraphs([graphA],[graphB],new Set(['a','b']),[]);
+  assert.deepEqual(merged[0].nodes.map(x=>x.id),['b']);
+  assert.deepEqual(merged[0].coordinateImageKeys,{'':'hash-b'});
+});
