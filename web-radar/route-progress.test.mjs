@@ -76,3 +76,29 @@ test('tracking loss and recovery keep the original extraction while skipping com
  assert.equal(recovered.extraction.id,'exit-a');
  assert.equal(recovered.routeStopCount,2);
 });
+
+test('duplicate route IDs are collapsed without duplicating navigation stops',()=>{
+ const result=derive({points,routeIds:['loot-a','loot-a','key-a','exit-a','exit-a'],visitedIds:[],hasPosition:true});
+ assert.equal(result.remainingObjectives,2);
+ assert.equal(result.routeStopCount,3);
+ assert.equal(result.nextPoint.id,'loot-a');
+ assert.equal(result.extraction.id,'exit-a');
+});
+test('ambiguous duplicate point IDs are rejected instead of choosing an arbitrary target',()=>{
+ const duplicated=[...points,{id:'loot-a',name:'冲突点位',type:'loot'}];
+ const result=derive({points:duplicated,routeIds:['loot-a','key-a','exit-a'],visitedIds:[],hasPosition:true});
+ assert.equal(result.nextPoint.id,'key-a');
+ assert.equal(result.remainingObjectives,1);
+ assert.equal(result.routeStopCount,2);
+});
+test('an extraction appearing before the final route stop is never treated as the endpoint',()=>{
+ const result=derive({points,routeIds:['loot-a','exit-a','key-a'],visitedIds:[],hasPosition:true});
+ assert.equal(result.extraction,null);
+ assert.equal(result.remainingObjectives,2);
+ assert.equal(result.routeStopCount,2);
+ assert.equal(result.status,'navigating');
+});
+test('route pruning drops unknown and ambiguous IDs but preserves a valid final extraction',()=>{
+ const duplicated=[...points,{id:'key-a',name:'冲突门禁点',type:'key'}];
+ assert.deepEqual(deriveModule.pruneCompletedRouteIds(duplicated,['missing','loot-a','key-a','exit-a'],['loot-a']),['exit-a']);
+});
