@@ -137,3 +137,17 @@ test('road-aware routing rejects target points bound to stale floor image or mod
  assert.equal(globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[staleFloor],endpoint,{id:'spawn'},[],api).status,'identity-mismatch');
  assert.equal(globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[wrongMode],endpoint,{id:'spawn'},[],api).status,'identity-mismatch');
 });
+
+test('ignores a route origin bound to a stale floor image or mode',()=>{
+ const g=graph();
+ const targets=[{id:'loot',type:'loot',layerId:'',coordinateImageKey:'img',mode:'normal'}];
+ const endpoint={id:'exit',type:'extract',layerId:'',coordinateImageKey:'img',mode:'normal'};
+ const staleOrigin={id:'spawn',layerId:'1F',coordinateImageKey:'upper-image',mode:'normal'};
+ const wrongModeOrigin={id:'spawn',layerId:'',coordinateImageKey:'img',mode:'confidential'};
+ const stale=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,targets,endpoint,staleOrigin,targets,api);
+ const wrongMode=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,targets,endpoint,wrongModeOrigin,targets,api);
+ assert.equal(stale.status,'ok');
+ assert.equal(stale.startConnected,false);
+ assert.equal(wrongMode.status,'ok');
+ assert.equal(wrongMode.startConnected,false);
+});
