@@ -128,6 +128,8 @@ const visionSandbox = {};
 vm.runInNewContext(await readFile(path.join(root, 'vision.js'), 'utf8'), visionSandbox);
 const vision = visionSandbox.NovaMinimapVision;
 assert.ok(vision && typeof vision.isFreshTelemetry === 'function', 'vision module should expose telemetry guards');
+assert.ok(radarHtml.includes('function autoVisitCandidatePoints(){')&&radarHtml.includes('pointMatchesMode(point,activeMode,state.map)===true'), 'automatic visit candidates must be isolated to the active raid mode as well as the current image and floor');
+
 const arrowFixture = heading => {
   const width=240,height=240,data=new Uint8ClampedArray(width*height*4);
   for(let i=0;i<width*height;i++){data[i*4]=35;data[i*4+1]=38;data[i*4+2]=42;data[i*4+3]=255;}
@@ -422,7 +424,7 @@ assert.ok(radarHtml.includes('wasVisited=visited.has(p.id)')&&radarHtml.includes
 assert.ok(radarHtml.includes("if(!state.route.length){if($('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失'))$('routeText').textContent='PC定位已恢复；当前没有待执行路线。';return false;}"), 'fresh telemetry should clear the paused message when tracking recovers but no route is active');
 assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;saveCurrent();scheduleSync();$('routeText').textContent='PC定位信号已丢失或过期"), 'telemetry expiry must clear and persist stale route geometry and reset the reroute threshold');
 assert.ok(radarHtml.includes("state.routePath=[];lastLiveReroutePosition=null;saveCurrent();scheduleSync();$('routeText').textContent='PC定位已丢失"), 'explicit telemetry loss must clear and persist stale route geometry and reset the reroute threshold');
-assert.ok(radarHtml.includes("['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();"), 'changing route graph mode or season must clear and persist stale A-star geometry before another live reroute');
+assert.ok(radarHtml.includes("['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{autoVisitTracker?.reset();state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();"), 'changing route graph mode or season must clear pending visit confirmations and stale A-star geometry before another live reroute');
 assert.ok(radarHtml.includes("$('routeText').textContent='路网模式或赛季已切换；旧 A* 路径已清除，请加载对应路网并重新规划。'"), 'route instructions must not keep describing a cleared A-star path after graph context changes');
 assert.ok(radarHtml.includes('previous=routeIds.map(id=>layerPoints.find(point=>point.id===id)||null)')&&radarHtml.includes("new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)||previous.slice(0,-1).some(point=>point.type==='extract')"), 'live rerouting must stop instead of silently dropping duplicate or stale route objectives');
 assert.ok(radarHtml.includes("availableExits(layerPoints,current().raidContext,identity)" )&&radarHtml.includes("isAllowedExit(raidResult,endpoint.id)"), 'live rerouting must revalidate the current raid extraction list before navigating');
@@ -457,6 +459,7 @@ const mapSwitchHandler=radarHtml.slice(mapSwitchStart,layerSwitchStart);
 assert.ok(mapSwitchHandler.includes("saveCurrent();state.map=$('mapSelect').value;syncCurrent()"),'map switch must save the outgoing map before restoring the incoming map state');
 assert.ok(mapSwitchHandler.includes('refreshLayerOptions()')&&mapSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'map switch must restore only valid layers and routes for the destination map');
 assert.ok(mapSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)'),'map switch must clear stale live PC telemetry without deleting manual markers');
+ assert.ok(mapSwitchHandler.includes('autoVisitTracker?.reset()'),'map switch must reset pending automatic visit confirmations');
 assert.ok(mapSwitchHandler.includes('state.routePath=[];lastLiveReroutePosition=null;'), 'map switch must reset the live reroute movement threshold so coordinates from another map cannot suppress the first reroute');
 assert.ok(mapSwitchHandler.includes('saveCurrent();')&&mapSwitchHandler.includes('scheduleSync()'),'map switch must persist the destination map state');
 const layerSwitchEnd=radarHtml.indexOf("$('mapFile').onchange=",layerSwitchStart);
@@ -466,6 +469,7 @@ assert.ok(layerSwitchHandler.includes('state.routePath=[]'), 'switching floors m
 assert.ok(layerSwitchHandler.includes('state.routePath=[];lastLiveReroutePosition=null;'), 'floor switch must reset the live reroute movement threshold so coordinates from another floor cannot suppress the first reroute');
 assert.ok(layerSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'layer switch must discard routes containing points from another floor');
 assert.ok(layerSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)')&&layerSwitchHandler.includes("invalidateCalibration('楼层/建筑图层已切换')"),'layer switch must clear live telemetry and invalidate the active tracking baseline');
+ assert.ok(layerSwitchHandler.includes('autoVisitTracker?.reset()'),'layer switch must reset pending automatic visit confirmations');
 assert.ok(radarHtml.includes('syncCurrent();refreshLayerOptions();const nextLayer=current().layerId||\'\';if(previousMap!==state.map||previousLayer!==nextLayer)resetRemoteTracking();refreshCalibrationStatus();loadImage();list();remoteApplying=false;'), 'remote workspace load should refresh calibration and reset tracking when map or floor changes');
 assert.ok(radarHtml.includes('resetRemoteTracking=resetTrackingState;'), 'remote map/floor changes must reset the PC capture tracking baseline');
 assert.ok(radarHtml.includes('previewLoopGeneration'), 'capture preview loop should have a per-session generation guard');
