@@ -368,19 +368,27 @@ const server = http.createServer(async (req,res)=>{
         return send(res,400,{error:'Invalid state'});
       }
       if (Buffer.byteLength(JSON.stringify(value),'utf8') > MAX_BODY) return send(res,413,{error:'State too large'});
-      // Allocate revisions inside the serialized queue. Allocating before awaiting
-      // the previous write lets concurrent requests reuse the same revision number.
+      // Compare the client's last observed revision inside the serialized write queue.
+      // This prevents a delayed whole-workspace snapshot from overwriting newer data.
+      if (value.baseRevision !== undefined &&
+          (!Number.isSafeInteger(value.baseRevision) || value.baseRevision < 0)) {
+        return send(res,400,{error:'Invalid base revision'});
+      }
       const save = persistQueue.catch(() => {}).then(async () => {
+        if (value.baseRevision !== undefined && value.baseRevision !== revision) {
+          return {conflict:true,latest};
+        }
         const next = {...value, revision: revision + 1, updatedAt: Date.now()};
         await persist(next);
         revision = next.revision;
         latest = next;
         broadcast(next);
-        return next.revision;
+        return {conflict:false,revision:next.revision};
       });
       persistQueue = save;
-      const savedRevision = await save;
-      return send(res,200,{ok:true,revision:savedRevision});
+      const result = await save;
+      if (result.conflict) return send(res,409,{error:'Revision conflict',latest:result.latest || {state:null,revision}});
+      return send(res,200,{ok:true,revision:result.revision});
     } catch (err) {
       if (err.status === 413) return send(res,413,{error:'State too large'});
       if (err instanceof SyntaxError) return send(res,400,{error:'Malformed JSON'});
