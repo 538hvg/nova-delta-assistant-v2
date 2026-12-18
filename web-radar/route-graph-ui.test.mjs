@@ -101,7 +101,7 @@ test('confirmed spawn-exit history is persisted and displayed as non-authoritati
 });
 
 test('new round reset clears per-raid exits, visited loot and stale route but keeps calibration',()=>{
- assert.match(html,/current\(\)\.raidContext=null;current\(\)\.raidSessionId=null;current\(\)\.raidSessionKey=null;current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
+ assert.match(html,/current\(\)\.raidContext=null;current\(\)\.raidSessionId=null;current\(\)\.raidSessionKey=null;current\(\)\.raidSessionUpdatedAt=Date\.now\(\);current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
  assert.match(html,/地图校准已保留/);
 });
 
