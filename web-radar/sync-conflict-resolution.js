@@ -1,17 +1,22 @@
 (function(root){
   'use strict';
   function clone(value){return JSON.parse(JSON.stringify(value))}
-  function validMap(value){return !!value&&typeof value==='object'&&!Array.isArray(value)&&Array.isArray(value.points)&&Array.isArray(value.route)}
+  function validRecord(value){return !!value&&typeof value==='object'&&!Array.isArray(value)}
+  function validMap(value){return validRecord(value)&&Array.isArray(value.points)&&Array.isArray(value.route)}
   function validateSnapshot(snapshot,expected){
     if(!snapshot||snapshot.schemaVersion!==1||typeof snapshot.pin!=='string'||typeof snapshot.origin!=='string')return {ok:false,reason:'invalid-snapshot'};
     if(expected?.pin&&snapshot.pin!==expected.pin)return {ok:false,reason:'wrong-room'};
     if(expected?.origin&&snapshot.origin!==expected.origin)return {ok:false,reason:'wrong-origin'};
-    if(!Number.isSafeInteger(snapshot.remoteRevision)||snapshot.remoteRevision<0||!snapshot.remoteState||typeof snapshot.remoteState!=='object'||!snapshot.localMaps||typeof snapshot.localMaps!=='object'||Array.isArray(snapshot.localMaps))return {ok:false,reason:'invalid-versions'};
+    if(!Number.isSafeInteger(snapshot.remoteRevision)||snapshot.remoteRevision<0||!validRecord(snapshot.remoteState)||!validRecord(snapshot.localMaps))return {ok:false,reason:'invalid-versions'};
     if(!Array.isArray(snapshot.dirtyMapNames)||!snapshot.dirtyMapNames.length)return {ok:false,reason:'no-local-maps'};
+    if(new Set(snapshot.dirtyMapNames).size!==snapshot.dirtyMapNames.length)return {ok:false,reason:'duplicate-dirty-map'};
     for(const name of snapshot.dirtyMapNames){
       if(typeof name!=='string'||!name||!Object.prototype.hasOwnProperty.call(snapshot.localMaps,name)||!validMap(snapshot.localMaps[name]))return {ok:false,reason:'invalid-local-map'};
     }
-    if(!snapshot.remoteState.maps||typeof snapshot.remoteState.maps!=='object'||Array.isArray(snapshot.remoteState.maps))return {ok:false,reason:'invalid-remote-state'};
+    if(!validRecord(snapshot.remoteState.maps))return {ok:false,reason:'invalid-remote-state'};
+    for(const [name,map] of Object.entries(snapshot.remoteState.maps)){
+      if(!name||!validMap(map))return {ok:false,reason:'invalid-remote-map'};
+    }
     return {ok:true};
   }
   function buildResolution(snapshot,choices,expected){
