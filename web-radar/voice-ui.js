@@ -47,6 +47,18 @@ function execute(command){
   if($('pointName')&&!$('pointName').value)$('pointName').value='待核验大红候选点';
   $('placeMode')?.click();say('已进入大红候选点标记模式，请在地图上点击位置','navigation');break;
  case 'plan_route':$('routeBuild')?.click();say('已请求生成当前目标路线','navigation');break;
+ case 'next_stop':{
+  const route=window.NovaRouteStatus;
+  say(!route||route.status==='no-route'?'目前没有已规划的活动路线。':route.nextPoint?'下一站是'+route.nextPoint.name+'。':route.extraction?'下一站是最终撤离点，'+route.extraction.name+'。':'当前路线暂时没有可播报的下一站。','navigation');break;
+ }
+ case 'remaining_goals':{
+  const route=window.NovaRouteStatus;
+  say(!route||route.status==='no-route'?'目前没有活动路线。':'还剩'+route.remainingObjectives+'个物资或门禁目标，已访问'+route.visitedCount+'个。','navigation');break;
+ }
+ case 'extraction_location':{
+  const route=window.NovaRouteStatus;
+  say(route?.extraction?'当前路线选择的最终撤离点是'+route.extraction.name+'。':'当前路线尚未选择最终撤离点。','navigation');break;
+ }
  case 'navigate_extract':
   $('routeBuild')?.click();say('已请求规划当前目标路线。请在目标清单中选择并确认撤离点','navigation');break;
  case 'where_am_i':{
