@@ -21,6 +21,13 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
  }
  return {status:'ok',pathNodes,pathEdges,totalCost,warnings,startConnected:!!start,needsStartConnection:!start};
 }
+function isVerifiedRoutePoint(point,expected={}){
+ if(!point||point.verification!=='verified'||typeof point.coordinateImageKey!=='string'||!point.coordinateImageKey)return false;
+ if(typeof expected.imageKey==='string'&&point.coordinateImageKey!==expected.imageKey)return false;
+ if(Object.prototype.hasOwnProperty.call(expected,'layerId')&&(point.layerId||'')!==(expected.layerId||''))return false;
+ if(typeof expected.mode==='string'&&point.mode!=null&&point.mode!=='all'&&point.mode!==expected.mode)return false;
+ return true;
+}
 function defaultPriority(point){
  if(!point)return 0;
  if(point.type==='extract')return -100;
@@ -95,5 +102,5 @@ function findNearestGraphNode(graph,position,maxDistance=.025){
 function connectPreview(graph,from,to,graphApi){
  return graphApi.findPath(graph,from.id,to.id,{map:graph.map,mode:graph.mode,season:graph.season,imageKeys:graph.coordinateImageKeys});
 }
-root.NovaRoutePathBuilder={buildObjectivePath,buildRoadAwareObjectiveRoute,defaultPriority,findNearestGraphNode};
+root.NovaRoutePathBuilder={buildObjectivePath,buildRoadAwareObjectiveRoute,defaultPriority,findNearestGraphNode,isVerifiedRoutePoint};
 })(typeof globalThis!=='undefined'?globalThis:this);
