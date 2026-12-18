@@ -113,3 +113,14 @@ test('equidistant eligible targets never auto-mark an arbitrary point',()=>{
       'ambiguous nearest targets must remain unvisited until location evidence distinguishes them');
   }
 });
+test('duplicate eligible point IDs cannot be auto-marked as one visit',()=>{
+  const tracker=create();
+  const duplicated=[
+    {...points[0],x:.501,y:.5},
+    {...points[0],x:.51,y:.5}
+  ];
+  for(const at of [1000,1200,1400,1600,1800,2000,2200]){
+    assert.deepEqual(tracker.observe(player(at),duplicated,[],at),[],
+      'duplicate IDs make the target identity ambiguous even when one copy is nearer');
+  }
+});
