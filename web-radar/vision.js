@@ -466,12 +466,21 @@
     const confirmRadius=Number.isFinite(options.confirmRadius)?options.confirmRadius:.07;
     const alpha=Number.isFinite(options.alpha)?Math.max(.05,Math.min(1,options.alpha)):.65;
     const maxGapMs=Number.isFinite(options.maxGapMs)?options.maxGapMs:1400;
+    const requireInitialConfirmation=options.requireInitialConfirmation===true;
     let last=null,pending=null;
     function reset(){last=null;pending=null}
     function update(point){
       if(!point||![point.x,point.y,point.timestamp].every(Number.isFinite)||point.x<0||point.x>1||point.y<0||point.y>1)return null;
       if(point.timestamp<=Math.max(last?.timestamp??-Infinity,pending?.timestamp??-Infinity))return null;
       if(!last){
+        if(requireInitialConfirmation){
+          if(pending&&point.timestamp>pending.timestamp&&point.timestamp-pending.timestamp<=maxGapMs&&Math.hypot(point.x-pending.x,point.y-pending.y)<=confirmRadius){
+            last={x:point.x,y:point.y,timestamp:point.timestamp};pending=null;
+            return {...last,accepted:true,confirmed:true};
+          }
+          pending={x:point.x,y:point.y,timestamp:point.timestamp};
+          return {x:point.x,y:point.y,timestamp:point.timestamp,accepted:false,reason:'initial-pending'};
+        }
         last={x:point.x,y:point.y,timestamp:point.timestamp};pending=null;
         return {...last,accepted:true,confirmed:false};
       }
