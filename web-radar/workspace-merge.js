@@ -94,8 +94,9 @@
     const visitedPointIds=(Array.isArray(selected?.visitedPointIds)?selected.visitedPointIds:[]).filter(id=>pointIds.has(id));
     const endpointId=route[route.length-1];
     const endpoint=(Array.isArray(points)?points:[]).find(point=>point.id===endpointId);
-    const validRoute=route.length>0&&!!context&&Array.isArray(context.availableExitIds)&&
-      context.availableExitIds.includes(endpointId)&&endpoint?.type==='extract';
+    const legacyRoute=!context&&!localId&&!remoteId&&!localStamp&&!remoteStamp;
+    const validRoute=route.length>0&&endpoint?.type==='extract'&&
+      (legacyRoute||(!!context&&Array.isArray(context.availableExitIds)&&context.availableExitIds.includes(endpointId)));
     return {
       raidContext:context,
       raidSessionId:context?.raidId??selected?.raidSessionId??null,
