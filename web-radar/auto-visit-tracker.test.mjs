@@ -71,6 +71,21 @@ test('auto visit only considers explicitly eligible individual points',()=>{
 });
 
 
+test('auto visit tolerates small PC-to-phone clock skew but rejects implausibly future telemetry',()=>{
+  const tracker=create();
+  const futurePlayer=(capturedAt)=>({...player(capturedAt),capturedAt});
+  for(const at of [1000,1200,1400,1600,1800]){
+    assert.deepEqual(tracker.observe(futurePlayer(at+400),points,[],at),[]);
+  }
+  assert.deepEqual(tracker.observe(futurePlayer(2200+400),points,[],2200),['loot'],
+    'a consistent 400ms clock offset must not reset dwell confirmations');
+  tracker.reset();
+  for(const at of [3000,3200,3400,3600,3800,4000]){
+    assert.deepEqual(tracker.observe(futurePlayer(at+1200),points,[],at),[],
+      'timestamps more than one second in the future must be rejected');
+  }
+});
+
 test('auto visit rejects impossible normalized coordinates and confidence values',()=>{
   const tracker=create();
   const invalidPlayers=[
