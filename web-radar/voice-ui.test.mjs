@@ -57,6 +57,12 @@ test('browser voice UI executes map switch and marker commands', () => {
   assert.equal(get('mapSelect').value,'航天基地');
   assert.deepEqual(get('mapSelect').dispatched,['change']);
 
+  const commandInput=get('novaVoiceCommandInput');
+  commandInput.value='打开零号大坝';
+  get('novaVoiceCommandSubmit').click();
+  assert.equal(get('mapSelect').value,'零号大坝','typed or keyboard-dictated commands must use the same command parser');
+  assert.equal(commandInput.value,'','submitted command input should clear after execution');
+
   recognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'这里有大红'}],{isFinal:true})]});
   assert.equal(get('pointType').value,'loot');
   assert.equal(get('pointName').value,'待核验大红候选点');
