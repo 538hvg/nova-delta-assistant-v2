@@ -83,8 +83,8 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <label for="raidSpawn">本局出生点（匹配历史撤离规律）</label><select id="raidSpawn"><option value="">未确认 / 不适用</option></select>
 <div class="small">出生点不会自动推断撤离点；不同出生点可能对应不同常规撤离组合。NOVA按同地图、模式、赛季和出生点的历史频率排列候选；不会自动判定本局可用性，本局游戏内撤离列表才是最终依据。</div>
 <label>本局游戏内显示的可用撤离点（逐项勾选）</label><div id="raidExitChecks" class="small">先标记当前地图的撤离点。</div>
-<div class="row" style="margin-top:8px"><button id="raidContextConfirm" class="primary">确认本局撤离清单</button><button id="raidContextClear">清除本局记录</button></div>
-<div id="raidContextStatus" class="small" style="margin-top:8px">尚未确认本局撤离清单；路线终点仅为地图候选点。</div>
+<div class="row" style="margin-top:8px"><button id="raidContextConfirm" class="primary">确认本局撤离清单</button><button id="raidContextClear" title="本局结束后点击；清除后下一次确认会建立新的对局历史样本">结束本局 / 开始下一局</button></div>
+<div id="raidContextStatus" class="small" style="margin-top:8px">尚未确认本局撤离清单；路线终点仅为地图候选点。</div><div class="small">每局结束后请点“结束本局 / 开始下一局”，再确认下一局撤离清单；否则重复确认会更新当前对局记录，不会增加历史样本数。</div>
 <div class="syncbox" style="margin-top:8px"><strong style="font-size:12px">出生点 → 撤离历史（仅作提示）</strong><div id="raidExitHistoryStatus" class="small" style="margin-top:6px">尚无历史样本。每局确认后会自动积累；不会替代本局撤离列表。</div></div>
 <label for="routeEndpoint">撤离终点（必选）</label><select id="routeEndpoint"><option value="">先选择一个当前楼层撤离点</option></select><div class="small">路线会把所选撤离点固定为最后一站；未核实的跨楼层通道不会自动加入路线。</div><div class="row" style="margin-top:10px"><button id="routeBuild" class="primary">生成路线</button><button id="routeClear">清除路线</button></div><div id="routeText" class="route" style="margin-top:8px">路线尚未生成</div><div id="routeProgress" class="small" aria-live="polite" style="margin-top:6px">尚未规划路线</div>
 </section>
