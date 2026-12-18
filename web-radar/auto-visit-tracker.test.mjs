@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import './auto-visit-tracker.js';
 
 const create=globalThis.NovaAutoVisitTracker.createAutoVisitTracker;
-const player=(capturedAt=1000,confidence=.9)=>({x:.5,y:.5,layerId:'floor-a',coordinateImageKey:'image-a',capturedAt,confidence});
+const player=(capturedAt=1000,confidence=.9)=>({x:.5,y:.5,layerId:'floor-a',coordinateImageKey:'image-a',capturedAt,confidence,source:'PC游戏画面'});
 const points=[
   {id:'loot',type:'loot',x:.505,y:.5,layerId:'floor-a',coordinateImageKey:'image-a'},
   {id:'key',type:'key',x:.51,y:.5,layerId:'floor-a',coordinateImageKey:'image-a'},
@@ -14,7 +14,10 @@ test('auto visit requires repeated high-confidence proximity observations',()=>{
   const tracker=create();
   assert.deepEqual(tracker.observe(player(1000),points,[],1000),[]);
   assert.deepEqual(tracker.observe(player(1200),points,[],1200),[]);
-  assert.deepEqual(tracker.observe(player(1400),points,[],1400),['loot']);
+  assert.deepEqual(tracker.observe(player(1400),points,[],1400),[],'brief pass-by must not count as searched');
+  assert.deepEqual(tracker.observe(player(1600),points,[],1600),[]);
+  assert.deepEqual(tracker.observe(player(1800),points,[],1800),[]);
+  assert.deepEqual(tracker.observe(player(2200),points,[],2200),['loot'],'stable dwell plus repeated frames confirms visit');
 });
 
 test('auto visit ignores low confidence, stale, wrong image, wrong floor and extraction points',()=>{
@@ -33,4 +36,23 @@ test('auto visit respects already visited points and resets after leaving the ra
   assert.deepEqual(tracker.observe(player(1400),points,['loot'],1400),['key']);
   tracker.reset();
   assert.deepEqual(tracker.observe({...player(1600),x:.8},points,[],1600),[]);
+});
+
+test('manual estimates cannot trigger automatic visit completion',()=>{
+  const tracker=create();
+  for(const at of [1000,1300,1600,1900,2200,2500]){
+    assert.deepEqual(tracker.observe({...player(at),source:'人工点选',confidence:.99},points,[],at),[]);
+  }
+});
+
+test('a tracking gap restarts the dwell window',()=>{
+  const tracker=create();
+  assert.deepEqual(tracker.observe(player(1000),points,[],1000),[]);
+  assert.deepEqual(tracker.observe(player(1200),points,[],1200),[]);
+  assert.deepEqual(tracker.observe(player(1400),points,[],1400),[]);
+  assert.deepEqual(tracker.observe(player(2400),points,[],2400),[]);
+  assert.deepEqual(tracker.observe(player(2600),points,[],2600),[]);
+  assert.deepEqual(tracker.observe(player(2800),points,[],2800),[]);
+  assert.deepEqual(tracker.observe(player(3000),points,[],3000),[]);
+  assert.deepEqual(tracker.observe(player(3200),points,[],3200),['loot']);
 });
