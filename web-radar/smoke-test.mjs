@@ -460,13 +460,13 @@ assert.ok(mapSwitchHandler.includes("saveCurrent();state.map=$('mapSelect').valu
 assert.ok(mapSwitchHandler.includes('refreshLayerOptions()')&&mapSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'map switch must restore only valid layers and routes for the destination map');
 assert.ok(mapSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)'),'map switch must clear stale live PC telemetry without deleting manual markers');
  assert.ok(mapSwitchHandler.includes('autoVisitTracker?.reset()'),'map switch must reset pending automatic visit confirmations');
-assert.ok(mapSwitchHandler.includes('state.routePath=[];lastLiveReroutePosition=null;'), 'map switch must reset the live reroute movement threshold so coordinates from another map cannot suppress the first reroute');
+assert.ok(mapSwitchHandler.includes('state.routePath=[];autoVisitTracker?.reset();lastLiveReroutePosition=null;'), 'map switch must reset automatic visit confirmations and the live reroute movement threshold so coordinates from another map cannot suppress the first reroute');
 assert.ok(mapSwitchHandler.includes('saveCurrent();')&&mapSwitchHandler.includes('scheduleSync()'),'map switch must persist the destination map state');
 const layerSwitchEnd=radarHtml.indexOf("$('mapFile').onchange=",layerSwitchStart);
 const layerSwitchHandler=radarHtml.slice(layerSwitchStart,layerSwitchEnd);
 assert.ok(layerSwitchHandler.includes("current().layerId=$('layerSelect').value||''"),'layer switch must persist the selected layer in the current map');
 assert.ok(layerSwitchHandler.includes('state.routePath=[]'), 'switching floors must clear the previous floor A-star path before saving the new floor state');
-assert.ok(layerSwitchHandler.includes('state.routePath=[];lastLiveReroutePosition=null;'), 'floor switch must reset the live reroute movement threshold so coordinates from another floor cannot suppress the first reroute');
+assert.ok(layerSwitchHandler.includes('state.routePath=[];autoVisitTracker?.reset();lastLiveReroutePosition=null;'), 'floor switch must reset automatic visit confirmations and the live reroute movement threshold so coordinates from another floor cannot suppress the first reroute');
 assert.ok(layerSwitchHandler.includes('routeForLayer(state.route,current().points,current().layerId)'),'layer switch must discard routes containing points from another floor');
 assert.ok(layerSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)')&&layerSwitchHandler.includes("invalidateCalibration('楼层/建筑图层已切换')"),'layer switch must clear live telemetry and invalidate the active tracking baseline');
  assert.ok(layerSwitchHandler.includes('autoVisitTracker?.reset()'),'layer switch must reset pending automatic visit confirmations');
