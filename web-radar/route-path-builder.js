@@ -27,7 +27,8 @@ function defaultPriority(point){
  if(point.category==='valuable')return 4;
  if(point.category==='card'||point.type==='key')return 3;
  if(point.category==='outdoor')return 2;
- return 1;
+ if(point.category==='other')return 1;
+ return 0;
 }
 function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,graphApi,options={}){
  if(!graph||!Array.isArray(targets)||!endpoint||!graphApi||typeof graphApi.findPath!=='function')return {status:'invalid'};
