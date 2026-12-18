@@ -121,12 +121,22 @@ function validRouteGraph(graph,mapName) {
         typeof edge.verified !== 'boolean' || !Number.isFinite(edge.cost) || edge.cost <= 0 || edge.cost > 100000 ||
         (edge.terrainPenalty != null && (!Number.isFinite(edge.terrainPenalty) || edge.terrainPenalty < 0 || edge.terrainPenalty > 100000)) ||
         (edge.dangerPenalty != null && (!Number.isFinite(edge.dangerPenalty) || edge.dangerPenalty < 0 || edge.dangerPenalty > 100000)) ||
-        (edge.oneWay != null && typeof edge.oneWay !== 'boolean')) return false;
+        (edge.oneWay != null && typeof edge.oneWay !== 'boolean') ||
+        (edge.updatedAt != null && (!Number.isFinite(edge.updatedAt) || edge.updatedAt < 0))) return false;
     const from = nodes.get(edge.from), to = nodes.get(edge.to);
     const sameLayer = (from.layerId || '') === (to.layerId || '');
     if ((sameLayer && edge.kind !== 'walk') || (!sameLayer && (edge.kind !== 'transition' || edge.verified !== true))) return false;
     if (sameLayer && edge.cost + (edge.terrainPenalty || 0) + (edge.dangerPenalty || 0) + 1e-9 < Math.hypot(from.x-to.x,from.y-to.y)) return false;
     edgeIds.add(edge.id);
+  }
+  if (graph.edgeTombstones != null) {
+    if (!Array.isArray(graph.edgeTombstones) || graph.edgeTombstones.length > 60000) return false;
+    const tombstoneIds = new Set();
+    for (const item of graph.edgeTombstones) {
+      if (!item || typeof item.id !== 'string' || !item.id || item.id.length > 128 ||
+          !Number.isFinite(item.deletedAt) || item.deletedAt < 0 || tombstoneIds.has(item.id)) return false;
+      tombstoneIds.add(item.id);
+    }
   }
   return true;
 }
@@ -184,12 +194,22 @@ function validWorkspace(state) {
             transitionIds.has(transition.id) || typeof transition.from !== 'string' || typeof transition.to !== 'string' ||
             transition.from === transition.to || typeof transition.verified !== 'boolean' ||
             (transition.kind != null && !['stairs','elevator','ladder','passage','other'].includes(transition.kind)) ||
+            (transition.updatedAt != null && (!Number.isFinite(transition.updatedAt) || transition.updatedAt < 0)) ||
             !Number.isFinite(transition.cost) || transition.cost < 0 || transition.cost > 100000) return false;
         const from = pointById.get(transition.from), to = pointById.get(transition.to);
         if (!from || !to || typeof from.layerId !== 'string' || !from.layerId ||
             typeof to.layerId !== 'string' || !to.layerId || from.layerId === to.layerId ||
             layerById.get(from.layerId)?.map !== name || layerById.get(to.layerId)?.map !== name) return false;
         transitionIds.add(transition.id);
+      }
+      if (map.transitionTombstones != null) {
+        if (!Array.isArray(map.transitionTombstones) || map.transitionTombstones.length > 12000) return false;
+        const tombstoneIds = new Set();
+        for (const item of map.transitionTombstones) {
+          if (!item || typeof item.id !== 'string' || !item.id || item.id.length > 128 ||
+              !Number.isFinite(item.deletedAt) || item.deletedAt < 0 || tombstoneIds.has(item.id)) return false;
+          tombstoneIds.add(item.id);
+        }
       }
     }
     if (map.routeGraphs != null) {
