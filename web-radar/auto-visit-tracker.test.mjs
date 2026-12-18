@@ -31,9 +31,8 @@ test('auto visit ignores low confidence, stale, wrong image, wrong floor and ext
 
 test('auto visit respects already visited points and resets after leaving the radius',()=>{
   const tracker=create();
-  assert.deepEqual(tracker.observe(player(1000),points,['loot'],1000),[]);
-  assert.deepEqual(tracker.observe(player(1200),points,['loot'],1200),[]);
-  assert.deepEqual(tracker.observe(player(1400),points,['loot'],1400),['key']);
+  for(const at of [1000,1200,1400,1600,1800]) assert.deepEqual(tracker.observe(player(at),points,['loot'],at),[]);
+  assert.deepEqual(tracker.observe(player(2200),points,['loot'],2200),['key'],'the next eligible point still requires the full confirmation and dwell window');
   tracker.reset();
   assert.deepEqual(tracker.observe({...player(1600),x:.8},points,[],1600),[]);
 });
