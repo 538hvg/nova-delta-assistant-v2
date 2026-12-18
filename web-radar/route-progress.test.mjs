@@ -109,3 +109,10 @@ test('visited objective count does not inflate when the point catalog has duplic
  assert.equal(result.visitedCount,1,'ambiguous IDs are excluded from the unique point index');
  assert.equal(result.remainingObjectives,0,'the remaining unique key objective is already visited');
 });
+test('an unknown trailing route ID cannot promote an earlier extraction to the endpoint',()=>{
+ const result=derive({points,routeIds:['loot-a','exit-a','missing-point'],visitedIds:[],hasPosition:true});
+ assert.equal(result.extraction,null);
+ assert.equal(result.remainingObjectives,1);
+ assert.equal(result.routeStopCount,1);
+ assert.equal(result.nextPoint.id,'loot-a');
+});
