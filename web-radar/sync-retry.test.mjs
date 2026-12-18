@@ -22,3 +22,9 @@ test('invalid current revision safely starts from zero', () => {
   assert.equal(latestRevision(-1, 4), 4);
   assert.equal(latestRevision(Number.NaN, 2), 2);
 });
+
+test('stale async connection generations cannot continue', () => {
+  assert.equal(globalThis.NovaSyncRetry.isCurrentGeneration(4, 5), false);
+  assert.equal(globalThis.NovaSyncRetry.isCurrentGeneration(5, 5), true);
+  assert.equal(globalThis.NovaSyncRetry.isCurrentGeneration(Number.NaN, 5), false);
+});
