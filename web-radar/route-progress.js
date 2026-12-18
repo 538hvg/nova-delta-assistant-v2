@@ -40,7 +40,7 @@
   const objectives=route.filter(point=>point.type!=='extract'&&
    !((point.type==='loot'||point.type==='key')&&visited.has(point.id)));
   const activeRoute=[...objectives,...(extraction?[extraction]:[])];
-  const visitedCount=points.filter(point=>point&&(point.type==='loot'||point.type==='key')&&visited.has(point.id)).length;
+  const visitedCount=[...byId.values()].filter(point=>(point.type==='loot'||point.type==='key')&&visited.has(point.id)).length;
   const nextPoint=objectives[0]||extraction||null;
   let status='no-route',label='尚未规划路线';
   if(activeRoute.length){
