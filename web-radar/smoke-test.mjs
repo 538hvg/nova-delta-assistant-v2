@@ -10,6 +10,21 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 {
+const trackerSandbox={};
+vm.runInNewContext(await readFile(path.join(root,'auto-visit-tracker.js'),'utf8'),trackerSandbox);
+const tracker=trackerSandbox.NovaAutoVisitTracker.createAutoVisitTracker({confirmations:3,minIntervalMs:100,maxGapMs:500,minDwellMs:200,radius:.02});
+const target={id:'visit-target',type:'loot',autoVisitEligible:true,x:.5,y:.5,layerId:'',coordinateImageKey:'map-image'};
+const frame=(capturedAt)=>({x:.5,y:.5,layerId:null,coordinateImageKey:'map-image',confidence:.95,source:'PC游戏画面',capturedAt});
+assert.deepEqual(tracker.observe(frame(1000),[target],[],1000),[],'first fresh frame should only start dwell confirmation');
+assert.deepEqual(tracker.observe(frame(1000),[target],[],1200),[],'replayed capture frame must not count as another confirmation');
+assert.deepEqual(tracker.observe(frame(900),[target],[],1300),[],'out-of-order capture frame must not count as another confirmation');
+assert.deepEqual(tracker.observe(frame(1220),[target],[],1400),[],'second distinct frame should continue the dwell candidate');
+assert.deepEqual(tracker.observe(frame(1440),[target],[],1620),['visit-target'],'only distinct fresh frames spanning the dwell window may confirm a visit');
+tracker.reset();
+assert.deepEqual(tracker.observe(frame(2000),[target],[],2000),[],'reset should allow a new capture sequence to start');
+}
+
+{
 const retrySandbox={};
 vm.runInNewContext(await readFile(path.join(root,'sync-retry.js'),'utf8'),retrySandbox);
 const retry=retrySandbox.NovaSyncRetry;
