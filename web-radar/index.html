@@ -373,7 +373,7 @@ function rerouteFromLivePlayer(){
  const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===identity.mode));
  const raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,identity);
  const routeIds=Array.isArray(state.route)?state.route:[],previous=routeIds.map(id=>layerPoints.find(point=>point.id===id)||null),endpoint=previous.at(-1);
- if(new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)){
+ if(new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)||previous.slice(0,-1).some(point=>point.type==='extract')){
   clearLivePath();lastLiveReroutePosition=null;
   $('routeText').textContent='当前路线包含重复点位或已不属于当前地图 / 楼层 / 底图 / 模式的点位；已隐藏旧导航线并暂停自动改道，请重新生成路线。';
   return false;
