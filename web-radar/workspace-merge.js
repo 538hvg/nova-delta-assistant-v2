@@ -5,7 +5,10 @@
     for(const item of [...(Array.isArray(remoteHistory)?remoteHistory:[]),...(Array.isArray(localHistory)?localHistory:[])]){
       if(!item||typeof item.raidId!=='string'||!item.raidId)continue;
       const previous=byRaidId.get(item.raidId);
-      if(!previous||(Number.isFinite(item.recordedAt)&&(!Number.isFinite(previous.recordedAt)||item.recordedAt>=previous.recordedAt)))byRaidId.set(item.raidId,item);
+      const stamp=Number.isFinite(item.recordedAt)?item.recordedAt:0;
+      const previousStamp=Number.isFinite(previous?.recordedAt)?previous.recordedAt:0;
+      const stableKey=value=>JSON.stringify(Object.entries(value||{}).sort(([a],[b])=>a.localeCompare(b)).map(([key,value])=>[key,Array.isArray(value)?value.slice().sort():value]));
+      if(!previous||stamp>previousStamp||(stamp===previousStamp&&stableKey(item)>stableKey(previous)))byRaidId.set(item.raidId,item);
     }
     return [...byRaidId.values()].sort((a,b)=>(a.recordedAt||0)-(b.recordedAt||0)||a.raidId.localeCompare(b.raidId)).slice(-1000);
   }
