@@ -1,0 +1,40 @@
+(function(root){
+  'use strict';
+  function createAutoVisitTracker(options={}){
+    const radius=Number.isFinite(options.radius)?options.radius:0.012;
+    const confirmations=Number.isInteger(options.confirmations)?options.confirmations:3;
+    const minIntervalMs=Number.isFinite(options.minIntervalMs)?options.minIntervalMs:160;
+    const maxGapMs=Number.isFinite(options.maxGapMs)?options.maxGapMs:700;
+    const candidates=new Map();
+    function observe(player,points,visitedPointIds=[],now=Date.now()){
+      if(!player||!Array.isArray(points)||!Number.isFinite(now)||
+         !Number.isFinite(player.x)||!Number.isFinite(player.y)||
+         !Number.isFinite(player.confidence)||player.confidence<0.72||
+         !Number.isFinite(player.capturedAt)||now-player.capturedAt<0||now-player.capturedAt>1800){
+        candidates.clear();return [];
+      }
+      const visited=new Set(Array.isArray(visitedPointIds)?visitedPointIds:[]);
+      const eligible=points.filter(point=>point&&
+        (point.type==='loot'||point.type==='key')&&typeof point.id==='string'&&
+        !visited.has(point.id)&&(point.layerId||'')===(player.layerId||'')&&
+        typeof player.coordinateImageKey==='string'&&player.coordinateImageKey.length>0&&
+        point.coordinateImageKey===player.coordinateImageKey&&
+        Number.isFinite(point.x)&&Number.isFinite(point.y));
+      eligible.sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y));
+      const nearest=eligible[0];
+      if(!nearest||Math.hypot(nearest.x-player.x,nearest.y-player.y)>radius){
+        candidates.clear();return [];
+      }
+      for(const id of candidates.keys())if(id!==nearest.id)candidates.delete(id);
+      const previous=candidates.get(nearest.id);
+      if(previous&&now-previous.at<minIntervalMs)return [];
+      const count=previous&&now-previous.at<=maxGapMs?previous.count+1:1;
+      if(count>=confirmations){candidates.delete(nearest.id);return [nearest.id]}
+      candidates.set(nearest.id,{count,at:now});
+      return [];
+    }
+    function reset(){candidates.clear()}
+    return {observe,reset};
+  }
+  root.NovaAutoVisitTracker={createAutoVisitTracker};
+})(typeof globalThis!=='undefined'?globalThis:this);
