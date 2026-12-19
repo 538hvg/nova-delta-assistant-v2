@@ -8,7 +8,7 @@ test('PC page loads loot capture UI after the validated observation API',()=>{
   assert.match(html,/id="lootSamplePreview"/);
   assert.match(html,/id="lootSampleCapture"/);
   assert.match(html,/id="lootSampleExport"/);
-  assert.match(html,/id="lootSampleAudit"/);
+  assert.match(html,/id="lootSampleAudit"/);\n  assert.match(html,/id="lootSampleReportExport"/);\n  assert.ok(html.indexOf('src="/loot-split.js"')<html.indexOf('src="/loot-observation-ui.js"'));
   assert.ok(html.indexOf('src="/loot-audit.js"')<html.indexOf('src="/loot-observation-ui.js"'));
   assert.match(html,/id="lootCropX"/);
   assert.match(html,/id="lootCropY"/);
@@ -24,7 +24,7 @@ test('loot UI uses local capture, human labels, and validated JSON export only',
   assert.match(ui,/\(x-view\.x\)\/view\.w/);
   assert.match(ui,/api\.createObservation\(sample/);
   assert.match(ui,/api\.createDataset\(observations\)/);
-  assert.match(ui,/root\.NovaLootAudit\.auditDataset/);
+  assert.match(ui,/root\.NovaLootAudit\.auditDataset/);\n  assert.match(ui,/root\.NovaLootSplit\.splitDataset/);\n  assert.match(ui,/nova-loot-quality-report-v1/);\n  assert.match(ui,/不包含原始截图/);
   assert.match(ui,/measureObservationSharpness/);
   assert.match(ui,/清晰度偏低候选/);
   assert.match(ui,/各样本清晰度分数/);
