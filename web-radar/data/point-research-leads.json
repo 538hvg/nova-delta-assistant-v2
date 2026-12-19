@@ -11151,8 +11151,15 @@
         "帐篷区只保留散件提示，不将旧攻略武器箱/医疗包直接视为当前点位。",
         "军营保管室为钥匙门禁房，内部电脑机箱和服务器全部排除。",
         "特殊藏品渡鸦之眼刷新面不并入普通容器。",
-        "所有候选无坐标、模式未知，不得进入自动寻路。"
-      ]
+        "所有候选无坐标、模式未知，不得进入自动寻路。",
+        "2026-12-20交叉复核：近期地图索引支持指挥处桌面/电脑及帐篷散件的区域级搜索提示；2024年约5个固定资源点为历史总量，不得映射为当前点位。"
+      ],
+      "sourceCrossCheck": {
+        "reviewedAt": "2026-12-20",
+        "currentRegionalIndex": "当前地图索引分别提示临时指挥处一楼沙盘旁桌面、二楼电脑和外侧帐篷散件；三类必须分开记录，桌面散件不是容器。",
+        "legacyCount": "2024年TapTap旧攻略称军营约5个固定资源点，偏工具材料与电子物品；这是旧版本区域总量概述，不能转成5个当前S12点位或箱型。",
+        "conclusion": "近期索引与旧攻略在军营有资源可搜这一层面相符，但没有独立的当前S12逐容器点位证据。保留现有区域候选，不新增正式POI，不推测固定刷新数量。"
+      }
     },
     "zeroDamSubstationAndRiverbankAudit": {
       "status": "regional-taxonomy-review-not-positioned-pois",
@@ -12205,6 +12212,57 @@
         "不将活动藏宝堆、纸箱活动点位转成常驻资源点。",
         "用户未选择坝顶撤离时，不默认将其设为路线终点。"
       ]
+    },
+    "zeroDamPipelineSurfaceRouteAudit": {
+      "status": "surface-route-anchor-only-no-resource-pois",
+      "updatedAt": "2026-12-20",
+      "region": "零号大坝北侧管道区域、军营西北侧管道北段与南段",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "taptap-zero-dam-route-guide-2024"
+      ],
+      "taxonomy": [
+        {
+          "id": "pipeline-north-segment-surface-route-anchor",
+          "location": "管道北段地表区域",
+          "category": "地表路线锚点（非容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "not-applicable",
+          "notes": "当前区域索引把管道北段列为出生/路线锚点，并提示可向东连接军营临时指挥处；未给出该段具体常驻容器类型、数量或坐标。"
+        },
+        {
+          "id": "pipeline-south-segment-surface-route-anchor",
+          "location": "管道南段地表区域",
+          "category": "地表路线锚点（非容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "not-applicable",
+          "notes": "当前区域索引把管道南段列为出生/路线锚点，并提示先搜军营帐篷再转水泥厂；只记录地表区域衔接，不记录地下管道内部或地下通道。"
+        },
+        {
+          "id": "pipeline-north-surface-resource-container-unknown",
+          "location": "管道北段外围地表",
+          "category": "常驻普通资源待识别区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "现有来源没有给出可确认的普通容器类型、数量或逐点位置。只有当前国服实机出现明确搜刮交互对象后，才可细化为容器候选。"
+        }
+      ],
+      "exclusions": [
+        "地下通道、地下管道内部及任何地下路线",
+        "旧版本/限时活动专属物件",
+        "没有交互提示的管道、管线和场景模型"
+      ],
+      "routingGuard": "该审计只为地表路线区域锚点与待识别资源区，不是可导航POI。没有地图配准坐标、容器类型和当前客户端验证前，不进入正式点位库或自动路线图。",
+      "notes": "2026-12-20核对当前地图区域索引：管道北段/南段可作为地表路线起点，分别衔接军营指挥处或军营帐篷；来源没有提供管道地表资源的具体容器证据，因此本轮不新增资源点。地下内容按项目规则完全排除。"
     }
   },
   "excludedResearch": [
@@ -12224,12 +12282,12 @@
     "snapshotDate": "2026-12-20",
     "sourceCount": 126,
     "leadCount": 195,
-    "note": "126 sources / 195 formal leads. Added administrative-area publisher-map-tool aggregate (97 markers/27 types/20 keycard markers; building+grounds combined) and 2026-12 confidential dam-top extraction-condition cross-check; no new verified POIs or coordinates."
+    "note": "126 sources / 195 formal leads. Added Zero Dam barracks evidence cross-check and pipeline surface route-anchor audit; no new verified POIs or coordinates."
   },
   "existingDatasetSnapshot": {
-    "sourceCount": 116,
+    "sourceCount": 126,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。"
+    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。"
   }
 }
