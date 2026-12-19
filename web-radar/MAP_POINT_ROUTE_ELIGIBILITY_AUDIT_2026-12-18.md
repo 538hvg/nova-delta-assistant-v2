@@ -13,8 +13,8 @@ Branch: `feature/web-radar-pc-phone-sync`
 - The six overview basemaps are declared separately in `maps/manifest.json`; their binaries are not established by this audit.
 
 ### Point research and catalog
-- Research leads: 196 total, all `verification: unverified` and `coordinateStatus: not-mapped`.
-- Research-lead distribution: AZ3 50; Zero Dam 26; Longbow Valley 10; Baksh 14; Space City 18; Tide Prison 78.
+- Research leads: 195 total, all `verification: unverified` and `coordinateStatus: not-mapped`.
+- Research-lead distribution: AZ3 50; Zero Dam 25; Longbow Valley 10; Baksh 14; Space City 18; Tide Prison 78.
 - Production/import catalog: 18 Zero Dam records, all `verification: community`. They remain community reference data, not verified route coordinates.
 - No point coordinates were promoted, invented, or changed in this audit.
 
@@ -46,7 +46,7 @@ This audit records repository state and defensive code changes only. It does not
 - The resource taxonomy contains 29 categories across six maps (174 audit rows).
 - Current status distribution: 82 candidate-found, 80 needs-current-verification, 7 no-reliable-lead, and 5 not-audited. No category is marked fully audited or verified absent.
 - Zero Dam's map-exclusive red category remains `no_reliable_lead`; ordinary red candidates remain a separate category. Ordinary bird nests remain distinct from the excluded golden-bird-nest reward chain. Protocol boxes remain excluded.
-- The 196 research leads remain unpositioned and unverified; none are promoted to route coordinates by this review.
+- The 195 research leads remain unpositioned and unverified; none are promoted to route coordinates by this review.
 - Activity expiration code is fail-closed: upcoming, expired, or malformed date windows do not render active event layers; each sub-event is evaluated against its own date window. Expiring an event hides only its activity panel content, not permanent map points.
 - The currently registered winter activity dataset has a main window of 2026-12-18 through 2027-01-10 (Asia/Shanghai), with the two additional supply events ending 2027-01-03. Its end-date evidence is community-reported, not independently confirmed by the official preview. Activity map research has zero georeferenced tree or airdrop locations on all six maps; the Tide Prison is excluded by the event scope.
 - This is a data-quality and code-path review, not an endorsement to add event locations or permanent resource coordinates.
