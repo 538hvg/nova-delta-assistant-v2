@@ -64,7 +64,7 @@
       const meta=document.createElement('div');meta.className='loot-sample-meta';
       const title=document.createElement('strong');title.textContent=(index+1)+'. '+labelNames[item.label];
       const detail=document.createElement('small');detail.textContent=item.map+' · '+item.mode+' · '+item.season+' · '+item.width+'×'+item.height;
-      const remove=document.createElement('button');remove.type='button';remove.textContent='删除';remove.addEventListener('click',()=>{observations.splice(index,1);refresh();status.textContent='已删除该样本。'});
+      const remove=document.createElement('button');remove.type='button';remove.textContent='删除';remove.addEventListener('click',()=>{observations.splice(index,1);lastQualityReport=null;refresh();status.textContent='已删除该样本；请重新检查质量报告。'});
       meta.append(title,detail);row.append(img,meta,remove);list.append(row);
     });
   }
