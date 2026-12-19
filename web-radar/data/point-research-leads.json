@@ -8932,7 +8932,14 @@
           "type": "standard",
           "reportedCondition": "普通行动资料称东区出生可用，到达撤离区域等待；当前局以撤离列表为准。",
           "verification": "mode-specific-reference-unverified",
-          "coordinateStatus": "not-mapped"
+          "coordinateStatus": "not-mapped",
+          "modeConditions": {
+            "normal": "参考资料称东区出生可用；进入绿烟区域等待10秒。",
+            "confidential": "进入撤离区域等待倒计时结束；不沿用普通模式10秒规则。"
+          },
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ]
         },
         {
           "id": "east-tunnel-standard",
@@ -8941,7 +8948,14 @@
           "type": "standard",
           "reportedCondition": "普通行动资料称西区出生可用，到达撤离区域等待；当前局以撤离列表为准。",
           "verification": "mode-specific-reference-unverified",
-          "coordinateStatus": "not-mapped"
+          "coordinateStatus": "not-mapped",
+          "modeConditions": {
+            "normal": "参考资料称西区出生可用；进入绿烟区域等待10秒。",
+            "confidential": "进入撤离区域等待倒计时结束；不沿用普通模式10秒规则。"
+          },
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ]
         },
         {
           "id": "maintenance-pipe-drop-bag",
@@ -8950,7 +8964,14 @@
           "type": "conditional",
           "reportedCondition": "普通行动资料称需丢弃背包；阵营/模式限制须当前局确认。",
           "verification": "mode-specific-reference-unverified",
-          "coordinateStatus": "not-mapped"
+          "coordinateStatus": "not-mapped",
+          "modeConditions": {
+            "normal": "参考资料称东区出生可用；丢弃背包后触发撤离。",
+            "confidential": "丢弃背包后进入撤离区域；实际限制以当局撤离面板为准。"
+          },
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ]
         },
         {
           "id": "dam-top-weight-limit",
@@ -8959,7 +8980,14 @@
           "type": "conditional",
           "reportedCondition": "普通行动资料称负重低于50kg；不同模式条件可能变化，必须以当前局为准。",
           "verification": "mode-specific-reference-unverified",
-          "coordinateStatus": "not-mapped"
+          "coordinateStatus": "not-mapped",
+          "modeConditions": {
+            "normal": "参考资料记载负重低于50kg。",
+            "confidential": "参考资料记载负重低于30kg。"
+          },
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ]
         },
         {
           "id": "industrial-elevator",
@@ -8967,8 +8995,16 @@
           "region": "行政楼/主变电站相关闸机与电梯平台",
           "type": "switch-and-timer",
           "reportedCondition": "普通行动资料称需完成拉闸并等待倒计时；不要把多个拉闸开关记成多个撤离终点。",
-          "verification": "mechanic-reference-only",
-          "coordinateStatus": "not-mapped"
+          "verification": "mode-specific-reference-unverified",
+          "coordinateStatus": "not-mapped",
+          "modeConditions": {
+            "normal": "参考资料记载行政楼与主变电站相关拉闸点，启动后等待约3分钟。",
+            "confidential": "参考资料记载可在行政西楼二层或主变电站拉闸，等待约3分钟；每局仅可启动一次。"
+          },
+          "endpointRule": "多个拉闸开关属于同一工业电梯撤离机制，不得建成多个撤离终点。",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ]
         },
         {
           "id": "riverbank-paid",
@@ -8977,7 +9013,14 @@
           "type": "paid",
           "reportedCondition": "普通行动资料称支付本局货币并等待；人数/费用随模式变化。",
           "verification": "mode-specific-reference-unverified",
-          "coordinateStatus": "not-mapped"
+          "coordinateStatus": "not-mapped",
+          "modeConditions": {
+            "normal": "参考资料记载支付10,000哈夫币，等待30秒，限1人。",
+            "confidential": "参考资料记载支付40,000哈夫币，等待30秒，最多4人。"
+          },
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ]
         }
       ],
       "containerTaxonomyBaseline": {
@@ -9000,7 +9043,17 @@
         "门卡房内部容器与物品",
         "已结束活动点位"
       ],
-      "routingGuard": "所有上述区域级信息都不具备可导航坐标；在转成NOVA地图点前必须完成模式核验、图像锚点定位和实机校准。"
+      "routingGuard": "所有上述区域级信息都不具备可导航坐标；在转成NOVA地图点前必须完成模式核验、图像锚点定位和实机校准。",
+      "extractionGuard": {
+        "source": "bw-zero-dam-current-wiki-2026-12",
+        "status": "reference-only-not-in-game-confirmed",
+        "rules": [
+          "必须先读取当局撤离面板，未开放的撤离点不得进入路线候选。",
+          "普通与机密的触发条件分开处理，不得互相套用。",
+          "工业电梯的多个拉闸位置只对应一个撤离终点；机密行动每局仅可启动一次。",
+          "以上机制描述不是地图坐标，坐标未校准前不得用于自动导航。"
+        ]
+      }
     },
     "zeroDamNeutronDetector": {
       "status": "provisional-random-spawn-candidates",
