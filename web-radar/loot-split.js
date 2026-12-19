@@ -26,7 +26,7 @@
       signature,items,order:hashText(seed+'|'+signature),counts:items.reduce((a,x)=>(a[x.label]=(a[x.label]||0)+1,a),{})
     })).sort((a,b)=>b.items.length-a.items.length||a.order-b.order||a.signature.localeCompare(b.signature));
     const totals={train:0,validation:0,test:0};
-    const labelTotals={};for(const item of observations)labelTotals[item.label]=(labelTotals[item.label]||0)+1;
+    const labelTotals={};for(const label of api.LABELS)labelTotals[label]=0;for(const item of observations)labelTotals[item.label]++;
     const labelCounts={};for(const split of SPLITS){labelCounts[split]={};for(const label of Object.keys(labelTotals))labelCounts[split][label]=0;}
     const assignments={},groupCounts={train:0,validation:0,test:0};
     function loss(candidate,group){
@@ -50,6 +50,7 @@
       for(const item of group.items)assignments[item.id]=chosen;
     }
     const warnings=[];
+    for(const label of Object.keys(labelTotals))if(!labelTotals[label])warnings.push('数据集整体缺少 '+label+' 类样本。');
     if(observations.length<20)warnings.push('样本总量少于20：当前划分仅用于流程检查，不足以评估模型泛化能力。');
     for(const name of SPLITS){
       if(!totals[name])warnings.push(name+' 集为空；样本或独立截图组太少，无法形成完整三分集。');
