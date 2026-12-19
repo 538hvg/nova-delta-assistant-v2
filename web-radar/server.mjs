@@ -90,7 +90,7 @@ function validRouteGraph(graph,mapName) {
   if (!graph || typeof graph !== 'object' || Array.isArray(graph) ||
       graph.schemaVersion !== 1 || graph.coordinateSystem !== 'normalized-image-uv' ||
       graph.map !== mapName || !allowedMaps.has(graph.map) ||
-      !['normal','confidential','classified'].includes(graph.mode) ||
+      (!['normal','confidential','classified','supercritical'].includes(graph.mode) || (graph.mode === 'supercritical' && mapName !== 'AZ3核电站')) ||
       typeof graph.season !== 'string' || !graph.season.trim() || graph.season.length > 64 ||
       !graph.coordinateImageKeys || typeof graph.coordinateImageKeys !== 'object' || Array.isArray(graph.coordinateImageKeys) ||
       !Array.isArray(graph.nodes) || graph.nodes.length < 1 || graph.nodes.length > 20000 ||
@@ -160,7 +160,8 @@ function validWorkspace(state) {
         Number.isFinite(point.x) && point.x >= 0 && point.x <= 1 &&
         Number.isFinite(point.y) && point.y >= 0 && point.y <= 1 &&
         validImageCoordinateKey(point.coordinateImageKey) &&
-        (point.mode == null || ['all','normal','confidential','classified'].includes(point.mode)) &&
+        (point.mode == null || ['all','normal','confidential','classified','supercritical'].includes(point.mode)) &&
+        (point.mode !== 'supercritical' || name === 'AZ3核电站') &&
         (point.floor == null || (typeof point.floor === 'string' && point.floor.length <= 80)) &&
         (point.layerId == null || (typeof point.layerId === 'string' && point.layerId.length > 0 && point.layerId.length <= 128 &&
           layerById.get(point.layerId)?.map === name)) &&
