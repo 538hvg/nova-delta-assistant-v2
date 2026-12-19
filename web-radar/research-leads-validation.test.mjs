@@ -228,4 +228,41 @@ assert.throws(() => validateResearchLeads(fakeCoordinate), /must not masquerade/
 const missingSource = structuredClone(data);
 missingSource.leads[0].sourceIds = ['missing-source'];
 assert.throws(() => validateResearchLeads(missingSource), /source attribution/, 'every lead must reference a registered source');
+
+
+const zeroElectronic = data.leads.filter(lead =>
+  lead.map === '零号大坝' && lead.category === 'container');
+assert.equal(zeroElectronic.length, 7,
+  'the seven Zero Dam administrative-building electronic-container candidates must remain individually reviewable');
+assert.ok(zeroElectronic.every(lead =>
+  lead.type === 'loot' &&
+  lead.verification === 'unverified' &&
+  lead.coordinateStatus === 'not-mapped' &&
+  lead.evidenceScope === 'room_level_candidate' &&
+  lead.currentClientStatus === 'not_rechecked' &&
+  lead.spawnBehavior === 'unknown' &&
+  lead.reviewFlags?.includes('room_candidate_only') &&
+  lead.reviewFlags?.includes('current_client_recheck_required') &&
+  lead.reviewFlags?.includes('mode_applicability_unconfirmed') &&
+  lead.sourceIds.length >= 2),
+  'electronic-container leads must remain sourced, text-only, unverified room candidates until current-client checks');
+assert.ok(zeroElectronic.every(lead =>
+  !('x' in lead) && !('y' in lead) && !('coordinates' in lead)),
+  'electronic-container research leads must never acquire guessed map coordinates');
+const controlRoomElectronic = zeroElectronic.filter(lead =>
+  lead.area === '行政楼 · 西楼调控房');
+assert.deepEqual(controlRoomElectronic.map(lead => lead.id).sort(), [
+  'zero-electronic-west-control-computer',
+  'zero-electronic-west-control-servers'
+], 'the control-room server and computer candidates must remain two distinct container records');
+assert.ok(zeroElectronic.some(lead =>
+  lead.id === 'zero-electronic-west-lever-room-unresolved' &&
+  lead.conflicts.length >= 2 &&
+  lead.countMeaning === 'unresolved_do_not_include_in_count'),
+  'the lever-room ambiguity must stay excluded from numeric container totals');
+assert.ok(zeroElectronic.some(lead =>
+  lead.id === 'zero-electronic-east-archive-room-unresolved' &&
+  lead.conflicts.some(note => note.includes('分开识别'))),
+  'the archive room and outer room must remain separate unresolved checks');
+
 console.log('Research lead validation passed: ' + summary.total + ' unverified leads across ' + Object.keys(summary.counts).length + ' maps.');
