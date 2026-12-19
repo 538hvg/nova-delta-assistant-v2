@@ -1132,6 +1132,23 @@ try {
   const unverifiedTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'unverified-route-transition-test',baseRevision:6,state:unverifiedTransitionWorkspace})});
   assert.equal(unverifiedTransitionSave.status,400,'server must reject unverified cross-floor transitions from the automatic route graph');
 
+  const supercriticalImageKey='az3-supercritical-s12-image';
+  const supercriticalGraph={
+    schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'AZ3核电站',mode:'supercritical',season:'S12',
+    coordinateImageKeys:{'':supercriticalImageKey},
+    nodes:[{id:'sc-node',x:.25,y:.25,layerId:'',coordinateImageKey:supercriticalImageKey,source:'smoke-test'}],
+    edges:[],updatedAt:Date.now()
+  };
+  const supercriticalWorkspace={map:'AZ3核电站',maps:{'AZ3核电站':{
+    image:null,route:[],player:null,
+    points:[{id:'sc-loot',name:'超临界候选点',type:'loot',x:.25,y:.25,mode:'supercritical',coordinateImageKey:supercriticalImageKey,source:'smoke-test',verification:'verified'}],
+    routeGraphs:[supercriticalGraph]
+  }}};
+  const supercriticalSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'az3-supercritical-smoke-test',baseRevision:6,state:supercriticalWorkspace})});
+  assert.equal(supercriticalSave.status,200,'server should accept AZ3 Supercritical points and route graphs');
+  const wrongMapSupercritical=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'wrong-map-supercritical-smoke-test',baseRevision:7,state:{map:'零号大坝',maps:{'零号大坝':{image:null,route:[],player:null,points:[{id:'wrong-sc-point',name:'错误地图超临界点',type:'loot',x:.2,y:.2,mode:'supercritical',source:'smoke-test'}]}}}})});
+  assert.equal(wrongMapSupercritical.status,400,'server must reject Supercritical points outside AZ3');
+
   console.log('NOVA Web Radar smoke tests passed: route planner, route graph persistence, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
 
 } finally {
