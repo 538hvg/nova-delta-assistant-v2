@@ -346,13 +346,16 @@
         {
           "categoryId": "tool_cabinet",
           "status": "needs_current_verification",
-          "note": "好游快爆图层列出工具柜21个标记；等离子切割机容器渠道线索不等于这些工具柜每局必刷高价值物资。 交叉核对补充：Delta Game Hub普通/机密17/17；好游快爆21个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "note": "好游快爆图层列出工具柜21个标记；等离子切割机容器渠道线索不等于这些工具柜每局必刷高价值物资。 交叉核对补充：Delta Game Hub普通/机密17/17；好游快爆21个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。 河滩改版回顾（GameWith 2026-11-26）称河道附近新增工具柜，当前区域索引/第三方分层图也提供河滩资源巡查入口；只作为河滩区域类别候选，无S12国服逐点坐标或模式实测。",
           "evidenceSources": [
             "3dm-plasma-zero-dam-2026-11-17",
             "3839-zero-dam-resource-layer-counts-2026-12-15",
             "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
             "SRC-ZD-002",
-            "SRC-ZD-009"
+            "SRC-ZD-009",
+            "gamewith-zero-dam-river-rework-2026-11-26",
+            "bw-zero-dam-current-wiki-2026-12",
+            "deltaforce-th-zero-dam-riverbank-live-2026-12-10"
           ]
         },
         {
@@ -472,14 +475,16 @@
         {
           "categoryId": "outdoor_supply_box",
           "status": "needs_current_verification",
-          "note": "好游快爆图层列出野外物资箱13个标记；与露天大红刷新候选是不同图层。 交叉核对补充：Delta Game Hub普通/机密12/12；好游快爆13个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。 历史官方互动地图快照（2026-07-21）另报普通/机密标记数：12/12；该图层为Genesis赛季旧数据，早于S12，仅作历史分类基准，不是当前点位或每局刷新数。",
+          "note": "好游快爆图层列出野外物资箱13个标记；与露天大红刷新候选是不同图层。 交叉核对补充：Delta Game Hub普通/机密12/12；好游快爆13个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。 历史官方互动地图快照（2026-07-21）另报普通/机密标记数：12/12；该图层为Genesis赛季旧数据，早于S12，仅作历史分类基准，不是当前点位或每局刷新数。 河滩路口、桥边/桥上箱体及红色集装箱目前仅为区域巡查提示；尚未确认它们属于野外物资箱，不能计入野外物资箱数量。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
             "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
             "SRC-ZD-002",
             "SRC-ZD-009",
             "delta-game-hub-zero-dam-container-counts-2026-07",
-            "senseos-official-interactive-map-index-2026-11-05"
+            "senseos-official-interactive-map-index-2026-11-05",
+            "bw-zero-dam-current-wiki-2026-12",
+            "deltaforce-th-zero-dam-riverbank-live-2026-12-10"
           ]
         },
         {
@@ -506,14 +511,16 @@
         {
           "categoryId": "bird_nest",
           "status": "needs_current_verification",
-          "note": "好游快爆图层列出普通鸟窝22个标记；仅记录普通鸟窝容器，黄金鸟窝及其奖励链排除。 交叉核对补充：Delta Game Hub普通/机密22/22；好游快爆22个。仅普通鸟窝，黄金鸟窝奖励链排除。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。 历史官方互动地图快照（2026-07-21）另报普通/机密标记数：22/22；该图层为Genesis赛季旧数据，早于S12，仅作历史分类基准，不是当前点位或每局刷新数。",
+          "note": "好游快爆图层列出普通鸟窝22个标记；仅记录普通鸟窝容器，黄金鸟窝及其奖励链排除。 交叉核对补充：Delta Game Hub普通/机密22/22；好游快爆22个。仅普通鸟窝，黄金鸟窝奖励链排除。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。 历史官方互动地图快照（2026-07-21）另报普通/机密标记数：22/22；该图层为Genesis赛季旧数据，早于S12，仅作历史分类基准，不是当前点位或每局刷新数。 河道改版回顾（GameWith 2026-11-26）称河道附近新增普通鸟窝；只作为区域级查漏候选，黄金鸟窝奖励链排除，无S12逐点坐标/模式实测。",
           "evidenceSources": [
             "3839-zero-dam-resource-layer-counts-2026-12-15",
             "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
             "SRC-ZD-002",
             "SRC-ZD-009",
             "delta-game-hub-zero-dam-container-counts-2026-07",
-            "senseos-official-interactive-map-index-2026-11-05"
+            "senseos-official-interactive-map-index-2026-11-05",
+            "gamewith-zero-dam-river-rework-2026-11-26",
+            "bw-zero-dam-current-wiki-2026-12"
           ]
         }
       ],
@@ -1828,7 +1835,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-20",
     "leadCount": 195,
-    "sourceCount": 128,
+    "sourceCount": 129,
     "leadCategoryCounts": {
       "card": 78,
       "valuable": 85,
@@ -1860,12 +1867,13 @@
     "2026-12-20军营/管道区域复核：近期地图索引支持临时指挥处一楼桌面、二楼电脑、帐篷外散件的区域级搜索提示；2024年军营约5个固定资源点只作历史总量参考。管道北段/南段仅登记地表路线锚点，未发现足以确认当前S12普通容器类别、数量或坐标的证据；地下部分排除。",
     "2026-12-20军营容器证据分层：当前地图索引仅支持临时指挥处一楼桌面、二楼电脑区域提示、帐篷外散件；2026-06旧攻略提及大保险、帐篷武器箱/医疗包和一楼随机骇客电脑，因早于S12且缺少当前索引确认，均列历史候选。保管室锁房内电脑机箱与服务器继续排除。",
     "2026-12-20零号大坝北侧工地/集装箱区复核：BWIKI当前区域索引的北侧工地补充搜索点引用S5野外物资箱资料；4399于2025-08-14发布的13个野外箱为破壁赛季体验服旧攻略，行政楼周边5处不能当作S12常驻点，且总表包含地下点位。当前只保留地表区域级查漏提醒，不新增已验证容器POI或坐标。",
-    "2026-12-20历史官方图层基准复核：Delta Game Hub与SenseOS转录的Level Infinite互动地图旧图层报零号大坝普通/机密容器标记280/278，鸟窝22/22、野外物资箱12/12；小保险箱3/5、电脑机箱18/20、武器箱3/4、医疗物资堆5/7、储物柜13/5。该图层属于Genesis赛季、数据截至2026-07-21，早于S12；仅用于类别查漏与模式差异审计，不作为S12已验证数量、单局刷新数、坐标或自动路线节点。"
+    "2026-12-20历史官方图层基准复核：Delta Game Hub与SenseOS转录的Level Infinite互动地图旧图层报零号大坝普通/机密容器标记280/278，鸟窝22/22、野外物资箱12/12；小保险箱3/5、电脑机箱18/20、武器箱3/4、医疗物资堆5/7、储物柜13/5。该图层属于Genesis赛季、数据截至2026-07-21，早于S12；仅用于类别查漏与模式差异审计，不作为S12已验证数量、单局刷新数、坐标或自动路线节点。",
+    "2026-12-20零号大坝河滩地表查漏：近期区域索引提示沿河红色集装箱、路口箱体、桥边与桥上分开检查；GameWith 2026-11-26地图改版回顾称河道附近新增工具柜和普通鸟窝。均未提供当前国服S12逐点坐标/模式实测，保留区域候选，不将集装箱外观推断为可搜容器，也不计入野外物资箱总数。第三方河滩分层地图更新至2026-12-10，证明有独立资源图层入口，但未用于生成POI。"
   ],
   "snapshot": {
-    "sourceCount": 128,
+    "sourceCount": 129,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": "Synchronized with point-research-leads.json: 128 sources / 195 formal leads. Added historical Zero Dam official-map marker baseline (Normal 280 / Confidential 278) as pre-S12 taxonomy reference only; no new POIs or route nodes."
+    "note": "Synchronized with point-research-leads.json: 129 sources / 195 formal leads. Added Zero Dam riverbank tool-cabinet and ordinary bird-nest category candidates as unverified regional leads only; no POIs or coordinates promoted."
   }
 }
