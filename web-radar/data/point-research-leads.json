@@ -789,6 +789,13 @@
       "url": "https://dfcarry.com/delta-force-zero-dam-keycard-locations",
       "publishedAt": "2026-12-06",
       "notes": "近期国际版社区房卡目录将行政辖区列为五个门禁房间，并区分西楼控制室/监视室/医务室与东楼经理室/设备领用室。只用于建立门禁区域排除边界；其版本、模式与国服S12适用性未确认，房间内部容器不导入。"
+    },
+    {
+      "id": "17173-zero-dam-admin-outdoor-supply-box-event-2026-08-23",
+      "title": "零号大坝藏宝图活动野外物资箱点位（已结束活动）",
+      "url": "https://news.17173.com/content/08232026/140025083.shtml",
+      "publishedAt": "2026-08-23",
+      "notes": "资料明确该藏宝图活动仅2026-08-21至09-03开放。行政辖区周边曾描述5个野外物资箱区域，但这是限时活动相关历史资料，不得作为当前S12常驻点位或自动路线节点；仅用于识别旧活动信息并防止误导。"
     }
   ],
   "leads": [
@@ -10287,6 +10294,89 @@
         "97个标记、27种类型、20个门禁标记均为地图工具区域统计，不等于单局刷新数量。",
         "所有候选未校准、未实机核验、模式未知，不得进入自动寻路。"
       ]
+    },
+    "zeroDamAdminExteriorContainerAudit": {
+      "status": "surface-regional-audit-no-coordinate-pois",
+      "updatedAt": "2026-12-20",
+      "region": "行政辖区北侧工地、北侧集装箱带、行政楼外围",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "official-playdeltaforce-maptool-zero-dam-layer-counts-2026-12",
+        "SRC-ZD-008",
+        "17173-zero-dam-admin-outdoor-supply-box-event-2026-08-23"
+      ],
+      "taxonomy": [
+        {
+          "id": "admin-north-worksite-perimeter-surface",
+          "location": "行政辖区北侧工地围墙外围",
+          "category": "野外物资箱巡查区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "近期地图索引支持沿围墙外侧检查野外物资箱，但没有逐点编号或坐标。仅地表区域级提醒，不推断每局数量。"
+        },
+        {
+          "id": "admin-north-shipping-container-east-row",
+          "location": "行政辖区北侧集装箱区靠东一排",
+          "category": "普通容器/野外物资箱候选巡查区",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "近期地图索引提示检查靠东一排集装箱；集装箱本体不等于可交互容器，只有游戏内出现搜刮交互提示时才可分类。"
+        },
+        {
+          "id": "admin-north-elevator-container-tops",
+          "location": "北侧集装箱区电梯附近箱体上方",
+          "category": "高处目视检查区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "近期索引仅提示检查电梯附近箱体上方；不等于确认箱顶有容器，也不记录攀爬/跳跃路线。"
+        },
+        {
+          "id": "admin-outer-parking-and-truck-yard",
+          "location": "行政楼外围停车场及货车周边",
+          "category": "外围地表巡查区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "第三方地图工具把行政楼建筑与外围地面分开统计，但没有公开足够证据将具体容器类别、数量分配到停车场或货车周边。"
+        },
+        {
+          "id": "admin-outdoor-treasure-hunt-boxes-2026-08",
+          "location": "行政楼南侧货车、工地围挡、北侧红色集装箱、东北红色集装箱、东侧停车场门口",
+          "category": "已结束藏宝图活动野外物资箱",
+          "status": "expired",
+          "verification": "historical-only",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "event-limited-2026-08-21-to-2026-09-03",
+          "spawnBehavior": "event-limited",
+          "notes": "17173资料称这些是限时藏宝图活动期间的野外物资箱，不得复用为当前常驻资源点；其中活动区域与常驻野外物资箱的对应关系未证实。"
+        }
+      ],
+      "referenceStats": {
+        "publisherMapToolAreaMarkers": 97,
+        "containerTypes": 27,
+        "keycardRequiredMarkers": 20,
+        "checkedAt": "2026-10-10",
+        "meaning": "行政楼建筑+外围的合计地图标记统计，不可拆分成当前局内刷新数量。"
+      },
+      "exclusions": [
+        "地下通道入口、内部和任何地下路线",
+        "2026年8月21日至9月3日藏宝图活动箱作为当前点位",
+        "未出现交互提示的集装箱、木箱和箱顶物件",
+        "房卡锁房内部容器"
+      ],
+      "routingGuard": "本审计只提供地表区域提醒。所有候选无坐标、未实机核验、模式未知；EXPIRED活动记录仅用于过滤历史内容。任何条目不得进入自动寻路。",
+      "notes": "把近期地图索引的北侧工地/集装箱区路线与旧藏宝图活动点位分离。活动资料仅作过期识别，不把活动物资箱当作当前S12常驻刷新。"
     }
   },
   "excludedResearch": [
