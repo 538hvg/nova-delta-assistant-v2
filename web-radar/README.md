@@ -29,36 +29,33 @@ The browser UI adds **开始语音** and **重播** controls. Speech recognition
 
 The voice UI has passed the repository's JavaScript syntax and existing command-parser CI checks. Real microphone, speech output, and phone-browser behavior have not yet been tested on the target devices. Voice controls do not operate game controls.
 
-## Map assets — reconciled repository state (2026-12-15)
+## Map assets — verified repository state (2026-12-19)
 
-### Floor/building layers
+### What is actually in this Git branch
 
-- The active branch manifest `maps/layers.manifest.json` currently registers **24 floor/building layers** across five map families: AZ3 Nuclear Plant (7), Longbow Valley (7), Brakkesh (3), Tide Prison (4), and Zero Dam (3). It does **not** currently register Space City.
-- All 24 records remain `PENDING` calibration. Their manifest status says the binaries are available in an integration package but not committed to this branch.
-- The Library has a separate audit trail for a later 27-layer / six-map package, including three overview assets: Space City, Tide Prison, and Brakkesh. That audit reports 27/27 image/hash checks, but it does not establish that those files are present in this GitHub branch.
-- A new combined package, `NOVA_Web_Radar_27_Layer_Import_20261215.zip`, has now been assembled from the verified 24-layer floor-image ZIP and the separate three-image overview recovery ZIP. It contains 27 manifest records; all 27 referenced images were decoded and SHA-256 checked. Package SHA-256: `2446ea98cf0c86f729b845db1a2100f06affce975827b76a8d12796c46bfda70`. The archive is prepared for import but has not yet been run on Windows.
-- **Do not describe the branch as having 27 committed layers.** The active branch manifest still has 24 records and no Space City overview record.
-- `import-layer-package.ps1` validates package records against the current branch, checks every image SHA-256, and merges additional records only when the full package is consistent. The new combined 27-layer package has not yet been run on a Windows machine.
-- `layer-asset-audit.mjs --strict` checks WebP signatures, dimensions, and SHA-256 for every registered image. It does not calibrate map geometry.
-- Brakkesh's recovered overview and floor layers require current-layout verification after the rebuild. Tide Prison and Space City overview images are not floor plans.
+- `maps/layers.manifest.json` currently registers **24 floor/building layers** across five map families: AZ3 Nuclear Plant (7), Longbow Valley (7), Brakkesh (3), Tide Prison (4), and Zero Dam (3).
+- The branch tree currently contains the two map manifests and documentation, but **no `maps/layers/` image directory**. Therefore the registered 24 layer images are not yet committed to this branch.
+- All 24 existing layer records remain `PENDING` calibration. Their `assetStatus` is `available-in-integration-package-not-committed`.
+- A separately rebuilt **27-image integration archive** was validated in the working environment on 2026-12-19. It combines the 24 floor/building layers with three overview images: Space City, Tide Prison, and Brakkesh. Archive SHA-256: `506ceaeda73bc9f134fd947ca65f5984068b8df1f56fd80e238cafa2a043e71e`.
+- The 27-image archive is **not committed to this Git branch and has not been imported on the user's Windows machine**. Do not describe the branch as having 27 committed layers until the import, strict audit, commit, and push have actually completed.
+- The package contains 27 WebP layers only. The three overview images are not floor plans and must not be used for floor-level navigation.
 
 ### Full-map basemaps
 
 - `maps/manifest.json` registers six full-map JPEG basemaps, one for each map tab.
-- The six JPEG binaries are currently absent from this branch (**0/6**). The registry alone does not make those maps available at runtime.
-- Run `node web-radar/map-asset-audit.mjs` for an inventory or add `--strict` for the release gate.
+- The six JPEG image binaries are absent from this branch (**0/6**). The manifest entries alone do not make the six full-map images available at runtime.
+- This missing JPEG set is a separate asset issue. Continue other engineering work without requesting the user to upload the same images again.
 
-### Release gate
+### Import and release gate
 
-1. Reconcile the active 24-layer branch manifest with the later 27-layer Library audit and obtain the exact combined package.
-2. Import and verify all 27 image files and their manifest hashes.
-3. Commit all layer binaries and the matching manifest together.
-4. Restore and commit all six full-map JPEG basemaps.
-5. Run both strict asset audits.
-6. Keep calibration `PENDING` until each layer is aligned against the current game client. Do not infer POIs, spawns, extractions, floor transitions, or walkable routes from an image alone.
+1. On Windows, import the verified 27-image archive using `web-radar/import-layer-package.ps1`.
+2. Run `node web-radar/layer-asset-audit.mjs --strict`.
+3. Inspect `git diff` and `git status`; commit and push the matching manifest and all image binaries together.
+4. Run `node web-radar/map-asset-audit.mjs --strict` when the six full-map JPEG assets are available.
+5. Keep all layer calibration statuses `PENDING` until each image is aligned against the current game client.
 
-See `ASSET_INTEGRATION_READINESS_2026-12-15.md` for the full reconciliation record.
- 
+The 2026-12-19 package rebuild record is `ASSET_PACKAGE_REBUILD_2026-12-19.md`. Image decoding, dimensions, and SHA-256 integrity do not verify POIs, spawns, extractions, floor transitions, or walkable routes.
+
 ## PC capture and positioning limits
 
 1. Open the radar on the PC at `http://localhost:8787`.
