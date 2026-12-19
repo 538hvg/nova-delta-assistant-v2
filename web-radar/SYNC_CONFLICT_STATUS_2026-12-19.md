@@ -34,3 +34,11 @@ Therefore:
 6. Keep the existing compare-and-swap server behavior and regression tests.
 
 This is a status and engineering gate only. It does not claim same-map conflict resolution is complete.
+
+## UI and recovery verification update
+
+The current `index.html` already contains a visible conflict panel. On HTTP 409 it pauses automatic sync, attempts to persist a conflict snapshot in the browser draft store, and offers an explicit per-dirty-map choice: keep the local map or use the server map. The resolver validates room/origin and snapshot shape; choosing local re-queues the selected local maps for sync. If backup persistence fails, the UI warns that the versions remain only in page memory and tells the user not to reload or close the page.
+
+The current unit tests cover snapshot validation, explicit map-level choices, recovery from a durable conflict snapshot, same-point edit/deletion examples, and route-edge conflicts. They do **not** yet demonstrate a real two-browser end-to-end conflict round trip, browser storage quota/eviction behavior, or recovery after a forced tab crash. The UI exists; the remaining gate is deeper conflict semantics and browser-level validation, not building the panel from scratch.
+
+The resolver is deliberately map-level: it does not perform a three-way per-record merge. A local-versus-remote choice replaces the whole dirty map version. Do not label this as field-level or point-level conflict resolution.
