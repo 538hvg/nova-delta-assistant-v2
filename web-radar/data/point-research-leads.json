@@ -9335,6 +9335,70 @@
             "bw-zero-dam-current-wiki-2026-12"
           ],
           "notes": "当前来源仅支持区域搜索提示；具体容器类型、楼层与刷新机制仍需实机确认。"
+        },
+        {
+          "id": "zd-container-cement-plant-main-open-area",
+          "region": "水泥厂主楼非锁闭公共区域",
+          "floor": "楼层待核",
+          "category": "电脑与航空储物箱巡查区",
+          "positionDescription": "沿水泥厂主楼公共区域检查电脑终端、航空储物箱及周边散件；不进入或记录任何锁房内部。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "地图索引提供主楼搜索顺序提示，未给出逐个容器坐标；只作为区域级巡查路线。"
+        },
+        {
+          "id": "zd-container-main-substation-public-floors",
+          "region": "主变电站主楼公共区域",
+          "floor": "1F/2F",
+          "category": "电脑、保险箱与服务器类别巡查区",
+          "positionDescription": "一楼优先目视检查电脑终端；二楼检查可进入公共区域的保险箱与服务器标记。房卡技术室内部不纳入本条。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "来源为区域级楼层搜索提示；具体容器位置、房间归属及当前模式刷新状态未核实。"
+        },
+        {
+          "id": "zd-container-visitor-ticket-office-public",
+          "region": "游客中心售票办公室",
+          "floor": "1F",
+          "category": "普通容器与桌面散件巡查区",
+          "positionDescription": "一楼售票办公室及办公桌周边作地面搜刮检查；桌面散件不计作可交互容器。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "只记录一楼公共搜索区域；不纳入可能涉及门禁的VIP房内部物资。"
+        },
+        {
+          "id": "zd-container-riverbank-shipping-containers",
+          "region": "大坝河滩及跨河桥附近",
+          "floor": "地表",
+          "category": "集装箱周边普通容器巡查区",
+          "positionDescription": "沿河滩红色集装箱、路口附近箱子以及桥边和桥上的集装箱逐处目视检查。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "区域描述不能证明每个集装箱均可搜刮；需在当前客户端逐个确认交互提示和容器类别。"
         }
       ],
       "exclusions": [
@@ -9343,7 +9407,8 @@
         "房卡锁房内部容器",
         "活动限定点位"
       ],
-      "routingGuard": "本组候选只能显示为未验证区域提示；没有经配准的地图坐标和实机验证前，不得成为路线节点。"
+      "routingGuard": "本组候选只能显示为未验证区域提示；没有经配准的地图坐标和实机验证前，不得成为路线节点。",
+      "notes": "2026-12-19补充四组区域级巡查提示：水泥厂主楼公共区、主变电站公共楼层、游客中心一楼售票办公室、河滩及桥边集装箱。全部为未核实文字候选，不生成坐标；不涉及锁房内部和地下路线。"
     }
   },
   "excludedResearch": [
