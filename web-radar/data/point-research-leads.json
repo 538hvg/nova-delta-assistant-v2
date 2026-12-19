@@ -9660,7 +9660,7 @@
             "historicalConfidential": 17,
             "hykb3839": 21
           },
-          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
+          "assessment": "官方地图工具与DeltaForceDB均为17，3839第三方图层为21；第三方与官方/另一数据库存在4个标记差异，模式与版本口径未统一。"
         },
         {
           "type": "large-toolbox",
@@ -9706,7 +9706,7 @@
           "displayName": "旅行袋",
           "counts": {
             "official": 18,
-            "deltaforceDb": null,
+            "deltaforceDb": 18,
             "hykb3839": 23,
             "historicalOrdinary": null,
             "historicalConfidential": null
