@@ -17,7 +17,7 @@ test('loot UI uses local capture, human labels, and validated JSON export only',
   assert.match(ui,/api\.captureCrop\(video,rect/);
   assert.match(ui,/api\.createObservation\(sample/);
   assert.match(ui,/api\.createDataset\(observations\)/);
-  assert.match(ui,/labelSource/===undefined?/.*/:/.*/);
+  assert.match(ui,/labelSource:\s*human/);
   assert.match(ui,/new Blob\(\[JSON\.stringify\(dataset,null,2\)\]/);
   assert.doesNotMatch(ui,/fetch\s*\(|XMLHttpRequest|WebSocket/);
 });
