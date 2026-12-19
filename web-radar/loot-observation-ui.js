@@ -88,7 +88,8 @@
       const lines=['样本总数：'+report.total,'类别统计：金色 '+report.counts.gold+' / 红色 '+report.counts.red+' / 其他 '+report.counts.other+' / 不确定 '+report.counts.uncertain,
         '地图分布：'+Object.entries(report.maps).map(([k,v])=>k+' '+v).join('、'),
         '模式分布：'+Object.entries(report.modes).map(([k,v])=>k+' '+v).join('、'),
-        '完全重复截图：'+report.duplicateIds.length+' 张','小尺寸截图：'+report.smallImages.length+' 张',\n        '分组隔离：'+split.uniqueImageGroups+' 个独立截图组（相同截图不会跨集合）','训练/验证/测试：'+split.counts.train+' / '+split.counts.validation+' / '+split.counts.test,'各集合截图组：'+split.groupCounts.train+' / '+split.groupCounts.validation+' / '+split.groupCounts.test];
+        '完全重复截图：'+report.duplicateIds.length+' 张','小尺寸截图：'+report.smallImages.length+' 张',
+        '分组隔离：'+split.uniqueImageGroups+' 个独立截图组（相同截图不会跨集合）','训练/验证/测试：'+split.counts.train+' / '+split.counts.validation+' / '+split.counts.test,'各集合截图组：'+split.groupCounts.train+' / '+split.groupCounts.validation+' / '+split.groupCounts.test];
       const sharpness=[];
       for(const item of observations)sharpness.push(await root.NovaLootAudit.measureObservationSharpness(item));
       const measured=sharpness.filter(x=>x.available),unavailable=sharpness.length-measured.length;
