@@ -59,3 +59,11 @@ test('carries point and transition update timestamps into graph records',()=>{
  assert.equal(graph.edges[0].updatedAt,timestamp+1);
  assert.deepEqual(graph.edgeTombstones,[{id:'removed-edge',deletedAt:timestamp+2}]);
 });
+
+
+test('allows supercritical floor graphs only on AZ3',()=>{
+ const az3=build({map:'AZ3核电站',mode:'supercritical',season:'S12',points,transitions:[],imageKeys});
+ assert.equal(az3.graph.map,'AZ3核电站');
+ assert.equal(az3.graph.mode,'supercritical');
+ assert.throws(()=>build({map:'零号大坝',mode:'supercritical',season:'S12',points,transitions:[],imageKeys}),/invalid floor transition graph input/);
+});
