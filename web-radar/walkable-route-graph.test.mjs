@@ -64,6 +64,15 @@ test('stale image, map, mode, and season data are rejected',()=>{
  assert.throws(()=>api.validateGraph(g,{...expected,map:'AZ3核电站'}),/does not match/);
 });
 
+test('supercritical graphs are accepted only for AZ3',()=>{
+ const g=graph([]);g.map='AZ3核电站';g.mode='supercritical';
+ for(const node of g.nodes)node.coordinateImageKey='az3-supercritical-s12-image';
+ const context={map:'AZ3核电站',mode:'supercritical',season:'S12',imageKeys:{'':'az3-supercritical-s12-image'}};
+ assert.equal(api.validateGraph(g,context).graph,g);
+ const wrongMap=graph([]);wrongMap.mode='supercritical';
+ assert.throws(()=>api.validateGraph(wrongMap),/invalid schema/);
+});
+
 test('invalid edge kind, duplicate IDs, and inadmissible same-floor costs are rejected',()=>{
  const g=graph([{id:'bad',from:'a',to:'b',kind:'transition',verified:true,cost:1}]);
  assert.throws(()=>api.validateGraph(g),/edge kind/);
