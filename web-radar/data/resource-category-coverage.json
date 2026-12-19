@@ -1835,7 +1835,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-20",
     "leadCount": 195,
-    "sourceCount": 132,
+    "sourceCount": 133,
     "leadCategoryCounts": {
       "card": 78,
       "valuable": 85,
@@ -1872,9 +1872,9 @@
     "2026-12-20零号大坝变电站区域边界：主变电站、主变南侧备用电站、小变电站为不同研究范围；地图工具另列小变电站图层与变电站技术室/宿舍门禁房。备用电站三类容器仍是区域级候选，未有逐点坐标/房间/门禁实测。主变南侧→备用电站→野外营地→游客中心仅作区域顺序提示，不是自动寻路边。"
   ],
   "snapshot": {
-    "sourceCount": 132,
+    "sourceCount": 133,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": "Synchronized with point-research-leads.json: separated Major Substation, Backup Substation and Small Substation as distinct regional scopes; route relation remains contextual only, with no positioned POIs or auto-routing edges added."
+    "note": "Synchronized source and lead counts with point-research-leads.json; registered GameWith 2026-11-26 river rework source referenced by Zero Dam riverbank category evidence. This is regional category evidence only, not positioned POIs."
   }
 }
