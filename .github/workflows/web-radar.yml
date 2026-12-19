@@ -104,6 +104,10 @@ jobs:
         run: node --test web-radar/loot-split.test.mjs
       - name: Test browser audio feature extraction
         run: node --test web-radar/audio-analysis.test.mjs
+      - name: Check resource coverage summary syntax
+        run: node --check web-radar/resource-coverage.js
+      - name: Test six-map resource coverage summaries
+        run: node --test web-radar/resource-coverage.test.mjs
       - name: Check point catalog syntax
         run: node --check web-radar/point-catalog.js
       - name: Test point catalog import/export and image identity
