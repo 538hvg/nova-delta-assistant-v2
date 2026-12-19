@@ -13,26 +13,32 @@
     $('lootCropX').value=Math.round(rect.x*100);$('lootCropY').value=Math.round(rect.y*100);
     $('lootCropW').value=Math.round(rect.w*100);$('lootCropH').value=Math.round(rect.h*100);
   }
+  function videoViewport(){
+    const w=preview.width,h=preview.height;
+    if(!video.videoWidth||!video.videoHeight)return {x:0,y:0,w,h};
+    const scale=Math.min(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;
+    return {x:(w-dw)/2,y:(h-dh)/2,w:dw,h:dh};
+  }
   function drawPreview(){
     if(!alive)return;
     const w=preview.width,h=preview.height;
     ctx.clearRect(0,0,w,h);ctx.fillStyle='#050a10';ctx.fillRect(0,0,w,h);
     if(video.readyState>=2&&video.videoWidth&&video.videoHeight){
-      const scale=Math.min(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;
-      ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
+      const view=videoViewport();ctx.drawImage(video,view.x,view.y,view.w,view.h);
+      if(cropRect){
+        const x=view.x+cropRect.x*view.w,y=view.y+cropRect.y*view.h,rw=cropRect.w*view.w,rh=cropRect.h*view.h;
+        ctx.fillStyle='rgba(66,215,238,.12)';ctx.fillRect(x,y,rw,rh);
+        ctx.strokeStyle='#42d7ee';ctx.lineWidth=3;ctx.setLineDash([8,4]);ctx.strokeRect(x,y,rw,rh);ctx.setLineDash([]);
+      }
     }else{
       ctx.fillStyle='#91a6b8';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('先选择并共享游戏窗口',w/2,h/2);
-    }
-    if(cropRect){
-      const x=cropRect.x*w,y=cropRect.y*h,rw=cropRect.w*w,rh=cropRect.h*h;
-      ctx.fillStyle='rgba(66,215,238,.12)';ctx.fillRect(x,y,rw,rh);
-      ctx.strokeStyle='#42d7ee';ctx.lineWidth=3;ctx.setLineDash([8,4]);ctx.strokeRect(x,y,rw,rh);ctx.setLineDash([]);
     }
     raf=requestAnimationFrame(drawPreview);
   }
   function pointFromEvent(event){
-    const rect=preview.getBoundingClientRect();
-    return {x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))};
+    const rect=preview.getBoundingClientRect(),view=videoViewport();
+    const x=(event.clientX-rect.left)*preview.width/rect.width,y=(event.clientY-rect.top)*preview.height/rect.height;
+    return {x:Math.max(0,Math.min(1,(x-view.x)/view.w)),y:Math.max(0,Math.min(1,(y-view.y)/view.h))};
   }
   preview.addEventListener('pointerdown',event=>{
     if(!video.srcObject||video.readyState<2)return;
