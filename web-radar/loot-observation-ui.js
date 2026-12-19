@@ -97,8 +97,11 @@
         '清晰度偏低候选（暂用阈值 '+threshold+'，需实机样本校准）：'+soft.length+' 张');
       if(measured.length)lines.push('各样本清晰度分数：',...measured.map(x=>x.id+'：'+x.score.toFixed(2)+(x.score<threshold?'（建议复核）':'')));
       if(unavailable)lines.push('有 '+unavailable+' 张无法完成清晰度计算，请检查图像是否损坏。');
-      if(report.warnings.length)lines.push('需要留意：',...report.warnings.map((v,i)=>(i+1)+'. '+v));
-      else lines.push('未发现结构性问题；这不代表标签正确或模型识别准确。');
+      if(report.warnings.length)lines.push('样本质量提醒：',...report.warnings.map((v,i)=>(i+1)+'. '+v));
+      if(split.warnings.length)lines.push('数据集划分提醒：',...split.warnings.map((v,i)=>(i+1)+'. '+v));
+      lines.push(split.disclaimer);
+      lastQualityReport={schema:'nova-loot-quality-report-v1',generatedAt:new Date().toISOString(),audit:report,sharpness,split};
+      reportExport.disabled=false;
       auditResult.textContent=lines.join('\n');auditResult.style.whiteSpace='pre-wrap';
       status.textContent='样本检查完成：'+report.total+' 张。只提示复核，不会修改或删除样本。';
     }catch(error){auditResult.textContent='检查失败：'+(error.message||String(error));}
