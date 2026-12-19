@@ -8428,6 +8428,283 @@
           ]
         }
       ]
+    },
+    "zeroDamQueenPiece": {
+      "sourceId": "9game-queen-chess-zero-dam-outdoor-2026-12-16",
+      "status": "unverified-s12-community-candidates-not-map-pins",
+      "item": "王后棋子",
+      "rarity": "red",
+      "reportedCandidateAreaCount": 7,
+      "items": [
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-vault-perimeter",
+          "name": "金库左右两侧地面、桌面",
+          "area": "金库周边",
+          "floor": "待实机确认",
+          "positionDescription": "金库左右两侧附近的地面与桌面；具体哪张桌面/哪块地面未明确。"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-second-floor-restroom",
+          "name": "二楼厕所第三个隔间",
+          "area": "二楼厕所",
+          "floor": "待实机确认",
+          "positionDescription": "厕所第三个隔间；房间入口和地图像素位置未转录。"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-second-floor-office",
+          "name": "办公桌面、床边凳子",
+          "area": "二楼办公室",
+          "floor": "待实机确认",
+          "positionDescription": "二楼办公室办公桌及床边凳子，需实机区分具体房间。"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-display-case",
+          "name": "展柜台面",
+          "area": "展柜区域",
+          "floor": "待实机确认",
+          "positionDescription": "小飞案件展柜台面；区域名称可能存在转写歧义，需核实。"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-vip-room",
+          "name": "中心贵宾室沙发",
+          "area": "二楼贵宾室",
+          "floor": "待实机确认",
+          "positionDescription": "二楼中心贵宾室沙发；不记录贵宾室内保险箱或其他容器。"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-side-door",
+          "name": "侧门展柜上",
+          "area": "侧门区域",
+          "floor": "待实机确认",
+          "positionDescription": "侧门附近展柜台面，精确楼层/入口未明确。"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "王后棋子",
+          "rarity": "red",
+          "sourceIds": [
+            "9game-queen-chess-zero-dam-outdoor-2026-12-16"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "candidateLocationPattern": "fixed_candidates",
+          "perMatchSelection": "not-established",
+          "contentAvailability": "chance",
+          "modeApplicability": "community report; current CN client mode applicability not independently verified",
+          "conflicts": [
+            "Community coverage claims conflict: indexed video titles report 9 and 12 outdoor locations; this source lists seven area-level candidates. Do not merge these counts as distinct exact pins."
+          ],
+          "seasonReview": {
+            "status": "S12_CURRENT_SEASON_COMMUNITY_LEAD_RECHECK_REQUIRED",
+            "note": "Source published 2026-12-16 during CN S12. Candidate names are area/room descriptions only; no map coordinates or in-game confirmation. Red rarity is confirmed separately by official S12 rarity information."
+          },
+          "reviewFlags": [
+            "single_source",
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "candidate_count_conflict",
+            "mode_applicability_unconfirmed"
+          ],
+          "notes": "Newly indexed community report. These are probabilistic outdoor spawn candidate descriptions, not guaranteed spawns, not exact coordinate pins, and not a Zero Dam-exclusive red item. 该条仅用于人工复核清单。",
+          "id": "zero-queen-ticket-office",
+          "name": "售票办公室桌面、沙发",
+          "area": "售票办公室",
+          "floor": "待实机确认",
+          "positionDescription": "售票办公室桌面和沙发；同一房间内两个候选表面，不拆成已验证独立坐标。"
+        }
+      ],
+      "reconciliation": {
+        "newerIndexedSource": "9game article published 2026-12-16 reports seven area-level candidate spots.",
+        "conflictingCoverage": [
+          "zero-dam outdoor videos indexed with titles claiming 9 spots",
+          "another community source reports 12 spots"
+        ],
+        "currentDecision": "Keep seven as a separate single-source candidate set; do not union or inflate to 9/12 without full video transcripts and deduplication.",
+        "officialRarity": "S12 official list classifies Queen Chess Piece as red; rarity does not prove these exact locations or spawn odds."
+      }
     }
   },
   "excludedResearch": [
