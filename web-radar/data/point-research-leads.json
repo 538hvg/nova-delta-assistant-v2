@@ -880,6 +880,22 @@
       "publishedAt": "2026-08-21",
       "checkedAt": "2026-12-20",
       "notes": "文章讨论藏宝图活动相关特殊容器，并称游客中心没有该类特殊容器。该结论仅针对文章所述特殊容器/活动玩法，不代表游客中心不存在普通容器；不将其转译为普通容器的否定点位。"
+    },
+    {
+      "id": "duote-zero-dam-visitor-center-east-bar-2026-12-05",
+      "title": "零号大坝游客中心外围吧台物资线索（含不可靠固定红宣传）",
+      "url": "https://www.duote.com/tech/202604/882096.html",
+      "publishedAt": "2026-12-05",
+      "checkedAt": "2026-12-20",
+      "notes": "页面称游客中心东侧外围吧台可能出现香槟；同文将多个区域包装为100%固定出红，整体可信度不足。仅作为东侧吧台区域重复出现的低置信旁证，不采纳固定红、必出或单局刷新承诺；不新增坐标和正式POI。"
+    },
+    {
+      "id": "bw-zero-dam-east-visitor-center-gate-index-2026-12-14",
+      "title": "零号大坝地图区域与东区出生路线索引",
+      "url": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
+      "publishedAt": "unknown",
+      "checkedAt": "2026-12-20",
+      "notes": "当前可检索地图索引列出游客中心东门E6、南门E7等区域锚点，可辅助后续地图配准与地面路线核对；未提供游客中心东侧吧台普通容器坐标或刷新证据。页面含地下通道内容，本项目不采纳地下部分。"
     }
   ],
   "leads": [
@@ -11861,7 +11877,9 @@
         "smzdm-zero-dam-visitor-center-exterior-guide-undated",
         "bw-zero-dam-visitor-center-regional-index-2026-12-13",
         "taptap-zero-dam-paperbox-route-2026-11-28",
-        "18183-zero-dam-special-container-visitor-center-2026-08-21"
+        "18183-zero-dam-special-container-visitor-center-2026-08-21",
+        "duote-zero-dam-visitor-center-east-bar-2026-12-05",
+        "bw-zero-dam-east-visitor-center-gate-index-2026-12-14"
       ],
       "aggregateBaseline": {
         "source": "ggguides-zero-dam-visitor-center-area-2026-10-10",
@@ -11907,7 +11925,7 @@
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
           "evidence": "smzdm-undated-short-video-repost",
-          "notes": "攻略将吧台与香槟概率刷新联系；香槟是否为当前常驻普通战利品、具体刷新机制均未核验。仅保留为外围目视检查区域，不记录固定红或保证刷新。"
+          "notes": "攻略将吧台与香槟概率刷新联系；香槟是否为当前常驻普通战利品、具体刷新机制均未核验。仅保留为外围目视检查区域，不记录固定红或保证刷新。 2026-12-05另一篇攻略重复提到东侧吧台香槟概率，但该文同时大量宣传固定出红，故只作低置信区域旁证，不提升验证等级。"
         }
       ],
       "excludedClaims": [
@@ -11923,9 +11941,10 @@
         "16个资源标记/8类/4个锁房标记仅为2026-10-10第三方历史汇总，不可拆解成单点或当作S12现状。",
         "普通容器候选只有在当前国服实机确认类别、交互对象、模式及坐标后，才可转为正式POI。",
         "没有地图配准坐标的候选不得进入自动寻路；所有候选均为区域级、非导航资料。",
-        "活动专属纸箱与普通容器严格分层；活动结束后不进入当前资源图层，不能因位置重合而把纸箱坐标转成玻璃展柜或医疗包坐标。"
+        "活动专属纸箱与普通容器严格分层；活动结束后不进入当前资源图层，不能因位置重合而把纸箱坐标转成玻璃展柜或医疗包坐标。",
+        "游客中心东门E6、南门E7可作为地图区域锚点参考，不等于外围吧台或道路资源点；没有同一底图配准和当前国服实机核验，不建立坐标或导航边。"
       ],
-      "auditScope": "补充游客中心北侧小展厅与东侧外围吧台的公共区域候选；登记2026-10-10第三方区域总量基线并明确其历史属性。；补充纸箱联动活动点位的排除证据，并澄清特殊容器缺失不等于普通容器缺失。"
+      "auditScope": "补充游客中心北侧小展厅与东侧外围吧台的公共区域候选；登记2026-10-10第三方区域总量基线并明确其历史属性。；补充纸箱联动活动点位的排除证据，并澄清特殊容器缺失不等于普通容器缺失。；补充东侧吧台重复提及的低置信旁证与游客中心东/南门区域锚点参考。"
     }
   },
   "excludedResearch": [
@@ -11943,9 +11962,9 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 118,
+    "sourceCount": 120,
     "leadCount": 195,
-    "note": "118 sources / 195 formal leads. Counts synchronized after Visitor Center exterior activity-container exclusion audit; no verified coordinates or formal POIs added."
+    "note": "120 sources / 195 formal leads. Counts synchronized after Visitor Center east-exterior cross-check; no verified coordinates or formal POIs added."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 116,
