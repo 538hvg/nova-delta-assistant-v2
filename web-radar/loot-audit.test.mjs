@@ -12,7 +12,7 @@ test('audit reports label counts, context distribution, and sparse categories',(
  assert.equal(report.total,6);assert.deepEqual(report.counts,{gold:5,red:1,other:0,uncertain:0});
  assert.equal(report.maps['Zero Dam'],6);assert.equal(report.modes.normal,6);
  assert.ok(report.warnings.some(x=>x.includes('类别数量明显不均衡')));
- assert.ok(report.warnings.some(x=>x.includes('other 当前')));
+ assert.ok(report.warnings.some(x=>x.includes('标签类别不完整')&&x.includes('other')));
 });
 test('audit flags exact duplicate screenshots and low-resolution crops without deleting',()=>{
  const data=api.createDataset([item('a','gold'),item('b','red'),item('c','other','data:image/webp;base64,BBBB',80,60)]);
