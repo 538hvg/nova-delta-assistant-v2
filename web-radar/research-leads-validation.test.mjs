@@ -113,11 +113,15 @@ assert.ok(data.leads.every(lead => lead.seasonReview?.note && lead.seasonReview?
   'every lead must carry an explicit current-season review state');
 assert.ok(data.leads.some(lead => lead.map === '巴克什' && lead.seasonReview.status === 'PRE_S12_ONLY_RECHECK_CURRENT_LAYOUT'),
   'pre-S12 Brakkesh leads must remain blocked pending current-layout recheck');
-assert.equal(data.leads.filter(lead => lead.id.endsWith('-password-room')).length, 6,
-  'the six daily password-room location leads must remain present');
-assert.ok(data.leads.filter(lead => lead.id.endsWith('-password-room')).every(lead =>
+const activePasswordRoomLeads = data.leads.filter(lead => lead.id.endsWith('-password-room'));
+assert.equal(activePasswordRoomLeads.length, 5,
+  'only the five non-Zero-Dam password-room references may remain active after the user's scope exclusion');
+assert.ok(activePasswordRoomLeads.every(lead =>
   lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified' && !('x' in lead) && !('y' in lead)),
-  'password-room research must remain text-only until manually verified');
+  'remaining password-room references must stay text-only and unverified');
+assert.ok(data.excludedResearch?.some(lead => lead.id === 'zero-password-room' &&
+  lead.retainedAs === 'historical provenance only; not an active research lead'),
+  'Zero Dam underground/password-room research must remain excluded from active leads while retaining audit provenance');
 assert.ok(data.passwordRoomPolicy?.rule?.includes('never be stored as permanent'),
   'daily passwords must not be treated as permanent POI data');
 const tideFreeSafes = data.leads.filter(lead => lead.id.startsWith('tide-free-safe-'));
