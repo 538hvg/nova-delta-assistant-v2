@@ -74,7 +74,7 @@ A route edge additionally requires a verified traversable transition and directi
 
 ## 7. Sources
 
-- Bilibili game wiki — Zero Dam: https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E大%E5%9D%9D
+- Bilibili game wiki — Zero Dam: https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D
 - GGGuides — Zero Dam map guide: https://ggguides.uk/hot-games/delta-force/maps/zero-dam/
 - Delta Game Hub — Zero Dam loot routes: https://www.deltagamehub.com/maps/zero-dam-loot-route
 - DeltaForceDB — Zero Dam interactive map: https://deltaforcedb.com/maps/zerodam/
