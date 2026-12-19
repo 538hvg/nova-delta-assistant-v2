@@ -247,10 +247,15 @@
     // Zero Dam's current S12 high-value candidates are shown first; this is a review priority, not a claim of verified spawn points.
     if (selectedMap() === '零号大坝') {
       const categoryRank = { valuable: 0, card: 1, container: 2 };
-      const seasonRank = { s12: 0, recheck: 1, historical: 2 };
+      const seasonRank = lead => {
+        const status = String(lead.seasonReview?.status || '');
+        if (/CURRENT_S12|CN_S12/.test(status)) return 0;
+        if (/PRE_S12|S11_|OLD_OR_UNDATED/.test(status)) return 2;
+        return 1;
+      };
       matches.sort((a, b) =>
         (categoryRank[a.category] ?? 9) - (categoryRank[b.category] ?? 9) ||
-        (seasonRank[seasonBucket(a)] ?? 9) - (seasonRank[seasonBucket(b)] ?? 9) ||
+        seasonRank(a) - seasonRank(b) ||
         String(a.area || '').localeCompare(String(b.area || ''), 'zh-CN'));
     }
     return matches;
