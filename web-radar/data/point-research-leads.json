@@ -9202,6 +9202,39 @@
         "来源未给地图坐标；楼层、桌面描述仍需实机核对。"
       ],
       "routingGuard": "仅作为人工核查候选；在确认当前国服模式、地图锚点和实机坐标前不得进入VERIFIED POI或自动寻路。"
+    },
+    "zeroDamPasswordRoomReference": {
+      "status": "reference-only-unverified-not-a-navigation-pin",
+      "map": "零号大坝",
+      "item": "每日密码房",
+      "locationAnchor": {
+        "region": "主变电站右侧区域",
+        "precision": "area-level-text-reference",
+        "verification": "unverified",
+        "coordinateStatus": "not-mapped"
+      },
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "locationRule": "只保留区域级位置锚点；不扩展入口、通道或路线描述。",
+      "dynamicCodePolicy": {
+        "storage": "never-store-daily-code-in-static-data-or-commits",
+        "lookup": "query-a-live-daily-source-at-use-time",
+        "requiredChecks": [
+          "current-Beijing-date",
+          "current-map-name",
+          "four-digit-format",
+          "preserve-leading-zero"
+        ],
+        "authority": "in-game-keypad-is-final"
+      },
+      "modeApplicability": "not-confirmed-by-mode",
+      "routingGuard": "区域锚点未经过国服当前赛季实机定位与底图校准；不得作为导航节点或自动寻路目标。",
+      "conflicts": [
+        "不同第三方页面的入口描述精度不同；当前仅保留共同区域锚点，不合并未经校准的入口细节。"
+      ],
+      "notes": "每日密码为动态值，位置说明与当天密码分离。此记录不包含任何当天密码数字，也不表示已完成地图坐标核验。"
     }
   },
   "excludedResearch": [
