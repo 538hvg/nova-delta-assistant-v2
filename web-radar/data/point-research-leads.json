@@ -831,6 +831,16 @@
       "url": "https://news.17173.com/content/04132026/124024207.shtml",
       "publishedAt": "2026-04-13",
       "notes": "报道零号大坝河滩新增可搜索容器与物资、河道水域变深；早于国服S12，作为河滩改动历史线索，与当前地图索引的河边红色集装箱/桥边巡查提示交叉参考，不代表每个集装箱可交互。"
+    },
+    {
+      "id": "ggguides-zero-dam-admin-area-marker-audit-2026-10-10",
+      "title": "Administrative Area, Zero Dam — publisher map-tool marker breakdown",
+      "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/administrative-area/",
+      "publishedAt": "2026-10-10",
+      "checkedAt": "2026-12-20",
+      "publisher": "GGGuides",
+      "scope": "Administrative Area region page; reports publisher map-tool marker census for administration building plus surrounding grounds",
+      "notes": "Reports 97 supply markers across 27 container types, 20 keycard-locked; per-type counts listed. Counts are map-tool markers, not per-match spawns. The page says its count was read 2026-10-10 and may become outdated when patches move/add markers. The 97 total combines administration building and grounds; do not allocate totals to individual floors, rooms or public/locked spaces without point-level verification."
     }
   ],
   "leads": [
@@ -10745,7 +10755,8 @@
         "bw-zero-dam-current-wiki-2026-12",
         "gamersky-zero-dam-public-rooms-2024-07-23",
         "SRC-ZD-004",
-        "SRC-ZD-008"
+        "SRC-ZD-008",
+        "ggguides-zero-dam-admin-area-marker-audit-2026-10-10"
       ],
       "taxonomy": [
         {
@@ -10816,7 +10827,7 @@
         "未核实的具体容器位置、坐标和路线"
       ],
       "routingGuard": "全部条目均为区域级研究候选或历史分类，不是定位POI。没有当前国服实机核验、地图配准坐标及模式确认前，不得进入自动寻路。",
-      "notes": "将东楼二楼公共办公室保险柜搜索提示与东/西楼旧版固定物资点数量分开；锁房内部资源不纳入公共区分类。"
+      "notes": "将东楼二楼公共办公室保险柜搜索提示与东/西楼旧版固定物资点数量分开；锁房内部资源不纳入公共区分类。 2026-12-20新增行政辖区官方地图工具区域级分类清单：97个资源标记、27类容器、20个房卡标记；该数字合并行政楼建筑与外围，不能拆分到楼层/房间或公共区。"
     },
     "zeroDamCementPlantPublicContainerAudit": {
       "status": "current-regional-index-plus-legacy-container-taxonomy-review-no-positioned-pois",
@@ -11190,6 +11201,311 @@
       ],
       "routingGuard": "区域提示仅供人工巡查参考。必须先确认当前国服交互对象、容器类别、地图坐标和模式适用性，方可申请正式点位审核。",
       "notes": "2026-12-20根据当前地图索引补齐南侧工地、铺管工地及养护站附近的地表资源分类。只记录常驻资源查漏，不扩展到地下或活动内容。"
+    },
+    "zeroDamAdminAreaRegionalMarkerAudit": {
+      "status": "historical-publisher-map-tool-region-counts-not-pois",
+      "updatedAt": "2026-12-20",
+      "region": "行政辖区（行政楼建筑+外围合并区域）",
+      "sourceIds": [
+        "ggguides-zero-dam-admin-area-marker-audit-2026-10-10",
+        "official-playdeltaforce-maptool-zero-dam-layer-counts-2026-12",
+        "bw-zero-dam-current-wiki-2026-12"
+      ],
+      "referenceStats": {
+        "supplyMarkerCount": 97,
+        "containerTypeCount": 27,
+        "keycardLockedMarkerCount": 20,
+        "mapToolReadDate": "2026-10-10",
+        "grouping": "administration building + administration building grounds",
+        "interpretation": "区域级官方地图工具标记统计，不能拆分成行政楼每层/每间房/外围各自数量；不能视为每局刷新数量。"
+      },
+      "modeCrossCheck": {
+        "ordinaryKeycardMarkers": 20,
+        "confidentialKeycardMarkers": 18,
+        "sourceId": "delta-game-hub-zero-dam-keycards-2026-07-21",
+        "status": "historical-third-party-transcription-not-current-s12",
+        "note": "2026-07页面转录的官方地图普通/机密筛选差异；只用于保留模式差异，未逐点复核。"
+      },
+      "taxonomy": [
+        {
+          "type": "computer-case",
+          "displayName": "电脑机箱",
+          "reportedMarkerCount": 7,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "tool-cabinet",
+          "displayName": "工具柜",
+          "reportedMarkerCount": 7,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "bird-nest",
+          "displayName": "鸟窝",
+          "reportedMarkerCount": 6,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "hidden-stash",
+          "displayName": "藏匿物",
+          "reportedMarkerCount": 6,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "large-toolbox",
+          "displayName": "大工具盒",
+          "reportedMarkerCount": 6,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "large-weapon-crate",
+          "displayName": "大武器箱",
+          "reportedMarkerCount": 6,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "ammo-crate",
+          "displayName": "弹药箱",
+          "reportedMarkerCount": 5,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "travel-bag",
+          "displayName": "旅行袋",
+          "reportedMarkerCount": 5,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "briefcase",
+          "displayName": "手提箱",
+          "reportedMarkerCount": 4,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "field-supply",
+          "displayName": "野外物资箱",
+          "reportedMarkerCount": 4,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "locker",
+          "displayName": "储物柜",
+          "reportedMarkerCount": 4,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "clothing",
+          "displayName": "衣服",
+          "reportedMarkerCount": 4,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "lab-coat",
+          "displayName": "实验服",
+          "reportedMarkerCount": 4,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "server",
+          "displayName": "服务器",
+          "reportedMarkerCount": 4,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "flight-case",
+          "displayName": "航空储物箱/Flight Case",
+          "reportedMarkerCount": 3,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "med-kit",
+          "displayName": "医疗包",
+          "reportedMarkerCount": 3,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "medical-pile",
+          "displayName": "医疗物资堆",
+          "reportedMarkerCount": 3,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "trash-can",
+          "displayName": "垃圾箱",
+          "reportedMarkerCount": 3,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "computer",
+          "displayName": "电脑终端",
+          "reportedMarkerCount": 2,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "courier-carton",
+          "displayName": "快递箱",
+          "reportedMarkerCount": 2,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "drawer",
+          "displayName": "抽屉柜",
+          "reportedMarkerCount": 2,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "safe",
+          "displayName": "保险柜",
+          "reportedMarkerCount": 2,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "cement-truck",
+          "displayName": "水泥车",
+          "reportedMarkerCount": 1,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "premium-storage",
+          "displayName": "高级储物箱",
+          "reportedMarkerCount": 1,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "premium-suitcase",
+          "displayName": "高级旅行箱",
+          "reportedMarkerCount": 1,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "small-safe",
+          "displayName": "小保险箱",
+          "reportedMarkerCount": 1,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        },
+        {
+          "type": "weapon-crate",
+          "displayName": "普通武器箱",
+          "reportedMarkerCount": 1,
+          "status": "reference-only",
+          "verification": "publisher-map-tool-marker-count-not-point-verified",
+          "coordinateStatus": "not-imported",
+          "modeApplicability": "combined-area-count-no-per-mode-breakdown",
+          "notes": "仅行政楼建筑+外围合并区域的图层分类数量；未给逐点坐标，无法确认楼层、门禁和当前局刷新。"
+        }
+      ],
+      "rules": [
+        "97个标记包含行政楼建筑与外围，不能把总数全部归到楼内公共区或某一楼层。",
+        "20个需房卡标记为区域合计，不得按类别猜测具体哪20个，也不得把门禁房内资源加入公共路线。",
+        "普通/机密历史门卡数20/18仅为2026-07历史转录，不代表S12当前真值。",
+        "27类容器数量只作查漏目录，未通过坐标核验前不得生成正式POI或自动寻路节点。",
+        "行政楼地下/金库相关资料不在本审计范围，按项目要求不继续整理。"
+      ],
+      "nextVerification": "优先对照官方互动地图缩放图层中行政楼建筑与外围两个独立区域的具体标记；在未取得可复核点位坐标前只保留区域分类。"
     }
   },
   "excludedResearch": [
@@ -11207,6 +11523,6 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "note": "112 sources / 195 formal leads. Expanded Zero Dam container reconciliation with a separate 2026-07 historical Ordinary/Classified mode baseline; never mix mode counts or present historical values as S12 current truth."
+    "note": "113 sources / 195 formal leads. Added Administrative Area publisher-map-tool regional category audit (97 markers, 27 types, 20 keycard markers) as historical reference only; building and grounds are combined, no coordinates or route pins created."
   }
 }
