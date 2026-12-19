@@ -850,6 +850,20 @@
       "publishedAt": "2026-12-14",
       "checkedAt": "2026-12-20",
       "notes": "近期攻略描述主变电站一楼白色实验服旁桌面有概率刷新房卡；二楼技术室最内侧桌面也可能刷卡，但技术室需自备房卡。后者位于锁房内部，按项目规则排除。该来源为攻略文字，非国服实机逐局统计；仅用于刷新面分类和门禁边界，不导入坐标或固定刷新保证。"
+    },
+    {
+      "id": "ggguides-zero-dam-visitor-center-area-2026-10-10",
+      "title": "Visitor Center, Zero Dam — publisher-map-derived regional summary",
+      "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/visitor-center/",
+      "publishedAt": "2026-10-10",
+      "notes": "Community reconstruction states the publisher map tool recorded 16 supply markers across 8 container types in the Visitor Center region, including 4 keycard-locked markers. This is an aggregate snapshot checked 2026-10-10, before the current S12 season; not 16 independently verified current CN spawns, not per-raid guaranteed loot, and not coordinates. Use only as a completeness cross-check."
+    },
+    {
+      "id": "smzdm-zero-dam-visitor-center-exterior-guide-undated",
+      "title": "零号大坝游客中心熟图讲解攻略（外围小展厅与东侧外围线索）",
+      "url": "https://post.smzdm.com/p/anvw9km0/",
+      "publishedAt": "unknown",
+      "notes": "转载自短视频攻略，页面发布日期未能确认。描述外围小展厅玻璃展柜、沙发医疗包及东侧外围吧台等区域线索；同文混入风火杯等活动/版本不明物品，并使用固定红刷新等不可靠表述。仅保留普通容器区域查漏候选，活动物品、固定大红说法及所有未经验证的单件刷新承诺均不采纳。"
     }
   ],
   "leads": [
@@ -11820,6 +11834,77 @@
         "所有候选无坐标、模式未核，不加入正式POI或自动寻路。",
         "不登记任何技术室或宿舍门内物资。"
       ]
+    },
+    "zeroDamVisitorCenterExteriorAudit": {
+      "status": "regional-candidates-only-not-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "游客中心外围与北侧小展厅",
+      "scope": "仅核查主楼外的公共区域候选；不纳入锁房内部、地下通道、已结束活动物品或固定大红说法。",
+      "sourceIds": [
+        "ggguides-zero-dam-visitor-center-area-2026-10-10",
+        "smzdm-zero-dam-visitor-center-exterior-guide-undated",
+        "bw-zero-dam-visitor-center-regional-index-2026-12-13"
+      ],
+      "aggregateBaseline": {
+        "source": "ggguides-zero-dam-visitor-center-area-2026-10-10",
+        "reportedSupplyMarkers": 16,
+        "reportedContainerTypes": 8,
+        "reportedKeycardLockedMarkers": 4,
+        "checkedAt": "2026-10-10",
+        "status": "historical-third-party-aggregate-not-current-cn-s12-truth",
+        "notes": "该数字覆盖游客中心区域，不能拆分成外围或主楼单独数量；不可当作每局刷新数。"
+      },
+      "candidates": [
+        {
+          "id": "visitor-center-north-small-exhibition-hall",
+          "location": "游客中心主楼北侧小展厅",
+          "category": "公共区域容器候选（玻璃展柜）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "smzdm-undated-short-video-repost",
+          "notes": "来源描述展厅内两个玻璃展柜；未能确认当前国服S12是否仍可交互、具体类别/数量及是否为常驻容器。活动纸箱线索不纳入。"
+        },
+        {
+          "id": "visitor-center-north-small-exhibition-hall-sofa",
+          "location": "游客中心主楼北侧小展厅",
+          "category": "公共区域医疗容器候选（沙发旁医疗包）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "smzdm-undated-short-video-repost",
+          "notes": "攻略称沙发旁有医疗包；未验证是固定摆放、概率刷新还是普通场景物件。不可作为固定刷新点。"
+        },
+        {
+          "id": "visitor-center-east-exterior-bar",
+          "location": "游客中心东侧外围吧台",
+          "category": "公共区域桌面散件候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "smzdm-undated-short-video-repost",
+          "notes": "攻略将吧台与香槟概率刷新联系；香槟是否为当前常驻普通战利品、具体刷新机制均未核验。仅保留为外围目视检查区域，不记录固定红或保证刷新。"
+        }
+      ],
+      "excludedClaims": [
+        "风火杯等活动/赛季归属不明物品：不纳入当前常驻资源层。",
+        "所谓固定红/100%出红：不采纳；与项目随机候选规则冲突。",
+        "游客中心内部VIP房、售票办公室及其他锁房内部容器/物资：全部排除。",
+        "井盖、地下通道与地下路线：本项目不再研究。"
+      ],
+      "rules": [
+        "外围小展厅与游客中心主楼是两个独立区域锚点，不能将外围候选误标到主楼楼层。",
+        "16个资源标记/8类/4个锁房标记仅为2026-10-10第三方历史汇总，不可拆解成单点或当作S12现状。",
+        "普通容器候选只有在当前国服实机确认类别、交互对象、模式及坐标后，才可转为正式POI。",
+        "没有地图配准坐标的候选不得进入自动寻路；所有候选均为区域级、非导航资料。"
+      ],
+      "auditScope": "补充游客中心北侧小展厅与东侧外围吧台的公共区域候选；登记2026-10-10第三方区域总量基线并明确其历史属性。"
     }
   },
   "excludedResearch": [
@@ -11837,14 +11922,14 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 114,
+    "sourceCount": 116,
     "leadCount": 195,
-    "note": "114 sources / 195 formal leads. Added Main Substation and Visitor Center regional audits; 1F public desk and 3F tea-table card-spawn surfaces remain low-confidence candidates, 3F room access unresolved; locked-room interiors excluded. No coordinates or routing POIs created."
+    "note": "116 sources / 195 formal leads. Added Visitor Center exterior/small exhibition hall regional audit: historical 16-marker aggregate is not current S12 truth; display-case/medical/bar leads remain unverified, event items and fixed-red claims excluded. No coordinates or routing POIs created."
   },
   "existingDatasetSnapshot": {
-    "sourceCount": 114,
+    "sourceCount": 116,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。"
+    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。"
   }
 }
