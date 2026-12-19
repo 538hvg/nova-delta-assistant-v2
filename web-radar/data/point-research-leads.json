@@ -733,6 +733,20 @@
       "url": "https://www.700g.com/zixun07/239279.html",
       "publishedAt": "2026-06-22",
       "notes": "旧版本军营搜刮攻略，早于当前S12。描述军营主楼二楼骇客电脑/大保险候选、帐篷内武器箱与医疗包等容器、一楼二楼桌面散件；同时提及军营保管室锁房内电脑机箱和服务器，项目明确排除锁房内部。仅作容器类别拆分与历史交叉参考，不作为S12当前点位/数量/刷新保证。"
+    },
+    {
+      "id": "ggguides-zero-dam-cement-plant-map-counts-2026-10-10",
+      "title": "Cement Plant, Zero Dam — GGGuides",
+      "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/cement-plant/",
+      "publishedAt": "2026-10-10",
+      "notes": "地图工具历史统计：水泥厂区域27个供给标记、13种容器类别，其中6个标记需要房卡。统计来源自述读取日期2026-10-10，早于S12；只作区域分类和数量口径参考，不导入坐标、不当作当前局刷新数。"
+    },
+    {
+      "id": "ali213-zero-dam-cement-office-keycard-2025-11-20",
+      "title": "《三角洲行动》水泥厂办公室位置",
+      "url": "https://gl.ali213.net/html/2025-11/1717245.html",
+      "publishedAt": "2025-11-20",
+      "notes": "旧攻略称水泥厂东南办公楼一楼办公室需水泥厂办公室钥匙，内部有电脑机箱、柜子等；按项目规则只保留门外门禁信息，不记录房间内部容器。"
     }
   ],
   "leads": [
@@ -9696,6 +9710,224 @@
         "未确认普通/机密/绝密模式，不得套用同一刷新数量。",
         "锁房保管室内部电脑机箱和服务器明确排除。",
         "以上均为未核验候选，未校准地图坐标，不得进入自动寻路。"
+      ]
+    },
+    "zeroDamCementPlantContainerTaxonomy": {
+      "status": "mixed-evidence-regional-taxonomy-not-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "水泥厂",
+      "scope": "主楼公共可进入区域及厂区地表；房卡办公室内部不纳入",
+      "sources": [
+        {
+          "sourceId": "bw-zero-dam-current-wiki-2026-12",
+          "supports": [
+            "主楼先查电脑和航空储物箱，再检查周边散件"
+          ],
+          "freshness": "recent regional guide; public-vs-locked room details incomplete"
+        },
+        {
+          "sourceId": "ggguides-zero-dam-cement-plant-map-counts-2026-10-10",
+          "supports": [
+            "水泥厂区域容器类别与历史标记数"
+          ],
+          "freshness": "pre-S12 map-tool snapshot; 6 of 27 markers require keycard"
+        },
+        {
+          "sourceId": "ali213-zero-dam-cement-office-keycard-2025-11-20",
+          "supports": [
+            "水泥厂东南办公楼一楼办公室为钥匙门"
+          ],
+          "freshness": "historical keycard-room identification only"
+        }
+      ],
+      "taxonomy": [
+        {
+          "id": "cement-main-building-computer",
+          "category": "电脑终端",
+          "location": "水泥厂主楼公共区域（具体楼层/桌位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-wiki-regional-search-hint",
+          "notes": "近期索引明确建议主楼搜电脑；未给出逐台位置、数量或模式刷新情况。"
+        },
+        {
+          "id": "cement-main-building-flight-case",
+          "category": "航空储物箱",
+          "location": "水泥厂主楼公共区域（具体楼层/房间未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-wiki-regional-search-hint",
+          "notes": "近期索引明确建议主楼搜航空储物箱；不可将区域提示解释为固定刷新点。"
+        },
+        {
+          "id": "cement-plant-scattered-loot",
+          "category": "桌面/地面散件（非容器）",
+          "location": "主楼电脑与航空箱周边",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-wiki-regional-search-hint",
+          "notes": "与电脑、航空箱分开记录，不计入容器数量。"
+        },
+        {
+          "id": "cement-plant-tool-cabinet",
+          "category": "工具柜",
+          "location": "水泥厂区域（具体点位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "pre-S12-map-tool-count",
+          "notes": "旧地图工具标记4个；不代表当前S12数量，且区域总计含6个钥匙点，无法确认此类别是否包含锁房标记。"
+        },
+        {
+          "id": "cement-plant-computer-case",
+          "category": "电脑机箱",
+          "location": "水泥厂区域（具体点位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "pre-S12-map-tool-count",
+          "notes": "旧地图工具标记3个；不得与电脑终端混淆，未确认公共区/钥匙房分布。"
+        },
+        {
+          "id": "cement-plant-travel-bag",
+          "category": "旅行袋",
+          "location": "水泥厂区域（具体点位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "pre-S12-map-tool-count",
+          "notes": "旧地图工具标记3个；区域统计不代表当前赛季刷新数。"
+        },
+        {
+          "id": "cement-plant-large-weapon-crate",
+          "category": "大武器箱",
+          "location": "水泥厂区域（具体点位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "pre-S12-map-tool-count",
+          "notes": "旧地图工具标记2个；具体位置与模式未知。"
+        },
+        {
+          "id": "cement-plant-weapon-crate",
+          "category": "普通武器箱",
+          "location": "水泥厂区域（具体点位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "pre-S12-map-tool-count",
+          "notes": "旧地图工具标记2个；不得与大武器箱合并。"
+        },
+        {
+          "id": "cement-plant-bird-nest",
+          "category": "鸟窝",
+          "location": "水泥厂区域（具体点位未核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "pre-S12-map-tool-count",
+          "notes": "旧地图工具标记1个；具体地表位置未核。"
+        },
+        {
+          "id": "cement-plant-keycard-office-interior",
+          "category": "电脑机箱/柜子等（锁房排除项）",
+          "location": "水泥厂东南办公楼一楼钥匙办公室",
+          "status": "excluded",
+          "verification": "not-applicable",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "historical-keycard-guide",
+          "notes": "旧攻略确认该办公室需对应钥匙；只保留门外门禁资料，不录入内部电脑机箱、柜子或物资。"
+        }
+      ],
+      "mapToolHistoricalCounts": {
+        "totalSupplyMarkers": 27,
+        "containerTypes": 13,
+        "keycardRequiredMarkers": 6,
+        "counts": [
+          {
+            "category": "工具柜",
+            "count": 4
+          },
+          {
+            "category": "水泥车",
+            "count": 3
+          },
+          {
+            "category": "电脑机箱",
+            "count": 3
+          },
+          {
+            "category": "衣服",
+            "count": 3
+          },
+          {
+            "category": "旅行袋",
+            "count": 3
+          },
+          {
+            "category": "航空储物箱",
+            "count": 2
+          },
+          {
+            "category": "大武器箱",
+            "count": 2
+          },
+          {
+            "category": "普通武器箱",
+            "count": 2
+          },
+          {
+            "category": "鸟窝",
+            "count": 1
+          },
+          {
+            "category": "抽屉",
+            "count": 1
+          },
+          {
+            "category": "隐藏物资",
+            "count": 1
+          },
+          {
+            "category": "储物柜",
+            "count": 1
+          },
+          {
+            "category": "高级手提箱",
+            "count": 1
+          }
+        ],
+        "caveat": "Counts are map-tool region markers read 2026-10-10, not current in-game spawn quantities. The six keycard markers are not individually identified in the source; do not classify any unlocated marker as public."
+      },
+      "rules": [
+        "只有近期索引明确提及的主楼电脑、航空储物箱可作为公共区域巡查提示，仍是未核验区域级候选。",
+        "桌面/地面散件不计入容器。",
+        "旧地图工具统计仅作历史类别参考，不能直接转为当前S12点位或数量。",
+        "水泥厂办公室钥匙房内部容器全部排除，只保留门外门禁提示。",
+        "任何候选无坐标、未核验、模式未知，不得进入自动寻路。"
       ]
     }
   },
