@@ -5,6 +5,7 @@ const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
 const ui=await readFile(new URL('./loot-observation-ui.js',import.meta.url),'utf8');
 test('PC page loads loot capture UI after the validated observation API',()=>{
   assert.match(html,/id="lootSamplePanel"/);
+  assert.match(html,/id="lootSamplePreview"/);
   assert.match(html,/id="lootSampleCapture"/);
   assert.match(html,/id="lootSampleExport"/);
   assert.match(html,/id="lootCropX"/);
@@ -15,6 +16,8 @@ test('PC page loads loot capture UI after the validated observation API',()=>{
 });
 test('loot UI uses local capture, human labels, and validated JSON export only',()=>{
   assert.match(ui,/api\.captureCrop\(video,rect/);
+  assert.match(ui,/preview\.addEventListener\('pointerdown'/);
+  assert.match(ui,/preview\.addEventListener\('pointermove'/);
   assert.match(ui,/api\.createObservation\(sample/);
   assert.match(ui,/api\.createDataset\(observations\)/);
   assert.match(ui,/labelNames=\{gold:'金色',red:'红色',other:'其他',uncertain:'无法确定'\}/);
