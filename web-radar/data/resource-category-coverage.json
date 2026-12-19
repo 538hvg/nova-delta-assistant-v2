@@ -1845,6 +1845,6 @@
     "sourceCount": 112,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": "112 sources / 195 formal leads. Added Zero Dam small substation, backup substation and riverbank taxonomy review. Legacy safe/container references remain historical or provisional; S12 neutron-device desk is not a container; riverbank container prompts require in-game interaction verification. No coordinates or routing POIs created."
+    "note": "112 sources / 195 formal leads. Added Zero Dam south construction site, water-pipeline worksite and maintenance-station surface taxonomy review. Ordinary bird-nest prompts are separated from the excluded golden-bird-nest reward chain; container types remain unverified. No underground routes, coordinates or routing POIs created."
   }
 }
