@@ -1845,6 +1845,6 @@
     "sourceCount": 96,
     "leadCount": 195,
     "snapshotDate": "2026-12-19",
-    "note": "Counts remain 96 sources / 195 leads. Four new Zero Dam surface container regional sweep leads were added under supplementalCandidates.zeroDamContainerReview; they are regional hints only, not positioned POIs or route nodes."
+    "note": "Counts remain 96 sources / 195 formal leads. Zero Dam supplemental regional container sweep now contains 8 unverified surface-area hints; these are not positioned POIs or route nodes."
   }
 }
