@@ -9260,6 +9260,90 @@
         "不同第三方页面的入口描述精度不同；当前仅保留共同区域锚点，不合并未经校准的入口细节。"
       ],
       "notes": "每日密码为动态值，位置说明与当天密码分离。此记录不包含任何当天密码数字，也不表示已完成地图坐标核验。"
+    },
+    "zeroDamContainerReview": {
+      "status": "regional-search-leads-only-not-positioned-pois",
+      "updatedAt": "2026-12-19",
+      "purpose": "整理可用于地表搜刮巡检的普通容器区域线索；不表示每局刷新，不提供坐标，不得直接进入自动寻路。",
+      "rules": [
+        "仅作为区域级搜刮提醒，不生成POI坐标或固定刷新承诺。",
+        "普通行动与机密行动适用性未知，必须以当前对局和游戏内标记为准。",
+        "不纳入地下通道、管道内部、每日密码房、房卡锁房内部或已结束活动内容。",
+        "野外物资箱与普通可搜刮容器分层记录，不能混为同一类别。"
+      ],
+      "candidates": [
+        {
+          "id": "zd-container-north-worksite-perimeter",
+          "region": "北侧工地外围",
+          "floor": "地表",
+          "category": "野外物资箱",
+          "positionDescription": "北侧连接军营与集装箱区的工地围墙外侧，沿外围巡查野外物资箱候选。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "近期地图索引提供区域级文字线索；未给出可配准坐标或逐个点位编号。"
+        },
+        {
+          "id": "zd-container-north-container-east-row",
+          "region": "行政辖区北侧集装箱区",
+          "floor": "地表/集装箱外侧",
+          "category": "普通容器与野外物资箱巡查区",
+          "positionDescription": "行政辖区北面的集装箱带，优先沿靠东一排集装箱检查；仅作为区域巡查顺序。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "来源描述的是区域路线，不是逐个容器的精确位置；不把箱顶或集装箱本身推断为容器。"
+        },
+        {
+          "id": "zd-container-elevator-adjacent",
+          "region": "行政辖区北侧电梯附近",
+          "floor": "地表/箱体上方",
+          "category": "普通容器巡查区",
+          "positionDescription": "集装箱区电梯旁及附近可见箱体上方，作为经过时的目视检查点。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "区域级提醒；具体容器类别、是否可搜、当前赛季是否保留均未核实。"
+        },
+        {
+          "id": "zd-container-military-camp-command-post",
+          "region": "军营临时指挥处与帐篷区",
+          "floor": "地表/建筑内楼层未拆分",
+          "category": "普通容器与散件巡查区",
+          "positionDescription": "军营临时指挥处与周边帐篷分开巡查；不将桌面散件与可交互容器合并计数。",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "bw-zero-dam-current-wiki-2026-12"
+          ],
+          "notes": "当前来源仅支持区域搜索提示；具体容器类型、楼层与刷新机制仍需实机确认。"
+        }
+      ],
+      "exclusions": [
+        "地下通道及地下路线相关点位",
+        "水泥厂/变电站/游客中心地下物资箱旧攻略线索",
+        "房卡锁房内部容器",
+        "活动限定点位"
+      ],
+      "routingGuard": "本组候选只能显示为未验证区域提示；没有经配准的地图坐标和实机验证前，不得成为路线节点。"
     }
   },
   "excludedResearch": [
