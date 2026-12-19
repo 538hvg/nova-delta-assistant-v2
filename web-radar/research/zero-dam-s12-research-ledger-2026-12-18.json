@@ -128,7 +128,7 @@
       "locationText": "军营二楼电脑周边",
       "evidenceStatus": "COMMUNITY_TEXT_LEAD",
       "sourceIds": [
-        "SRC-ZD-20261214-51WAN"
+        "SRC-ZD-20260729-51WAN"
       ]
     },
     {
@@ -137,7 +137,7 @@
       "locationText": "水泥厂办公室内小型桌台附近",
       "evidenceStatus": "COMMUNITY_TEXT_LEAD",
       "sourceIds": [
-        "SRC-ZD-20261214-51WAN"
+        "SRC-ZD-20260729-51WAN"
       ],
       "accessNote": "来源描述该办公室需要自备房卡；具体门名与入口仍待核验。"
     },
@@ -147,7 +147,7 @@
       "locationText": "行政楼东楼一楼",
       "evidenceStatus": "COMMUNITY_TEXT_LEAD",
       "sourceIds": [
-        "SRC-ZD-20261214-51WAN"
+        "SRC-ZD-20260729-51WAN"
       ]
     },
     {
@@ -182,6 +182,45 @@
       "sourceIds": [
         "SRC-ZD-S12-20261117-ALI213-PLASMA"
       ]
+    },
+    {
+      "id": "ZD-KEYCARD-LEAD-SUBSTATION-1F-LABCOAT",
+      "category": "keycard_item_spawn_candidate",
+      "locationText": "主变电站一楼白色实验服旁边的桌面",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "spawnBehavior": "random_candidate_not_guaranteed",
+      "sourceIds": [
+        "SRC-ZD-20260729-51WAN"
+      ],
+      "limitations": [
+        "攻略作者称该处有概率刷新，并明确表示自己未成功见到；低置信度线索。"
+      ]
+    },
+    {
+      "id": "ZD-KEYCARD-LEAD-VISITOR-3F-RIGHT-ROOM",
+      "category": "keycard_item_spawn_candidate",
+      "locationText": "游客中心三楼右侧房间茶几",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "spawnBehavior": "random_candidate_not_guaranteed",
+      "sourceIds": [
+        "SRC-ZD-20260729-51WAN"
+      ],
+      "limitations": [
+        "只记录可疑刷新位置；房门可能处于开启状态，不代表每局刷新或房间未被搜。"
+      ]
+    },
+    {
+      "id": "ZD-KEYCARD-LEAD-VISITOR-1F-RECEPTION",
+      "category": "keycard_item_spawn_candidate",
+      "locationText": "游客中心一楼前台台面",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "spawnBehavior": "random_candidate_not_guaranteed",
+      "sourceIds": [
+        "SRC-ZD-20260729-51WAN"
+      ],
+      "limitations": [
+        "攻略作者称有刷新概率，但个人未成功见到；低置信度线索。"
+      ]
     }
   ],
   "sources": [
@@ -204,13 +243,14 @@
       "use": "Candidate category and aggregate cross-check only; not a coordinate source."
     },
     {
-      "id": "SRC-ZD-20261214-51WAN",
+      "id": "SRC-ZD-20260729-51WAN",
       "title": "三角洲行动零号大坝刷卡点位 钥匙房卡刷新位置一览",
       "url": "https://www.51wan.com/gonglue/kxpg2736/",
-      "publishedAt": "2026-12-14",
+      "publishedAt": "2026-07-29",
       "sourceType": "COMMUNITY_GUIDE",
       "grade": "C",
-      "use": "Text-only candidate search leads; no map coordinates or route assumptions."
+      "use": "Text-only randomized keycard spawn leads. Three accessible-area leads retained; locked-room interior leads and dam-interior lead intentionally excluded. No coordinates or route assumptions.",
+      "observedAt": "2026-12-19"
     },
     {
       "id": "SRC-ZD-S12-20261117-ALI213-PLASMA",
