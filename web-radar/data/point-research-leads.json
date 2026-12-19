@@ -754,6 +754,20 @@
       "url": "https://www-sky.gamer.dog/handbook/202407/1788802.shtml",
       "publishedAt": "2024-07-17",
       "notes": "旧版保险箱位置攻略：主变电站列出主楼二楼一个免费保险箱，以及技术室内一个需钥匙卡的保险箱。版本早于当前赛季，仅用于区分公共保险箱与技术室锁房保险箱，不作为当前点位/刷新保证。"
+    },
+    {
+      "id": "gamersky-zero-dam-visitor-center-vip-room-2025-12-02",
+      "title": "零号大坝游客中心VIP房位置与门禁攻略（历史资料）",
+      "url": "https://www.gamersky.com/handbook/202512/2060000.shtml",
+      "publishedAt": "2025-12-02",
+      "notes": "历史攻略涉及游客中心VIP房/门禁路线；只用于确认VIP区域应与一楼公共售票办公室分开，不采纳房间内部容器或物资点位。页面内容需以当前国服客户端复核。"
+    },
+    {
+      "id": "bw-zero-dam-visitor-center-regional-index-2026-12-13",
+      "title": "零号大坝地图索引：游客中心楼层区域提示",
+      "url": "https://wiki.biligame.com/deltaoperation2024/零号大坝",
+      "publishedAt": "2026-12-13",
+      "notes": "近期地图索引提及游客中心一楼售票办公室、二楼VIP区域和三楼右侧房间搜索区域；未明确所有房间门禁属性及逐个容器类别。仅作为楼层/区域级搜索线索，不导入坐标。"
     }
   ],
   "leads": [
@@ -10040,6 +10054,85 @@
         "技术室内保险箱、服务器及房卡刷新桌面全部排除。",
         "二楼服务器的公共区归属未能确认，保持待证，不转成公共POI。",
         "未核实坐标和模式前不得进入自动寻路；不把地图独占固定红物品说法纳入数据。"
+      ]
+    },
+    "zeroDamVisitorCenterContainerTaxonomy": {
+      "status": "floor-access-separated-regional-taxonomy-not-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "游客中心",
+      "scope": "一楼售票办公室公共区、三楼右侧区域候选；二楼VIP门禁区域仅作排除标记",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "gamersky-zero-dam-visitor-center-vip-room-2025-12-02"
+      ],
+      "taxonomy": [
+        {
+          "id": "visitor-center-1f-ticket-office-loose-loot",
+          "category": "桌面/办公散件（非容器）",
+          "location": "一楼售票办公室",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index",
+          "notes": "近期索引明确列出一楼售票办公室搜索区域；桌面散件不得计为可交互容器。"
+        },
+        {
+          "id": "visitor-center-1f-ticket-office-interactive-container",
+          "category": "普通可交互容器（类别未确认）",
+          "location": "一楼售票办公室",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "regional-area-only",
+          "notes": "现有证据仅支持区域级搜刮提示，没有证据确认具体容器类别或数量；不得擅自补成抽屉/电脑/旅行袋等类别。"
+        },
+        {
+          "id": "visitor-center-2f-vip-room",
+          "category": "VIP门禁区域（内部容器不记录）",
+          "location": "二楼VIP区域",
+          "status": "excluded",
+          "verification": "not-applicable",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-index-plus-historical-access-guide",
+          "notes": "作为门禁/锁房范围排除；不记录房内容器、桌面散件或物资。若后续确认具体门禁条件，仅允许记录门外门牌与访问条件。"
+        },
+        {
+          "id": "visitor-center-3f-right-room-search-area",
+          "category": "公共区域候选（容器类别未确认）",
+          "location": "三楼右侧房间",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index",
+          "notes": "近期索引提及三楼右侧房间，但未说明是否有门禁或具体容器；在权限核实前不作为已确认公共区POI。"
+        },
+        {
+          "id": "visitor-center-3f-right-room-loose-loot",
+          "category": "桌面/房间散件（非容器，待核）",
+          "location": "三楼右侧房间",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "regional-area-only",
+          "notes": "仅作待查分类；没有证据证明一定刷新散件，不计入容器数量。"
+        }
+      ],
+      "rules": [
+        "一楼售票办公室只保留区域级公共搜索提醒，不推断具体容器类别。",
+        "桌面散件与可交互容器分开计数。",
+        "二楼VIP区域内部全部排除；不记录内部容器或物资。",
+        "三楼右侧房间门禁属性未确认前，不纳入公共路线。",
+        "未实机核验、无坐标、模式未知的候选不得进入自动寻路。"
       ]
     }
   },
