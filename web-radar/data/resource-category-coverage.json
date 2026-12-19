@@ -1835,7 +1835,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-20",
     "leadCount": 195,
-    "sourceCount": 129,
+    "sourceCount": 130,
     "leadCategoryCounts": {
       "card": 78,
       "valuable": 85,
@@ -1871,9 +1871,9 @@
     "2026-12-20零号大坝河滩地表查漏：近期区域索引提示沿河红色集装箱、路口箱体、桥边与桥上分开检查；GameWith 2026-11-26地图改版回顾称河道附近新增工具柜和普通鸟窝。均未提供当前国服S12逐点坐标/模式实测，保留区域候选，不将集装箱外观推断为可搜容器，也不计入野外物资箱总数。第三方河滩分层地图更新至2026-12-10，证明有独立资源图层入口，但未用于生成POI。"
   ],
   "snapshot": {
-    "sourceCount": 129,
+    "sourceCount": 130,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": "Synchronized with point-research-leads.json: 129 sources / 195 formal leads. Added Zero Dam riverbank tool-cabinet and ordinary bird-nest category candidates as unverified regional leads only; no POIs or coordinates promoted."
+    "note": "Synchronized with point-research-leads.json: added a pre-S12 Major Substation regional map-tool taxonomy audit (19 aggregate markers, 10 categories, 5 keycard-locked markers); no positioned POIs or coordinates promoted."
   }
 }
