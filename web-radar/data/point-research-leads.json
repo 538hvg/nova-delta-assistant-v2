@@ -739,7 +739,8 @@
       "title": "Cement Plant, Zero Dam — GGGuides",
       "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/cement-plant/",
       "publishedAt": "2026-10-10",
-      "notes": "地图工具历史统计：水泥厂区域27个供给标记、13种容器类别，其中6个标记需要房卡。统计来源自述读取日期2026-10-10，早于S12；只作区域分类和数量口径参考，不导入坐标、不当作当前局刷新数。"
+      "notes": "地图工具历史统计：水泥厂区域27个供给标记、13种容器类别，其中6个标记需要房卡。13类数量合计27，但来源未说明哪6个门禁标记对应哪些容器类别；不得推算公共容器为21个。统计读取日期2026-10-10，早于S12；仅作区域分类和数量口径参考，不导入坐标、不当作当前局刷新数。",
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "ali213-zero-dam-cement-office-keycard-2025-11-20",
@@ -11506,6 +11507,187 @@
         "行政楼地下/金库相关资料不在本审计范围，按项目要求不继续整理。"
       ],
       "nextVerification": "优先对照官方互动地图缩放图层中行政楼建筑与外围两个独立区域的具体标记；在未取得可复核点位坐标前只保留区域分类。"
+    },
+    "zeroDamCementPlantRegionalAudit": {
+      "status": "historical-publisher-map-tool-regional-census-plus-keycard-boundary-audit",
+      "updatedAt": "2026-12-20",
+      "region": "水泥厂",
+      "sourceIds": [
+        "ggguides-zero-dam-cement-plant-map-counts-2026-10-10",
+        "bw-zero-dam-current-wiki-2026-12",
+        "dfcarry-zero-dam-guide-2026-12",
+        "ali213-zero-dam-cement-office-keycard-2025-11-20"
+      ],
+      "historicalRegionalCensus": {
+        "totalSupplyMarkers": 27,
+        "containerTypes": 13,
+        "keycardLockedMarkers": 6,
+        "readDate": "2026-10-10",
+        "source": "publisher official map-tool data transcribed by GGGuides",
+        "categoryCounts": [
+          {
+            "type": "tool-cabinet",
+            "displayName": "工具柜",
+            "count": 4
+          },
+          {
+            "type": "cement-truck",
+            "displayName": "水泥车",
+            "count": 3
+          },
+          {
+            "type": "computer-case",
+            "displayName": "电脑机箱",
+            "count": 3
+          },
+          {
+            "type": "clothing",
+            "displayName": "衣服",
+            "count": 3
+          },
+          {
+            "type": "travel-bag",
+            "displayName": "旅行袋",
+            "count": 3
+          },
+          {
+            "type": "flight-case",
+            "displayName": "航空储物箱",
+            "count": 2
+          },
+          {
+            "type": "large-weapon-crate",
+            "displayName": "大武器箱",
+            "count": 2
+          },
+          {
+            "type": "weapon-crate",
+            "displayName": "普通武器箱",
+            "count": 2
+          },
+          {
+            "type": "bird-nest",
+            "displayName": "鸟窝",
+            "count": 1
+          },
+          {
+            "type": "drawer",
+            "displayName": "抽屉",
+            "count": 1
+          },
+          {
+            "type": "hidden-stash",
+            "displayName": "隐藏物资",
+            "count": 1
+          },
+          {
+            "type": "locker",
+            "displayName": "储物柜",
+            "count": 1
+          },
+          {
+            "type": "premium-suitcase",
+            "displayName": "高级手提箱",
+            "count": 1
+          }
+        ],
+        "sumCheck": 27,
+        "interpretation": "区域图层标记统计，不是每局实际刷新数；六个门禁标记没有逐项标注对应容器类型。不能将27减6后的21个视为已确认公共容器，因为缺少逐点对应关系。"
+      },
+      "boundaries": [
+        {
+          "id": "cement-plant-office-door",
+          "name": "水泥厂办公室门外",
+          "access": "对应水泥厂办公室钥匙卡",
+          "status": "provisional-door-boundary",
+          "interiorPolicy": "exclude-all-interior-containers",
+          "notes": "多个房卡指南列出水泥厂办公室；记录门外门禁即可，不记录门内电脑机箱、柜子、保险箱或散件。"
+        },
+        {
+          "id": "cement-plant-dormitory-201-door",
+          "name": "水泥厂宿舍201门外",
+          "access": "对应宿舍201钥匙卡",
+          "status": "provisional-door-boundary",
+          "interiorPolicy": "exclude-all-interior-containers",
+          "notes": "近期国际版房卡指南列出宿舍201；仅作门外边界候选，国服当前门牌/模式待核验。"
+        },
+        {
+          "id": "cement-plant-underground-passage-card",
+          "name": "地下通道门禁",
+          "access": "通道卡",
+          "status": "excluded-by-project-scope",
+          "interiorPolicy": "not-researched",
+          "notes": "用户已明确不再研究地下通道及地下路线，本项目不继续整理其入口、路线或内部资源。"
+        }
+      ],
+      "publicSearchCandidates": [
+        {
+          "id": "cement-main-building-computer",
+          "name": "主楼公共区域电脑终端",
+          "category": "电脑终端",
+          "status": "provisional-region-level",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "近期国服社区地图索引提示主楼先查电脑；无逐台位置、数量和门禁确认。"
+        },
+        {
+          "id": "cement-main-building-flight-case",
+          "name": "主楼公共区域航空储物箱",
+          "category": "航空储物箱",
+          "status": "provisional-region-level",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "近期地图索引与社区路线提示主楼检查航空储物箱；仅区域巡查候选，不代表固定刷新。"
+        },
+        {
+          "id": "cement-main-building-loose-loot",
+          "name": "主楼架子/平台/桌面散件",
+          "category": "环境散件（非容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "与可交互容器分开，不计入容器数量。"
+        }
+      ],
+      "excludedOrUnresolved": [
+        {
+          "id": "cement-office-small-safe",
+          "name": "办公室角落小保险箱",
+          "status": "unresolved-access-boundary",
+          "routePolicy": "exclude-from-public-route",
+          "notes": "社区攻略描述小保险箱，但办公室是否属于同一钥匙门禁范围未能逐房确认；在确认前不当公共点。"
+        },
+        {
+          "id": "cement-dormitory-interior",
+          "name": "宿舍201门内所有资源",
+          "status": "excluded",
+          "routePolicy": "door-only",
+          "notes": "不记录房内容器或物资。"
+        },
+        {
+          "id": "cement-plant-red-loot-claims",
+          "name": "圆罐下方/右侧保险电脑房等旧版大红攻略点",
+          "status": "historical-unverified",
+          "routePolicy": "not-a-fixed-red-spawn",
+          "notes": "旧攻略描述不能证明当前S12固定大红刷新；不作为固定红物品点，也不创建导航坐标。"
+        }
+      ],
+      "routeNotes": {
+        "nearestInsertionReference": "GGGuides按官方地图工具标记比较，水泥厂最近出生区域位于西侧出生营地一侧。",
+        "verification": "区域级相对方位参考，不是实机地面路线；未配准底图，不进入自动寻路。",
+        "userScope": "仅地表路线；不研究地下通道。"
+      },
+      "qualityGuards": [
+        "27是2026-10-10地图工具区域标记数，不是当前S12每局刷新数量。",
+        "13类的分类数合计27；6个房卡标记并未逐项映射到类别，不能擅自指定是哪6个。",
+        "不可将27-6=21直接称为公共容器数。",
+        "主楼电脑与航空储物箱只有区域级近期线索，无坐标、无模式核验。",
+        "办公室与宿舍仅记录门外门禁；内部所有容器/物资不纳入数据库。",
+        "所有候选仍为未核验、未配准；不生成正式POI或自动寻路节点。"
+      ]
     }
   },
   "excludedResearch": [
@@ -11523,6 +11705,6 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "note": "113 sources / 195 formal leads. Added Administrative Area publisher-map-tool regional category audit (97 markers, 27 types, 20 keycard markers) as historical reference only; building and grounds are combined, no coordinates or route pins created."
+    "note": "114 sources / 195 formal leads. Added Cement Plant regional census and keycard-boundary audit; 27 historical markers across 13 categories, 6 keycard-locked markers, no point coordinates or public/locked per-type split."
   }
 }
