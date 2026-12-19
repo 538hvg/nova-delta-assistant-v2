@@ -864,6 +864,22 @@
       "url": "https://post.smzdm.com/p/anvw9km0/",
       "publishedAt": "unknown",
       "notes": "转载自短视频攻略，页面发布日期未能确认。描述外围小展厅玻璃展柜、沙发医疗包及东侧外围吧台等区域线索；同文混入风火杯等活动/版本不明物品，并使用固定红刷新等不可靠表述。仅保留普通容器区域查漏候选，活动物品、固定大红说法及所有未经验证的单件刷新承诺均不采纳。"
+    },
+    {
+      "id": "taptap-zero-dam-paperbox-route-2026-11-28",
+      "title": "摸纸箱有手办还有枪皮？零号大坝点位一览！",
+      "url": "https://www.taptap.cn/moment/875831030496363604?group_id=531928",
+      "publishedAt": "2026-11-28",
+      "checkedAt": "2026-12-20",
+      "notes": "攻略明确为潜龙谍影联动纸箱活动路线，提及游客中心北侧小展览馆的活动纸箱。该对象是限时活动专属容器，不是普通常驻资源容器；活动已于2026-12-17结束，登记为排除证据，不导入当前图层或正式POI。"
+    },
+    {
+      "id": "18183-zero-dam-special-container-visitor-center-2026-08-21",
+      "title": "三角洲行动野外物资箱零号大坝全点位一览",
+      "url": "https://www.18183.com/gonglue/202608/bg635bbe.html",
+      "publishedAt": "2026-08-21",
+      "checkedAt": "2026-12-20",
+      "notes": "文章讨论藏宝图活动相关特殊容器，并称游客中心没有该类特殊容器。该结论仅针对文章所述特殊容器/活动玩法，不代表游客中心不存在普通容器；不将其转译为普通容器的否定点位。"
     }
   ],
   "leads": [
@@ -11843,7 +11859,9 @@
       "sourceIds": [
         "ggguides-zero-dam-visitor-center-area-2026-10-10",
         "smzdm-zero-dam-visitor-center-exterior-guide-undated",
-        "bw-zero-dam-visitor-center-regional-index-2026-12-13"
+        "bw-zero-dam-visitor-center-regional-index-2026-12-13",
+        "taptap-zero-dam-paperbox-route-2026-11-28",
+        "18183-zero-dam-special-container-visitor-center-2026-08-21"
       ],
       "aggregateBaseline": {
         "source": "ggguides-zero-dam-visitor-center-area-2026-10-10",
@@ -11896,15 +11914,18 @@
         "风火杯等活动/赛季归属不明物品：不纳入当前常驻资源层。",
         "所谓固定红/100%出红：不采纳；与项目随机候选规则冲突。",
         "游客中心内部VIP房、售票办公室及其他锁房内部容器/物资：全部排除。",
-        "井盖、地下通道与地下路线：本项目不再研究。"
+        "井盖、地下通道与地下路线：本项目不再研究。",
+        "2026-11-28纸箱联动攻略在北侧小展厅标出的纸箱：限时活动专属容器，活动已结束；该位置不得作为当前普通容器POI。",
+        "2026-08-21攻略所称游客中心无特殊活动容器：仅限定于该文讨论的特殊容器，不能推导为普通容器不存在。"
       ],
       "rules": [
         "外围小展厅与游客中心主楼是两个独立区域锚点，不能将外围候选误标到主楼楼层。",
         "16个资源标记/8类/4个锁房标记仅为2026-10-10第三方历史汇总，不可拆解成单点或当作S12现状。",
         "普通容器候选只有在当前国服实机确认类别、交互对象、模式及坐标后，才可转为正式POI。",
-        "没有地图配准坐标的候选不得进入自动寻路；所有候选均为区域级、非导航资料。"
+        "没有地图配准坐标的候选不得进入自动寻路；所有候选均为区域级、非导航资料。",
+        "活动专属纸箱与普通容器严格分层；活动结束后不进入当前资源图层，不能因位置重合而把纸箱坐标转成玻璃展柜或医疗包坐标。"
       ],
-      "auditScope": "补充游客中心北侧小展厅与东侧外围吧台的公共区域候选；登记2026-10-10第三方区域总量基线并明确其历史属性。"
+      "auditScope": "补充游客中心北侧小展厅与东侧外围吧台的公共区域候选；登记2026-10-10第三方区域总量基线并明确其历史属性。；补充纸箱联动活动点位的排除证据，并澄清特殊容器缺失不等于普通容器缺失。"
     }
   },
   "excludedResearch": [
@@ -11922,9 +11943,9 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 116,
+    "sourceCount": 118,
     "leadCount": 195,
-    "note": "116 sources / 195 formal leads. Added Visitor Center exterior/small exhibition hall regional audit: historical 16-marker aggregate is not current S12 truth; display-case/medical/bar leads remain unverified, event items and fixed-red claims excluded. No coordinates or routing POIs created."
+    "note": "118 sources / 195 formal leads. Counts synchronized after Visitor Center exterior activity-container exclusion audit; no verified coordinates or formal POIs added."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 116,
