@@ -99,7 +99,7 @@
       if(unavailable)lines.push('有 '+unavailable+' 张无法完成清晰度计算，请检查图像是否损坏。');
       if(report.warnings.length)lines.push('需要留意：',...report.warnings.map((v,i)=>(i+1)+'. '+v));
       else lines.push('未发现结构性问题；这不代表标签正确或模型识别准确。');
-      auditResult.textContent=lines.join('\\n');auditResult.style.whiteSpace='pre-wrap';
+      auditResult.textContent=lines.join('\n');auditResult.style.whiteSpace='pre-wrap';
       status.textContent='样本检查完成：'+report.total+' 张。只提示复核，不会修改或删除样本。';
     }catch(error){auditResult.textContent='检查失败：'+(error.message||String(error));}
     finally{auditButton.disabled=!observations.length;}
