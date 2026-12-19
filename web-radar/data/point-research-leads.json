@@ -698,6 +698,20 @@
       "url": "https://deltaforce.th.gl/zh-CN/maps/零号大坝",
       "publishedAt": "2026-12-18",
       "notes": "页面自报地图最后更新2026-12-18，显示图纸、出生/撤离、兴趣点和容器图层分类覆盖。更新日期不能证明每个标记坐标或国服模式均已校准；仅作当前地图图层存在性参考。"
+    },
+    {
+      "id": "dailiantong-neutron-zero-dam-2026-11-18",
+      "title": "S12中子探测器露天刷新点位攻略（代练通）",
+      "url": "https://www.dailiantong.com/news/content_442334.html",
+      "publishedAt": "2026-11-18",
+      "notes": "攻略列出零号大坝4处中子探测器露天随机候选：军营骇客电脑房二楼最里面桌面；水泥厂保险柜任务房间桌台；大变电站拉闸房右侧房间最里面桌台；小变电站一楼小房间桌台。文章明确为概率刷新，不是每局固定出现。未提供校准坐标；各点模式适用性及房间可进入条件仍需国服当前客户端核对。"
+    },
+    {
+      "id": "ccynice-neutron-zero-dam-2026-11-18",
+      "title": "中子探测器获取位置汇总（川川云手机）",
+      "url": "https://www.ccynice.com/news/2122905467566563329.html",
+      "publishedAt": "2026-11-18",
+      "notes": "同日转载/攻略列出零号大坝8处露天候选，除军营骇客电脑房、水泥厂保险柜房、大变电站拉闸房右侧、小变电站一楼等重合区域外，还出现西楼调控房、游客中心售票办公室、主变拉闸房及小保险楼等额外位置。与代练通4点清单范围不一致，且无法确认是否为同一刷新机制或重复转述；作为冲突清单保存，不并集、不生成导航点。"
     }
   ],
   "leads": [
@@ -8987,6 +9001,63 @@
         "已结束活动点位"
       ],
       "routingGuard": "所有上述区域级信息都不具备可导航坐标；在转成NOVA地图点前必须完成模式核验、图像锚点定位和实机校准。"
+    },
+    "zeroDamNeutronDetector": {
+      "status": "provisional-random-spawn-candidates",
+      "item": "中子探测器",
+      "season": "S12 微光",
+      "spawnBehavior": "chance-not-guaranteed",
+      "coordinateStatus": "not-mapped",
+      "verification": "unverified",
+      "candidates": [
+        {
+          "id": "barracks-hacker-room-second-floor-inner-desk",
+          "region": "军营",
+          "locationText": "骇客电脑房二楼最里面桌面",
+          "sourceIds": [
+            "dailiantong-neutron-zero-dam-2026-11-18",
+            "ccynice-neutron-zero-dam-2026-11-18"
+          ],
+          "status": "provisional"
+        },
+        {
+          "id": "cement-plant-safe-task-room-desk",
+          "region": "水泥厂",
+          "locationText": "保险柜任务房间内桌台",
+          "sourceIds": [
+            "dailiantong-neutron-zero-dam-2026-11-18",
+            "ccynice-neutron-zero-dam-2026-11-18"
+          ],
+          "status": "provisional"
+        },
+        {
+          "id": "major-substation-switch-room-right-inner-desk",
+          "region": "大变电站",
+          "locationText": "拉闸房右侧房间最里面桌台",
+          "sourceIds": [
+            "dailiantong-neutron-zero-dam-2026-11-18",
+            "ccynice-neutron-zero-dam-2026-11-18"
+          ],
+          "status": "provisional"
+        },
+        {
+          "id": "small-substation-first-floor-small-room-desk",
+          "region": "小变电站",
+          "locationText": "小变电站一楼小房间桌台",
+          "sourceIds": [
+            "dailiantong-neutron-zero-dam-2026-11-18",
+            "ccynice-neutron-zero-dam-2026-11-18"
+          ],
+          "status": "provisional"
+        }
+      ],
+      "conflictNotes": [
+        "代练通2026-11-18列出4处零号大坝候选。",
+        "川川云手机同日列出8处，额外包含西楼调控房、游客中心售票办公室、主变拉闸房、小保险楼等位置。",
+        "两来源不是独立实机验证；暂不将额外位置合并进4点主清单。",
+        "所有位置均为概率候选，未映射坐标，不可进入自动寻路。"
+      ],
+      "routingGuard": "仅供人工查漏；完成国服当前赛季模式核验、地图图像锚定和实机坐标校准前，不得转为VERIFIED POI或寻路节点。"
     }
   },
   "excludedResearch": [
