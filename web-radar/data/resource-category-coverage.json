@@ -1842,9 +1842,9 @@
     "2026-12-18普通钥匙专项复核：17173《这样买钥匙卡，价格更便宜》（2026-05-26）讲的是大厅钥匙卡自选包获取与房卡对应的可开房间收益，不是局内普通钥匙物品野生刷新点；因此不据此把普通钥匙类别改为已发现，也不把房卡/钥匙房入口混入普通钥匙刷新。普通钥匙仍需逐图找到明确的局内拾取位置来源后再登记。"
   ],
   "snapshot": {
-    "sourceCount": 120,
+    "sourceCount": 122,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": "120 sources / 195 formal leads. Counts synchronized with point-research-leads.json after Visitor Center east-exterior cross-check; regional candidates only, no verified coordinates or formal POIs added."
+    "note": "122 sources / 195 formal leads. Synchronized after East Area regional audit; five provisional candidates only, no verified coordinates or formal POIs."
   }
 }
