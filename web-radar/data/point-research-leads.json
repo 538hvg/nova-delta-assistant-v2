@@ -842,6 +842,14 @@
       "publisher": "GGGuides",
       "scope": "Administrative Area region page; reports publisher map-tool marker census for administration building plus surrounding grounds",
       "notes": "Reports 97 supply markers across 27 container types, 20 keycard-locked; per-type counts listed. Counts are map-tool markers, not per-match spawns. The page says its count was read 2026-10-10 and may become outdated when patches move/add markers. The 97 total combines administration building and grounds; do not allocate totals to individual floors, rooms or public/locked spaces without point-level verification."
+    },
+    {
+      "id": "51wan-zero-dam-keycard-spawns-2026-12-14",
+      "title": "三角洲行动零号大坝刷卡点位 钥匙房卡刷新位置一览",
+      "url": "https://www.51wan.com/gonglue/kxpg2736/",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-20",
+      "notes": "近期攻略描述主变电站一楼白色实验服旁桌面有概率刷新房卡；二楼技术室最内侧桌面也可能刷卡，但技术室需自备房卡。后者位于锁房内部，按项目规则排除。该来源为攻略文字，非国服实机逐局统计；仅用于刷新面分类和门禁边界，不导入坐标或固定刷新保证。"
     }
   ],
   "leads": [
@@ -10333,7 +10341,8 @@
       "sourceIds": [
         "bw-zero-dam-current-wiki-2026-12",
         "51wan-zero-dam-keycards-2026-12-14",
-        "gamersky-zero-dam-safe-locations-2024-07-17"
+        "gamersky-zero-dam-safe-locations-2024-07-17",
+        "51wan-zero-dam-keycard-spawns-2026-12-14"
       ],
       "taxonomy": [
         {
@@ -10428,7 +10437,8 @@
         "技术室内保险箱、服务器及房卡刷新桌面全部排除。",
         "二楼服务器的公共区归属未能确认，保持待证，不转成公共POI。",
         "未核实坐标和模式前不得进入自动寻路；不把地图独占固定红物品说法纳入数据。"
-      ]
+      ],
+      "notes": "undefined 2026-12-20重新拆分主楼一楼公共电脑/房卡概率刷新桌面、二楼公共保险箱候选与技术室锁房内部；二楼服务器归属保持未决。宿舍二楼明确为南侧小变电站独立建筑，不与主楼二楼混淆。"
     },
     "zeroDamVisitorCenterContainerTaxonomy": {
       "status": "corrected-access-and-floor-separated-regional-taxonomy-not-positioned-pois",
@@ -11688,6 +11698,124 @@
         "办公室与宿舍仅记录门外门禁；内部所有容器/物资不纳入数据库。",
         "所有候选仍为未核验、未配准；不生成正式POI或自动寻路节点。"
       ]
+    },
+    "zeroDamMainSubstationRegionalAudit": {
+      "status": "updated-current-regional-index-plus-keycard-boundary-audit-not-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "主变电站主楼",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "51wan-zero-dam-keycard-spawns-2026-12-14",
+        "gamersky-zero-dam-safe-locations-2024-07-17",
+        "ali213-zero-dam-tech-room-2025-11-17"
+      ],
+      "publicAreaCandidates": [
+        {
+          "id": "main-substation-1f-public-computers",
+          "category": "电脑终端",
+          "location": "主楼一楼公共区域",
+          "status": "provisional-region-level",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "evidence": "2026-12 regional index",
+          "notes": "近期地图索引明确建议一楼查电脑；无逐台位置、数量、刷新模式与逐局状态。"
+        },
+        {
+          "id": "main-substation-1f-card-spawn-desk",
+          "category": "房卡概率刷新桌面（非容器）",
+          "location": "一楼白色实验服旁桌面",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "probability-candidate",
+          "evidence": "51wan-zero-dam-keycard-spawns-2026-12-14",
+          "notes": "近期攻略称该桌面有概率刷新房卡；不计为容器，不是固定刷新，也不等于衣服容器本身。"
+        },
+        {
+          "id": "main-substation-2f-public-safe",
+          "category": "保险箱",
+          "location": "主楼二楼公共区（具体房间未确认）",
+          "status": "provisional-legacy-plus-current-regional-hint",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "evidence": "2024 legacy safe list + 2026-12 regional index",
+          "notes": "旧攻略称二楼有免费保险箱，近期索引仍建议二楼查保险箱；但尚无当前国服实机截图确认门外/门内边界和具体桌位，暂不作为已验证公共点。"
+        },
+        {
+          "id": "main-substation-2f-public-servers",
+          "category": "服务器",
+          "location": "主楼二楼非技术室公共区域",
+          "status": "unresolved-public-vs-locked-boundary",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "evidence": "2026-12 regional index",
+          "notes": "近期索引将服务器列入二楼搜索类别，但没有说明是否包含技术室；不能把技术室内两台服务器挪到公共区，也不能确认另有公共服务器。"
+        }
+      ],
+      "doorOnlyBoundaries": [
+        {
+          "id": "main-substation-tech-room-door",
+          "location": "主楼二楼技术室门外",
+          "access": "变电站技术室对应房卡",
+          "status": "provisional-door-boundary",
+          "interiorPolicy": "exclude-all-interior-assets",
+          "evidence": "2026-12-14 keycard guide + 2025 key-room guide",
+          "notes": "只记录门外门禁、楼层和开门条件。"
+        },
+        {
+          "id": "main-substation-dormitory-door",
+          "location": "主变南侧小变电站宿舍二楼门外",
+          "access": "变电站宿舍对应房卡",
+          "status": "separate-building-boundary",
+          "interiorPolicy": "exclude-all-interior-assets",
+          "notes": "不要与主变电站主楼二楼技术室混为同一地点；房内资源不记录。"
+        }
+      ],
+      "excludedInterior": [
+        {
+          "id": "tech-room-safe",
+          "category": "保险箱",
+          "location": "二楼技术室内",
+          "status": "excluded"
+        },
+        {
+          "id": "tech-room-servers",
+          "category": "服务器×2",
+          "location": "二楼技术室内",
+          "status": "excluded"
+        },
+        {
+          "id": "tech-room-clothing",
+          "category": "衣服×2",
+          "location": "二楼技术室内",
+          "status": "excluded"
+        },
+        {
+          "id": "tech-room-card-spawn-desk",
+          "category": "房卡概率刷新桌面",
+          "location": "二楼技术室最内侧",
+          "status": "excluded"
+        }
+      ],
+      "reconciliation": [
+        "2026-12近期地图索引支持主楼一楼电脑、二楼保险箱和服务器的区域级搜索分类，但不拆分服务器公共/门禁归属。",
+        "2026-12-14攻略把一楼白色实验服旁桌面列为房卡概率刷新候选；它不是容器。",
+        "同一攻略把二楼技术室最内侧桌面列为房卡刷新候选，但该桌面位于门禁房内，按用户规则排除。",
+        "2024旧攻略称主楼二楼有一个免费保险箱，另有技术室内一个锁房保险箱；两者必须分开，旧数据不能证明当前刷新。",
+        "技术室内大保险箱、两台服务器、两件衣服等仅作门禁房识别参考，不能写进公共资源清单。",
+        "宿舍二楼属于南侧独立小变电站，不是主变电站主楼二楼。"
+      ],
+      "qualityGuards": [
+        "不把技术室内服务器数量当成公共服务器数量。",
+        "不把一楼桌面房卡刷新候选登记成容器或固定刷卡点。",
+        "主楼二楼公共保险箱仍未当前实机核验。",
+        "所有候选无坐标、模式未核，不加入正式POI或自动寻路。",
+        "不登记任何技术室或宿舍门内物资。"
+      ]
     }
   },
   "excludedResearch": [
@@ -11705,6 +11833,6 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "note": "114 sources / 195 formal leads. Added Cement Plant regional census and keycard-boundary audit; 27 historical markers across 13 categories, 6 keycard-locked markers, no point coordinates or public/locked per-type split."
+    "note": "114 sources / 195 formal leads. Added Main Substation public-vs-keycard boundary audit; 1F computer region hint, card-spawn desk candidate, 2F public safe unresolved, servers access boundary unresolved; tech-room interior excluded."
   }
 }
