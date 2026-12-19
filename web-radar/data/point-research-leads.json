@@ -928,6 +928,22 @@
       "publishedAt": "2024-08-17",
       "checkedAt": "2026-12-20",
       "notes": "2024年旧版攻略称行政辖区外围集装箱区有医疗物资与武器箱；只作为类别查漏线索，不证明当前国服S12仍存在、具体箱数/位置/模式，也不把集装箱本体当作可搜容器。"
+    },
+    {
+      "id": "ggguides-zero-dam-administrative-area-maptool-audit-2026-10-10",
+      "title": "Administrative Area, Zero Dam — GGGuides（转录发布者地图工具统计）",
+      "url": "https://ggguides.uk/hot-games/delta-force/maps/zero-dam/administrative-area/",
+      "publishedAt": "unknown",
+      "checkedAt": "2026-12-20",
+      "notes": "页面标注统计读取于2026-10-10：行政辖区合计97个资源标记、27种容器类别，其中20个需房卡；其统计范围合并行政楼与行政楼外围，未提供外围单独数量。它是对发布者地图工具的第三方转录，不是当前国服逐局刷新数；锁房标记只作边界审计，门内物资按用户规则全部排除。"
+    },
+    {
+      "id": "bw-zero-dam-confidential-extraction-dossier-2026-12-12",
+      "title": "零号大坝机密行动地图档案与撤离条件（BWIKI）",
+      "url": "https://wiki.biligame.com/deltaoperation2024/零号大坝机密",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-20",
+      "notes": "2026-12-12更新的社区整理页称机密行动坝顶撤离要求全身负重低于30kg，并提醒以当局撤离面板为准；作为机制候选交叉证据，不提供可配准坐标，不代表当前每局均开放。地下内容按项目要求忽略。"
     }
   ],
   "leads": [
@@ -10742,7 +10758,8 @@
         "official-playdeltaforce-maptool-zero-dam-layer-counts-2026-12",
         "SRC-ZD-008",
         "17173-zero-dam-admin-outdoor-supply-box-event-2026-08-23",
-        "taptap-zero-dam-container-zone-guide-2024"
+        "taptap-zero-dam-container-zone-guide-2024",
+        "ggguides-zero-dam-administrative-area-maptool-audit-2026-10-10"
       ],
       "taxonomy": [
         {
@@ -10847,6 +10864,34 @@
           "spawnBehavior": "unknown",
           "evidence": "taptap-zero-dam-container-zone-guide-2024",
           "notes": "2024旧攻略称集装箱区有武器箱，但没有提供可核实的箱型、逐点位置或当前S12状态；不升级为正式POI。"
+        },
+        {
+          "id": "admin-perimeter-worksite-tools-electronics-regional",
+          "location": "行政辖区外围工地与停车场（不含行政楼室内）",
+          "category": "工具资源与电子用品区域候选",
+          "status": "historical-region-category-lead",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "sourceIds": [
+            "taptap-zero-dam-container-zone-guide-2024"
+          ],
+          "notes": "2024旧攻略将外围工地和停车场描述为可搜索工具资源、电子用品；未细分具体容器类别/数量/坐标，不能据此登记工具柜或电脑的固定点。"
+        },
+        {
+          "id": "admin-area-publisher-tool-aggregate-only",
+          "location": "行政楼建筑+行政楼外围合计区域",
+          "category": "地图工具覆盖统计（非单点POI）",
+          "status": "historical-aggregate-reference",
+          "verification": "third-party-transcribed-publisher-map-tool",
+          "coordinateStatus": "not-applicable",
+          "modeApplicability": "not-separated",
+          "spawnBehavior": "not-a-spawn-count",
+          "sourceIds": [
+            "ggguides-zero-dam-administrative-area-maptool-audit-2026-10-10"
+          ],
+          "notes": "统计为97个资源标记、27类容器、20个房卡标记；没有建筑/外围拆分，也没有逐局刷新含义。不得拆成97个候选POI，不得把20个房卡点当作公共资源。"
         }
       ],
       "referenceStats": {
@@ -10854,16 +10899,19 @@
         "containerTypes": 27,
         "keycardRequiredMarkers": 20,
         "checkedAt": "2026-10-10",
-        "meaning": "行政楼建筑+外围的合计地图标记统计，不可拆分成当前局内刷新数量。"
+        "sourceId": "ggguides-zero-dam-administrative-area-maptool-audit-2026-10-10",
+        "meaning": "行政楼建筑与行政楼外围合计值；来源没有给出外围单独数量，也没有证明每局刷新数量。20个房卡标记不得导入公共搜刮层，门内资产全部排除。"
       },
       "exclusions": [
         "地下通道入口、内部和任何地下路线",
         "2026年8月21日至9月3日藏宝图活动箱作为当前点位",
         "未出现交互提示的集装箱、木箱和箱顶物件",
-        "房卡锁房内部容器"
+        "房卡锁房内部容器",
+        "行政楼与外围合计97标记不能拆分为外围数量；20个房卡标记及其门内资产不进入公共资源层。",
+        "2026-08藏宝图旅行袋等活动/赛季任务物件不得转为常驻容器点位。"
       ],
       "routingGuard": "本审计只提供地表区域提醒。所有候选无坐标、未实机核验、模式未知；EXPIRED活动记录仅用于过滤历史内容。任何条目不得进入自动寻路。",
-      "notes": "把近期地图索引的北侧工地/集装箱区路线与旧藏宝图活动点位分离。活动资料仅作过期识别，不把活动物资箱当作当前S12常驻刷新。 2026-12-20复核近期地图索引后，补入停车场入口航空储物箱与旁边房间两个分开的区域级候选；均未配准、未核验，不生成坐标。 2026-12-20补充2024旧版TapTap集装箱区类别线索：仅支持医疗物资/武器箱两个区域级候选类别，不支持具体箱型、数量或坐标；必须等当前国服实机核验。"
+      "notes": "把近期地图索引的北侧工地/集装箱区路线与旧藏宝图活动点位分离。活动资料仅作过期识别，不把活动物资箱当作当前S12常驻刷新。 2026-12-20复核近期地图索引后，补入停车场入口航空储物箱与旁边房间两个分开的区域级候选；均未配准、未核验，不生成坐标。 2026-12-20补充2024旧版TapTap集装箱区类别线索：仅支持医疗物资/武器箱两个区域级候选类别，不支持具体箱型、数量或坐标；必须等当前国服实机核验。 2026-12-20新增地图工具统计口径核对：行政楼+外围合计97标记/27类/20个房卡标记，未提供外围单独计数；新增外围工地与停车场工具/电子用品的历史区域类别线索，不细化成容器或坐标。"
     },
     "zeroDamAdminPublicContainerAudit": {
       "status": "public-area-container-taxonomy-historical-crosscheck-no-positioned-pois",
@@ -12132,7 +12180,8 @@
       "region": "零号大坝东北侧坝顶平台",
       "scope": "仅记录撤离机制与区域边界；不推断坝顶存在资源容器，不研究地下通道。",
       "sourceIds": [
-        "bw-zero-dam-current-wiki-2026-12"
+        "bw-zero-dam-current-wiki-2026-12",
+        "bw-zero-dam-confidential-extraction-dossier-2026-12-12"
       ],
       "extractionCandidate": {
         "id": "zero-dam-dam-top-weight-limit-extract",
@@ -12142,8 +12191,9 @@
         "verification": "unverified-current-client",
         "coordinateStatus": "not-mapped",
         "modeApplicability": "社区索引称机密行动；当前国服S12模式仍需客户端确认",
-        "condition": "全身负重需低于30kg",
-        "notes": "近期社区索引给出坝顶负重撤离机制与东北侧平台位置；不等于精确坐标，也不证明当前每个模式均开放。自动路线需由用户明确选择撤离端点，并在当局确认开放/负重条件后才能启用。"
+        "condition": "机密行动全身负重低于30kg（2026-12-12社区档案）；进局后仍须以当局撤离面板确认",
+        "notes": "近期社区索引给出坝顶负重撤离机制与东北侧平台位置；不等于精确坐标，也不证明当前每个模式均开放。自动路线需由用户明确选择撤离端点，并在当局确认开放/负重条件后才能启用。 2026-12-12机密行动档案重复给出低于30kg条件；仍是社区资料交叉确认，不替代当局撤离面板。",
+        "evidence": "bw-zero-dam-current-wiki-2026-12 + bw-zero-dam-confidential-extraction-dossier-2026-12-12"
       },
       "lootAudit": {
         "status": "no-supported-current-loot-marker",
@@ -12172,9 +12222,9 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 124,
+    "sourceCount": 126,
     "leadCount": 195,
-    "note": "124 sources / 195 formal leads. Added historical North Container Zone category cross-check (medical supplies and weapon crates) and Dam-top conditional extraction boundary audit; no verified coordinates or formal POIs."
+    "note": "126 sources / 195 formal leads. Added administrative-area publisher-map-tool aggregate (97 markers/27 types/20 keycard markers; building+grounds combined) and 2026-12 confidential dam-top extraction-condition cross-check; no new verified POIs or coordinates."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 116,
