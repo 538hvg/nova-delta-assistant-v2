@@ -119,3 +119,12 @@ The repository currently has a Space City overview entry in `maps/manifest.json`
 The committed `data/point-catalog.json` contains **18 positioned records, all for Zero Dam; it contains zero Space City records**. Its Space City reference counts (591 POIs / 589 active / 476 icons) are third-party directory statistics, not NOVA-imported points. The research-leads file contains 196 text-only leads, including 18 Space City leads; they remain unverified and unmapped. Some Space City leads refer to older-season high-value locations, so they must be season-reviewed before any future inclusion. Research leads are not map markers and must never be assigned guessed coordinates.
 
 The map catalog and point-catalog validator both recognize the Chinese map label `航天基地`; the floor-layer manifest currently has no entry for that map. Do not create placeholder floors or route edges to make the counts appear complete. Next steps are to reconcile actual image binaries against the manifests, obtain/verify usable Space City floor imagery, then calibrate it independently before publishing any floor-scoped points or walkable transitions.
+
+## Loot-quality recognition — annotation foundation only
+
+- `loot-observation.js` provides a local-only crop helper and a validated sample format for manually labelled item-card images.
+- Labels are limited to `gold`, `red`, `other`, and `uncertain`; each label is explicitly marked as human-provided. Map, mode, season, timestamp, and image dimensions are retained.
+- Samples are cropped from the user-selected PC capture in the browser. The module does not upload screenshots, call a remote recognition service, inspect game memory, inject into the game, or control pickup.
+- The module currently supplies capture/data-validation primitives only. It is **not yet connected to a visible sample-collection UI and is not an automatic quality classifier**.
+- Automatic recognition must not be enabled until a sufficiently varied, correctly labelled dataset is collected and held-out validation demonstrates acceptable precision. Unknown or ambiguous items must remain `uncertain`; map loot locations must never be used as proof of the item currently visible.
+- No item-price recognition is included.
