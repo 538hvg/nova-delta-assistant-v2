@@ -5,11 +5,16 @@ const ledger = readZeroDamLedger();
 const summary = validateZeroDamLedger(ledger);
 assert.deepEqual(summary, {
   aggregates: 2,
-  textOnlyLeads: 3,
-  sources: 3,
+  textOnlyLeads: 6,
+  sources: 4,
   productionEnabled: false,
   coordinatesAdded: false
 });
+
+const plasmaLeads = ledger.textOnlyLeads.filter(item => item.category === 'ordinary_red_item_candidate');
+assert.equal(plasmaLeads.length, 3, 'only the three above-ground S12 candidate leads are retained');
+assert.ok(plasmaLeads.every(item => item.item === '等离子切割机' && item.spawnBehavior === 'random_candidate_not_guaranteed'));
+assert.ok(!ledger.textOnlyLeads.some(item => /管道|地下/.test(item.locationText)), 'underground/pipe candidate must stay excluded');
 
 const keycards = ledger.candidateAggregates.find(item => item.category === 'keycard_locked_containers');
 assert.equal(keycards.claims.normal, 38);
