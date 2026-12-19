@@ -90,6 +90,10 @@ jobs:
         run: node --check web-radar/loot-observation.js
       - name: Test local loot sample dataset integrity
         run: node --test web-radar/loot-observation.test.mjs
+      - name: Check local loot sample UI syntax
+        run: node --check web-radar/loot-observation-ui.js
+      - name: Test local loot sample UI wiring
+        run: node --test web-radar/loot-observation-ui.test.mjs
       - name: Test browser audio feature extraction
         run: node --test web-radar/audio-analysis.test.mjs
       - name: Check point catalog syntax
