@@ -9538,6 +9538,10 @@
         {
           "sourceId": "delta-game-hub-zero-dam-container-counts-2026-07",
           "scope": "historical pre-S12 counts; ordinary/confidential separately reported"
+        },
+        {
+          "sourceId": "3839-zero-dam-resource-layer-counts-2026-12-15",
+          "scope": "third-party HYGX/3839 resource-layer index, page checked 2026-12-15; mode filter and point-level list not exposed in captured text; count-only cross-check"
         }
       ],
       "categories": [
@@ -9549,9 +9553,10 @@
             "deltaforceDb": 15,
             "dfcarryRegular": 15,
             "historicalOrdinary": 15,
-            "historicalConfidential": 15
+            "historicalConfidential": 15,
+            "hykb3839": 15
           },
-          "assessment": "counts agree across available references; still not current in-game verified"
+          "assessment": "counts agree across available references; still not current in-game verified 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "small-safe",
@@ -9561,9 +9566,10 @@
             "deltaforceDb": null,
             "dfcarryRegular": 3,
             "historicalOrdinary": 3,
-            "historicalConfidential": 5
+            "historicalConfidential": 5,
+            "hykb3839": 5
           },
-          "assessment": "historical confidential differs; retain mode/source distinction"
+          "assessment": "historical confidential differs; retain mode/source distinction 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "server",
@@ -9573,9 +9579,10 @@
             "deltaforceDb": 9,
             "dfcarryRegular": 9,
             "historicalOrdinary": 9,
-            "historicalConfidential": 9
+            "historicalConfidential": 9,
+            "hykb3839": 9
           },
-          "assessment": "counts agree across available references"
+          "assessment": "counts agree across available references 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "computer",
@@ -9585,9 +9592,10 @@
             "deltaforceDb": 18,
             "dfcarryRegular": 19,
             "historicalOrdinary": 17,
-            "historicalConfidential": 17
+            "historicalConfidential": 17,
+            "hykb3839": 19
           },
-          "assessment": "three current-ish map tools differ by 1-2; no forced reconciliation"
+          "assessment": "three current-ish map tools differ by 1-2; no forced reconciliation 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "computer-case",
@@ -9597,9 +9605,10 @@
             "deltaforceDb": 18,
             "dfcarryRegular": 20,
             "historicalOrdinary": 18,
-            "historicalConfidential": 20
+            "historicalConfidential": 20,
+            "hykb3839": 22
           },
-          "assessment": "DFCarry and historical confidential show 20; official/DeltaForceDB show 18"
+          "assessment": "DFCarry and historical confidential show 20; official/DeltaForceDB show 18 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "weapon-crate",
@@ -9609,9 +9618,10 @@
             "deltaforceDb": 3,
             "dfcarryRegular": null,
             "historicalOrdinary": 3,
-            "historicalConfidential": 4
+            "historicalConfidential": 4,
+            "hykb3839": 4
           },
-          "assessment": "historical confidential differs"
+          "assessment": "historical confidential differs 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "large-weapon-crate",
@@ -9621,9 +9631,10 @@
             "deltaforceDb": 11,
             "dfcarryRegular": null,
             "historicalOrdinary": 11,
-            "historicalConfidential": 11
+            "historicalConfidential": 11,
+            "hykb3839": 11
           },
-          "assessment": "counts agree"
+          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "ammo-crate",
@@ -9633,9 +9644,10 @@
             "deltaforceDb": 13,
             "dfcarryRegular": null,
             "historicalOrdinary": 13,
-            "historicalConfidential": 13
+            "historicalConfidential": 13,
+            "hykb3839": 13
           },
-          "assessment": "counts agree"
+          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "tool-cabinet",
@@ -9645,9 +9657,10 @@
             "deltaforceDb": 17,
             "dfcarryRegular": null,
             "historicalOrdinary": 17,
-            "historicalConfidential": 17
+            "historicalConfidential": 17,
+            "hykb3839": 21
           },
-          "assessment": "counts agree"
+          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "large-toolbox",
@@ -9657,9 +9670,10 @@
             "deltaforceDb": 21,
             "dfcarryRegular": null,
             "historicalOrdinary": 21,
-            "historicalConfidential": 21
+            "historicalConfidential": 21,
+            "hykb3839": 24
           },
-          "assessment": "counts agree"
+          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "field-supply",
@@ -9669,9 +9683,10 @@
             "deltaforceDb": 12,
             "dfcarryRegular": null,
             "historicalOrdinary": 12,
-            "historicalConfidential": 12
+            "historicalConfidential": 12,
+            "hykb3839": 13
           },
-          "assessment": "counts agree"
+          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
         },
         {
           "type": "bird-nest",
@@ -9681,9 +9696,190 @@
             "deltaforceDb": 22,
             "dfcarryRegular": null,
             "historicalOrdinary": 22,
-            "historicalConfidential": 22
+            "historicalConfidential": 22,
+            "hykb3839": 22
           },
-          "assessment": "counts agree"
+          "assessment": "counts agree 2026-12-15 3839图层统计已补入；其模式口径未展示，仍不可据此判定国服当前模式真值。"
+        },
+        {
+          "type": "travel-bag",
+          "displayName": "旅行袋",
+          "counts": {
+            "official": 18,
+            "deltaforceDb": null,
+            "hykb3839": 23,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方与DeltaForceDB均为18，3839为23；第三方图层数量冲突。"
+        },
+        {
+          "type": "briefcase",
+          "displayName": "手提箱",
+          "counts": {
+            "official": 8,
+            "deltaforceDb": 8,
+            "hykb3839": 9,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为8，3839为9；存在小幅冲突。"
+        },
+        {
+          "type": "premium-storage",
+          "displayName": "高级储物箱",
+          "counts": {
+            "official": 3,
+            "deltaforceDb": 3,
+            "hykb3839": 2,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为3，3839为2；类别命名可能需再核。"
+        },
+        {
+          "type": "drawer",
+          "displayName": "抽屉柜",
+          "counts": {
+            "official": 4,
+            "deltaforceDb": 4,
+            "hykb3839": 6,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为4，3839为6。"
+        },
+        {
+          "type": "courier-carton",
+          "displayName": "快递箱",
+          "counts": {
+            "official": 5,
+            "deltaforceDb": 5,
+            "hykb3839": 8,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为5，3839为8。"
+        },
+        {
+          "type": "flight-case",
+          "displayName": "航空储物箱/Flight Case",
+          "counts": {
+            "official": 6,
+            "deltaforceDb": 6,
+            "hykb3839": 6,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "三方数量均为6；中文类别映射仍应以游戏内图标/名称确认。"
+        },
+        {
+          "type": "trash-can",
+          "displayName": "垃圾箱",
+          "counts": {
+            "official": 5,
+            "deltaforceDb": 5,
+            "hykb3839": 5,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "三方数量均为5。"
+        },
+        {
+          "type": "cement-truck",
+          "displayName": "水泥车",
+          "counts": {
+            "official": 6,
+            "deltaforceDb": 6,
+            "hykb3839": 6,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "三方数量均为6；历史普通/机密统计存在模式差异，不能外推模式。"
+        },
+        {
+          "type": "med-kit",
+          "displayName": "医疗包",
+          "counts": {
+            "official": 9,
+            "deltaforceDb": 9,
+            "hykb3839": 9,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "三方数量均为9。"
+        },
+        {
+          "type": "medical-pile",
+          "displayName": "医疗物资堆",
+          "counts": {
+            "official": 5,
+            "deltaforceDb": 5,
+            "hykb3839": 7,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为5，3839为7。"
+        },
+        {
+          "type": "lab-coat",
+          "displayName": "实验服",
+          "counts": {
+            "official": 11,
+            "deltaforceDb": 11,
+            "hykb3839": null,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为11；3839抓取文本未提供可比数值。"
+        },
+        {
+          "type": "clothing",
+          "displayName": "衣服",
+          "counts": {
+            "official": 11,
+            "deltaforceDb": 11,
+            "hykb3839": null,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/DeltaForceDB为11；3839抓取文本未提供可比数值。"
+        },
+        {
+          "type": "hidden-stash",
+          "displayName": "藏匿物",
+          "counts": {
+            "official": 10,
+            "deltaforceDb": 10,
+            "hykb3839": 10,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "三方数量均为10。"
+        },
+        {
+          "type": "locker",
+          "displayName": "储物柜",
+          "counts": {
+            "official": 13,
+            "deltaforceDb": null,
+            "hykb3839": 13,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方/3839显示13；DeltaForceDB抓取摘要未提供同口径数值。"
+        },
+        {
+          "type": "premium-suitcase",
+          "displayName": "高级旅行箱",
+          "counts": {
+            "official": 6,
+            "deltaforceDb": 5,
+            "hykb3839": 6,
+            "historicalOrdinary": null,
+            "historicalConfidential": null
+          },
+          "assessment": "官方为6、3839为6；DeltaForceDB的Suitcase 5名称是否同类未确认，暂不直接对齐。"
         }
       ],
       "guards": [
@@ -9691,8 +9887,33 @@
         "不得把不同模式/难度的数量合并。",
         "电脑终端和电脑机箱是不同类别。",
         "正式导入前必须用同一张底图配准逐个标记，并核对国服模式。",
-        "只保留地表与公共可进入区域；锁房内部和地下内容不在本表范围。"
-      ]
+        "只保留地表与公共可进入区域；锁房内部和地下内容不在本表范围。",
+        "2026-12-20补充3839第三方图层计数：工具柜21、大工具盒24、旅行袋23、电脑19、电脑机箱22等与官方地图工具当前页面存在差异；在模式与图层版本口径未统一前，禁止将其覆盖官方计数或转为POI。",
+        "新增类别计数仅为图层覆盖审计；名称相近但未证实同类的航空储物箱/Flight Case、高级旅行箱/Suitcase不得强行合并。"
+      ],
+      "categoryComparisonUpdate": {
+        "checkedAt": "2026-12-20",
+        "sourcePageDate": "2026-12-15",
+        "addedCategories": [
+          "travel-bag",
+          "briefcase",
+          "premium-storage",
+          "drawer",
+          "courier-carton",
+          "flight-case",
+          "trash-can",
+          "cement-truck",
+          "med-kit",
+          "medical-pile",
+          "lab-coat",
+          "clothing",
+          "hidden-stash",
+          "locker",
+          "premium-suitcase"
+        ],
+        "addedThirdPartyCounts": "3839",
+        "interpretation": "本次将官方地图工具、DeltaForceDB及3839图层可见的类别标记数放在同一张对照表；未展示的值保持null。不同模式/版本/命名口径未统一，不求平均、不取最大值、不将数量当作每局刷新数。"
+      }
     },
     "zeroDamBarracksContainerTaxonomy": {
       "status": "historical-category-breakdown-not-current-season-pois",
@@ -10879,5 +11100,9 @@
       ],
       "retainedAs": "historical provenance only; not an active research lead"
     }
-  ]
+  ],
+  "snapshot": {
+    "snapshotDate": "2026-12-20",
+    "note": "112 sources / 195 formal leads. Expanded Zero Dam container category count reconciliation with 3839 third-party layer counts and additional container types; counts remain reference-only and are not per-match spawns or verified POIs. No coordinates or routing pins created."
+  }
 }
