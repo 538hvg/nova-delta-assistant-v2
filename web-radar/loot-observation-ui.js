@@ -3,16 +3,54 @@
   'use strict';
   if(typeof document==='undefined')return;
   const $=id=>document.getElementById(id);
-  const video=$('captureVideo'),capture=$('lootSampleCapture'),exportButton=$('lootSampleExport');
+  const video=$('captureVideo'),capture=$('lootSampleCapture'),exportButton=$('lootSampleExport'),preview=$('lootSamplePreview');
   const status=$('lootSampleStatus'),list=$('lootSampleList'),count=$('lootSampleCount');
-  if(!video||!capture||!exportButton||!root.NovaLootObservation)return;
-  const api=root.NovaLootObservation;
-  let observations=[];
+  if(!video||!capture||!exportButton||!preview||!root.NovaLootObservation)return;
+  const api=root.NovaLootObservation,ctx=preview.getContext('2d');
+  let observations=[],cropRect=null,dragStart=null,raf=0,alive=true;
   const labelNames={gold:'金色',red:'红色',other:'其他',uncertain:'无法确定'};
+  function syncCropInputs(rect){
+    $('lootCropX').value=Math.round(rect.x*100);$('lootCropY').value=Math.round(rect.y*100);
+    $('lootCropW').value=Math.round(rect.w*100);$('lootCropH').value=Math.round(rect.h*100);
+  }
+  function drawPreview(){
+    if(!alive)return;
+    const w=preview.width,h=preview.height;
+    ctx.clearRect(0,0,w,h);ctx.fillStyle='#050a10';ctx.fillRect(0,0,w,h);
+    if(video.readyState>=2&&video.videoWidth&&video.videoHeight){
+      const scale=Math.min(w/video.videoWidth,h/video.videoHeight),dw=video.videoWidth*scale,dh=video.videoHeight*scale;
+      ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
+    }else{
+      ctx.fillStyle='#91a6b8';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('先选择并共享游戏窗口',w/2,h/2);
+    }
+    if(cropRect){
+      const x=cropRect.x*w,y=cropRect.y*h,rw=cropRect.w*w,rh=cropRect.h*h;
+      ctx.fillStyle='rgba(66,215,238,.12)';ctx.fillRect(x,y,rw,rh);
+      ctx.strokeStyle='#42d7ee';ctx.lineWidth=3;ctx.setLineDash([8,4]);ctx.strokeRect(x,y,rw,rh);ctx.setLineDash([]);
+    }
+    raf=requestAnimationFrame(drawPreview);
+  }
+  function pointFromEvent(event){
+    const rect=preview.getBoundingClientRect();
+    return {x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))};
+  }
+  preview.addEventListener('pointerdown',event=>{
+    if(!video.srcObject||video.readyState<2)return;
+    event.preventDefault();const p=pointFromEvent(event);dragStart=p;cropRect={x:p.x,y:p.y,w:0,h:0};preview.setPointerCapture(event.pointerId);
+  });
+  preview.addEventListener('pointermove',event=>{
+    if(!dragStart)return;const p=pointFromEvent(event);
+    cropRect={x:Math.min(dragStart.x,p.x),y:Math.min(dragStart.y,p.y),w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)};
+  });
+  function finishSelection(){
+    if(!dragStart)return;dragStart=null;
+    if(!cropRect||cropRect.w<.01||cropRect.h<.01){cropRect=null;status.textContent='选区太小，请在物品卡片周围重新拖动。';return}
+    syncCropInputs(cropRect);status.textContent='截图区域已选定。检查框选范围后，点击“截取当前画面并标记”。';
+  }
+  preview.addEventListener('pointerup',finishSelection);
+  preview.addEventListener('pointercancel',finishSelection);
   function refresh(){
-    count.textContent=observations.length+'/100';
-    exportButton.disabled=!observations.length;
-    capture.disabled=observations.length>=100;
+    count.textContent=observations.length+'/100';exportButton.disabled=!observations.length;capture.disabled=observations.length>=100;
     list.replaceChildren();
     observations.forEach((item,index)=>{
       const row=document.createElement('div');row.className='loot-sample-row';
@@ -27,19 +65,19 @@
   capture.addEventListener('click',()=>{
     try{
       if(!video.srcObject||video.readyState<2||!video.videoWidth||!video.videoHeight)throw new Error('请先点击“选择游戏窗口”，并等待游戏画面显示。');
-      const rect={x:Number($('lootCropX').value)/100,y:Number($('lootCropY').value)/100,w:Number($('lootCropW').value)/100,h:Number($('lootCropH').value)/100};
+      const rect=cropRect||{x:Number($('lootCropX').value)/100,y:Number($('lootCropY').value)/100,w:Number($('lootCropW').value)/100,h:Number($('lootCropH').value)/100};
       const values=Object.values(rect);
-      if(!values.every(Number.isFinite)||values.some(v=>v<0||v>1)||rect.w<=0||rect.h<=0||rect.x+rect.w>1||rect.y+rect.h>1)throw new Error('截图区域百分比无效，请检查 X/Y/宽/高。');
+      if(!values.every(Number.isFinite)||values.some(v=>v<0||v>1)||rect.w<=0||rect.h<=0||rect.x+rect.w>1||rect.y+rect.h>1)throw new Error('请在上方画面拖动框选物品卡片，或检查截图百分比。');
       const sample=api.captureCrop(video,rect,{maxSide:512});
-      const item=api.createObservation(sample,{label:$('lootSampleLabel').value,map:$('mapSelect').value,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()||'unknown'});
+      const selectedMap=$('mapSelect').value;
+      const item=api.createObservation(sample,{label:$('lootSampleLabel').value,map:selectedMap==='全部地图'?'unknown':selectedMap,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()||'unknown'});
       observations.push(item);refresh();
       status.textContent='已采集第 '+observations.length+' 张：'+labelNames[item.label]+'。样本仅保存在当前页面内存，导出前不要刷新页面。';
     }catch(error){status.textContent='采集失败：'+(error.message||String(error));}
   });
   exportButton.addEventListener('click',()=>{
     try{
-      const dataset=api.createDataset(observations);
-      const blob=new Blob([JSON.stringify(dataset,null,2)],{type:'application/json'});
+      const dataset=api.createDataset(observations),blob=new Blob([JSON.stringify(dataset,null,2)],{type:'application/json'});
       const url=URL.createObjectURL(blob),anchor=document.createElement('a');
       anchor.href=url;anchor.download='nova-loot-observations-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
       document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -48,6 +86,6 @@
   });
   $('captureStart')?.addEventListener('click',()=>setTimeout(()=>{if(!video.srcObject)status.textContent='等待游戏窗口共享完成后再采集。';},1200));
   $('captureStop')?.addEventListener('click',()=>{status.textContent='游戏采集已停止；已有样本仍保留在当前页面，记得导出。'});
-  window.addEventListener('pagehide',()=>{observations=[];});
-  refresh();
+  window.addEventListener('pagehide',()=>{alive=false;cancelAnimationFrame(raf);observations=[];});
+  refresh();drawPreview();
 })(typeof globalThis!=='undefined'?globalThis:this);
