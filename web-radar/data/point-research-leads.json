@@ -719,6 +719,13 @@
       "url": "https://www.youtube.com/watch?v=Qop0h04lE9w",
       "publishedAt": "2026-12-14",
       "notes": "视频标题声称零号大坝有9个王后棋子露天候选点；当前可检索信息只有标题和发布信息，没有完整逐点转录。只作为数量冲突证据，不生成9个点位，不与7个区域候选直接合并。"
+    },
+    {
+      "id": "official-playdeltaforce-maptool-zero-dam-layer-counts-2026-12",
+      "title": "三角洲行动官方地图工具：零号大坝资源图层分类统计",
+      "url": "https://www.playdeltaforce.com/act/mapswiki/",
+      "publishedAt": "2026-12-20",
+      "notes": "官方地图工具当前页面列出零号大坝多个资源图层数量（如保险箱15、小保险箱3、服务器9、电脑17、电脑机箱18、武器箱3、大武器箱11、弹药箱13、工具柜17、大工具盒21、野外物资箱12、鸟窝22等）。页面模式标签含Dam Easy/Normal/Hard，具体与国服普通/机密/绝密的映射未确认；只作图层分类与数量冲突核对，不导入逐点坐标，不作为国服当前局刷新数。"
     }
   ],
   "leads": [
@@ -9409,6 +9416,178 @@
       ],
       "routingGuard": "本组候选只能显示为未验证区域提示；没有经配准的地图坐标和实机验证前，不得成为路线节点。",
       "notes": "2026-12-19补充四组区域级巡查提示：水泥厂主楼公共区、主变电站公共楼层、游客中心一楼售票办公室、河滩及桥边集装箱。全部为未核实文字候选，不生成坐标；不涉及锁房内部和地下路线。"
+    },
+    "zeroDamContainerCountReconciliation": {
+      "status": "reference-count-conflict-not-current-ingame-truth",
+      "updatedAt": "2026-12-20",
+      "purpose": "对比不同地图工具展示的容器图层数量，识别统计口径/版本/模式差异；禁止把不同来源数量简单合并或选最大值当真值。",
+      "sources": [
+        {
+          "sourceId": "official-playdeltaforce-maptool-zero-dam-layer-counts-2026-12",
+          "scope": "official map tool; map difficulty labels Easy/Normal/Hard not mapped to CN modes"
+        },
+        {
+          "sourceId": "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+          "scope": "third-party interactive map; mode filter details require separate verification"
+        },
+        {
+          "sourceId": "delta-game-hub-zero-dam-container-counts-2026-07",
+          "scope": "historical pre-S12 counts; ordinary/confidential separately reported"
+        }
+      ],
+      "categories": [
+        {
+          "type": "safe",
+          "displayName": "保险箱",
+          "counts": {
+            "official": 15,
+            "deltaforceDb": 15,
+            "dfcarryRegular": 15,
+            "historicalOrdinary": 15,
+            "historicalConfidential": 15
+          },
+          "assessment": "counts agree across available references; still not current in-game verified"
+        },
+        {
+          "type": "small-safe",
+          "displayName": "小保险箱",
+          "counts": {
+            "official": 3,
+            "deltaforceDb": null,
+            "dfcarryRegular": 3,
+            "historicalOrdinary": 3,
+            "historicalConfidential": 5
+          },
+          "assessment": "historical confidential differs; retain mode/source distinction"
+        },
+        {
+          "type": "server",
+          "displayName": "服务器",
+          "counts": {
+            "official": 9,
+            "deltaforceDb": 9,
+            "dfcarryRegular": 9,
+            "historicalOrdinary": 9,
+            "historicalConfidential": 9
+          },
+          "assessment": "counts agree across available references"
+        },
+        {
+          "type": "computer",
+          "displayName": "电脑终端",
+          "counts": {
+            "official": 17,
+            "deltaforceDb": 18,
+            "dfcarryRegular": 19,
+            "historicalOrdinary": 17,
+            "historicalConfidential": 17
+          },
+          "assessment": "three current-ish map tools differ by 1-2; no forced reconciliation"
+        },
+        {
+          "type": "computer-case",
+          "displayName": "电脑机箱",
+          "counts": {
+            "official": 18,
+            "deltaforceDb": 18,
+            "dfcarryRegular": 20,
+            "historicalOrdinary": 18,
+            "historicalConfidential": 20
+          },
+          "assessment": "DFCarry and historical confidential show 20; official/DeltaForceDB show 18"
+        },
+        {
+          "type": "weapon-crate",
+          "displayName": "普通武器箱",
+          "counts": {
+            "official": 3,
+            "deltaforceDb": 3,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 3,
+            "historicalConfidential": 4
+          },
+          "assessment": "historical confidential differs"
+        },
+        {
+          "type": "large-weapon-crate",
+          "displayName": "大武器箱",
+          "counts": {
+            "official": 11,
+            "deltaforceDb": 11,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 11,
+            "historicalConfidential": 11
+          },
+          "assessment": "counts agree"
+        },
+        {
+          "type": "ammo-crate",
+          "displayName": "弹药箱",
+          "counts": {
+            "official": 13,
+            "deltaforceDb": 13,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 13,
+            "historicalConfidential": 13
+          },
+          "assessment": "counts agree"
+        },
+        {
+          "type": "tool-cabinet",
+          "displayName": "工具柜",
+          "counts": {
+            "official": 17,
+            "deltaforceDb": 17,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 17,
+            "historicalConfidential": 17
+          },
+          "assessment": "counts agree"
+        },
+        {
+          "type": "large-toolbox",
+          "displayName": "大工具盒",
+          "counts": {
+            "official": 21,
+            "deltaforceDb": 21,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 21,
+            "historicalConfidential": 21
+          },
+          "assessment": "counts agree"
+        },
+        {
+          "type": "field-supply",
+          "displayName": "野外物资箱",
+          "counts": {
+            "official": 12,
+            "deltaforceDb": 12,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 12,
+            "historicalConfidential": 12
+          },
+          "assessment": "counts agree"
+        },
+        {
+          "type": "bird-nest",
+          "displayName": "鸟窝",
+          "counts": {
+            "official": 22,
+            "deltaforceDb": 22,
+            "dfcarryRegular": null,
+            "historicalOrdinary": 22,
+            "historicalConfidential": 22
+          },
+          "assessment": "counts agree"
+        }
+      ],
+      "guards": [
+        "来源数字是地图图层标记数，不代表每局实际刷新数量或必出数量。",
+        "不得把不同模式/难度的数量合并。",
+        "电脑终端和电脑机箱是不同类别。",
+        "正式导入前必须用同一张底图配准逐个标记，并核对国服模式。",
+        "只保留地表与公共可进入区域；锁房内部和地下内容不在本表范围。"
+      ]
     }
   },
   "excludedResearch": [
