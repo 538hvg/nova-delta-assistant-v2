@@ -79,6 +79,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <div class="row"><div><label for="lootCropW">截图宽度 (%)</label><input id="lootCropW" type="number" min="1" max="100" value="50"></div><div><label for="lootCropH">截图高度 (%)</label><input id="lootCropH" type="number" min="1" max="100" value="55"></div></div>
 <label for="lootSampleLabel">人工品质标签</label><select id="lootSampleLabel"><option value="gold">金色</option><option value="red">红色</option><option value="other">其他</option><option value="uncertain">无法确定</option></select>
 <div class="row" style="margin-top:8px"><button class="primary" id="lootSampleCapture">截取当前画面并标记</button><button id="lootSampleExport" disabled>导出样本 JSON</button></div>
+<div class="row" style="margin-top:6px"><button id="lootSampleAudit" disabled>检查样本质量</button></div><div id="lootSampleAuditResult" class="small" role="status" style="margin-top:8px"></div>
 <div class="small" id="lootSampleStatus" role="status" style="margin-top:8px">等待游戏窗口共享。默认截取画面中央偏右区域；可按物品卡片位置调整百分比。</div>
 <div class="small" style="margin-top:6px">当前样本：<strong id="lootSampleCount">0/100</strong>。样本暂存于当前页面内存，刷新或关闭页面会丢失；每轮采集后请导出备份。</div>
 <div id="lootSampleList" style="margin-top:8px;display:grid;gap:8px"></div>
@@ -160,7 +161,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <script src="/workspace-draft-store.js"></script>
 <script src="/research-leads-ui.js"></script>
 <script src="/voice-ui.js"></script>
-<script src="/audio-analysis.js"></script><script src="/loot-observation.js"></script><script src="/loot-observation-ui.js"></script>
+<script src="/audio-analysis.js"></script><script src="/loot-observation.js"></script><script src="/loot-audit.js"></script><script src="/loot-observation-ui.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), canvas=$('radar'),ctx=canvas.getContext('2d');
