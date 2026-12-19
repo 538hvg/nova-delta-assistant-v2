@@ -896,6 +896,22 @@
       "publishedAt": "unknown",
       "checkedAt": "2026-12-20",
       "notes": "当前可检索地图索引列出游客中心东门E6、南门E7等区域锚点，可辅助后续地图配准与地面路线核对；未提供游客中心东侧吧台普通容器坐标或刷新证据。页面含地下通道内容，本项目不采纳地下部分。"
+    },
+    {
+      "id": "bw-zero-dam-east-region-index-current-2026-12-14",
+      "title": "零号大坝地图区域与东区出生路线索引（备用电站、停车场、养护站）",
+      "url": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
+      "publishedAt": "unknown",
+      "checkedAt": "2026-12-20",
+      "notes": "当前可检索区域索引把备用电站列为主变电站南侧独立区域，并给出室内电脑机箱、小保险柜、航空储物箱的搜索提示；停车场入口附近航空储物箱及旁边房间也有区域级提示。该页为社区维护索引，模式/当前S12刷新状态未逐点核验；不导入坐标。地下通道部分按项目规则排除。"
+    },
+    {
+      "id": "bilibili-zero-dam-20000word-guide-east-parking-2026-04-07",
+      "title": "两万字攻略手把手带你遨游新手地图——零号大坝（东区停车场与行政辖区）",
+      "url": "https://www.bilibili.com/opus/1188409908874182658",
+      "publishedAt": "2026-04-07",
+      "checkedAt": "2026-12-20",
+      "notes": "攻略描述停车场区域航空储物箱，行政东楼经理室/连廊附近保险柜及电脑等；其中办公室和经理室涉及门禁/室内边界，不纳入本次外围公共点位。停车场航空储物箱仅作历史区域候选，缺少当前S12国服实机坐标。"
     }
   ],
   "leads": [
@@ -11945,6 +11961,106 @@
         "游客中心东门E6、南门E7可作为地图区域锚点参考，不等于外围吧台或道路资源点；没有同一底图配准和当前国服实机核验，不建立坐标或导航边。"
       ],
       "auditScope": "补充游客中心北侧小展厅与东侧外围吧台的公共区域候选；登记2026-10-10第三方区域总量基线并明确其历史属性。；补充纸箱联动活动点位的排除证据，并澄清特殊容器缺失不等于普通容器缺失。；补充东侧吧台重复提及的低置信旁证与游客中心东/南门区域锚点参考。"
+    },
+    "zeroDamEastAreaAudit": {
+      "status": "regional-candidates-only-not-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "零号大坝东区：备用电站、停车场及东侧道路",
+      "scope": "只整理地面公共区域及室内公共区容器候选；不研究地下通道，不纳入锁房内部，不将路线描述直接转成坐标。",
+      "sourceIds": [
+        "bw-zero-dam-east-region-index-current-2026-12-14",
+        "bilibili-zero-dam-20000word-guide-east-parking-2026-04-07",
+        "taptap-zero-dam-backup-substation-route-2024-08"
+      ],
+      "candidates": [
+        {
+          "id": "zero-dam-backup-station-pc-case",
+          "location": "备用电站室内公共区域",
+          "category": "电脑机箱候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": [
+            "bw-zero-dam-east-region-index-current-2026-12-14",
+            "taptap-zero-dam-backup-substation-route-2024-08"
+          ],
+          "notes": "当前社区地图索引与旧版路线攻略均提及电脑机箱；未核实当前国服S12、模式、具体房间及交互对象。"
+        },
+        {
+          "id": "zero-dam-backup-station-small-safe",
+          "location": "备用电站室内公共区域",
+          "category": "小保险箱候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": [
+            "bw-zero-dam-east-region-index-current-2026-12-14",
+            "taptap-zero-dam-backup-substation-route-2024-08"
+          ],
+          "notes": "当前社区地图索引与旧版路线攻略均提及小保险箱；门禁边界、当前模式与刷新状态未实机核验。未确认前不进入自动寻路。"
+        },
+        {
+          "id": "zero-dam-backup-station-aviation-storage",
+          "location": "备用电站室内公共区域",
+          "category": "航空储物箱候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": [
+            "bw-zero-dam-east-region-index-current-2026-12-14",
+            "taptap-zero-dam-backup-substation-route-2024-08"
+          ],
+          "notes": "两份社区路线资料均提及航空储物箱；没有可靠的单点坐标、当前S12实机确认或模式区分。"
+        },
+        {
+          "id": "zero-dam-parking-lot-aviation-storage",
+          "location": "行政辖区停车场入口附近",
+          "category": "航空储物箱候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": [
+            "bw-zero-dam-east-region-index-current-2026-12-14",
+            "bilibili-zero-dam-20000word-guide-east-parking-2026-04-07"
+          ],
+          "notes": "地图索引称入口附近有航空储物箱，2026年攻略亦提到停车场航空箱；暂不确认两者为同一对象，未建立坐标。"
+        },
+        {
+          "id": "zero-dam-parking-lot-large-weapon-box",
+          "location": "行政辖区停车场外围",
+          "category": "大型武器箱候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": [
+            "taptap-zero-dam-backup-substation-route-2024-08"
+          ],
+          "notes": "旧版路线攻略提到停车场航空储物箱和大型武器箱；当前索引仅明确提示航空箱，故大型武器箱保持低置信候选，不视为当前确认点。"
+        }
+      ],
+      "exclusions": [
+        "东侧小军营在纸箱联动路线中的纸箱：限时活动专属容器，活动已结束，不纳入当前常驻资源。",
+        "行政楼东楼经理室、办公室等锁房内部物资：不纳入公共区域路线，只保留门外门禁信息。",
+        "地下通道、井盖、地下路线及其内部物资：不研究。",
+        "社区地图的区域/路线描述不等于已配准的资源点坐标。"
+      ],
+      "rules": [
+        "备用电站与主变电站必须分开建档，不把主变电站楼层点位挪用到备用电站。",
+        "候选仅用于区域查漏；必须在当前国服S12实机确认容器类型、交互对象、模式和地图坐标后才能升级为VERIFIED。",
+        "没有配准坐标的候选不得进入自动寻路；只有VERIFIED点和边可用于路径规划。",
+        "停车场航空储物箱的多来源描述可能指同一区域对象，未逐点对照前不得重复计数。"
+      ],
+      "auditScope": "首次将备用电站与行政辖区停车场的地面公共容器线索独立整理，建立5条区域候选，均未核验、无坐标。"
     }
   },
   "excludedResearch": [
@@ -11962,9 +12078,9 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 120,
+    "sourceCount": 122,
     "leadCount": 195,
-    "note": "120 sources / 195 formal leads. Counts synchronized after Visitor Center east-exterior cross-check; no verified coordinates or formal POIs added."
+    "note": "122 sources / 195 formal leads. Added East Area regional audit for Backup Power Station and parking lot; five provisional candidates only, no verified coordinates or formal POIs."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 116,
