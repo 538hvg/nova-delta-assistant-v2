@@ -4,10 +4,10 @@
   if(typeof document==='undefined')return;
   const $=id=>document.getElementById(id);
   const video=$('captureVideo'),capture=$('lootSampleCapture'),exportButton=$('lootSampleExport'),auditButton=$('lootSampleAudit'),auditResult=$('lootSampleAuditResult'),preview=$('lootSamplePreview');
-  const status=$('lootSampleStatus'),list=$('lootSampleList'),count=$('lootSampleCount');
-  if(!video||!capture||!exportButton||!auditButton||!auditResult||!preview||!root.NovaLootObservation||!root.NovaLootAudit)return;
+  const status=$('lootSampleStatus'),list=$('lootSampleList'),count=$('lootSampleCount'),reportExport=$('lootSampleReportExport');
+  if(!video||!capture||!exportButton||!auditButton||!auditResult||!preview||!reportExport||!root.NovaLootObservation||!root.NovaLootAudit||!root.NovaLootSplit)return;
   const api=root.NovaLootObservation,ctx=preview.getContext('2d');
-  let observations=[],cropRect=null,dragStart=null,raf=0,alive=true;
+  let observations=[],cropRect=null,dragStart=null,raf=0,alive=true,lastQualityReport=null;
   const labelNames={gold:'金色',red:'红色',other:'其他',uncertain:'无法确定'};
   function syncCropInputs(rect){
     $('lootCropX').value=Math.round(rect.x*100);$('lootCropY').value=Math.round(rect.y*100);
@@ -56,7 +56,7 @@
   preview.addEventListener('pointerup',finishSelection);
   preview.addEventListener('pointercancel',finishSelection);
   function refresh(){
-    count.textContent=observations.length+'/100';exportButton.disabled=!observations.length;auditButton.disabled=!observations.length;capture.disabled=observations.length>=100;
+    count.textContent=observations.length+'/100';exportButton.disabled=!observations.length;auditButton.disabled=!observations.length;reportExport.disabled=!lastQualityReport;capture.disabled=observations.length>=100;
     list.replaceChildren();
     observations.forEach((item,index)=>{
       const row=document.createElement('div');row.className='loot-sample-row';
@@ -77,18 +77,18 @@
       const sample=api.captureCrop(video,rect,{maxSide:512});
       const selectedMap=$('mapSelect').value;
       const item=api.createObservation(sample,{label:$('lootSampleLabel').value,map:selectedMap==='全部地图'?'unknown':selectedMap,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()||'unknown'});
-      observations.push(item);refresh();
+      observations.push(item);lastQualityReport=null;refresh();
       status.textContent='已采集第 '+observations.length+' 张：'+labelNames[item.label]+'。样本仅保存在当前页面内存，导出前不要刷新页面。';
     }catch(error){status.textContent='采集失败：'+(error.message||String(error));}
   });
   auditButton.addEventListener('click',async()=>{
     auditButton.disabled=true;status.textContent='正在本地检查样本……';
     try{
-      const report=root.NovaLootAudit.auditDataset(api.createDataset(observations));
+      const dataset=api.createDataset(observations),report=root.NovaLootAudit.auditDataset(dataset),split=root.NovaLootSplit.splitDataset(dataset);
       const lines=['样本总数：'+report.total,'类别统计：金色 '+report.counts.gold+' / 红色 '+report.counts.red+' / 其他 '+report.counts.other+' / 不确定 '+report.counts.uncertain,
         '地图分布：'+Object.entries(report.maps).map(([k,v])=>k+' '+v).join('、'),
         '模式分布：'+Object.entries(report.modes).map(([k,v])=>k+' '+v).join('、'),
-        '完全重复截图：'+report.duplicateIds.length+' 张','小尺寸截图：'+report.smallImages.length+' 张'];
+        '完全重复截图：'+report.duplicateIds.length+' 张','小尺寸截图：'+report.smallImages.length+' 张',\n        '分组隔离：'+split.uniqueImageGroups+' 个独立截图组（相同截图不会跨集合）','训练/验证/测试：'+split.counts.train+' / '+split.counts.validation+' / '+split.counts.test,'各集合截图组：'+split.groupCounts.train+' / '+split.groupCounts.validation+' / '+split.groupCounts.test];
       const sharpness=[];
       for(const item of observations)sharpness.push(await root.NovaLootAudit.measureObservationSharpness(item));
       const measured=sharpness.filter(x=>x.available),unavailable=sharpness.length-measured.length;
@@ -103,6 +103,14 @@
       status.textContent='样本检查完成：'+report.total+' 张。只提示复核，不会修改或删除样本。';
     }catch(error){auditResult.textContent='检查失败：'+(error.message||String(error));}
     finally{auditButton.disabled=!observations.length;}
+  });
+  reportExport.addEventListener('click',()=>{
+    if(!lastQualityReport)return;
+    const blob=new Blob([JSON.stringify(lastQualityReport,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),anchor=document.createElement('a');
+    anchor.href=url;anchor.download='nova-loot-quality-report-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+    document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status.textContent='已导出质量报告和训练/验证/测试划分清单（不包含原始截图）。';
   });
   exportButton.addEventListener('click',()=>{
     try{
