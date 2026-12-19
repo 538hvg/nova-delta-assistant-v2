@@ -712,6 +712,13 @@
       "url": "https://www.ccynice.com/news/2122905467566563329.html",
       "publishedAt": "2026-11-18",
       "notes": "同日转载/攻略列出零号大坝8处露天候选，除军营骇客电脑房、水泥厂保险柜房、大变电站拉闸房右侧、小变电站一楼等重合区域外，还出现西楼调控房、游客中心售票办公室、主变拉闸房及小保险楼等额外位置。与代练通4点清单范围不一致，且无法确认是否为同一刷新机制或重复转述；作为冲突清单保存，不并集、不生成导航点。"
+    },
+    {
+      "id": "youtube-zero-dam-queen-piece-nine-spots-2026-12-14",
+      "title": "零号大坝王后棋子，9个露天刷新点位来了",
+      "url": "https://www.youtube.com/watch?v=Qop0h04lE9w",
+      "publishedAt": "2026-12-14",
+      "notes": "视频标题声称零号大坝有9个王后棋子露天候选点；当前可检索信息只有标题和发布信息，没有完整逐点转录。只作为数量冲突证据，不生成9个点位，不与7个区域候选直接合并。"
     }
   ],
   "leads": [
@@ -8755,11 +8762,29 @@
       "reconciliation": {
         "newerIndexedSource": "9game article published 2026-12-16 reports seven area-level candidate spots.",
         "conflictingCoverage": [
-          "zero-dam outdoor videos indexed with titles claiming 9 spots",
-          "another community source reports 12 spots"
+          "YouTube视频于2026-12-14发布，标题声称9个露天候选点，但未取得可核对的逐点转录。",
+          "另有社区索引视频标题声称12个候选点，暂无逐点转录。",
+          "蓝光手游网于2026-12-14列出若干房间/桌面候选，但描述包含建筑内部位置，不足以确认其计数与露天点位口径一致。"
         ],
-        "currentDecision": "Keep seven as a separate single-source candidate set; do not union or inflate to 9/12 without full video transcripts and deduplication.",
-        "officialRarity": "S12 official list classifies Queen Chess Piece as red; rarity does not prove these exact locations or spawn odds."
+        "currentDecision": "Keep the seven area-level candidates as one source-specific set. Record the nine/twelve claims as unresolved count conflicts only; do not union, create extra pins, or claim the locations are all outdoors until full source content and duplicate surfaces are reconciled.",
+        "officialRarity": "S12 official list classifies Queen Chess Piece as red; rarity does not prove these exact locations or spawn odds.",
+        "sourceReview": [
+          {
+            "sourceId": "9game-queen-chess-zero-dam-outdoor-2026-12-16",
+            "claim": "7 area-level candidates",
+            "status": "textual-list-available-unverified"
+          },
+          {
+            "sourceId": "youtube-zero-dam-queen-piece-nine-spots-2026-12-14",
+            "claim": "9 outdoor candidates",
+            "status": "title-only-no-point-transcript"
+          },
+          {
+            "sourceId": "queen-piece-zero-dam-outdoor-videos-2026-12-11-12",
+            "claim": "9 and 12 competing video-title counts",
+            "status": "title-only-no-point-transcript"
+          }
+        ]
       }
     },
     "zeroDamPlasmaCutter": {
