@@ -430,7 +430,8 @@
       "title": "Delta Force interactive map index and marker taxonomy",
       "url": "https://senseos.gg/wiki/delta-force/interactive-map/",
       "publishedAt": "2026-11-05",
-      "notes": "整理Level Infinite官方互动地图的容器/出生/撤离/首领标记分类。其明示位置来自Genesis赛季图层，因此Brakkesh 2.0、Space City 2.0等后续改版需复核；可用来核对容器类别是否遗漏，不可直接当作当前坐标。"
+      "notes": "整理Level Infinite官方互动地图的容器/出生/撤离/首领标记分类。其明示位置来自Genesis赛季图层，因此Brakkesh 2.0、Space City 2.0等后续改版需复核；可用来核对容器类别是否遗漏，不可直接当作当前坐标。 本轮复核其零号大坝清单：其转录的官方地图图层仅覆盖Easy与Normal，标记总数280/278，并明确地图位置属于Genesis赛季图层；作为分类与版本边界交叉核对，不用于当前S12导航。",
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "dgh-brakkesh-safes-current-map",
@@ -691,7 +692,8 @@
       "title": "三角洲行动零号大坝物资点路线：按出生点找电脑、医疗与武器箱",
       "url": "https://www.deltagamehub.com/maps/zero-dam-loot-route",
       "publishedAt": "2026-07-21",
-      "notes": "列出普通280、机密278个容器标记及28类容器数量差异。页面数据自报核对于2026-07-21，早于S12；只能作为历史分类基线，不得标记为当前赛季已验证数量或当局刷新数量。"
+      "notes": "列出普通280、机密278个容器标记及28类容器数量差异。页面数据自报核对于2026-07-21，早于S12；只能作为历史分类基线，不得标记为当前赛季已验证数量或当局刷新数量。 本轮重新打开页面核对：普通280、机密278为官方互动地图容器标记快照；普通/机密分项鸟窝22/22、野外物资箱12/12。页面明示标记并非每局必刷，且数据截至2026-07-21、早于S12；不得提升为当前赛季已验证数量或坐标。",
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "thgl-zero-dam-map-update-2026-12-18",
@@ -12437,6 +12439,76 @@
       "routingGuard": "特殊战利品机制候选，未确认模式、未实机核验、无地图配准坐标；所有条目禁止进入常驻资源层、常规路线规划和自动寻路。",
       "sourceAssessment": "turn877553view0为2026-12-07单篇转载攻略；其具体描述明确区分士兵箱与信使战利品箱，但没有明确写出行动/模式名称。BWIKI当前区域索引仅用于确认军营、管道与工地地表区域关系，不佐证士兵箱刷新机制。",
       "notes": "2026-12-20新增特殊战利品机制审计。当前只登记候选与分类边界，不把它当作普通容器或当前常驻资源点。下一步需确认该箱对应的行动/模式及国服当前客户端可见性。"
+    },
+    "zeroDamOfficialMarkerHistoricalBaseline": {
+      "status": "historical-official-map-marker-baseline-not-current-season-validation",
+      "updatedAt": "2026-12-20",
+      "sourceIds": [
+        "delta-game-hub-zero-dam-container-counts-2026-07",
+        "senseos-official-interactive-map-index-2026-11-05"
+      ],
+      "scope": "零号大坝官方互动地图历史图层的分类/数量基准；仅用于查漏与识别模式差异，不导入正式POI",
+      "snapshotDate": "2026-07-21",
+      "reportedTotalMarkers": {
+        "normal": 280,
+        "confidential": 278,
+        "containerKinds": 28
+      },
+      "selectedCategoryCounts": {
+        "birdNest": {
+          "normal": 22,
+          "confidential": 22
+        },
+        "outdoorSupplyBox": {
+          "normal": 12,
+          "confidential": 12
+        },
+        "safe": {
+          "normal": 15,
+          "confidential": 15
+        },
+        "smallSafe": {
+          "normal": 3,
+          "confidential": 5
+        },
+        "computer": {
+          "normal": 17,
+          "confidential": 17
+        },
+        "computerCase": {
+          "normal": 18,
+          "confidential": 20
+        },
+        "weaponCrate": {
+          "normal": 3,
+          "confidential": 4
+        },
+        "medicalSupplyPile": {
+          "normal": 5,
+          "confidential": 7
+        },
+        "locker": {
+          "normal": 13,
+          "confidential": 5
+        },
+        "cementTruck": {
+          "normal": 6,
+          "confidential": 0
+        }
+      },
+      "differencesToWatch": [
+        "普通/机密容器总标记数接近，但部分子类型数量不同，不能共用同一张无模式区分的清单。",
+        "机密行动小保险箱、电脑机箱、武器箱、医疗物资堆标记较普通行动多；储物柜与水泥车则出现明显模式差异。",
+        "普通鸟窝22、野外物资箱12是地图标记数，不是单局刷新数，也不是已完成S12国服实测。"
+      ],
+      "exclusions": [
+        "不将地图标记数解释为每局保证出现数、刷新率或容器内收益。",
+        "不将Genesis赛季旧图层认定为S12当前有效。",
+        "没有逐点坐标数据的类别不生成雷达点位或路线节点。",
+        "不纳入活动专属奖励链、协议箱或地下内容。"
+      ],
+      "routingGuard": "本基准只用于资源类别查漏。所有280/278计数与子类数字均不得进入正式点位库、地图坐标层或自动寻路；必须逐点取得当前国服S12证据并配准后另行审核。",
+      "notes": "本轮重点确认鸟窝与野外物资箱历史标记数，并记录普通/机密模式差异。当前南侧工地和河滩仍缺少逐点S12容器证据；不把区域攻略描述与全图图层总数强行对应。"
     }
   },
   "excludedResearch": [
@@ -12456,7 +12528,7 @@
     "snapshotDate": "2026-12-20",
     "sourceCount": 128,
     "leadCount": 195,
-    "note": "128 sources / 195 formal leads. Rechecked Zero Dam south worksite and maintenance-station surface sweep; current guide supplies area-level search order only, no S12 point-level container evidence or coordinates promoted."
+    "note": "128 sources / 195 formal leads. Added a historical official-map marker baseline for Zero Dam (Normal 280 / Confidential 278, including bird nests 22/22 and outdoor supply boxes 12/12); explicitly pre-S12, not POIs or per-raid spawns."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 128,
