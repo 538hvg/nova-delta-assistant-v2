@@ -95,7 +95,7 @@
       const threshold=35,soft=measured.filter(x=>x.score<threshold);
       lines.push('清晰度估算：成功 '+measured.length+' 张 / 无法分析 '+unavailable+' 张',
         '清晰度偏低候选（暂用阈值 '+threshold+'，需实机样本校准）：'+soft.length+' 张');
-      if(soft.length)lines.push('建议人工复核样本 ID：'+soft.map(x=>x.id).join('、'));
+      if(measured.length)lines.push('各样本清晰度分数：',...measured.map(x=>x.id+'：'+x.score.toFixed(2)+(x.score<threshold?'（建议复核）':'')));
       if(unavailable)lines.push('有 '+unavailable+' 张无法完成清晰度计算，请检查图像是否损坏。');
       if(report.warnings.length)lines.push('需要留意：',...report.warnings.map((v,i)=>(i+1)+'. '+v));
       else lines.push('未发现结构性问题；这不代表标签正确或模型识别准确。');
