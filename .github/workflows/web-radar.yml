@@ -144,6 +144,8 @@ jobs:
         run: node --test web-radar/vision.test.mjs
       - name: Run six-map research lead integrity tests
         run: node --test web-radar/research-leads-validation.test.mjs
+      - name: Validate Zero Dam S12 research ledger safeguards
+        run: node --check web-radar/zero-dam-ledger-validation.mjs && node --test web-radar/zero-dam-ledger-validation.test.mjs
       - name: Validate six-map resource category coverage checklist
         run: node --test web-radar/resource-category-coverage.test.mjs
       - name: Validate six-map raid spawn and extraction audit
