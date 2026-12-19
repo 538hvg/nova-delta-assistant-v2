@@ -782,6 +782,13 @@
       "url": "https://gl.ali213.net/html/2024-9/1496209.html",
       "publishedAt": "2024-09-10",
       "notes": "旧攻略指出游客中心一楼售票办公室需要购买对应钥匙打开；仅用于提示该办公室是门禁房，不记录内部资源。"
+    },
+    {
+      "id": "dfcarry-zero-dam-admin-keycard-rooms-2026-12",
+      "title": "Delta Force Zero Dam Keycard Locations: Administrative District",
+      "url": "https://dfcarry.com/delta-force-zero-dam-keycard-locations",
+      "publishedAt": "2026-12-06",
+      "notes": "近期国际版社区房卡目录将行政辖区列为五个门禁房间，并区分西楼控制室/监视室/医务室与东楼经理室/设备领用室。只用于建立门禁区域排除边界；其版本、模式与国服S12适用性未确认，房间内部容器不导入。"
     }
   ],
   "leads": [
@@ -10162,6 +10169,123 @@
         "桌面刷新面不是容器，不计入容器数量。",
         "锁房内部全部排除；不记录任何内部容器或物资。",
         "所有候选未实机核验、未配准坐标、模式未知，不得进入自动寻路。"
+      ]
+    },
+    "zeroDamAdministrativeAreaTaxonomy": {
+      "status": "regional-floor-and-access-audit-not-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "行政辖区（东楼、西楼及外围）",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "SRC-ZD-004",
+        "SRC-ZD-008",
+        "dfcarry-zero-dam-admin-keycard-rooms-2026-12"
+      ],
+      "referenceOnlyStats": {
+        "publisherMapToolAreaMarkers": 97,
+        "containerTypes": 27,
+        "keycardRequiredMarkers": 20,
+        "checkedAt": "2026-10-10",
+        "warning": "第三方对官方地图工具的读取统计，非单局刷新数量；不同地图工具版本和国服模式未对应。"
+      },
+      "taxonomy": [
+        {
+          "id": "admin-west-wing-2f-monitoring-room",
+          "location": "西楼二楼监视室",
+          "category": "房卡门禁房（内部容器排除）",
+          "status": "excluded",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "社区房卡目录将监视室列为门禁房。房内电脑机箱/服务器等不纳入公共搜刮点。"
+        },
+        {
+          "id": "admin-west-wing-control-room",
+          "location": "西楼调控/控制室",
+          "category": "房卡门禁房（内部容器排除）",
+          "status": "excluded",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "来源对控制室/调控房命名存在差异；暂按门禁房边界处理，不录入内部服务器、电脑或其他物资。"
+        },
+        {
+          "id": "admin-west-wing-infirmary",
+          "location": "西楼医务室",
+          "category": "房间属性待核",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "房卡目录列出医务室，但其他攻略又描述医务室为普通搜刮区域；冲突未解决。暂不作为公共容器点，也不直接标成锁房，需当前客户端确认门禁。"
+        },
+        {
+          "id": "admin-west-wing-2f-public-office-and-corridor",
+          "location": "西楼二楼非门禁办公室/走廊",
+          "category": "公共区候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "区域攻略描述办公室、走廊及卫生间搜刮，但未将每个房间边界与门禁状态逐一对应。只保留区域级检查提醒，不推断容器类型和数量。"
+        },
+        {
+          "id": "admin-east-wing-manager-office",
+          "location": "东楼二楼经理室",
+          "category": "房卡门禁房（内部容器排除）",
+          "status": "excluded",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "近期房卡目录明确列为红卡房。内部保险箱、电脑、手提箱、武器箱等全部排除，不作为公共搜刮路线。"
+        },
+        {
+          "id": "admin-east-wing-equipment-room",
+          "location": "东楼一楼设备领用室",
+          "category": "房卡门禁房（内部容器排除）",
+          "status": "excluded",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "房卡目录及旧攻略均指向门禁区域；房内电脑机箱等不纳入公共点。只允许未来记录门外门牌和开门条件。"
+        },
+        {
+          "id": "admin-east-wing-public-office-area",
+          "location": "东楼非门禁办公室/图书室周边",
+          "category": "公共区候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "存在办公室/图书室及桌面搜索的攻略描述，但与设备领用室、经理室边界尚未完成当前实机核验。桌面散件与可交互容器分开记录。"
+        },
+        {
+          "id": "admin-west-wing-2f-elevator-switch",
+          "location": "西楼二楼电梯拉闸点",
+          "category": "撤离机制交互点（非搜刮容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "mode-dependent-unknown",
+          "notes": "近期地图索引说明西楼二层存在工业电梯拉闸点；属于撤离机制，不计入资源容器。位置和当局可用状态仍以客户端为准。"
+        },
+        {
+          "id": "admin-area-surrounding-grounds",
+          "location": "行政楼外围",
+          "category": "外围资源区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "notes": "官方地图工具区域统计将行政楼与外围分组统计，但97个标记混合不同类别与门禁点；不得把总数分配给外围或公共区。"
+        }
+      ],
+      "rules": [
+        "所有房卡房内部容器与物资排除；仅保留门外门禁信息。",
+        "医务室门禁属性存在来源冲突，先保持待核，不推断公共或锁房。",
+        "西楼二楼电梯拉闸点是撤离机制，不是搜刮容器。",
+        "97个标记、27种类型、20个门禁标记均为地图工具区域统计，不等于单局刷新数量。",
+        "所有候选未校准、未实机核验、模式未知，不得进入自动寻路。"
       ]
     }
   },
