@@ -63,7 +63,7 @@ assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
   source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
   'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
-assert.equal(summary.total, 196, 'the research registry should preserve all collected candidates, including seven Zero Dam electronic-room leads and nine S12-period Tide Prison red-loot candidates');
+assert.equal(summary.total, 195, 'the active research registry should preserve all in-scope candidates, including seven Zero Dam electronic-room leads and nine S12-period Tide Prison red-loot candidates, while excluding the retired underground password-room lead');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
