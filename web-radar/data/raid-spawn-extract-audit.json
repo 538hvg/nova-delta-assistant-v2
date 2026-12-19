@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA 六图本局出生点与撤离点关系审计",
+  "status": "research-audit-not-positioned",
+  "coordinatePolicy": "本文件只记录研究范围、机制与证据状态，不含地图坐标；不得导入为POI，不得仅凭出生点自动判定本局撤离点。本局游戏内撤离面板始终为最终依据。",
+  "rules": [
+    "普通模式出生点可能改变常规撤离点集合；零号大坝、长弓溪谷、AZ3均需按本局出生点与撤离面板分别积累样本。",
+    "出生点名称/编号未与当前赛季底图逐一校准前，只保留候选身份，不生成导航坐标。",
+    "历史样本只描述已记录的出现组合，不等于概率，不覆盖当前局撤离面板。",
+    "模式、赛季、地图必须隔离；AZ3超临界与普通/机密行动不得混用。",
+    "社区攻略中的出生点数量和撤离条件如有冲突，保持待核验，不取平均、不推断。",
+    "潮汐监狱地表出生点与牢区/越狱相关出生统计分开记录；不研究地下通道拓扑。"
+  ],
+  "maps": [
+    {
+      "map": "零号大坝",
+      "spawnAudit": {
+        "normal": {
+          "status": "candidate-found-needs-id-calibration",
+          "candidateCount": 14,
+          "description": "历史候选分为西侧W1-W7、东侧E1-E7；官方点位ID映射和当前S12坐标未校准。 当前点位目录中的14个社区坐标已限制为普通模式候选，不代表S12逐点校准完成。",
+          "sourceScope": "community-and-historical"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "不可直接沿用普通模式出生/撤离关系。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "不可直接沿用普通模式出生/撤离关系。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "候选规律：西区出生可能对应东区隧道常规撤离，东区出生可能对应西区公路常规撤离；公开攻略有此方向线索，但尚未完成S12逐局验证，不是一对一或本局可用性判定。必须以本局撤离面板确认。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        }
+      },
+      "constraints": [
+        "坝顶绳索路线受2026-12-03修复影响，旧路线需复核。",
+        "工业电梯开关条件存在来源冲突。",
+        "point-catalog.json 中的14个社区出生点与4个社区撤离点仅保留为普通模式研究候选（mode=normal）；不得以 mode=all 暗示机密/绝密通用。点位ID、S12底图坐标及逐点撤离关系仍未完成游戏内校准，不能直接用于导航。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "bw-zerodam-normal-exit-lead-2026-09",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D%E6%99%AE%E9%80%9A",
+          "sourceUpdatedAt": "2026-09-06",
+          "claim": "西区出生候选对应东区隧道常规撤离；东区出生候选对应西区公路常规撤离。",
+          "confidence": "historical-community-lead",
+          "verification": "not-verified-for-current-S12",
+          "usePolicy": "仅作为复核线索，不作为本局可用撤离判定；本局是否可用以本局撤离面板为准。"
+        },
+        {
+          "id": "bw-zerodam-normal-exit-lead-current-wiki",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
+          "claim": "当前可见地图档案仍展示14个东西侧出生点与常规撤离的对向关系。",
+          "confidence": "recent-community-reference",
+          "verification": "not-verified-in-game-for-current-S12",
+          "usePolicy": "仅作为复核线索，不作为本局可用撤离判定；本局是否可用以本局撤离面板为准。",
+          "sourceObservedAt": "2026-12-18"
+        },
+        {
+          "id": "bw-zero-dam-normal-conditional-exit-lead-2026-09",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D%E6%99%AE%E9%80%9A",
+          "sourceUpdatedAt": "2026-09-06",
+          "claim": "页面将普通模式条件撤离也按出生阵营区分：维修管道丢包撤离仅东区出生可用；坝顶负重撤离仅西区出生可用。与东西侧常规撤离对向关系分别记录，不把条件撤离误写成全出生点通用。",
+          "confidence": "historical-community-lead",
+          "verification": "not-verified-for-current-S12",
+          "usePolicy": "仅作为当前赛季复核线索；不得自动推导本局可用撤离。最终仍以本局游戏内撤离面板为准。 最终以本局撤离面板为准。"
+        },
+        {
+          "id": "bw-zero-dam-normal-exit-conditions-crosscheck-2026-12-18",
+          "mode": "normal",
+          "sourceType": "community-wiki",
+          "sourceUrl": "https://wiki.biligame.com/deltaoperation2024/%E9%9B%B6%E5%8F%B7%E5%A4%A7%E5%9D%9D",
+          "sourceObservedAt": "2026-12-18",
+          "claim": "近期可见的零号大坝地图档案再次列出14处东西侧出生点，并细分普通模式撤离限制：西区公路常规撤离供东区出生使用，东区隧道常规撤离供西区出生使用；维修管道丢包撤离仅东区出生可用，坝顶负重撤离仅西区出生可用。该资料与既有东西侧对向关系线索一致，但仍属于社区地图档案，不能代替本局撤离面板，也不能把条件撤离误作常规撤离。",
+          "confidence": "recent-community-reference-cross-check",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为普通模式出生侧与撤离类型的查漏线索；不得自动决定本局出口或生成未经坐标校准的导航点。进入对局后仍以本局撤离面板和实际条件提示为准。"
+        }
+      ]
+    },
+    {
+      "map": "长弓溪谷",
+      "spawnAudit": {
+        "normal": {
+          "status": "historical-only-needs-2.0-recheck",
+          "candidateCount": 22,
+          "description": "旧版S11前22个候选出生点，仅作查漏；2.0布局后不可直接复用。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "长弓溪谷2.0调整出生位置与地图布局；旧版S11前22个出生点编号及其对向撤离关系不得直接迁移。S12公开攻略建议进图后按本局地图/撤离列表选择主撤离与备选；目前没有足够国服当前赛季逐点样本，必须以本局游戏内撤离面板为准。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        }
+      },
+      "constraints": [
+        "旧版出生点编号不得当作S12 2.0坐标。",
+        "长弓溪谷水面/船只路线只记录地表通行，不扩展地下通道。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "longbow-2-0-normal-exit-refresh-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://paamu.com/zh-hant/games/delta-force/guides/layali-grove-routes-extraction/",
+          "sourceUpdatedAt": "2026-11-22",
+          "corroboratingSourceUrl": "https://www.deltagamehub.com/maps/longbow-valley-loot-route",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "S12长弓溪谷2.0攻略明确提示出生点已调整，旧影片起点与出口需重新核对，并建议按本局地图选择普通撤离与备选；旧版互动地图仍标注S11前22出生点/8出口，明确不作为2.0当前配置。没有来源足以确认国服当前逐点出生—撤离映射。",
+          "confidence": "current-version-caution-cross-region-guide",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅用于阻止旧版点位和路线误用，不提供出生侧推断或自动撤离指定。普通模式本局可用撤离必须以本局游戏内撤离面板为准；坐标校准前不得启动导航。"
+        }
+      ]
+    },
+    {
+      "map": "巴克什",
+      "spawnAudit": {
+        "normal": {
+          "status": "candidate-found-needs-current-verification",
+          "candidateCount": 11,
+          "description": "历史候选ID：西侧101/102/103/104，东侧201/202/203/205/207/208及108；108未确认，S12重做后需逐点复核。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "S12巴克什2.0重做后，公开资料显示新增/调整巴别塔相关拉闸撤离路线，且不同模式的浴场撤离适用性不同；旧版出口清单不可直接沿用。现无足够国服普通模式逐出生点映射样本，必须按本局游戏内撤离面板及条件提示确认。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        },
+        "classified": {
+          "status": "not-audited",
+          "description": "需单独记录本局撤离列表。"
+        }
+      },
+      "constraints": [
+        "S12巴别塔及区域布局变化，旧开关/路线资料不得直接导航。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "brakkesh-s12-2-0-exit-mode-caution-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://tw.dfcarry.com/delta-force-brakkesh-guide",
+          "sourceUpdatedAt": "2026-12-02",
+          "corroboratingSourceUrl": "https://www.deltagamehub.com/maps/brakkesh-extraction-route",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "S12巴克什2.0资料指出巴别塔区域和撤离结构有改动，并提及浴场拉闸撤离在机密/绝密之间适用性不同；另有旧版地图资料列出11个出生点和旧出口基线。来源不足以建立国服普通模式逐出生点撤离映射，旧版出口配置不得直接套用。",
+          "confidence": "cross-region-current-version-caution",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为版本变更与模式隔离线索；不得将机密/绝密撤离条件套入普通模式，也不得按出生点自动指定撤离。普通模式本局可用撤离必须以本局游戏内撤离面板为准。"
+        }
+      ]
+    },
+    {
+      "map": "航天基地",
+      "spawnAudit": {
+        "normal": {
+          "status": "conflicting-counts-needs-current-CN-S12",
+          "description": "航天基地普通模式当前出生点数量与逐点名单尚未建立。公开资料存在8点与9点两种说法：国内攻略多为旧版8点，互动地图资料列出9个坐标且标注机密/绝密；两者均不足以证明国服当前普通模式配置。禁止用机密/绝密出生点目录代替普通模式。"
+        },
+        "confidential": {
+          "status": "candidate-found-needs-current-verification",
+          "description": "旧候选点列表仅供查漏，模式与坐标仍待当前客户端确认。"
+        },
+        "classified": {
+          "status": "candidate-found-needs-current-verification",
+          "description": "旧候选点列表仅供查漏，模式与坐标仍待当前客户端确认。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "not-audited-mode-specific",
+          "description": "未找到足以确认国服当前普通模式逐局撤离点及出生点对应关系的可靠资料。直升机双闸、试车场丢包、火箭任务等公开条件主要来自机密/绝密攻略，不能直接套入普通模式；必须读取本局撤离面板。"
+        },
+        "confidential": {
+          "status": "needs-current-verification",
+          "description": "直升机双开关、火箭任务撤离等条件需逐局核验；不得用旧攻略替代本局撤离面板。"
+        },
+        "classified": {
+          "status": "needs-current-verification",
+          "description": "特殊撤离条件和等待时间以本局交互/倒计时为准。"
+        }
+      },
+      "constraints": [
+        "航天基地楼层图为自建图层；未校准前不生成跨层路线。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "space-base-s12-normal-spawn-count-conflict-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide-and-interactive-map",
+          "sourceUrl": "https://www.18183.com/gonglue/202601/j8a4btia.html",
+          "sourceUpdatedAt": "2026-01",
+          "corroboratingSourceUrl": "https://www.deltagamehub.com/maps/space-base-high-risk-route",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "secondarySourceUrl": "https://dfcarry.com/tw/delta-force-space-city-guide",
+          "secondarySourceObservedAt": "2026-12-18",
+          "claim": "国内攻略记载航天基地8个出生点；Delta Game Hub资料列出9个出生坐标，但其页面明确该组出生资料适用于机密/绝密；DFCarry近期跨区攻略又记载8个外围出生点。来源在版本、区服与模式上不一致，不能据此确定国服当前普通模式出生点总数或逐点位置。",
+          "confidence": "conflicting-community-data",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为资料冲突提示，不得生成普通模式出生点编号、坐标或导航。普通模式本局出生与撤离以游戏内实际地图和撤离面板为准；不得把机密/绝密数据套入普通模式。"
+        },
+        {
+          "id": "space-base-s12-exit-mode-isolation-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://www.deltagamehub.com/maps/space-base-high-risk-route",
+          "sourceUpdatedAt": "2026-08-22",
+          "corroboratingSourceUrl": "https://www.18183.com/gonglue/202601/j8a4btia.html",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "公开互动地图将直升机双闸、试车场丢包、火箭任务等三类特殊撤离标注在绝密数据中，并明确机密资料未列静态出口；国内攻略的撤离条件也主要基于机密/绝密。没有可靠证据证明这些条件可直接用于国服普通模式。",
+          "confidence": "mode-boundary-corroborated",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "只用于模式隔离与撤离面板校验；不得把直升机双闸、试车场丢包或火箭任务条件默认写入普通模式。普通模式仅按本局游戏内撤离面板规划。"
+        }
+      ]
+    },
+    {
+      "map": "潮汐监狱",
+      "spawnAudit": {
+        "normal": {
+          "status": "conflicting-counts-mode-and-scope-unresolved",
+          "description": "公开资料存在不同统计口径：2025年国内攻略记载14个出生点，但未能证明当前普通模式仍适用；2026年互动地图列出9个出生点，页面标注绝密行动，不能替代普通模式目录。现阶段将地表出生候选与牢区/越狱相关统计分开，不合并为单一总数；国服当前普通模式逐点清单仍待实测。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "需按当前模式单独采集。"
+        },
+        "classified": {
+          "status": "candidate-found-needs-current-verification",
+          "description": "旧攻略候选数与当前模式适用性待核验。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "needs-current-verification",
+          "description": "当前公开资料中的丢包、延迟直升机及管道闸门撤离描述主要来自旧攻略或绝密模式资料，不能证明当前国服普通模式开放条件、人数限制或出生点对应关系。普通模式只按本局游戏内撤离面板和现场交互提示规划；不建立地下通道拓扑。"
+        },
+        "classified": {
+          "status": "needs-current-verification",
+          "description": "官方困难模式管道与直升机撤离需逐局确认；不记录地下通道拓扑。"
+        },
+        "confidential": {
+          "status": "not-audited",
+          "description": "机密模式需独立记录本局撤离面板；不得沿用普通或绝密模式条件。"
+        }
+      },
+      "constraints": [
+        "管道撤离只保留必要操作提示，不建立地下通道网络。",
+        "地表出生与牢区逃生统计分开。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "tide-prison-14-spawn-historical-scope-lead-2026-12",
+          "mode": "normal",
+          "sourceType": "official-media-guide-historical",
+          "sourceUrl": "https://news.17173.com/content/08222025/182702349.shtml",
+          "sourceUpdatedAt": "2025-08-22",
+          "claim": "国内攻略记载潮汐监狱共有14个出生点，分布于监狱内外；该资料年代较早，且没有提供可直接对应当前国服普通模式的完整逐点清单，不能据此确认当前普通模式总数。",
+          "confidence": "historical-count-lead",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "只保留为历史数量线索；不得直接生成当前普通模式出生点编号、坐标或导航。地表出生与牢区/越狱统计分开记录，当前局以实际出生位置为准。"
+        },
+        {
+          "id": "tide-prison-9-spawn-classified-map-lead-2026-12",
+          "mode": "classified",
+          "sourceType": "interactive-map",
+          "sourceUrl": "https://deltagamehub.com/maps/tide-prison-extraction-capacity",
+          "sourceUpdatedAt": "2026-08-22",
+          "sourceObservedAt": "2026-12-18",
+          "claim": "互动地图页面标注绝密行动，列出9个出生点和2个撤离标记，并说明无独立楼层、水路连通及当前服务器验证；该9点目录不能作为国服普通模式出生点清单。",
+          "confidence": "mode-scoped-interactive-map-lead",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为绝密行动资料线索；不得将9点目录套用普通模式，不得据此自动推断普通模式撤离或生成未校准坐标。"
+        }
+      ]
+    },
+    {
+      "map": "AZ3核电站",
+      "spawnAudit": {
+        "normal": {
+          "status": "candidate-found-needs-current-verification",
+          "candidateCount": 14,
+          "description": "普通/机密候选东西各7个，内部ID AZ-W01-07/AZ-E01-07为研究占位符，坐标未校准。"
+        },
+        "confidential": {
+          "status": "candidate-found-needs-current-verification",
+          "candidateCount": 14,
+          "description": "普通/机密候选东西各7个，内部ID仅作研究占位符，坐标未校准。"
+        },
+        "supercritical": {
+          "status": "not-audited-mode-specific",
+          "description": "超临界模式出生/辐射机制必须独立研究，不能套用普通/机密出生点表。"
+        }
+      },
+      "exitAudit": {
+        "normal": {
+          "status": "relationship-samples-required",
+          "description": "普通模式存在东西侧出生与对侧常规撤离的公开攻略线索；尚未完成国服当前赛季逐局验证及逐点映射。不可仅凭出生侧自动指定撤离点，必须以本局游戏内撤离面板为准。"
+        },
+        "confidential": {
+          "status": "relationship-samples-required",
+          "description": "独立于普通模式积累样本；本局撤离面板为准。"
+        },
+        "supercritical": {
+          "status": "dynamic-radiation-origin-dependent",
+          "description": "S12超临界撤离分布与本局随机辐射区来源方向相关；以本局辐射区与撤离面板确认，不能静态映射。"
+        }
+      },
+      "constraints": [
+        "超临界路网、出生和撤离历史与普通/机密完全隔离。",
+        "2026-12-02点位显示修复后需做回归核验。"
+      ],
+      "sourceLeads": [
+        {
+          "id": "az3-normal-opposite-side-exit-lead-2026-12",
+          "mode": "normal",
+          "sourceType": "community-guide",
+          "sourceUrl": "https://www.18183.com/gonglue/202607/m08d2287.html",
+          "sourceUpdatedAt": "2026-07-27",
+          "corroboratingSourceUrl": "https://tw.dfcarry.com/delta-force-az3-guide",
+          "corroboratingSourceObservedAt": "2026-12-18",
+          "claim": "公开攻略线索称AZ3普通模式出生点分布东西两侧，常规撤离倾向出现在出生点对侧；DFCarry近期地图指南亦列出14个出生点并描述对侧常规撤离。该指南标注Garena S12/繁中资料，不能直接证明国服本局点位与撤离激活状态。",
+          "confidence": "cross-region-community-lead",
+          "verification": "not-verified-in-game-for-current-CN-S12",
+          "usePolicy": "仅作为国服当前赛季逐局采样线索；不得仅凭出生侧自动指定撤离点或启动导航。普通模式本局可用撤离必须以本局游戏内撤离面板为准；机密与超临界不得套用。"
+        }
+      ]
+    }
+  ],
+  "nextCollectionProtocol": [
+    "每局进入地图后先记录地图/模式/赛季。",
+    "记录出生点时仅选择已在当前底图校准的出生点；未校准则不强行匹配。",
+    "逐项勾选本局游戏内撤离面板实际显示的可用撤离点。",
+    "确认后才写入历史组合；不足3局只标记样本不足。",
+    "积累样本后只显示出现次数，不称概率；当前局始终优先。"
+  ],
+  "updatedAt": "2026-12-18"
+}

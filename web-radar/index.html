@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08111b"><title>NOVA Web Radar</title>
+<style>
+:root{color-scheme:dark;--bg:#08111b;--panel:#101d2a;--line:#24384a;--muted:#91a6b8;--cyan:#42d7ee;--red:#ff4e5e;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183047 0,#08111b 55%);color:#e8f2f8;font:14px/1.45 system-ui,"Microsoft YaHei",sans-serif}
+header{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#08111beF;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.status{font-size:12px;color:#9bd7c5}.layout{display:grid;grid-template-columns:280px minmax(0,1fr) 280px;gap:12px;padding:12px;max-width:1800px;margin:auto}
+.panel{background:linear-gradient(160deg,#142434,#0d1823);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.panel h3{margin:0 0 12px;font-size:13px;letter-spacing:1px;color:#a9c2d5}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,input,button{font:inherit;color:inherit;background:#0a1520;border:1px solid #2b4358;border-radius:8px;padding:9px;width:100%;min-height:38px}button{cursor:pointer;background:#14283a}button:hover{border-color:var(--cyan)}button.primary{background:#0c5362;border-color:#16899b}button.danger{border-color:#773b48;color:#ff9ca6}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.small{font-size:11px;color:var(--muted)}.map-shell{position:relative;min-height:65vh;background:#09131c;border:1px solid #294154;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.map-shell canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none}.empty{z-index:1;text-align:center;pointer-events:none;padding:20px;color:#91a6b8}.empty b{display:block;color:#d8e8f2;font-size:18px;margin-bottom:8px}.map-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.map-tools button{width:auto;min-height:34px;padding:6px 10px;font-size:12px}.map-tools button.active{border-color:var(--cyan);color:var(--cyan);background:#103341}.point{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #203244}.dot{width:10px;height:10px;border-radius:50%;flex:none}.point .meta{flex:1;min-width:0}.point strong{display:block;font-size:12px}.point small{color:var(--muted)}.point button{width:auto;min-height:28px;padding:3px 8px}.code{font:700 18px ui-monospace,monospace;color:var(--gold);letter-spacing:2px}.syncbox{background:#0a1722;border:1px solid #284256;padding:10px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}.notice{border-left:3px solid var(--gold);padding:8px 10px;background:#2a2418;color:#d9c89e;font-size:11px;margin-top:12px}.pill{display:inline-block;border:1px solid #315168;border-radius:99px;padding:3px 8px;font-size:11px;color:#9dc9dc}.route{color:#b8e9f0;font-size:12px;line-height:1.8}.hide{display:none!important}.conflict-panel{margin:12px;padding:14px;border:1px solid #9b6b2e;border-radius:12px;background:#2a2115}.conflict-panel h3{margin:0 0 8px;color:#ffd27a}.conflict-choice{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;align-items:center;margin:8px 0}.conflict-choice label{margin:0}.conflict-actions{display:flex;gap:8px;margin-top:10px}.conflict-actions button{flex:1}
+@media(max-width:1050px){.layout{grid-template-columns:230px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.right .panel{height:max-content}}
+@media(max-width:680px){header{height:auto;min-height:52px;flex-wrap:wrap;gap:6px;padding:8px 12px}.brand{font-size:12px;letter-spacing:1px}#novaVoiceControls{order:3;width:100%;margin:0;justify-content:flex-end}#syncStatus{font-size:10px}.layout{display:flex;flex-direction:column;padding:8px;gap:8px}.map-shell{min-height:54vh;order:0}.left{order:1}.right{order:2;display:flex;flex-direction:column}.panel{padding:12px}.map-tools{margin-bottom:6px}.left .panel{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.left h3,.left .full{grid-column:1/-1}.left label{margin-top:8px}}
+ .capture-stage{position:relative;width:100%;aspect-ratio:16/9;background:#050a10;border:1px solid #315168;border-radius:8px;overflow:hidden;touch-action:none}
+.capture-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050a10}
+.capture-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+ .map-source{display:inline-flex;align-items:center;width:auto;min-height:34px;padding:6px 10px;border:1px solid #2b6675;border-radius:8px;color:#75d8e7;text-decoration:none;font-size:12px;background:#102a35} .map-source:hover{border-color:var(--cyan)} 
+.research-lead-card{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:8px;background:#0b1722}
+.research-lead-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.research-lead-top strong{font-size:13px;line-height:1.5}
+.research-lead-tag{font-size:10px;white-space:nowrap;color:#ffc857;border:1px solid #6b5427;border-radius:20px;padding:2px 7px}
+.research-lead-description{font-size:12px;line-height:1.55;color:#d5e2ec;margin:7px 0}
+.research-lead-warning{font-size:11px;line-height:1.5;color:#ffc857;margin:6px 0}
+.loot-sample-row{display:flex;gap:9px;align-items:center;padding:7px;border:1px solid #294154;border-radius:8px;background:#0a1722}.loot-sample-row img{width:76px;height:58px;object-fit:contain;background:#050a10;border-radius:5px}.loot-sample-meta{flex:1;min-width:0}.loot-sample-meta strong,.loot-sample-meta small{display:block}.loot-sample-meta small{font-size:10px;color:var(--muted)}.loot-sample-row button{width:auto;min-height:30px;padding:4px 8px}
+.research-lead-use{width:100%;margin-top:7px}
+#researchLeadList{max-height:460px;overflow:auto}
+</style>
+</head>
+<body>
+<header><div class="brand">NOVA <span>WEB RADAR</span> <span class="pill">PC GAME → PHONE RADAR</span></div><div class="status" id="syncStatus">● 正在连接同步服务</div></header>
+<section id="syncConflictPanel" class="conflict-panel hide" aria-live="polite"><h3>同步冲突需要处理</h3><div class="small">两台设备修改了同一张地图。自动覆盖已暂停。请逐张选择保留本机还是服务器版本；备份状态会在下方明确显示。</div><div id="syncConflictBackupStatus" class="small" role="status" style="margin:8px 0;color:#ffc857"></div><div id="syncConflictChoices"></div><div class="conflict-actions"><button id="resolveSyncConflict" class="primary">确认选择并恢复同步</button><button id="keepSyncConflict" class="danger">暂不处理</button></div></section>
+<main class="layout">
+<aside class="left">
+<section class="panel">
+<h3>战区设置 / THEATER</h3>
+<label>地图</label><select id="mapSelect"><option value="全部地图">全部地图（六图并行）</option><option>零号大坝</option><option>长弓溪谷</option><option>巴克什</option><option>航天基地</option><option>潮汐监狱</option><option>AZ3核电站</option></select><label>楼层 / 建筑图层</label><select id="layerSelect"><option value="">全图 / 未选楼层</option></select><div class="small full" id="layerStatus">楼层资源清单加载中…</div>
+<label>底图文件（导入地图截图）</label><input id="mapFile" type="file" accept="image/*">
+<div class="small full">内置整图底图尚未全部部署；若当前地图提示缺失，请导入对应原图。导入底图和点位会同步到配对设备。</div>
+<div class="small full" id="mapAssetStatus">正在检查六张内置底图…</div>
+<label>添加点位类型</label><select id="pointType"><option value="loot">特产大红</option><option value="key">房卡 / 门禁</option><option value="extract">撤离点</option><option value="spawn">出生点</option><option value="landmark">地标</option><option value="player">当前位置</option></select>
+<label>重点分类</label><select id="pointCategory"><option value="valuable">特产大红刷新点</option><option value="card">刷卡点 / 房卡房间</option><option value="outdoor">露天刷新点</option><option value="other">其他 / 辅助点位</option></select>
+<label>刷新机制</label><select id="spawnBehavior"><option value="unknown">未知 / 待核实</option><option value="fixed">固定刷新位置</option><option value="random">随机刷新范围</option><option value="chance">概率刷新</option></select>
+<label>点位名称</label><input id="pointName" placeholder="例如：卫星楼 / 房卡门 / 野外刷新区">
+<label>行动难度</label><select id="pointMode"><option value="all">通用 / 未区分</option><option value="normal">普通</option><option value="confidential">机密</option><option value="classified">绝密</option><option value="supercritical">超临界（仅 AZ3）</option></select>
+<label>楼层 / 区域层</label><input id="pointFloor" placeholder="例如：地面 / B1 / 1F / 2F">
+<label>细分类 / 物资名称</label><input id="pointSubtype" placeholder="例如：保险柜 / 高级储物箱 / 密码房">
+<label>开启条件 / 备注</label><input id="pointCondition" placeholder="例如：需房卡、拉闸、丢弃背包">
+<label>点位来源 / 核验状态</label><input id="pointSource" placeholder="来源链接或截图说明">
+<select id="pointStatus"><option value="unverified">待核验</option><option value="community">社区资料</option><option value="verified">已实测核验</option></select>
+<label class="full"><input id="autoVisitEligible" type="checkbox" style="width:auto;min-height:0;margin-right:6px">允许自动确认访问（仅精确单体容器 / 门禁点）</label>
+<div class="small full">刷新区域、随机刷新范围、整栋建筑和大红候选区不要勾选；默认关闭。</div>
+<button class="primary full" id="placeMode">地图点选：关闭</button>
+<div class="row full" style="margin-top:8px"><button id="setPlayer">设为当前位置</button><button id="clearMap" class="danger">清空本图点位</button></div>
+<div class="notice full">当前版本不内置未经校准的游戏坐标。导入对应地图底图后，点选标记才会成为你的地图坐标。</div>
+<div class="notice full" id="catalogCoverage">外部资料覆盖统计加载中…</div>
+</section>
+<section class="panel full" id="pcCapturePanel" style="display:none;margin-top:12px">
+<h3>电脑游戏采集 / PC CAPTURE</h3>
+<div class="small">仅在电脑本机选择游戏窗口。画面和小地图裁剪只在本机浏览器处理，不上传手机；识别结果通过局域网发送到手机。</div>
+<div class="row" style="margin-top:10px"><button class="primary" id="captureStart">选择游戏窗口</button><button id="captureStop" disabled>停止采集</button></div>
+<div class="row" style="margin-top:8px"><button id="roundReset">新对局 / 重置定位</button><span class="small">同一地图重新开局时点击，清除上一局追踪状态，保留地图校准。</span></div>
+<div class="capture-stage" id="captureStage" style="display:none;margin-top:10px">
+<video id="captureVideo" autoplay muted playsinline></video>
+<canvas id="captureCrop"></canvas>
+</div>
+<div class="small" id="captureStatus" style="margin-top:8px">尚未选择窗口。点击后在系统弹窗中选择《三角洲行动》窗口或游戏所在显示器。</div>
+<div class="small" id="cropStatus">小地图区域：未框选</div>
+<div class="small" id="cropFrameStatus">小地图实时预览：等待框选区域</div><canvas id="minimapPreview" width="320" height="240" style="display:block;width:100%;max-width:320px;aspect-ratio:4/3;background:#050a10;border:1px solid #315168;border-radius:8px;margin-top:8px;cursor:crosshair"></canvas>
+<div class="row" style="margin-top:8px"><button id="calibrationStart">添加地图校准锚点</button><button id="calibrationReset" class="danger">清除校准</button></div>
+<div class="small" id="calibrationStatus">校准未建立。至少添加 3 组不共线对应地标：先点此按钮，再点小地图地标，最后点完整地图上的同一地标。</div>
+<button id="cropReset" style="margin-top:8px" disabled>清除框选</button>
+<div class="notice">浏览器会弹出系统授权窗口，必须由你亲自选择共享窗口。建议先用无边框窗口模式；独占全屏能否捕获取决于系统和显卡驱动。</div>
+<section class="panel" id="lootSamplePanel" style="margin-top:12px">
+<h3>高价值物资样本采集 / LOOT LABELING</h3>
+<div class="small">从当前共享游戏画面截取物品卡片，人工标记品质。截图只在电脑本机处理；不会上传、不会自动拾取，也不识别价格。</div>
+<canvas id="lootSamplePreview" width="640" height="360" aria-label="拖动框选物品卡片截图区域" style="display:block;width:100%;max-width:640px;aspect-ratio:16/9;background:#050a10;border:1px solid #315168;border-radius:8px;margin-top:8px;touch-action:none;cursor:crosshair"></canvas><div class="small">在上方实时画面里，用鼠标拖动框住物品卡片；下方百分比会自动更新，也可以手动微调。</div>
+<div class="row" style="margin-top:8px"><div><label for="lootCropX">截图 X (%)</label><input id="lootCropX" type="number" min="0" max="99" value="25"></div><div><label for="lootCropY">截图 Y (%)</label><input id="lootCropY" type="number" min="0" max="99" value="20"></div></div>
+<div class="row"><div><label for="lootCropW">截图宽度 (%)</label><input id="lootCropW" type="number" min="1" max="100" value="50"></div><div><label for="lootCropH">截图高度 (%)</label><input id="lootCropH" type="number" min="1" max="100" value="55"></div></div>
+<label for="lootSampleLabel">人工品质标签</label><select id="lootSampleLabel"><option value="gold">金色</option><option value="red">红色</option><option value="other">其他</option><option value="uncertain">无法确定</option></select>
+<div class="row" style="margin-top:8px"><button class="primary" id="lootSampleCapture">截取当前画面并标记</button><button id="lootSampleExport" disabled>导出样本 JSON</button></div>
+<div class="row" style="margin-top:6px"><button id="lootSampleAudit" disabled>检查样本质量并划分数据集</button><button id="lootSampleReportExport" disabled>导出质量报告</button></div><div id="lootSampleAuditResult" class="small" role="status" style="margin-top:8px"></div>
+<div class="small" id="lootSampleStatus" role="status" style="margin-top:8px">等待游戏窗口共享。默认截取画面中央偏右区域；可按物品卡片位置调整百分比。</div>
+<div class="small" style="margin-top:6px">当前样本：<strong id="lootSampleCount">0/100</strong>。样本暂存于当前页面内存，刷新或关闭页面会丢失；每轮采集后请导出备份。</div>
+<div id="lootSampleList" style="margin-top:8px;display:grid;gap:8px"></div>
+</section>
+</section>
+</aside>
+<section>
+<div class="map-tools"><a class="map-source" href="https://df.qq.com/cp/a20240729directory/" target="_blank" rel="noopener noreferrer">官方地图坐标核验 ↗</a><button id="zoomIn">＋ 放大</button><button id="zoomOut">－ 缩小</button><button id="fit">适应屏幕</button><button id="routeBtn" class="active">规划多目标路线</button><button id="exportBtn">导出数据</button><button id="importBtn">导入数据</button><input id="dataFile" class="hide" type="file" accept="application/json"><button id="importCatalogBtn">导入点位库</button><input id="catalogFile" class="hide" type="file" accept="application/json"><button id="exportCatalogBtn">导出点位库</button></div>
+<div class="row" style="gap:12px;flex-wrap:wrap;padding:8px 2px"><label><input type="checkbox" id="filterValuable" checked> 大红刷新</label><label><input type="checkbox" id="filterCard" checked> 刷卡点</label><label><input type="checkbox" id="filterOutdoor" checked> 露天刷新</label><span class="small">其他辅助点位始终显示</span></div>
+<div class="map-shell" id="mapShell"><canvas id="radar"></canvas><div class="empty" id="empty"><b>等待导入地图底图</b>导入官方或自制俯视地图图片后，在地图上点选出生点、资源点和目标</div></div>
+<div class="small" id="mapCoordinateStatus" role="status" style="padding:6px 2px;color:#ffc857">地图坐标操作暂不可用：等待有效底图。</div>
+<div class="small" style="padding:8px 2px">操作：滚轮缩放 · 拖动平移 · 开启“地图点选”后点击添加标记 · 点标记可选中</div>
+</section>
+<aside class="right">
+<section class="panel">
+<h3>目标清单 / OBJECTIVES</h3><div id="pointList"><div class="small">还没有点位。先导入地图，再添加点位。</div></div>
+<h4 style="margin:12px 0 6px;font-size:12px;color:#a9c2d5">本局出生 / 撤离确认</h4>
+<label for="raidSpawn">本局出生点（匹配历史撤离规律）</label><select id="raidSpawn"><option value="">未确认 / 不适用</option></select>
+<div class="small">出生点不会自动推断撤离点；不同出生点可能对应不同常规撤离组合。NOVA按同地图、模式、赛季和出生点的历史频率排列候选；不会自动判定本局可用性，本局游戏内撤离列表才是最终依据。</div>
+<label>本局游戏内显示的可用撤离点（逐项勾选）</label><div id="raidExitChecks" class="small">先标记当前地图的撤离点。</div>
+<div class="row" style="margin-top:8px"><button id="raidContextConfirm" class="primary">确认本局撤离清单</button><button id="raidContextClear" title="本局结束后点击；清除后下一次确认会建立新的对局历史样本">结束本局 / 开始下一局</button></div>
+<div id="raidContextStatus" class="small" style="margin-top:8px">尚未确认本局撤离清单；路线终点仅为地图候选点。</div><div class="small">每局结束后请点“结束本局 / 开始下一局”，再确认下一局撤离清单；否则重复确认会更新当前对局记录，不会增加历史样本数。</div>
+<div class="syncbox" style="margin-top:8px"><strong style="font-size:12px">出生点 → 撤离历史（仅作提示）</strong><div id="raidExitHistoryStatus" class="small" style="margin-top:6px">尚无历史样本。每局确认后会自动积累；不会替代本局撤离列表。</div></div>
+<label for="routeEndpoint">撤离终点（必选）</label><select id="routeEndpoint"><option value="">先选择一个当前楼层撤离点</option></select><div class="small">路线会把所选撤离点固定为最后一站；未核实的跨楼层通道不会自动加入路线。</div><div class="row" style="margin-top:10px"><button id="routeBuild" class="primary">生成路线</button><button id="routeClear">清除路线</button></div><div id="routeText" class="route" style="margin-top:8px">路线尚未生成</div><div id="routeProgress" class="small" aria-live="polite" style="margin-top:6px">尚未规划路线</div>
+</section>
+<section class="panel">
+<h3>可通行路网 / WALKABLE ROUTE GRAPH</h3>
+<div class="small">先把当前底图上已经定位的点位同步为路网节点，再逐段添加道路。只有勾选“已实测核实”的道路才会进入 A* 自动寻路；未核实道路只保存、不导航。</div>
+<div class="row" style="margin-top:8px"><select id="routeGraphMode"><option value="normal">普通</option><option value="confidential">机密</option><option value="classified">绝密</option><option value="supercritical">超临界</option></select><input id="routeGraphSeason" value="S12" maxlength="64" aria-label="赛季" placeholder="赛季，例如 S12"></div>
+<div class="row" style="margin-top:8px"><button id="routeGraphLoad">加载当前路网</button><button id="routeGraphSyncNodes" class="primary">同步当前图层点位</button></div>
+<div id="routeGraphStatus" class="small" style="margin-top:8px">尚未加载路网。路网按地图、模式、赛季分别保存。</div>
+<label>道路起点</label><select id="routeGraphFrom"></select>
+<label>道路终点</label><select id="routeGraphTo"></select>
+<label>道路基础代价（归一化距离单位）</label><input id="routeGraphCost" type="number" min="0.0001" max="100000" step="0.01" value="0.1">
+<label>地形代价</label><input id="routeGraphTerrain" type="number" min="0" max="100000" step="0.01" value="0">
+<label>危险区域代价</label><input id="routeGraphDanger" type="number" min="0" max="100000" step="0.01" value="0">
+<label><input id="routeGraphVerified" type="checkbox"> 已在游戏中实测核实这段道路</label>
+<label>道路来源 / 备注</label><input id="routeGraphSource" maxlength="500" placeholder="例如：本局实测 / 官方地图地标核对">
+<button id="routeGraphAddEdge" class="primary">添加道路连接</button>
+<div id="routeGraphEdges" class="small" style="margin-top:10px">暂无道路连接</div>
+</section>
+<section class="panel">
+<h3>跨楼层通道 / FLOOR CONNECTIONS</h3>
+<div class="small">把两个不同楼层的已标记点连接起来。只有勾选“已核实”的通道才会参与跨楼层寻路。</div>
+<label>起点（楼层 A）</label><select id="transitionFrom"></select>
+<label>终点（楼层 B）</label><select id="transitionTo"></select>
+<label>通道类型</label><select id="transitionKind"><option value="stairs">楼梯</option><option value="elevator">电梯</option><option value="ladder">梯子</option><option value="passage">楼层通道 / 入口</option><option value="other">其他</option></select>
+<label>通行代价（相对值）</label><input id="transitionCost" type="number" min="0" max="100000" step="0.1" value="1">
+<label><input id="transitionVerified" type="checkbox"> 已在游戏中核实这条通道</label>
+<button id="transitionAdd" class="primary">添加楼层连接</button>
+<div id="transitionList" class="small" style="margin-top:10px">暂无跨楼层连接</div>
+<div class="row" style="margin-top:8px"><button id="layerRouteBuild">测试跨楼层路线</button></div>
+<div id="layerRouteText" class="route" style="margin-top:8px">选择起点和终点后测试</div>
+</section>
+<section class="panel">
+<h3>设备同步 / DEVICE LINK</h3><div class="small">电脑运行雷达服务和游戏采集端；手机只负责显示雷达。两台设备连接同一 Wi-Fi，手机打开电脑地址并输入配对码。</div>
+<div class="syncbox"><div class="small">本机配对码</div><div class="code" id="pairCode">读取中…</div><div class="small" id="addresses">正在获取电脑访问地址…</div></div>
+<label>输入电脑配对码（手机端）</label><div class="row"><input id="pairInput" placeholder="8 位配对码" inputmode="numeric"><button id="pairBtn">配对</button></div>
+<div class="small" id="deviceInfo" style="margin-top:8px">同步状态：等待服务连接</div>
+<div class="notice">仅建议在可信的家庭 / 局域网使用。配对码不要发给陌生人。服务停止后，局域网同步也会停止。</div>
+</section>
+</aside>
+</main>
+<script src="/map-coordinate-guard.js"></script>
+<script src="/route-planner.js"></script><script src="/route-progress.js"></script>
+<script src="/auto-visit-tracker.js"></script>
+<script src="/raid-exit-context.js"></script>
+<script src="/raid-exit-history.js"></script>
+<script src="/route-graph-store.js"></script>
+<script src="/walkable-route-graph.js"></script>
+<script src="/floor-transition-graph.js"></script>
+<script src="/route-path-builder.js"></script>
+<script src="/calibration-store.js"></script>
+<script src="/layer-image-validation.js"></script>
+<script src="/vision.js"></script>
+<script src="/point-catalog.js"></script><script src="/resource-coverage.js"></script>
+<script src="/workspace-merge.js"></script><script src="/sync-conflict-resolution.js"></script>
+<script src="/sync-retry.js"></script>
+<script src="/workspace-draft-store.js"></script>
+<script src="/research-leads-ui.js"></script>
+<script src="/voice-ui.js"></script>
+<script src="/audio-analysis.js"></script><script src="/loot-observation.js"></script><script src="/loot-audit.js"></script><script src="/loot-split.js"></script><script src="/loot-observation-ui.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), canvas=$('radar'),ctx=canvas.getContext('2d');
+const colors={loot:'#ff4e5e',key:'#ffc857',extract:'#52d6a5',spawn:'#65b8ff',landmark:'#b9a2ff',player:'#42d7ee'};
+const MAP_ASSETS={'零号大坝':'/maps/zero-dam.jpg','长弓溪谷':'/maps/longbow-valley.jpg','巴克什':'/maps/bakhsh.jpg','航天基地':'/maps/space-city.jpg','潮汐监狱':'/maps/tide-prison.jpg','AZ3核电站':'/maps/az3-nuclear-plant.jpg'};
+let state={map:'零号大坝',maps:{},points:[],route:[],player:null},image=null,imageLoadGeneration=0,scale=1,offset={x:0,y:0},placing=false,routeMode=true,selected=null,drag=null,sourceId=crypto.randomUUID?.()||String(Math.random());
+const imageCoordinateKeyCache=new WeakMap();const telemetryLosses=new Map();const autoVisitTracker=window.NovaAutoVisitTracker?.createAutoVisitTracker();
+let layerManifest=[];let layerAssetStatus=new Map(),layerImageLoadState='none';
+function activeLayer(){return layerManifest.find(x=>x.id===current().layerId&&x.map===state.map)||null}
+function imageSourceIdentity(src){const value=String(src||'');if(value.startsWith('data:'))return 'data:'+value.length+':'+hashImageText(value);try{const url=new URL(value,location.href);return url.pathname+url.search}catch{return value}}
+function hashImageText(value){let hash=2166136261;for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619)}return (hash>>>0).toString(16)}
+function hashImagePixels(img){try{const sample=document.createElement('canvas');sample.width=24;sample.height=24;const sampleCtx=sample.getContext('2d',{willReadFrequently:true});sampleCtx.drawImage(img,0,0,24,24);const pixels=sampleCtx.getImageData(0,0,24,24).data;let hash=2166136261;for(let i=0;i<pixels.length;i++){hash^=pixels[i];hash=Math.imul(hash,16777619)}return (hash>>>0).toString(16)}catch{return 'unavailable'}}
+function currentCoordinateImageKey(){const img=baseImage();if(!img||!img.naturalWidth||!img.naturalHeight)return '';const cached=imageCoordinateKeyCache.get(img);if(cached?.map===state.map)return cached.key;const loadedSource=imageSourceIdentity(img.currentSrc||img.src||'');const layer=activeLayer()||layerManifest.find(item=>item.map===state.map&&imageSourceIdentity(item.image)===loadedSource);let key;if(layer)key=window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||'';else key='map:'+JSON.stringify({map:state.map,image:loadedSource,width:img.naturalWidth,height:img.naturalHeight,pixels:hashImagePixels(img)});imageCoordinateKeyCache.set(img,{map:state.map,key});return key}
+function pointBelongsToCurrentImage(point){return window.NovaMapCoordinateGuard?.pointBelongsToImage(point,currentCoordinateImageKey())===true}
+function playerOnCurrentImage(){return pointBelongsToCurrentImage(state.player)?state.player:null}
+function pendingImagePointCount(){const id=current().layerId||'';return state.points.filter(p=>(p.layerId||'')===id&&!pointBelongsToCurrentImage(p)).length}
+function autoVisitCandidatePoints(){const requestedMode=$('routeGraphMode')?.value||'normal',activeMode=requestedMode==='supercritical'&&state.map!=='AZ3核电站'?'normal':requestedMode;return state.points.filter(point=>(point.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(point)&&window.NovaPointCatalog?.pointMatchesMode(point,activeMode,state.map)===true)}
+ function visiblePoints(){const id=current().layerId||'',imageKey=currentCoordinateImageKey(),requestedMode=$('routeGraphMode')?.value||'normal',activeMode=requestedMode==='supercritical'&&state.map!=='AZ3核电站'?'normal':requestedMode;return state.points.filter(p=>{if((p.layerId||'')!==id||window.NovaMapCoordinateGuard?.pointBelongsToImage(p,imageKey)!==true||window.NovaPointCatalog?.pointMatchesMode(p,activeMode,state.map)!==true)return false;if(p.type!=='loot'&&p.type!=='key')return true;const category=p.category||'other';if(category==='valuable')return $('filterValuable').checked;if(category==='card')return $('filterCard').checked;if(category==='outdoor')return $('filterOutdoor').checked;return true})}
+async function loadLayerManifest(){try{const [r,a]=await Promise.all([fetch('/maps/layers.manifest.json'),fetch('/api/layer-assets')]);if(!r.ok)throw Error('HTTP '+r.status);const v=await r.json();if(v.schemaVersion!==1||!Array.isArray(v.layers))throw Error('manifest schema mismatch');layerManifest=v.layers;if(a.ok){const status=await a.json();layerAssetStatus=new Map((status.layers||[]).map(item=>[item.id,item]));}refreshLayerOptions();loadImage();list();draw()}catch(e){$('layerStatus').textContent='楼层清单未加载：'+e.message+'；仍可使用全图模式'}}
+function refreshLayerOptions(){const select=$('layerSelect'),selected=current().layerId||'',layers=layerManifest.filter(x=>x.map===state.map);select.innerHTML='<option value="">全图 / 未选楼层</option>';layers.forEach(x=>{const o=document.createElement('option'),asset=layerAssetStatus.get(x.id);o.value=x.id;o.textContent=x.building+' · '+x.floor+'（'+x.width+'×'+x.height+'）'+(asset?.available?'':' · 图片未部署');select.append(o)});select.value=layers.some(x=>x.id===selected)?selected:'';if(select.value!==selected)current().layerId='';const layer=activeLayer(),available=layers.filter(x=>layerAssetStatus.get(x.id)?.available).length;$('layerStatus').textContent=layers.length?'已登记 '+layers.length+' 个楼层，其中图片 '+available+'/'+layers.length+' 张可用'+(layer?'；当前：'+layer.building+' '+layer.floor+(layerAssetStatus.get(layer.id)?.available?'，图片已部署':'，图片文件尚未部署'):'；请选择楼层查看独立底图。'):'当前地图暂无已登记楼层图层'}
+let catalogReferenceStats=[],bundledPointCatalog=null,resourceCoverageChecklist=null;
+let pin=new URLSearchParams(location.search).get('room')||'',eventSource=null,syncRevision=0,remoteApplying=false,saveTimer=null,retryTimer=null,connectRetryTimer=null,connectRetryAttempt=0,telemetryExpiryTimer=null,localEditVersion=0,lastDraftSnapshot=null,syncInFlight=false,retryRequested=false,syncRetryAttempt=0,dirtyMapNames=new Set(),draftWriteQueue=Promise.resolve(),conflictBlocked=false,activeConflictSnapshot=null;
+function current(){if(!state.maps[state.map])state.maps[state.map]={image:null,points:[],route:[],routePath:[],player:null,transitions:[],routeGraphs:[],raidContext:null,raidExitHistory:[],raidSessionId:null,raidSessionKey:null};if(!Array.isArray(state.maps[state.map].transitions))state.maps[state.map].transitions=[];if(!Array.isArray(state.maps[state.map].visitedPointIds))state.maps[state.map].visitedPointIds=[];if(!Array.isArray(state.maps[state.map].routePath))state.maps[state.map].routePath=[];if(!Array.isArray(state.maps[state.map].routeGraphs))state.maps[state.map].routeGraphs=[];if(!Array.isArray(state.maps[state.map].raidExitHistory))state.maps[state.map].raidExitHistory=[];return state.maps[state.map]}
+function updateCatalogCoverage(){const ref=catalogReferenceStats.find(item=>item.name===state.map);const local=current().points.length,usable=local-pendingImagePointCount(),pending=pendingImagePointCount();const basis=ref?.coordinateReference?'；坐标基准 '+ref.coordinateReference.imageWidth+'×'+ref.coordinateReference.imageHeight+'，需同图或重新校准':'';let audit='资源分类清单尚未加载';if(resourceCoverageChecklist){try{const summary=window.NovaResourceCoverage.summarizeResourceCoverage(resourceCoverageChecklist,bundledPointCatalog,state,state.map),s=summary.statusCounts;audit='资源分类 '+summary.categoryTotal+' 类：有候选线索 '+s.candidate_found+' 类、待当前版本核验 '+s.needs_current_verification+' 类、已审计 '+summary.verifiedCategories+' 类、尚未审计/启动 '+summary.unstartedCategories+' 类';}catch(error){audit='资源分类审计不可用：'+error.message}}$('catalogCoverage').textContent=audit+'；NOVA 坐标库 '+(bundledPointCatalog?.records.filter(point=>point.map===state.map).length??0)+' 条参考记录；本机点位 '+local+' 条（绑定当前图片 '+usable+'，待重新定位 '+pending+'）'+basis+'。外部统计和文字线索不是已导入坐标，未绑定点位不显示、不参与路线。'}
+async function loadBundledCatalog(){try{const [response,coverageResponse]=await Promise.all([fetch('/data/point-catalog.json'),fetch('/data/resource-category-coverage.json')]);if(!response.ok)throw Error('catalog unavailable');const data=await response.json();bundledPointCatalog=window.NovaPointCatalog.validateCatalog(data);catalogReferenceStats=Array.isArray(data.maps)?data.maps:[];if(coverageResponse.ok){const checklist=await coverageResponse.json();resourceCoverageChecklist=checklist;}updateCatalogCoverage();}catch(error){$('catalogCoverage').textContent='点位目录/资源清单暂不可用：'+error.message+'；NOVA 当前点位 '+current().points.length+' 条。'}}
+function mergeBundledCatalog(){if(!bundledPointCatalog)return 0;const result=window.NovaPointCatalog.mergeCatalog(state,bundledPointCatalog,layerManifest);if(result.added){state=result.workspace;syncCurrent();list();updateCatalogCoverage();draw();scheduleSync()}return result.added}
+
+function syncCurrent(){const m=current();state.points=m.points;state.route=m.route;state.routePath=m.routePath||[];state.player=m.player}
+function saveCurrent(){const m=current();m.points=state.points;m.route=state.route;m.routePath=state.routePath||[];m.player=state.player}
+function resize(){const r=$('mapShell').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
+function baseImage(){return image}
+let lastRouteVoiceAnnouncementKey='';
+function updateRouteProgress(){
+ const el=$('routeProgress');if(!el||!window.NovaRouteProgress)return;
+ const message=$('routeText').textContent;
+ const trackingState=/^PC定位(信号已丢失|已丢失|暂不可用)/.test(message)?'lost':'available';
+ const progress=window.NovaRouteProgress.deriveRouteProgress({points:state.points,routeIds:state.route,visitedIds:current().visitedPointIds||[],trackingState,hasPosition:!!playerOnCurrentImage()});
+ // Publish the same derived state used by the progress panel so voice answers never guess or parse display text.
+ const visitedIds=new Set(current().visitedPointIds||[]);
+ const visitedPoints=state.points.filter(point=>visitedIds.has(point.id)&&['loot','key'].includes(point.type)).map(point=>({id:point.id,name:point.name||'未命名点位'}));
+ const layer=activeLayer();
+ const mode=$('routeGraphMode')?.value||'normal';
+ const raidIdentity={map:state.map,mode:mode==='supercritical'&&state.map!=='AZ3核电站'?'normal':mode,season:$('routeGraphSeason')?.value.trim()||''};
+ const raidPoints=state.points.filter(point=>(point.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(point)&&(point.mode==null||point.mode==='all'||point.mode===raidIdentity.mode));
+ const raidExitState=window.NovaRaidExitContext?.availableExits(raidPoints,current().raidContext,raidIdentity)||{status:'unconfirmed',exits:[]};
+ window.NovaRouteStatus={status:progress.status,trackingState,hasPosition:!!playerOnCurrentImage(),map:state.map,floor:layer?{building:layer.building,floor:layer.floor,label:layer.building+' '+layer.floor}:null,layerSelected:!!layer,raidExitStatus:raidExitState.status,raidExits:(raidExitState.exits||[]).map(point=>({id:point.id,name:point.name||'未命名撤离点'})),nextPoint:progress.nextPoint?{id:progress.nextPoint.id,name:progress.nextPoint.name}:null,extraction:progress.extraction?{id:progress.extraction.id,name:progress.extraction.name}:null,remainingObjectives:progress.remainingObjectives,visitedCount:progress.visitedCount,visitedPoints,routeStopCount:progress.routeStopCount};
+ const next=progress.nextPoint?'下一站：'+progress.nextPoint.name:'暂无下一站';
+ const extraction=progress.extraction?' · 最终撤离：'+progress.extraction.name:'';
+ el.textContent=progress.label+' · 已访问 '+progress.visitedCount+' 个物资 / 门禁点 · 待完成目标 '+progress.remainingObjectives+' 个 · '+next+extraction;
+ // Speak only when the execution state or next stop changes; redraws must stay silent.
+ let announcementKey='';
+ let announcement='';
+ if(progress.status==='position-lost'){
+  announcementKey='position-lost';
+  announcement='PC定位中断，当前路线目标和最终撤离点已保留。';
+ }else if(progress.status==='navigating'&&progress.nextPoint){
+  announcementKey='navigating:'+progress.nextPoint.id;
+  announcement='下一站，'+progress.nextPoint.name+'。';
+ }else if(progress.status==='extraction-next'&&progress.extraction){
+  announcementKey='extraction-next:'+progress.extraction.id;
+  announcement='物资目标已完成，下一站是最终撤离点，'+progress.extraction.name+'。';
+ }
+ if(!announcementKey){lastRouteVoiceAnnouncementKey='';return}
+ if(announcementKey!==lastRouteVoiceAnnouncementKey){
+  lastRouteVoiceAnnouncementKey=announcementKey;
+  window.NovaVoiceUI?.say?.(announcement,'navigation');
+ }
+}
+function draw(){
+ updateRouteProgress();
+ updateMapCoordinateStatus();
+ const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#09131c';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#1a2b38';ctx.lineWidth=1;for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ const img=baseImage();let rect=null;if(img){const fit=Math.min(w/img.width,h/img.height),s=fit*scale,iw=img.width*s,ih=img.height*s;rect={x:(w-iw)/2+offset.x,y:(h-ih)/2+offset.y,w:iw,h:ih};ctx.globalAlpha=.96;ctx.drawImage(img,rect.x,rect.y,rect.w,rect.h);ctx.globalAlpha=1}
+ const pos=p=>rect?{x:rect.x+p.x*rect.w,y:rect.y+p.y*rect.h}:{x:p.x*w,y:p.y*h};
+ const shownPoints=visiblePoints(),activePlayer=playerOnCurrentImage();
+ if(state.routePath?.length||state.route.length){ctx.strokeStyle='#42d7ee';ctx.lineWidth=3;ctx.setLineDash(state.routePath?.length?[]:[8,5]);ctx.beginPath();let started=false;const routeIds=state.routePath?.length?state.routePath:state.route;const origin=(activePlayer&&(activePlayer.layerId||'')===(current().layerId||''))?activePlayer:shownPoints.find(p=>p.type==='spawn');if(origin&&!state.routePath?.length){const a=pos(origin);ctx.moveTo(a.x,a.y);started=true}routeIds.forEach(id=>{const p=state.points.find(q=>q.id===id&&(q.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(q));if(!p)return;const a=pos(p);if(started)ctx.lineTo(a.x,a.y);else{ctx.moveTo(a.x,a.y);started=true}});ctx.stroke();ctx.setLineDash([])}
+ shownPoints.forEach(p=>{const a=pos(p),c=colors[p.type]||'#fff';ctx.beginPath();ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=12;ctx.arc(a.x,a.y,p.id===selected?9:6,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#07111a';ctx.lineWidth=2;ctx.stroke();ctx.font='12px system-ui';ctx.fillStyle='#fff';ctx.fillText(p.name||'未命名',a.x+10,a.y-9)});
+ if(activePlayer&&(activePlayer.layerId||'')===(current().layerId||'')){const a=pos(activePlayer);ctx.strokeStyle='#42d7ee';ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x,a.y,14,0,Math.PI*2);ctx.stroke();if(Number.isFinite(state.player.heading)){const angle=(state.player.heading-90)*Math.PI/180,tip=22,base=9;ctx.beginPath();ctx.moveTo(a.x+Math.cos(angle)*tip,a.y+Math.sin(angle)*tip);ctx.lineTo(a.x+Math.cos(angle+2.45)*base,a.y+Math.sin(angle+2.45)*base);ctx.lineTo(a.x+Math.cos(angle-2.45)*base,a.y+Math.sin(angle-2.45)*base);ctx.closePath();ctx.fillStyle='#ff4058';ctx.fill();}const isLive=activePlayer.source==='PC游戏画面';ctx.fillStyle=isLive?'#42d7ee':'#ffc857';ctx.fillText(isLive?'PC实时':'手动估算',a.x+14,a.y+4)}
+ $('empty').classList.toggle('hide',!!img);
+}
+function mapCoordinateMode(){return window.NovaMapCoordinateGuard?.getMapCoordinateMode({imageLoaded:!!baseImage(),layerSelected:!!activeLayer(),layerImageLoadState})||'blocked-no-image'}
+function mapCoordinatesReady(){return window.NovaMapCoordinateGuard?.canUseMapCoordinates({imageLoaded:!!baseImage(),layerSelected:!!activeLayer(),layerImageLoadState})===true}
+function updateMapCoordinateStatus(){const el=$('mapCoordinateStatus');if(!el)return;const layer=activeLayer(),mode=mapCoordinateMode();if(mode==='blocked-no-image')el.textContent='地图坐标操作已锁定：当前没有可用底图，空白网格不能生成地图坐标。';else if(mode==='blocked-layer-image')el.textContent='地图坐标操作已锁定：当前楼层图片尚未通过加载与尺寸核验。';else if(mode==='layer-local-uv')el.textContent='楼层图片已加载：手动标记仅保存为当前楼层图片的局部坐标；图层校准仍为 PENDING，不能直接套用到全图或其他楼层。小地图定位须另行建立锚点并实战验证。';else el.textContent='全图/总览图片已加载：手动标记仅保存为当前图片的局部坐标，不代表已核实的游戏世界坐标。小地图自动定位须完成锚点校准并实战验证。';}
+function mapPoint(ev){if(!mapCoordinatesReady())return null;const r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;const img=baseImage(),fit=Math.min(r.width/img.width,r.height/img.height),s=fit*scale,iw=img.width*s,ih=img.height*s,rx=(r.width-iw)/2+offset.x,ry=(r.height-ih)/2+offset.y;if(x<rx||y<ry||x>rx+iw||y>ry+ih)return null;return{x:(x-rx)/iw,y:(y-ry)/ih}}
+function hit(ev){const p=mapPoint(ev);if(!p)return null;return visiblePoints().find(q=>Math.hypot(q.x-p.x,q.y-p.y)<.035)}
+function raidExitIdentity(){let mode=$('routeGraphMode').value;if(mode==='supercritical'&&state.map!=='AZ3核电站'){mode='normal';$('routeGraphMode').value='normal';$('routeGraphStatus').textContent='超临界模式仅适用于 AZ3 核电站，已切回普通模式。'}return {map:state.map,mode,season:$('routeGraphSeason').value.trim()}}
+function refreshRaidExitHistory(){const box=$('raidExitHistoryStatus'),spawnPointId=$('raidSpawn').value,identity=raidExitIdentity();if(!spawnPointId){box.textContent='选择本局出生点后，才显示该出生点在相同地图 / 模式 / 赛季下的历史记录。历史不会自动勾选撤离点。';return}try{const summary=window.NovaRaidExitHistory.summarize(current().raidExitHistory||[],{...identity,spawnPointId});if(!summary.sampleCount){box.textContent='该出生点暂无已确认样本。历史只从你逐局确认的游戏内撤离列表积累。';return}const exitNames=summary.exits.slice(0,5).map(item=>(current().points.find(p=>p.id===item.id)?.name||item.id)+'：'+item.count+'/'+summary.sampleCount+'局');box.textContent='历史样本 '+summary.sampleCount+' 局（同地图 / 模式 / 赛季 / 出生点）。单个撤离点出现频次：'+(exitNames.join('；')||'暂无')+'。常见撤离组合：'+summary.combinations.slice(0,3).map(item=>item.exitIds.map(id=>current().points.find(p=>p.id===id)?.name||id).join('、')+'（'+item.count+'局）').join('；')+'。仅为历史出现频率，不代表本局必然可用。'}catch(error){box.textContent='历史记录暂不可用：'+error.message}}
+function refreshRaidExitEditor(){
+ const identity=raidExitIdentity(),points=current().points.filter(p=>(p.layerId||'')===(current().layerId||'')&&(p.mode==null||p.mode==='all'||p.mode===identity.mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(p,{imageKey:currentCoordinateImageKey(),layerId:current().layerId||'',mode:identity.mode})===true),spawns=points.filter(p=>p.type==='spawn'),exits=points.filter(p=>p.type==='extract'),spawnSelect=$('raidSpawn'),oldSpawn=spawnSelect.value;
+ spawnSelect.innerHTML='<option value="">未确认 / 不适用</option>';spawns.forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.name;spawnSelect.append(option)});
+ const context=current().raidContext;spawnSelect.value=window.NovaRaidExitContext.resolveSpawnSelection({context,identity,spawnPoints:spawns,previousSelection:oldSpawn});
+ const checkBox=$('raidExitChecks');checkBox.innerHTML='';
+ exits.forEach(p=>{const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:8px;margin:5px 0';const input=document.createElement('input');input.type='checkbox';input.value=p.id;input.style.width='auto';input.style.minHeight='0';input.checked=context?.map===identity.map&&context?.mode===identity.mode&&context?.season===identity.season&&context.availableExitIds?.includes(p.id)===true;label.append(input,document.createTextNode(p.name));checkBox.append(label)});
+ const status=$('raidContextStatus'),result=window.NovaRaidExitContext.availableExits(points,context,identity);
+ status.textContent=result.status==='confirmed'?'已确认本局撤离清单：'+result.exits.map(p=>p.name).join('、')+'。仅这些撤离点可作为本局终点。':result.status==='stale'?'旧记录已失效：'+result.reason+'。请按本局游戏内撤离列表重新确认。':'尚未确认本局撤离清单；目前显示的是地图候选撤离点，不代表本局可用。';refreshRaidExitHistory();
+}
+function refreshRouteEndpointOptions(){
+ const select=$('routeEndpoint'),previous=select.value,identity=raidExitIdentity(),modePoints=visiblePoints().filter(p=>(p.mode==null||p.mode==='all'||p.mode===identity.mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(p,{imageKey:currentCoordinateImageKey(),layerId:current().layerId||'',mode:identity.mode})===true),allExits=modePoints.filter(p=>p.type==='extract'),contextResult=window.NovaRaidExitContext.availableExits(modePoints,current().raidContext,identity);
+ let exits=contextResult.status==='confirmed'?contextResult.exits:allExits;
+ const spawnPointId=$('raidSpawn').value;
+ let ranking=null;
+ if(spawnPointId){
+  ranking=window.NovaRaidExitHistory.rankExitCandidates(current().raidExitHistory||[],{...identity,spawnPointId});
+  const counts=new Map(ranking.ranked.map(item=>[item.id,item.count]));
+  exits=exits.slice().sort((a,b)=>(counts.get(b.id)||0)-(counts.get(a.id)||0)||a.name.localeCompare(b.name));
+ }
+ select.innerHTML='<option value="">先选择一个当前楼层撤离点</option>';
+ exits.forEach(p=>{
+  const option=document.createElement('option');option.value=p.id;
+  const historyCount=ranking?.ranked.find(item=>item.id===p.id)?.count||0;
+  const historyLabel=historyCount?'（同出生点历史 '+historyCount+'/'+ranking.sampleCount+' 局）':'';
+  option.textContent=p.name+(p.verification==='verified'?'（已实测）':'（待核验）')+historyLabel;
+  select.append(option);
+ });
+ select.value=exits.some(p=>p.id===previous)?previous:'';
+ select.disabled=!exits.length;
+ select.title=contextResult.status==='confirmed'?'仅显示本局已确认可用撤离点':ranking?.sampleCount
+  ?'候选顺序按相同地图、模式、赛季和出生点的历史频率排列；不代表本局可用性'
+  :'未确认本局撤离清单：候选点不代表本局可用；确认出生点并积累历史后可辅助排序';
+}
+function list(){refreshRaidExitEditor();refreshRouteEndpointOptions();refreshTransitionEditor();refreshRouteGraphEditor();const box=$('pointList');box.innerHTML='';const points=visiblePoints(),pending=pendingImagePointCount();if(pending&&points.length){const notice=document.createElement('div');notice.className='small';notice.textContent='另有 '+pending+' 个旧/社区点位已保留，但未绑定当前图片，不会显示或参与路线；请在当前图片上重新定位。';box.append(notice)}if(!points.length){box.innerHTML='<div class="small">当前图片暂无已绑定点位。'+(pending?'另有 '+pending+' 个旧/社区点位仍保留在数据中，但未绑定到这张具体图片，不会绘制、用于路线或跨楼层通道；请在当前图片上重新定位后添加。':'请在当前图片上手动标记点位。')+'</div>';return}points.forEach(p=>{const row=document.createElement('div');row.className='point';row.innerHTML='<span class="dot"></span><div class="meta"><strong></strong><small></small></div><button class="visitToggle" type="button"></button><button class="deletePoint" type="button">删</button>';row.querySelector('.dot').style.background=colors[p.type];row.querySelector('strong').textContent=p.name+(current().visitedPointIds.includes(p.id)?' ✓ 已访问':'');row.querySelector('small').title=p.source||'';row.querySelector('small').textContent=({valuable:'特产大红',card:'刷卡点',outdoor:'露天刷新',other:'辅助点位'})[p.category||'other']+' · '+({fixed:'固定刷新',random:'随机刷新',chance:'概率刷新',unknown:'刷新机制待核实'})[p.spawnBehavior||'unknown']+' · '+({loot:'物资点',key:'房卡 / 门禁',extract:'撤离点',spawn:'出生点',landmark:'地标',player:'当前位置'})[p.type]+' · '+Math.round(p.x*100)+'%, '+Math.round(p.y*100)+'%'+(p.mode&&p.mode!=='all'?' · '+({normal:'普通',confidential:'机密',classified:'绝密'}[p.mode]||p.mode):'')+(p.floor?' · '+p.floor:'')+(p.subtype?' · '+p.subtype:'')+(p.condition?' · '+p.condition:'')+' · '+({unverified:'待核验',community:'社区资料',verified:'已实测核验'}[p.verification||'unverified'])+(p.source?' · '+p.source:'');const visitButton=row.querySelector('.visitToggle');visitButton.textContent=(p.type==='loot'||p.type==='key')?(current().visitedPointIds.includes(p.id)?'取消访问':'已访问'):'';visitButton.disabled=p.type!=='loot'&&p.type!=='key';visitButton.onclick=()=>{const visited=new Set(current().visitedPointIds),wasVisited=visited.has(p.id);if(wasVisited){visited.delete(p.id);if(!state.route.includes(p.id)){const endpointIndex=state.route.findIndex(id=>state.points.find(item=>item.id===id)?.type==='extract');if(endpointIndex>=0)state.route.splice(endpointIndex,0,p.id)}}else visited.add(p.id);current().visitedPointIds=[...visited];state.route=state.route.filter(id=>{const point=state.points.find(item=>item.id===id);return point?.type==='extract'||!visited.has(id)});state.routePath=[];saveCurrent();const routePoints=state.route.map(id=>state.points.find(item=>item.id===id)).filter(Boolean);$('routeText').textContent=routePoints.length?'已更新当前路线（已访问目标已移除）：'+routePoints.map((point,index)=>(index+1)+'. '+point.name+(point.type==='extract'?'（最终撤离点）':'')).join(' → ')+'。':'当前路线已无剩余目标；请重新生成路线并选择撤离终点。';lastLiveReroutePosition=null;rerouteFromLivePlayer();list();draw();scheduleSync()};row.querySelector('.deletePoint').onclick=()=>{current().pointTombstones=Array.isArray(current().pointTombstones)?current().pointTombstones:[];current().pointTombstones=current().pointTombstones.filter(item=>item.id!==p.id);current().pointTombstones.push({id:p.id,deletedAt:Date.now()});current().visitedPointIds=current().visitedPointIds.filter(id=>id!==p.id);current().transitions=current().transitions.filter(edge=>edge.from!==p.id&&edge.to!==p.id);state.points=state.points.filter(x=>x.id!==p.id);state.route=state.route.filter(x=>x!==p.id);state.routePath=(state.routePath||[]).filter(x=>x!==p.id);if(state.player?.id===p.id)state.player=null;if(selected===p.id)selected=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};row.onclick=e=>{if(e.target.tagName==='BUTTON')return;selected=p.id;draw()};box.append(row)})}
+function coordinateImageKeyForLayer(layerId){const layer=layerManifest.find(item=>item.id===layerId&&item.map===state.map);return layer?window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||'':''}
+function transitionPoints(mode=$('routeGraphMode').value){return current().points.filter(p=>{if(!p||typeof p.id!=='string'||p.verification!=='verified'||!p.layerId||(p.mode!=null&&p.mode!=='all'&&p.mode!==mode))return false;const layer=layerManifest.find(item=>item.id===p.layerId&&item.map===state.map);return !!layer&&window.NovaRoutePlanner?.isFloorNavigationLayer(layer)===true&&!!layerAssetStatus.get(layer.id)?.available&&p.coordinateImageKey===coordinateImageKeyForLayer(p.layerId)})}
+function refreshTransitionEditor(){
+ const points=transitionPoints(),from=$('transitionFrom'),to=$('transitionTo'),oldFrom=from.value,oldTo=to.value;
+ for(const select of [from,to]){select.innerHTML='';points.forEach(p=>{const layer=layerManifest.find(l=>l.id===p.layerId),o=document.createElement('option');o.value=p.id;o.textContent=(layer?layer.building+' '+layer.floor:'未知楼层')+' · '+p.name+' ['+p.id.slice(0,8)+']';select.append(o)})}
+ if(points.some(p=>p.id===oldFrom))from.value=oldFrom;if(points.some(p=>p.id===oldTo))to.value=oldTo;
+ const box=$('transitionList');box.innerHTML='';const transitions=current().transitions;
+ if(!transitions.length){box.textContent='暂无跨楼层连接';return}
+ transitions.forEach(t=>{const a=current().points.find(p=>p.id===t.from),b=current().points.find(p=>p.id===t.to),row=document.createElement('div');row.className='point';const meta=document.createElement('div');meta.className='meta';const strong=document.createElement('strong');strong.textContent=(a?.name||t.from)+' ↔ '+(b?.name||t.to);const small=document.createElement('small');small.textContent=({stairs:'楼梯',elevator:'电梯',ladder:'梯子',passage:'楼层通道',other:'其他'}[t.kind]||'通道')+' · 代价 '+t.cost+' · '+(t.verified?'已核实':'未核实（不参与导航）');meta.append(strong,small);const del=document.createElement('button');del.textContent='删';del.onclick=()=>{const deletedAt=Date.now();current().transitionTombstones=Array.isArray(current().transitionTombstones)?current().transitionTombstones:[];const tombstone=current().transitionTombstones.find(item=>item.id===t.id);if(tombstone)tombstone.deletedAt=deletedAt;else current().transitionTombstones.push({id:t.id,deletedAt});current().transitions=current().transitions.filter(x=>x.id!==t.id);refreshTransitionEditor();scheduleSync()};row.append(meta,del);box.append(row)})
+}
+$('transitionAdd').onclick=()=>{const from=$('transitionFrom').value,to=$('transitionTo').value,cost=Number($('transitionCost').value),verified=$('transitionVerified').checked,points=transitionPoints(),a=points.find(p=>p.id===from),b=points.find(p=>p.id===to);if(!a||!b){alert('请先在至少两个楼层标记连接点');return}if(from===to||a.layerId===b.layerId){alert('连接两端必须是不同楼层的两个点');return}if(!Number.isFinite(cost)||cost<=0||cost>100000){alert('通行代价必须大于 0 且不超过 100000');return}current().transitions.push({id:crypto.randomUUID?.()||String(Date.now()),from,to,kind:$('transitionKind').value,cost,verified,updatedAt:Date.now()});refreshTransitionEditor();scheduleSync()};
+function selectedRouteGraph(){
+ const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim();
+ if(!season)return null;
+ return window.NovaRouteGraphStore.getRouteGraph(current(),mode,season);
+}
+function refreshRouteGraphEditor(){
+ const graph=selectedRouteGraph(),from=$('routeGraphFrom'),to=$('routeGraphTo'),oldFrom=from.value,oldTo=to.value;
+ for(const select of [from,to]){select.innerHTML='';(graph?.nodes||[]).forEach(node=>{const point=current().points.find(p=>p.id===node.id),option=document.createElement('option');option.value=node.id;option.textContent=(point?.name||node.id)+' · '+Math.round(node.x*100)+'%, '+Math.round(node.y*100)+'%';select.append(option)})}
+ if(graph?.nodes.some(n=>n.id===oldFrom))from.value=oldFrom;
+ if(graph?.nodes.some(n=>n.id===oldTo))to.value=oldTo;
+ const box=$('routeGraphEdges');box.innerHTML='';
+ if(!graph){box.textContent='当前地图 / 模式 / 赛季还没有路网';return}
+ if(!graph.edges.length){box.textContent='路网已加载，暂无道路连接';return}
+ graph.edges.forEach(edge=>{const a=graph.nodes.find(n=>n.id===edge.from),b=graph.nodes.find(n=>n.id===edge.to),pa=current().points.find(p=>p.id===edge.from),pb=current().points.find(p=>p.id===edge.to),row=document.createElement('div');row.className='point';const meta=document.createElement('div');meta.className='meta';const strong=document.createElement('strong');strong.textContent=(pa?.name||a.id)+' → '+(pb?.name||b.id);const small=document.createElement('small');small.textContent='代价 '+edge.cost+' + 地形 '+(edge.terrainPenalty||0)+' + 危险 '+(edge.dangerPenalty||0)+' · '+(edge.verified?'已核实':'未核实（不导航）')+(edge.source?' · '+edge.source:'')+(edge.oneWay?' · 单向':' · 双向');meta.append(strong,small);const del=document.createElement('button');del.textContent='删';del.onclick=()=>{const deletedAt=Date.now();graph.edgeTombstones=Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[];const tombstone=graph.edgeTombstones.find(item=>item.id===edge.id);if(tombstone)tombstone.deletedAt=deletedAt;else graph.edgeTombstones.push({id:edge.id,deletedAt});graph.edges=graph.edges.filter(e=>e.id!==edge.id);graph.updatedAt=deletedAt;window.NovaRouteGraphStore.putRouteGraph(current(),graph,{map:state.map,mode:graph.mode,season:graph.season});scheduleSync();refreshRouteGraphEditor()};row.append(meta,del);box.append(row)});
+}
+$('raidSpawn').addEventListener('change',()=>{refreshRaidExitHistory();refreshRouteEndpointOptions()});
+function invalidateRouteForGraphIdentityChange(label){
+ state.routePath=[];
+ lastLiveReroutePosition=null;
+ saveCurrent();
+ $('routeText').textContent=label+'已切换；旧导航线已清除，目标顺序保留。请确认本局撤离清单并按当前路网重新生成路线。';
+ list();draw();scheduleSync();
+}
+$('routeGraphMode').addEventListener('change',()=>{invalidateRouteForGraphIdentityChange('行动模式')});
+$('routeGraphSeason').addEventListener('change',()=>{invalidateRouteForGraphIdentityChange('赛季')});
+$('routeGraphLoad').onclick=()=>{const season=$('routeGraphSeason').value.trim();if(!season){$('routeGraphStatus').textContent='请填写赛季标识';return}const graph=selectedRouteGraph();if(!graph){$('routeGraphStatus').textContent='没有找到这套路网；先点击“同步当前图层点位”建立节点';refreshRouteGraphEditor();return}try{window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season});$('routeGraphStatus').textContent='已加载 '+graph.nodes.length+' 个节点、'+graph.edges.length+' 段道路；自动寻路只使用已核实道路。';refreshRouteGraphEditor()}catch(error){$('routeGraphStatus').textContent='路网校验失败：'+error.message}};
+$('routeGraphSyncNodes').onclick=()=>{
+ if(!mapCoordinatesReady()){$('routeGraphStatus').textContent='当前底图 / 楼层图未通过加载校验，不能生成路网节点';return}
+ const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),layerId=current().layerId||'',imageKey=currentCoordinateImageKey();
+ if(!season||!imageKey){$('routeGraphStatus').textContent='赛季或当前底图身份无效';return}
+ const sourcePoints=current().points.filter(p=>(p.layerId||'')===layerId&&(p.mode==null||p.mode==='all'||p.mode===mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(p,{imageKey,layerId,mode})===true);
+ const floorPoints=transitionPoints(mode),points=[...new Map([...sourcePoints,...floorPoints].map(p=>[p.id,p])).values()];
+ if(points.length<2){$('routeGraphStatus').textContent='至少需要两个已绑定当前底图或楼层图的点位；旧坐标不会加入路网';return}
+ const imageKeys={};
+ for(const layer of layerManifest.filter(item=>item.map===state.map&&window.NovaRoutePlanner?.isFloorNavigationLayer(item)===true&&layerAssetStatus.get(item.id)?.available)){const key=coordinateImageKeyForLayer(layer.id);if(key)imageKeys[layer.id]=key}
+ imageKeys[layerId]=imageKey;
+ for(const point of floorPoints)imageKeys[point.layerId]=point.coordinateImageKey;
+ const previous=selectedRouteGraph();
+ try{
+  const built=window.NovaFloorTransitionGraph.buildFloorTransitionGraph({map:state.map,mode,season,points,transitions:current().transitions,existingGraph:previous,imageKeys});
+  window.NovaRouteGraphStore.validateRouteGraph(built.graph,{map:state.map,mode,season});
+  window.NovaRouteGraphStore.putRouteGraph(current(),built.graph,{map:state.map,mode,season});saveCurrent();scheduleSync();refreshRouteGraphEditor();
+  $('routeGraphStatus').textContent='已同步 '+built.graph.nodes.length+' 个跨楼层节点、'+built.graph.edges.length+' 段连接（其中 '+built.graph.edges.filter(e=>e.kind==='transition').length+' 段为已核实楼层通道）。'+(built.skipped.length?'另有 '+built.skipped.length+' 条通道因端点缺失或代价无效而跳过。':'');
+ }catch(error){$('routeGraphStatus').textContent='路网建立失败：'+error.message}
+};
+$('routeGraphAddEdge').onclick=()=>{
+ const graph=selectedRouteGraph();if(!graph){$('routeGraphStatus').textContent='请先加载或建立当前路网';return}
+ const from=$('routeGraphFrom').value,to=$('routeGraphTo').value,a=graph.nodes.find(n=>n.id===from),b=graph.nodes.find(n=>n.id===to),cost=Number($('routeGraphCost').value),terrainPenalty=Number($('routeGraphTerrain').value),dangerPenalty=Number($('routeGraphDanger').value),verified=$('routeGraphVerified').checked,source=$('routeGraphSource').value.trim();
+ if(!a||!b||from===to){$('routeGraphStatus').textContent='请选择两个不同的路网节点';return}
+ if((a.layerId||'')!==(b.layerId||'')){$('routeGraphStatus').textContent='不同楼层不能用普通道路连接；请使用跨楼层通道编辑器';return}
+ if(!Number.isFinite(cost)||cost<=0||!Number.isFinite(terrainPenalty)||terrainPenalty<0||!Number.isFinite(dangerPenalty)||dangerPenalty<0){$('routeGraphStatus').textContent='代价必须为有效的非负数，基础道路代价必须大于零';return}
+ if(cost+terrainPenalty+dangerPenalty+1e-9<Math.hypot(a.x-b.x,a.y-b.y)){$('routeGraphStatus').textContent='总道路代价不能低于两点间直线距离；请调整基础代价或附加代价';return}
+ graph.edges.push({id:crypto.randomUUID?.()||String(Date.now()),from,to,kind:'walk',verified,cost,terrainPenalty,dangerPenalty,oneWay:false,source:source||'manual:user-entered',updatedAt:Date.now()});
+ graph.updatedAt=Date.now();
+ try{window.NovaRouteGraphStore.putRouteGraph(current(),graph,{map:state.map,mode:graph.mode,season:graph.season});scheduleSync();refreshRouteGraphEditor();$('routeGraphStatus').textContent='道路已保存：'+(verified?'已核实，可参与 A*':'未核实，仅保存为候选，不参与 A*')}catch(error){graph.edges.pop();$('routeGraphStatus').textContent='道路保存失败：'+error.message}
+};
+['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{autoVisitTracker?.reset();state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();refreshRouteGraphEditor();refreshTransitionEditor();$('routeText').textContent='路网模式或赛季已切换；旧 A* 路径已清除，请加载对应路网并重新规划。';$('routeGraphStatus').textContent='模式或赛季已切换；旧 A* 路径已清除，点击“加载当前路网”读取对应数据后重新规划'}));
+$('layerRouteBuild').onclick=()=>{
+ const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),from=$('transitionFrom').value,to=$('transitionTo').value,points=transitionPoints(mode);
+ if(!season){$('layerRouteText').textContent='请先填写当前赛季';return}
+ if(!from||!to||from===to){$('layerRouteText').textContent='请选择不同楼层的起点和终点';return}
+ const imageKeys={};
+ for(const layer of layerManifest.filter(item=>item.map===state.map&&window.NovaRoutePlanner?.isFloorNavigationLayer(item)===true&&layerAssetStatus.get(item.id)?.available)){const key=coordinateImageKeyForLayer(layer.id);if(key)imageKeys[layer.id]=key}
+ for(const point of points)imageKeys[point.layerId]=point.coordinateImageKey;
+ const previous=selectedRouteGraph();
+ try{
+  const built=window.NovaFloorTransitionGraph.buildFloorTransitionGraph({map:state.map,mode,season,points,transitions:current().transitions,existingGraph:previous,imageKeys});
+  window.NovaRouteGraphStore.validateRouteGraph(built.graph,{map:state.map,mode,season});
+  const result=window.NovaWalkableRouteGraph.findPath(built.graph,from,to,{map:state.map,mode,season,imageKeys:built.graph.coordinateImageKeys});
+  if(!result){$('layerRouteText').textContent='没有找到完整的已核实道路链。请先在各楼层建立并核实楼层内道路，再核实楼梯 / 电梯连接；不会用直线代替通道。';return}
+  window.NovaRouteGraphStore.putRouteGraph(current(),built.graph,{map:state.map,mode,season});scheduleSync();refreshRouteGraphEditor();
+  const labels=result.nodes.map((node,i)=>{const point=current().points.find(p=>p.id===node.id),layer=layerManifest.find(l=>l.id===node.layerId);const edge=i?result.edges[i-1]:null;const edgeLabel=edge?.kind==='transition'?({stairs:'楼梯',elevator:'电梯',ladder:'梯子',passage:'楼层通道',other:'跨层通道'}[current().transitions.find(t=>'floor-transition:'+t.id===edge.id)?.kind]||'跨楼层'):'楼内道路';return(i?' → ['+edgeLabel+'] → ':'')+(point?.name||node.id)+'（'+(layer?.floor||node.layerId)+'）'});
+  $('layerRouteText').textContent='A* 跨楼层可达：'+labels.join('')+'；累计代价 '+result.totalCost.toFixed(3)+(result.warnings.length?'；包含危险路段 '+result.warnings.length+' 段。':'。')+(built.skipped.length?'另有 '+built.skipped.length+' 条未能接入的通道。':'');
+ }catch(error){$('layerRouteText').textContent='跨楼层路网校验失败：'+error.message}
+};
+function addPoint(p){if(!p||!mapCoordinatesReady()){updateMapCoordinateStatus();return false}if($('pointMode').value==='supercritical'&&state.map!=='AZ3核电站'){$('catalogCoverage').textContent='超临界点位仅允许添加到 AZ3 核电站。';return false}const type=$('pointType').value,name=$('pointName').value.trim()||({loot:'特产大红',key:'房卡点',extract:'撤离点',spawn:'出生点',landmark:'地标',player:'当前位置'})[type];const layer=activeLayer();const imageKey=currentCoordinateImageKey();if(!imageKey){updateMapCoordinateStatus();return false}const item={id:crypto.randomUUID?.()||String(Date.now()),type,name,category:$('pointCategory').value,spawnBehavior:$('spawnBehavior').value,x:p.x,y:p.y,layerId:current().layerId||null,layerName:layer?(layer.building+' '+layer.floor):'',coordinateImageKey:imageKey,coordinateStatus:'image-local',mode:$('pointMode').value,floor:layer?(layer.building+' '+layer.floor):$('pointFloor').value.trim(),subtype:$('pointSubtype').value.trim(),condition:$('pointCondition').value.trim(),source:$('pointSource').value.trim(),verification:$('pointStatus').value,autoVisitEligible:$('autoVisitEligible').checked,updatedAt:Date.now()};if(type==='player'){state.player={x:p.x,y:p.y,layerId:current().layerId||null,coordinateImageKey:imageKey,source:'人工点选',confidence:0.35,capturedAt:Date.now()};}else state.points.push(item);saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()}
+canvas.addEventListener('pointerdown',e=>{const p=hit(e);if(p){selected=p.id;drag={id:p.id,startX:e.clientX,startY:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);draw();return}if(placing){const point=mapPoint(e);if(point)addPoint(point);else updateMapCoordinateStatus();return}drag={pan:true,x:e.clientX,y:e.clientY,ox:offset.x,oy:offset.y}});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.pan){offset.x=drag.ox+e.clientX-drag.x;offset.y=drag.oy+e.clientY-drag.y;draw()}else if(drag.id){if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3)drag.moved=true;if(drag.moved){const p=state.points.find(x=>x.id===drag.id);if(p){const next=mapPoint(e);if(next){Object.assign(p,next);p.updatedAt=Date.now();saveCurrent();draw()}}}}});
+canvas.addEventListener('pointerup',()=>{if(drag?.moved)scheduleSync();drag=null});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect(),img=baseImage();if(!img)return;const x=e.clientX-r.left,y=e.clientY-r.top,fit=Math.min(r.width/img.width,r.height/img.height),oldS=fit*scale,oldW=img.width*oldS,oldH=img.height*oldS,oldX=(r.width-oldW)/2+offset.x,oldY=(r.height-oldH)/2+offset.y;if(x<oldX||y<oldY||x>oldX+oldW||y>oldY+oldH)return;const u=(x-oldX)/oldW,v=(y-oldY)/oldH,next=Math.max(.5,Math.min(5,scale*(e.deltaY<0?1.12:.89)));if(next===scale)return;scale=next;const newW=img.width*fit*scale,newH=img.height*fit*scale;offset.x=x-u*newW-(r.width-newW)/2;offset.y=y-v*newH-(r.height-newH)/2;draw()},{passive:false});
+$('placeMode').onclick=()=>{placing=!placing;$('placeMode').textContent='地图点选：'+(placing?'开启':'关闭');$('placeMode').classList.toggle('primary',placing)};
+$('setPlayer').onclick=()=>{$('pointType').value='player';placing=true;$('placeMode').textContent='地图点选：开启';$('placeMode').classList.add('primary')};
+$('zoomIn').onclick=()=>{scale=Math.min(5,scale*1.2);draw()};$('zoomOut').onclick=()=>{scale=Math.max(.5,scale/1.2);draw()};$('fit').onclick=()=>{scale=1;offset={x:0,y:0};draw()};
+$('mapSelect').onchange=()=>{saveCurrent();state.map=$('mapSelect').value;syncCurrent();state.player=window.NovaMinimapVision?window.NovaMinimapVision.clearLivePlayerOnViewChange(state.player):state.player;if(state.player===null)current().player=null;scale=1;offset={x:0,y:0};refreshLayerOptions();state.route=window.NovaRoutePlanner.routeForLayer(state.route,current().points,current().layerId);state.routePath=[];autoVisitTracker?.reset();lastLiveReroutePosition=null;saveCurrent();$('routeText').textContent='地图已切换；请检查当前地图路线或重新生成';$('layerRouteText').textContent='地图已切换；请重新选择起点和终点测试跨楼层路线';selected=null;loadImage();refreshMapAssetStatus();list();updateCatalogCoverage();draw();scheduleSync()};
+$('layerSelect').onchange=()=>{saveCurrent();current().layerId=$('layerSelect').value||'';state.route=window.NovaRoutePlanner.routeForLayer(state.route,current().points,current().layerId);state.routePath=[];autoVisitTracker?.reset();lastLiveReroutePosition=null;saveCurrent();$('routeText').textContent=state.route.length?'已恢复当前楼层路线':'楼层已切换；请在当前楼层重新生成路线';$('layerRouteText').textContent='楼层已切换；请重新选择起点和终点测试跨楼层路线';syncCurrent();state.player=window.NovaMinimapVision?window.NovaMinimapVision.clearLivePlayerOnViewChange(state.player):state.player;if(state.player===null)current().player=null;invalidateCalibration('楼层/建筑图层已切换');if(!visiblePoints().some(p=>p.id===selected))selected=null;scale=1;offset={x:0,y:0};loadImage();list();draw();scheduleSync()};
+$('mapFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>6*1024*1024){alert('底图请控制在 6MB 以内');return}const reader=new FileReader();reader.onload=()=>{current().image=reader.result;loadImage();scheduleSync()};reader.readAsDataURL(f)};
+async function refreshMapAssetStatus(){try{const response=await fetch('/api/map-assets');if(!response.ok)throw new Error('HTTP '+response.status);const result=await response.json();const missing=(result.maps||[]).filter(item=>!item.available).map(item=>item.name);$('mapAssetStatus').textContent='内置底图：'+(result.available||0)+'/'+(result.total||6)+' 张已就绪'+(missing.length?'；缺少：'+missing.join('、'):'；全部可用');$('mapAssetStatus').style.color=missing.length?'#ffc857':'#75d8a8'}catch{$('mapAssetStatus').textContent='无法读取内置底图状态；可先导入本地底图'}}
+function loadImage(){
+ const generation=++imageLoadGeneration,layer=activeLayer(),src=layer?layer.image:(current().image||MAP_ASSETS[state.map]);
+ image=null;
+ if(layer)layerImageLoadState='pending';else layerImageLoadState='none';
+ const fail=(message)=>{
+  if(generation!==imageLoadGeneration)return;
+  image=null;
+  if(layer){layerImageLoadState='missing';$('layerStatus').textContent='楼层底图缺失或无法解码：'+message+'；该层校准暂不可用。';refreshCalibrationStatus()}
+  else{$('empty').innerHTML='<b>底图暂不可用</b>默认全图与可用总览图均无法加载，请检查地图资源包。'}
+  draw();updateMapCoordinateStatus();list();updateCatalogCoverage();
+ };
+ const finish=(im,validationLayer,statusText)=>{
+  if(generation!==imageLoadGeneration)return;
+  if(validationLayer&&!window.NovaLayerImageValidation.matches(validationLayer,im.naturalWidth,im.naturalHeight)){
+   image=null;
+   if(layer)layerImageLoadState='mismatch';
+   $('layerStatus').textContent='地图图片尺寸不匹配：清单声明 '+validationLayer.width+'×'+validationLayer.height+'，实际 '+im.naturalWidth+'×'+im.naturalHeight+'；已禁止显示。';
+   $('empty').innerHTML='<b>地图图片尺寸不匹配</b>请修正图片文件或图层清单后重试。';
+   refreshCalibrationStatus();draw();return;
+  }
+  image=im;
+  if(layer){layerImageLoadState='ready';$('layerStatus').textContent='底图已加载并通过尺寸核验：'+layer.building+' '+layer.floor+' · '+im.naturalWidth+'×'+im.naturalHeight+'。';refreshCalibrationStatus()}
+  else if(statusText)$('layerStatus').textContent=statusText;
+  draw();updateMapCoordinateStatus();list();updateCatalogCoverage();
+ };
+ const loadOverviewFallback=()=>{
+  const overview=layerManifest.find(x=>x.map===state.map&&(x.floor==='总览'||x.building==='全图总览'));
+  if(!overview||overview.image===src){fail(src||'没有配置可用的默认底图');return}
+  const fallback=new Image();
+  fallback.onload=()=>finish(fallback,overview,'默认全图底图缺失，已回退到总览图：'+overview.building+' '+overview.floor+'。该图尚未校准，地图点位仍须重新核验。');
+  fallback.onerror=()=>fail('默认全图与总览图均无法加载');
+  fallback.src=overview.image;
+ };
+ if(src){
+  const im=new Image();
+  im.onload=()=>finish(im,layer,null);
+  im.onerror=()=>{if(generation!==imageLoadGeneration)return;if(layer)fail(src);else loadOverviewFallback()};
+  im.src=src;
+ }else if(layer){fail('当前楼层未配置底图地址')}
+ else loadOverviewFallback();
+}
+$('clearMap').onclick=()=>{if(!confirm('清空当前地图的全部点位和路线？'))return;current().pointTombstones=Array.isArray(current().pointTombstones)?current().pointTombstones:[];const deletedAt=Date.now();for(const point of state.points){const existing=current().pointTombstones.find(item=>item.id===point.id);if(existing)existing.deletedAt=deletedAt;else current().pointTombstones.push({id:point.id,deletedAt});}state.points=[];state.route=[];state.player=null;current().visitedPointIds=[];current().transitions=[];selected=null;saveCurrent();list();updateCatalogCoverage();draw();scheduleSync()};
+let lastLiveReroutePosition=null;
+function rerouteFromLivePlayer(){
+ const wasPositionLost=$('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失')||$('routeText').textContent.startsWith('PC定位暂不可用');
+ const livePlayer=playerOnCurrentImage();
+ if(!livePlayer)return false;
+ if(!state.route.length){if($('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失'))$('routeText').textContent='PC定位已恢复；当前没有待执行路线。';return false;}
+ // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
+ if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
+ lastLiveReroutePosition={x:livePlayer.x,y:livePlayer.y};
+ const clearLivePath=()=>{if((state.routePath||[]).length){state.routePath=[];saveCurrent();draw();scheduleSync()}};
+ const identity=raidExitIdentity(),layerId=current().layerId||'';
+ const layerPoints=state.points.filter(point=>(point.layerId||'')===layerId&&(point.mode==null||point.mode==='all'||point.mode===identity.mode)&&window.NovaRoutePathBuilder?.isVerifiedRoutePoint(point,{imageKey:currentCoordinateImageKey(),layerId,mode:identity.mode})===true);
+ const raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,identity);
+ const routeIds=Array.isArray(state.route)?state.route:[],previous=routeIds.map(id=>layerPoints.find(point=>point.id===id)||null),endpoint=previous.at(-1);
+ if(new Set(routeIds).size!==routeIds.length||previous.some(point=>!point)||previous.slice(0,-1).some(point=>point.type==='extract')){
+  clearLivePath();lastLiveReroutePosition=null;
+  $('routeText').textContent='当前路线包含重复点位或已不属于当前地图 / 楼层 / 底图 / 模式的点位；已隐藏旧导航线并暂停自动改道，请重新生成路线。';
+  return false;
+ }
+ if(raidResult.status!=='confirmed'||!endpoint||endpoint.type!=='extract'||!window.NovaRaidExitContext.isAllowedExit(raidResult,endpoint.id)){
+  state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();
+  $('routeText').textContent='本局撤离清单已失效或路线终点不再属于本局确认撤离点；实时导航已暂停，请重新确认本局撤离点并生成路线。';
+  return false;
+ }
+ const graph=selectedRouteGraph();
+ if(!graph){clearLivePath();$('routeText').textContent=(wasPositionLost?'PC定位已恢复；':'实时位置已更新；')+'当前模式 / 赛季尚无可用路网，已隐藏旧导航线；保留目标顺序但不绘制未经核实的路线。';return false}
+ try{
+  window.NovaRouteGraphStore.validateRouteGraph(graph,{map:identity.map,mode:identity.mode,season:identity.season});
+  const snap=window.NovaRoutePathBuilder.findNearestGraphNode(graph,livePlayer,.025);
+  if(!snap){clearLivePath();$('routeText').textContent=(wasPositionLost?'PC定位已恢复；':'实时位置已更新；')+'附近 0.025 地图单位内没有同楼层、同底图身份的已核实路网节点，已隐藏旧导航线；靠近已标注道路节点后会自动重算。';return false}
+  const graphNodeIds=new Set(graph.nodes.map(node=>node.id));
+  const visited=new Set(current().visitedPointIds||[]);
+  const targets=previous.slice(0,-1).filter(point=>point.id!==snap.node.id&&point.type!=='spawn'&&point.type!=='landmark'&&point.type!=='player'&&point.type!=='extract'&&!visited.has(point.id));
+  const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,snap.node,targets,window.NovaWalkableRouteGraph);
+  if(result.status!=='ok'){
+   clearLivePath();
+   $('routeText').textContent=result.status==='missing-node'?'实时改道暂停：路网缺少目标节点 '+result.pointId+'；原路线保留。':result.status==='unreachable'?'实时改道暂停：已核实路网无法连接 '+result.fromId+' → '+result.toId+'；原路线保留。':'实时改道暂停：路网数据无效；原路线保留。';
+   return false;
+  }
+  const nextRoute=result.orderedPoints.map(point=>point.id),nextPath=result.pathNodes;
+  const sameRoute=nextRoute.length===state.route.length&&nextRoute.every((id,index)=>id===state.route[index]);
+  const samePath=nextPath.length===(state.routePath||[]).length&&nextPath.every((id,index)=>id===state.routePath[index]);
+  if(sameRoute&&samePath){if(wasPositionLost)$('routeText').textContent='PC定位已恢复；路线目标顺序与已核实导航线均未变化，继续执行原路线，撤离点仍为最终终点。';return false;}
+  state.route=nextRoute;state.routePath=nextPath;saveCurrent();draw();scheduleSync();
+  $('routeText').textContent='实时 A* 改道：'+result.orderedPoints.map((point,index)=>(index+1)+'. '+point.name+(point.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。已从最近的已核实路网节点重新计算，位置吸附误差 '+snap.distance.toFixed(3)+'；实际接近该节点的短距离未作为已核实道路绘制。累计路网代价 '+result.totalCost.toFixed(3)+'。'+(result.warnings.length?'注意：路线含危险代价路段 '+result.warnings.length+' 段。':'');
+  return true;
+ }catch(error){clearLivePath();$('routeText').textContent='实时 A* 改道失败，目标顺序保留但旧导航线已隐藏：'+error.message;return false}
+}
+$('raidContextConfirm').onclick=()=>{
+ const identity=raidExitIdentity(),selected=[...$('raidExitChecks').querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value),spawnPointId=$('raidSpawn').value||null;
+ try{
+  const sessionKey=[identity.map,identity.mode,identity.season].join('::');
+  if(current().raidSessionKey!==sessionKey){current().raidSessionKey=sessionKey;current().raidSessionId=crypto.randomUUID?.()||('raid-'+Date.now()+'-'+Math.random().toString(36).slice(2))}
+  const raidId=current().raidSessionId;
+  const context=window.NovaRaidExitContext.createRaidExitContext({...identity,raidId,spawnPointId,availableExitIds:selected,confirmed:true});
+  window.NovaRaidExitContext.validateRaidExitContext(context,{...identity,points:current().points.filter(p=>(p.layerId||'')===(current().layerId||'')&&pointBelongsToCurrentImage(p))});
+  current().raidContext=context;current().raidSessionUpdatedAt=context.confirmedAt;
+  if(spawnPointId){const recorded=window.NovaRaidExitHistory.recordObservation(current().raidExitHistory||[],context);current().raidExitHistory=recorded.history}
+  state.route=[];state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();list();
+  $('routeText').textContent='本局撤离清单已确认；旧路线已清除。请按本局确认结果重新选择撤离终点并生成路线。';
+  scheduleSync();
+ }catch(error){$('raidContextStatus').textContent='无法确认：'+error.message}
+};
+$('raidContextClear').onclick=()=>{
+ current().raidContext=null;current().raidSessionId=null;current().raidSessionKey=null;current().raidSessionUpdatedAt=Date.now();
+ state.route=[];state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();list();
+ $('routeText').textContent='本局撤离记录已清除，旧路线和导航线也已清除；下次确认时将创建新的对局样本。请勿把地图候选撤离点当作本局可用点。';
+ scheduleSync();
+};
+$('routeBuild').onclick=()=>{
+ if(!mapCoordinatesReady()){$('routeText').textContent='无法生成地图路线：当前底图或楼层图未通过加载与尺寸校验。';updateMapCoordinateStatus();return}
+ const layerPoints=visiblePoints().filter(point=>window.NovaRoutePathBuilder?.isVerifiedRoutePoint(point,{imageKey:currentCoordinateImageKey(),layerId:current().layerId||'',mode:$('routeGraphMode').value})===true),endpointId=$('routeEndpoint').value,raidResult=window.NovaRaidExitContext.availableExits(layerPoints,current().raidContext,raidExitIdentity());
+ if(raidResult.status!=='confirmed'){$('routeText').textContent='请先根据本局游戏内撤离界面，勾选并确认本局可用撤离点；出生点只作辅助，不能推断撤离点。';return}
+
+ if(!endpointId){$('routeText').textContent='请先选择明确的撤离终点；没有可选撤离点时，请先在当前地图标记撤离点。';return}
+ if(!window.NovaRaidExitContext.isAllowedExit(raidResult,endpointId)){$('routeText').textContent='所选撤离点不在本局已确认的可用撤离清单中；请重新选择本局撤离点。';refreshRouteEndpointOptions();return}
+  const endpoint=layerPoints.find(p=>p.id===endpointId&&p.type==='extract');
+ if(!endpoint){refreshRouteEndpointOptions();$('routeText').textContent='所选撤离点已不在当前地图 / 楼层，请重新选择。';return}
+ const visited=new Set(current().visitedPointIds||[]),targets=layerPoints.filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract'&&p.id!==endpointId&&!visited.has(p.id));
+ const activePlayer=playerOnCurrentImage(),origin=window.NovaRaidExitContext.resolveRaidOrigin({activePlayer,raidContext:current().raidContext,points:layerPoints,layerId:current().layerId||''});
+ const ordered=window.NovaRoutePlanner.buildRoute([...targets,endpoint],origin,endpointId);
+ if(!ordered.length){$('routeText').textContent='无法生成路线：撤离终点无效。';return}
+ const graph=selectedRouteGraph();
+ if(graph){
+  try{
+   window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()});
+   const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,ordered,window.NovaWalkableRouteGraph);
+   if(result.status!=='ok'){
+    state.route=[];state.routePath=[];saveCurrent();draw();
+    $('routeText').textContent=result.status==='missing-node'?'路网缺少目标节点：'+result.pointId+'。点击“同步当前图层点位”后，再补充已核实的道路连接。':result.status==='unreachable'?'没有已核实的可通行道路连接：'+result.fromId+' → '+result.toId+'。请先补齐道路；不会用直线冒充实际路线。':'路网数据不完整，暂时无法规划。';
+    return;
+   }
+   const roadOrdered=result.orderedPoints;state.route=roadOrdered.map(p=>p.id);state.routePath=result.pathNodes;saveCurrent();
+   const unverified=roadOrdered.filter(p=>(p.verification||'unverified')!=='verified').length,random=roadOrdered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
+   const startNote=result.needsStartConnection?'当前位置尚未接入路网，A* 从首个目标节点开始计算；当前位置到首目标的路段未计算。':'已从路网起点计算。';
+   $('routeText').textContent='A* 可通行路线：'+roadOrdered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。优先级：特产大红 > 刷卡点 / 钥匙 > 露天点 > 其他；高优先级仅在绕行合理时提前，避免为远处目标兜圈。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.length?'路线包含 '+result.warnings.length+' 段危险代价，请注意风险。':'');
+   draw();scheduleSync();return;
+  }catch(error){$('routeText').textContent='路网校验失败，已停止自动寻路：'+error.message;return}
+ }
+ state.route=ordered.map(p=>p.id);state.routePath=[];saveCurrent();
+ const distance=origin?window.NovaRoutePlanner.routeLength(origin,ordered):null;
+ const unverified=ordered.filter(p=>(p.verification||'unverified')!=='verified').length,random=ordered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
+ $('routeText').textContent='点位顺序参考（尚未建立当前模式 / 赛季的可通行路网）：'+ordered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+(distance===null?'。':'。直线参考距离 '+distance.toFixed(3)+'（归一化地图单位）。')+'撤离终点已固定；待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。此结果不是实际道路导航。先在“可通行路网”中同步节点并添加已核实道路。';
+ draw();scheduleSync();
+};
+['filterValuable','filterCard','filterOutdoor'].forEach(id=>$(id).addEventListener('change',()=>{if(!visiblePoints().some(p=>p.id===selected))selected=null;list();draw()}));
+$('routeClear').onclick=()=>{state.route=[];state.routePath=[];saveCurrent();$('routeText').textContent='路线已清除';draw();scheduleSync()};
+$('exportBtn').onclick=()=>{saveCurrent();const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nova-radar-data.json';a.click();URL.revokeObjectURL(a.href)};
+function validateWorkspace(v){const allowedMaps=new Set(['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);if(!v||typeof v!=='object'||!v.maps||typeof v.maps!=='object'||Array.isArray(v.maps))throw Error('不是 NOVA 雷达工作区文件；地图目录 JSON 不能直接作为工作区导入');if(!allowedMaps.has(v.map||'零号大坝'))throw Error('文件包含未知地图名称');for(const [name,m] of Object.entries(v.maps)){if(!allowedMaps.has(name)||!m||typeof m!=='object'||!Array.isArray(m.points)||m.points.length>2000||!Array.isArray(m.route)||m.route.length>2000)throw Error('地图数据结构不完整');if(m.layerId!=null&&m.layerId!==''&&!layerManifest.some(l=>l.id===m.layerId&&l.map===name))throw Error('当前楼层 ID 不存在或不属于地图：'+name);const pointIds=new Set();for(const p of m.points){if(!p||typeof p.id!=='string'||!p.id||p.id.length>128||pointIds.has(p.id)||typeof p.name!=='string'||!['loot','key','extract','spawn','landmark'].includes(p.type)||(p.category!=null&&!['valuable','card','outdoor','other'].includes(p.category))||(p.spawnBehavior!=null&&!['fixed','random','chance','unknown'].includes(p.spawnBehavior))||(p.layerId!=null&&p.layerId!==''&&!layerManifest.some(l=>l.id===p.layerId&&l.map===name))||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1||(p.coordinateImageKey!=null&&(typeof p.coordinateImageKey!=='string'||p.coordinateImageKey.length>2048)))throw Error('点位数据无效：坐标必须在 0 到 1 之间，图片身份字段长度不得超过 2048');pointIds.add(p.id);}if(m.pointTombstones!==undefined){if(!Array.isArray(m.pointTombstones)||m.pointTombstones.length>12000)throw Error('点位删除记录无效');const tombstoneIds=new Set();for(const item of m.pointTombstones){if(!item||typeof item.id!=='string'||!item.id||item.id.length>128||!Number.isFinite(item.deletedAt)||item.deletedAt<0||tombstoneIds.has(item.id))throw Error('点位删除记录包含无效或重复 ID');tombstoneIds.add(item.id)}}if(m.raidExitHistory!==undefined){window.NovaRaidExitHistory.validateHistory(m.raidExitHistory);const historyPoints=new Map(m.points.map(point=>[point.id,point]));for(const item of m.raidExitHistory){if(item.map!==name||!item.mode||!item.season||historyPoints.get(item.spawnPointId)?.type!=='spawn')throw Error('出生点 / 撤离历史记录与地图或出生点不匹配');for(const id of item.availableExitIds)if(historyPoints.get(id)?.type!=='extract')throw Error('历史记录引用了无效撤离点：'+id)}}if(m.raidContext!=null){const c=m.raidContext;if(!c||c.schemaVersion!==1||c.map!==name||typeof c.mode!=='string'||!c.mode||typeof c.season!=='string'||!c.season||c.source!=='in-raid-exit-panel'||c.confirmed!==true||(c.spawnPointId!==null&&typeof c.spawnPointId!=='string')||!Array.isArray(c.availableExitIds)||!c.availableExitIds.length||c.availableExitIds.length>64||new Set(c.availableExitIds).size!==c.availableExitIds.length)throw Error('本局撤离清单数据无效');const contextPoints=new Map(m.points.map(point=>[point.id,point]));if(c.spawnPointId!==null&&contextPoints.get(c.spawnPointId)?.type!=='spawn')throw Error('本局出生点不在当前点位目录中');for(const id of c.availableExitIds)if(typeof id!=='string'||contextPoints.get(id)?.type!=='extract')throw Error('本局撤离清单引用了无效撤离点：'+id);}if(!m.route.every(id=>typeof id==='string'&&pointIds.has(id)))throw Error('路线包含不存在的点位 ID');if(m.routePath!==undefined&&(!Array.isArray(m.routePath)||m.routePath.length>20000||!m.routePath.every(id=>typeof id==='string'&&pointIds.has(id))))throw Error('A* 路径节点记录无效');if(m.visitedPointIds!==undefined&&(!Array.isArray(m.visitedPointIds)||m.visitedPointIds.length>2000||new Set(m.visitedPointIds).size!==m.visitedPointIds.length||!m.visitedPointIds.every(id=>typeof id==='string'&&pointIds.has(id))))throw Error('已访问点位记录无效');m.route=window.NovaRouteProgress.pruneCompletedRouteIds(m.points,m.route,m.visitedPointIds||[]);const routeLayers=new Set(m.route.map(id=>m.points.find(point=>point.id===id)?.layerId||''));if(routeLayers.size>1)throw Error('一条普通路线不能混合不同楼层的点位；跨楼层请使用已核实的楼层通道');if(m.routeGraphs!==undefined){if(!Array.isArray(m.routeGraphs)||m.routeGraphs.length>18||!window.NovaRouteGraphStore)throw Error('独立路网数据无效或路网模块未加载');const graphKeys=new Set();for(const graph of m.routeGraphs){window.NovaRouteGraphStore.validateRouteGraph(graph,{map:name,mode:graph.mode,season:graph.season});for(const node of graph.nodes){if(node.layerId){const layer=layerManifest.find(l=>l.id===node.layerId&&l.map===name);if(!layer||window.NovaMapCoordinateGuard?.getLayerImageKey(layer)!==node.coordinateImageKey)throw Error('路网节点绑定的楼层底图已变化，不能沿用旧坐标')}}const key=graph.mode+'::'+graph.season;if(graphKeys.has(key))throw Error('同一地图/模式/赛季只能保存一套路网');graphKeys.add(key)}}if(m.transitionTombstones!==undefined){if(!Array.isArray(m.transitionTombstones)||m.transitionTombstones.length>12000)throw Error('跨楼层连接删除记录无效');const tombstoneIds=new Set();for(const item of m.transitionTombstones){if(!item||typeof item.id!=='string'||!item.id||item.id.length>128||!Number.isFinite(item.deletedAt)||item.deletedAt<0||tombstoneIds.has(item.id))throw Error('跨楼层连接删除记录包含无效或重复 ID');tombstoneIds.add(item.id)}}if(m.transitions!==undefined){if(!Array.isArray(m.transitions)||m.transitions.length>1000)throw Error('跨楼层连接数据无效');const pointById=new Map();for(const p of m.points){if(pointById.has(p.id))throw Error('跨楼层连接引用了重复点位 ID');pointById.set(p.id,p)}const transitionIds=new Set();for(const t of m.transitions){if(!t||typeof t.id!=='string'||!t.id||t.id.length>128||transitionIds.has(t.id)||typeof t.from!=='string'||typeof t.to!=='string'||t.from===t.to||typeof t.verified!=='boolean'||!Number.isFinite(t.cost)||t.cost<0||t.cost>100000||(t.kind!=null&&!['stairs','elevator','ladder','passage','other'].includes(t.kind)))throw Error('跨楼层连接字段无效或 ID 重复');const from=pointById.get(t.from),to=pointById.get(t.to);if(!from||!to||typeof from.layerId!=='string'||!from.layerId||typeof to.layerId!=='string'||!to.layerId||from.layerId===to.layerId||!layerManifest.some(l=>l.id===from.layerId&&l.map===name)||!layerManifest.some(l=>l.id===to.layerId&&l.map===name))throw Error('跨楼层连接的两端必须是当前地图中不同楼层的有效点位');transitionIds.add(t.id)}}if(m.player!==null&&m.player!==undefined&&(!Number.isFinite(m.player.x)||!Number.isFinite(m.player.y)||m.player.x<0||m.player.x>1||m.player.y<0||m.player.y>1||(m.player.coordinateImageKey!=null&&(typeof m.player.coordinateImageKey!=='string'||m.player.coordinateImageKey.length>2048))||(m.player.layerId!=null&&m.player.layerId!==''&&!layerManifest.some(l=>l.id===m.player.layerId&&l.map===name))))throw Error('当前位置坐标或所属楼层无效');if(m.image!==null&&m.image!==undefined&&typeof m.image!=='string')throw Error('地图底图数据无效');}return v}
+$('importBtn').onclick=()=>$('dataFile').click();$('dataFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const v=validateWorkspace(JSON.parse(r.result));state=v;state.map=state.map||'零号大坝';$('mapSelect').value=state.map;syncCurrent();resetTrackingState();refreshLayerOptions();refreshMapAssetStatus();refreshCalibrationStatus();loadImage();list();updateCatalogCoverage();$('routeText').textContent='工作区已导入；请检查当前地图路线或重新生成';$('layerRouteText').textContent='工作区已导入；请重新选择起点和终点测试跨楼层路线';scheduleSync();alert('雷达工作区导入成功')}catch(error){alert(error.message||'数据文件格式无效')}finally{$('dataFile').value=''}};r.readAsText(f)};
+$('importCatalogBtn').onclick=()=>$('catalogFile').click();
+$('catalogFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const catalog=window.NovaPointCatalog.validateCatalog(JSON.parse(r.result),layerManifest);const result=window.NovaPointCatalog.mergeCatalog(state,catalog,layerManifest);state=result.workspace;syncCurrent();list();updateCatalogCoverage();draw();scheduleSync();alert('点位库导入完成：新增 '+result.added+' 个，重复跳过 '+result.duplicates+' 个。导入坐标必须与当前地图底图匹配。')}catch(error){alert(error.message||'点位库格式无效')}finally{$('catalogFile').value=''}};r.readAsText(f)};
+$('exportCatalogBtn').onclick=()=>{saveCurrent();const catalog=window.NovaPointCatalog.exportCatalog(state);const blob=new Blob([JSON.stringify(catalog,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nova-point-catalog.json';a.click();URL.revokeObjectURL(a.href)};
+function queueLocalDraftSave(){if(!pin||!dirtyMapNames.size||!window.NovaWorkspaceDraftStore)return;let snapshot;try{const names=[...dirtyMapNames],maps={};for(const name of names)if(state.maps[name])maps[name]=JSON.parse(JSON.stringify(state.maps[name]));snapshot={schemaVersion:1,pin,origin:location.origin,map:state.map,dirtyMapNames:names,maps,savedAt:Date.now(),editVersion:localEditVersion}}catch{return}const key='server:'+location.origin+':'+pin;lastDraftSnapshot=snapshot;draftWriteQueue=draftWriteQueue.catch(()=>{}).then(()=>window.NovaWorkspaceDraftStore.save(key,snapshot)).catch(()=>$('syncStatus').textContent='● 本地备份失败；请勿关闭页面，检查浏览器存储空间')}
+function queueLocalDraftClear(session,version,snapshot){if(!session?.pin||!snapshot||!window.NovaWorkspaceDraftStore)return;const key='server:'+location.origin+':'+session.pin;const expected={pin:session.pin,savedAt:snapshot.savedAt,editVersion:snapshot.editVersion};draftWriteQueue=draftWriteQueue.catch(()=>{}).then(()=>{if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})||localEditVersion!==version)return false;return window.NovaWorkspaceDraftStore.clear(key,expected)}).catch(()=>false)}
+function updateConflictResolveButton(){const selects=[...$('syncConflictChoices').querySelectorAll('select[data-map]')];$('resolveSyncConflict').disabled=!selects.length||selects.some(select=>!select.value)}
+function showSyncConflict(snapshot){activeConflictSnapshot=snapshot;conflictBlocked=true;const panel=$('syncConflictPanel'),host=$('syncConflictChoices');host.replaceChildren();for(const name of snapshot.dirtyMapNames){const row=document.createElement('div');row.className='conflict-choice';const label=document.createElement('label');label.textContent=name+'：选择保留版本';const select=document.createElement('select');select.dataset.map=name;select.required=true;const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='请选择保留版本';placeholder.selected=true;placeholder.disabled=true;select.appendChild(placeholder);for(const [value,title] of [['local','保留本机版本'],['remote','采用服务器版本']]){const option=document.createElement('option');option.value=value;option.textContent=title;select.appendChild(option)}select.addEventListener('change',updateConflictResolveButton);row.append(label,select);host.appendChild(row)}updateConflictResolveButton();panel.classList.remove('hide');}
+$('keepSyncConflict').onclick=()=>{$('syncStatus').textContent='● 冲突仍未处理；双方版本继续保留，自动同步暂停'};
+$('resolveSyncConflict').onclick=async()=>{const snapshot=activeConflictSnapshot;if(!snapshot||!window.NovaSyncConflictResolution)return;try{const choices={};for(const select of $('syncConflictChoices').querySelectorAll('select[data-map]'))choices[select.dataset.map]=select.value;const result=window.NovaSyncConflictResolution.buildResolution(snapshot,choices,{pin,origin:location.origin});state=validateWorkspace(result.workspace);state.map=state.map||'零号大坝';syncCurrent();syncRevision=result.remoteRevision;dirtyMapNames.clear();for(const name of result.selectedLocalMaps)dirtyMapNames.add(name);localEditVersion++;saveCurrent();if(dirtyMapNames.size){if(!window.NovaWorkspaceDraftStore)throw Error('本机草稿存储不可用');const maps={};for(const name of dirtyMapNames)if(state.maps[name])maps[name]=JSON.parse(JSON.stringify(state.maps[name]));const durableDraft={schemaVersion:1,pin,origin:location.origin,map:state.map,dirtyMapNames:[...dirtyMapNames],maps,savedAt:Date.now(),editVersion:localEditVersion};draftWriteQueue=draftWriteQueue.catch(()=>{}).then(()=>window.NovaWorkspaceDraftStore.save('server:'+location.origin+':'+pin,durableDraft));await draftWriteQueue;lastDraftSnapshot=durableDraft;}if(window.NovaWorkspaceDraftStore)await window.NovaWorkspaceDraftStore.clear('server:'+location.origin+':'+pin+':conflict');activeConflictSnapshot=null;conflictBlocked=false;$('syncConflictPanel').classList.add('hide');refreshLayerOptions();refreshMapAssetStatus();refreshCalibrationStatus();loadImage();list();draw();if(dirtyMapNames.size){scheduleSync()}else{await window.NovaWorkspaceDraftStore?.clear('server:'+location.origin+':'+pin);$('syncStatus').textContent='● 已采用服务器版本；冲突已解决'}}catch(error){conflictBlocked=true;$('syncStatus').textContent='● 冲突处理未完成：'+(error.message||'本机保存失败')+'；双方备份仍保留，请勿刷新或关闭页面'}};
+async function restoreLocalDraft(remote,session={pin,generation:connectGeneration}){if(!session.pin||!window.NovaWorkspaceDraftStore)return false;let draft,conflictDraft;try{draft=await window.NovaWorkspaceDraftStore.load('server:'+location.origin+':'+session.pin);conflictDraft=await window.NovaWorkspaceDraftStore.load('server:'+location.origin+':'+session.pin+':conflict')}catch{return false}if(conflictDraft){try{if(!window.NovaSyncConflictResolution)throw Error('冲突恢复模块不可用');draft=window.NovaSyncConflictResolution.buildRecoveryDraft(conflictDraft,draft,{pin:session.pin,origin:location.origin});conflictBlocked=true;$('syncStatus').textContent='● 检测到尚未处理的并发冲突；已优先恢复冲突快照中的本机版本，自动同步暂停';showSyncConflict(conflictDraft);}catch(error){conflictBlocked=true;$('syncStatus').textContent='● 检测到冲突备份但校验未通过：'+(error.message||'快照无效')+'；自动同步已暂停，请勿清理本机数据';return false;}}if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})||pin!==session.pin)return false;if(!draft||draft.schemaVersion!==1||draft.origin!==location.origin||draft.pin!==session.pin||!draft.maps||typeof draft.maps!=='object'||!Array.isArray(draft.dirtyMapNames))return false;const draftNames=[...new Set(draft.dirtyMapNames.filter(name=>typeof name==='string'&&Object.prototype.hasOwnProperty.call(draft.maps,name)&&draft.maps[name]&&Array.isArray(draft.maps[name].points)&&Array.isArray(draft.maps[name].route)))];const currentNames=[...dirtyMapNames].filter(name=>state.maps[name]);const names=[...new Set([...draftNames,...currentNames])];if(!names.length)return false;const merged={...remote,maps:{...(remote?.maps||{})}};for(const name of draftNames)merged.maps[name]=draft.maps[name];for(const name of currentNames)merged.maps[name]=state.maps[name];if(currentNames.includes(state.map))merged.map=state.map;else if(draftNames.includes(draft.map))merged.map=draft.map;if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})||pin!==session.pin)return false;try{const validated=validateWorkspace(merged);applyRemote(validated)}catch{return false}dirtyMapNames.clear();for(const name of names)dirtyMapNames.add(name);for(const name of [...dirtyMapNames])if(state.maps[name]===undefined)dirtyMapNames.delete(name);if(dirtyMapNames.size){localEditVersion++;if(!conflictBlocked){scheduleSync();$('syncStatus').textContent='● 已恢复本机未同步修改，正在重新同步'}else{$('syncStatus').textContent='● 已恢复冲突前本机版本；自动覆盖暂停，等待冲突处理'}}return dirtyMapNames.size>0}
+function scheduleSync(){if(remoteApplying)return;dirtyMapNames.add(state.map);localEditVersion++;queueLocalDraftSave();syncRetryAttempt=0;clearTimeout(retryTimer);retryTimer=null;clearTimeout(saveTimer);saveTimer=setTimeout(pushState,350)}
+function scheduleSyncRetry(){const delay=window.NovaSyncRetry?.delayForAttempt(++syncRetryAttempt);if(delay===null||delay===undefined){$('syncStatus').textContent='● 同步多次失败；保留本地修改，恢复网络后自动重试';return}clearTimeout(retryTimer);retryTimer=setTimeout(()=>{retryTimer=null;pushState()},delay);$('syncStatus').textContent='● 同步失败，'+Math.round(delay/1000)+' 秒后重试（'+syncRetryAttempt+'/5）'}
+async function pushState(){if(!pin||syncInFlight||conflictBlocked)return;clearTimeout(retryTimer);retryTimer=null;saveTimer=null;saveCurrent();const version=localEditVersion,session={pin,generation:connectGeneration},baseRevision=syncRevision;syncInFlight=true;try{const syncState=window.NovaMinimapVision?.stripLiveTelemetryPlayers(state)||state;const r=await fetch('/api/state?pin='+encodeURIComponent(session.pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId,baseRevision,state:syncState})});if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration}))return;if(r.status===409){const conflict=await r.json();if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration}))return;if(conflict.latest&&Number.isSafeInteger(conflict.latest.revision)&&conflict.latest.state){conflictBlocked=true;syncRevision=window.NovaSyncRetry.latestRevision(syncRevision,conflict.latest.revision);const names=[...dirtyMapNames],localMaps={};for(const name of names)if(state.maps[name])localMaps[name]=JSON.parse(JSON.stringify(state.maps[name]));const conflictSnapshot={schemaVersion:1,pin:session.pin,origin:location.origin,map:state.map,dirtyMapNames:names,localMaps,remoteState:conflict.latest.state,remoteRevision:conflict.latest.revision,savedAt:Date.now()};let conflictBackupSaved=false;let conflictBackupError='';try{conflictBackupSaved=(await window.NovaWorkspaceDraftStore?.save('server:'+location.origin+':'+session.pin+':conflict',conflictSnapshot))===true;if(!conflictBackupSaved)conflictBackupError='本机草稿存储不可用或未确认写入';}catch(error){conflictBackupError=error?.message||'本机草稿写入失败'}if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration}))return;showSyncConflict(conflictSnapshot);$('syncConflictBackupStatus').textContent=conflictBackupSaved?'✓ 冲突快照已写入本机草稿存储；自动覆盖已暂停。':('⚠ '+conflictBackupError+'。冲突双方版本暂存在当前页面内存中；请勿刷新或关闭页面，自动覆盖仍已暂停。');$('syncStatus').textContent=conflictBackupSaved?'● 同步冲突：本机备份已保存，自动覆盖暂停':'● 同步冲突：备份失败！冲突仍在当前页面，自动覆盖暂停';return}throw Error('Invalid conflict response')}if(r.status===400){const problem=await r.json().catch(()=>({}));if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration}))return;if(problem.code==='BASE_REVISION_REQUIRED'){$('syncStatus').textContent='● 网页版本过旧，请刷新页面后重新配对；本机未同步修改已保留';return}}if(!r.ok)throw Error('HTTP '+r.status);const saved=await r.json();if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration}))return;if(Number.isSafeInteger(saved.revision))syncRevision=window.NovaSyncRetry.latestRevision(syncRevision,saved.revision);$('syncStatus').textContent='● 设备已同步';syncRetryAttempt=0;if(localEditVersion===version){const completedDraft=lastDraftSnapshot;dirtyMapNames.clear();queueLocalDraftClear(session,version,completedDraft)}}catch{if(window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})){$('syncStatus').textContent='● 同步失败 / 本地修改已保留';if(dirtyMapNames.size)scheduleSyncRetry()}}finally{syncInFlight=false;if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})){if(dirtyMapNames.size){clearTimeout(retryTimer);retryTimer=null;clearTimeout(saveTimer);saveTimer=setTimeout(pushState,0)}}else if(retryRequested){retryRequested=false;clearTimeout(retryTimer);retryTimer=null;clearTimeout(saveTimer);saveTimer=setTimeout(pushState,0)}else if(localEditVersion!==version){clearTimeout(retryTimer);retryTimer=null;clearTimeout(saveTimer);saveTimer=setTimeout(pushState,0)}}}
+window.addEventListener('online',()=>{if(!pin)return;if(!eventSource){connectRetryAttempt=0;connect();return}if(!dirtyMapNames.size)return;syncRetryAttempt=0;clearTimeout(retryTimer);retryTimer=null;if(syncInFlight){retryRequested=true;return}clearTimeout(saveTimer);saveTimer=setTimeout(pushState,0)});
+function applyRemotePreservingLocalEdits(remote){saveCurrent();const merged=window.NovaWorkspaceMerge.mergeRemotePreservingLocalMaps(state,remote,dirtyMapNames);applyRemote(merged);scheduleSync();$('syncStatus').textContent='● 已合并其他设备更新，本机未保存地图优先';}
+let connectGeneration=0;function connect(){const sessionPin=pin;clearTimeout(connectRetryTimer);connectRetryTimer=null;const generation=++connectGeneration;if(telemetryExpiryTimer)clearInterval(telemetryExpiryTimer);telemetryExpiryTimer=setInterval(()=>{if(state.player?.source==='PC游戏画面'&&!window.NovaMinimapVision?.isFreshTelemetry(state.player,null,Date.now(),1800)){autoVisitTracker?.reset();state.player=null;current().player=null;state.routePath=[];lastLiveReroutePosition=null;saveCurrent();scheduleSync();$('routeText').textContent='PC定位信号已丢失或过期；未完成目标和选定撤离终点已保留，导航线暂停显示，等待定位恢复后从新位置重新规划。';draw();$('deviceInfo').textContent='PC定位信号超时或时间戳异常 · 等待重新识别'}},500);if(!pin){$('syncStatus').textContent='● 输入配对码以连接';return}if(eventSource)eventSource.close();fetch('/api/state?pin='+encodeURIComponent(pin)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(async v=>{if(generation!==connectGeneration)return;connectRetryAttempt=0;if(Number.isSafeInteger(v.revision))syncRevision=window.NovaSyncRetry.latestRevision(syncRevision,v.revision);if(v.state){const restored=await restoreLocalDraft(v.state,{pin,generation});if(generation!==connectGeneration||pin!==sessionPin)return;if(!restored){if(dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state)}else{applyRemote(v.state)}}}else{const restored=await restoreLocalDraft(state,{pin,generation});if(generation!==connectGeneration||pin!==sessionPin)return;if(!restored)mergeBundledCatalog();}if(generation!==connectGeneration)return;eventSource=new EventSource('/events?pin='+encodeURIComponent(pin));eventSource.onmessage=e=>{if(generation!==connectGeneration)return;try{const v=JSON.parse(e.data);if(Number.isSafeInteger(v.revision))syncRevision=Math.max(syncRevision,v.revision);if(v.type==='telemetry'){if(window.NovaMinimapVision?.isTelemetryForCurrentView(v,state.map,current().layerId||'',currentCoordinateImageKey())&&v.confidence>=0.55&&window.NovaMinimapVision?.shouldAcceptTelemetrySource(v,state.player,Date.now(),1800)&&window.NovaMinimapVision?.isTelemetryAfterSourceLoss(v,telemetryLosses.get(v.sourceId))&&window.NovaMinimapVision?.isFreshTelemetry(v,state.player?.sourceId===v.sourceId?state.player:null,Date.now(),1800)){state.player={x:v.x,y:v.y,layerId:v.layerId||null,coordinateImageKey:v.coordinateImageKey,heading:v.heading,confidence:v.confidence,source:'PC游戏画面',sourceId:v.sourceId,capturedAt:v.capturedAt};current().player=state.player;const autoVisited=autoVisitTracker?.observe(state.player,autoVisitCandidatePoints(),current().visitedPointIds,Date.now())||[];if(autoVisited.length){current().visitedPointIds=[...new Set([...(current().visitedPointIds||[]),...autoVisited])];state.route=state.route.filter((id,index)=>{const point=state.points.find(item=>item.id===id);return point?.type==='extract'||!autoVisited.includes(id)});state.routePath=[];saveCurrent();scheduleSync();list();$('routeText').textContent='已自动标记 '+autoVisited.length+' 个近距离物资 / 门禁点为已访问，并从待执行路线中移除。';}rerouteFromLivePlayer();draw();$('deviceInfo').textContent='PC定位已更新 · 置信度 '+Math.round(v.confidence*100)+'%'+(autoVisited.length?' · 自动访问确认 '+autoVisited.length+' 项':'');}}else if(v.type==='telemetry_lost'){if(typeof v.sourceId==='string'&&Number.isFinite(v.capturedAt)){telemetryLosses.set(v.sourceId,{sourceId:v.sourceId,capturedAt:v.capturedAt});if(telemetryLosses.size>32)telemetryLosses.delete(telemetryLosses.keys().next().value);}if(v.map===state.map&&(v.layerId||'')===(current().layerId||'')&&window.NovaMinimapVision?.isCurrentTelemetryLoss(v,state.player,state.map,current().layerId||'')){autoVisitTracker?.reset();state.player=null;current().player=null;state.routePath=[];lastLiveReroutePosition=null;saveCurrent();scheduleSync();$('routeText').textContent='PC定位已丢失；未完成目标和选定撤离终点已保留，导航线暂停显示，等待定位恢复后从新位置重新规划。';draw();$('deviceInfo').textContent='PC定位暂不可用 · 等待重新识别';}}else if(v.sourceId!==sourceId){if(conflictBlocked)return;if(saveTimer||syncInFlight||dirtyMapNames.size){applyRemotePreservingLocalEdits(v.state);return}applyRemote(v.state)}}catch{}};eventSource.onopen=()=>{if(generation!==connectGeneration)return;$('syncStatus').textContent='● 实时同步已连接';fetch('/api/state?pin='+encodeURIComponent(pin)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(generation!==connectGeneration||conflictBlocked||!Number.isSafeInteger(v.revision)||v.revision<=syncRevision||!v.state)return;syncRevision=window.NovaSyncRetry.latestRevision(syncRevision,v.revision);if(saveTimer||syncInFlight||dirtyMapNames.size)applyRemotePreservingLocalEdits(v.state);else applyRemote(v.state)}).catch(()=>{})};eventSource.onerror=()=>{if(generation===connectGeneration)$('syncStatus').textContent='● 同步重连中'};$('pairInput').value=pin;$('deviceInfo').textContent='已加入同一雷达房间';}).catch(()=>{if(generation!==connectGeneration)return;const delay=window.NovaSyncRetry?.delayForAttempt(++connectRetryAttempt);if(delay==null){$('syncStatus').textContent='● 初始连接失败多次；检查网络后重新点击配对'}else{$('syncStatus').textContent='● 初始连接失败，'+Math.round(delay/1000)+' 秒后自动重试（'+connectRetryAttempt+'/5）';connectRetryTimer=setTimeout(()=>{connectRetryTimer=null;if(generation===connectGeneration&&pin)connect()},delay)}})}
+let resetRemoteTracking=()=>{};
+function applyRemote(v){if(!v||!v.maps)return;const previousMap=state.map,previousLayer=current().layerId||'';v=window.NovaMinimapVision?.stripLiveTelemetryPlayers(v)||v;autoVisitTracker?.reset();lastLiveReroutePosition=null;remoteApplying=true;state=v;state.map=state.map||'零号大坝';$('mapSelect').value=state.map;syncCurrent();refreshLayerOptions();const nextLayer=current().layerId||'';if(previousMap!==state.map||previousLayer!==nextLayer)resetRemoteTracking();refreshCalibrationStatus();loadImage();list();remoteApplying=false;mergeBundledCatalog()}
+$('pairBtn').onclick=()=>{const nextPin=$('pairInput').value.trim();if(!/^\d{8}$/.test(nextPin)){alert('请输入 8 位配对码');return}if(nextPin!==pin){clearTimeout(saveTimer);saveTimer=null;clearTimeout(retryTimer);retryTimer=null;retryRequested=false;dirtyMapNames.clear();localEditVersion++;syncRevision=0;conflictBlocked=false;activeConflictSnapshot=null;$('syncConflictPanel').classList.add('hide')}pin=nextPin;history.replaceState(null,'','?room='+pin);connect()};
+// PC-only screen capture preview and minimap crop selection. No frames leave this browser.
+let captureStream=null,cropRect=null,cropDrag=null,captureStarting=false,captureGeneration=0;
+const pcHost=location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='::1';
+if(pcHost){
+ $('pcCapturePanel').style.display='block';
+ const video=$('captureVideo'),cropCanvas=$('captureCrop'),cropCtx=cropCanvas.getContext('2d'),preview=$('minimapPreview'),previewCtx=preview.getContext('2d');
+ let captureSourceId=sourceId,previewFramePending=false,previewLoopGeneration=0,previewFrames=0,lastPreviewAt=0,lastTelemetryAt=0,lastGoodTelemetryAt=0,lastGoodMap=null,lastGoodLayer='',lostSent=false,previousMinimapFrame=null,pendingMiniAnchor=null,awaitingMiniAnchor=false,awaitingWorldAnchor=false;const positionFilter=window.NovaMinimapVision?.createPositionFilter({maxStep:.16,confirmRadius:.07,alpha:.65,requireInitialConfirmation:true});const headingFilter=window.NovaMinimapVision?.createHeadingFilter({alpha:.45});const motionGuard=window.NovaMinimapVision?.createMotionContinuityGuard({maxFailures:4,maxFailureMs:900});
+ function resetTrackingState(){autoVisitTracker?.reset();lastLiveReroutePosition=null;const lossAt=Date.now();if(captureSourceId){telemetryLosses.set(captureSourceId,{sourceId:captureSourceId,capturedAt:lossAt,map:lastGoodMap||state.map,layerId:lastGoodLayer});if(telemetryLosses.size>32)telemetryLosses.delete(telemetryLosses.keys().next().value);}if(lastGoodTelemetryAt&&!lostSent&&pin){fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,layerId:lastGoodLayer,sourceId:captureSourceId,capturedAt:lossAt}),keepalive:true}).catch(()=>{});}lastGoodTelemetryAt=0;lastGoodMap=null;lastGoodLayer='';lastTelemetryAt=0;lostSent=true;previousMinimapFrame=null;pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();} resetRemoteTracking=resetTrackingState; $('roundReset').addEventListener('click',()=>{resetTrackingState();state.player=null;current().player=null;current().raidContext=null;current().raidSessionId=null;current().raidSessionKey=null;current().raidSessionUpdatedAt=Date.now();current().visitedPointIds=[];state.route=[];state.routePath=[];saveCurrent();list();draw();scheduleSync();calibrationStatus('新对局追踪状态已重置；上一局出生 / 撤离清单和已访问物资已清除，地图校准已保留。');$('cropFrameStatus').textContent='已重置上一局位置；等待新对局定位';}); $('mapSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus()});
+ function calibrationData(){const m=current(),signature=currentCoordinateImageKey(),slot=window.NovaCalibrationStore.getCalibrationSlot(m,m.layerId||'',signature);return {get calibration(){return slot.transform},set calibration(v){slot.transform=v},get calibrationPairs(){return slot.pairs},set calibrationPairs(v){slot.pairs=Array.isArray(v)?v:[]}}}
+ function calibrationStatus(message){$('calibrationStatus').textContent=message}
+ function refreshCalibrationStatus(){const m=calibrationData(),t=m.calibration,layer=activeLayer();if(layer&&layerImageLoadState!=='ready'){const reason=layerImageLoadState==='mismatch'?'图片尺寸不匹配':layerImageLoadState==='missing'?'图片缺失或无法解码':'图片尚未完成加载';calibrationStatus('当前楼层校准暂不可用：'+reason+'；请先修复并通过图片尺寸核验。已保存的校准不会被删除。');return}calibrationStatus(t?'校准有效 · '+m.calibrationPairs.length+' 组锚点 · RMS '+t.rms.toFixed(4)+' · 已按当前地图/楼层独立保存':'校准点 '+m.calibrationPairs.length+'/3 · 当前地图/楼层独立保存；至少三组不共线对应点')}
+ $('layerSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus()});
+ $('calibrationStart').onclick=()=>{if(!captureStream||!cropRect){calibrationStatus('先选择游戏窗口并框选小地图区域');return}if(!mapCoordinatesReady()){calibrationStatus('当前地图没有可用底图或楼层图尚未通过校验，不能建立地图校准');return}awaitingMiniAnchor=true;awaitingWorldAnchor=false;pendingMiniAnchor=null;calibrationStatus('请在上方小地图预览中点击一个清晰地标（道路拐角、建筑角等）')};
+ $('calibrationReset').onclick=()=>{const m=calibrationData();m.calibrationPairs=[];m.calibration=null;resetTrackingState();pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;refreshCalibrationStatus();scheduleSync()};
+ preview.addEventListener('click',e=>{if(!awaitingMiniAnchor)return;const r=preview.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*preview.width,y=(e.clientY-r.top)/r.height*preview.height;pendingMiniAnchor={sx:x,sy:y};awaitingMiniAnchor=false;awaitingWorldAnchor=true;calibrationStatus('小地图锚点已记录。现在请在完整地图底图上点击同一个地标')});
+ canvas.addEventListener('pointerdown',e=>{if(!awaitingWorldAnchor||!pendingMiniAnchor)return;const target=mapPoint(e);if(!target){calibrationStatus('当前地图底图不可用，无法记录校准锚点');return}const m=calibrationData();m.calibrationPairs.push({...pendingMiniAnchor,tx:target.x,ty:target.y});pendingMiniAnchor=null;awaitingWorldAnchor=false;const coverage=window.NovaMinimapVision?.hasCalibrationCoverage(m.calibrationPairs,preview.width,preview.height);const transform=coverage?window.NovaMinimapVision?.estimateAffineRansac(m.calibrationPairs,{threshold:.018}):null;if(transform&&transform.rms<=.025){m.calibration=transform;previousMinimapFrame=null;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();lastTelemetryAt=0;refreshCalibrationStatus();calibrationStatus('鲁棒校准有效 · 内点 '+transform.inliers+'/'+m.calibrationPairs.length+' · RMS '+transform.rms.toFixed(4)+'。异常点击已自动剔除；正在重新建立背景追踪基准。')}else{m.calibration=null;refreshCalibrationStatus();if(m.calibrationPairs.length<3)calibrationStatus('已记录 '+m.calibrationPairs.length+' 组锚点；至少需要 3 组。请选分散的道路拐角或建筑角。');else if(!coverage)calibrationStatus('锚点覆盖范围不足或过于接近一条线。请继续添加分散的地标，覆盖小地图不同区域和完整地图不同区域。');else calibrationStatus('锚点无法形成可靠一致变换；请检查是否点中了同一组对应地标，再继续添加。')}scheduleSync();e.preventDefault();e.stopImmediatePropagation()},true);
+ refreshCalibrationStatus();
+ function updateMinimapPreview(){if(!captureStream||!cropRect||video.readyState<2||previewFramePending)return;previewFramePending=true;const now=performance.now();if(now-lastPreviewAt<180){previewFramePending=false;return}lastPreviewAt=now;const sx=Math.round(cropRect.x*video.videoWidth),sy=Math.round(cropRect.y*video.videoHeight),sw=Math.max(1,Math.round(cropRect.w*video.videoWidth)),sh=Math.max(1,Math.round(cropRect.h*video.videoHeight));try{previewCtx.clearRect(0,0,preview.width,preview.height);previewCtx.drawImage(video,sx,sy,sw,sh,0,0,preview.width,preview.height);previewFrames++;const frame=previewCtx.getImageData(0,0,preview.width,preview.height),probe=window.NovaMinimapVision?.detectGreenPlayerMarker(frame)||window.NovaMinimapVision?.detectPlayerArrow(frame),motion=previousMinimapFrame?(window.NovaMinimapVision?.trackMinimapSimilarity(previousMinimapFrame,frame,{searchRadius:10,stride:12,minMatches:5})||window.NovaMinimapVision?.trackMinimapMotion(previousMinimapFrame,frame,{searchRadius:10,stride:12})):null;if(probe){const px=probe.x*preview.width,py=probe.y*preview.height,color=probe.detected?'#ff4058':'#ffc857';previewCtx.save();previewCtx.strokeStyle=color;previewCtx.fillStyle=color;previewCtx.lineWidth=2;previewCtx.beginPath();previewCtx.arc(px,py,9,0,Math.PI*2);previewCtx.stroke();if(window.NovaMinimapVision?.isReliableHeading(probe)){const a=probe.heading*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a);previewCtx.beginPath();previewCtx.moveTo(px,py);previewCtx.lineTo(px+dx*24,py+dy*24);previewCtx.stroke()}previewCtx.beginPath();previewCtx.arc(px,py,2.5,0,Math.PI*2);previewCtx.fill();previewCtx.restore()}const cal=calibrationData();let motionAccepted=!!motion&&motion.confidence>=.45;if(cal.calibration){const continuity=motionGuard?.update(motion,Date.now());motionAccepted=!!continuity?.accepted;if(motionAccepted){const rebased=window.NovaMinimapVision?.rebaseAffineTransform(cal.calibration,motion,{minConfidence:.45,maxMotion:12});if(rebased){cal.calibration=rebased;previousMinimapFrame=frame}else{motionAccepted=false;cal.calibration=null;cal.calibrationPairs=[];previousMinimapFrame=frame;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();refreshCalibrationStatus();calibrationStatus('背景变换超出安全范围；旧校准已清除，请重新校准');scheduleSync();if(!lostSent&&pin&&lastGoodTelemetryAt){lostSent=true;fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,layerId:lastGoodLayer,sourceId:captureSourceId,capturedAt:Date.now()})}).catch(()=>{})}}}else if(continuity?.invalidate){cal.calibration=null;cal.calibrationPairs=[];previousMinimapFrame=frame;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();calibrationStatus('背景追踪连续失败；旧校准已清除，请重新校准');scheduleSync();if(!lostSent&&pin&&lastGoodTelemetryAt){lostSent=true;fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,layerId:lastGoodLayer,sourceId:captureSourceId,capturedAt:Date.now()})}).catch(()=>{})}}}else{previousMinimapFrame=frame;motionGuard?.reset()}const mapImageReady=!!baseImage()&&!!baseImage().naturalWidth&&!!baseImage().naturalHeight;const floorImageReady=mapImageReady&&(!activeLayer()||layerImageLoadState==='ready');const mapped=probe?.detected&&cal.calibration&&floorImageReady&&motionAccepted?window.NovaMinimapVision?.applyAffineTransform(cal.calibration,{x:probe.x*preview.width,y:probe.y*preview.height}):null;const validMapped=mapped&&mapped.x>=0&&mapped.x<=1&&mapped.y>=0&&mapped.y<=1;if((!validMapped||probe?.confidence<.55||!motion||motion.confidence<.45)&&!lostSent&&pin&&lastGoodTelemetryAt&&now-lastGoodTelemetryAt>700){lostSent=true;fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,layerId:lastGoodLayer,sourceId:captureSourceId,capturedAt:Date.now()})}).catch(()=>{});}if(validMapped&&probe.confidence>=.55&&motionAccepted&&motion&&motion.confidence>=.45&&now-lastTelemetryAt>=220&&pin){const stableHeading=window.NovaMinimapVision?.isReliableHeading(probe)?(headingFilter?.update(probe.heading)??probe.heading):null,angle=stableHeading===null?null:stableHeading*Math.PI/180,heading=stableHeading===null?null:window.NovaMinimapVision?.transformHeading(cal.calibration,stableHeading),confidence=Math.min(.99,probe.confidence*motion.confidence);if(confidence>=.55){const filtered=positionFilter?.update({x:mapped.x,y:mapped.y,timestamp:Date.now()});if(filtered?.accepted){lastTelemetryAt=now;lastGoodTelemetryAt=now;lastGoodMap=state.map;lastGoodLayer=current().layerId||'';lostSent=false;fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({map:state.map,layerId:lastGoodLayer,x:filtered.x,y:filtered.y,coordinateImageKey:currentCoordinateImageKey(),heading,confidence,sourceId:captureSourceId,capturedAt:filtered.timestamp})}).then(r=>{if(r.ok)$('deviceInfo').textContent='PC实时定位已发送至手机 · '+Math.round(confidence*100)+'%'}).catch(()=>{});}}}const mappedText=mapped&&mapped.x>=0&&mapped.x<=1&&mapped.y>=0&&mapped.y<=1?' · 全图候选 '+(mapped.x*100).toFixed(1)+'%, '+(mapped.y*100).toFixed(1)+'%':' · 尚无可信全图坐标';$('cropFrameStatus').textContent='本机小地图预览 · '+previewFrames+' 帧 · '+sw+'×'+sh+' px · '+(probe?(probe.kind==='green-player-marker'?'绿色玩家标记':'箭头候选')+' '+(window.NovaMinimapVision?.isReliableHeading(probe)?Math.round(probe.heading)+'°':'方向待确认')+' / '+Math.round(probe.confidence*100)+'% / 面积 '+probe.area+(probe.detected?' · 已确认':' · 低置信度'):'未发现玩家标记/箭头')+' · '+(motion?'背景变换 '+(motion.dx>0?'+':'')+motion.dx.toFixed(1)+','+(motion.dy>0?'+':'')+motion.dy.toFixed(1)+' px / '+(Number.isFinite(motion.rotation)?(motion.rotation*180/Math.PI).toFixed(1)+'° / ':'')+(Number.isFinite(motion.scale)?motion.scale.toFixed(3)+'× / ':'')+Math.round(motion.confidence*100)+'%':'背景追踪等待有效纹理')+mappedText+'（达到置信度门槛后自动同步手机）'}catch{}previewFramePending=false;}
+ function resizeCropCanvas(){const r=cropCanvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cropCanvas.width=Math.max(1,Math.round(r.width*d));cropCanvas.height=Math.max(1,Math.round(r.height*d));cropCtx.setTransform(d,0,0,d,0,0);drawCrop()}
+ function drawCrop(){const r=cropCanvas.getBoundingClientRect();cropCtx.clearRect(0,0,r.width,r.height);if(cropRect){cropCtx.fillStyle='rgba(0,0,0,.48)';cropCtx.fillRect(0,0,r.width,r.height);cropCtx.clearRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.strokeStyle='#ff4058';cropCtx.lineWidth=2;cropCtx.strokeRect(cropRect.x*r.width,cropRect.y*r.height,cropRect.w*r.width,cropRect.h*r.height);cropCtx.fillStyle='#ff4058';cropCtx.font='12px system-ui';cropCtx.fillText('小地图区域',cropRect.x*r.width+5,Math.max(14,cropRect.y*r.height-5));}}
+ function cropPoint(e){const r=cropCanvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+ function invalidateCalibration(reason){const m=calibrationData();m.calibration=null;m.calibrationPairs=[];resetTrackingState();pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;refreshCalibrationStatus();calibrationStatus(reason+'；旧校准已清除，请重新校准');scheduleSync()}
+ video.addEventListener('resize',()=>{if(!captureStream)return;invalidateCalibration('游戏窗口分辨率/采集尺寸发生变化')});
+ function assertCaptureSession(generation,track){if(generation!==captureGeneration||!captureStream||captureStream.getVideoTracks()[0]!==track||track.readyState!=='live')throw new Error('共享窗口已结束或采集会话已被取消，请重新选择游戏窗口')}
+ $('captureStart').onclick=async()=>{
+  if(captureStarting||captureStream)return;
+  if(!navigator.mediaDevices?.getDisplayMedia){$('captureStatus').textContent='当前浏览器不支持屏幕捕获；请使用最新版 Chrome 或 Edge，并从电脑 localhost 页面打开。';return}
+  captureStarting=true;$('captureStart').disabled=true;const generation=++captureGeneration;
+  try{
+   const selectedStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+   if(generation!==captureGeneration){selectedStream.getTracks().forEach(t=>t.stop());return}
+   captureStream=selectedStream;
+   if(!captureStream.getVideoTracks().length)throw new Error('没有可用的视频轨道');
+   const track=captureStream.getVideoTracks()[0];
+   track.addEventListener('ended',()=>{if(generation===captureGeneration&&captureStream===selectedStream)stopCapture()},{once:true});
+   video.srcObject=captureStream;await video.play();assertCaptureSession(generation,track);cropRect=null;cropDrag=null;resetTrackingState();captureSourceId=crypto.randomUUID?.()||String(Math.random());$('cropStatus').textContent='小地图区域：请重新框选当前游戏窗口的小地图';drawCrop();
+   await new Promise((resolve,reject)=>{
+    let settled=false,timer=null;
+    const cleanup=()=>{if(timer!==null)clearTimeout(timer);video.removeEventListener('loadedmetadata',onReady);video.removeEventListener('error',onError);track.removeEventListener('ended',onEnded)};
+    const finish=error=>{if(settled)return;settled=true;cleanup();if(error)reject(error);else resolve()};
+    const onReady=()=>finish();
+    const onError=()=>finish(new Error('无法读取共享画面'));
+    const onEnded=()=>finish(new Error('共享画面在初始化完成前已结束'));
+    video.addEventListener('loadedmetadata',onReady,{once:true});
+    video.addEventListener('error',onError,{once:true});
+    track.addEventListener('ended',onEnded,{once:true});
+    if(video.videoWidth&&track.readyState==='live'){finish();return}
+    if(track.readyState!=='live'){onEnded();return}
+    timer=setTimeout(()=>finish(new Error('等待共享画面超时（8 秒）；请重新选择游戏窗口')),8000);
+   });
+   assertCaptureSession(generation,track);
+   $('captureStage').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
+   try{await track.applyConstraints({frameRate:{ideal:5,max:10}})}catch{}
+   assertCaptureSession(generation,track);
+   $('captureStage').style.display='block';$('captureStop').disabled=false;$('cropReset').disabled=false;
+   $('captureStatus').textContent='已连接：'+(track.label||'屏幕/窗口')+'。拖动鼠标框选小地图区域。';
+   resizeCropCanvas();
+   const loopGeneration=++previewLoopGeneration;const previewLoop=()=>{if(!captureStream||loopGeneration!==previewLoopGeneration)return;updateMinimapPreview();if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop)};
+   if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(previewLoop);else requestAnimationFrame(previewLoop);
+  }catch(err){if(generation!==captureGeneration)return;previewLoopGeneration++;previewFramePending=false;if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent=err.name==='NotAllowedError'?'你取消了窗口共享。需要在系统弹窗中主动选择游戏窗口。':'无法开始采集：'+(err.message||err.name)}finally{captureStarting=false}
+ };
+ function stopCapture(){captureGeneration++;previewLoopGeneration++;previewFramePending=false;resetTrackingState();state.player=null;current().player=null;state.routePath=[];lastLiveReroutePosition=null;saveCurrent();$('routeText').textContent='PC采集已停止，实时定位和旧导航路径已清除；等待重新共享游戏窗口。';$('deviceInfo').textContent='PC采集已停止 · 等待重新连接';draw();scheduleSync();cropRect=null;cropDrag=null;drawCrop();$('cropStatus').textContent='小地图区域：未框选';if(captureStream){captureStream.getTracks().forEach(t=>t.stop());captureStream=null}previewCtx.clearRect(0,0,preview.width,preview.height);$('cropFrameStatus').textContent='小地图实时预览已停止';video.srcObject=null;$('captureStage').style.display='none';$('captureStop').disabled=true;$('cropReset').disabled=true;$('captureStart').disabled=false;$('captureStatus').textContent='采集已停止；未向手机发送画面。'}
+ $('captureStop').onclick=stopCapture;
+ // A tab close/navigation must invalidate the live marker even if the normal stop button was not used.
+ window.addEventListener('pagehide',()=>{try{stopCapture()}catch{resetTrackingState()}});
+ $('cropReset').onclick=()=>{cropRect=null;invalidateCalibration('小地图框选已重置');drawCrop();$('cropStatus').textContent='小地图区域：未框选'};
+ cropCanvas.addEventListener('pointerdown',e=>{if(!captureStream)return;invalidateCalibration('正在重新框选小地图区域');const p=cropPoint(e);cropDrag={x:p.x,y:p.y};cropRect={x:p.x,y:p.y,w:0,h:0};cropCanvas.setPointerCapture(e.pointerId);drawCrop()});
+ cropCanvas.addEventListener('pointermove',e=>{if(!cropDrag)return;const p=cropPoint(e);cropRect={x:Math.min(cropDrag.x,p.x),y:Math.min(cropDrag.y,p.y),w:Math.abs(p.x-cropDrag.x),h:Math.abs(p.y-cropDrag.y)};previousMinimapFrame=null;drawCrop()});
+ cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}const sourceWidth=Math.max(1,Math.round(cropRect.w*video.videoWidth)),sourceHeight=Math.max(1,Math.round(cropRect.h*video.videoHeight)),previewSize=window.NovaMinimapVision?.fitPreviewDimensions(sourceWidth,sourceHeight);if(previewSize){preview.width=previewSize.width;preview.height=previewSize.height;preview.style.aspectRatio=previewSize.width+'/'+previewSize.height;previousMinimapFrame=null;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset()}$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。预览保持原始宽高比；自动定位仍属实验功能，必须用真实对局验证准确性。'});
+ window.addEventListener('resize',resizeCropCanvas);
+}
+async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';await loadBundledCatalog();if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.addEventListener('resize',resize);state.map='零号大坝';syncCurrent();resize();loadLayerManifest();loadImage();list();init();
+})();
+</script><script src="/activity-window.js" defer></script><script src="/winter-activity-ui.js" defer></script></body></html>

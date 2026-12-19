@@ -1,0 +1,114 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
+test('loads route graph store, A* engine and objective path builder in dependency order',()=>{
+ const store=html.indexOf('<script src="/route-graph-store.js"></script>');
+ const graph=html.indexOf('<script src="/walkable-route-graph.js"></script>');
+ const builder=html.indexOf('<script src="/route-path-builder.js"></script>');
+ const app=html.indexOf('<script>\n(()=>{');
+ assert.ok(store>=0&&graph>=0&&builder>=0&&app>builder);
+ assert.ok(store<app&&graph<builder&&builder<app);
+});
+test('exposes graph creation, mode/season isolation and manual road editing controls',()=>{
+ for(const id of ['routeGraphMode','routeGraphSeason','routeGraphLoad','routeGraphSyncNodes','routeGraphFrom','routeGraphTo','routeGraphCost','routeGraphTerrain','routeGraphDanger','routeGraphVerified','routeGraphSource','routeGraphAddEdge','routeGraphEdges'])assert.ok(html.includes('id="'+id+'"'),id);
+ assert.match(html,/routeGraphSyncNodes/);
+ assert.match(html,/putRouteGraph/);
+});
+test('route generation calls A* path builder and refuses unreachable segments',()=>{
+ assert.match(html,/NovaRoutePathBuilder\.buildRoadAwareObjectiveRoute/);
+ assert.match(html,/result\.status==='unreachable'/);
+ assert.match(html,/不会用直线冒充实际路线/);
+});
+test('A* path geometry is drawn and route path state is saved and validated',()=>{
+ assert.match(html,/state\.routePath\?\.length/);
+ assert.match(html,/m\.routePath=state\.routePath/);
+ assert.match(html,/A\* 路径节点记录无效/);
+});
+test('route graph only uses verified roads and current image-bound points',()=>{
+ assert.match(html,/pointBelongsToImage\(p,imageKey\)/);
+ assert.match(html,/routeGraphVerified/);
+ assert.match(html,/已核实道路/);
+});
+
+test('loads verified floor-transition graph builder before browser application code',()=>{
+ const graph=html.indexOf('<script src="/walkable-route-graph.js"></script>');
+ const floors=html.indexOf('<script src="/floor-transition-graph.js"></script>');
+ const app=html.indexOf('<script>\n(()=>{');
+ assert.ok(graph>=0&&floors>graph&&app>floors);
+});
+test('cross-floor route test uses the shared A* graph with image-bound floor nodes',()=>{
+ assert.match(html,/NovaFloorTransitionGraph\.buildFloorTransitionGraph/);
+ assert.match(html,/NovaWalkableRouteGraph\.findPath\(built\.graph,from,to/);
+ assert.match(html,/不会用直线代替通道/);
+ assert.match(html,/transitionVerified/);
+});
+test('verified floor transitions are rebuilt per selected mode and season',()=>{
+ assert.match(html,/transitionPoints\(mode=/);
+ assert.match(html,/refreshTransitionEditor\(\)/);
+ assert.match(html,/floor-transition:/);
+});
+
+test('live position rerouting uses the verified A* graph and preserves the old route on failure',()=>{
+ const start=html.indexOf('function rerouteFromLivePlayer(){');
+ const end=html.indexOf('\n}',start);
+ assert.ok(start>=0&&end>start);
+ const body=html.slice(start,end);
+ assert.match(body,/findNearestGraphNode\(graph,livePlayer/);
+ assert.match(body,/buildRoadAwareObjectiveRoute\(graph,targets,endpoint,snap\.node/);
+ assert.match(body,/state\.routePath=nextPath/);
+ assert.match(body,/原路线保留/);
+ assert.doesNotMatch(body,/NovaRoutePlanner\.buildRoute/);
+});
+
+test('per-raid exit confirmation filters route endpoints and blocks unconfirmed planning',()=>{
+ assert.match(html,/raid-exit-context\.js/);
+ assert.match(html,/raidContextConfirm/);
+ assert.match(html,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
+ assert.match(html,/raidResult\.status!==['"]confirmed['"]/);
+ assert.match(html,/本局游戏内撤离界面/);
+ assert.match(html,/本局出生点不会自动推断撤离点|出生点不会自动推断撤离点/);
+});
+test('route graph mode or season changes invalidate stale navigation paths and refresh raid exit context',()=>{
+ assert.match(html,/function invalidateRouteForGraphIdentityChange\(label\)/);
+ assert.match(html,/state\.routePath=\[\]/);
+ assert.match(html,/lastLiveReroutePosition=null/);
+ assert.match(html,/invalidateRouteForGraphIdentityChange\('行动模式'\)/);
+ assert.match(html,/invalidateRouteForGraphIdentityChange\('赛季'\)/);
+ assert.match(html,/list\(\);draw\(\);scheduleSync\(\)/);
+});
+
+test('supercritical mode is a separate selectable context for AZ3 exit history',()=>{
+ assert.match(html,/<option value="supercritical">超临界<\/option>/);
+ assert.match(html,/const identity=raidExitIdentity\(\)/);
+ assert.match(html,/mode:\$\('routeGraphMode'\)\.value/);
+});
+
+test('workspace export and import preserve raid exit history while round reset keeps it',()=>{
+ assert.match(html,/JSON\.stringify\(state,null,2\)/);
+ assert.match(html,/const v=validateWorkspace\(JSON\.parse\(r\.result\)\)/);
+ const reset=html.slice(html.indexOf("$('roundReset').addEventListener"),html.indexOf("$('mapSelect').addEventListener",html.indexOf("$('roundReset').addEventListener")));
+ assert.match(reset,/current\(\)\.raidContext=null/);
+ assert.doesNotMatch(reset,/raidExitHistory\s*=\s*\[\]/);
+ assert.match(html,/m\.raidExitHistory!==undefined/);
+});
+
+test('confirmed spawn-exit history is persisted and displayed as non-authoritative guidance',()=>{
+ assert.match(html,/<script src="\/raid-exit-history\.js"><\/script>/);
+ assert.match(html,/NovaRaidExitHistory\.recordObservation/);
+ assert.match(html,/NovaRaidExitHistory\.summarize/);
+ assert.match(html,/历史出现频率，不代表本局必然可用/);
+});
+
+test('new round reset clears per-raid exits, visited loot and stale route but keeps calibration',()=>{
+ assert.match(html,/current\(\)\.raidContext=null;current\(\)\.raidSessionId=null;current\(\)\.raidSessionKey=null;current\(\)\.raidSessionUpdatedAt=Date\.now\(\);current\(\)\.visitedPointIds=\[\];state\.route=\[\];state\.routePath=\[\];saveCurrent\(\)/);
+ assert.match(html,/地图校准已保留/);
+});
+
+test('per-raid spawn and extraction selectors exclude points belonging to other modes',()=>{
+ const editor=html.slice(html.indexOf('function refreshRaidExitEditor(){'),html.indexOf('function refreshRouteEndpointOptions(){'));
+ const endpoints=html.slice(html.indexOf('function refreshRouteEndpointOptions(){'),html.indexOf('function list(){'));
+ assert.match(editor,/p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode/);
+ assert.match(endpoints,/modePoints=visiblePoints\(\)\.filter\(p=>\(p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode\).*isVerifiedRoutePoint/);
+ assert.match(endpoints,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
+});

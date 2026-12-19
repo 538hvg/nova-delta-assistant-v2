@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": 1,
+  "title": "NOVA Delta Force six-map resource category coverage",
+  "purpose": "A completeness checklist for auditing resource categories on all six Warfare maps. This is a coverage plan, not a verified point database.",
+  "status": "audit-checklist",
+  "rules": [
+    "A category marked not_audited is not evidence that the category exists on that map or that it has no points.",
+    "Only add a point to the positioned map database after its map, floor, sub-location, current-mode applicability, source and coordinate are checked.",
+    "Keep map-exclusive red items separate from generic red loot candidates.",
+    "Do not infer fixed spawn, per-match selection, probability or guaranteed appearance from a guide's candidate list.",
+    "Do not count copied or syndicated guides as independent field verification.",
+    "Historical and expired event resources must remain outside current permanent-route data."
+  ],
+  "categories": [
+    {
+      "id": "map_exclusive_red",
+      "name": "地图特产大红",
+      "kind": "valuable",
+      "auditNote": "逐个记录特产名称、候选刷新位置及赛季有效性"
+    },
+    {
+      "id": "generic_red_outdoor",
+      "name": "普通大红露天候选",
+      "kind": "valuable",
+      "auditNote": "与地图特产分开；注明是否通用刷新"
+    },
+    {
+      "id": "valuable_container_loot",
+      "name": "容器内高价值物资候选",
+      "kind": "valuable",
+      "auditNote": "只记录有来源支持的容器类别和区域，不推断具体掉率"
+    },
+    {
+      "id": "keycard_spawn",
+      "name": "房卡刷新点",
+      "kind": "key",
+      "auditNote": "逐个记录建筑、楼层、具体桌面或子位置"
+    },
+    {
+      "id": "ordinary_key_spawn",
+      "name": "普通钥匙刷新点",
+      "kind": "key",
+      "auditNote": "与房卡、钥匙房入口分开登记"
+    },
+    {
+      "id": "key_rooms",
+      "name": "钥匙房及对应入口",
+      "kind": "key",
+      "auditNote": "记录房间/门的位置、楼层、钥匙或门禁需求及可验证的接近路线；房内容器与物资是否登记按地图专门规则执行。"
+    },
+    {
+      "id": "daily_code_room",
+      "name": "每日密码房",
+      "kind": "special",
+      "auditNote": "记录固定入口；密码本身属于动态信息"
+    },
+    {
+      "id": "safe",
+      "name": "保险箱",
+      "kind": "container",
+      "auditNote": "大保险箱与普通保险箱按游戏内类别区分"
+    },
+    {
+      "id": "small_safe",
+      "name": "小保险箱",
+      "kind": "container",
+      "auditNote": "不与大保险箱合并"
+    },
+    {
+      "id": "server",
+      "name": "服务器",
+      "kind": "container",
+      "auditNote": "单独记录服务器位置和数量口径"
+    },
+    {
+      "id": "computer",
+      "name": "电脑终端",
+      "kind": "container",
+      "auditNote": "与服务器、电脑机箱区分"
+    },
+    {
+      "id": "pc_case",
+      "name": "电脑机箱",
+      "kind": "container",
+      "auditNote": "按房间和子位置登记"
+    },
+    {
+      "id": "weapon_crate",
+      "name": "武器箱",
+      "kind": "container",
+      "auditNote": "不同尺寸/类型有明确证据时再细分"
+    },
+    {
+      "id": "ammo_crate",
+      "name": "弹药箱",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "tool_cabinet",
+      "name": "工具柜",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "large_toolbox",
+      "name": "大型工具盒",
+      "kind": "container",
+      "auditNote": "与普通收纳盒区分"
+    },
+    {
+      "id": "medical_supply_pile",
+      "name": "医疗物资堆",
+      "kind": "container",
+      "auditNote": "记录区域和具体位置"
+    },
+    {
+      "id": "medical_box",
+      "name": "医疗箱/药品保温箱",
+      "kind": "container",
+      "auditNote": "游戏内名称不同则分别登记"
+    },
+    {
+      "id": "storage_container",
+      "name": "储物箱/高级储物箱",
+      "kind": "container",
+      "auditNote": "普通与高级类别分开"
+    },
+    {
+      "id": "drawer_cabinet",
+      "name": "抽屉柜",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "locker",
+      "name": "储物柜/衣柜",
+      "kind": "container",
+      "auditNote": "按实际游戏内容器类型登记"
+    },
+    {
+      "id": "backpack",
+      "name": "登山包/背包",
+      "kind": "container",
+      "auditNote": "只记录固定或有证据的候选点"
+    },
+    {
+      "id": "suitcase",
+      "name": "手提箱/旅行箱",
+      "kind": "container",
+      "auditNote": "普通与高级旅行箱分开"
+    },
+    {
+      "id": "delivery_box",
+      "name": "快递箱",
+      "kind": "container",
+      "auditNote": "逐图核对"
+    },
+    {
+      "id": "aviation_storage",
+      "name": "航空储物箱/航空箱",
+      "kind": "container",
+      "auditNote": "不把所有空投箱混作同一类别"
+    },
+    {
+      "id": "outdoor_supply_box",
+      "name": "野外物资箱",
+      "kind": "container",
+      "auditNote": "与露天大红点位分开"
+    },
+    {
+      "id": "hidden_cache",
+      "name": "藏匿物/隐藏资源",
+      "kind": "hidden",
+      "auditNote": "仅收录可复核的常驻内容"
+    },
+    {
+      "id": "map_specific_container",
+      "name": "地图专属容器/机制资源",
+      "kind": "special",
+      "auditNote": "如AZ3辐射废料箱、核燃料背包、屏蔽箱等，按地图实际存在情况登记"
+    },
+    {
+      "id": "bird_nest",
+      "name": "普通鸟窝容器（不含黄金鸟窝奖励链）",
+      "kind": "container",
+      "auditNote": "仅收录普通鸟窝作为可搜刮容器；黄金鸟窝及其收集/奖励链明确排除。"
+    }
+  ],
+  "maps": [
+    {
+      "map": "零号大坝",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "no_reliable_lead",
+          "note": "当前没有可靠证据证明零号大坝存在地图专属大红；已知S12中子探测器与等离子切割机候选按普通/通用大红候选处理，不得标为零号大坝特产。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "candidate_found",
+          "note": "已有S12中子探测器4处露天概率刷新候选，以及等离子切割机4处候选；后者五篇相似攻略的独立性未建立，不能计作五份独立实测。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18",
+            "w12z-plasma-zero-dam-2026-11-18",
+            "dailiantong-plasma-zero-dam-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "youxia-plasma-zero-dam-2026-11-17",
+            "yxss-plasma-zero-dam-2026-11-23"
+          ]
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "candidate_found",
+          "note": "当前零号大坝已有多类可搜刮容器图层数量（保险箱、电脑/服务器、医疗、武器弹药、工具、箱包、鸟窝/藏匿物等）；这些是容器标记，不证明容器内必出金红，也不提供掉率。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+          ]
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "candidate_found",
+          "note": "近期国服攻略（2026-12-14）补充军营二楼、水泥厂办公室、坝体内部、行政楼东楼一楼、变电站一楼/二楼技术室、变电站宿舍二楼等房卡概率刷新候选；坝体内部存在任务/爆破前置条件，部分点位位于需钥匙卡进入的房间。此前游客中心、行政楼、小/大变电站、水泥厂、军营等候选仍保留。以上均为房卡而非普通钥匙；模式适用性与逐点当前实测未完成，不直接生成坐标或保证刷新。",
+          "evidenceSources": [
+            "18183-zero-dam-cards-2026-07-24",
+            "51wan-zero-dam-keycards-2026-12-14"
+          ]
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。2026-12-18专项复核未找到可确认局内普通钥匙物品刷新位置的可靠来源；钥匙卡自选包与钥匙房入口不计作普通钥匙刷新证据。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "candidate_found",
+          "note": "仅记录12个开锁点/钥匙房入口的位置、门、所需钥匙/门禁及接近路线；按用户要求，不整理零号大坝锁房内部容器或物资。需逐门核对房间名、卡种与当前模式。",
+          "evidenceSources": [
+            "18183-zero-dam-cards-2026-07-24",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15"
+          ]
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "needs_current_verification",
+          "note": "仅保留每日密码房门/入口位置作为点位信息；不研究或记录地下通道、管道拓扑及行走路线。密码值只动态查询，入口位置仍需当前客户端核对。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
+        },
+        {
+          "categoryId": "safe",
+          "status": "needs_current_verification",
+          "note": "好游快爆资源图层列出保险箱15个标记；该页面未在文本中拆分普通/机密、固定门卡/随机候选，也未逐点列出坐标，先作为数量线索待模式复核。 交叉核对补充：Delta Game Hub旧数据表：普通/机密15/15；好游快爆文本图层15个，数量一致但门卡/随机拆分未知。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出小保险箱5个标记；与保险箱分开统计，但模式/难度和逐点位置尚未从页面文本确认。 交叉核对补充：Delta Game Hub旧数据表：普通/机密3/5；好游快爆图层5个。普通行动数量冲突，需核查。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "server",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出服务器9个标记；Delta Force Maps也确认服务器为独立容器图层。当前先记录图层数量，尚未提取逐个房间坐标及模式分支。 交叉核对补充：Delta Game Hub旧数据表：普通/机密9/9；好游快爆图层9个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "SRC-ZD-004",
+            "SRC-ZD-005",
+            "SRC-ZD-008",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "computer",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出电脑19个标记；电脑终端与服务器、电脑机箱分开统计。逐点区域/楼层尚未提取。 交叉核对补充：Delta Game Hub旧数据表：普通/机密17/17；好游快爆图层19个。数量冲突，需核查。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "SRC-ZD-004",
+            "SRC-ZD-005",
+            "SRC-ZD-008",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出电脑机箱22个标记；不可与电脑终端合并。尚未取得逐点房间/楼层清单。 交叉核对补充：Delta Game Hub旧数据表：普通/机密18/20；好游快爆图层22个。数量冲突，需核查。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "SRC-ZD-004",
+            "SRC-ZD-008",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层分别列出普通武器箱4个、大武器箱11个；当前29类审核表暂未将大武器箱拆成独立类别，故保留两种子类型数量，不能只按普通武器箱总数理解。 交叉核对补充：Delta Game Hub普通/机密普通武器箱3/4、大武器箱11/11；好游快爆分别4和11。普通行动普通武器箱计数冲突，且必须保留大小箱子子类型。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出弹药箱13个标记；模式/难度分支及逐点区域仍需核对。 交叉核对补充：Delta Game Hub普通/机密13/13；好游快爆13个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出工具柜21个标记；等离子切割机容器渠道线索不等于这些工具柜每局必刷高价值物资。 交叉核对补充：Delta Game Hub普通/机密17/17；好游快爆21个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3dm-plasma-zero-dam-2026-11-17",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出大工具盒24个标记；逐点坐标和模式分支尚未拆出。 交叉核对补充：Delta Game Hub普通/机密21/21；好游快爆24个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出医疗物资堆7个标记；另有医疗包9个标记，医疗包归入医疗箱/医疗容器待细分名称，不能与医疗物资堆合并。 交叉核对补充：Delta Game Hub普通/机密5/7；好游快爆7个。普通行动数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出医疗包9个标记；原工具分类名称与游戏内医疗箱/药品保温箱可能不完全一一对应，先作为医疗容器候选，需图标核验。 交叉核对补充：Delta Game Hub医疗包9/9；好游快爆医疗包9个。类别名称是否等同游戏内医疗箱仍需核验。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出高级储物箱2个标记；需与普通储物箱分开，页面文本未列普通储物箱数量。 交叉核对补充：Delta Game Hub高级储物箱普通/机密1/1；好游快爆图层2个。数量冲突，需确认是否同一类别。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出抽屉柜6个标记；未提取逐点坐标。 交叉核对补充：Delta Game Hub普通/机密抽屉柜4/4；好游快爆6个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "locker",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出储物柜13个标记；该分类与抽屉柜分开。 交叉核对补充：Delta Game Hub普通/机密储物柜13/5；好游快爆13个。机密行动数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "backpack",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出旅行袋23个、登山包1个标记；两种包类分别保留，当前审核类别暂合并展示但后续应拆分子类型。 交叉核对补充：Delta Game Hub登山包1/1、旅行袋18/18；好游快爆登山包1、旅行袋23。登山包一致，旅行袋数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出高级旅行箱6个、手提箱9个标记；需保持高级旅行箱与手提箱子类型区别，尚未提取逐点位置。 交叉核对补充：Delta Game Hub高级旅行箱6/6、手提箱8/9；好游快爆高级旅行箱6、手提箱9。手提箱普通行动数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出快递箱8个标记；逐点坐标尚未提取。 交叉核对补充：Delta Game Hub普通/机密快递箱5/5；好游快爆8个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出航空储物箱6个标记；与普通高级储物箱分开。 交叉核对补充：Delta Game Hub普通/机密航空储物箱6/6；好游快爆6个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18",
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出野外物资箱13个标记；与露天大红刷新候选是不同图层。 交叉核对补充：Delta Game Hub普通/机密12/12；好游快爆13个。数量冲突。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出藏匿物10个标记；垃圾箱5个、水泥车6个另作子类/地图机制容器，不并入藏匿物数量。 交叉核对补充：Delta Game Hub普通/机密藏匿物10/10；好游快爆10个，数量一致。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出水泥车6个标记；需核对当前模式和是否仍为常驻可搜刮资源。协议箱虽在另一互动地图分类中出现，但按用户要求完全排除，不计入本类。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-009"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "needs_current_verification",
+          "note": "好游快爆图层列出普通鸟窝22个标记；仅记录普通鸟窝容器，黄金鸟窝及其奖励链排除。 交叉核对补充：Delta Game Hub普通/机密22/22；好游快爆22个。仅普通鸟窝，黄金鸟窝奖励链排除。 两站均为第三方地图标记/统计，且数据日期或图层口径不同；计数差异不擅自取平均，也不推断具体坐标。 历史图层交叉来源SRC-ZD-009另列聚变赛季普通模式数量；该版本已过时，与当前/其他第三方统计存在口径差异，仅作历史查漏，不作为当前点位或刷新数量。",
+          "evidenceSources": [
+            "3839-zero-dam-resource-layer-counts-2026-12-15",
+            "deltaforce-maps-zero-dam-marker-taxonomy-2026-12-15",
+            "SRC-ZD-002",
+            "SRC-ZD-009"
+          ]
+        }
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "零号大坝当前第三方图层与聚变赛季旧图层交叉查漏；旧版本数量隔离，不导入当前POI"
+    },
+    {
+      "map": "长弓溪谷",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "no_reliable_lead",
+          "note": "目前没有可靠资料证明长弓溪谷存在地图专属大红刷新点。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "no_reliable_lead",
+          "note": "现有长弓资料主要涉及房卡/保险箱和坠机事件；尚无可确认的常驻普通大红露天点位清单。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "needs_current_verification",
+          "note": "旧版地图列出22类容器，含大/小保险箱、电子、医疗、武器弹药、工具、鸟窝与箱包；该资料为长弓2.0前基线，不能据此推断当前S12容器位置或容器内金红掉率。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "needs_current_verification",
+          "note": "17张常见房卡目录（含坠机事件限定）是卡种目录，不是17个物品刷新点；2.0后需重校。",
+          "evidenceSources": [
+            "deltagamehub-longbow-keycards-2026-07-21",
+            "ali213-longbow-s11-cards-2026-09-16",
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。2026-12-18专项复核未找到可确认局内普通钥匙物品刷新位置的可靠来源；钥匙卡自选包与钥匙房入口不计作普通钥匙刷新证据。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "needs_current_verification",
+          "note": "17张房卡目录和门后房间关系属于2.0前基线；雷达站、实验楼、皇后酒店及外围房卡房需逐门复核入口与楼层，不能把房卡种类数当作刷新点数。",
+          "evidenceSources": [
+            "deltagamehub-longbow-keycards-2026-07-21",
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "needs_current_verification",
+          "note": "仅保留每日密码房门/入口位置作为点位信息；不研究或记录地下通道、管道拓扑及行走路线。密码值不保存，入口位置仍需当前客户端核对。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
+        },
+        {
+          "categoryId": "safe",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：8（四种旧版分支均为8）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "deltagamehub-longbow-safes-2026-07-21",
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：10（四种旧版分支均为10）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "deltagamehub-longbow-safes-2026-07-21",
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "server",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：12（四种旧版分支均为12）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "computer",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：16（四种旧版分支均为16）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：普通16/坠机17（普通/机密相同）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：普通武器箱2；大武器箱17（渔村）/16（坠机），大武器箱尚未单列为独立审核类别。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：19（渔村）/16（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：13（渔村）/12（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：27（渔村）/28（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：普通8/9（渔村/坠机），机密11/12。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：医疗包17（渔村）/18（坠机）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：页面箱包分类另含高级储物箱；当前摘要未提供独立数量，需后续逐类提取。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：页面箱包分类含抽屉柜，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "locker",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：页面箱包分类含储物柜，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "backpack",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：登山包8（渔村）/5（坠机）；旅行袋另有17/15。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：高级旅行箱18/19；手提箱19/22（渔村/坠机）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：页面箱包分类含快递箱，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "candidate_found",
+          "note": "Delta Game Hub第三方标记表列出普通/机密、渔村/坠机四分支均9个航空储物箱；但页面明确为长弓溪谷2.0前历史基线。仅确认旧版类别存在及标记数量口径，当前S12布局已调整，未逐点重定位，不可直接用于导航或当作每局刷新数。",
+          "evidenceSources": [
+            "dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：19（渔村）/15（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：藏匿物14（四种旧版分支均为14）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：水泥车5（四种旧版分支均为5）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "needs_current_verification",
+          "note": "S11前官方地图标记基线：46（四种旧版分支均为46）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "evidenceSources": [
+            "ali213-longbow-s11-cards-2026-09-16",
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+          ]
+        }
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "公开资料第一轮查漏；候选不等于当前国服实测坐标"
+    },
+    {
+      "map": "巴克什",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "no_reliable_lead",
+          "note": "目前没有可靠证据证明巴克什存在地图专属大红常驻露天刷新点；旧测距仪线索属于S12前布局，不能当作2.0当前点位。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "no_reliable_lead",
+          "note": "新资料主要提供容器和门禁标记，未给出可确认的当前巴克什2.0普通大红露天点位。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "candidate_found",
+          "note": "测距仪攻略提供13条区域/房间级专属高价值物资候选；全都来自同一篇S12前攻略，当前布局未核验。",
+          "evidenceSources": [
+            "700g-baksh-rangefinder-2026-10-15"
+          ]
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "needs_current_verification",
+          "note": "地图房卡目录列出18张地图房卡（另有万能卡），但卡片清单不是物品刷新点清单；需要逐张卡核对当前刷新来源。",
+          "evidenceSources": [
+            "timesaver-brakkesh-2-0-keycards-2026-11-17",
+            "thgl-brakkesh-keycards-2026-10-31"
+          ]
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "needs_current_verification",
+          "note": "已找到房卡与锁门目录，但普通钥匙物品刷新位置尚无可靠完整清单；不能将门卡房间当作钥匙刷新点。2026-12-18专项复核：公开的钥匙卡自选包攻略只说明钥匙卡获取/开房收益，不是局内普通钥匙刷新证据。",
+          "evidenceSources": [
+            "timesaver-brakkesh-2-0-keycards-2026-11-17",
+            "thgl-brakkesh-keycards-2026-10-31"
+          ]
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "candidate_found",
+          "note": "18张地图房卡中17张用于开房、1张用于巴别塔门禁；8张卡关联新巴别塔，4张关联皇家博物馆周边。巴别塔内部需按2.0重做布局复核。",
+          "evidenceSources": [
+            "timesaver-brakkesh-2-0-keycards-2026-11-17",
+            "thgl-brakkesh-keycards-2026-10-31"
+          ]
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "needs_current_verification",
+          "note": "已存在巴克什每日密码房入口文字线索，但位置与S12巴克什2.0布局尚未完成当前客户端核对。密码值不写入永久数据。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
+        },
+        {
+          "categoryId": "safe",
+          "status": "candidate_found",
+          "note": "社区地图目录列普通11个、机密19个大保险柜标记；属于地图标记数，需核对当前国服地图图层及固定/门卡/随机属性。",
+          "evidenceSources": [
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "candidate_found",
+          "note": "社区地图目录列普通13个、机密22个小保险箱标记；随机候选、门卡点和行动奖励必须分开，不能视作每局固定刷新。",
+          "evidenceSources": [
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "server",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季官方互动地图目录曾标4个服务器标记；巴别塔2.0和中控区改版后，旧位置需要逐层复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "computer",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季官方互动地图目录曾标7个电脑终端；后续地图改版和碰撞修复后需要重校。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季官方互动地图目录曾标11个电脑机箱；不是当前S12实测数量，须逐点复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记5个普通武器箱、18个大型武器箱；仅作容器类别与旧版基线参考。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记18个弹药箱；后续版本位置需复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记15个工具柜；后续版本位置需复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记34个大型工具箱；仅旧版图层数量，不能作为当前2.0数量。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记9至10个医疗物资堆（不同难度略有差异）；需当前客户端复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记15个医疗箱；需复核S12后楼层/通路与标记。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记高级储物箱等容器，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记抽屉柜，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "locker",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记储物柜，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "backpack",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层区分登山包、电脑包等容器；旧标记不能直接视为当前位置。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层分别标记旅行包、手提箱和高级手提箱；三类保留独立，位置待2.0复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层曾标43个快递箱；仅旧版标记数量，不是当前刷新保证。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "candidate_found",
+          "note": "Delta Game Hub第三方地图标记表列出普通/机密均7个航空储物箱；数据为2026-07-21地图标记基线，巴克什2.0改版后未逐点复核。仅确认类别和历史数量口径，不代表当前S12逐局刷新数或已定位坐标，不可直接导航。",
+          "evidenceSources": [
+            "dgh-brakkesh-aviation-storage-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层标记野外物资箱，后续版本位置待复核。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层有隐藏物资标记，但未证明巴克什2.0当前每个标记仍存在。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季图层中包含鸟窝、隐藏物资等地图标记；未发现可确认的巴克什2.0独占容器机制。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "needs_current_verification",
+          "note": "Genesis赛季地图图层曾标12个普通鸟窝；仅保留普通容器候选，不含黄金鸟窝奖励链，需核对2.0布局。",
+          "evidenceSources": [
+            "senseos-official-interactive-map-index-2026-11-05",
+            "dgh-brakkesh-safes-current-map"
+          ]
+        }
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "公开资料第一轮查漏；候选不等于当前国服实测坐标"
+    },
+    {
+      "map": "航天基地",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "no_reliable_lead",
+          "note": "现有互动地图资源图层未证明航天基地有地图专属大红；不能把地图标记中的Rare Spawn直接等同专属大红。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "needs_current_verification",
+          "note": "已有王后棋子露天视频线索，但缺少可核对的具体地点文字/坐标；暂不生成POI。",
+          "evidenceSources": [
+            "queen-piece-space-city-outdoor-video-2026-12-12"
+          ]
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "candidate_found",
+          "note": "地图资料按区域列出239/294个容器标记，并有门卡后高价值容器分类；不代表大红必出或单局全部刷新。 交叉来源补充：机密239、绝密294容器标记，其中无需前置188/231，门卡容器32/44，行动开启容器19/19；区域汇总，不是精确POI列表。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-current-map",
+            "dgh-space-base-keycards-current-map",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "needs_current_verification",
+          "note": "社区卡目录整理3张通道卡、9张物资房卡；这是卡种/房间目录，不是12个物品刷新点。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map"
+          ]
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。2026-12-18专项复核未找到可确认局内普通钥匙物品刷新位置的可靠来源；钥匙卡自选包与钥匙房入口不计作普通钥匙刷新证据。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "candidate_found",
+          "note": "按宿舍、中控、工业区、浮力室、蓝室、黑室拆分门卡区域；机密32个、绝密44个门卡后容器是区域总数，不代表单张卡固定产出。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map"
+          ]
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "needs_current_verification",
+          "note": "已记录工业区组装室二楼密码房候选；楼层地标和通路需当前客户端确认。密码值每日动态查询。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
+        },
+        {
+          "categoryId": "safe",
+          "status": "candidate_found",
+          "note": "航天基地容器图层包含保险箱；现有地图级攻略另有大保险箱数量线索，但仍需区分门卡后容器与可直接开启点。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "candidate_found",
+          "note": "互动地图分类包含小保险箱标记；尚未完成当前国服逐点和难度数量核验。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "server",
+          "status": "candidate_found",
+          "note": "蓝室、黑室等区域的门卡后容器目录包含服务器；需与普通电脑、机箱分开统计。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "computer",
+          "status": "candidate_found",
+          "note": "互动地图分类包含电脑终端标记；航天基地区域目录亦有服务器和电子资源，但尚无当前逐点完整坐标表。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "candidate_found",
+          "note": "工业区等门卡后容器目录包含电脑机箱；互动地图亦单独标记Computer Case。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "candidate_found",
+          "note": "蓝室等门卡后容器目录包含大武器箱与普通武器箱；容器数量按区域统计，尚未转换成完整逐点坐标。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "candidate_found",
+          "note": "互动地图包含弹药箱分类，航天基地容器路线图覆盖军用容器类别；尚未完成逐点核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "candidate_found",
+          "note": "中控区门卡后容器目录含工具柜；当前仅确认类别/区域候选。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "candidate_found",
+          "note": "蓝室门卡后容器目录含大工具盒；当前未完成逐个坐标和楼层清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "candidate_found",
+          "note": "互动地图包含医疗物资堆标记；尚未逐点核对当前楼层。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "candidate_found",
+          "note": "浮力室门卡后容器目录含医疗包；互动地图另有医疗箱分类，需逐点复核。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "candidate_found",
+          "note": "中控、工业区及黑室门卡后容器目录包含高级储物箱；需与普通储物箱区分。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "candidate_found",
+          "note": "工业区门卡后容器目录包含抽屉柜；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "locker",
+          "status": "candidate_found",
+          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "17173-space-base-dock-containers-2026-02-13"
+          ]
+        },
+        {
+          "categoryId": "backpack",
+          "status": "candidate_found",
+          "note": "宿舍和浮力室门卡后容器目录包含登山包；需与电脑包和旅行包分开。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "candidate_found",
+          "note": "宿舍、浮力室门卡后容器目录含高级旅行箱；互动地图也区分旅行包、手提箱等容器。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "candidate_found",
+          "note": "工业区门卡后容器目录含快递箱；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-keycards-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "candidate_found",
+          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "17173-space-base-dock-containers-2026-02-13"
+          ]
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "candidate_found",
+          "note": "航天基地地图路线工具按野外隐藏箱/军用物资分类；需要确认具体容器名与点位。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "dgh-space-base-loot-route-current-map",
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "candidate_found",
+          "note": "互动地图分类包含隐藏物资标记；当前未完成逐点位置核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "needs_current_verification",
+          "note": "互动地图有Rare Spawn、Cement Truck等其他标记，但尚不能确认哪些属于当前国服常驻可搜刮专属容器。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "candidate_found",
+          "note": "互动地图分类包含普通Bird Nest容器；只保留普通鸟窝，不含黄金鸟窝收集/奖励链。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "evidenceSources": [
+            "deltaforce-maps-space-city-marker-taxonomy-2026",
+            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+          ]
+        }
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "补入机密/绝密28类容器数量与区域分布来源；按区域汇总，不等于逐点坐标"
+    },
+    {
+      "map": "潮汐监狱",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "candidate_found",
+          "note": "潮汐监狱海洋之泪属于地图代表性红色收藏品：官方S5资料说明DF Clam可概率产出；2026-12-04攻略进一步列出9处S12期间候选位置（淋浴室储物柜、潜艇区3F桌面、C4/H3三级权限房、生物实验室手术台、禁闭区南北房间、中控室桌面、行政区1F拉闸对面桌面）。这些仍是第三方攻略线索，未完成国服当前客户端逐点验证；与2026-07旧10处候选可能重叠，不能相加为19个独立点。 红手指未注明发布日期的区域资源汇总已拆为2组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。 雷明顿打字机：新增8条S12前历史候选（51WAN 2026-09-26），均未完成当前客户端核验，不作为当前有效点位。 另有2026-11-23 S12期间第三方攻略重复描述这8个区域候选，并细化家具/床铺位置；来源带免责声明，仍未实机核验。",
+          "evidenceSources": [
+            "cn-official-tide-prison-season05-2025",
+            "51wan-tide-sea-tears-2026-12-04",
+            "redfinger-tide-prison-wild-loot-distribution-undated",
+            "51wan-tide-typewriter-2026-09-26",
+            "yxss-tide-typewriter-2026-11-23"
+          ]
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "no_reliable_lead",
+          "note": "当前来源没有给出潮汐监狱普通大红露天刷新点的可靠S12位置清单。",
+          "evidenceSources": []
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "candidate_found",
+          "note": "已收录2026-12-04攻略的9处S12期间海洋之泪位置候选，并保留2026-07旧攻略的10处历史候选作对照。两批资料可能存在位置重叠，不能按19个独立点统计；均未完成国服当前客户端验证。容器图层数量不代表物品刷新概率或每局刷新数。 红手指未注明发布日期的区域资源汇总已拆为4组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "18183-tide-red-loot-2026-07-27",
+            "51wan-tide-sea-tears-2026-12-04",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "needs_current_verification",
+          "note": "15种房卡目录不能证明地图上15个房卡物品刷新点；房卡物品来源需与Locked Point门标记分开调查。",
+          "evidenceSources": [
+            "deltaforce-th-tide-keycards-2026-10-31"
+          ]
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "尚未完成逐类核查；不代表该类别存在或不存在。2026-12-18专项复核未找到可确认局内普通钥匙物品刷新位置的可靠来源；钥匙卡自选包与钥匙房入口不计作普通钥匙刷新证据。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "candidate_found",
+          "note": "已拆出13处钥匙卡使用门/房间候选（含卸货区监视室、监狱服务器房、顶层办公室、人偶复制室、典狱长收藏室、医疗实验区多间、食堂洗碗间、水位控制室及3处格赫罗斯审判卡房），楼层/分区来自2026-11-26日文攻略。它们是钥匙使用位置，不是钥匙物品刷新点；国服版本一致性需复核。",
+          "evidenceSources": [
+            "deltaforce-th-tide-keycards-2026-10-31",
+            "gamewith-tide-prison-keyrooms-2026-11-26"
+          ]
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "needs_current_verification",
+          "note": "互动地图提供今日密码入口链接并标注多个楼层；尚未独立确认密码房具体门位置。密码值每日动态查询，不入永久库。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "safe",
+          "status": "candidate_found",
+          "note": "GameWith 2026-11-26攻略列出6间钥匙房容器清单：典狱长收藏室大保险×2；生物样本室、复制室、审讯室、食堂洗碗间、水位控制室各大保险×1。另称4处三级监狱权限卡门每间大保险×1。均为日文区服攻略数量，未确认国服当前模式及每局刷新。 另有18183 2026-07-27报告的大保险箱区域分布汇总：核心区卸货/办公/禁闭区、生活区水动力渠/食堂、黑潮电梯井水下东西侧；已作为区域汇总记录，不等于10个坐标POI。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "18183-tide-red-loot-2026-07-27"
+          ]
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "candidate_found",
+          "note": "DFLoadout英文与中文潮汐监狱页面正文均列25个Small Safe/小保险箱图层标记（2026-12-15复核）；GameWith 2026-11-26图示另确认典狱长收藏室小保险×1，并在地图南侧、东侧水下探索图标出小型金库。图层数量不是每局保证刷新，图示点尚未逐个数字化，国服坐标/模式待核。 补充一条未注明发布日期的红手指旧攻略区域汇总：东部海域另报告小保险×3。该数量可能与互动地图图层重叠，不能相加；仅作历史查漏线索，国服S12未复核。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "dfloadout-tide-prison-map-zh-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "server",
+          "status": "candidate_found",
+          "note": "DFLoadout列11个Server标记；GameWith钥匙房清单另报告生物样本室服务器×2、审讯室服务器×1。区服/模式适用性未实测，不与图层标记简单相加。 红手指未注明发布日期的区域资源汇总已拆为3组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "computer",
+          "status": "candidate_found",
+          "note": "互动地图列出8个Computer标记；与服务器、电脑机箱分开。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记8台电脑。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的区域资源汇总已拆为3组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "candidate_found",
+          "note": "DFLoadout列17个Computer Case标记；GameWith攻略报告审讯室内电脑机箱×2。具体摆放坐标未提取，国服需复核。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "candidate_found",
+          "note": "互动地图分别列出17个Large Weapon Crate及5个Weapon Crates标记；两种层级名称保留，不直接合并为22个同质点位。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图分别标记17个大武器箱、5个普通武器箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "candidate_found",
+          "note": "互动地图列出16个Ammo Crate标记；具体楼层/点位尚未导入NOVA点位库。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记16个弹药箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的区域资源汇总已拆为2组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "candidate_found",
+          "note": "DFLoadout列29个Tool Cabinet标记；GameWith攻略报告人偶复制室工具柜×1。房间数量不等于每局保证刷新。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "candidate_found",
+          "note": "互动地图列出21个Large Toolbox标记；需逐点核对楼层与实际可搜刮状态。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记21个大工具盒。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "candidate_found",
+          "note": "互动地图列出7个Pile of Medical Supplies标记；未导入具体楼层坐标。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记7个医疗物资堆。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "candidate_found",
+          "note": "互动地图列出11个Med Kit标记；与医疗物资堆分开。未发现药品保温箱图层。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记11个医疗包。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "candidate_found",
+          "note": "DFLoadout列25个Premium Storage Box标记；GameWith攻略报告食堂洗碗间高级储物箱×1、水位控制室储物箱×1。不同箱型名称保留，不将两者强行合并。 红手指未注明发布日期的旧攻略称东部海域有高级储物箱×4；DFLoadout另列25个Premium Storage Box图层。两者口径/范围可能不同，不能相加；具体位置和S12适用性未核。 红手指未注明发布日期的区域资源汇总已拆为4组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "candidate_found",
+          "note": "互动地图列出20个Drawer标记；楼层/具体家具位置尚未导入NOVA点位库。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记20个抽屉。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有抽屉×2、施工区有抽屉×3；DFLoadout列20个Drawer图层。旧攻略区域汇总仅作查漏，不作为S12坐标。 红手指未注明发布日期的区域资源汇总已拆为7组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "locker",
+          "status": "candidate_found",
+          "note": "互动地图列出7个Locker标记；不与普通抽屉柜合并。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记7个储物柜。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "backpack",
+          "status": "candidate_found",
+          "note": "互动地图列出23个Climbing Bag标记；按攀爬包容器登记，不与电脑包混淆。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记23个登山包；另有7个电脑包，电脑包单独保留子类型。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有登山包×1；DFLoadout列23个Climbing Bag图层。仅作区域查漏线索，不代表额外新增点或每局刷新。 红手指未注明发布日期的区域资源汇总已拆为2组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "candidate_found",
+          "note": "互动地图分别列出26个Premium Suitcase、28个Travel Bag和22个Briefcase标记；三类必须保留独立名称，不合并为同一种箱子。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图分别标记26个高级旅行箱、28个旅行袋、22个手提箱、10个飞行箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有高级旅行箱×1；DFLoadout列26个Premium Suitcase图层。类别名称近似但需保留来源口径，不相加。 红手指未注明发布日期的区域资源汇总已拆为3组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "candidate_found",
+          "note": "互动地图列出47个Courier Carton标记；需要逐楼层导入和校验。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记47个快递箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "candidate_found",
+          "note": "除6处2025旧攻略航空箱候选外，GameWith 2026-11-26攻略报告生物样本室有飞行箱（Flight Case）×1。该房间容器类型与旧攻略航空箱路线候选分开记录；国服适用性待核。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "17173-tide-underwater-aviation-cases-2025-07-25",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "candidate_found",
+          "note": "互动地图列出15个Field Supply Box标记；仍需确认是否都属于室外/野外箱，不据英文名称推断实际位置。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记15个野外物资箱。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的区域资源汇总已拆为2组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "candidate_found",
+          "note": "互动地图列出5个Hidden Stash标记；这是普通隐藏储藏点，不等于黄金鸟窝奖励链。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记5个隐藏物资。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09"
+          ]
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "candidate_found",
+          "note": "DFLoadout英文与中文互动地图正文均列31个DF Clam/三角蚌图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，分别标注三角蚌及相邻容器；已登记为3个分区图示组，尚未把图中每个粉色标记数字化为独立POI，也未提取可套用到底图的坐标。国服当前模式/刷新机制待实测。 DFLoadout英文与中文互动地图正文均列31个DF Clam/三角蚌图层标记（不是每局刷新数）。GameWith 2026-11-26另提供监狱内部、地图南侧、地图东侧三张水下探索图，已登记为3个分区图示组。红手指未注明发布日期的旧攻略还称东部海域有若干三角蚌；仅作历史查漏，不拆为当前确定POI。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "dfloadout-tide-prison-map-zh-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "candidate_found",
+          "note": "互动地图列出10个普通Bird Nest标记。仅按普通可搜刮容器记录；黄金鸟窝及其收集/奖励链不纳入。 2026-12-09更新的DFLoadout互动图层交叉登记：互动地图标记10个普通鸟窝；黄金鸟窝奖励链排除。该数量是图层标记数，不等于每局刷新数；页面支持1F-4F，但本次尚未提取逐点楼层坐标，国服模式适配仍待确认。 红手指未注明发布日期的旧攻略称东部海域有普通鸟窝×2；DFLoadout列10个Bird Nest图层。仅收录普通鸟窝，黄金鸟窝及奖励链排除。 红手指未注明发布日期的区域资源汇总已拆为1组区域清单（仅区域汇总，不是独立POI/当前赛季坐标）；与互动图层及现有候选可能重叠，不能累加为刷新总数。",
+          "evidenceSources": [
+            "dfloadout-tide-prison-map-2026-12-09",
+            "dfloadout-tide-prison-current-2026-12-09",
+            "redfinger-tide-prison-wild-loot-distribution-undated"
+          ]
+        }
+      ],
+      "auditUpdatedAt": "2026-12-15",
+      "auditScope": "依据12月9日更新互动地图补录容器类别与标记数量；仍需逐点坐标和国服模式核验"
+    },
+    {
+      "map": "AZ3核电站",
+      "categories": [
+        {
+          "categoryId": "map_exclusive_red",
+          "status": "needs_current_verification",
+          "note": "已有15处专属大红候选点线索，但主要来自S10攻略；S12官方确认新增红色收藏品，不等于确认这些旧点位仍有效或新物品属于AZ3专属。 官方S12公告仅证明赛季新增红色收藏品，不证明AZ3专属属性或旧候选点当前有效。",
+          "evidenceSources": [
+            "vgo-az3-red-223085-2026-06-30",
+            "cn-official-s12-aurora-2026-11-07"
+          ]
+        },
+        {
+          "categoryId": "generic_red_outdoor",
+          "status": "needs_current_verification",
+          "note": "已发现S12中子探测器3处AZ3露天候选点，但来源为单篇转载攻略，且普通AZ3/超临界模式适用性未说明。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
+        },
+        {
+          "categoryId": "valuable_container_loot",
+          "status": "candidate_found",
+          "note": "S12攻略提到航空箱、高级储物箱、放射性储物箱可能出现中子探测器；概率与模式适用性尚未实测。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
+        },
+        {
+          "categoryId": "keycard_spawn",
+          "status": "candidate_found",
+          "note": "已有6处Key72房卡固定刷新位置候选，资料主要为S10攻略；需S12当前客户端逐点复核。",
+          "evidenceSources": [
+            "18183-2026-06-26",
+            "ali213-2026-06-22",
+            "vgo-az3-card-223738-2026-07-04"
+          ]
+        },
+        {
+          "categoryId": "ordinary_key_spawn",
+          "status": "not_audited",
+          "note": "普通钥匙物品刷新点尚未找到可靠完整清单，继续保持未审计；不得把Key72房卡刷新点或钥匙房入口当作普通钥匙点。AZ3局内专属密钥文件袋是独立的当局机制，不属于普通钥匙/房卡刷新；其S10资料未验证当前S12，详见point-research-leads.json的az3MatchKeyMechanic。2026-12-18专项复核未找到可确认普通钥匙野生刷新位置的可靠来源。"
+        },
+        {
+          "categoryId": "key_rooms",
+          "status": "candidate_found",
+          "note": "已收录红/金/紫卡房间名称与部分用途线索；各房间当前门禁规则、收益容器和通路仍需核对。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
+        },
+        {
+          "categoryId": "daily_code_room",
+          "status": "needs_current_verification",
+          "note": "已有海水处理区西侧玻璃房位置候选；每日密码值不写入数据库，普通AZ3与超临界规则是否一致未确认。",
+          "evidenceSources": [
+            "ie123-password-room-locations-2026-12-13",
+            "delta-code-password-room-locations"
+          ]
+        },
+        {
+          "categoryId": "safe",
+          "status": "candidate_found",
+          "note": "部分Key72房间攻略提及大保险箱，但没有形成全图逐房间容器清点。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
+        },
+        {
+          "categoryId": "small_safe",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出4个小保险箱标记；当前AZ3线索尚未形成可定位的小保险箱清单。 2026-12-18复核补录：小保险箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "server",
+          "status": "candidate_found",
+          "note": "部分Key72房间说明提及服务器，但尚无逐房间位置/数量清单。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
+        },
+        {
+          "categoryId": "computer",
+          "status": "candidate_found",
+          "note": "Key72房间资料提及骇客电脑；需与服务器、电脑机箱分别登记。",
+          "evidenceSources": [
+            "18183-2026-06-26"
+          ]
+        },
+        {
+          "categoryId": "pc_case",
+          "status": "needs_current_verification",
+          "note": "有S12攻略称机箱可能出中子探测器，但未提供AZ3具体机箱点位或模式适用性。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
+        },
+        {
+          "categoryId": "weapon_crate",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出18个大武器箱、3个普通武器箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：武器箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "ammo_crate",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出19个弹药箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：弹药箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "tool_cabinet",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出51个工具柜标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：工具柜：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "large_toolbox",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出31个大工具盒标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：大工具盒：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "medical_supply_pile",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出14个医疗物资堆标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：医疗物资堆：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "medical_box",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出3个医疗包标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：医疗包：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "storage_container",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出11个高级储物箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：高级储物箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "drawer_cabinet",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出20个抽屉柜标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：抽屉柜：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "locker",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出31个储物柜标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：储物柜：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "backpack",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出5个登山包、10个电脑包标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：背包类：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "suitcase",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出11个高级旅行箱、46个旅行袋、17个手提箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：旅行箱类：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "delivery_box",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出82个快递箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：快递箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "aviation_storage",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出3个航空储物箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：航空储物箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "outdoor_supply_box",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出19个野外物资箱标记；尚未完成逐类核查；不代表该类别存在或不存在。 2026-12-18复核补录：野外物资箱：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "hidden_cache",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出35个藏匿物标记；当前没有足够可靠的AZ3常驻隐藏资源点位清单。 2026-12-18复核补录：藏匿物：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        },
+        {
+          "categoryId": "map_specific_container",
+          "status": "candidate_found",
+          "note": "已出现放射性储物箱等AZ3专属容器类别线索；需逐项确认国服当前赛季是否常驻及精确位置。",
+          "evidenceSources": [
+            "dailiantong-s12-neutron-open-spawns-2026-11-18"
+          ]
+        },
+        {
+          "categoryId": "bird_nest",
+          "status": "candidate_found",
+          "note": "DFLoadout AZ3普通模式互动地图列出18个普通鸟窝标记；尚未完成逐类核查；普通鸟窝与黄金鸟窝奖励链严格区分。 2026-12-18复核补录：普通鸟窝：该数值为第三方图层标记数量，不代表每局刷新数或国服当前实测；尚未提取逐点坐标，不能据此生成自动导航。",
+          "evidenceSources": [
+            "dfloadout-az3-normal-layer-taxonomy-2026-12-18"
+          ]
+        }
+      ],
+      "auditUpdatedAt": "2026-12-18",
+      "auditScope": "补录DFLoadout AZ3普通模式60类物资图层分类及标记数；仅为第三方地图分类查漏，逐点坐标/国服适用性仍待核验"
+    }
+  ],
+  "exclusions": [
+    "协议箱及其奖励链",
+    "黄金鸟窝及其收集/奖励链",
+    "已结束的限时活动专属刷新点",
+    "仅历史版本存在且当前赛季未复核的点位"
+  ],
+  "existingDatasetSnapshot": {
+    "sourceFile": "web-radar/data/point-research-leads.json",
+    "snapshotDate": "2026-12-19",
+    "leadCount": 195,
+    "sourceCount": 96,
+    "leadCategoryCounts": {
+      "card": 78,
+      "valuable": 85,
+      "container": 32
+    },
+    "note": "现有研究线索与地图图层数量均不等于已完成当前赛季逐点坐标核验；覆盖审核与具体POI线索分开。长弓溪谷2.0前数量仅作历史对照。普通鸟窝单独列类，黄金鸟窝及其奖励链仍排除。 本次新增11条潮汐监狱区域级资源汇总候选；这些是查漏用区域清单，不是11个已定位POI。 本次新增8条雷明顿打字机S12前历史候选（其中中控供电房两个沙发拆为两个位置）及1条大保险箱区域分布汇总；均未映射坐标，不是当前赛季已验证POI。 2026-12-18补录DFLoadout AZ3普通模式互动图层分类与计数；17类从未审计更新为候选已发现，均为第三方图层标记，不是逐点坐标或实测刷新数。 另行拆分AZ3局内专属密钥文件袋机制与普通钥匙/房卡；24处候选为S10历史攻略线索，不作为当前S12坐标。 2026-12-18补录长弓溪谷与巴克什航空储物箱第三方地图分类数量；长弓为2.0前基线、巴克什为改版前标记，均仅作类别查漏，不作当前坐标。 另补充长弓溪谷2.0、巴克什S12 2.0版本风险资料及钥匙卡自选包获取资料；这些来源用于版本/机制边界，不提供可直接导航的当前国服普通钥匙坐标。 2026-12-18新增一条六地图每日密码动态来源登记；只作为临时查询来源，不保存密码值。 2026-12-18新增国服零号大坝房卡刷新攻略（2026-12-14发布）；仅补充房卡候选，未混入普通钥匙刷新类别。 2026-12-19补充王后棋子9点标题视频来源；仅记录7/9/12候选数量冲突，视频缺少逐点可核对转录，不新增地图点位，不把标题数字当成实测点数。"
+  },
+  "referenceNotes": [
+    "第三方互动地图资源分类可作为查漏目录线索，不能直接视为当前国服实测坐标。",
+    "地图、模式、赛季和活动有效性必须逐项核实后才能进入当前路线数据。",
+    "零号大坝Delta Game Hub普通/机密28类容器统计与好游快爆图层标记存在多项数量差异；不取平均、不静默覆盖，按类别保留来源口径并待当前客户端逐点复核。",
+    "零号大坝聚变赛季旧互动图层（SRC-ZD-009）保留历史类别数量用于查漏；该页明确提示坐标为聚变赛季版本，不能当作S12当前点位或刷新数。",
+    "潮汐监狱DFLoadout图层2026-12-09更新，支持1F-4F并标记28类容器；仅作为点位查漏候选，国服模式/坐标仍需验证。",
+    "航天基地Delta Game Hub容器统计按机密/绝密及13个区域锚点汇总；数量不是逐点坐标，也不代表每局保证刷新。",
+    "潮汐监狱2026-07-27攻略提供海洋之泪10处历史露天候选文字位置；该资料早于S12，已拆为未映射研究线索，必须当前客户端复核。雷明顿打字机虽称8个固定点，但来源未给出逐点位置，暂不虚构8条POI。",
+    "复核DFLoadout潮汐监狱页面的完整图层清单后，确认是28个不同的补给类别，Small Safe只出现一次；页面另列14个出生点标记、5个撤离标记，并提供1F-4F筛选。搜索摘要曾出现Small Safe重复属于摘要呈现问题，不应登记为第29类。",
+    "潮汐监狱2026-12-04攻略新增9处S12期间海洋之泪文字候选并附地图圈点/实景图；与2026-07旧10处候选可能重叠，分别保留来源，不合并计为19个独立刷新点。全部仍未映射坐标、未完成国服当前客户端复核。",
+    "潮汐监狱GameWith 2026-11-26攻略进一步给出6间钥匙房的房内容器清单，以及4处三级权限卡门的保险箱/背包/高级储物箱汇总。后三项没有逐门ID映射，不分配到具体房间；日文区服与国服当前模式适用性仍待核。",
+    "潮汐监狱GameWith 2026-11-26水下探索图分为监狱内部、地图南侧、地图东侧三部分，分别登记为水下三角蚌分区图示组。暂不把图中粉色标记直接等同独立POI数量；小型金库与三角蚌分开记录。",
+    "DFLoadout潮汐监狱中文页面（2026-12-15复核）与英文页面正文的图层数一致：三角蚌31、小保险箱25；此前搜索摘要中的32为摘要误读，不作为数据。两者均是第三方图层标记数量，不代表每局刷新数或国服实测坐标。",
+    "红手指潮汐监狱野区资源分布页未注明发布日期（页脚版权为2025），报告东部海域、施工区、放风平台、水动力渠、停尸房、潜艇室及黑潮控制室的区域容器汇总。因发布时间与S12适用性不明，只作为历史查漏来源，不新增当前已验证POI、不与DFLoadout图层标记数相加。",
+    "红手指潮汐监狱攻略的区域物资清单已拆为11个区域汇总记录：东部海域、施工区、东西放风平台、电梯井、水动力渠南中北段、停尸房、潜艇室、黑潮控制室。它们保留资源类型与攻略数量，但不代表每局刷新数、不等于独立坐标点，且可能与互动图层/其他来源重叠。",
+    "潮汐监狱雷明顿打字机：51WAN 2026-09-26攻略列出7个区域标题，其中中控供电房后方两个沙发均可刷，按8个候选位置拆分；来源称每局随机出现1至2个。该攻略早于S12，且其他攻略对点位集合有差异；8条仅作历史查漏，不能直接当作S12有效点或雷达坐标。",
+    "潮汐监狱大保险箱：18183 2026-07-27攻略以总裁大保险、洗衣房大保险和黑潮电梯井底部水下大保险为参照，报告卸货区/办公区/禁闭区/水动力渠/食堂/电梯井东西侧的区域分布。已登记为区域汇总而非10个已定位POI；S12适用性、具体房间和坐标未核验。",
+    "2026-12-18普通钥匙专项复核：17173《这样买钥匙卡，价格更便宜》（2026-05-26）讲的是大厅钥匙卡自选包获取与房卡对应的可开房间收益，不是局内普通钥匙物品野生刷新点；因此不据此把普通钥匙类别改为已发现，也不把房卡/钥匙房入口混入普通钥匙刷新。普通钥匙仍需逐图找到明确的局内拾取位置来源后再登记。"
+  ],
+  "snapshot": {
+    "sourceCount": 109,
+    "leadCount": 195,
+    "snapshotDate": "2026-12-20",
+    "note": "109 sources / 195 formal leads. Added Zero Dam Cement Plant and Barracks public-area taxonomy reviews. Public computer/flight-case prompts remain provisional; keyed dormitory and barracks storage-room interiors excluded. Special Raven's Eye collectible surfaces are not ordinary containers. No coordinates or routing POIs created."
+  }
+}

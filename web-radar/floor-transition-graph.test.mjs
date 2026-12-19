@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './floor-transition-graph.js';
+import './walkable-route-graph.js';
+const build=globalThis.NovaFloorTransitionGraph.buildFloorTransitionGraph;
+const route=globalThis.NovaWalkableRouteGraph;
+const imageKeys={L1:'img:L1',L2:'img:L2'};
+const points=[
+{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'test'},
+{id:'b',x:.2,y:.2,layerId:'L2',coordinateImageKey:'img:L2',source:'test'}
+];
+test('builds explicit verified cross-floor edges with image identities',()=>{
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true}],imageKeys});
+ assert.equal(graph.edges.length,1);
+ assert.equal(graph.edges[0].kind,'transition');
+ assert.equal(graph.edges[0].verified,true);
+ const found=route.findPath(graph,'a','b',{map:'零号大坝',mode:'normal',season:'S12',imageKeys});
+ assert.deepEqual(found.nodes.map(n=>n.id),['a','b']);
+ assert.equal(found.totalCost,2);
+});
+test('unverified or zero-cost transitions never become automatic edges',()=>{
+ const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[
+ {id:'pending',from:'a',to:'b',kind:'stairs',cost:1,verified:false},
+ {id:'zero',from:'a',to:'b',kind:'elevator',cost:0,verified:true}],imageKeys});
+ assert.equal(graph.edges.length,0);
+ assert.deepEqual(skipped,['zero']);
+});
+test('keeps valid same-floor walk edges from existing graph',()=>{
+ const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-ac',from:'a',to:'c',kind:'walk',verified:true,cost:.4}]};
+ const withC=[...points,{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:withC,transitions:[],existingGraph,imageKeys});
+ assert.ok(graph.edges.some(e=>e.id==='walk-ac'));
+ assert.ok(graph.nodes.some(n=>n.id==='b'));
+});
+test('drops walk edges whose endpoints are no longer present',()=>{
+ const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'stale',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-stale',from:'a',to:'stale',kind:'walk',verified:true,cost:.4}]};
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[],existingGraph,imageKeys});
+ assert.equal(graph.edges.length,0);
+});
+test('refuses stale image identities for floor nodes',()=>{
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true}],imageKeys:{L1:'img:changed',L2:'img:L2'}});
+ assert.ok(!graph.nodes.some(n=>n.id==='a'));
+ assert.equal(graph.edges.length,0);
+});
+test('does not create transition edges between points on same floor',()=>{
+ const same=[...points,{id:'c',x:.5,y:.5,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
+ const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points:same,transitions:[{id:'bad',from:'a',to:'c',kind:'stairs',cost:1,verified:true}],imageKeys});
+ assert.equal(graph.edges.length,0);
+ assert.deepEqual(skipped,['bad']);
+});
+
+test('carries point and transition update timestamps into graph records',()=>{
+ const timestamp=1760000000000;
+ const versionedPoints=points.map(point=>({...point,updatedAt:timestamp}));
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:versionedPoints,
+   transitions:[{id:'stairs-versioned',from:'a',to:'b',kind:'stairs',cost:2,verified:true,updatedAt:timestamp+1}],
+   imageKeys,existingGraph:{edgeTombstones:[{id:'removed-edge',deletedAt:timestamp+2}]}});
+ assert.equal(graph.nodes.find(node=>node.id==='a').updatedAt,timestamp);
+ assert.equal(graph.edges[0].updatedAt,timestamp+1);
+ assert.deepEqual(graph.edgeTombstones,[{id:'removed-edge',deletedAt:timestamp+2}]);
+});
+
+
+test('allows supercritical floor graphs only on AZ3',()=>{
+ const az3=build({map:'AZ3核电站',mode:'supercritical',season:'S12',points,transitions:[],imageKeys});
+ assert.equal(az3.graph.map,'AZ3核电站');
+ assert.equal(az3.graph.mode,'supercritical');
+ assert.throws(()=>build({map:'零号大坝',mode:'supercritical',season:'S12',points,transitions:[],imageKeys}),/invalid floor transition graph input/);
+});
