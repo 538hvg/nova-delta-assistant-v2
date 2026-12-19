@@ -1814,7 +1814,7 @@
     "sourceFile": "web-radar/data/point-research-leads.json",
     "snapshotDate": "2026-12-18",
     "leadCount": 195,
-    "sourceCount": 87,
+    "sourceCount": 93,
     "leadCategoryCounts": {
       "card": 78,
       "valuable": 85,
