@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 
-const MODES = ['normal','confidential','classified'];
+const MODES = ['normal','confidential','classified','supercritical'];
 const LAYERS = value => typeof value === 'string' ? value : '';
 
 function validateGraph(graph, expected) {
@@ -9,7 +9,7 @@ function validateGraph(graph, expected) {
   if (!graph || typeof graph !== 'object' || Array.isArray(graph) ||
       graph.schemaVersion !== 1 || graph.coordinateSystem !== 'normalized-image-uv' ||
       typeof graph.map !== 'string' || !graph.map.trim() ||
-      !MODES.includes(graph.mode) ||
+      !MODES.includes(graph.mode) || (graph.mode === 'supercritical' && graph.map !== 'AZ3核电站') ||
       typeof graph.season !== 'string' || !graph.season.trim() ||
       !Array.isArray(graph.nodes) || graph.nodes.length < 1 || graph.nodes.length > 20000 ||
       !Array.isArray(graph.edges) || graph.edges.length > 60000) {
