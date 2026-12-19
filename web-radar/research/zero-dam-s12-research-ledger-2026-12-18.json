@@ -4,7 +4,7 @@
   "map": "零号大坝",
   "server": "CN",
   "seasonBaseline": "S12",
-  "reviewedAt": "2026-12-18",
+  "reviewedAt": "2026-12-19",
   "recordType": "RESEARCH_ONLY_NOT_PRODUCTION_POI",
   "promotionPolicy": {
     "productionEnabled": false,
@@ -24,15 +24,37 @@
         "normal": 38,
         "confidential": 35,
         "officialRegionCount": 6,
-        "containerTypeExamples": ["保险柜", "服务器", "电脑"]
+        "containerTypeExamples": [
+          "保险柜",
+          "服务器",
+          "电脑"
+        ]
       },
       "regionClaims": [
-        {"region": "行政楼", "displayedRegionCount": 20},
-        {"region": "大变电站", "displayedRegionCount": 5},
-        {"region": "水泥厂", "displayedRegionCount": 6},
-        {"region": "军营", "displayedRegionCount": 2},
-        {"region": "游客中心", "displayedRegionCount": 4},
-        {"region": "小变电站", "displayedRegionCount": 1}
+        {
+          "region": "行政楼",
+          "displayedRegionCount": 20
+        },
+        {
+          "region": "大变电站",
+          "displayedRegionCount": 5
+        },
+        {
+          "region": "水泥厂",
+          "displayedRegionCount": 6
+        },
+        {
+          "region": "军营",
+          "displayedRegionCount": 2
+        },
+        {
+          "region": "游客中心",
+          "displayedRegionCount": 4
+        },
+        {
+          "region": "小变电站",
+          "displayedRegionCount": 1
+        }
       ],
       "evidenceStatus": "COMMUNITY_AGGREGATE_UNVERIFIED",
       "limitations": [
@@ -40,7 +62,9 @@
         "Do not infer room interiors, exact door positions, floor assignments, or walkable access routes from the regional totals.",
         "Source's current page may change; preserve retrieval date and recheck before production promotion."
       ],
-      "sourceIds": ["SRC-ZD-S12-20261218-DGH-KEYCARD"]
+      "sourceIds": [
+        "SRC-ZD-S12-20261218-DGH-KEYCARD"
+      ]
     },
     {
       "id": "ZD-S12-SAFE-CANDIDATES-AGG",
@@ -52,14 +76,38 @@
         "totalDisplayedMarkers": 18
       },
       "regionClaims": [
-        {"region": "军营", "candidateMarkerCount": 2},
-        {"region": "水泥厂", "candidateMarkerCount": 2},
-        {"region": "行政辖区", "candidateMarkerCount": 1},
-        {"region": "行政东楼", "candidateMarkerCount": 5},
-        {"region": "行政西楼", "candidateMarkerCount": 1},
-        {"region": "主变电站", "candidateMarkerCount": 4},
-        {"region": "游客中心", "candidateMarkerCount": 3},
-        {"region": "管道区域", "candidateMarkerCount": 0}
+        {
+          "region": "军营",
+          "candidateMarkerCount": 2
+        },
+        {
+          "region": "水泥厂",
+          "candidateMarkerCount": 2
+        },
+        {
+          "region": "行政辖区",
+          "candidateMarkerCount": 1
+        },
+        {
+          "region": "行政东楼",
+          "candidateMarkerCount": 5
+        },
+        {
+          "region": "行政西楼",
+          "candidateMarkerCount": 1
+        },
+        {
+          "region": "主变电站",
+          "candidateMarkerCount": 4
+        },
+        {
+          "region": "游客中心",
+          "candidateMarkerCount": 3
+        },
+        {
+          "region": "管道区域",
+          "candidateMarkerCount": 0
+        }
       ],
       "evidenceStatus": "COMMUNITY_AGGREGATE_UNVERIFIED",
       "limitations": [
@@ -68,7 +116,9 @@
         "The 18 displayed markers must not be interpreted as 18 identical safes.",
         "No individual marker coordinates or room interiors are imported."
       ],
-      "sourceIds": ["SRC-ZD-S12-20261218-DGH-SAFES"]
+      "sourceIds": [
+        "SRC-ZD-S12-20261218-DGH-SAFES"
+      ]
     }
   ],
   "textOnlyLeads": [
@@ -77,14 +127,18 @@
       "category": "keycard_item_spawn_candidate",
       "locationText": "军营二楼电脑周边",
       "evidenceStatus": "COMMUNITY_TEXT_LEAD",
-      "sourceIds": ["SRC-ZD-20261214-51WAN"]
+      "sourceIds": [
+        "SRC-ZD-20261214-51WAN"
+      ]
     },
     {
       "id": "ZD-KEYCARD-LEAD-CEMENT-OFFICE",
       "category": "keycard_item_spawn_candidate",
       "locationText": "水泥厂办公室内小型桌台附近",
       "evidenceStatus": "COMMUNITY_TEXT_LEAD",
-      "sourceIds": ["SRC-ZD-20261214-51WAN"],
+      "sourceIds": [
+        "SRC-ZD-20261214-51WAN"
+      ],
       "accessNote": "来源描述该办公室需要自备房卡；具体门名与入口仍待核验。"
     },
     {
@@ -92,7 +146,42 @@
       "category": "keycard_item_spawn_candidate",
       "locationText": "行政楼东楼一楼",
       "evidenceStatus": "COMMUNITY_TEXT_LEAD",
-      "sourceIds": ["SRC-ZD-20261214-51WAN"]
+      "sourceIds": [
+        "SRC-ZD-20261214-51WAN"
+      ]
+    },
+    {
+      "id": "ZD-S12-PLASMA-CUTTER-ADMIN-PARKING-EAST",
+      "category": "ordinary_red_item_candidate",
+      "item": "等离子切割机",
+      "locationText": "行政楼停车场东侧门口房间内的架子",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "spawnBehavior": "random_candidate_not_guaranteed",
+      "sourceIds": [
+        "SRC-ZD-S12-20261117-ALI213-PLASMA"
+      ]
+    },
+    {
+      "id": "ZD-S12-PLASMA-CUTTER-DAM-CREST-RIGHT-ROOM",
+      "category": "ordinary_red_item_candidate",
+      "item": "等离子切割机",
+      "locationText": "坝顶滑索抵达后右侧房间的桌面",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "spawnBehavior": "random_candidate_not_guaranteed",
+      "sourceIds": [
+        "SRC-ZD-S12-20261117-ALI213-PLASMA"
+      ]
+    },
+    {
+      "id": "ZD-S12-PLASMA-CUTTER-CEMENT-OFFICE",
+      "category": "ordinary_red_item_candidate",
+      "item": "等离子切割机",
+      "locationText": "水泥厂内部办公室桌面",
+      "evidenceStatus": "COMMUNITY_TEXT_LEAD",
+      "spawnBehavior": "random_candidate_not_guaranteed",
+      "sourceIds": [
+        "SRC-ZD-S12-20261117-ALI213-PLASMA"
+      ]
     }
   ],
   "sources": [
@@ -122,6 +211,16 @@
       "sourceType": "COMMUNITY_GUIDE",
       "grade": "C",
       "use": "Text-only candidate search leads; no map coordinates or route assumptions."
+    },
+    {
+      "id": "SRC-ZD-S12-20261117-ALI213-PLASMA",
+      "title": "三角洲大坝等离子切割机高爆率点位大全",
+      "url": "https://m-ali.gamehub.homes/news/gl2611/1826675.html",
+      "publishedAt": "2026-11-17",
+      "observedAt": "2026-12-19",
+      "sourceType": "COMMUNITY_GUIDE",
+      "grade": "C",
+      "use": "S12 ordinary red-item candidate text leads only; no coordinates. The article describes outdoor refresh as random and does not guarantee an item in each raid. Its pipe-route candidate is intentionally omitted from NOVA scope."
     }
   ],
   "excludedOrDeferred": [
