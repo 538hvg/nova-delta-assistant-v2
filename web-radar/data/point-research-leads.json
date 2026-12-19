@@ -912,6 +912,14 @@
       "publishedAt": "2026-04-07",
       "checkedAt": "2026-12-20",
       "notes": "攻略描述停车场区域航空储物箱，行政东楼经理室/连廊附近保险柜及电脑等；其中办公室和经理室涉及门禁/室内边界，不纳入本次外围公共点位。停车场航空储物箱仅作历史区域候选，缺少当前S12国服实机坐标。"
+    },
+    {
+      "id": "gamersky-zero-dam-official-map-guide-2024-07-23",
+      "title": "《三角洲行动》零号大坝地图图文详解（官方投稿历史物资概览）",
+      "url": "https://www.gamersky.com/handbook/202407/1791250.shtml",
+      "publishedAt": "2024-07-23",
+      "checkedAt": "2026-12-20",
+      "notes": "历史地图攻略将备用电站概述为约7个物资点，并称养护站、野外营地有少量物资/彩蛋；未给出可直接导入的当前国服S12逐点容器类别、模式或坐标。仅作区域覆盖查漏和历史基线，不将约7点视为当前数量。"
     }
   ],
   "leads": [
@@ -11204,7 +11212,8 @@
       "updatedAt": "2026-12-20",
       "region": "南侧工地、水管铺设工地与养护站附近",
       "sourceIds": [
-        "bw-zero-dam-current-wiki-2026-12"
+        "bw-zero-dam-current-wiki-2026-12",
+        "gamersky-zero-dam-official-map-guide-2024-07-23"
       ],
       "scope": "只记录地表常驻区域的普通资源巡查分类；不纳入地下通道、活动链、协议箱或黄金鸟窝奖励链",
       "taxonomy": [
@@ -11267,6 +11276,18 @@
           "spawnBehavior": "unknown",
           "evidence": "current-season-exclusion-policy",
           "notes": "本区域只纳入常驻普通资源候选；限时活动刷新、协议箱与黄金鸟窝奖励链不得混入当前常驻容器层。"
+        },
+        {
+          "id": "east-outdoor-camp-surface-sweep",
+          "location": "备用电站东侧至游客中心方向的野外营地",
+          "category": "地表小型资源区域（具体容器未知）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "gamersky-zero-dam-official-map-guide-2024-07-23",
+          "notes": "2024年历史地图攻略称野外营地有少量物资/彩蛋；当前区域索引将野外营地列为备用电站至游客中心的地面路线节点，但未提供常驻普通容器类别、数量或坐标。只作地表目视查漏，不收录彩蛋/活动物品。"
         }
       ],
       "rules": [
@@ -11274,10 +11295,11 @@
         "南侧工地容器类型和数量未被来源明确列出，不能虚构保险箱、航空箱或工具柜。",
         "养护站附近只得到房间级搜索提示，不得将区域提示拆成具体容器点。",
         "地表管线沿线可以作为地图区域提示，但不建立地下管道或地下通道路线。",
-        "所有条目未实机核验、未配准、模式未知；不得进入正式POI或自动寻路。"
+        "所有条目未实机核验、未配准、模式未知；不得进入正式POI或自动寻路。",
+        "野外营地只有历史少量物资概述，没有容器分类；不得推测成航空储物箱、保险柜或电脑机箱。"
       ],
       "routingGuard": "区域提示仅供人工巡查参考。必须先确认当前国服交互对象、容器类别、地图坐标和模式适用性，方可申请正式点位审核。",
-      "notes": "2026-12-20根据当前地图索引补齐南侧工地、铺管工地及养护站附近的地表资源分类。只记录常驻资源查漏，不扩展到地下或活动内容。"
+      "notes": "2026-12-20根据当前地图索引补齐南侧工地、铺管工地及养护站附近的地表资源分类。只记录常驻资源查漏，不扩展到地下或活动内容。；补充野外营地的历史小型资源区域提示，仍无当前S12逐点类别和坐标。"
     },
     "zeroDamAdminAreaRegionalMarkerAudit": {
       "status": "historical-publisher-map-tool-region-counts-not-pois",
@@ -11970,7 +11992,8 @@
       "sourceIds": [
         "bw-zero-dam-east-region-index-current-2026-12-14",
         "bilibili-zero-dam-20000word-guide-east-parking-2026-04-07",
-        "taptap-zero-dam-backup-substation-route-2024-08"
+        "taptap-zero-dam-backup-substation-route-2024-08",
+        "gamersky-zero-dam-official-map-guide-2024-07-23"
       ],
       "candidates": [
         {
@@ -12060,7 +12083,15 @@
         "没有配准坐标的候选不得进入自动寻路；只有VERIFIED点和边可用于路径规划。",
         "停车场航空储物箱的多来源描述可能指同一区域对象，未逐点对照前不得重复计数。"
       ],
-      "auditScope": "首次将备用电站与行政辖区停车场的地面公共容器线索独立整理，建立5条区域候选，均未核验、无坐标。"
+      "auditScope": "首次将备用电站与行政辖区停车场的地面公共容器线索独立整理，建立5条区域候选，均未核验、无坐标。；补充2024年旧版地图概览对备用电站约7个物资点及养护站/野外营地少量物资的历史基线，明确不作为当前数量。",
+      "historicalAggregateBaseline": {
+        "source": "gamersky-zero-dam-official-map-guide-2024-07-23",
+        "backupStationReportedResourcePoints": 7,
+        "maintenanceStationAndOutdoorCamp": "少量物资/彩蛋（未细分）",
+        "checkedAt": "2026-12-20",
+        "status": "historical-2024-07-overview-not-current-s12-truth",
+        "notes": "旧版攻略的区域总量只能提醒查漏，不能转成7个正式容器或坐标。"
+      }
     }
   },
   "excludedResearch": [
@@ -12078,9 +12109,9 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 122,
+    "sourceCount": 123,
     "leadCount": 195,
-    "note": "122 sources / 195 formal leads. Added East Area regional audit for Backup Power Station and parking lot; five provisional candidates only, no verified coordinates or formal POIs."
+    "note": "123 sources / 195 formal leads. Added historical map-overview cross-check for Backup Station, Maintenance Station and Outdoor Camp; region-level only, no verified coordinates or formal POIs."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 116,
