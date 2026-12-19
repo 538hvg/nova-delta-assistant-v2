@@ -944,6 +944,14 @@
       "publishedAt": "2026-12-12",
       "checkedAt": "2026-12-20",
       "notes": "2026-12-12更新的社区整理页称机密行动坝顶撤离要求全身负重低于30kg，并提醒以当局撤离面板为准；作为机制候选交叉证据，不提供可配准坐标，不代表当前每局均开放。地下内容按项目要求忽略。"
+    },
+    {
+      "id": "9game-zero-dam-asara-soldier-box-2026-12-07",
+      "title": "三角洲行动阿萨拉士兵箱刷新在哪里与军营门口拿箱方法",
+      "url": "https://www.9game.cn/sjzxd/12259131.html",
+      "publishedAt": "2026-12-07",
+      "checkedAt": "2026-12-20",
+      "notes": "九游转载攻略称零号大坝军营门口信使旁与废弃工地管道出口地面，每局仅一处出现阿萨拉士兵箱；并明确士兵箱与信使战利品箱是两种不同箱子。文章未清楚标注该机制所属行动/模式，亦无当前国服客户端实测及地图坐标。暂列特殊机制候选，不并入常驻普通容器、常规搜刮刷新数或自动寻路；需先确认模式与当前赛季有效性。"
     }
   ],
   "leads": [
@@ -12304,6 +12312,60 @@
       ],
       "routingGuard": "该审计只为地表路线区域锚点与待识别资源区，不是可导航POI。没有地图配准坐标、容器类型和当前客户端验证前，不进入正式点位库或自动路线图。",
       "notes": "2026-12-20核对当前地图区域索引：管道北段/南段可作为地表路线起点，分别衔接军营指挥处或军营帐篷；来源没有提供管道地表资源的具体容器证据，因此本轮不新增资源点。地下内容按项目规则完全排除。"
+    },
+    "zeroDamSpecialSoldierBoxAudit": {
+      "status": "special-loot-mechanic-candidate-mode-unconfirmed-no-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "零号大坝军营门口、废弃工地管道出口（仅地表）",
+      "sourceIds": [
+        "9game-zero-dam-asara-soldier-box-2026-12-07",
+        "bw-zero-dam-current-wiki-2026-12"
+      ],
+      "taxonomy": [
+        {
+          "id": "zero-dam-barracks-gate-asara-soldier-box",
+          "location": "军营门口度压信使附近地面",
+          "category": "阿萨拉士兵箱（特殊战利品箱）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "single-of-two-reported-per-match",
+          "notes": "2026-12-07单篇九游攻略称该处刷新概率较高；军营门口与废弃工地管道出口每局仅一处刷箱。未确认所属行动/模式，不能视为常驻普通容器或固定必刷点。"
+        },
+        {
+          "id": "zero-dam-abandoned-worksite-pipeline-exit-soldier-box",
+          "location": "废弃工地管道出口旁地面（非管道内部）",
+          "category": "阿萨拉士兵箱（特殊战利品箱）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "single-of-two-reported-per-match",
+          "notes": "来源称箱子在管道出口旁地面，不在管道内部；与军营门口为二选一候选。仅保留地表位置描述，地下内容不纳入。"
+        },
+        {
+          "id": "zero-dam-asara-messenger-loot-box-distinction",
+          "location": "军营门口/废弃工地信使小队附近",
+          "category": "信使战利品箱（与士兵箱分离）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "来源明确区分阿萨拉士兵箱与信使战利品箱；两者不得合并类别，也不得把信使小队刷新机制当作士兵箱刷新机制。"
+        }
+      ],
+      "rules": [
+        "阿萨拉士兵箱与普通武器箱、普通野外物资箱、信使战利品箱分别建类，不合并统计。",
+        "来源声称军营门口与废弃工地管道出口每局二选一出现，但仅单篇攻略且模式未注明；刷新规律仅为待验证机制线索。",
+        "模式/行动适用性未确认前，不进入常驻资源图层，不参与常规资源计数或自动寻路。",
+        "只记录军营门口及废弃工地管道出口的地表范围；不研究管道内部、地下通道或地下路线。",
+        "不得把攻略中的敌人数量、战利品价值或武器配置写入资源点位数据库。"
+      ],
+      "routingGuard": "特殊战利品机制候选，未确认模式、未实机核验、无地图配准坐标；所有条目禁止进入常驻资源层、常规路线规划和自动寻路。",
+      "sourceAssessment": "turn877553view0为2026-12-07单篇转载攻略；其具体描述明确区分士兵箱与信使战利品箱，但没有明确写出行动/模式名称。BWIKI当前区域索引仅用于确认军营、管道与工地地表区域关系，不佐证士兵箱刷新机制。",
+      "notes": "2026-12-20新增特殊战利品机制审计。当前只登记候选与分类边界，不把它当作普通容器或当前常驻资源点。下一步需确认该箱对应的行动/模式及国服当前客户端可见性。"
     }
   },
   "excludedResearch": [
@@ -12321,14 +12383,14 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 126,
+    "sourceCount": 127,
     "leadCount": 195,
-    "note": "126 sources / 195 formal leads. Refined Zero Dam barracks container taxonomy with explicit legacy-only candidates; no new verified POIs or coordinates."
+    "note": "127 sources / 195 formal leads. Added a separately gated Zero Dam Asara soldier-box special-loot mechanism audit; mode applicability remains unknown, so no standard POI, coordinates, or route nodes were added."
   },
   "existingDatasetSnapshot": {
-    "sourceCount": 126,
+    "sourceCount": 127,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。 2026-12-20补充军营旧攻略容器类别核查：二楼电脑区域提示有近期索引支持；大保险、帐篷武器箱/医疗包和一楼随机电脑均标为S12未验证历史候选，不进入正式点位。"
+    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。 2026-12-20补充军营旧攻略容器类别核查：二楼电脑区域提示有近期索引支持；大保险、帐篷武器箱/医疗包和一楼随机电脑均标为S12未验证历史候选，不进入正式点位。 2026-12-20新增阿萨拉士兵箱特殊战利品机制候选：军营门口与废弃工地管道出口据单篇攻略称每局二选一，模式未注明；与信使战利品箱分开登记，不并入常驻普通容器或自动寻路。"
   }
 }
