@@ -25,7 +25,10 @@ test('loot UI uses local capture, human labels, and validated JSON export only',
   assert.match(ui,/api\.createObservation\(sample/);
   assert.match(ui,/api\.createDataset\(observations\)/);
   assert.match(ui,/root\.NovaLootAudit\.auditDataset/);
-  assert.match(ui,/measureObservationSharpness/);\n  assert.match(ui,/清晰度偏低候选/);\n  assert.match(ui,/各样本清晰度分数/);\n  assert.match(ui,/只提示复核，不会修改或删除样本/);
+  assert.match(ui,/measureObservationSharpness/);
+  assert.match(ui,/清晰度偏低候选/);
+  assert.match(ui,/各样本清晰度分数/);
+  assert.match(ui,/只提示复核，不会修改或删除样本/);
   assert.match(ui,/labelNames=\{gold:'金色',red:'红色',other:'其他',uncertain:'无法确定'\}/);
   assert.match(ui,/new Blob\(\[JSON\.stringify\(dataset,null,2\)\]/);
   assert.doesNotMatch(ui,/fetch\s*\(|XMLHttpRequest|WebSocket/);
