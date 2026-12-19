@@ -131,4 +131,7 @@ The map catalog and point-catalog validator both recognize the Chinese map label
 - Capture, audit, and export stay in the PC browser. There is no upload, game-memory access, injection, automatic pickup, or price recognition.
 - This is still **manual sample collection, not an automatic quality classifier**. Automatic recognition must not be enabled until a sufficiently varied, correctly labelled dataset is collected and held-out validation demonstrates acceptable precision. Unknown or ambiguous items must remain `uncertain`; map loot locations must never be used as proof of the item currently visible.
 
-\n## Loot screenshot sharpness review (experimental)\n\nThe local sample audit also estimates screenshot sharpness using grayscale Laplacian variance. It reports samples below a provisional score threshold of 35 as review candidates; this threshold is not calibrated against real Delta Force screenshots and must not be treated as a pass/fail quality gate. Image decoding failures are reported separately. The check is local, does not alter labels or delete images, and does not measure item-classification accuracy.\n
+
+## Loot screenshot sharpness review (experimental)
+
+The local sample audit also estimates screenshot sharpness using grayscale Laplacian variance. It reports samples below a provisional score threshold of 35 as review candidates; this threshold is not calibrated against real Delta Force screenshots and must not be treated as a pass/fail quality gate. Image decoding failures are reported separately. The check is local, does not alter labels or delete images, and does not measure item-classification accuracy.
