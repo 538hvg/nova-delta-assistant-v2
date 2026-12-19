@@ -3,9 +3,9 @@
   'use strict';
   if(typeof document==='undefined')return;
   const $=id=>document.getElementById(id);
-  const video=$('captureVideo'),capture=$('lootSampleCapture'),exportButton=$('lootSampleExport'),preview=$('lootSamplePreview');
+  const video=$('captureVideo'),capture=$('lootSampleCapture'),exportButton=$('lootSampleExport'),auditButton=$('lootSampleAudit'),auditResult=$('lootSampleAuditResult'),preview=$('lootSamplePreview');
   const status=$('lootSampleStatus'),list=$('lootSampleList'),count=$('lootSampleCount');
-  if(!video||!capture||!exportButton||!preview||!root.NovaLootObservation)return;
+  if(!video||!capture||!exportButton||!auditButton||!auditResult||!preview||!root.NovaLootObservation||!root.NovaLootAudit)return;
   const api=root.NovaLootObservation,ctx=preview.getContext('2d');
   let observations=[],cropRect=null,dragStart=null,raf=0,alive=true;
   const labelNames={gold:'金色',red:'红色',other:'其他',uncertain:'无法确定'};
@@ -56,7 +56,7 @@
   preview.addEventListener('pointerup',finishSelection);
   preview.addEventListener('pointercancel',finishSelection);
   function refresh(){
-    count.textContent=observations.length+'/100';exportButton.disabled=!observations.length;capture.disabled=observations.length>=100;
+    count.textContent=observations.length+'/100';exportButton.disabled=!observations.length;auditButton.disabled=!observations.length;capture.disabled=observations.length>=100;
     list.replaceChildren();
     observations.forEach((item,index)=>{
       const row=document.createElement('div');row.className='loot-sample-row';
@@ -80,6 +80,19 @@
       observations.push(item);refresh();
       status.textContent='已采集第 '+observations.length+' 张：'+labelNames[item.label]+'。样本仅保存在当前页面内存，导出前不要刷新页面。';
     }catch(error){status.textContent='采集失败：'+(error.message||String(error));}
+  });
+  auditButton.addEventListener('click',()=>{
+    try{
+      const report=root.NovaLootAudit.auditDataset(api.createDataset(observations));
+      const lines=['样本总数：'+report.total,'类别统计：金色 '+report.counts.gold+' / 红色 '+report.counts.red+' / 其他 '+report.counts.other+' / 不确定 '+report.counts.uncertain,
+        '地图分布：'+Object.entries(report.maps).map(([k,v])=>k+' '+v).join('、'),
+        '模式分布：'+Object.entries(report.modes).map(([k,v])=>k+' '+v).join('、'),
+        '完全重复截图：'+report.duplicateIds.length+' 张','小尺寸截图：'+report.smallImages.length+' 张'];
+      if(report.warnings.length)lines.push('需要留意：',...report.warnings.map((v,i)=>(i+1)+'. '+v));
+      else lines.push('未发现结构性问题；这不代表标签正确或模型识别准确。');
+      auditResult.textContent=lines.join('\\n');auditResult.style.whiteSpace='pre-wrap';
+      status.textContent='样本检查完成：'+report.total+' 张。检查不会修改或删除样本。';
+    }catch(error){auditResult.textContent='检查失败：'+(error.message||String(error));}
   });
   exportButton.addEventListener('click',()=>{
     try{
