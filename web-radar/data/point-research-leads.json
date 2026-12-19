@@ -3900,38 +3900,6 @@
       "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。"
     },
     {
-      "id": "zero-password-room",
-      "map": "零号大坝",
-      "category": "card",
-      "type": "key",
-      "name": "每日密码房候选：主变电站地下通道",
-      "area": "主变电站与游客中心之间",
-      "floor": "地下通道/管道",
-      "positionDescription": "主变电站右侧井盖或地下入口下行，沿地下管道/通道前进至密码门。不同图示入口参照有差异，需当前客户端核对。",
-      "spawnBehavior": "fixed",
-      "verification": "unverified",
-      "sourceIds": [
-        "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
-      ],
-      "conflicts": [
-        "密码值每日刷新，本条只记录位置不保存密码数字。"
-      ],
-      "coordinateStatus": "not-mapped",
-      "notes": "房间位置为第三方攻略线索，尚未映射到地图坐标。",
-      "seasonReview": {
-        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED",
-        "note": "位置线索来自第三方页面，尚未在国服S12客户端实测。每日密码按自然日刷新，本库不保存旧密码；开局前必须查询当天密码并以游戏内为准。"
-      },
-      "candidateLocationPattern": "fixed_candidates",
-      "perMatchSelection": "not_established",
-      "contentAvailability": "unknown",
-      "modeApplicability": "未确认：模式适用性未知，不默认归入常驻普通模式或限时模式。",
-      "reviewFlags": [
-        "mode_applicability_unconfirmed"
-      ]
-    },
-    {
       "id": "longbow-password-room",
       "map": "长弓溪谷",
       "category": "card",
@@ -7487,7 +7455,7 @@
     },
     "otherMaps": {
       "零号大坝": {
-        "cardLeads": 11,
+        "cardLeads": 9,
         "electronicRoomCandidates": 7,
         "coordinateMapped": 0,
         "electronicCandidateBreakdown": {
@@ -7495,7 +7463,7 @@
           "guideAndAggregateSupported": 1,
           "ambiguousRoomOrContainerType": 3
         },
-        "note": "11条房卡/密码房文字候选（原10条房卡攻略线索 + 1条每日密码房位置线索）及7条行政楼电子容器房间候选。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。另有4条S12中子探测器露天概率刷新候选，单一来源、未坐标化，非零号大坝专属藏品。 另有4条S12等离子切割机露天概率刷新候选，多个站点描述相近但转载关系未知，不能按独立实测计数。",
+        "note": "9条房卡文字候选及7条行政楼电子容器房间候选。每日密码房/地下通道线索已从活动研究列表排除。电子候选中3条多来源支持、1条攻略与区域汇总支持、3条存在类型/房间边界/数量歧义。全部未映射坐标，7条电子候选不得与区域总量相加；资料来自不同时间的社区来源，必须当前国服客户端复核。另有4条S12中子探测器露天概率刷新候选，单一来源、未坐标化，非零号大坝专属藏品。另有4条S12等离子切割机露天概率刷新候选，多个站点描述相近但转载关系未知，不能按独立实测计数。",
         "valuableLeads": 8,
         "s12NeutronDetectorCandidates": 4,
         "s12PlasmaCutterCandidates": 4
@@ -7564,7 +7532,7 @@
       "delta-code-daily-password-2026-12-14",
       "dfloadout-daily-password-six-maps-2026-12-17"
     ],
-    "notes": "六张地图入口仅保留未验证文字线索，未映射坐标。新增DFLoadout动态页作为每日密码临时查询来源；其最新可见更新时间为2026-12-17，早于当前日期，必须重新取得当日数据并以游戏内键盘为准。"
+    "notes": "每日动态密码与地下通道位置不属于当前活动研究范围；本策略仅保留为禁止将动态数字写入常驻数据的安全规则。"
   },
   "electronicContainerPolicy": {
     "rule": "Electronic-room candidates are text-only research leads until current-client confirmation. Do not create POI coordinates, assume every container always spawns, or sum regional and room-level aggregates.",
@@ -8461,5 +8429,18 @@
         }
       ]
     }
-  }
+  },
+  "excludedResearch": [
+    {
+      "id": "zero-password-room",
+      "map": "零号大坝",
+      "topic": "地下通道/每日密码房位置研究",
+      "reason": "用户已明确排除地下通道研究；该条不再作为活动候选展示或导入点位表单。",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "retainedAs": "historical provenance only; not an active research lead"
+    }
+  ]
 }
