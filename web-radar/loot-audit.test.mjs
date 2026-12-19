@@ -28,7 +28,8 @@ test('Laplacian variance distinguishes a flat patch from an edge-rich patch',()=
  const checker=globalThis.NovaLootAudit.measureLaplacianVariance(make((x,y)=>(x+y)%2?255:0));
  assert.equal(flat,0);assert.ok(checker>flat);
 });
-\ntest('audit refuses malformed datasets and clearly disclaims classifier accuracy',()=>{
+
+test('audit refuses malformed datasets and clearly disclaims classifier accuracy',()=>{
  assert.throws(()=>audit({schema:'wrong',observations:[]}),/样本集校验失败/);
  const report=audit(api.createDataset([]));
  assert.match(report.disclaimer,/不判断标签真伪/);
