@@ -10785,6 +10785,86 @@
       ],
       "routingGuard": "本组仅可作为未验证区域提示。任何候选需当前国服实机确认、地图配准并明确门禁/模式后，才可申请提升为VERIFIED；不得由文字描述推算坐标。",
       "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。"
+    },
+    "zeroDamSouthWorksiteAndMaintenanceAudit": {
+      "status": "surface-area-taxonomy-review-no-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "南侧工地、水管铺设工地与养护站附近",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12"
+      ],
+      "scope": "只记录地表常驻区域的普通资源巡查分类；不纳入地下通道、活动链、协议箱或黄金鸟窝奖励链",
+      "taxonomy": [
+        {
+          "id": "south-worksite-bird-nest-candidate",
+          "location": "水泥厂南侧工地沿线",
+          "category": "普通鸟窝候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "2026-12-13-current-regional-index",
+          "notes": "近期地图索引提示沿水泥厂南侧管线经过时可检查鸟窝；仅作为普通鸟窝查漏候选，不涉及黄金鸟窝奖励链，也没有逐个点位坐标。"
+        },
+        {
+          "id": "south-worksite-interactive-container-area",
+          "location": "水泥厂南侧在建工地",
+          "category": "普通可交互容器巡查区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "2026-12-13-current-regional-index",
+          "notes": "索引提示查看工地容器，但没有给出容器类型、数量或逐点位置；当前客户端出现可搜索交互提示后才可进一步分类。"
+        },
+        {
+          "id": "water-pipeline-construction-riverbank-approach",
+          "location": "南部水管铺设工地至河边",
+          "category": "地表资源巡查区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "2026-12-13-current-regional-index",
+          "notes": "近期索引提示沿南部路线检查河边集装箱；本条只表示地表区域衔接，不将集装箱外观直接视为容器，也不记录地下管道路线。"
+        },
+        {
+          "id": "maintenance-station-nearby-room",
+          "location": "北线东段养护站附近房间",
+          "category": "普通容器待识别区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "2026-12-13-current-regional-index",
+          "notes": "近期索引只提示检查附近房间，没有列明具体容器类型、数量、门禁或楼层；仅作为经过时的目视检查提醒。"
+        },
+        {
+          "id": "south-worksite-old-event-filter",
+          "location": "南侧工地及铺管区域",
+          "category": "过期活动/历史点过滤规则",
+          "status": "reference-only",
+          "verification": "not-applicable",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "current-season-exclusion-policy",
+          "notes": "本区域只纳入常驻普通资源候选；限时活动刷新、协议箱与黄金鸟窝奖励链不得混入当前常驻容器层。"
+        }
+      ],
+      "rules": [
+        "普通鸟窝与黄金鸟窝/奖励链分开；本审计只允许普通鸟窝作为未验证候选。",
+        "南侧工地容器类型和数量未被来源明确列出，不能虚构保险箱、航空箱或工具柜。",
+        "养护站附近只得到房间级搜索提示，不得将区域提示拆成具体容器点。",
+        "地表管线沿线可以作为地图区域提示，但不建立地下管道或地下通道路线。",
+        "所有条目未实机核验、未配准、模式未知；不得进入正式POI或自动寻路。"
+      ],
+      "routingGuard": "区域提示仅供人工巡查参考。必须先确认当前国服交互对象、容器类别、地图坐标和模式适用性，方可申请正式点位审核。",
+      "notes": "2026-12-20根据当前地图索引补齐南侧工地、铺管工地及养护站附近的地表资源分类。只记录常驻资源查漏，不扩展到地下或活动内容。"
     }
   },
   "excludedResearch": [
