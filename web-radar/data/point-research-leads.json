@@ -10943,8 +10943,8 @@
           "coordinateStatus": "not-mapped",
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
-          "evidence": "taptap-2024-route-guide",
-          "notes": "旧版路线攻略将航空储物箱列为备用电站可搜资源；未确认当前S12是否保留、是否处于公共可达区域及具体点位。"
+          "evidence": "2026-12-current-regional-index-plus-2024-historical-guide",
+          "notes": "2024旧路线攻略曾列出航空储物箱；2026-12-13更新的近期地图索引再次明确备用电站室内先查航空储物箱。仍未提供逐个位置/坐标，门禁边界、模式与S12刷新状态未实机核验。"
         },
         {
           "id": "backup-substation-computer-case",
@@ -10955,8 +10955,8 @@
           "coordinateStatus": "not-mapped",
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
-          "evidence": "taptap-2024-route-guide",
-          "notes": "旧版路线攻略列出电脑机箱；不与电脑终端混类。当前版本、门禁归属及精确位置均未核验。"
+          "evidence": "2026-12-current-regional-index-plus-2024-historical-guide",
+          "notes": "2024旧路线攻略列出电脑机箱；2026-12-13更新的近期地图索引再次明确备用电站室内先查电脑机箱。电脑机箱不与电脑终端混类；逐点位置、门禁边界、模式与刷新状态未核验。"
         },
         {
           "id": "backup-substation-small-safe",
@@ -10967,8 +10967,8 @@
           "coordinateStatus": "not-mapped",
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
-          "evidence": "taptap-2024-route-guide",
-          "notes": "旧版路线攻略列出小保险箱；与小变电站旧攻略所述一楼免费保险箱不能默认视为同一物件/位置。当前S12与门禁状态未核验。"
+          "evidence": "2026-12-current-regional-index-plus-2024-historical-guide",
+          "notes": "2024旧路线攻略列出小保险箱；2026-12-13更新的近期地图索引再次明确备用电站室内先查小保险箱。与小变电站旧攻略的一楼免费保险箱不能默认视为同一物件；逐点位置、门禁边界、模式与刷新状态未核验。"
         },
         {
           "id": "riverbank-red-shipping-container-prompt",
@@ -11030,7 +11030,7 @@
         "近期地图索引已补充确认备用电站室内搜索类别为电脑机箱、小保险箱、航空储物箱；这只确认区域类别提示，不确认逐点坐标、每局刷新或公共/门禁属性。"
       ],
       "routingGuard": "本组仅可作为未验证区域提示。任何候选需当前国服实机确认、地图配准并明确门禁/模式后，才可申请提升为VERIFIED；不得由文字描述推算坐标。",
-      "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。"
+      "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。"
     },
     "zeroDamSouthWorksiteAndMaintenanceAudit": {
       "status": "surface-area-taxonomy-review-no-positioned-pois",
