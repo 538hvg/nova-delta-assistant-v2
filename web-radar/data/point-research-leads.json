@@ -725,7 +725,7 @@
       "title": "三角洲行动官方地图工具：零号大坝资源图层分类统计",
       "url": "https://www.playdeltaforce.com/act/mapswiki/",
       "publishedAt": "2026-12-20",
-      "notes": "官方地图工具当前页面列出零号大坝多个资源图层数量（如保险箱15、小保险箱3、服务器9、电脑17、电脑机箱18、武器箱3、大武器箱11、弹药箱13、工具柜17、大工具盒21、野外物资箱12、鸟窝22等）。页面模式标签含Dam Easy/Normal/Hard，具体与国服普通/机密/绝密的映射未确认；只作图层分类与数量冲突核对，不导入逐点坐标，不作为国服当前局刷新数。"
+      "notes": "官方地图工具当前页面列出零号大坝多个资源图层数量（如保险箱15、小保险箱3、服务器9、电脑17、电脑机箱18、武器箱3、大武器箱11、弹药箱13、工具柜17、大工具盒21、野外物资箱12、鸟窝22等）。页面模式标签含Dam Easy/Normal/Hard，具体与国服普通/机密/绝密的映射未确认；只作图层分类与数量冲突核对，不导入逐点坐标，不作为国服当前局刷新数。 页面当前可见国服模式切换项为普通/机密/绝密；本轮搜索索引呈现的分类计数未能证明每个数字分别对应哪个筛选模式，因此具体数量仍按图层标记参考，不推断为三种模式统一数量或每局刷新数。"
     },
     {
       "id": "700g-zero-dam-barracks-loot-guide-2026-06-22",
@@ -10616,6 +10616,30 @@
           "modeApplicability": "event-limited-2026-08-21-to-2026-09-03",
           "spawnBehavior": "event-limited",
           "notes": "17173资料称这些是限时藏宝图活动期间的野外物资箱，不得复用为当前常驻资源点；其中活动区域与常驻野外物资箱的对应关系未证实。"
+        },
+        {
+          "id": "admin-parking-lot-entrance-flight-case",
+          "location": "行政辖区东楼连接道路的停车场入口附近",
+          "category": "航空储物箱候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "2026-12-13-current-regional-index",
+          "notes": "近期地图索引明确提示停车场入口附近检查航空储物箱；未给出逐个编号/坐标，具体交互物件、模式和刷新状态未实机核验。"
+        },
+        {
+          "id": "admin-parking-lot-adjacent-room",
+          "location": "行政辖区停车场入口旁房间",
+          "category": "房间级巡查提示/容器类别未知",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "2026-12-13-current-regional-index",
+          "notes": "近期地图索引提示检查入口旁房间，但未说明房间门禁、楼层、容器类型和数量；不推断为保险箱或任何特定容器。"
         }
       ],
       "referenceStats": {
@@ -10632,7 +10656,7 @@
         "房卡锁房内部容器"
       ],
       "routingGuard": "本审计只提供地表区域提醒。所有候选无坐标、未实机核验、模式未知；EXPIRED活动记录仅用于过滤历史内容。任何条目不得进入自动寻路。",
-      "notes": "把近期地图索引的北侧工地/集装箱区路线与旧藏宝图活动点位分离。活动资料仅作过期识别，不把活动物资箱当作当前S12常驻刷新。"
+      "notes": "把近期地图索引的北侧工地/集装箱区路线与旧藏宝图活动点位分离。活动资料仅作过期识别，不把活动物资箱当作当前S12常驻刷新。 2026-12-20复核近期地图索引后，补入停车场入口航空储物箱与旁边房间两个分开的区域级候选；均未配准、未核验，不生成坐标。"
     },
     "zeroDamAdminPublicContainerAudit": {
       "status": "public-area-container-taxonomy-historical-crosscheck-no-positioned-pois",
@@ -11002,10 +11026,11 @@
         "备用电站与主变电站必须分区，不得把主楼公共区的电脑/保险箱/服务器统计挪到备用电站。",
         "河滩红色集装箱、路口箱体、桥边/桥上集装箱均为区域级巡查提示；必须以当前客户端交互提示确认可搜类别。",
         "不整理锁房内部资源，不研究地下通道或地下路线。",
-        "所有条目无坐标、模式未知；不得加入正式POI目录或自动寻路。"
+        "所有条目无坐标、模式未知；不得加入正式POI目录或自动寻路。",
+        "近期地图索引已补充确认备用电站室内搜索类别为电脑机箱、小保险箱、航空储物箱；这只确认区域类别提示，不确认逐点坐标、每局刷新或公共/门禁属性。"
       ],
       "routingGuard": "本组仅可作为未验证区域提示。任何候选需当前国服实机确认、地图配准并明确门禁/模式后，才可申请提升为VERIFIED；不得由文字描述推算坐标。",
-      "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。"
+      "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。"
     },
     "zeroDamSouthWorksiteAndMaintenanceAudit": {
       "status": "surface-area-taxonomy-review-no-positioned-pois",
@@ -11103,6 +11128,6 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "note": "112 sources / 195 formal leads. Expanded Zero Dam container category count reconciliation with 3839 third-party layer counts and additional container types; counts remain reference-only and are not per-match spawns or verified POIs. No coordinates or routing pins created."
+    "note": "112 sources / 195 formal leads. Updated Zero Dam parking-lot and backup-substation regional taxonomy using the 2026-12-13 current regional index; candidate categories remain unverified and unmapped. No coordinates or routing pins created."
   }
 }
