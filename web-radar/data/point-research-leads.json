@@ -685,7 +685,8 @@
       "title": "Zero Dam Interactive Map - Delta Force Database",
       "url": "https://deltaforcedb.com/maps/zerodam/",
       "publishedAt": "unknown",
-      "notes": "地图工具当前抓取显示316个标记、35图层，包含14出生点、常规/条件/随机/付费撤离类别及容器类别统计。只记录覆盖范围和类别，不复制坐标；版本与国服S12对应关系未确认。"
+      "notes": "地图工具当前抓取显示316个标记、35图层，包含14出生点、常规/条件/随机/付费撤离类别及容器类别统计。只记录覆盖范围和类别，不复制坐标；版本与国服S12对应关系未确认。 2026-12-20重新核对页面仍显示316个标记、35图层；容器分类统计属于地图标记覆盖，未拆解河滩逐点坐标，且国服S12适用性未验证。",
+      "checkedAt": "2026-12-20"
     },
     {
       "id": "delta-game-hub-zero-dam-container-counts-2026-07",
@@ -963,6 +964,14 @@
       "publishedAt": "2025-08-14",
       "checkedAt": "2026-12-20",
       "notes": "体验服破壁赛季旧攻略列出13个野外物资箱候选，其中行政楼周边5个；同时包含游客中心、大变地下和地下通道等点位，且资料属于2025年旧赛季/体验服。全部只作历史资料，不得转为当前S12常驻点位；地下点位按项目规则排除。"
+    },
+    {
+      "id": "deltaforce-th-zero-dam-riverbank-live-2026-12-10",
+      "title": "Dam River Bank - Zero Dam layered interactive map",
+      "url": "https://deltaforce.th.gl/maps/Zero%20Dam/Fishing%20Spot/Dam%20River%20Bank?id=fishing_zone%40-758070%3A343340",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-20",
+      "notes": "第三方分层互动地图的河滩区域页，页面显示地图最后更新2026-12-10，并有独立的Loot Containers图层开关。可证明河滩区域存在独立资源图层入口，但本轮未提取单个容器坐标/类别；不把图层开关计数当作刷新数量，也不视为国服S12验证。"
     }
   ],
   "leads": [
@@ -11280,7 +11289,9 @@
         "gamersky-zero-dam-small-substation-safe-2024-07-17",
         "taptap-zero-dam-backup-substation-route-2024-08",
         "17173-zero-dam-riverbank-searchable-containers-2026-04-13",
-        "bw-zero-dam-current-wiki-2026-12"
+        "bw-zero-dam-current-wiki-2026-12",
+        "deltaforce-th-zero-dam-riverbank-live-2026-12-10",
+        "deltaforce-db-zero-dam-markers"
       ],
       "taxonomy": [
         {
@@ -11353,7 +11364,7 @@
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
           "evidence": "bw-current-index-plus-2026-riverbank-update",
-          "notes": "近期地图索引提示检查河边红色集装箱；2026年4月更新报道河滩新增可搜索容器，但没有逐个标出箱体。不能把红色集装箱外观直接等同可交互容器。"
+          "notes": "近期地图索引提示检查河边红色集装箱；2026年4月更新报道河滩新增可搜索容器，但没有逐个标出箱体。不能把红色集装箱外观直接等同可交互容器。 2026-12-20复核当前区域索引仍将红色集装箱列为河滩巡查对象；2026-12-10更新的第三方分层地图也提供河滩独立资源图层入口，但没有逐个容器类型/坐标可核。"
         },
         {
           "id": "riverbank-roadside-boxes",
@@ -11365,7 +11376,7 @@
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
           "evidence": "bw-current-index",
-          "notes": "仅为区域级搜索提示；具体物件类别、交互提示、刷新行为和当前模式均未知。"
+          "notes": "仅为区域级搜索提示；具体物件类别、交互提示、刷新行为和当前模式均未知。 当前区域索引仅写路口附近箱子，未指明箱型；保持普通箱体待识别。"
         },
         {
           "id": "riverbank-bridge-side-and-deck-containers",
@@ -11377,7 +11388,7 @@
           "modeApplicability": "unknown",
           "spawnBehavior": "unknown",
           "evidence": "bw-current-index",
-          "notes": "来源建议桥边与桥上分开检查；不推断所有集装箱均可搜，也不把桥面箱体作为已定位POI。"
+          "notes": "来源建议桥边与桥上分开检查；不推断所有集装箱均可搜，也不把桥面箱体作为已定位POI。 当前区域索引明确桥边与桥上分开检查，但没有证明两者均为可搜容器。"
         },
         {
           "id": "riverbank-new-searchable-container-change",
@@ -11390,6 +11401,42 @@
           "spawnBehavior": "unknown",
           "evidence": "17173-2026-04-13",
           "notes": "2026-04报道河滩区域新增可搜索容器与物资；早于S12，不能据此认定新增点仍在或可导航，只作为地图改动历史背景。"
+        },
+        {
+          "id": "riverbank-tool-cabinet-category-candidate",
+          "location": "南侧河滩新增资源带（精确位置未给）",
+          "category": "工具柜候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "gamewith-zero-dam-river-rework-2026-11-26",
+          "notes": "GameWith 2026-11-26攻略回顾河道改版，称河川附近新增工具柜等物资；属于地图改版/第三方攻略证据，未给当前国服S12逐点坐标或模式核验。"
+        },
+        {
+          "id": "riverbank-bird-nest-category-candidate",
+          "location": "南侧河滩新增资源带（精确位置未给）",
+          "category": "普通鸟窝候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "gamewith-zero-dam-river-rework-2026-11-26",
+          "notes": "GameWith攻略称河道附近新增鸟窝；只作为普通鸟窝区域查漏候选，黄金鸟窝/奖励链不纳入；未给单点位置或当前国服实测。"
+        },
+        {
+          "id": "riverbank-water-edge-loot-scatter-candidate",
+          "location": "河道岸边及岩石周边地表",
+          "category": "散落物/环境资源候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "gamewith-zero-dam-river-rework-2026-11-26",
+          "notes": "攻略提到河道周边土管与岩缝也可能放置物品；本项目不展开管道内部/地下路线研究，此处仅保留地表岸边散落物候选，不拆点、不推坐标。"
         }
       ],
       "rules": [
@@ -11400,10 +11447,13 @@
         "河滩红色集装箱、路口箱体、桥边/桥上集装箱均为区域级巡查提示；必须以当前客户端交互提示确认可搜类别。",
         "不整理锁房内部资源，不研究地下通道或地下路线。",
         "所有条目无坐标、模式未知；不得加入正式POI目录或自动寻路。",
-        "近期地图索引已补充确认备用电站室内搜索类别为电脑机箱、小保险箱、航空储物箱；这只确认区域类别提示，不确认逐点坐标、每局刷新或公共/门禁属性。"
+        "近期地图索引已补充确认备用电站室内搜索类别为电脑机箱、小保险箱、航空储物箱；这只确认区域类别提示，不确认逐点坐标、每局刷新或公共/门禁属性。",
+        "GameWith 2026-11-26地图改版回顾称河道附近新增工具柜和鸟窝；只支持区域类别候选，不支持具体位置、数量或S12国服实测。",
+        "河滩第三方互动地图有独立资源图层入口，但图层可见性/开关数不等于当局刷新数；不把未提取的标记转换成POI。",
+        "土管内部、地下通道和任何地下路线仍不纳入本轮或后续河滩资源审计。"
       ],
       "routingGuard": "本组仅可作为未验证区域提示。任何候选需当前国服实机确认、地图配准并明确门禁/模式后，才可申请提升为VERIFIED；不得由文字描述推算坐标。",
-      "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。"
+      "notes": "2026-12-20新增小变电站、备用电站与河滩分类查漏。旧攻略内容保留历史属性；S12中子探测器桌面单独标为非容器；河滩集装箱只做交互确认提示。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。 2026-12-20根据近期地图索引更新，将备用电站电脑机箱、小保险箱、航空储物箱从单纯旧攻略线索提升为近期区域级搜索候选，但仍不视为已核验POI。 2026-12-20河滩复核补充：近期区域索引提示红色集装箱、路口箱体、桥边/桥上分开巡查；GameWith地图改版回顾补充河道附近工具柜与普通鸟窝区域候选；第三方分层地图显示河滩独立资源图层入口。均无当前S12逐点坐标/模式实测，维持区域级未验证状态。"
     },
     "zeroDamSouthWorksiteAndMaintenanceAudit": {
       "status": "surface-area-taxonomy-review-no-positioned-pois",
@@ -12526,12 +12576,12 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "sourceCount": 128,
+    "sourceCount": 129,
     "leadCount": 195,
-    "note": "128 sources / 195 formal leads. Added a historical official-map marker baseline for Zero Dam (Normal 280 / Confidential 278, including bird nests 22/22 and outdoor supply boxes 12/12); explicitly pre-S12, not POIs or per-raid spawns."
+    "note": "129 sources / 195 formal leads. Added riverbank surface-resource category candidates (tool cabinets and ordinary bird nests) based on map rework notes; all remain unverified and unpositioned."
   },
   "existingDatasetSnapshot": {
-    "sourceCount": 128,
+    "sourceCount": 129,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
     "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。 2026-12-20补充军营旧攻略容器类别核查：二楼电脑区域提示有近期索引支持；大保险、帐篷武器箱/医疗包和一楼随机电脑均标为S12未验证历史候选，不进入正式点位。 2026-12-20新增阿萨拉士兵箱特殊战利品机制候选：军营门口与废弃工地管道出口据单篇攻略称每局二选一，模式未注明；与信使战利品箱分开登记，不并入常驻普通容器或自动寻路。 2026-12-20北侧工地/集装箱区复核：BWIKI页面说明补充搜索点引用S5野外物资箱图文；4399的13个野外箱为2025破壁赛季体验服旧资料，行政楼周边5处不可转成S12常驻点，地下点排除。 2026-12-20再次复核行政辖区北侧集装箱区与停车场入口：近期地图索引只支持地表搜索路线，旧攻略的医疗物资/武器箱/停车场航空箱仍为历史类别候选；官方地图工具统计是行政楼+外围合计，不能拆分。未新增正式POI或坐标。 2026-12-20补充南侧工地与养护站近期地表查漏顺序：普通鸟窝/工地容器仅区域级候选，养护站只提示附近房间；无当前S12箱型、数量和坐标，不新增正式POI。"
