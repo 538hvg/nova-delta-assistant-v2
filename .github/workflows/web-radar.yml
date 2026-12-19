@@ -98,6 +98,10 @@ jobs:
         run: node --check web-radar/loot-audit.js
       - name: Test local loot dataset audit
         run: node --test web-radar/loot-audit.test.mjs
+      - name: Check group-aware loot split syntax
+        run: node --check web-radar/loot-split.js
+      - name: Test duplicate-safe train validation test split
+        run: node --test web-radar/loot-split.test.mjs
       - name: Test browser audio feature extraction
         run: node --test web-radar/audio-analysis.test.mjs
       - name: Check point catalog syntax
