@@ -86,6 +86,10 @@ jobs:
         run: node --test web-radar/voice-ui.test.mjs
       - name: Check browser audio observer syntax
         run: node --check web-radar/audio-analysis.js
+      - name: Check local loot observation module syntax
+        run: node --check web-radar/loot-observation.js
+      - name: Test local loot sample dataset integrity
+        run: node --test web-radar/loot-observation.test.mjs
       - name: Test browser audio feature extraction
         run: node --test web-radar/audio-analysis.test.mjs
       - name: Check point catalog syntax
