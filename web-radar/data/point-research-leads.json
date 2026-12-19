@@ -656,6 +656,13 @@
       "url": "https://www.51wan.com/gonglue/kxpg2736/",
       "publishedAt": "2026-12-14",
       "notes": "国服近期攻略列出军营二楼、水泥厂办公室、坝体内部、行政楼东楼一楼、变电站一楼/二楼技术室、变电站宿舍二楼等房卡概率刷新候选。正文明确属于房卡而非普通钥匙；坝体内部有任务/爆破前置条件，技术室与宿舍部分点位位于需钥匙卡进入的房间。未逐点实机复核，且各点模式适用性未完全拆分，只作房卡候选与地图查漏，不生成普通钥匙POI或直接导航坐标。"
+    },
+    {
+      "id": "sohu-plasma-zero-dam-eight-2026-11-19",
+      "title": "小蜂蜂运气爆棚捣鼓一番又摸到了大红了!今天带来三角洲零号大坝新大红等离子切割机8个露天刷新点位攻略",
+      "url": "https://www.sohu.com/a/1103731344_122505975",
+      "publishedAt": "2026-11-19",
+      "notes": "社区文章声称8处露天候选，包含河滩水泥管木板、水泥厂办公室/电脑房桌面、丢包撤离管道中段、行政楼工地及停车场东侧房间、坝顶滑索右侧房间。与多篇重复四点攻略集合不一致；未提供可直接导入的校准坐标，暂作冲突来源，不与四点集合并集。"
     }
   ],
   "leads": [
@@ -8704,6 +8711,154 @@
         ],
         "currentDecision": "Keep seven as a separate single-source candidate set; do not union or inflate to 9/12 without full video transcripts and deduplication.",
         "officialRarity": "S12 official list classifies Queen Chess Piece as red; rarity does not prove these exact locations or spawn odds."
+      }
+    },
+    "zeroDamPlasmaCutter": {
+      "sourceClusterId": "zero-dam-plasma-four-location-reports",
+      "status": "unverified-s12-community-candidates-not-map-pins",
+      "item": "等离子切割机",
+      "rarity": "red",
+      "reportedCandidateAreaCount": 4,
+      "items": [
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "等离子切割机",
+          "rarity": "red",
+          "sourceIds": [
+            "w12z-plasma-zero-dam-2026-11-18",
+            "dailiantong-plasma-zero-dam-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "youxia-plasma-zero-dam-2026-11-17"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "modeApplicability": "S12 community guides; current CN client mode applicability not independently verified",
+          "reviewFlags": [
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "source_cluster_not_independent",
+            "candidate_set_conflict"
+          ],
+          "notes": "仅作为顺路观察的概率候选，不是固定必刷点，不生成地图坐标，不进入自动寻路。多个攻略文本高度相似，按一个来源簇处理。",
+          "id": "zero-plasma-admin-east-room",
+          "name": "行政楼停车场东侧房间架子",
+          "area": "行政楼停车场东侧",
+          "floor": "待实机确认",
+          "positionDescription": "停车场东侧门口房间内架子；具体架子位置未校准。",
+          "candidateLocationPattern": "candidate_area",
+          "contentAvailability": "chance"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "等离子切割机",
+          "rarity": "red",
+          "sourceIds": [
+            "w12z-plasma-zero-dam-2026-11-18",
+            "dailiantong-plasma-zero-dam-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "youxia-plasma-zero-dam-2026-11-17"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "modeApplicability": "S12 community guides; current CN client mode applicability not independently verified",
+          "reviewFlags": [
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "source_cluster_not_independent",
+            "candidate_set_conflict"
+          ],
+          "notes": "仅作为顺路观察的概率候选，不是固定必刷点，不生成地图坐标，不进入自动寻路。多个攻略文本高度相似，按一个来源簇处理。",
+          "id": "zero-plasma-dam-top-right-room",
+          "name": "坝顶滑索右侧房间桌面",
+          "area": "坝顶滑索区域",
+          "floor": "待实机确认",
+          "positionDescription": "乘滑索抵达坝顶后右侧房间桌面；坝顶绳索路线受版本修复影响，路线本身须另行核验。",
+          "candidateLocationPattern": "candidate_area",
+          "contentAvailability": "chance"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "等离子切割机",
+          "rarity": "red",
+          "sourceIds": [
+            "w12z-plasma-zero-dam-2026-11-18",
+            "dailiantong-plasma-zero-dam-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "youxia-plasma-zero-dam-2026-11-17"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "modeApplicability": "S12 community guides; current CN client mode applicability not independently verified",
+          "reviewFlags": [
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "source_cluster_not_independent",
+            "candidate_set_conflict"
+          ],
+          "notes": "仅作为顺路观察的概率候选，不是固定必刷点，不生成地图坐标，不进入自动寻路。多个攻略文本高度相似，按一个来源簇处理。",
+          "id": "zero-plasma-cement-office",
+          "name": "水泥厂办公室桌面",
+          "area": "水泥厂",
+          "floor": "待实机确认",
+          "positionDescription": "办公室桌面；社区反馈桌面具体侧位有差异，不能细化为多个点。",
+          "candidateLocationPattern": "candidate_area",
+          "contentAvailability": "chance"
+        },
+        {
+          "map": "零号大坝",
+          "category": "valuable",
+          "type": "collectible",
+          "item": "等离子切割机",
+          "rarity": "red",
+          "sourceIds": [
+            "w12z-plasma-zero-dam-2026-11-18",
+            "dailiantong-plasma-zero-dam-2026-11-18",
+            "3dm-plasma-zero-dam-2026-11-17",
+            "youxia-plasma-zero-dam-2026-11-17"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "spawnBehavior": "chance",
+          "modeApplicability": "S12 community guides; current CN client mode applicability not independently verified",
+          "reviewFlags": [
+            "coordinate_not_mapped",
+            "random_spawn_not_guaranteed",
+            "source_cluster_not_independent",
+            "candidate_set_conflict"
+          ],
+          "notes": "仅作为顺路观察的概率候选，不是固定必刷点，不生成地图坐标，不进入自动寻路。多个攻略文本高度相似，按一个来源簇处理。",
+          "id": "zero-plasma-backpack-pipe",
+          "name": "丢包撤离管道中段地面",
+          "area": "丢包撤离管道",
+          "floor": "待实机确认",
+          "positionDescription": "管道中段较深处地面；仅记录地面候选，不研究地下通道路线。",
+          "candidateLocationPattern": "candidate_area",
+          "contentAvailability": "chance"
+        }
+      ],
+      "containerHints": {
+        "status": "unverified-general-container-loot-hints",
+        "containerTypes": [
+          "工具柜",
+          "航空箱",
+          "高级储物箱",
+          "登山包"
+        ],
+        "notes": "攻略称上述容器也有概率出现；这不是容器的精确坐标清单，不新增POI。"
+      },
+      "reconciliation": {
+        "fourLocationReports": "多篇攻略重复相同四处描述，文字高度相似，暂按一个来源簇而非四个独立实测来源计数。",
+        "conflictingReport": "2026-11-19另有社区文章声称8处露天位置，描述中新增河滩水泥管木板、水泥厂电脑房桌面、行政楼工地等位置；与四点集合不一致，未合并，待视频/实机逐项去重。",
+        "currentDecision": "只保留四处共同候选；8点扩展说法作为冲突线索，不生成额外地图点。"
       }
     }
   },
