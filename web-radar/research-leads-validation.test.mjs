@@ -115,7 +115,7 @@ assert.ok(data.leads.some(lead => lead.map === '巴克什' && lead.seasonReview.
   'pre-S12 Brakkesh leads must remain blocked pending current-layout recheck');
 const activePasswordRoomLeads = data.leads.filter(lead => lead.id.endsWith('-password-room'));
 assert.equal(activePasswordRoomLeads.length, 5,
-  'only the five non-Zero-Dam password-room references may remain active after the user's scope exclusion');
+  'only the five non-Zero-Dam password-room references may remain active after the Zero Dam scope exclusion');
 assert.ok(activePasswordRoomLeads.every(lead =>
   lead.coordinateStatus === 'not-mapped' && lead.verification === 'unverified' && !('x' in lead) && !('y' in lead)),
   'remaining password-room references must stay text-only and unverified');
