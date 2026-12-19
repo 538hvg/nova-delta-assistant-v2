@@ -726,6 +726,13 @@
       "url": "https://www.playdeltaforce.com/act/mapswiki/",
       "publishedAt": "2026-12-20",
       "notes": "官方地图工具当前页面列出零号大坝多个资源图层数量（如保险箱15、小保险箱3、服务器9、电脑17、电脑机箱18、武器箱3、大武器箱11、弹药箱13、工具柜17、大工具盒21、野外物资箱12、鸟窝22等）。页面模式标签含Dam Easy/Normal/Hard，具体与国服普通/机密/绝密的映射未确认；只作图层分类与数量冲突核对，不导入逐点坐标，不作为国服当前局刷新数。"
+    },
+    {
+      "id": "700g-zero-dam-barracks-loot-guide-2026-06-22",
+      "title": "三角洲行动军营要怎么搜",
+      "url": "https://www.700g.com/zixun07/239279.html",
+      "publishedAt": "2026-06-22",
+      "notes": "旧版本军营搜刮攻略，早于当前S12。描述军营主楼二楼骇客电脑/大保险候选、帐篷内武器箱与医疗包等容器、一楼二楼桌面散件；同时提及军营保管室锁房内电脑机箱和服务器，项目明确排除锁房内部。仅作容器类别拆分与历史交叉参考，不作为S12当前点位/数量/刷新保证。"
     }
   ],
   "leads": [
@@ -9587,6 +9594,108 @@
         "电脑终端和电脑机箱是不同类别。",
         "正式导入前必须用同一张底图配准逐个标记，并核对国服模式。",
         "只保留地表与公共可进入区域；锁房内部和地下内容不在本表范围。"
+      ]
+    },
+    "zeroDamBarracksContainerTaxonomy": {
+      "status": "historical-category-breakdown-not-current-season-pois",
+      "updatedAt": "2026-12-20",
+      "region": "军营",
+      "scope": "地表公共区域与主楼可进入公共区域；房卡保管室内部不纳入",
+      "evidence": [
+        {
+          "sourceId": "bw-zero-dam-current-wiki-2026-12",
+          "supports": [
+            "临时指挥处1F沙盘旁桌面散件",
+            "临时指挥处2F电脑候选",
+            "外侧帐篷散件巡查"
+          ],
+          "freshness": "recent-index-but-no-interactive-container-classification"
+        },
+        {
+          "sourceId": "700g-zero-dam-barracks-loot-guide-2026-06-22",
+          "supports": [
+            "帐篷区域武器箱候选",
+            "帐篷区域医疗包候选",
+            "主楼电脑/骇客电脑候选",
+            "大保险候选"
+          ],
+          "freshness": "2026-06-22-pre-S12-historical-guide"
+        }
+      ],
+      "taxonomy": [
+        {
+          "id": "barracks-main-building-2f-computer",
+          "category": "电脑/骇客电脑候选",
+          "location": "临时指挥处二楼",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "近期地图索引支持二楼电脑搜索提示；旧攻略也提到二楼电脑候选。不能确认当前S12仍在同一桌面刷新。"
+        },
+        {
+          "id": "barracks-tent-weapon-crate",
+          "category": "武器箱候选",
+          "location": "军营平地帐篷区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "仅有2026-06-22旧攻略支持；未拆分普通/大武器箱，不可据此指定精确箱体。"
+        },
+        {
+          "id": "barracks-tent-medkit",
+          "category": "医疗包候选",
+          "location": "军营平地帐篷区域",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "仅有2026-06-22旧攻略支持；不能确认当前赛季容器类别与位置。"
+        },
+        {
+          "id": "barracks-command-post-desk-loot",
+          "category": "桌面散件（非容器）",
+          "location": "临时指挥处一楼沙盘旁及二楼桌面",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "近期索引明确描述桌面散件；不得计入可交互容器数量。"
+        },
+        {
+          "id": "barracks-tent-loose-loot",
+          "category": "散件（非容器）",
+          "location": "主楼外侧帐篷",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "近期索引与旧攻略均提及帐篷散件；与武器箱/医疗包分开记录。"
+        },
+        {
+          "id": "barracks-keycard-storage-room",
+          "category": "电脑机箱/服务器（锁房排除项）",
+          "location": "军营保管室",
+          "status": "excluded",
+          "verification": "not-applicable",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "notes": "旧攻略提及锁房内部电脑机箱和服务器；按项目规则只保留房门外位置，不记录内部容器或物资。"
+        }
+      ],
+      "rules": [
+        "军营区域的桌面散件不计入容器数。",
+        "武器箱与医疗包是不同容器类别，不能合并成一个资源点。",
+        "未确认普通/机密/绝密模式，不得套用同一刷新数量。",
+        "锁房保管室内部电脑机箱和服务器明确排除。",
+        "以上均为未核验候选，未校准地图坐标，不得进入自动寻路。"
       ]
     }
   },
