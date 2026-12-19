@@ -8,6 +8,8 @@ test('PC page loads loot capture UI after the validated observation API',()=>{
   assert.match(html,/id="lootSamplePreview"/);
   assert.match(html,/id="lootSampleCapture"/);
   assert.match(html,/id="lootSampleExport"/);
+  assert.match(html,/id="lootSampleAudit"/);
+  assert.ok(html.indexOf('src="/loot-audit.js"')<html.indexOf('src="/loot-observation-ui.js"'));
   assert.match(html,/id="lootCropX"/);
   assert.match(html,/id="lootCropY"/);
   assert.match(html,/id="lootCropW"/);
@@ -22,6 +24,8 @@ test('loot UI uses local capture, human labels, and validated JSON export only',
   assert.match(ui,/\(x-view\.x\)\/view\.w/);
   assert.match(ui,/api\.createObservation\(sample/);
   assert.match(ui,/api\.createDataset\(observations\)/);
+  assert.match(ui,/root\.NovaLootAudit\.auditDataset/);
+  assert.match(ui,/检查不会修改或删除样本/);
   assert.match(ui,/labelNames=\{gold:'金色',red:'红色',other:'其他',uncertain:'无法确定'\}/);
   assert.match(ui,/new Blob\(\[JSON\.stringify\(dataset,null,2\)\]/);
   assert.doesNotMatch(ui,/fetch\s*\(|XMLHttpRequest|WebSocket/);
