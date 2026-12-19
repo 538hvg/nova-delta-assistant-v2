@@ -2,7 +2,8 @@
 'use strict';
 function buildFloorTransitionGraph(input){
  const {map,mode,season,points,transitions,existingGraph,imageKeys}=input||{};
- if(typeof map!=='string'||!map||!['normal','confidential','classified'].includes(mode)||typeof season!=='string'||!season.trim()||!Array.isArray(points)||!Array.isArray(transitions)||!imageKeys||typeof imageKeys!=='object')throw Error('invalid floor transition graph input');
+ const validModes=['normal','confidential','classified',...(map==='AZ3核电站'?['supercritical']:[])];
+ if(typeof map!=='string'||!map||!validModes.includes(mode)||typeof season!=='string'||!season.trim()||!Array.isArray(points)||!Array.isArray(transitions)||!imageKeys||typeof imageKeys!=='object')throw Error('invalid floor transition graph input');
  const coordinateImageKeys={...(existingGraph?.coordinateImageKeys||{}),...imageKeys};
  const suppliedPointIds=new Set(points.filter(point=>point&&typeof point.id==='string').map(point=>point.id));
  const suppliedLayers=new Set(Object.keys(imageKeys));
