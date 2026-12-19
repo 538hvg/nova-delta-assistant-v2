@@ -74,6 +74,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <section class="panel" id="lootSamplePanel" style="margin-top:12px">
 <h3>高价值物资样本采集 / LOOT LABELING</h3>
 <div class="small">从当前共享游戏画面截取物品卡片，人工标记品质。截图只在电脑本机处理；不会上传、不会自动拾取，也不识别价格。</div>
+<canvas id="lootSamplePreview" width="640" height="360" aria-label="拖动框选物品卡片截图区域" style="display:block;width:100%;max-width:640px;aspect-ratio:16/9;background:#050a10;border:1px solid #315168;border-radius:8px;margin-top:8px;touch-action:none;cursor:crosshair"></canvas><div class="small">在上方实时画面里，用鼠标拖动框住物品卡片；下方百分比会自动更新，也可以手动微调。</div>
 <div class="row" style="margin-top:8px"><div><label for="lootCropX">截图 X (%)</label><input id="lootCropX" type="number" min="0" max="99" value="25"></div><div><label for="lootCropY">截图 Y (%)</label><input id="lootCropY" type="number" min="0" max="99" value="20"></div></div>
 <div class="row"><div><label for="lootCropW">截图宽度 (%)</label><input id="lootCropW" type="number" min="1" max="100" value="50"></div><div><label for="lootCropH">截图高度 (%)</label><input id="lootCropH" type="number" min="1" max="100" value="55"></div></div>
 <label for="lootSampleLabel">人工品质标签</label><select id="lootSampleLabel"><option value="gold">金色</option><option value="red">红色</option><option value="other">其他</option><option value="uncertain">无法确定</option></select>
