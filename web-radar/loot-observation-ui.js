@@ -81,18 +81,28 @@
       status.textContent='已采集第 '+observations.length+' 张：'+labelNames[item.label]+'。样本仅保存在当前页面内存，导出前不要刷新页面。';
     }catch(error){status.textContent='采集失败：'+(error.message||String(error));}
   });
-  auditButton.addEventListener('click',()=>{
+  auditButton.addEventListener('click',async()=>{
+    auditButton.disabled=true;status.textContent='正在本地检查样本……';
     try{
       const report=root.NovaLootAudit.auditDataset(api.createDataset(observations));
       const lines=['样本总数：'+report.total,'类别统计：金色 '+report.counts.gold+' / 红色 '+report.counts.red+' / 其他 '+report.counts.other+' / 不确定 '+report.counts.uncertain,
         '地图分布：'+Object.entries(report.maps).map(([k,v])=>k+' '+v).join('、'),
         '模式分布：'+Object.entries(report.modes).map(([k,v])=>k+' '+v).join('、'),
         '完全重复截图：'+report.duplicateIds.length+' 张','小尺寸截图：'+report.smallImages.length+' 张'];
+      const sharpness=[];
+      for(const item of observations)sharpness.push(await root.NovaLootAudit.measureObservationSharpness(item));
+      const measured=sharpness.filter(x=>x.available),unavailable=sharpness.length-measured.length;
+      const threshold=35,soft=measured.filter(x=>x.score<threshold);
+      lines.push('清晰度估算：成功 '+measured.length+' 张 / 无法分析 '+unavailable+' 张',
+        '清晰度偏低候选（暂用阈值 '+threshold+'，需实机样本校准）：'+soft.length+' 张');
+      if(soft.length)lines.push('建议人工复核样本 ID：'+soft.map(x=>x.id).join('、'));
+      if(unavailable)lines.push('有 '+unavailable+' 张无法完成清晰度计算，请检查图像是否损坏。');
       if(report.warnings.length)lines.push('需要留意：',...report.warnings.map((v,i)=>(i+1)+'. '+v));
       else lines.push('未发现结构性问题；这不代表标签正确或模型识别准确。');
       auditResult.textContent=lines.join('\\n');auditResult.style.whiteSpace='pre-wrap';
-      status.textContent='样本检查完成：'+report.total+' 张。检查不会修改或删除样本。';
+      status.textContent='样本检查完成：'+report.total+' 张。只提示复核，不会修改或删除样本。';
     }catch(error){auditResult.textContent='检查失败：'+(error.message||String(error));}
+    finally{auditButton.disabled=!observations.length;}
   });
   exportButton.addEventListener('click',()=>{
     try{
