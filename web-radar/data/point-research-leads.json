@@ -663,6 +663,41 @@
       "url": "https://www.sohu.com/a/1103731344_122505975",
       "publishedAt": "2026-11-19",
       "notes": "社区文章声称8处露天候选，包含河滩水泥管木板、水泥厂办公室/电脑房桌面、丢包撤离管道中段、行政楼工地及停车场东侧房间、坝顶滑索右侧房间。与多篇重复四点攻略集合不一致；未提供可直接导入的校准坐标，暂作冲突来源，不与四点集合并集。"
+    },
+    {
+      "id": "bw-zero-dam-current-wiki-2026-12",
+      "title": "零号大坝 - 三角洲行动WIKI",
+      "url": "https://wiki.biligame.com/deltaoperation2024/零号大坝",
+      "publishedAt": "2026-12-13",
+      "notes": "近期地图索引：列出东西两侧共14处出生点、7个地表区域及撤离规则摘要。只用于区域/机制交叉核对；不导入地图坐标。地下通道相关内容按项目要求忽略。"
+    },
+    {
+      "id": "bw-zero-dam-normal-wiki-2026-09",
+      "title": "零号大坝普通 - 三角洲行动WIKI",
+      "url": "https://wiki.biligame.com/deltaoperation2024/零号大坝普通",
+      "publishedAt": "2026-09-06",
+      "notes": "普通行动撤离条件基线：西区公路、东区隧道、维修管道丢包、坝顶负重、电梯拉闸、河滩付费。早于S12，条件须当前客户端复核；不提供校准坐标。"
+    },
+    {
+      "id": "deltaforce-db-zero-dam-markers",
+      "title": "Zero Dam Interactive Map - Delta Force Database",
+      "url": "https://deltaforcedb.com/maps/zerodam/",
+      "publishedAt": "unknown",
+      "notes": "地图工具当前抓取显示316个标记、35图层，包含14出生点、常规/条件/随机/付费撤离类别及容器类别统计。只记录覆盖范围和类别，不复制坐标；版本与国服S12对应关系未确认。"
+    },
+    {
+      "id": "delta-game-hub-zero-dam-container-counts-2026-07",
+      "title": "三角洲行动零号大坝物资点路线：按出生点找电脑、医疗与武器箱",
+      "url": "https://www.deltagamehub.com/maps/zero-dam-loot-route",
+      "publishedAt": "2026-07-21",
+      "notes": "列出普通280、机密278个容器标记及28类容器数量差异。页面数据自报核对于2026-07-21，早于S12；只能作为历史分类基线，不得标记为当前赛季已验证数量或当局刷新数量。"
+    },
+    {
+      "id": "thgl-zero-dam-map-update-2026-12-18",
+      "title": "零号大坝 - Delta Force 互动地图",
+      "url": "https://deltaforce.th.gl/zh-CN/maps/零号大坝",
+      "publishedAt": "2026-12-18",
+      "notes": "页面自报地图最后更新2026-12-18，显示图纸、出生/撤离、兴趣点和容器图层分类覆盖。更新日期不能证明每个标记坐标或国服模式均已校准；仅作当前地图图层存在性参考。"
     }
   ],
   "leads": [
@@ -8860,6 +8895,98 @@
         "conflictingReport": "2026-11-19另有社区文章声称8处露天位置，描述中新增河滩水泥管木板、水泥厂电脑房桌面、行政楼工地等位置；与四点集合不一致，未合并，待视频/实机逐项去重。",
         "currentDecision": "只保留四处共同候选；8点扩展说法作为冲突线索，不生成额外地图点。"
       }
+    },
+    "zeroDamOperationalReference": {
+      "status": "reference-only-not-coordinate-data",
+      "purpose": "记录零号大坝地表出生/撤离机制与容器分类基线，供后续地图图层核验；不是已校准POI。",
+      "spawnReference": {
+        "reportedCount": 14,
+        "distribution": "东西两侧各7处（社区地图索引）",
+        "verification": "count-reference-only",
+        "coordinateStatus": "not-imported",
+        "sourceIds": [
+          "bw-zero-dam-current-wiki-2026-12",
+          "deltaforce-db-zero-dam-markers"
+        ],
+        "notes": "出生点编号体系因网站不同可能不同；NOVA不得直接沿用外部W1-W7/E1-E7编号作为游戏内编号，必须先建立截图/地标映射。"
+      },
+      "surfaceExtractionReference": [
+        {
+          "id": "west-road-standard",
+          "name": "西区公路常规撤离",
+          "region": "西南公路口",
+          "type": "standard",
+          "reportedCondition": "普通行动资料称东区出生可用，到达撤离区域等待；当前局以撤离列表为准。",
+          "verification": "mode-specific-reference-unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "east-tunnel-standard",
+          "name": "东区隧道常规撤离",
+          "region": "东南隧道口",
+          "type": "standard",
+          "reportedCondition": "普通行动资料称西区出生可用，到达撤离区域等待；当前局以撤离列表为准。",
+          "verification": "mode-specific-reference-unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "maintenance-pipe-drop-bag",
+          "name": "维修管道丢包撤离",
+          "region": "西北管道区域",
+          "type": "conditional",
+          "reportedCondition": "普通行动资料称需丢弃背包；阵营/模式限制须当前局确认。",
+          "verification": "mode-specific-reference-unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "dam-top-weight-limit",
+          "name": "坝顶负重撤离",
+          "region": "东北坝顶平台",
+          "type": "conditional",
+          "reportedCondition": "普通行动资料称负重低于50kg；不同模式条件可能变化，必须以当前局为准。",
+          "verification": "mode-specific-reference-unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "industrial-elevator",
+          "name": "工业电梯撤离",
+          "region": "行政楼/主变电站相关闸机与电梯平台",
+          "type": "switch-and-timer",
+          "reportedCondition": "普通行动资料称需完成拉闸并等待倒计时；不要把多个拉闸开关记成多个撤离终点。",
+          "verification": "mechanic-reference-only",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "riverbank-paid",
+          "name": "河滩付费撤离",
+          "region": "主变电站西南侧河滩",
+          "type": "paid",
+          "reportedCondition": "普通行动资料称支付本局货币并等待；人数/费用随模式变化。",
+          "verification": "mode-specific-reference-unverified",
+          "coordinateStatus": "not-mapped"
+        }
+      ],
+      "containerTaxonomyBaseline": {
+        "status": "historical-pre-s12-counts-not-current-verified",
+        "sourceId": "delta-game-hub-zero-dam-container-counts-2026-07",
+        "ordinaryReportedTotal": 280,
+        "confidentialReportedTotal": 278,
+        "categoryCount": 28,
+        "notes": "以上是2026-07-21第三方地图标记统计，早于国服S12。仅作为分类盘点清单，不能当作当前赛季数量、每局实际刷新数或容器必出保证。下一步需逐类对照当前地图工具并区分普通/机密。"
+      },
+      "mapMarkerCoverage": {
+        "sourceId": "deltaforce-db-zero-dam-markers",
+        "reportedTotalMarkers": 316,
+        "reportedLayers": 35,
+        "reportedSpawnMarkers": 14,
+        "notes": "第三方数据库页面统计；标记总数包含出生、撤离、容器和其他类别，不能与280/278容器标记总数直接相加或比较。"
+      },
+      "excludedFromThisReference": [
+        "地下通道入口/路线/拓扑",
+        "门卡房内部容器与物品",
+        "已结束活动点位"
+      ],
+      "routingGuard": "所有上述区域级信息都不具备可导航坐标；在转成NOVA地图点前必须完成模式核验、图像锚点定位和实机校准。"
     }
   },
   "excludedResearch": [
