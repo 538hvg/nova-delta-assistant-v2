@@ -236,7 +236,7 @@
   function matchingLeads() {
     if (!dataset) return [];
     const query = searchText.trim().toLocaleLowerCase();
-    return dataset.leads.filter(lead => {
+    const matches = dataset.leads.filter(lead => {
       if (selectedMap() !== '全部地图' && lead.map !== selectedMap()) return false;
       if (category !== 'all' && lead.category !== category) return false;
       if (seasonFilter !== 'all' && seasonBucket(lead) !== seasonFilter) return false;
@@ -244,6 +244,16 @@
       return [lead.name,lead.area,lead.floor,lead.positionDescription,lead.notes,lead.evidenceScope,lead.sourceFreshness,lead.currentClientStatus,lead.countMeaning,...(lead.reviewFlags||[]),...(lead.conflicts||[])]
         .filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
     });
+    // Zero Dam's current S12 high-value candidates are shown first; this is a review priority, not a claim of verified spawn points.
+    if (selectedMap() === '零号大坝') {
+      const categoryRank = { valuable: 0, card: 1, container: 2 };
+      const seasonRank = { s12: 0, recheck: 1, historical: 2 };
+      matches.sort((a, b) =>
+        (categoryRank[a.category] ?? 9) - (categoryRank[b.category] ?? 9) ||
+        (seasonRank[seasonBucket(a)] ?? 9) - (seasonRank[seasonBucket(b)] ?? 9) ||
+        String(a.area || '').localeCompare(String(b.area || ''), 'zh-CN'));
+    }
+    return matches;
   }
   function appendSourceDetails(card, lead) {
     const sourceMap = new Map(dataset.sources.map(source => [source.id, source]));
@@ -421,6 +431,21 @@
     renderCoverage();
     const list = $('researchLeadList');
     list.replaceChildren();
+    if (selectedMap() === '零号大坝') {
+      const zeroDamLeads = dataset.leads.filter(lead => lead.map === '零号大坝');
+      const valuable = zeroDamLeads.filter(lead => lead.category === 'valuable');
+      const neutron = valuable.filter(lead => /中子探测器/.test(lead.name)).length;
+      const plasma = valuable.filter(lead => /等离子切割机/.test(lead.name)).length;
+      const cards = zeroDamLeads.filter(lead => lead.category === 'card' && !/每日密码房/.test(lead.name)).length;
+      const password = zeroDamLeads.filter(lead => lead.category === 'card' && /每日密码房/.test(lead.name)).length;
+      const electronics = zeroDamLeads.filter(lead => lead.category === 'container').length;
+      const summaryCard = make('section', null, 'research-zero-dam-summary');
+      summaryCard.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #8a6b35;border-radius:8px;background:#211d15';
+      summaryCard.append(make('strong', '零号大坝 · 当前研究重点'));
+      summaryCard.append(make('div', '高价值候选 ' + valuable.length + ' 条：中子探测器 ' + neutron + ' 处、等离子切割机 ' + plasma + ' 处；房卡候选 ' + cards + ' 条；每日密码房入口线索 ' + password + ' 条；行政楼电子容器房间候选 ' + electronics + ' 条。', 'research-lead-description'));
+      summaryCard.append(make('div', '当前没有可靠证据证明零号大坝存在地图专属大红；以上大红均按普通/通用概率候选处理。全部是文字线索，不是已校准坐标；不会自动加入导航。锁卡房只记录位置、门禁和接近路线，不登记房内物资。', 'research-lead-warning'));
+      list.append(summaryCard);
+    }
     const rootPanel = make('section', null, 'research-conflict-roots');
     rootPanel.style.cssText = 'margin:10px 0;padding:10px;border:1px solid #385064;border-radius:8px;background:#101d29';
     const rootTitle = make('strong', '冲突根因聚类（完全相同文本）');
