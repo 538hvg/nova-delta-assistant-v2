@@ -1842,9 +1842,9 @@
     "2026-12-18普通钥匙专项复核：17173《这样买钥匙卡，价格更便宜》（2026-05-26）讲的是大厅钥匙卡自选包获取与房卡对应的可开房间收益，不是局内普通钥匙物品野生刷新点；因此不据此把普通钥匙类别改为已发现，也不把房卡/钥匙房入口混入普通钥匙刷新。普通钥匙仍需逐图找到明确的局内拾取位置来源后再登记。"
   ],
   "snapshot": {
-    "sourceCount": 108,
+    "sourceCount": 109,
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
-    "note": "108 sources / 195 formal leads. Added administrative east/west public-area container taxonomy: east-wing second-floor public-office safe is a provisional search candidate; west-wing public computer/server references are historical and unverified. Keycard-room interiors remain excluded; no coordinates or routing POIs were created."
+    "note": "109 sources / 195 formal leads. Added Zero Dam Cement Plant and Barracks public-area taxonomy reviews. Public computer/flight-case prompts remain provisional; keyed dormitory and barracks storage-room interiors excluded. Special Raven's Eye collectible surfaces are not ordinary containers. No coordinates or routing POIs created."
   }
 }
