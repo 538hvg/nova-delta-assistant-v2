@@ -10441,7 +10441,7 @@
       "notes": "undefined 2026-12-20重新拆分主楼一楼公共电脑/房卡概率刷新桌面、二楼公共保险箱候选与技术室锁房内部；二楼服务器归属保持未决。宿舍二楼明确为南侧小变电站独立建筑，不与主楼二楼混淆。"
     },
     "zeroDamVisitorCenterContainerTaxonomy": {
-      "status": "corrected-access-and-floor-separated-regional-taxonomy-not-positioned-pois",
+      "status": "corrected-floor-and-access-boundary-audit-not-positioned-pois",
       "updatedAt": "2026-12-20",
       "region": "游客中心",
       "scope": "只记录门外门禁、公共前台房卡刷新桌面及未确认房间的区域级提示；所有锁房内部物资排除",
@@ -10474,7 +10474,7 @@
           "modeApplicability": "unknown",
           "spawnBehavior": "probability-candidate",
           "evidence": "51wan-2026-12-14",
-          "notes": "前台台面是公共区房卡候选刷新面，不等于售票办公室内部；不计入容器数量，概率刷新未实机确认。"
+          "notes": "51WAN 2026-12-14攻略将一楼前台台面列为房卡概率刷新位置；与一楼售票办公室门外门禁分开登记。攻略作者称自身未成功摸出，故只作低置信候选；不是容器，不计容器数量。"
         },
         {
           "id": "visitor-center-2f-central-vip-room-door",
@@ -10498,7 +10498,8 @@
           "modeApplicability": "unknown",
           "spawnBehavior": "probability-candidate",
           "evidence": "51wan-2026-12-14",
-          "notes": "近期国服攻略称茶几可能刷新房卡，房门有时敞开；不能仅凭门开着判定为公共房，也不计作容器。须先核实是否与VIP门禁房为同一房间/楼层编号口径。"
+          "notes": "2026-12-14国服近期攻略称三楼右侧房间茶几可能刷新房卡，并称房门有时敞开；这只证明桌面为概率候选，不证明房间始终公共开放。门禁状态、楼层标注及其是否与Central VIP Room为同一房间存在冲突，必须作为未决边界；不录房内容器/物资，不计容器数量。",
+          "accessBoundaryStatus": "unresolved-public-vs-keycard-room"
         },
         {
           "id": "visitor-center-public-lobby-containers",
@@ -10527,12 +10528,15 @@
       ],
       "rules": [
         "一楼售票办公室本身按房卡锁房处理；一楼大厅前台台面是另一个公共区域房卡概率刷新候选。",
-        "二楼Central VIP Room按紫色房卡锁房处理，只记录门外门禁。",
-        "三楼右侧房间茶几是房卡概率刷新候选，但楼层/门禁口径存在来源冲突，不能擅自归为公共房或VIP房。",
-        "桌面刷新面不是容器，不计入容器数量。",
-        "锁房内部全部排除；不记录任何内部容器或物资。",
+        "二楼Central VIP Room按紫色房卡锁房处理，只记录门外门禁；不记录房间内部容器或物资。",
+        "三楼右侧房间茶几有近期国服攻略报告房卡概率刷新，但房门偶尔敞开不等于公共房；楼层/门禁口径未解决，单独标为未决边界。",
+        "一楼前台与三楼茶几均为房卡概率刷新面，不是容器，不计入容器数量，也不代表每局刷新。",
+        "售票办公室、Central VIP Room及任何确认属于锁房的内部资源全部排除。",
+        "51WAN同一URL在sources中存在两个历史ID记录，属于同一网页，不计作两个独立来源；其作者自述未在前台成功摸出，降低前台线索置信度。",
         "所有候选未实机核验、未配准坐标、模式未知，不得进入自动寻路。"
-      ]
+      ],
+      "auditUpdatedAt": "2026-12-20",
+      "auditScope": "游客中心楼层与门禁边界复核：分离1F售票办公室门外、1F公共前台房卡概率刷新、2F Central VIP Room门外、3F右侧茶几房卡概率刷新及未决门禁属性；锁房内部排除。所有内容仍是未定位区域线索。"
     },
     "zeroDamAdministrativeAreaTaxonomy": {
       "status": "regional-floor-and-access-audit-not-positioned-pois",
@@ -11833,6 +11837,14 @@
   ],
   "snapshot": {
     "snapshotDate": "2026-12-20",
-    "note": "114 sources / 195 formal leads. Added Main Substation public-vs-keycard boundary audit; 1F computer region hint, card-spawn desk candidate, 2F public safe unresolved, servers access boundary unresolved; tech-room interior excluded."
+    "sourceCount": 114,
+    "leadCount": 195,
+    "note": "114 sources / 195 formal leads. Added Main Substation and Visitor Center regional audits; 1F public desk and 3F tea-table card-spawn surfaces remain low-confidence candidates, 3F room access unresolved; locked-room interiors excluded. No coordinates or routing POIs created."
+  },
+  "existingDatasetSnapshot": {
+    "sourceCount": 114,
+    "leadCount": 195,
+    "snapshotDate": "2026-12-20",
+    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。"
   }
 }
