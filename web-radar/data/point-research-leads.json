@@ -9058,6 +9058,97 @@
         "所有位置均为概率候选，未映射坐标，不可进入自动寻路。"
       ],
       "routingGuard": "仅供人工查漏；完成国服当前赛季模式核验、地图图像锚定和实机坐标校准前，不得转为VERIFIED POI或寻路节点。"
+    },
+    "zeroDamCardRefreshReview": {
+      "status": "provisional-current-guide-leads-not-map-pins",
+      "item": "普通房卡刷新候选",
+      "sourceIds": [
+        "51wan-zero-dam-keycards-2026-12-14"
+      ],
+      "sourcePublishedAt": "2026-12-14",
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "spawnBehavior": "chance",
+      "modeApplicability": "not-confirmed-by-mode",
+      "publicAreaCandidates": [
+        {
+          "id": "barracks-second-floor-computer-side",
+          "region": "军营",
+          "floor": "2F",
+          "locationText": "电脑周边桌面",
+          "status": "provisional"
+        },
+        {
+          "id": "admin-east-building-first-floor",
+          "region": "行政楼东楼",
+          "floor": "1F",
+          "locationText": "一楼房卡候选刷新区域；具体桌面未校准",
+          "status": "provisional"
+        },
+        {
+          "id": "main-substation-first-floor",
+          "region": "大变电站",
+          "floor": "1F",
+          "locationText": "白色实验服旁桌面",
+          "status": "provisional"
+        },
+        {
+          "id": "visitor-center-third-floor-right-room",
+          "region": "游客中心",
+          "floor": "3F",
+          "locationText": "右侧房间茶几",
+          "status": "provisional"
+        },
+        {
+          "id": "visitor-center-first-floor-front-desk",
+          "region": "游客中心",
+          "floor": "1F",
+          "locationText": "前台台面",
+          "status": "provisional"
+        }
+      ],
+      "lockedRoomDoorOnly": [
+        {
+          "id": "cement-plant-office-door",
+          "region": "水泥厂办公室",
+          "doorRecordOnly": true,
+          "accessRequirement": "对应办公室房卡",
+          "interiorContentExcluded": true,
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "main-substation-technical-room-door",
+          "region": "大变电站技术室",
+          "doorRecordOnly": true,
+          "accessRequirement": "变电站技术室房卡",
+          "interiorContentExcluded": true,
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "id": "small-substation-dormitory-door",
+          "region": "小变电站宿舍",
+          "doorRecordOnly": true,
+          "accessRequirement": "变电站宿舍房卡",
+          "interiorContentExcluded": true,
+          "coordinateStatus": "not-mapped"
+        }
+      ],
+      "excludedOrDeferred": [
+        {
+          "region": "坝体内部",
+          "reason": "攻略称需触发爆破动画并接取破壁行动任务，进入条件和当前模式适用性未核实；暂不建点。"
+        },
+        {
+          "region": "所有刷卡房内部",
+          "reason": "按项目规则不记录内部容器、物品或刷新点。"
+        }
+      ],
+      "conflictNotes": [
+        "2026-07旧攻略曾报告10个逐项候选且标题称8个，计数存在冲突；本条2026-12-14资料独立保留，不把两份清单直接相加。",
+        "房卡刷新点是概率候选，不代表每局必出，也不等于门卡房位置。",
+        "来源未给地图坐标；楼层、桌面描述仍需实机核对。"
+      ],
+      "routingGuard": "仅作为人工核查候选；在确认当前国服模式、地图锚点和实机坐标前不得进入VERIFIED POI或自动寻路。"
     }
   },
   "excludedResearch": [
