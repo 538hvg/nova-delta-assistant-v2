@@ -135,3 +135,12 @@ The map catalog and point-catalog validator both recognize the Chinese map label
 ## Loot screenshot sharpness review (experimental)
 
 The local sample audit also estimates screenshot sharpness using grayscale Laplacian variance. It reports samples below a provisional score threshold of 35 as review candidates; this threshold is not calibrated against real Delta Force screenshots and must not be treated as a pass/fail quality gate. Image decoding failures are reported separately. The check is local, does not alter labels or delete images, and does not measure item-classification accuracy.
+
+
+## Loot dataset split and quality-report export
+
+- After collecting samples, **检查样本质量并划分数据集** produces a deterministic 70/15/15 train/validation/test manifest.
+- Samples with exactly identical image payloads are grouped and always assigned to the same split, preventing exact duplicate-image leakage across train, validation, and test.
+- The **导出质量报告** button exports audit statistics, per-sample sharpness results, warnings, and the sample-ID-to-split manifest as a local JSON file. It does not include original screenshot payloads; use **导出样本 JSON** separately to back up the actual images and human labels.
+- Small datasets, empty splits, groups with too few independent images, and missing label coverage are explicitly warned about. The split is a preparation aid only: it does not train a model, establish label correctness, or demonstrate recognition accuracy.
+- No capture-session identifier currently exists in the loot observation schema. Grouping therefore prevents exact-image duplication only; it cannot guarantee that nearby video frames or screenshots from the same raid/session are isolated across splits. Add real session metadata before claiming session-level independence.
