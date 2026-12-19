@@ -1842,9 +1842,9 @@
     "2026-12-18普通钥匙专项复核：17173《这样买钥匙卡，价格更便宜》（2026-05-26）讲的是大厅钥匙卡自选包获取与房卡对应的可开房间收益，不是局内普通钥匙物品野生刷新点；因此不据此把普通钥匙类别改为已发现，也不把房卡/钥匙房入口混入普通钥匙刷新。普通钥匙仍需逐图找到明确的局内拾取位置来源后再登记。"
   ],
   "snapshot": {
-    "sourceCount": 96,
+    "sourceCount": 97,
     "leadCount": 195,
-    "snapshotDate": "2026-12-19",
-    "note": "Counts remain 96 sources / 195 formal leads. Zero Dam supplemental regional container sweep now contains 8 unverified surface-area hints; these are not positioned POIs or route nodes."
+    "snapshotDate": "2026-12-20",
+    "note": "97 sources / 195 formal leads. Added official Zero Dam map-tool category counts and a 12-category cross-source count-conflict audit; supplemental review only, no coordinates or POIs created."
   }
 }
