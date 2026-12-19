@@ -803,6 +803,13 @@
       "url": "https://www.gamersky.com/handbook/202407/1791250.shtml",
       "publishedAt": "2024-07-23",
       "notes": "旧版区域攻略：描述行政东楼除门卡房外约13个固定物资点、西楼约13个固定物资点并提到两台服务器及可破解电脑。数据早于S12，数量与容器类别仅作历史分类线索；不得当作当前刷新数、坐标或已核验POI。"
+    },
+    {
+      "id": "vgo-zero-dam-raven-eye-2025-12-07",
+      "title": "零号大坝渡鸦之眼点位整理（社区投稿汇总）",
+      "url": "https://www.vgover.com/news/192546",
+      "publishedAt": "2025-12-07",
+      "notes": "社区用户汇总的渡鸦之眼藏品刷新点位，涉及东楼、西楼、水泥厂等区域。该内容是藏品刷新点，不是容器分类或S12资源刷新证据；仅用于区分桌面/柜顶散件与可交互容器，绝不导入为普通物资点。"
     }
   ],
   "leads": [
@@ -10465,6 +10472,165 @@
       ],
       "routingGuard": "全部条目均为区域级研究候选或历史分类，不是定位POI。没有当前国服实机核验、地图配准坐标及模式确认前，不得进入自动寻路。",
       "notes": "将东楼二楼公共办公室保险柜搜索提示与东/西楼旧版固定物资点数量分开；锁房内部资源不纳入公共区分类。"
+    },
+    "zeroDamCementPlantPublicContainerAudit": {
+      "status": "current-regional-index-plus-legacy-container-taxonomy-review-no-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "水泥厂公共区与宿舍门禁边界",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "dfcarry-zero-dam-guide-2026-12",
+        "17173-zero-dam-keycard-pack-2026-05-26",
+        "vgo-zero-dam-raven-eye-2025-12-07"
+      ],
+      "taxonomy": [
+        {
+          "id": "cement-main-building-public-computers",
+          "location": "水泥厂主楼公共搜索区域",
+          "category": "电脑终端",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index",
+          "notes": "近期地图索引提示主楼先查电脑；无逐台编号/坐标，模式与数量未核验。"
+        },
+        {
+          "id": "cement-main-building-public-flight-case",
+          "location": "水泥厂主楼公共搜索区域",
+          "category": "航空储物箱",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index-plus-community-guide",
+          "notes": "近期索引与社区路线指南均提示主楼检查航空储物箱；具体楼层、交互对象和刷新数量仍待国服当前客户端确认。"
+        },
+        {
+          "id": "cement-office-small-safe-access-boundary",
+          "location": "水泥厂办公室/角落小房间",
+          "category": "小保险箱（门禁归属待核）",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "community-guide-access-ambiguity",
+          "notes": "社区指南称角落办公室有小保险箱，但与普通攻略中的水泥厂办公室门禁房描述存在边界歧义。先标记为门禁归属待核，不纳入公共路线；若确认在房卡房内则按规则排除内部资源。"
+        },
+        {
+          "id": "cement-dormitory-keyed-room",
+          "location": "水泥厂宿舍门内",
+          "category": "房卡/钥匙门禁房内部资源排除",
+          "status": "excluded",
+          "verification": "not-applicable",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-keycard-guide",
+          "notes": "宿舍需要对应钥匙；不记录门内保险柜、容器或散件，只允许未来补门外门禁位置。"
+        },
+        {
+          "id": "cement-public-scattered-loot-surfaces",
+          "location": "水泥厂主楼架子、平台及周边桌面",
+          "category": "渡鸦之眼等特殊藏品散件（非普通容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "vgo-community-collection-guide",
+          "notes": "渡鸦之眼攻略描述的架子、服务器旁、桌下等位置属于特殊藏品刷新面，不代表有可交互容器；不得转成常驻容器点。"
+        }
+      ],
+      "rules": [
+        "主楼电脑与航空储物箱仅为当前区域索引支持的公共区搜索候选。",
+        "水泥厂办公室小保险箱的门禁边界未解决，暂不计入公共区容器。",
+        "宿舍门内资源全部排除。",
+        "渡鸦之眼特殊藏品点不等于普通容器，禁止混入普通资源库。",
+        "全部候选未实机核验、未配准坐标、模式未知，不得进入自动寻路。"
+      ]
+    },
+    "zeroDamBarracksPublicContainerAudit": {
+      "status": "current-regional-index-plus-keycard-exclusion-review-no-positioned-pois",
+      "updatedAt": "2026-12-20",
+      "region": "军营临时指挥处、帐篷区与保管室门禁边界",
+      "sourceIds": [
+        "bw-zero-dam-current-wiki-2026-12",
+        "17173-zero-dam-keycard-pack-2026-05-26",
+        "vgo-zero-dam-raven-eye-2025-12-07"
+      ],
+      "taxonomy": [
+        {
+          "id": "barracks-command-post-1f-table",
+          "location": "临时指挥处一楼沙盘旁桌面",
+          "category": "桌面散件（非容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index",
+          "notes": "近期地图索引提示一楼检查沙盘旁桌面；这是桌面散件提示，不是容器数量或坐标。"
+        },
+        {
+          "id": "barracks-command-post-2f-computer",
+          "location": "临时指挥处二楼",
+          "category": "电脑终端候选",
+          "status": "provisional",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index",
+          "notes": "近期地图索引提示二楼查电脑；未提供逐台位置、数量或当前模式验证。"
+        },
+        {
+          "id": "barracks-tent-perimeter-scattered-loot",
+          "location": "军营外侧帐篷区",
+          "category": "环境散件（非容器）",
+          "status": "reference-only",
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "recent-regional-index",
+          "notes": "近期索引只提示帐篷外侧补搜散件；不推断帐篷内固定武器箱/医疗箱。"
+        },
+        {
+          "id": "barracks-storage-room-keycard-interior",
+          "location": "军营保管室门内",
+          "category": "电脑机箱/服务器等门禁房内部资源排除",
+          "status": "excluded",
+          "verification": "not-applicable",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "17173-keycard-guide-2026-05-26",
+          "notes": "近期钥匙卡指南明确保管室为进阶钥匙可选房间，内部电脑机箱和服务器均属于锁房内部，按项目规则不记录。"
+        },
+        {
+          "id": "barracks-legacy-weapon-and-medical-crates",
+          "location": "军营帐篷及周边旧攻略位置",
+          "category": "武器箱/医疗包历史候选",
+          "status": "reference-only",
+          "verification": "historical-only",
+          "coordinateStatus": "not-mapped",
+          "modeApplicability": "unknown",
+          "spawnBehavior": "unknown",
+          "evidence": "legacy-community-research",
+          "notes": "早期攻略提及帐篷附近武器箱/医疗物资，但当前近期索引仅确认散件补搜；不得升级为S12容器点，需当前客户端重新确认。"
+        }
+      ],
+      "rules": [
+        "临时指挥处一楼桌面散件不算容器，二楼电脑为区域级候选。",
+        "帐篷区只保留散件提示，不将旧攻略武器箱/医疗包直接视为当前点位。",
+        "军营保管室为钥匙门禁房，内部电脑机箱和服务器全部排除。",
+        "特殊藏品渡鸦之眼刷新面不并入普通容器。",
+        "所有候选无坐标、模式未知，不得进入自动寻路。"
+      ]
     }
   },
   "excludedResearch": [
