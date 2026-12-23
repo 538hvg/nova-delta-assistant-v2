@@ -1,0 +1,53 @@
+(function(root){
+'use strict';
+const MAP_NAMES=['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站'];
+const TYPES=['loot','key','extract','spawn','landmark'];
+const MODES=['all','normal','confidential','classified','supercritical'];
+const VERIFICATIONS=['unverified','community','verified'];
+function auditPointCatalog(catalog,layersManifest){
+ if(!catalog||catalog.schemaVersion!==1||!Array.isArray(catalog.records))throw new Error('点位目录格式无效');
+ const layers=Array.isArray(layersManifest)?layersManifest:(layersManifest&&Array.isArray(layersManifest.layers)?layersManifest.layers:[]);
+ const errors=[],warnings=[],byMap={},ids=new Set(),coords=new Map(),knownLayers=new Map(layers.filter(x=>x&&typeof x.id==='string').map(x=>[x.id,x]));
+ for(const name of MAP_NAMES)byMap[name]={total:0,types:{},modes:{},verification:{},sourceMissing:0,layerUnbound:0};
+ for(let i=0;i<catalog.records.length;i++){
+  const p=catalog.records[i],n='第 '+(i+1)+' 条';
+  if(!p||typeof p!=='object'){errors.push(n+'：记录不是对象');continue;}
+  if(!MAP_NAMES.includes(p.map)){errors.push(n+'：未知地图');continue;}
+  const stats=byMap[p.map];stats.total++;
+  if(typeof p.id!=='string'||!p.id.trim())errors.push(n+'：缺少有效 ID');
+  else {const key=p.map+'|'+p.id;if(ids.has(key))errors.push(n+'：重复 ID '+p.id);ids.add(key);}
+  if(typeof p.name!=='string'||!p.name.trim())errors.push(n+'：缺少名称');
+  if(!TYPES.includes(p.type))errors.push(n+'：点位类型无效');else stats.types[p.type]=(stats.types[p.type]||0)+1;
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)errors.push(n+'：坐标超出 0–1 归一化范围');
+  if(!MODES.includes(p.mode||'all'))errors.push(n+'：模式字段无效');
+  else stats.modes[p.mode||'all']=(stats.modes[p.mode||'all']||0)+1;
+  if(!VERIFICATIONS.includes(p.verification||'unverified'))errors.push(n+'：核验状态无效');
+  else stats.verification[p.verification||'unverified']=(stats.verification[p.verification||'unverified']||0)+1;
+  if(typeof p.source!=='string'||!p.source.trim()){stats.sourceMissing++;warnings.push(n+'：缺少来源说明');}
+  if(p.verification==='verified'&&(!p.coordinateImageKey||typeof p.coordinateImageKey!=='string'))errors.push(n+'：已实测点位缺少地图图片身份绑定');
+  if(p.coordinateImageKey!=null&&(typeof p.coordinateImageKey!=='string'||!p.coordinateImageKey.trim()))errors.push(n+'：地图图片身份字段无效');
+  if(p.layerId){
+   const layer=knownLayers.get(p.layerId);
+   if(!layer)errors.push(n+'：楼层 ID 不存在：'+p.layerId);
+   else if(layer.map!==p.map)errors.push(n+'：楼层 ID 与地图不匹配：'+p.layerId);
+   else if(p.floor&&layer.floor&&p.floor!==layer.floor)warnings.push(n+'：楼层文字与楼层 ID 不一致');
+  }else if(layers.some(layer=>layer&&layer.map===p.map)&&p.type!=='spawn'&&p.type!=='extract'){
+   stats.layerUnbound++;warnings.push(n+'：有分层底图但点位未绑定 layerId');
+  }
+  if(p.mode==='supercritical'&&p.map!=='AZ3核电站')errors.push(n+'：超临界模式仅适用于 AZ3 核电站');
+  if(Number.isFinite(p.x)&&Number.isFinite(p.y)){
+   const key=[p.map,p.layerId||'',p.mode||'all',p.x,p.y].join('|');
+   if(coords.has(key))warnings.push(n+'：坐标与 '+coords.get(key)+' 完全重合，请人工确认是否重复');
+   else coords.set(key,n);
+  }
+  if(p.verification==='community')warnings.push(n+'：社区来源点位，不能当作实测点位');
+  if(!p.coordinateImageKey)warnings.push(n+'：坐标未绑定地图图片身份，不能作为已校准坐标');
+ }
+ const coverage=MAP_NAMES.map(name=>({map:name,points:byMap[name].total,types:Object.keys(byMap[name].types),empty:byMap[name].total===0}));
+ for(const item of coverage)if(item.empty)warnings.push(item.map+'：NOVA 尚无已导入点位；外部 POI 统计不计入 NOVA 覆盖量');
+ const declared=new Set((catalog.maps||[]).map(m=>m&&m.name).filter(Boolean));
+ for(const name of MAP_NAMES)if(!declared.has(name))warnings.push(name+'：缺少地图目录元数据');
+ return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,byMap,coverage,total:catalog.records.length,layerCount:layers.length,disclaimer:'本审计只检查目录结构、坐标范围、重复项、模式/楼层关联和资料覆盖；不证明点位真实存在、坐标准确或资源点已收集完整。'};
+}
+root.NovaPointDataAudit={auditPointCatalog,MAP_NAMES};
+})(typeof globalThis!=='undefined'?globalThis:this);
