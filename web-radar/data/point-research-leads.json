@@ -7855,7 +7855,7 @@
       "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
       "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认归入普通、机密或绝密模式。",
       "seasonReview": {
-        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "status": "CN_S12_SINGLE_SOURCE; REPOST_INDEPENDENCE_UNKNOWN; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
         "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
       },
       "candidateLocationPattern": "fixed_candidates",
@@ -7892,7 +7892,7 @@
       "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
       "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认归入普通、机密或绝密模式。",
       "seasonReview": {
-        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "status": "CN_S12_SINGLE_SOURCE; REPOST_INDEPENDENCE_UNKNOWN; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
         "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
       },
       "candidateLocationPattern": "fixed_candidates",
@@ -7929,7 +7929,7 @@
       "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
       "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认归入普通、机密或绝密模式。",
       "seasonReview": {
-        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "status": "CN_S12_SINGLE_SOURCE; REPOST_INDEPENDENCE_UNKNOWN; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
         "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
       },
       "candidateLocationPattern": "fixed_candidates",
@@ -7966,7 +7966,7 @@
       "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
       "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认归入普通、机密或绝密模式。",
       "seasonReview": {
-        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "status": "CN_S12_SINGLE_SOURCE; REPOST_INDEPENDENCE_UNKNOWN; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
         "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
       },
       "candidateLocationPattern": "fixed_candidates",
@@ -8127,9 +8127,9 @@
     "plasma-cutter": {
       "item": "等离子切割机",
       "rarity": "red",
-      "candidateCount": 7,
+      "candidateCount": 11,
       "locationsByMap": {
-        "零号大坝": 4,
+        "零号大坝": 8,
         "AZ3核电站": 3
       },
       "spawnBehavior": "chance",
@@ -8146,12 +8146,13 @@
         "youxia-plasma-zero-dam-2026-11-17",
         "yxss-plasma-zero-dam-2026-11-23",
         "youxia-plasma-az3-2026-11-17",
-        "yangtuoyou-plasma-az3-2026-11-17"
+        "yangtuoyou-plasma-az3-2026-11-17",
+        "sohu-plasma-zero-dam-eight-2026-11-19"
       ],
-      "sourceIndependence": "UNKNOWN; multiple pages share highly similar text and are treated as one report family per map.",
+      "sourceIndependence": "UNKNOWN; the common four-location pages form a similar-text report family, while the additional four Zero Dam descriptions come from one Sohu article and conflict with the common four-location set.",
       "modeRule": "AZ3 source does not specify difficulty or mode; do not inherit these leads to AZ3-Supercritical.",
       "coordinateStatus": "not-mapped",
-      "notes": "7条是文字候选位置，不是NOVA已验证坐标或固定刷新保证。"
+      "notes": "11条是六图文字候选位置总数，其中零号大坝8条由常见四点攻略与Sohu单篇四条额外描述构成，存在集合冲突；不是11个已确认点，不是NOVA已验证坐标或固定刷新保证。"
     },
     "queen-chess-piece": {
       "item": "王后棋子",
