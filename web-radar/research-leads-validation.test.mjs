@@ -63,13 +63,13 @@ assert.ok(data.sources.filter(source => !sourceUse.has(source.id)).length > 0,
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
   source.publishedAt === 'unknown' && ['undated','legacy_fusion_season_dataset'].includes(source.sourceFreshness)),
   'sources with unregistered publication dates must remain visibly undated while preserving any known legacy dataset vintage');
-assert.equal(summary.total, 196, 'the active research registry should preserve all in-scope candidates, including seven Zero Dam electronic-room leads and nine S12-period Tide Prison red-loot candidates, while excluding the retired underground password-room lead');
+assert.equal(summary.total, 200, 'the active research registry should preserve all in-scope candidates, including seven Zero Dam electronic-room leads, four disputed Sohu plasma candidates, and nine S12-period Tide Prison red-loot candidates, while excluding the retired underground password-room lead');
 assert.deepEqual(summary.counts, EXPECTED_LEAD_COUNTS, 'all six maps should retain their expected lead counts');
 assert.ok(summary.sources >= 15, 'lead sources should remain explicitly registered');
 assert.ok(data.leads.every(lead => typeof lead.modeApplicability === 'string' && lead.modeApplicability.trim()),
   'every lead must explicitly state whether its game-mode applicability is known');
 const modeUnconfirmed = data.leads.filter(lead => lead.reviewFlags?.includes('mode_applicability_unconfirmed'));
-assert.equal(modeUnconfirmed.length, 172, 'all active leads with unconfirmed mode applicability must remain explicitly unconfirmed after excluding the underground password-room lead');
+assert.equal(modeUnconfirmed.length, 176, 'all active leads with unconfirmed mode applicability must remain explicitly unconfirmed after excluding the underground password-room lead');
 assert.ok(modeUnconfirmed.every(lead => lead.modeApplicability.includes('不默认归入')),
   'unspecified modes must not silently default to standard or limited modes');
 assert.ok(data.sources.filter(source => source.publicationDateStatus === 'not_registered').every(source =>
@@ -216,6 +216,23 @@ assert.ok(!data.s12LootRules?.['neutron-detector']?.lowPriorityContainerNotes?.i
   'excluded bird-nest collection mechanics must not re-enter the loot research list');
 assert.equal(data.lootEligibility?.excludedOrLowPriority?.find(x => x.item === '外接数据卡')?.reportedQuality, 'purple',
   'external data card early red leak must be corrected by the reported purple in-game quality');
+const sohuPlasmaSource = data.sources.find(source => source.id === 'sohu-plasma-zero-dam-eight-2026-11-19');
+assert.ok(sohuPlasmaSource && sohuPlasmaSource.url === 'https://www.sohu.com/a/1103731344_122505975',
+  'the Sohu eight-location plasma guide must remain registered as a single-source conflict reference');
+const disputedPlasmaIds = [
+  'zero-plasma-riverbank-cement-pipe-plank',
+  'zero-plasma-cement-computer-room-desk',
+  'zero-plasma-admin-construction-small-room',
+  'zero-plasma-admin-construction-plank'
+];
+const disputedPlasma = data.leads.filter(lead => disputedPlasmaIds.includes(lead.id));
+assert.equal(disputedPlasma.length, 4, 'the four additional Sohu-only plasma descriptions must remain separate research leads');
+assert.ok(disputedPlasma.every(lead => lead.map === '零号大坝' && lead.category === 'valuable' &&
+  lead.type === 'loot' && lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped' &&
+  lead.sourceIds.length === 1 && lead.sourceIds[0] === sohuPlasmaSource.id &&
+  lead.reviewFlags.includes('mode_applicability_unconfirmed') &&
+  lead.reviewFlags.includes('location_boundary_unconfirmed')),
+  'Sohu-only plasma candidates must remain single-source, mode-unconfirmed, unverified and unmapped');
 const legacyAlias = data.sources.find(source => source.id === 'vgo-az3-card-223085-2026-06-30');
 assert.ok(legacyAlias?.notes?.includes('unresolved alias'), 'unresolved legacy source attribution must remain explicit');
 
