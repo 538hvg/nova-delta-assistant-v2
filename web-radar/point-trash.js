@@ -1,7 +1,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.NovaPointTrash=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
- const edgeKey=edge=>String(edge?.from)+'\\u0000'+String(edge?.to);
+ const edgeKey=edge=>JSON.stringify([edge?.from,edge?.to]);
  function capturePointRelations({map={},pointId,route=[],routePath=[],player=null}={}){
   const transitions=Array.isArray(map.transitions)?map.transitions:[];
   const visited=Array.isArray(map.visitedPointIds)?map.visitedPointIds:[];
