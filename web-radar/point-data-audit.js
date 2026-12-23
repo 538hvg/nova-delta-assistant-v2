@@ -57,7 +57,7 @@ function auditResearchLeads(dataset){
  for(const source of dataset.sources){
   if(!source||typeof source.id!=='string'||!source.id.trim()||sourceIds.has(source.id)){errors.push('来源登记存在空 ID 或重复 ID');continue;}
   sourceIds.add(source.id);
-  if(typeof source.url!=='string'||!/^https:\\/\\//.test(source.url))errors.push('来源 '+source.id+' 缺少有效 HTTPS URL');
+  if(typeof source.url!=='string'||!source.url.startsWith('https://'))errors.push('来源 '+source.id+' 缺少有效 HTTPS URL');
   else{if(!urlSources.has(source.url))urlSources.set(source.url,[]);urlSources.get(source.url).push(source.id);}
  }
  const forbiddenKeys=new Set(['x','y','coords','coordinates','normalizedX','normalizedY','mapX','mapY']);
