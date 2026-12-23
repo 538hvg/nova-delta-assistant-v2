@@ -67,13 +67,14 @@ test('editor loads and exposes the six-map point data audit',()=>{
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
- assert.equal(report.total,195);
+ assert.equal(report.total,196);
  assert.equal(report.sourceCount,133);
- assert.deepEqual(Array.from(report.coverage,x=>x.leads),[25,10,14,18,78,50]);
+ assert.deepEqual(Array.from(report.coverage,x=>x.leads),[26,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
  assert.ok(report.warnings.some(x=>x.includes('不构成独立来源')));
- assert.equal(report.byMap['零号大坝'].total,25);
+ assert.equal(report.byMap['零号大坝'].total,26);
+ assert.ok(researchLeads.leads.some(x=>x.id==='zero-card-admin-1f-unspecified-desk'&&x.coordinateStatus==='not-mapped'));
 });
 test('research leads reject coordinate fields and invalid source references',()=>{
  const bad={...researchLeads,leads:[{...researchLeads.leads[0],x:0.4,sourceIds:['missing-source']}]};
