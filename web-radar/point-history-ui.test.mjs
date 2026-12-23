@@ -15,7 +15,7 @@ test('point editor loads history module and exposes undo redo controls',()=>{
 });
 test('deleted points retain recoverable relationship metadata',()=>{
  assert.match(html,/<script src="\/point-trash\.js"><\/script>/);
- assert.match(html,/relations:window\.NovaPointTrash\?\.capturePointRelations/);
+ assert.equal((html.match(/NovaPointTrash\?\.capturePointRelations/g)||[]).length,2,'single and bulk deletion must both capture relation metadata');
  assert.match(html,/NovaPointTrash\?\.restorePointRelations/);
  assert.match(html,/NovaPointTrash\?\.purgePointRelations/);
  assert.match(html,/pendingPointTransitions/);
