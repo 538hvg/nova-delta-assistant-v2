@@ -70,9 +70,9 @@ test('editor loads and exposes the six-map point data audit',()=>{
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
- assert.equal(report.total,196);
+ assert.equal(report.total,200);
  assert.equal(report.sourceCount,133);
- assert.deepEqual(Array.from(report.coverage,x=>x.leads),[26,10,14,18,78,50]);
+ assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
  assert.ok(report.warnings.some(x=>x.includes('不构成独立来源')));
