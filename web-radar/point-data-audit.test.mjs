@@ -76,7 +76,7 @@ test('real six-map research leads retain source links and remain unpositioned',(
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
  assert.ok(report.warnings.some(x=>x.includes('不构成独立来源')));
- assert.equal(report.byMap['零号大坝'].total,26);
+ assert.equal(report.byMap['零号大坝'].total,30);
  assert.ok(researchLeads.leads.some(x=>x.id==='zero-card-admin-1f-unspecified-desk'&&x.coordinateStatus==='not-mapped'));
 });
 test('research leads reject coordinate fields and invalid source references',()=>{
