@@ -201,7 +201,7 @@ assert.ok(neutronLeads.filter(lead => lead.map === 'AZ3核电站').every(lead =>
   lead.seasonReview?.status?.includes('SUPERCRITICAL_NOT_INHERITED')),
   'AZ3 neutron candidates must not be silently inherited into Supercritical');
 const plasmaLeads = data.leads.filter(lead => lead.id.startsWith('zero-plasma-') || lead.id.startsWith('az3-plasma-'));
-assert.equal(plasmaLeads.length, 7, 'seven S12 plasma-cutter location candidates should be retained');
+assert.equal(plasmaLeads.length, 11, 'eleven S12 plasma-cutter text candidates should be retained, including four disputed single-source Zero Dam additions');
 assert.ok(plasmaLeads.every(lead =>
   lead.category === 'valuable' && lead.spawnBehavior === 'chance' &&
   lead.verification === 'unverified' && lead.coordinateStatus === 'not-mapped' &&
@@ -210,7 +210,7 @@ assert.ok(plasmaLeads.every(lead =>
 assert.ok(plasmaLeads.filter(lead => lead.map === 'AZ3核电站').every(lead =>
   lead.seasonReview?.status?.includes('SUPERCRITICAL_NOT_INHERITED')),
   'AZ3 plasma-cutter candidates must not be inherited into Supercritical');
-assert.equal(data.s12LootRules?.['plasma-cutter']?.candidateCount, 7,
+assert.equal(data.s12LootRules?.['plasma-cutter']?.candidateCount, 11,
   'plasma-cutter lead summary must match the candidate count');
 assert.ok(!data.s12LootRules?.['neutron-detector']?.lowPriorityContainerNotes?.includes('鸟窝'),
   'excluded bird-nest collection mechanics must not re-enter the loot research list');
