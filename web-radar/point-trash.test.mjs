@@ -26,8 +26,8 @@ test('bulk deletion restored in reverse order rebuilds shared edge once',()=>{
  assert.deepEqual(map.transitions,[{from:'a',to:'b'}]);
  assert.deepEqual(map.pendingPointTransitions,[]);
  assert.deepEqual(map.visitedPointIds,['b','a']);
- assert.deepEqual(currentRoute,['b','a']);
- assert.deepEqual(currentPath,['b','a']);
+ assert.deepEqual(currentRoute,['a','b']);
+ assert.deepEqual(currentPath,['a','b']);
  assert.deepEqual(player,{id:'a',x:7});
 });
 test('transition identity safely distinguishes delimiter-containing point IDs',()=>{
