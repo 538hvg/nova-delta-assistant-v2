@@ -5,7 +5,7 @@ import path from 'node:path';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 export const EXPECTED_LEAD_COUNTS = Object.freeze({
   'AZ3核电站': 50,
-  '零号大坝': 25,
+  '零号大坝': 26,
   '长弓溪谷': 10,
   '巴克什': 14,
   '航天基地': 18,
