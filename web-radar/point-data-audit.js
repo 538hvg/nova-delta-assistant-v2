@@ -49,5 +49,48 @@ function auditPointCatalog(catalog,layersManifest){
  for(const name of MAP_NAMES)if(!declared.has(name))warnings.push(name+'：缺少地图目录元数据');
  return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,byMap,coverage,total:catalog.records.length,layerCount:layers.length,disclaimer:'本审计只检查目录结构、坐标范围、重复项、模式/楼层关联和资料覆盖；不证明点位真实存在、坐标准确或资源点已收集完整。'};
 }
-root.NovaPointDataAudit={auditPointCatalog,MAP_NAMES};
+
+function auditResearchLeads(dataset){
+ if(!dataset||dataset.schemaVersion!==1||dataset.status!=='research-only'||!Array.isArray(dataset.sources)||!Array.isArray(dataset.leads))throw new Error('研究线索目录格式无效或未标记为 research-only');
+ const errors=[],warnings=[],byMap={},sourceIds=new Set(),ids=new Set(),urlSources=new Map();
+ for(const name of MAP_NAMES)byMap[name]={total:0,categories:{},sourceLinks:0,reviewFlags:0,conflicts:0};
+ for(const source of dataset.sources){
+  if(!source||typeof source.id!=='string'||!source.id.trim()||sourceIds.has(source.id)){errors.push('来源登记存在空 ID 或重复 ID');continue;}
+  sourceIds.add(source.id);
+  if(typeof source.url!=='string'||!/^https:\\/\\//.test(source.url))errors.push('来源 '+source.id+' 缺少有效 HTTPS URL');
+  else{if(!urlSources.has(source.url))urlSources.set(source.url,[]);urlSources.get(source.url).push(source.id);}
+ }
+ const forbiddenKeys=new Set(['x','y','coords','coordinates','normalizedX','normalizedY','mapX','mapY']);
+ function scanCoordinates(value,path){
+  if(!value||typeof value!=='object')return;
+  for(const [key,child] of Object.entries(value)){
+   if(forbiddenKeys.has(key))errors.push(path+'.'+key+'：研究线索中禁止写入坐标字段');
+   scanCoordinates(child,path+'.'+key);
+  }
+ }
+ scanCoordinates(dataset,'researchLeads');
+ for(let i=0;i<dataset.leads.length;i++){
+  const lead=dataset.leads[i],label='线索 '+(i+1);
+  if(!lead||typeof lead!=='object'){errors.push(label+'：记录不是对象');continue;}
+  if(typeof lead.id!=='string'||!lead.id.trim()||ids.has(lead.id))errors.push(label+'：缺少有效 ID 或 ID 重复');else ids.add(lead.id);
+  if(!MAP_NAMES.includes(lead.map)){errors.push(label+'：地图无效');continue;}
+  const stats=byMap[lead.map];stats.total++;
+  if(typeof lead.name!=='string'||!lead.name.trim())errors.push(label+'：缺少名称');
+  if(!Array.isArray(lead.sourceIds)||!lead.sourceIds.length)errors.push(label+'：缺少来源关联');
+  else for(const sourceId of lead.sourceIds){if(!sourceIds.has(sourceId))errors.push(label+'：引用了不存在的来源 '+sourceId);else stats.sourceLinks++;}
+  if(lead.verification!=='unverified')errors.push(label+'：研究线索不得冒充已核验点位');
+  if(lead.coordinateStatus!=='not-mapped')errors.push(label+'：研究线索不得标记为已定位坐标');
+  if(typeof lead.category!=='string'||!lead.category.trim())errors.push(label+'：缺少类别');
+  else stats.categories[lead.category]=(stats.categories[lead.category]||0)+1;
+  if(Array.isArray(lead.reviewFlags)&&lead.reviewFlags.length)stats.reviewFlags++;
+  if(Array.isArray(lead.conflicts)&&lead.conflicts.length)stats.conflicts++;
+ }
+ const coverage=MAP_NAMES.map(map=>({map,leads:byMap[map].total,empty:byMap[map].total===0}));
+ for(const item of coverage)if(item.empty)warnings.push(item.map+'：没有研究线索');
+ const duplicateUrls=[...urlSources.entries()].filter(([,refs])=>refs.length>1).map(([url,refs])=>({url,sourceIds:refs}));
+ for(const item of duplicateUrls)warnings.push('同一 URL 登记了多个来源 ID（不构成独立来源）：'+item.sourceIds.join('、'));
+ if(dataset.purpose&& !/unverified|not coordinates|未核验|非坐标/i.test(dataset.purpose))warnings.push('研究线索用途说明建议明确标注为未核验、非坐标资料');
+ return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
+}
+root.NovaPointDataAudit={auditPointCatalog,auditResearchLeads,MAP_NAMES};
 })(typeof globalThis!=='undefined'?globalThis:this);
