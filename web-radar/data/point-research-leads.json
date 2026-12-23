@@ -4936,11 +4936,13 @@
         "dailiantong-plasma-zero-dam-2026-11-18",
         "3dm-plasma-zero-dam-2026-11-17",
         "youxia-plasma-zero-dam-2026-11-17",
-        "yxss-plasma-zero-dam-2026-11-23"
+        "yxss-plasma-zero-dam-2026-11-23",
+        "sohu-plasma-zero-dam-eight-2026-11-19"
       ],
       "conflicts": [
         "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
-        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。",
+        "Sohu 2026-11-19攻略将该区域纳入其8处候选集合，但其余四处新增描述与常见四点攻略不一致；该来源未提供可校准坐标，且独立实测关系未确认。"
       ],
       "coordinateStatus": "not-mapped",
       "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
@@ -4974,11 +4976,13 @@
         "dailiantong-plasma-zero-dam-2026-11-18",
         "3dm-plasma-zero-dam-2026-11-17",
         "youxia-plasma-zero-dam-2026-11-17",
-        "yxss-plasma-zero-dam-2026-11-23"
+        "yxss-plasma-zero-dam-2026-11-23",
+        "sohu-plasma-zero-dam-eight-2026-11-19"
       ],
       "conflicts": [
         "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
-        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。",
+        "Sohu 2026-11-19攻略将该区域纳入其8处候选集合，但其余四处新增描述与常见四点攻略不一致；该来源未提供可校准坐标，且独立实测关系未确认。"
       ],
       "coordinateStatus": "not-mapped",
       "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
@@ -5012,11 +5016,13 @@
         "dailiantong-plasma-zero-dam-2026-11-18",
         "3dm-plasma-zero-dam-2026-11-17",
         "youxia-plasma-zero-dam-2026-11-17",
-        "yxss-plasma-zero-dam-2026-11-23"
+        "yxss-plasma-zero-dam-2026-11-23",
+        "sohu-plasma-zero-dam-eight-2026-11-19"
       ],
       "conflicts": [
         "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
-        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。",
+        "Sohu 2026-11-19攻略将该区域纳入其8处候选集合，但其余四处新增描述与常见四点攻略不一致；该来源未提供可校准坐标，且独立实测关系未确认。"
       ],
       "coordinateStatus": "not-mapped",
       "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
@@ -5050,11 +5056,13 @@
         "dailiantong-plasma-zero-dam-2026-11-18",
         "3dm-plasma-zero-dam-2026-11-17",
         "youxia-plasma-zero-dam-2026-11-17",
-        "yxss-plasma-zero-dam-2026-11-23"
+        "yxss-plasma-zero-dam-2026-11-23",
+        "sohu-plasma-zero-dam-eight-2026-11-19"
       ],
       "conflicts": [
         "露天点位为概率刷新，不是每局必刷；尚无NOVA地图坐标。",
-        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。"
+        "多站报道文字高度相似，转载/同源关系未知，不将转载数量视为独立实测次数。",
+        "Sohu 2026-11-19攻略将该区域纳入其8处候选集合，但其余四处新增描述与常见四点攻略不一致；该来源未提供可校准坐标，且独立实测关系未确认。"
       ],
       "coordinateStatus": "not-mapped",
       "notes": "S12等离子切割机（工具类大红，1×2）露天刷新候选；不是该地图专属藏品。工具柜、航空箱、高级储物箱等容器也有概率出货，但容器概率未量化。",
@@ -7822,6 +7830,154 @@
         "room_boundary_unconfirmed",
         "possible_duplicate_with_existing_admin_candidate",
         "mode_applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "zero-plasma-riverbank-cement-pipe-plank",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：河滩水泥管木板",
+      "area": "河滩 · 水泥管区域",
+      "floor": "管内/木板位置未细化",
+      "positionDescription": "Sohu攻略称河滩水泥管里的木板上可能出现等离子切割机；具体是哪段水泥管、木板朝向及可达边界未说明。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "sohu-plasma-zero-dam-eight-2026-11-19"
+      ],
+      "conflicts": [
+        "目前仅见单篇Sohu攻略列出该额外候选；与常见四点攻略集合存在数量/位置差异，未获独立交叉确认。",
+        "尚无NOVA地图坐标或当前国服客户端实测；不能用于自动路线、刷新概率或必刷判断。",
+        "仅保留原文区域级描述；不延展为地下通道/隧道路线研究。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
+      "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认继承到任何模式。",
+      "seasonReview": {
+        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
+      },
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "当前仅一条Sohu来源记录，不能视为交叉验证。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed",
+        "source_independence_unverified",
+        "location_boundary_unconfirmed"
+      ]
+    },
+    {
+      "id": "zero-plasma-cement-computer-room-desk",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：水泥厂电脑房桌面",
+      "area": "水泥厂 · 电脑房",
+      "floor": "室内桌面",
+      "positionDescription": "Sohu攻略另列水泥厂电脑房白色桌面；与既有水泥厂办公室桌面候选是否同一房间或相邻房间，尚不能确认。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "sohu-plasma-zero-dam-eight-2026-11-19"
+      ],
+      "conflicts": [
+        "目前仅见单篇Sohu攻略列出该额外候选；与常见四点攻略集合存在数量/位置差异，未获独立交叉确认。",
+        "尚无NOVA地图坐标或当前国服客户端实测；不能用于自动路线、刷新概率或必刷判断。",
+        "保留与水泥厂办公室候选的房间边界冲突，不合并。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
+      "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认继承到任何模式。",
+      "seasonReview": {
+        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
+      },
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "当前仅一条Sohu来源记录，不能视为交叉验证。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed",
+        "source_independence_unverified",
+        "location_boundary_unconfirmed"
+      ]
+    },
+    {
+      "id": "zero-plasma-admin-construction-small-room",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：行政楼工地小房间",
+      "area": "行政楼 · 工地",
+      "floor": "室内桌面",
+      "positionDescription": "Sohu攻略称行政楼工地小房间桌面可能刷新；没有说明房间编号、入口或相对方位。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "sohu-plasma-zero-dam-eight-2026-11-19"
+      ],
+      "conflicts": [
+        "目前仅见单篇Sohu攻略列出该额外候选；与常见四点攻略集合存在数量/位置差异，未获独立交叉确认。",
+        "尚无NOVA地图坐标或当前国服客户端实测；不能用于自动路线、刷新概率或必刷判断。",
+        "与行政楼停车场东侧房间候选分开登记，不能假设为同一处。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
+      "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认继承到任何模式。",
+      "seasonReview": {
+        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
+      },
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "当前仅一条Sohu来源记录，不能视为交叉验证。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed",
+        "source_independence_unverified",
+        "location_boundary_unconfirmed"
+      ]
+    },
+    {
+      "id": "zero-plasma-admin-construction-plank",
+      "map": "零号大坝",
+      "category": "valuable",
+      "type": "loot",
+      "name": "等离子切割机候选：行政楼工地木板",
+      "area": "行政楼 · 工地",
+      "floor": "木板位置未细化",
+      "positionDescription": "Sohu攻略另称行政楼工地里的木板上可能刷新；具体木板所在房间/区域边界不明。",
+      "spawnBehavior": "chance",
+      "verification": "unverified",
+      "sourceIds": [
+        "sohu-plasma-zero-dam-eight-2026-11-19"
+      ],
+      "conflicts": [
+        "目前仅见单篇Sohu攻略列出该额外候选；与常见四点攻略集合存在数量/位置差异，未获独立交叉确认。",
+        "尚无NOVA地图坐标或当前国服客户端实测；不能用于自动路线、刷新概率或必刷判断。",
+        "与行政楼工地小房间桌面分开保留，位置关系未核验。"
+      ],
+      "coordinateStatus": "not-mapped",
+      "notes": "S12等离子切割机（工具类大红，1×2）普通/通用大红露天概率刷新研究线索；不是零号大坝地图专属大红。仅作为查漏候选。",
+      "modeApplicability": "攻略未说明普通/机密难度适用范围；模式适用性未确认，不默认继承到任何模式。",
+      "seasonReview": {
+        "status": "CN_S12_SINGLE_SOURCE; LOCATION_SET_CONFLICT; IN_GAME_RECHECK",
+        "note": "来源为2026-11-19国服S12期间攻略；仅一篇来源列出该新增位置，尚未确认是否为独立实测、是否与其他候选重叠。必须当前客户端核验。"
+      },
+      "candidateLocationPattern": "fixed_candidates",
+      "perMatchSelection": "not_established",
+      "contentAvailability": "chance",
+      "sourceIndependenceStatus": "not_established",
+      "sourceIndependenceNote": "当前仅一条Sohu来源记录，不能视为交叉验证。",
+      "reviewFlags": [
+        "mode_applicability_unconfirmed",
+        "source_independence_unverified",
+        "location_boundary_unconfirmed"
       ]
     }
   ],
