@@ -53,3 +53,11 @@ test('empty catalog returns coverage warnings for all six maps',()=>{
  assert.equal(report.coverage.length,6);
  assert.equal(report.warningCount>=6,true);
 });
+
+test('editor loads and exposes the six-map point data audit',()=>{
+ const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ assert.match(html,/<script src="\\/point-data-audit\\.js"><\\/script>/);
+ assert.match(html,/id="pointDataAudit"/);
+ assert.match(html,/id="runPointDataAudit"/);
+ assert.match(html,/runPointDataAudit\(\);/);
+});
