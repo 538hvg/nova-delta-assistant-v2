@@ -12,7 +12,7 @@ test('real catalog audit reports six-map coverage without counting external refe
  assert.equal(report.byMap['零号大坝'].total,18);
  assert.equal(report.byMap['零号大坝'].types.spawn,14);
  assert.equal(report.byMap['零号大坝'].types.extract,4);
- assert.deepEqual(report.coverage.filter(x=>x.empty).map(x=>x.map),['长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
+ assert.deepEqual(Array.from(report.coverage.filter(x=>x.empty),x=>x.map),['长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
  assert.ok(report.warnings.some(x=>x.includes('社区来源点位')));
  assert.match(report.disclaimer,/不证明点位真实存在/);
 });
