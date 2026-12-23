@@ -62,6 +62,9 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('runPointDataAudit();'));
  assert.ok(html.includes("fetch('/data/point-research-leads.json')"));
  assert.ok(html.includes('auditResearchLeads(researchLeadDataset)'));
+ assert.ok(html.includes('function renderResearchLeadReviewList()'));
+ assert.ok(html.includes("source.url.startsWith('https://')"));
+ assert.ok(html.includes("link.rel='noopener noreferrer'"));
 });
 
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
