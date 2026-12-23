@@ -14,10 +14,10 @@ test('point editor loads history module and exposes undo redo controls',()=>{
  assert.match(html,/pointHistory\?\.redo\(/);
 });
 test('deleted points retain recoverable relationship metadata',()=>{
- assert.match(html,/relations:\{visited:/);
- assert.match(html,/transitions:current\(\)\.transitions\.filter/);
- assert.match(html,/routeIndex:state\.route\.indexOf/);
- assert.match(html,/routePathIndex:/);
+ assert.match(html,/<script src="\/point-trash\.js"><\/script>/);
+ assert.match(html,/relations:window\.NovaPointTrash\?\.capturePointRelations/);
+ assert.match(html,/NovaPointTrash\?\.restorePointRelations/);
+ assert.match(html,/NovaPointTrash\?\.purgePointRelations/);
  assert.match(html,/pendingPointTransitions/);
 });
 test('recycle bin offers safe restore and confirmed permanent deletion',()=>{
