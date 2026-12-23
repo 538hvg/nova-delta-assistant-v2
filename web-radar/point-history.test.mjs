@@ -4,6 +4,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {createHistory}=require('./point-history.js');
 test('undo restores previous snapshot and redo reapplies it',()=>{const h=createHistory();h.reset({points:[1]});h.record({points:[1,2]});assert.deepEqual(h.undo({points:[1,2]}),{points:[1]});assert.deepEqual(h.redo({points:[1]}),{points:[1,2]})});
+test('undo remains correct after a redo',()=>{const h=createHistory();h.reset({v:0});h.record({v:1});assert.deepEqual(h.undo({v:1}),{v:0});assert.deepEqual(h.redo({v:0}),{v:1});assert.deepEqual(h.undo({v:1}),{v:0})});
 test('record after undo clears redo branch',()=>{const h=createHistory();h.reset({v:0});h.record({v:1});h.undo({v:1});h.record({v:2});assert.equal(h.state().canRedo,false);assert.deepEqual(h.undo({v:2}),{v:0})});
 test('snapshots are isolated from later mutation',()=>{const h=createHistory();const input={points:[{name:'A'}]};h.reset(input);input.points[0].name='changed';assert.deepEqual(h.undo({points:[{name:'B'}]}),null);assert.equal(h.state().canUndo,false)});
 test('history limit bounds retained snapshots',()=>{const h=createHistory({limit:3});h.reset({v:0});h.record({v:1});h.record({v:2});h.record({v:3});assert.equal(h.state().undoCount,2);assert.deepEqual(h.undo({v:3}),{v:2});assert.deepEqual(h.undo({v:2}),{v:1});assert.equal(h.undo({v:1}),null)});
