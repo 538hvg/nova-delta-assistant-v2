@@ -18,7 +18,7 @@ test('real catalog audit reports six-map coverage without counting external refe
 });
 test('duplicate IDs and out-of-range coordinates are errors',()=>{
  const point={...catalog.records[0]};
- const report=audit({...catalog,records:[point,{...point,id:'other',x:1.1}]},layers);
+ const report=audit({...catalog,records:[point,{...point,x:1.1}]},layers);
  assert.ok(report.errors.some(x=>x.includes('坐标超出')));
  assert.ok(report.errors.some(x=>x.includes('重复 ID')));
 });
