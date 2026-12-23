@@ -9,3 +9,29 @@ test('restore is idempotent for visits, routes and duplicate edges',()=>{const m
 test('legacy tombstones without relations restore safely',()=>{const r=restorePointRelations({map:{points:[],transitions:[]},point:{id:'legacy'}});assert.deepEqual(r.visitedPointIds,[]);assert.deepEqual(r.transitions,[]);assert.deepEqual(r.pendingPointTransitions,[]);assert.deepEqual(r.route,[])});
 test('purge removes only pending edges connected to the purged point',()=>{const map={pendingPointTransitions:[{from:'a',to:'b'},{from:'x',to:'y'}]};assert.deepEqual(purgePointRelations(map,'a').pendingPointTransitions,[{from:'x',to:'y'}])});
 test('capture does not mutate source arrays',()=>{const map={visitedPointIds:['a'],transitions:[{from:'a',to:'b'}]};const before=JSON.stringify(map);capturePointRelations({map,pointId:'a'});assert.equal(JSON.stringify(map),before)});
+
+test('bulk deletion restored in reverse order rebuilds shared edge once',()=>{
+ const source={visitedPointIds:['a','b'],transitions:[{from:'a',to:'b'}]};
+ const route=['a','b'],routePath=['a','b'];
+ const ta={id:'a',relations:capturePointRelations({map:source,pointId:'a',route,routePath,player:{id:'a',x:7}})};
+ const tb={id:'b',relations:capturePointRelations({map:source,pointId:'b',route,routePath,player:null})};
+ let map={points:[],visitedPointIds:[],transitions:[],pendingPointTransitions:[]};
+ let currentRoute=[],currentPath=[],player=null;
+ for(const item of [tb,ta]){
+  const point={id:item.id};
+  const restored=restorePointRelations({map,point,relations:item.relations,route:currentRoute,routePath:currentPath,player});
+  map={...map,points:[...map.points,point],visitedPointIds:restored.visitedPointIds,transitions:restored.transitions,pendingPointTransitions:restored.pendingPointTransitions};
+  currentRoute=restored.route;currentPath=restored.routePath;player=restored.player;
+ }
+ assert.deepEqual(map.transitions,[{from:'a',to:'b'}]);
+ assert.deepEqual(map.pendingPointTransitions,[]);
+ assert.deepEqual(map.visitedPointIds,['b','a']);
+ assert.deepEqual(currentRoute,['b','a']);
+ assert.deepEqual(currentPath,['b','a']);
+ assert.deepEqual(player,{id:'a',x:7});
+});
+test('transition identity safely distinguishes delimiter-containing point IDs',()=>{
+ const map={points:[{id:'a\\u0000b'},{id:'c'},{id:'a'},{id:'b\\u0000c'}],transitions:[],pendingPointTransitions:[]};
+ const r=restorePointRelations({map,point:{id:'a\\u0000b'},relations:{transitions:[{from:'a\\u0000b',to:'c'}]}});
+ assert.deepEqual(r.transitions,[{from:'a\\u0000b',to:'c'}]);
+});
