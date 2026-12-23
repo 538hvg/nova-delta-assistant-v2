@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+test('point editor loads history module and exposes undo redo controls',()=>{
+ assert.match(html,/<script src="\/point-history\.js"><\/script>/);
+ assert.match(html,/id="pointUndo"/);
+ assert.match(html,/id="pointRedo"/);
+ assert.match(html,/pointHistory\.record\(/);
+ assert.match(html,/pointHistory\.undo\(/);
+ assert.match(html,/pointHistory\.redo\(/);
+});
+test('deleted points retain recoverable relationship metadata',()=>{
+ assert.match(html,/relations:\{visited:/);
+ assert.match(html,/transitions:current\(\)\.transitions\.filter/);
+ assert.match(html,/routeIndex:state\.route\.indexOf/);
+ assert.match(html,/routePathIndex:/);
+ assert.match(html,/pendingPointTransitions/);
+});
+test('recycle bin offers safe restore and confirmed permanent deletion',()=>{
+ assert.match(html,/textContent='恢复'/);
+ assert.match(html,/textContent='永久删除'/);
+ assert.match(html,/此操作无法撤销/);
+ assert.match(html,/refreshTransitionEditor\(\)/);
+});
+test('bulk delete confirms before moving points into recycle bin',()=>{
+ assert.match(html,/确定将 '\+targets\.length\+' 个点位移入回收站/);
+ assert.match(html,/selectedPointIds\.delete\(point\.id\)/);
+});
