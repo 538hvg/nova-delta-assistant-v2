@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const context={};vm.runInNewContext(fs.readFileSync(new URL('./point-data-audit.js',import.meta.url),'utf8'),context);
+const audit=context.NovaPointDataAudit.auditPointCatalog;
+const catalog=JSON.parse(fs.readFileSync(new URL('./data/point-catalog.json',import.meta.url),'utf8'));
+const layers=JSON.parse(fs.readFileSync(new URL('./maps/layers.manifest.json',import.meta.url),'utf8'));
+test('real catalog audit reports six-map coverage without counting external references',()=>{
+ const report=audit(catalog,layers);
+ assert.equal(report.total,18);
+ assert.equal(report.byMap['零号大坝'].total,18);
+ assert.equal(report.byMap['零号大坝'].types.spawn,14);
+ assert.equal(report.byMap['零号大坝'].types.extract,4);
+ assert.deepEqual(report.coverage.filter(x=>x.empty).map(x=>x.map),['长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
+ assert.ok(report.warnings.some(x=>x.includes('社区来源点位')));
+ assert.match(report.disclaimer,/不证明点位真实存在/);
+});
+test('duplicate IDs and out-of-range coordinates are errors',()=>{
+ const point={...catalog.records[0]};
+ const report=audit({...catalog,records:[point,{...point,id:'other',x:1.1}]},layers);
+ assert.ok(report.errors.some(x=>x.includes('坐标超出')));
+ assert.ok(report.errors.some(x=>x.includes('重复 ID')));
+});
+test('layer references must exist and belong to the same map',()=>{
+ const point={...catalog.records[0],layerId:'not-a-real-layer'};
+ const report=audit({...catalog,records:[point]},layers);
+ assert.ok(report.errors.some(x=>x.includes('楼层 ID 不存在')));
+ const foreign=layers.layers.find(x=>x.map!=='零号大坝');
+ const report2=audit({...catalog,records:[{...catalog.records[0],layerId:foreign.id}]},layers);
+ assert.ok(report2.errors.some(x=>x.includes('楼层 ID 与地图不匹配')));
+});
+test('verified points require image identity; community points remain warnings',()=>{
+ const point={...catalog.records[0],verification:'verified'};
+ const report=audit({...catalog,records:[point]},layers);
+ assert.ok(report.errors.some(x=>x.includes('已实测点位缺少地图图片身份绑定')));
+ assert.ok(report.warnings.some(x=>x.includes('坐标未绑定地图图片身份')));
+});
+test('exact duplicate coordinates are warned, not automatically removed',()=>{
+ const a={...catalog.records[0]},b={...a,id:'another'};
+ const report=audit({...catalog,records:[a,b]},layers);
+ assert.ok(report.warnings.some(x=>x.includes('完全重合')));
+ assert.equal(report.total,2);
+});
+test('unknown maps and malformed records are reported without crashing',()=>{
+ const report=audit({...catalog,records:[null,{...catalog.records[0],map:'未知地图'}]},layers);
+ assert.ok(report.errors.some(x=>x.includes('记录不是对象')));
+ assert.ok(report.errors.some(x=>x.includes('未知地图')));
+});
+test('empty catalog returns coverage warnings for all six maps',()=>{
+ const report=audit({...catalog,records:[]},layers);
+ assert.equal(report.total,0);
+ assert.equal(report.coverage.length,6);
+ assert.equal(report.warningCount>=6,true);
+});
