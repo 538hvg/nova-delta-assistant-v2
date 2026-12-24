@@ -183,5 +183,7 @@ test('remote apply always releases its mutation guard if a UI refresh throws',()
  const handler=html.slice(start,end);
  assert.match(handler,/remoteApplying=true;try\{/);
  assert.match(handler,/finally\{remoteApplying=false\}/);
+ assert.match(handler,/catch\(error\)\{state=previousState;/,'failed remote application must restore the previous workspace object');
+ assert.match(handler,/refreshCalibrationStatus\(\);loadImage\(\);list\(\)\}catch\{\}throw error/,'failed remote application must best-effort restore the visible map before propagating the error');
  assert.doesNotMatch(handler,/remoteApplying=false;mergeBundledCatalog\(\)\}/);
 });
