@@ -112,3 +112,18 @@ test('per-raid spawn and extraction selectors exclude points belonging to other 
  assert.match(endpoints,/modePoints=visiblePoints\(\)\.filter\(p=>\(p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode\).*isVerifiedRoutePoint/);
  assert.match(endpoints,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
 });
+
+
+test('route graph editor rejects stale base and floor image identities before loading',()=>{
+ assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
+ assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
+ assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
+ assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
+});
+test('coordinate image cache is invalidated when map image source or layer changes',()=>{
+ const start=html.indexOf('function currentCoordinateImageKey()');
+ const end=html.indexOf('function pointBelongsToCurrentImage',start);
+ const fn=html.slice(start,end);
+ assert.match(fn,/cached\?\.map===state\.map&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
+ assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:state\.map,layerId,source:loadedSource,width,height,key\}\)/);
+});
