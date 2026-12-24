@@ -116,6 +116,6 @@ test('deleting points invalidates route graph nodes and incident edges while his
  assert.match(html,/if\(Array\.isArray\(snapshot\.routeGraphs\)\)m\.routeGraphs=JSON\.parse\(JSON\.stringify\(snapshot\.routeGraphs\)\)/);
  const single=html.slice(html.indexOf("row.querySelector('.deletePoint').onclick="),html.indexOf("row.onclick=e=>",html.indexOf("row.querySelector('.deletePoint').onclick=")));
  assert.match(single,/removeDeletedPointsFromRouteGraphs\(\[p\.id\]\)/);
- const bulk=html.slice(html.indexOf("$('bulkPointDelete').onclick="),html.indexOf("function renderPointTrash()",html.indexOf("$('bulkPointDelete').onclick=")));
+ const bulk=html.slice(html.indexOf("$('bulkPointDelete')?.addEventListener('click'"),html.indexOf("function renderPointTrash()",html.indexOf("$('bulkPointDelete')?.addEventListener('click'")));
  assert.match(bulk,/removeDeletedPointsFromRouteGraphs\(ids\)/);
 });
