@@ -171,3 +171,9 @@ test('importing a custom basemap exits the selected floor and clears stale route
  assert.match(handler,/refreshLayerOptions\(\);loadImage\(\)/);
  assert.match(handler,/scheduleSync\(\)/);
 });
+
+test('route status separates dangerous edges from verified floor transitions',()=>{
+ assert.match(html,/result\.warnings\.filter\(w=>w\.type==='danger'\)\.length/);
+ assert.match(html,/result\.warnings\.filter\(w=>w\.type==='floor-transition'\)\.length/);
+ assert.match(html,/已核实跨楼层连接/);
+});
