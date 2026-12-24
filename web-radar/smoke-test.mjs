@@ -486,7 +486,7 @@ assert.ok(mapSwitchHandler.includes("saveCurrent();state.map=$('mapSelect').valu
 assert.ok(mapSwitchHandler.includes('refreshLayerOptions()')&&!mapSwitchHandler.includes('routeForLayer(state.route'),'map switch must restore the destination map without truncating cross-floor route targets');
 assert.ok(mapSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)'),'map switch must clear stale live PC telemetry without deleting manual markers');
  assert.ok(mapSwitchHandler.includes('autoVisitTracker?.reset()'),'map switch must reset pending automatic visit confirmations');
-assert.ok(mapSwitchHandler.includes('state.routePath=[];autoVisitTracker?.reset();lastLiveReroutePosition=null;'), 'map switch must reset automatic visit confirmations and the live reroute movement threshold so coordinates from another map cannot suppress the first reroute');
+assert.ok(mapSwitchHandler.includes('state.routePath=[];liveRoutePathSuppressed=true;current().routePathSuppressed=true;autoVisitTracker?.reset();lastLiveReroutePosition=null;'), 'map switch must persist suppression of stale navigation geometry and reset visit confirmations and the live reroute movement threshold');
 assert.ok(mapSwitchHandler.includes('saveCurrent();')&&mapSwitchHandler.includes('scheduleSync()'),'map switch must persist the destination map state');
 const layerSwitchEnd=radarHtml.indexOf("$('mapFile').onchange=",layerSwitchStart);
 const layerSwitchHandler=radarHtml.slice(layerSwitchStart,layerSwitchEnd);
