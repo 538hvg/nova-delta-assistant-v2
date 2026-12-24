@@ -119,3 +119,11 @@ test('deleting points invalidates route graph nodes and incident edges while his
  const bulk=html.slice(html.indexOf("$('bulkPointDelete')?.addEventListener('click'"),html.indexOf("function renderPointTrash()",html.indexOf("$('bulkPointDelete')?.addEventListener('click'")));
  assert.match(bulk,/removeDeletedPointsFromRouteGraphs\(ids\)/);
 });
+
+
+test('route graph loading rejects nodes bound to stale or unavailable map images',()=>{
+ assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
+ assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
+ assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
+ assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
+});
