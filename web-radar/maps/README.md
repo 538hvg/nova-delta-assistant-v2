@@ -35,7 +35,7 @@ The three additive overview records are `space-city-overview`, `tide-prison-over
 
 **Deployment state:** the package binaries are not yet committed to this Git branch. The branch manifest currently contains 24 records; after running the import script locally, the local manifest should contain 27 records and the 27 WebP files should be present. Do not claim the branch or hosted radar serves these images until the import, strict audit, commit, and push have all completed.
 
-The package must be available on the Windows machine separately. Do not assume that the ZIP is stored in this repository or that a previous local download is still present. On a clean clone of `feature/web-radar-pc-phone-sync`, after locating the exact `20261215` archive, run:
+The package must be available on the Windows machine separately. Do not assume that the ZIP is stored in this repository or that a previous local download is still present. On a clean clone of `feature/web-radar-pc-phone-sync`, using the verified `20261224` archive, run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\NOVA_Web_Radar_27_Layer_Import_20261224.zip"
