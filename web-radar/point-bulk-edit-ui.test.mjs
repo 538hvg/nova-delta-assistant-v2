@@ -13,6 +13,7 @@ test('bulk editor exposes safe metadata fields and reports matched versus change
  assert.match(handler,/NovaPointBulkEdit\.applyBulkPatch\(current\(\)\.points,\[\.\.\.selectedPointIds\],patch\)/);
  assert.match(handler,/patch\.category=category/);
  assert.match(handler,/patch\.verification=status/);
+ assert.doesNotMatch(html,/<option value="verified">已实测核验<\/option>/,'bulk status selector must not offer an unsafe verified promotion');
  assert.match(handler,/patch\.mode=mode/);
  assert.match(handler,/patch\.spawnBehavior=spawnBehavior/);
  assert.match(handler,/patch\.floor=floor/);
