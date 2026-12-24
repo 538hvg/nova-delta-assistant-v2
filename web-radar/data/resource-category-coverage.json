@@ -1937,9 +1937,9 @@
     "2026-12-20零号大坝变电站区域边界：主变电站、主变南侧备用电站、小变电站为不同研究范围；地图工具另列小变电站图层与变电站技术室/宿舍门禁房。备用电站三类容器仍是区域级候选，未有逐点坐标/房间/门禁实测。主变南侧→备用电站→野外营地→游客中心仅作区域顺序提示，不是自动寻路边。"
   ],
   "snapshot": {
-    "sourceCount": 133,
+    "sourceCount": 137,
     "leadCount": 200,
     "snapshotDate": "2026-12-24",
-    "note": "Synchronized source and lead counts with point-research-leads.json; registered four additional single-source Sohu Zero Dam plasma candidate descriptions. These are disputed regional research leads only, not positioned POIs."
+    "note": "与 point-research-leads.json 当前账本同步：137个来源、200条研究线索。来源和线索数量不等于已定位POI；六地图逐点坐标与当前赛季实测仍需单独核验。"
   }
 }
