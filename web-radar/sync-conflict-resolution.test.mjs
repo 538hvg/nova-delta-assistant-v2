@@ -24,3 +24,17 @@ test('recovered draft is detached from the durable conflict snapshot',()=>{
   assert.deepEqual(s.localMaps['长弓溪谷'].route,[]);
   assert.equal(s.remoteState.maps['零号大坝'].points[0].id,'remote');
 });
+
+import {readFile} from 'node:fs/promises';
+const html=await readFile(new URL('./index.html',import.meta.url),'utf8');
+test('conflict resolution is bound to its original room and connection generation across awaits',()=>{
+ const start=html.indexOf("$('resolveSyncConflict').onclick=async()=>{");
+ const end=html.indexOf("\nasync function restoreLocalDraft",start);
+ assert.ok(start>=0&&end>start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/const session=\{pin,generation:connectGeneration,origin:location\.origin\}/);
+ assert.match(handler,/isCurrentSession\(session,\{pin,generation:connectGeneration\}\)/);
+ assert.match(handler,/localEditVersion!==resolutionVersion/);
+ assert.ok(handler.includes("'server:'+session.origin+':'+session.pin"));
+ assert.ok(handler.includes("'server:'+session.origin+':'+session.pin+':conflict'"));
+});
