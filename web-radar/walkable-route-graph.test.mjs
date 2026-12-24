@@ -84,3 +84,30 @@ test('invalid edge kind, duplicate IDs, and inadmissible same-floor costs are re
  const tooCheap=graph([{id:'short',from:'a',to:'c',kind:'walk',verified:true,cost:0.1}]);
  assert.throws(()=>api.validateGraph(tooCheap),/straight-line lower bound/);
 });
+
+test('routes across multiple floors only through verified transition edges and reports each connector',()=>{
+ const g={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',
+  coordinateImageKeys:{'':imageKey,'1F':'layer:1f','2F':'layer:2f'},
+  nodes:[
+   {id:'ground',x:.1,y:.1,layerId:'',coordinateImageKey:imageKey,source:'verified-map'},
+   {id:'stairs-1f',x:.2,y:.2,layerId:'1F',coordinateImageKey:'layer:1f',source:'verified-map'},
+   {id:'hall-1f',x:.5,y:.2,layerId:'1F',coordinateImageKey:'layer:1f',source:'verified-map'},
+   {id:'exit-2f',x:.8,y:.2,layerId:'2F',coordinateImageKey:'layer:2f',source:'verified-map'}
+  ],
+  edges:[
+   {id:'ground-stairs',from:'ground',to:'stairs-1f',kind:'transition',verified:true,cost:1,source:'verified-stairs'},
+   {id:'stairs-hall',from:'stairs-1f',to:'hall-1f',kind:'walk',verified:true,cost:.3,dangerPenalty:.2},
+   {id:'hall-exit',from:'hall-1f',to:'exit-2f',kind:'transition',verified:true,cost:.5,oneWay:true,source:'verified-elevator'}
+  ]};
+ const context={...expected,imageKeys:g.coordinateImageKeys};
+ const result=api.findPath(g,'ground','exit-2f',context);
+ assert.deepEqual(result.nodes.map(node=>node.id),['ground','stairs-1f','hall-1f','exit-2f']);
+ assert.deepEqual(result.edges.map(edge=>edge.id),['ground-stairs','stairs-hall','hall-exit']);
+ assert.equal(result.totalCost,2);
+ assert.deepEqual(result.warnings.map(warning=>warning.type),['floor-transition','danger','floor-transition']);
+ assert.equal(result.warnings[0].fromLayer,'');
+ assert.equal(result.warnings[0].toLayer,'1F');
+ assert.equal(result.warnings[2].fromLayer,'1F');
+ assert.equal(result.warnings[2].toLayer,'2F');
+ assert.equal(api.findPath(g,'exit-2f','hall-1f',context),null);
+});
