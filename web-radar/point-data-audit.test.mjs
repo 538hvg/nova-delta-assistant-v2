@@ -79,7 +79,7 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('id="researchLeadFilterStatus"'));
  assert.ok(html.includes("categoryFilter.onchange=renderResearchLeadReviewList"));
  assert.ok(html.includes("stageFilter.onchange=renderResearchLeadReviewList"));
- assert.ok(html.includes("searchInput').oninput=renderResearchLeadReviewList"));
+ assert.ok(html.includes("$('researchLeadSearch').oninput=renderResearchLeadReviewList"));
  assert.ok(html.includes("const all=state.map==='全部地图'"));
  assert.ok(html.includes('没有符合筛选条件的研究线索。'));
 
