@@ -228,4 +228,5 @@ test('floor transition editor supports verified base-map to physical-floor conne
  assert.match(html,/function transitionPoints\(mode=.*?\)\{return verifiedRoutePoints\(mode\)\}/);
  assert.match(html,/const fromLayer=from\?\.layerId==null\?'':from\.layerId,toLayer=to\?\.layerId==null\?'':to\.layerId/);
  assert.match(html,/const baseKey=currentBaseCoordinateImageKey\(\)/);
+ assert.match(html,/imageKeys\[point\.layerId\|\|''\]=point\.coordinateImageKey/);
 });
