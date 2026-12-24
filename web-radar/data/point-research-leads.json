@@ -1004,6 +1004,40 @@
       "url": "https://gamewith.jp/deltaforce/471092",
       "publishedAt": "2026-11-26",
       "notes": "GameWith于2026-11-26更新的零号大坝地图攻略，回顾S9河道改版：南侧河道拓宽加深，河道附近新增工具柜、鸟窝等资源，芦苇湿地与工业电梯结构变化。仅作为河滩资源类别/地图版本变化的交叉来源；未提供国服S12逐点坐标或刷新数量。地下通道、地下物资及锁房内部内容按项目规则排除。"
+    },
+    {
+      "id": "delta-game-hub-longbow-container-baseline-pre-s11",
+      "title": "长弓溪谷物资点与容器分类统计（S11前旧版基线）",
+      "url": "https://www.deltagamehub.com/maps/longbow-loot-route",
+      "publishedAt": "2026-09-21",
+      "datasetCheckedAt": "2026-08-22",
+      "checkedAt": "2026-12-24",
+      "notes": "Delta Game Hub列出普通/机密、渔村/坠机四种分支及28类容器数量，但页面明确声明数据是S11前旧版基线，长弓2.0更新后出生点、边界、河道、掩体、容器与列车撤离均有调整。只作历史容器类别查漏与版本差异审计；禁止把旧数量、坐标或路线导入当前S12。"
+    },
+    {
+      "id": "delta-game-hub-brakkesh-container-baseline-2026",
+      "title": "巴克什物资点与28类容器统计（第三方官方地图标记整理）",
+      "url": "https://www.deltagamehub.com/maps/brakkesh-loot-route",
+      "publishedAt": "unknown",
+      "checkedAt": "2026-12-24",
+      "notes": "第三方站点声称按官方地图标记整理普通445、机密471个容器标记，并列28类容器、门卡/行动前置和随机候选数量；页面强调区域统计不等于路线、入口或当前对局刷新保证。没有明确当前国服S12逐点实测日期，全部仅作容器类别与数量差异审计，不生成坐标或自动导航POI。"
+    },
+    {
+      "id": "delta-game-hub-space-base-container-baseline-2026",
+      "title": "航天基地物资点与28类容器统计（机密/绝密第三方基线）",
+      "url": "https://www.deltagamehub.com/maps/space-base-loot-route",
+      "publishedAt": "unknown",
+      "checkedAt": "2026-12-24",
+      "notes": "第三方站点列机密239、绝密294个容器标记及28类容器统计，明确指出数量来自地图标记，包含可能需要门卡或行动前置的容器；区域归类不等于道路、入口或楼层。未确认国服S12逐点实测和最新版本适用性，只作容器类别查漏，禁止作为当前坐标或固定刷新数。"
+    },
+    {
+      "id": "delta-game-hub-az3-community-floor-dataset-2026-10",
+      "title": "AZ3核电站社区分层地图与点位数据（UnclePez / TrueMapper同源）",
+      "url": "https://www.deltagamehub.com/maps/az3-nuclear-plant-starter-route",
+      "publishedAt": "2026-09-01",
+      "datasetCheckedAt": "2026-10-13",
+      "checkedAt": "2026-12-24",
+      "notes": "第三方站点标明4096像素厂区底图、反应堆F1/F2/F3与1194个点位来自UnclePez/TrueMapper同一公开地图；其中122个来源点有楼层归属，未分层不代表地面。坐标一致性仅为公开源比对，不是国服实机核验；楼梯参考不等于通行验证，区服/赛季/模式须逐项核对。作为高价值外部查漏来源，尚未导入项目POI库。"
     }
   ],
   "leads": [
@@ -12945,5 +12979,54 @@
     "leadCount": 195,
     "snapshotDate": "2026-12-20",
     "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。 2026-12-20补充军营旧攻略容器类别核查：二楼电脑区域提示有近期索引支持；大保险、帐篷武器箱/医疗包和一楼随机电脑均标为S12未验证历史候选，不进入正式点位。 2026-12-20新增阿萨拉士兵箱特殊战利品机制候选：军营门口与废弃工地管道出口据单篇攻略称每局二选一，模式未注明；与信使战利品箱分开登记，不并入常驻普通容器或自动寻路。 2026-12-20北侧工地/集装箱区复核：BWIKI页面说明补充搜索点引用S5野外物资箱图文；4399的13个野外箱为2025破壁赛季体验服旧资料，行政楼周边5处不可转成S12常驻点，地下点排除。 2026-12-20再次复核行政辖区北侧集装箱区与停车场入口：近期地图索引只支持地表搜索路线，旧攻略的医疗物资/武器箱/停车场航空箱仍为历史类别候选；官方地图工具统计是行政楼+外围合计，不能拆分。未新增正式POI或坐标。 2026-12-20补充南侧工地与养护站近期地表查漏顺序：普通鸟窝/工地容器仅区域级候选，养护站只提示附近房间；无当前S12箱型、数量和坐标，不新增正式POI。 2026-12-20新增主变电站地图工具区域分类审计：19个区域标记、10类容器、5个门卡标记，数据读取日为2026-10-10；仅作S12前历史区域查漏，门卡内部排除，不拆点、不推坐标、不进入自动路线。 2026-12-20补充主变电站地图区域方位与撤离关系，并通过门卡数据库将主楼技术室红卡门和南侧小变电站宿舍蓝卡门分开核对；均不登记门内物资或推算坐标。 2026-12-20补充主变电站/备用电站/小变电站区域边界分离审计；仅区域级关系，不新增正式POI或坐标。"
+  },
+  "containerBaselineAudit": {
+    "status": "reference-only-not-imported",
+    "checkedAt": "2026-12-24",
+    "purpose": "用于补全六地图容器类别清单、定位外部地图数据来源与识别版本过期风险；不得将聚合数量当作逐点坐标或当前每局刷新数。",
+    "maps": {
+      "长弓溪谷": {
+        "sourceId": "delta-game-hub-longbow-container-baseline-pre-s11",
+        "baseline": "S11前",
+        "branches": [
+          "普通·渔村",
+          "普通·坠机",
+          "机密·渔村",
+          "机密·坠机"
+        ],
+        "containerCategories": 28,
+        "coordinateImportAllowed": false,
+        "reason": "页面明确标注2.0更新前旧基线；出生、边界、河道、掩体、容器、列车撤离均有改动。"
+      },
+      "巴克什": {
+        "sourceId": "delta-game-hub-brakkesh-container-baseline-2026",
+        "ordinaryMarkerCount": 445,
+        "confidentialMarkerCount": 471,
+        "containerCategories": 28,
+        "coordinateImportAllowed": false,
+        "reason": "第三方地图标记聚合统计，缺少当前国服S12逐点实测日期。"
+      },
+      "航天基地": {
+        "sourceId": "delta-game-hub-space-base-container-baseline-2026",
+        "confidentialMarkerCount": 239,
+        "supercriticalMarkerCount": 294,
+        "containerCategories": 28,
+        "coordinateImportAllowed": false,
+        "reason": "第三方地图标记聚合统计，包含门卡和行动前置，未确认当前国服S12逐点适用性。"
+      },
+      "AZ3核电站": {
+        "sourceId": "delta-game-hub-az3-community-floor-dataset-2026-10",
+        "communitySourceMarkerCount": 1194,
+        "floorAssignedSourceCount": 122,
+        "floorReference": [
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "coordinateImportAllowed": false,
+        "reason": "同源社区地图数据；楼层归属与坐标未完成国服当前客户端实测，未分层不等于地面。"
+      }
+    },
+    "note": "上述资料只用于资源类别查漏、版本风险审计和后续人工对照。所有坐标仍需图片配准与实机核验；不得把同源转载当作多源独立证据。"
   }
 }
