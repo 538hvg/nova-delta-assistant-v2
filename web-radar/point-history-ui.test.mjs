@@ -103,7 +103,7 @@ test('edits made during an in-flight sync remain dirty and trigger a follow-up s
  const start=html.indexOf('function scheduleSync()');
  const end=html.indexOf("window.addEventListener('online'",start);
  const sync=html.slice(start,end);
- assert.match(sync,/function scheduleSync\\(\\)\\{if\\(remoteApplying\\)return;dirtyMapNames\\.add\\(state\\.map\\);localEditVersion\\+\\+;queueLocalDraftSave\\(\\)/);
- assert.match(sync,/if\\(localEditVersion===version\\)\\{const completedDraft=lastDraftSnapshot;dirtyMapNames\\.clear\\(\\);queueLocalDraftClear\\(session,version,completedDraft)\\}/);
- assert.match(sync,/else if\\(localEditVersion!==version\\)\\{clearTimeout\\(saveTimer\\);saveTimer=setTimeout\\(pushState,0\\)\\}/);
+ assert.match(sync,/function scheduleSync\(\)\{if\(remoteApplying\)return;dirtyMapNames\.add\(state\.map\);localEditVersion\+\+;queueLocalDraftSave\(\)/);
+ assert.match(sync,/if\(localEditVersion===version\)\{const completedDraft=lastDraftSnapshot;dirtyMapNames\.clear\(\);queueLocalDraftClear\(session,version,completedDraft\)\}/);
+ assert.match(sync,/else if\(localEditVersion!==version\)\{clearTimeout\(saveTimer\);saveTimer=setTimeout\(pushState,0\)\}/);
 });
