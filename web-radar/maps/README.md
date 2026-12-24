@@ -19,7 +19,7 @@ Run `node web-radar/map-asset-audit.mjs` for an inventory report, or `node web-r
 
 ## Current WebP layer package (27 records)
 
-The current deployment candidate is `NOVA_Web_Radar_27_Layer_Import_20261215.zip`. It contains 27 manifest records and all 27 referenced WebP binaries. The package was checked locally: every image exists in the archive and its SHA-256 matches the package manifest.
+The current deployment candidate is `NOVA_Web_Radar_27_Layer_Import_20261224.zip` (3,709,487 bytes; SHA-256 `acab248687ee6160b2bf96e1d93fbbb1fd5406bf6de25005969e0c43ef6aa210`). It was rebuilt from the verified 24-layer integration archive plus the three recovered overview images. It contains 27 manifest records and all 27 referenced WebP binaries. ZIP CRC, image decoding, dimensions, and SHA-256 checks passed for all 27 images.
 
 | Map | Records | Contents |
 |---|---:|---|
@@ -38,7 +38,7 @@ The three additive overview records are `space-city-overview`, `tide-prison-over
 The package must be available on the Windows machine separately. Do not assume that the ZIP is stored in this repository or that a previous local download is still present. On a clean clone of `feature/web-radar-pc-phone-sync`, after locating the exact `20261215` archive, run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\NOVA_Web_Radar_27_Layer_Import_20261215.zip"
+powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\NOVA_Web_Radar_27_Layer_Import_20261224.zip"
 node web-radar/layer-asset-audit.mjs --strict
 ```
 
