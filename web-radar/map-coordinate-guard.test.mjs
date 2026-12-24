@@ -85,6 +85,8 @@ assert.ok(app.includes('imageKey=coordinateImageKeyForLayer(layerId)'), 'cross-f
 assert.ok(app.includes('isVerifiedRoutePoint(point,{imageKey,layerId,mode})===true'), 'cross-floor endpoints must match their own layer identity, not the selected layer');
 assert.ok(app.includes("layerAssetStatus.get(layerId)?.available!==true"), 'cross-floor endpoints must have their source image asset available');
 assert.ok(app.includes('getLayerImageKey(layer)'), 'the app must use the shared layer image identity helper');
+assert.ok(app.includes('cached.layerIdentity===layerIdentity'), 'cached layer coordinate identity must be invalidated when the manifest layer hash or dimensions change');
+assert.ok(app.includes('layerIdentity=layer?(window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||\'\'):'''), 'layer cache entries must retain the complete manifest-derived identity');
 assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
 assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点位"), 'legacy point warning must remain visible even when current-image points exist');
 assert.ok(app.includes("p.coordinateImageKey.length>2048"), 'workspace imports must cap image identity field size');
