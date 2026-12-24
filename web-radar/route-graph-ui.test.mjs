@@ -137,6 +137,9 @@ test('base-map graph nodes retain their own image identity while a floor layer i
  assert.match(html,/coordinateImageKeyForImage\(img,mapName,null\)/);
  assert.match(html,/if\(activeLayer\(\)\)\{ensureBaseCoordinateImageKey\(state\.map\);return ''\}/);
  assert.match(html,/baseCoordinateImageKeys\.set\(mapName,key\)/);
+ assert.match(html,/baseCoordinateImageSources\.get\(mapName\)===source/);
+ assert.match(html,/currentSource!==source\?'':coordinateImageKeyForImage/);
+ assert.match(html,/baseCoordinateImageSources\.delete\(state\.map\)/);
  assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
 });
 
