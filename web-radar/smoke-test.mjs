@@ -1137,6 +1137,10 @@ try {
   invalidPendingGraphWorkspace.maps['零号大坝'].pendingRouteGraphEdges[0].mode='confidential';
   const invalidPendingGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-pending-route-graph-edge-test',baseRevision:7,state:invalidPendingGraphWorkspace})});
   assert.equal(invalidPendingGraphSave.status,400,'server must reject deferred route graph edges without a matching graph identity');
+  const malformedPendingGraphWorkspace=JSON.parse(JSON.stringify(pendingGraphWorkspace));
+  malformedPendingGraphWorkspace.maps['零号大坝'].pendingRouteGraphEdges=[null];
+  const malformedPendingGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'malformed-pending-route-graph-edge-test',baseRevision:8,state:malformedPendingGraphWorkspace})});
+  assert.equal(malformedPendingGraphSave.status,400,'server must reject null deferred route graph records without crashing');
   const staleGraphWorkspace=JSON.parse(JSON.stringify(graphWorkspace));
   staleGraphWorkspace.maps['零号大坝'].routeGraphs[0].nodes[0].coordinateImageKey='stale-image-identity';
   const staleGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'stale-route-graph-test',baseRevision:6,state:staleGraphWorkspace})});
