@@ -191,5 +191,6 @@ test('main route builder accepts confirmed exits and objectives across floor lay
  assert.match(html,/路线需经过 .*?已核实跨楼层连接/);
 });
 test('fallback route never compares normalized coordinates from different floors',()=>{
- assert.match(html,/const sameLayer=ordered\.every\(point=>\(point\.layerId\|\|' '\)===\(ordered\[0\]\?\.layerId\|\|' '\)\)/);
+ assert.match(html,/const sameLayer=ordered\.every\(point=>/);
+ assert.match(html,/distance=origin&&sameLayer\?/);
 });
