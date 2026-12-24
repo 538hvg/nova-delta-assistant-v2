@@ -192,7 +192,8 @@ test('main route builder accepts confirmed exits and objectives across floor lay
 });
 test('fallback route never compares normalized coordinates from different floors',()=>{
  assert.match(html,/const sameLayer=ordered\.every\(point=>/);
- assert.match(html,/distance=origin&&sameLayer\?/);
+ assert.match(html,/if\(!sameLayer\)\{state\.route=\[\];state\.routePath=\[\]/);
+ assert.match(html,/const distance=origin\?window\.NovaRoutePlanner\.routeLength\(origin,ordered\):null/);
 });
 
 test('overview fallback images are not accepted as base-map coordinate identities',()=>{
