@@ -468,6 +468,7 @@ async function refreshMapAssetStatus(){try{const response=await fetch('/api/map-
 function loadImage(){
  const generation=++imageLoadGeneration,layer=activeLayer(),src=layer?layer.image:(current().image||MAP_ASSETS[state.map]);
  image=null;
+ if(!layer)current().baseCoordinateImageKey='';
  if(layer)layerImageLoadState='pending';else layerImageLoadState='none';
  const fail=(message)=>{
   if(generation!==imageLoadGeneration)return;
