@@ -89,13 +89,21 @@ const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-le
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
- assert.equal(report.sourceCount,133);
+ assert.equal(report.sourceCount,137);
  assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
  assert.ok(report.warnings.some(x=>x.includes('不构成独立来源')));
  assert.equal(report.byMap['零号大坝'].total,30);
  assert.ok(researchLeads.leads.some(x=>x.id==='zero-card-admin-1f-unspecified-desk'&&x.coordinateStatus==='not-mapped'));
+ const baseline=researchLeads.containerBaselineAudit;
+ assert.equal(baseline.status,'reference-only-not-imported');
+ assert.equal(baseline.maps['长弓溪谷'].containerTypes.length,28);
+ assert.deepEqual(Object.values(baseline.maps['长弓溪谷'].branchCounts),[414,409,418,413]);
+ assert.equal(Object.keys(baseline.maps['长弓溪谷'].typeCounts).length,28);
+ assert.equal(baseline.maps['巴克什'].coordinateImportAllowed,false);
+ assert.equal(baseline.maps['航天基地'].coordinateImportAllowed,false);
+ assert.equal(baseline.maps['AZ3核电站'].coordinateImportAllowed,false);
 });
 test('research leads reject coordinate fields and invalid source references',()=>{
  const bad={...researchLeads,leads:[{...researchLeads.leads[0],x:0.4,sourceIds:['missing-source']}]};
