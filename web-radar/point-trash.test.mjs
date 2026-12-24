@@ -84,10 +84,12 @@ test('bulk recycle restore resolves a shared route edge after both endpoints ret
  assert.deepEqual(map.routeGraphs[0].edgeTombstones,[]);
 });
 test('restore refuses graph nodes bound to an obsolete image identity',()=>{
- const map={points:[{id:'a'}],routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'new-image'},nodes:[],edges:[],edgeTombstones:[]}]};
- const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'old-image',source:'test'},edges:[]}]};
+ const map={points:[{id:'a'},{id:'b'}],routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'new-image'},nodes:[{id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'new-image',source:'test'}],edges:[],edgeTombstones:[{id:'ab',deletedAt:1}]}]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'old-image',source:'test'},edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}]}]};
  const restored=restorePointRelations({map,point:{id:'a'},relations});
- assert.deepEqual(restored.routeGraphs[0].nodes,[]);
+ assert.deepEqual(restored.routeGraphs[0].nodes.map(node=>node.id),['b']);
+ assert.deepEqual(restored.routeGraphs[0].edges,[]);
+ assert.equal(restored.pendingRouteGraphEdges.length,0);
 });
 test('purge removes pending graph edges and references from other recycle records',()=>{
  const map={pendingRouteGraphEdges:[{map:'m',mode:'normal',season:'S',edge:{id:'ab',from:'a',to:'b'}},{map:'m',mode:'normal',season:'S',edge:{id:'xy',from:'x',to:'y'}}],pointTombstones:[{id:'b',relations:{routeGraphs:[{edges:[{id:'ab',from:'a',to:'b'},{id:'bc',from:'b',to:'c'}]}]}}]};
