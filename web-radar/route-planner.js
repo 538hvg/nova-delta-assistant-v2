@@ -89,7 +89,7 @@
       const cost=edge.cost;
       if(!Number.isFinite(cost)||cost<0||cost>100000)continue;
       edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id});
-      edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id});
+      if(edge.oneWay!==true)edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id});
     }
     const costs=new Map([[startId,0]]),previous=new Map(),visited=new Set();
     while(true){
