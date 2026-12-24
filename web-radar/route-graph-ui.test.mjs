@@ -125,9 +125,9 @@ test('automatic route planning rejects stale base or unavailable floor images be
 test('route graph editor rejects stale base and floor image identities before loading',()=>{
  assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
  assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
- assert.match(html,/current\(\)\.baseCoordinateImageKey\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
- assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=currentCoordinateImageKey\(\)/);
- assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=''/);
+ assert.match(html,/baseCoordinateImageKeys\.get\(state\.map\)\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
+ assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
+ assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
