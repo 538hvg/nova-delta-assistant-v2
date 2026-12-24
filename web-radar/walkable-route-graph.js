@@ -137,7 +137,7 @@ function findPath(graph, startId, endId, expected) {
     nodes,
     edges,
     totalCost:costs.get(endId),
-    warnings:edges.filter(edge=>(edge.dangerPenalty||0)>0).map(edge=>({edgeId:edge.id,type:'danger',penalty:edge.dangerPenalty}))
+    warnings:edges.flatMap(edge=>{const warnings=[];if((edge.dangerPenalty||0)>0)warnings.push({edgeId:edge.id,type:'danger',penalty:edge.dangerPenalty});if(edge.kind==='transition'){const from=nodeById.get(edge.from),to=nodeById.get(edge.to);warnings.push({edgeId:edge.id,type:'floor-transition',fromLayer:LAYERS(from.layerId),toLayer:LAYERS(to.layerId),source:edge.source||null})}return warnings})
   };
 }
 
