@@ -76,6 +76,32 @@
       return {...graph,nodes,edges,edgeTombstones};
     }).slice(-18);
   }
+  function mergePendingRouteGraphEdges(localPending,remotePending,routeGraphs){
+    const graphs=new Map((Array.isArray(routeGraphs)?routeGraphs:[]).map(graph=>[graphIdentity(graph),graph]));
+    const records=new Map();
+    for(const item of [...(Array.isArray(remotePending)?remotePending:[]),...(Array.isArray(localPending)?localPending:[])]){
+      if(!item||typeof item!=='object'||!item.map||!item.mode||!item.season||!item.edge||typeof item.edge.id!=='string'||!item.edge.id)continue;
+      const key=graphIdentity(item)+'::'+item.edge.id,previous=records.get(key);
+      const stamp=Number.isFinite(item.edge.updatedAt)?item.edge.updatedAt:0;
+      const previousStamp=Number.isFinite(previous?.edge?.updatedAt)?previous.edge.updatedAt:0;
+      if(!previous||stamp>=previousStamp)records.set(key,item);
+    }
+    const pending=[];
+    for(const item of records.values()){
+      const graph=graphs.get(graphIdentity(item));
+      if(!graph)continue;
+      const edge=item.edge;
+      const tombstone=(Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[]).find(value=>value.id===edge.id);
+      if(tombstone&&(Number.isFinite(edge.updatedAt)?edge.updatedAt:0)<=tombstone.deletedAt)continue;
+      const nodes=new Set((Array.isArray(graph.nodes)?graph.nodes:[]).map(node=>node.id));
+      if(nodes.has(edge.from)&&nodes.has(edge.to)){
+        graph.edges=Array.isArray(graph.edges)?graph.edges:[];
+        if(!graph.edges.some(value=>value.id===edge.id))graph.edges.push(edge);
+        graph.edgeTombstones=(Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[]).filter(value=>value.id!==edge.id);
+      }else pending.push(item);
+    }
+    return pending;
+  }
   function raidSessionStamp(map){
     const stored=map?.raidSessionUpdatedAt;
     if(Number.isFinite(stored)&&stored>0)return stored;
@@ -126,10 +152,12 @@
           const pointIds=new Set(mergedPoints.points.map(point=>point.id));
           const mergedTransitions=mergeIdentifiedRecords(localMap.transitions,remoteMap.transitions,localMap.transitionTombstones,remoteMap.transitionTombstones);
           const transitions=mergedTransitions.items.filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to));
+          const routeGraphs=mergeRouteGraphs(localMap.routeGraphs,remoteMap.routeGraphs,pointIds,mergedPoints.pointTombstones);
+          const pendingRouteGraphEdges=mergePendingRouteGraphEdges(localMap.pendingRouteGraphEdges,remoteMap.pendingRouteGraphEdges,routeGraphs);
           maps[name]={...remoteMap,...localMap,...mergedPoints,
             raidExitHistory:mergeRaidExitHistory(localMap.raidExitHistory,remoteMap.raidExitHistory),
             transitions,transitionTombstones:mergedTransitions.tombstones,
-            routeGraphs:mergeRouteGraphs(localMap.routeGraphs,remoteMap.routeGraphs,pointIds,mergedPoints.pointTombstones),
+            routeGraphs,pendingRouteGraphEdges,
             ...chooseRaidSession(localMap,remoteMap,pointIds,mergedPoints.points)};
         }else maps[name]=localMap;
       }
@@ -137,5 +165,5 @@
     const activeMapIsDirty=Array.from(dirtyMapNames||[]).includes(local.map);
     return {...remote,map:activeMapIsDirty?local.map:remote.map,maps};
   }
-  root.NovaWorkspaceMerge={mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs,chooseRaidSession};
+  root.NovaWorkspaceMerge={mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs,mergePendingRouteGraphEdges,chooseRaidSession};
 })(typeof globalThis!=='undefined'?globalThis:this);
