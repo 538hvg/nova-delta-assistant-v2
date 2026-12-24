@@ -74,3 +74,20 @@ test('allows supercritical floor graphs only on AZ3',()=>{
  assert.equal(az3.graph.mode,'supercritical');
  assert.throws(()=>build({map:'零号大坝',mode:'supercritical',season:'S12',points,transitions:[],imageKeys}),/invalid floor transition graph input/);
 });
+
+test('supports a verified connector between the full-map base layer and a physical floor',()=>{
+ const baseAndFloor=[
+  {id:'outside',x:.25,y:.3,layerId:null,coordinateImageKey:'img:base',source:'verified-base'},
+  {id:'inside',x:.4,y:.5,layerId:'L1',coordinateImageKey:'img:L1',source:'verified-floor'}
+ ];
+ const keys={'':'img:base',L1:'img:L1'};
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:baseAndFloor,
+  transitions:[{id:'building-entry',from:'outside',to:'inside',kind:'passage',cost:1.5,verified:true}],
+  imageKeys:keys});
+ assert.equal(graph.nodes.length,2);
+ assert.equal(graph.edges.length,1);
+ assert.equal(graph.edges[0].kind,'transition');
+ const result=route.findPath(graph,'outside','inside',{map:'零号大坝',mode:'normal',season:'S12',imageKeys:keys});
+ assert.deepEqual(result.nodes.map(node=>node.id),['outside','inside']);
+ assert.equal(result.totalCost,1.5);
+});
