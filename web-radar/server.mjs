@@ -227,6 +227,21 @@ function validWorkspace(state) {
         graphKeys.add(key);
       }
     }
+    if (map.pendingRouteGraphEdges != null) {
+      if (!Array.isArray(map.pendingRouteGraphEdges) || map.pendingRouteGraphEdges.length > 60000) return false;
+      const pendingKeys = new Set();
+      for (const item of map.pendingRouteGraphEdges) {
+        const graph = (map.routeGraphs || []).find(candidate => candidate.map === name && candidate.mode === item?.mode && candidate.season === item?.season);
+        const edge = item?.edge;
+        const key = item?.mode + '::' + item?.season + '::' + edge?.id;
+        if (!graph || typeof item.mode !== 'string' || typeof item.season !== 'string' ||
+            !edge || typeof edge.id !== 'string' || !edge.id || edge.id.length > 128 ||
+            typeof edge.from !== 'string' || typeof edge.to !== 'string' || !edge.from || !edge.to || edge.from === edge.to ||
+            !['walk','transition'].includes(edge.kind) || typeof edge.verified !== 'boolean' ||
+            !Number.isFinite(edge.cost) || edge.cost <= 0 || edge.cost > 100000 || pendingKeys.has(key)) return false;
+        pendingKeys.add(key);
+      }
+    }
     if (requiresVerifiedGraph) {
       if (!map.routePath?.length) return false;
       const routePathIds = map.routePath;
