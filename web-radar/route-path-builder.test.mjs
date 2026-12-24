@@ -125,6 +125,7 @@ test('automatic route eligibility rejects unverified, community, legacy, and mis
  assert.equal(check(eligible,{layerId:'L1',mode:'normal'}),false);
  assert.equal(check(eligible,{imageKey:'image-a',mode:'normal'}),false);
  assert.equal(check(eligible,{imageKey:'image-a',layerId:'L1'}),false);
+ assert.equal(check({...eligible,layerId:''},{imageKey:'image-a',layerId:'',mode:'normal'}),true,'the base map is a valid coordinate layer when its image identity is exact');
 });
 
 test('road-aware routing rejects target points bound to stale floor image or mode',()=>{
