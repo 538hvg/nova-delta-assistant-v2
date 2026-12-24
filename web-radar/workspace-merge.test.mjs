@@ -33,7 +33,7 @@ test('dirty-map merge preserves missing local maps and never mutates either work
   assert.deepEqual(merged.maps['零号大坝'].routeGraphs[0].edges.map(edge=>edge.id).sort(),['local-edge','remote-edge']);
   assert.deepEqual(merged.maps['长弓溪谷'].points.map(point=>point.id),['local-longbow']);
   assert.deepEqual(merged.maps['航天基地'].points.map(point=>point.id),['remote-space']);
-  assert.equal(merged.map,'航天基地','a clean remote-selected map remains selected');
+  assert.equal(merged.map,'零号大坝','the locally selected map remains selected while it is dirty');
   assert.equal(JSON.stringify(local),beforeLocal,'local workspace must remain immutable');
   assert.equal(JSON.stringify(remote),beforeRemote,'remote workspace must remain immutable');
 });
