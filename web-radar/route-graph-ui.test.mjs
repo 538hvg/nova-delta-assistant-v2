@@ -236,7 +236,8 @@ test('switching floors preserves a current verified cross-floor route path',()=>
  const end=html.indexOf("$('mapFile').onchange=",start);
  const handler=html.slice(start,end);
  assert.match(handler,/keepCrossFloorPath=!!selectedGraph&&routeGraphMatchesCurrentImages\(selectedGraph\)/);
- assert.match(handler,/if\(!keepCrossFloorPath\)state\.routePath=\[\]/);
+ assert.match(handler,/if\(!keepCrossFloorPath\)\{state\.routePath=\[\];liveRoutePathSuppressed=true;current\(\)\.routePathSuppressed=true;\}/);
+  assert.match(handler,/keepCrossFloorPath\?'楼层已切换；跨楼层路线目标和已核实导航路径已保留/);
  assert.doesNotMatch(handler,/routeForLayer\(state\.route/);
 });
 test('workspace validation accepts cross-floor routes only with a matching verified graph path',()=>{
