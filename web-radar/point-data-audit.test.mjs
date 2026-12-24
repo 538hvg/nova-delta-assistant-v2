@@ -164,3 +164,20 @@ test('missing publication dates are undated, while impossible calendar dates are
  assert.equal(sources.find(x=>x.sourceId===copy.sources[0].id).status,'undated');
  assert.equal(sources.find(x=>x.sourceId===copy.sources[1].id).status,'invalidDate');
 });
+
+test('six-map resource research coverage reports category gaps without promoting leads to POIs',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ const coverage=report.resourceResearchCoverage;
+ assert.deepEqual(coverage.categories,['valuable','container','card']);
+ assert.equal(coverage.maps['零号大坝'].total,30);
+ assert.deepEqual(coverage.maps['零号大坝'].byCategory,{valuable:12,container:7,card:11,uncategorized:0});
+ assert.deepEqual(coverage.maps['长弓溪谷'].byCategory,{valuable:0,container:0,card:10,uncategorized:0});
+ assert.deepEqual(coverage.maps['巴克什'].byCategory,{valuable:13,container:0,card:1,uncategorized:0});
+ assert.deepEqual(coverage.maps['航天基地'].byCategory,{valuable:10,container:0,card:8,uncategorized:0});
+ assert.deepEqual(coverage.maps['潮汐监狱'].byCategory,{valuable:33,container:25,card:20,uncategorized:0});
+ assert.deepEqual(coverage.maps['AZ3核电站'].byCategory,{valuable:21,container:0,card:29,uncategorized:0});
+ assert.ok(coverage.gaps.some(gap=>gap.map==='长弓溪谷'&&gap.category==='valuable'));
+ assert.ok(coverage.gaps.some(gap=>gap.map==='AZ3核电站'&&gap.category==='container'));
+ assert.ok(coverage.maps['AZ3核电站'].unmapped===50);
+ assert.match(coverage.disclaimer,/不是正式资源点数量/);
+});
