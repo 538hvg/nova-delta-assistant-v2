@@ -129,6 +129,24 @@ function auditResearchLeads(dataset){
  const leadFreshnessByMap={};for(const name of MAP_NAMES)leadFreshnessByMap[name]={leads:0,withCurrentSource:0,preSeasonOnly:0,mixedPreAndCurrent:0,undatedOnly:0,missingSourceDates:0,reviewBlocked:0};
  for(const item of leadSourceFreshness){const row=leadFreshnessByMap[item.map];if(!row)continue;row.leads++;if(item.counts.currentSeason)row.withCurrentSource++;if(item.counts.preSeason&&!item.counts.currentSeason)row.preSeasonOnly++;if(item.hasMixedSeasonSources)row.mixedPreAndCurrent++;if(item.counts.undated&&!item.counts.preSeason&&!item.counts.currentSeason)row.undatedOnly++;if(item.counts.undated||item.counts.invalidDate)row.missingSourceDates++;if(item.requiresCurrentReview)row.reviewBlocked++;}
  const sourceFreshnessAudit={cutoff:seasonCutoff,season:dataset.currentSeason&&dataset.currentSeason.season||'unknown',counts:sourceFreshnessCounts,total:sourceFreshnessDetails.length,sources:sourceFreshnessDetails,leadSourceFreshness,byMap:leadFreshnessByMap,disclaimer:'来源发布日期仅用于时效分层；日期新不代表内容正确、点位存在或坐标已验证。未登记日期不会推断为当前赛季。'};
+ const expectedResearchCategories=['valuable','container','card'];
+ const resourceResearchCoverage={categories:expectedResearchCategories,maps:{}};
+ for(const mapName of MAP_NAMES){
+  const row={total:0,byCategory:{valuable:0,container:0,card:0,uncategorized:0},unmapped:0,withConflicts:0,missingAreaOrFloor:0,missingPositionDescription:0};
+  resourceResearchCoverage.maps[mapName]=row;
+ }
+ for(const lead of dataset.leads){
+  const row=resourceResearchCoverage.maps[lead.map];if(!row)continue;
+  row.total++;
+  const category=expectedResearchCategories.includes(lead.category)?lead.category:'uncategorized';
+  row.byCategory[category]++;
+  if(lead.coordinateStatus!=='mapped')row.unmapped++;
+  if(Array.isArray(lead.conflicts)&&lead.conflicts.length)row.withConflicts++;
+  if(!lead.area||!lead.floor)row.missingAreaOrFloor++;
+  if(!lead.positionDescription)row.missingPositionDescription++;
+ }
+ resourceResearchCoverage.gaps=MAP_NAMES.flatMap(mapName=>expectedResearchCategories.filter(category=>resourceResearchCoverage.maps[mapName].byCategory[category]===0).map(category=>({map:mapName,category})));
+ resourceResearchCoverage.disclaimer='此处统计的是 research-only 文字线索，不是正式资源点数量，也不代表地图该类别已覆盖完整；类别为零表示当前线索库没有登记该类候选，必须结合国服当前赛季资料继续查漏。';
  const normalizeReviewText=value=>String(value||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
  const collectGroups=(keyOf)=>{const groups=new Map();for(const lead of dataset.leads){const key=keyOf(lead);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(lead);}return [...groups.entries()].filter(([,items])=>items.length>1).map(([key,items])=>({key,leadIds:items.map(item=>item.id),maps:[...new Set(items.map(item=>item.map))]}));};
  const repeatedAreaFloorGroups=collectGroups(lead=>{const area=normalizeReviewText(lead.area),floor=normalizeReviewText(lead.floor);return area&&floor?[lead.map,area,floor].join('|'):'';});
@@ -140,7 +158,7 @@ function auditResearchLeads(dataset){
  for(const group of repeatedDescriptionGroups)warnings.push('同地图位置描述重复，需核实是否为泛化描述：'+group.leadIds.join('、'));
  if(unresolvedLocationLeads.length)warnings.push('存在区域/楼层/位置描述字段不完整的线索：'+unresolvedLocationLeads.join('、'));
  if(dataset.purpose&& !/unverified|not coordinates|未核验|非坐标/i.test(dataset.purpose))warnings.push('研究线索用途说明建议明确标注为未核验、非坐标资料');
- return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,canonicalUrlGroups,sourceDomainGroups,independenceClusters,repeatedAreaFloorGroups,repeatedDescriptionGroups,conflictLeads,seasonReviewStatuses,unresolvedLocationLeads,sourceFreshnessAudit,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
+ return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,canonicalUrlGroups,sourceDomainGroups,independenceClusters,repeatedAreaFloorGroups,repeatedDescriptionGroups,conflictLeads,seasonReviewStatuses,unresolvedLocationLeads,sourceFreshnessAudit,resourceResearchCoverage,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
 }
 root.NovaPointDataAudit={auditPointCatalog,auditResearchLeads,MAP_NAMES};
 })(typeof globalThis!=='undefined'?globalThis:this);
