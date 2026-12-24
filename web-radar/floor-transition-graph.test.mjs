@@ -25,6 +25,20 @@ test('unverified or zero-cost transitions never become automatic edges',()=>{
  assert.equal(graph.edges.length,0);
  assert.deepEqual(skipped,['zero']);
 });
+test('preserves one-way direction and rejects malformed direction metadata',()=>{
+ const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[
+  {id:'up-only',from:'a',to:'b',kind:'stairs',cost:2,verified:true,oneWay:true},
+  {id:'bad-direction',from:'a',to:'b',kind:'elevator',cost:2,verified:true,oneWay:'true'}
+ ],imageKeys});
+ assert.equal(graph.edges.length,1);
+ assert.equal(graph.edges[0].oneWay,true);
+ assert.deepEqual(skipped,['bad-direction']);
+ const forward=route.findPath(graph,'a','b',{map:'零号大坝',mode:'normal',season:'S12',imageKeys});
+ const reverse=route.findPath(graph,'b','a',{map:'零号大坝',mode:'normal',season:'S12',imageKeys});
+ assert.deepEqual(forward.nodes.map(n=>n.id),['a','b']);
+ assert.equal(reverse,null);
+});
+
 test('keeps valid same-floor walk edges from existing graph',()=>{
  const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-ac',from:'a',to:'c',kind:'walk',verified:true,cost:.4}]};
  const withC=[...points,{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
