@@ -221,7 +221,8 @@ test('route graph sync includes verified points across every available floor and
 });
 
 test('route loading and cross-floor building await the independent base image identity',()=>{
- assert.match(html,/\$\('routeGraphLoad'\)\.onclick=async\(\)=>\{[^}]*await ensureBaseCoordinateImageKey\(state\.map\)/);
+ assert.match(html,/\$\('routeGraphLoad'\)\.onclick=async\(\)=>/);
+ assert.match(html,/if\(activeLayer\(\)\)await ensureBaseCoordinateImageKey\(state\.map\);const graph=selectedRouteGraph\(\)/);
  assert.match(html,/\$\('layerRouteBuild'\)\.onclick=async\(\)=>\{[\s\S]*?await ensureBaseCoordinateImageKey\(state\.map\)/);
 });
 test('switching floors preserves a current verified cross-floor route path',()=>{
