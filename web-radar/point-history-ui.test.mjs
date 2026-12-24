@@ -89,3 +89,12 @@ test('importing a workspace resets undo history even when the previous map was d
  assert.match(handler,/state=v;state\.map=state\.map\|\|'零号大坝';if\(pointHistory\)\{pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
  assert.doesNotMatch(handler,/dirtyMapNames\.has\(state\.map\)/);
 });
+
+test('workspace import marks every imported map dirty for realtime conflict preservation',()=>{
+ const handler=html.slice(html.indexOf("$('dataFile').onchange="),html.indexOf("$('runPointDataAudit').onclick="));
+ const clear=handler.indexOf('dirtyMapNames.clear()');
+ const mark=handler.indexOf('for(const name of Object.keys(state.maps||{}))dirtyMapNames.add(name)');
+ const history=handler.indexOf('pointHistory.reset(pointHistorySnapshot())');
+ const sync=handler.indexOf('scheduleSync()');
+ assert.ok(clear>=0&&mark>clear&&history>mark&&sync>history,'replace stale dirty flags with all imported maps before scheduling sync');
+});
