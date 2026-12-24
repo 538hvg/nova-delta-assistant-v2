@@ -163,7 +163,7 @@ function validWorkspace(state) {
         (point.mode == null || ['all','normal','confidential','classified','supercritical'].includes(point.mode)) &&
         (point.mode !== 'supercritical' || name === 'AZ3核电站') &&
         (point.floor == null || (typeof point.floor === 'string' && point.floor.length <= 80)) &&
-        (point.layerId == null || (typeof point.layerId === 'string' && point.layerId.length > 0 && point.layerId.length <= 128 &&
+        (point.layerId == null || point.layerId === '' || (typeof point.layerId === 'string' && point.layerId.length > 0 && point.layerId.length <= 128 &&
           layerById.get(point.layerId)?.map === name)) &&
         (point.subtype == null || (typeof point.subtype === 'string' && point.subtype.length <= 120)) &&
         (point.condition == null || (typeof point.condition === 'string' && point.condition.length <= 240)) &&
