@@ -104,3 +104,14 @@ test('research lead audit exposes source, location, description, and version-con
    group.leadIds.filter(id=>id.startsWith('tide-')).length===2);
  assert.ok(tideGeneric,'the two generic Tide Prison desk descriptions must remain a separate review cluster');
 });
+
+test('source identity audit canonicalizes URLs and never treats same-cluster reports as independent',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ assert.ok(report.canonicalUrlGroups.some(group=>group.sourceIds.includes('cn-official-patch-2026-11-26')&&group.sourceIds.includes('cn-official-patch-2026-12-03')));
+ assert.ok(report.sourceDomainGroups.some(group=>group.domain==='steamcommunity.com'&&group.count>=3));
+ const cluster=report.independenceClusters.find(group=>group.clusterId==='zero-dam-plasma-four-location-reports');
+ assert.ok(cluster);
+ assert.equal(cluster.sourceIds.length,5);
+ assert.equal(cluster.declaredIndependence,'not_established');
+ assert.ok(report.warnings.some(message=>message.includes('独立性尚未建立')));
+});
