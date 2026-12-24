@@ -1164,9 +1164,9 @@ try {
     points:[{id:'sc-loot',name:'超临界候选点',type:'loot',x:.25,y:.25,mode:'supercritical',coordinateImageKey:supercriticalImageKey,source:'smoke-test',verification:'verified'}],
     routeGraphs:[supercriticalGraph]
   }}};
-  const supercriticalSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'az3-supercritical-smoke-test',baseRevision:6,state:supercriticalWorkspace})});
+  const supercriticalSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'az3-supercritical-smoke-test',baseRevision:7,state:supercriticalWorkspace})});
   assert.equal(supercriticalSave.status,200,'server should accept AZ3 Supercritical points and route graphs');
-  const wrongMapSupercritical=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'wrong-map-supercritical-smoke-test',baseRevision:7,state:{map:'零号大坝',maps:{'零号大坝':{image:null,route:[],player:null,points:[{id:'wrong-sc-point',name:'错误地图超临界点',type:'loot',x:.2,y:.2,mode:'supercritical',source:'smoke-test'}]}}}})});
+  const wrongMapSupercritical=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'wrong-map-supercritical-smoke-test',baseRevision:8,state:{map:'零号大坝',maps:{'零号大坝':{image:null,route:[],player:null,points:[{id:'wrong-sc-point',name:'错误地图超临界点',type:'loot',x:.2,y:.2,mode:'supercritical',source:'smoke-test'}]}}}})});
   assert.equal(wrongMapSupercritical.status,400,'server must reject Supercritical points outside AZ3');
 
   const baseImageKey='longbow-base-image-sha256',floorImageKey='longbow-radar-1f-image-sha256';
@@ -1188,14 +1188,14 @@ try {
     transitions:[{id:'base-to-floor',from:'outside-entry',to:'inside-entry',kind:'passage',cost:1.5,verified:true}],
     routeGraphs:[crossFloorGraph]
   }}};
-  const crossFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'verified-cross-floor-route-test',baseRevision:7,state:crossFloorWorkspace})});
+  const crossFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'verified-cross-floor-route-test',baseRevision:8,state:crossFloorWorkspace})});
   assert.equal(crossFloorSave.status,200,'server should accept a cross-floor route backed by matching verified points and graph edges');
   const crossFloorLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
   assert.deepEqual(crossFloorLoaded.state.maps['长弓溪谷'].routePath,['outside-entry','inside-entry'],'verified cross-floor path should survive synchronization');
   const missingGraphWorkspace=JSON.parse(JSON.stringify(crossFloorWorkspace));
   missingGraphWorkspace.maps['长弓溪谷'].route=['inside-entry'];
   missingGraphWorkspace.maps['长弓溪谷'].routeGraphs=[];
-  const missingGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-cross-floor-graph-test',baseRevision:8,state:missingGraphWorkspace})});
+  const missingGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-cross-floor-graph-test',baseRevision:9,state:missingGraphWorkspace})});
   assert.equal(missingGraphSave.status,400,'server must reject a cross-floor path without its verified graph even when route targets share one floor');
 
 
