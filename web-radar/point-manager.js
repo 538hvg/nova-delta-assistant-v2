@@ -10,8 +10,10 @@
       if(category!=='all'&&(point.category||'other')!==category)return false;
       if(verification!=='all'&&(point.verification||'unverified')!==verification)return false;
       if(!query)return true;
-      const haystack=normalize([point.name,point.type,point.category,point.spawnBehavior,point.mode,point.floor,point.subtype,point.condition,point.source,point.verification,point.layerName].join(' '));
-      return haystack.includes(query);
+      const searchableFields=['id','name','type','category','spawnBehavior','mode','floor','subtype','condition','source','sourceTitle','sourceUrl','verification','layerName','building','location','room','description','notes','remark','remarks','detail','itemName','lootName','resourceName','alias','aliases','accessMethod','entryMethod'];
+      const values=[];
+      for(const key of searchableFields){const value=point[key];if(typeof value==='string'||typeof value==='number')values.push(String(value));else if(Array.isArray(value))values.push(...value.filter(item=>typeof item==='string'||typeof item==='number').map(String));}
+      return normalize(values.join(' ')).includes(query);
     });
   }
   root.NovaPointManager={filterPoints,normalize};
