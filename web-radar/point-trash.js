@@ -22,6 +22,6 @@
   for(const edge of candidates){if(!edge||edge.from==null||edge.to==null)continue;const key=edgeKey(edge);if(seen.has(key)||activeKeys.has(key))continue;seen.add(key);if(pointIds.has(edge.from)&&pointIds.has(edge.to)){transitions.push(clone(edge));activeKeys.add(key)}else nextPending.push(clone(edge))}
   return {visitedPointIds,transitions,pendingPointTransitions:nextPending,route:nextRoute,routePath:nextRoutePath,player:relations.player?clone(relations.player):player};
  }
- function purgePointRelations(map={},pointId){return {...map,pendingPointTransitions:(Array.isArray(map.pendingPointTransitions)?map.pendingPointTransitions:[]).filter(edge=>edge.from!==pointId&&edge.to!==pointId)}}
+ function purgePointRelations(map={},pointId){const keep=edge=>edge.from!==pointId&&edge.to!==pointId;return {...map,pendingPointTransitions:(Array.isArray(map.pendingPointTransitions)?map.pendingPointTransitions:[]).filter(keep),pointTombstones:(Array.isArray(map.pointTombstones)?map.pointTombstones:[]).map(item=>({...item,relations:{...(item.relations||{}),transitions:(Array.isArray(item.relations?.transitions)?item.relations.transitions:[]).filter(keep)}}))}}
  return {capturePointRelations,restorePointRelations,purgePointRelations};
 });
