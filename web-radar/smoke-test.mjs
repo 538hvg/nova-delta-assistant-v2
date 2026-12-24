@@ -1157,5 +1157,6 @@ try {
   await rm(dataDir, { recursive: true, force: true });
 }
 
-assert.ok(html.includes('current().pendingPointTransitions=(current().pendingPointTransitions||[]).filter(edge=>edge.from!==p.id&&edge.to!==p.id)'),'single point deletion must move incident pending transitions into the point tombstone instead of leaving dangling edges');
-assert.ok(html.includes('current().pendingPointTransitions=(current().pendingPointTransitions||[]).filter(edge=>!ids.has(edge.from)&&!ids.has(edge.to))'),'bulk point deletion must remove incident pending transitions after preserving them in tombstones');
+const pointEditorHtml=await readFile(path.join(root,'index.html'),'utf8');
+assert.ok(pointEditorHtml.includes('current().pendingPointTransitions=(current().pendingPointTransitions||[]).filter(edge=>edge.from!==p.id&&edge.to!==p.id)'),'single point deletion must move incident pending transitions into the point tombstone instead of leaving dangling edges');
+assert.ok(pointEditorHtml.includes('current().pendingPointTransitions=(current().pendingPointTransitions||[]).filter(edge=>!ids.has(edge.from)&&!ids.has(edge.to))'),'bulk point deletion must remove incident pending transitions after preserving them in tombstones');
