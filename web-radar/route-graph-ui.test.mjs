@@ -177,3 +177,19 @@ test('route status separates dangerous edges from verified floor transitions',()
  assert.match(html,/result\.warnings\.filter\(w=>w\.type==='floor-transition'\)\.length/);
  assert.match(html,/已核实跨楼层连接/);
 });
+
+test('main route selection includes only verified points bound to available map and floor images',()=>{
+ assert.match(html,/function verifiedRoutePoints\(mode=/);
+ assert.match(html,/baseCoordinateImageKeys\.get\(state\.map\)\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
+ assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
+ assert.match(html,/isVerifiedRoutePoint\(point,\{imageKey,layerId,mode\}\)===true/);
+});
+test('main route builder accepts confirmed exits and objectives across floor layers',()=>{
+ assert.match(html,/const layerPoints=verifiedRoutePoints\(raidExitIdentity\(\)\.mode\)/);
+ assert.match(html,/validateRaidExitContext\(context,\{\.\.\.identity,points:verifiedRoutePoints\(identity\.mode\)\}\)/);
+ assert.match(html,/const ordered=\[\.\.\.targets,endpoint\]/);
+ assert.match(html,/路线需经过 .*?已核实跨楼层连接/);
+});
+test('fallback route never compares normalized coordinates from different floors',()=>{
+ assert.match(html,/const sameLayer=ordered\.every\(point=>\(point\.layerId\|\|' '\)===\(ordered\[0\]\?\.layerId\|\|' '\)\)/);
+});
