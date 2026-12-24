@@ -54,6 +54,7 @@ test('live position rerouting uses the verified A* graph and preserves the old r
  const end=html.indexOf('\n}',start);
  assert.ok(start>=0&&end>start);
  const body=html.slice(start,end);
+ assert.match(body,/routeGraphMatchesCurrentImages\(graph\)/);
  assert.match(body,/findNearestGraphNode\(graph,livePlayer/);
  assert.match(body,/buildRoadAwareObjectiveRoute\(graph,targets,endpoint,snap\.node/);
  assert.match(body,/state\.routePath=nextPath/);
@@ -113,6 +114,13 @@ test('per-raid spawn and extraction selectors exclude points belonging to other 
  assert.match(endpoints,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
 });
 
+
+test('automatic route planning rejects stale base or unavailable floor images before A*',()=>{
+ const start=html.indexOf("const graph=selectedRouteGraph();",html.indexOf("$('routeGenerate').onclick"));
+ const end=html.indexOf("window.NovaRouteGraphStore.validateRouteGraph",start);
+ assert.ok(start>=0&&end>start);
+ assert.match(html.slice(start,end),/routeGraphMatchesCurrentImages\(graph\)/);
+});
 
 test('route graph editor rejects stale base and floor image identities before loading',()=>{
  assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
