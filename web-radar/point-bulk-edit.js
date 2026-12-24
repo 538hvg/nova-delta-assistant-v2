@@ -32,6 +32,7 @@
     const ids=new Set(selectedIds.filter(id=>typeof id==='string'&&id.length));
     if(!ids.size)throw new Error('所选点位 ID 无效');
     const safePatch=normalizePatch(patch);
+    if(safePatch.verification==='verified')throw new Error('批量操作不能将点位标记为已实测；请逐个完成图片身份核对和实测确认');
     const found=new Set();
     let changedCount=0;
     const next=points.map(point=>{
