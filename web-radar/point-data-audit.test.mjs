@@ -86,6 +86,24 @@ test('editor loads and exposes the six-map point data audit',()=>{
 });
 
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
+
+const resourceCoverage=JSON.parse(fs.readFileSync(new URL('./data/resource-category-coverage.json',import.meta.url),'utf8'));
+test('current research snapshots stay synchronized with the source ledger and category totals',()=>{
+ const actualCategoryCounts=researchLeads.leads.reduce((counts,lead)=>{
+  counts[lead.category]=(counts[lead.category]||0)+1;
+  return counts;
+ },{});
+ assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
+ assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
+ assert.equal(researchLeads.snapshot.sourceCount,137);
+ assert.equal(researchLeads.snapshot.leadCount,200);
+ assert.deepEqual(actualCategoryCounts,{card:79,valuable:89,container:32});
+ assert.equal(resourceCoverage.snapshot.sourceCount,researchLeads.sources.length);
+ assert.equal(resourceCoverage.snapshot.leadCount,researchLeads.leads.length);
+ assert.equal(resourceCoverage.existingDatasetSnapshot.sourceCount,researchLeads.sources.length);
+ assert.equal(resourceCoverage.existingDatasetSnapshot.leadCount,researchLeads.leads.length);
+ assert.deepEqual(resourceCoverage.existingDatasetSnapshot.leadCategoryCounts,actualCategoryCounts);
+});
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
