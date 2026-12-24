@@ -30,3 +30,10 @@ test('bulk delete confirms before moving points into recycle bin',()=>{
  assert.match(html,/确定将 '\+targets\.length\+' 个点位移入回收站/);
  assert.match(html,/selectedPointIds\.delete\(point\.id\)/);
 });
+
+test('switching maps saves outgoing data and resets undo history to the new map baseline',()=>{
+ const handler=html.slice(html.indexOf("$('mapSelect').onchange="),html.indexOf("$('layerSelect').onchange="));
+ assert.ok(handler.indexOf('saveCurrent()')<handler.indexOf('state.map=$('), 'save current map before switching');
+ assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\)/);
+ assert.match(html,/function applyPointHistorySnapshot\(snapshot\)\{if\(!snapshot\|\|snapshot\.map!==state\.map\)return false/);
+});
