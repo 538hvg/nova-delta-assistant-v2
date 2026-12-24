@@ -221,6 +221,9 @@ test('workspace validation accepts cross-floor routes only with a matching verif
  assert.doesNotMatch(html,/routeLayers\.size>1\)throw Error\('一条普通路线不能混合不同楼层/);
  assert.match(html,/const pathGraphs=\(m\.routeGraphs\|\|\[\]\)\.filter/);
  assert.match(html,/edge\.verified===true/);
+ assert.match(html,/graph\.mode===m\.raidContext\.mode&&graph\.season===m\.raidContext\.season/);
+ assert.match(html,/point\.verification!=='verified'/);
+ assert.match(html,/point\.coordinateImageKey!==node\.coordinateImageKey/);
  assert.match(html,/跨楼层路线缺少匹配的已核实路网路径/);
 });
 
