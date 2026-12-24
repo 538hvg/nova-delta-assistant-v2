@@ -184,9 +184,9 @@ function validWorkspace(state) {
       }
     }
     if (!map.route.every(id => typeof id === 'string' && id.length <= 128 && pointIds.has(id))) return false;
+    if (map.routePath != null && (!Array.isArray(map.routePath) || map.routePath.length > 20000 || !map.routePath.every(id => typeof id === 'string' && pointIds.has(id)))) return false;
     if (map.visitedPointIds != null && (!Array.isArray(map.visitedPointIds) || map.visitedPointIds.length > 2000 || new Set(map.visitedPointIds).size !== map.visitedPointIds.length || !map.visitedPointIds.every(id => typeof id === 'string' && pointIds.has(id)))) return false;
     const routeLayers = new Set(map.route.map(id => map.points.find(point => point.id === id)?.layerId || ''));
-    if (routeLayers.size > 1) return false;
     if (map.transitions != null) {
       if (!Array.isArray(map.transitions) || map.transitions.length > 1000) return false;
       const pointById = new Map(map.points.map(point => [point.id, point]));
@@ -199,9 +199,10 @@ function validWorkspace(state) {
             (transition.updatedAt != null && (!Number.isFinite(transition.updatedAt) || transition.updatedAt < 0)) ||
             !Number.isFinite(transition.cost) || transition.cost < 0 || transition.cost > 100000) return false;
         const from = pointById.get(transition.from), to = pointById.get(transition.to);
-        if (!from || !to || typeof from.layerId !== 'string' || !from.layerId ||
-            typeof to.layerId !== 'string' || !to.layerId || from.layerId === to.layerId ||
-            layerById.get(from.layerId)?.map !== name || layerById.get(to.layerId)?.map !== name) return false;
+        const fromLayer = from?.layerId == null ? '' : from.layerId, toLayer = to?.layerId == null ? '' : to.layerId;
+        const validTransitionLayer = id => !id || (layerById.get(id)?.map === name && layerById.get(id)?.floor !== '总览' && layerById.get(id)?.building !== '全图总览' && layerById.get(id)?.kind !== 'overview');
+        if (!from || !to || typeof fromLayer !== 'string' || typeof toLayer !== 'string' || fromLayer === toLayer ||
+            !validTransitionLayer(fromLayer) || !validTransitionLayer(toLayer)) return false;
         transitionIds.add(transition.id);
       }
       if (map.transitionTombstones != null) {
@@ -223,6 +224,29 @@ function validWorkspace(state) {
         if (graphKeys.has(key)) return false;
         graphKeys.add(key);
       }
+    }
+    if (routeLayers.size > 1) {
+      if (!map.routePath?.length) return false;
+      const routePathIds = map.routePath;
+      const pathGraphs = (map.routeGraphs || []).filter(graph => graph.map === name &&
+        (!map.raidContext || (graph.mode === map.raidContext.mode && graph.season === map.raidContext.season)) &&
+        routePathIds.every(id => graph.nodes.some(node => node.id === id)));
+      const hasVerifiedPath = pathGraphs.some(graph => {
+        const nodes = new Map(graph.nodes.map(node => [node.id,node]));
+        const points = new Map(map.points.map(point => [point.id,point]));
+        for (const id of routePathIds) {
+          const node = nodes.get(id), point = points.get(id);
+          if (!node || !point || point.verification !== 'verified' || (point.layerId || '') !== (node.layerId || '') ||
+              point.x !== node.x || point.y !== node.y || point.coordinateImageKey !== node.coordinateImageKey) return false;
+        }
+        const edgeExists = (from,to) => graph.edges.some(edge => edge.verified === true &&
+          ((edge.from === from && edge.to === to) || (edge.from === to && edge.to === from && edge.oneWay !== true)));
+        for (let i=1;i<routePathIds.length;i++) if (!edgeExists(routePathIds[i-1],routePathIds[i])) return false;
+        let last = -1;
+        for (const id of map.route) { const index = routePathIds.indexOf(id); if (index <= last) return false; last = index; }
+        return true;
+      });
+      if (!hasVerifiedPath) return false;
     }
     if (map.player != null && (!Number.isFinite(map.player.x) || map.player.x < 0 || map.player.x > 1 ||
         !Number.isFinite(map.player.y) || map.player.y < 0 || map.player.y > 1 ||
