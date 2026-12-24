@@ -85,9 +85,10 @@
     for(const edge of transitions)if(edge&&typeof edge.id==='string'&&edge.id.length>0&&edge.id.length<=128)idCounts.set(edge.id,(idCounts.get(edge.id)||0)+1);
     for(const edge of transitions){
       if(!edge||typeof edge.id!=='string'||!edge.id||edge.id.length>128||idCounts.get(edge.id)!==1||edge.verified!==true||!byId.has(edge.from)||!byId.has(edge.to)||edge.from===edge.to)continue;
+      if(edge.oneWay!=null&&typeof edge.oneWay!=='boolean')continue;
       if(byId.get(edge.from).layerId===byId.get(edge.to).layerId)continue;
       const cost=edge.cost;
-      if(!Number.isFinite(cost)||cost<0||cost>100000)continue;
+      if(!Number.isFinite(cost)||cost<=0||cost>100000)continue;
       edges.get(edge.from).push({id:edge.to,cost,transitionId:edge.id});
       if(edge.oneWay!==true)edges.get(edge.to).push({id:edge.from,cost,transitionId:edge.id});
     }
