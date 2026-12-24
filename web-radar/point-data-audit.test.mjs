@@ -88,6 +88,19 @@ test('editor loads and exposes the six-map point data audit',()=>{
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
 
 const resourceCoverage=JSON.parse(fs.readFileSync(new URL('./data/resource-category-coverage.json',import.meta.url),'utf8'));
+
+test('per-map research summary lead counts match the live categorized lead ledger',()=>{
+ const count=(map,category)=>researchLeads.leads.filter(lead=>lead.map===map&&lead.category===category).length;
+ assert.equal(researchLeads.researchSummary.az3.cardLeads,count('AZ3核电站','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['零号大坝'].cardLeads,count('零号大坝','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['零号大坝'].valuableLeads,count('零号大坝','valuable'));
+ assert.equal(researchLeads.researchSummary.otherMaps['长弓溪谷'].cardLeads,count('长弓溪谷','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['巴克什'].valuableRedLeads,count('巴克什','valuable'));
+ assert.equal(researchLeads.researchSummary.otherMaps['航天基地'].cardLeads,count('航天基地','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['航天基地'].valuableLeads,count('航天基地','valuable'));
+ assert.equal(researchLeads.researchSummary.otherMaps['潮汐监狱'].cardLeads,count('潮汐监狱','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['潮汐监狱'].valuableLeads,count('潮汐监狱','valuable'));
+});
 test('current research snapshots stay synchronized with the source ledger and category totals',()=>{
  const actualCategoryCounts=researchLeads.leads.reduce((counts,lead)=>{
   counts[lead.category]=(counts[lead.category]||0)+1;
