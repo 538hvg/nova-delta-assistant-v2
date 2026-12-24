@@ -50,7 +50,7 @@ function auditPointCatalog(catalog,layersManifest){
  return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,byMap,coverage,total:catalog.records.length,layerCount:layers.length,disclaimer:'本审计只检查目录结构、坐标范围、重复项、模式/楼层关联和资料覆盖；不证明点位真实存在、坐标准确或资源点已收集完整。'};
 }
 
-function auditResearchLeads(dataset){
+function normalizeQueueText(value){return String(value||'').trim();}\nfunction auditResearchLeads(dataset){
  if(!dataset||dataset.schemaVersion!==1||dataset.status!=='research-only'||!Array.isArray(dataset.sources)||!Array.isArray(dataset.leads))throw new Error('研究线索目录格式无效或未标记为 research-only');
  const errors=[],warnings=[],byMap={},sourceIds=new Set(),ids=new Set(),urlSources=new Map();
  for(const name of MAP_NAMES)byMap[name]={total:0,categories:{},sourceLinks:0,reviewFlags:0,conflicts:0};
@@ -147,6 +147,15 @@ function auditResearchLeads(dataset){
  }
  resourceResearchCoverage.gaps=MAP_NAMES.flatMap(mapName=>expectedResearchCategories.filter(category=>resourceResearchCoverage.maps[mapName].byCategory[category]===0).map(category=>({map:mapName,category})));
  resourceResearchCoverage.disclaimer='此处统计的是 research-only 文字线索，不是正式资源点数量，也不代表地图该类别已覆盖完整；类别为零表示当前线索库没有登记该类候选，必须结合国服当前赛季资料继续查漏。';
+ const leadFreshnessIndex=new Map(leadSourceFreshness.map(item=>[item.leadId,item]));
+ const fieldVerificationQueue=dataset.leads.map(lead=>{
+  const freshness=leadFreshnessIndex.get(lead.id);
+  const hasLocation=!!(normalizeQueueText(lead.area)&&normalizeQueueText(lead.floor)&&normalizeQueueText(lead.positionDescription));
+  const hasConflict=Array.isArray(lead.conflicts)&&lead.conflicts.length>0;
+  const stage=hasConflict?'resolve_conflict_first':!hasLocation?'complete_location_details':freshness&&freshness.counts.currentSeason>0?'candidate_for_current_client_check':'refresh_historical_sources';
+  return {leadId:lead.id,map:lead.map,name:lead.name||lead.id,category:lead.category||'uncategorized',type:lead.type||'unknown',area:lead.area||null,floor:lead.floor||null,positionDescription:lead.positionDescription||null,modeApplicability:lead.modeApplicability||null,sourceIds:Array.isArray(lead.sourceIds)?lead.sourceIds:[],seasonReviewStatus:lead.seasonReview&&lead.seasonReview.status||'missing',sourceFreshness:freshness||null,conflicts:Array.isArray(lead.conflicts)?lead.conflicts:[],reviewFlags:Array.isArray(lead.reviewFlags)?lead.reviewFlags:[],coordinateStatus:lead.coordinateStatus||'not_mapped',stage,verificationSteps:['在国服当前客户端确认地图、赛季、模式与难度。','按区域和楼层定位描述位置；核对房间、桌面/容器或门禁对象是否一致。','确认该点是固定、概率还是条件刷新；随机/概率点需多局复核。','记录当前版本截图与地图底图身份，单独完成坐标校准。','未完成实测与校准前保持 research-only，不进入正式点位或路线规划。']};
+ });
+ const verificationQueueCounts={};for(const item of fieldVerificationQueue)verificationQueueCounts[item.stage]=(verificationQueueCounts[item.stage]||0)+1;
  const normalizeReviewText=value=>String(value||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
  const collectGroups=(keyOf)=>{const groups=new Map();for(const lead of dataset.leads){const key=keyOf(lead);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(lead);}return [...groups.entries()].filter(([,items])=>items.length>1).map(([key,items])=>({key,leadIds:items.map(item=>item.id),maps:[...new Set(items.map(item=>item.map))]}));};
  const repeatedAreaFloorGroups=collectGroups(lead=>{const area=normalizeReviewText(lead.area),floor=normalizeReviewText(lead.floor);return area&&floor?[lead.map,area,floor].join('|'):'';});
@@ -158,7 +167,7 @@ function auditResearchLeads(dataset){
  for(const group of repeatedDescriptionGroups)warnings.push('同地图位置描述重复，需核实是否为泛化描述：'+group.leadIds.join('、'));
  if(unresolvedLocationLeads.length)warnings.push('存在区域/楼层/位置描述字段不完整的线索：'+unresolvedLocationLeads.join('、'));
  if(dataset.purpose&& !/unverified|not coordinates|未核验|非坐标/i.test(dataset.purpose))warnings.push('研究线索用途说明建议明确标注为未核验、非坐标资料');
- return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,canonicalUrlGroups,sourceDomainGroups,independenceClusters,repeatedAreaFloorGroups,repeatedDescriptionGroups,conflictLeads,seasonReviewStatuses,unresolvedLocationLeads,sourceFreshnessAudit,resourceResearchCoverage,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
+ return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,canonicalUrlGroups,sourceDomainGroups,independenceClusters,repeatedAreaFloorGroups,repeatedDescriptionGroups,conflictLeads,seasonReviewStatuses,unresolvedLocationLeads,sourceFreshnessAudit,resourceResearchCoverage,fieldVerificationQueue,verificationQueueCounts,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
 }
 root.NovaPointDataAudit={auditPointCatalog,auditResearchLeads,MAP_NAMES};
 })(typeof globalThis!=='undefined'?globalThis:this);
