@@ -443,7 +443,7 @@ $('layerRouteBuild').onclick=()=>{
  if(!from||!to||from===to){$('layerRouteText').textContent='请选择不同楼层的起点和终点';return}
  const imageKeys={};
  for(const layer of layerManifest.filter(item=>item.map===state.map&&window.NovaRoutePlanner?.isFloorNavigationLayer(item)===true&&layerAssetStatus.get(item.id)?.available)){const key=coordinateImageKeyForLayer(layer.id);if(key)imageKeys[layer.id]=key}
- for(const point of points)imageKeys[point.layerId]=point.coordinateImageKey;
+ for(const point of points)imageKeys[point.layerId||'']=point.coordinateImageKey;
  const previous=selectedRouteGraph();
  try{
   const built=window.NovaFloorTransitionGraph.buildFloorTransitionGraph({map:state.map,mode,season,points,transitions:current().transitions,existingGraph:previous,imageKeys});
