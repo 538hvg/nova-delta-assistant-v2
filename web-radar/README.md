@@ -36,7 +36,7 @@ The voice UI has passed the repository's JavaScript syntax and existing command-
 - `maps/layers.manifest.json` currently registers **24 floor/building layers** across five map families: AZ3 Nuclear Plant (7), Longbow Valley (7), Brakkesh (3), Tide Prison (4), and Zero Dam (3).
 - The branch tree currently contains the two map manifests and documentation, but **no `maps/layers/` image directory**. Therefore the registered 24 layer images are not yet committed to this branch.
 - All 24 existing layer records remain `PENDING` calibration. Their `assetStatus` is `available-in-integration-package-not-committed`.
-- A separately rebuilt **27-image integration archive** was validated in the working environment on 2026-12-19. It combines the 24 floor/building layers with three overview images: Space City, Tide Prison, and Brakkesh. Archive SHA-256: `506ceaeda73bc9f134fd947ca65f5984068b8df1f56fd80e238cafa2a043e71e`.
+- A separately rebuilt **27-image integration archive** was validated in the working environment on 2026-12-24. It combines the 24 existing floor/building layers with three recovered overview images: Space City (`space-city-overview`), Tide Prison (`tide-prison-overview`), and Brakkesh (`bakhsh-overview`). Archive: `NOVA_Web_Radar_27_Layer_Import_20261224.zip` (3,709,487 bytes); SHA-256: `acab248687ee6160b2bf96e1d93fbbb1fd5406bf6de25005969e0c43ef6aa210`. ZIP CRC, all 27 WebP decodes, declared dimensions, and per-image SHA-256 checks passed.
 - The 27-image archive is **not committed to this Git branch and has not been imported on the user's Windows machine**. Do not describe the branch as having 27 committed layers until the import, strict audit, commit, and push have actually completed.
 - The package contains 27 WebP layers only. The three overview images are not floor plans and must not be used for floor-level navigation.
 
@@ -54,7 +54,7 @@ The voice UI has passed the repository's JavaScript syntax and existing command-
 4. Run `node web-radar/map-asset-audit.mjs --strict` when the six full-map JPEG assets are available.
 5. Keep all layer calibration statuses `PENDING` until each image is aligned against the current game client.
 
-The 2026-12-19 package rebuild record is `ASSET_PACKAGE_REBUILD_2026-12-19.md`. Image decoding, dimensions, and SHA-256 integrity do not verify POIs, spawns, extractions, floor transitions, or walkable routes.
+The 2026-12-24 package rebuild record is `ASSET_PACKAGE_REBUILD_2026-12-24.md`. Image decoding, dimensions, and SHA-256 integrity do not verify POIs, spawns, extractions, floor transitions, or walkable routes.
 
 ## PC capture and positioning limits
 
