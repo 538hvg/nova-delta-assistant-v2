@@ -409,10 +409,11 @@ function invalidateRouteForGraphIdentityChange(label){
 }
 $('routeGraphMode').addEventListener('change',()=>{invalidateRouteForGraphIdentityChange('行动模式')});
 $('routeGraphSeason').addEventListener('change',()=>{invalidateRouteForGraphIdentityChange('赛季')});
-$('routeGraphLoad').onclick=()=>{const season=$('routeGraphSeason').value.trim();if(!season){$('routeGraphStatus').textContent='请填写赛季标识';return}const graph=selectedRouteGraph();if(!graph){$('routeGraphStatus').textContent='没有找到这套路网；先点击“同步当前图层点位”建立节点';refreshRouteGraphEditor();return}try{if(!routeGraphMatchesCurrentImages(graph))throw Error('路网包含旧底图坐标或当前不可用楼层节点；请先确认底图，再同步当前图层点位');window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season});$('routeGraphStatus').textContent='已加载 '+graph.nodes.length+' 个节点、'+graph.edges.length+' 段道路；自动寻路只使用已核实道路。';refreshRouteGraphEditor()}catch(error){$('routeGraphStatus').textContent='路网校验失败：'+error.message}};
-$('routeGraphSyncNodes').onclick=()=>{
+$('routeGraphLoad').onclick=async()=>{const season=$('routeGraphSeason').value.trim();if(!season){$('routeGraphStatus').textContent='请填写赛季标识';return}if(activeLayer())await ensureBaseCoordinateImageKey(state.map);const graph=selectedRouteGraph();if(!graph){$('routeGraphStatus').textContent='没有找到这套路网；先点击“同步当前图层点位”建立节点';refreshRouteGraphEditor();return}try{if(!routeGraphMatchesCurrentImages(graph))throw Error('路网包含旧底图坐标或当前不可用楼层节点；请先确认底图，再同步当前图层点位');window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season});$('routeGraphStatus').textContent='已加载 '+graph.nodes.length+' 个节点、'+graph.edges.length+' 段道路；自动寻路只使用已核实道路。';refreshRouteGraphEditor()}catch(error){$('routeGraphStatus').textContent='路网校验失败：'+error.message}};
+$('routeGraphSyncNodes').onclick=async()=>{
  if(!mapCoordinatesReady()){$('routeGraphStatus').textContent='当前底图 / 楼层图未通过加载校验，不能生成路网节点';return}
  const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),layerId=current().layerId||'',imageKey=currentCoordinateImageKey();
+ if(layerId)await ensureBaseCoordinateImageKey(state.map);
  if(!season||!imageKey){$('routeGraphStatus').textContent='赛季或当前底图身份无效';return}
  const points=verifiedRoutePoints(mode);
  if(points.length<2){$('routeGraphStatus').textContent='至少需要两个已绑定当前底图或楼层图的点位；旧坐标不会加入路网';return}
@@ -440,8 +441,10 @@ $('routeGraphAddEdge').onclick=()=>{
  try{window.NovaRouteGraphStore.putRouteGraph(current(),graph,{map:state.map,mode:graph.mode,season:graph.season});scheduleSync();refreshRouteGraphEditor();$('routeGraphStatus').textContent='道路已保存：'+(verified?'已核实，可参与 A*':'未核实，仅保存为候选，不参与 A*')}catch(error){graph.edges.pop();$('routeGraphStatus').textContent='道路保存失败：'+error.message}
 };
 ['routeGraphMode','routeGraphSeason'].forEach(id=>$(id).addEventListener('change',()=>{autoVisitTracker?.reset();state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();refreshRouteGraphEditor();refreshTransitionEditor();$('routeText').textContent='路网模式或赛季已切换；旧 A* 路径已清除，请加载对应路网并重新规划。';$('routeGraphStatus').textContent='模式或赛季已切换；旧 A* 路径已清除，点击“加载当前路网”读取对应数据后重新规划'}));
-$('layerRouteBuild').onclick=()=>{
- const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),from=$('transitionFrom').value,to=$('transitionTo').value,points=transitionPoints(mode);
+$('layerRouteBuild').onclick=async()=>{
+ const mode=$('routeGraphMode').value,season=$('routeGraphSeason').value.trim(),from=$('transitionFrom').value,to=$('transitionTo').value;
+ if(activeLayer())await ensureBaseCoordinateImageKey(state.map);
+ const points=transitionPoints(mode);
  if(!season){$('layerRouteText').textContent='请先填写当前赛季';return}
  if(!from||!to||from===to){$('layerRouteText').textContent='请选择不同楼层的起点和终点';return}
  const imageKeys={};
