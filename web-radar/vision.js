@@ -526,7 +526,9 @@
     const maps={...workspace.maps};
     for(const [name,map] of Object.entries(maps)){
       if(map&&typeof map==='object'&&(map.player?.source==='PC游戏画面'||Array.isArray(map.routePath))){
-        maps[name]={...map,player:map.player?.source==='PC游戏画面'?null:map.player,routePath:[]};
+        const hadLivePlayer=map.player?.source==='PC游戏画面';
+        const hadLivePath=Array.isArray(map.routePath)&&map.routePath.length>0;
+        maps[name]={...map,player:hadLivePlayer?null:map.player,routePath:[],routePathSuppressed:map.routePathSuppressed===true||hadLivePlayer||hadLivePath};
       }
     }
     return {...workspace,maps};
