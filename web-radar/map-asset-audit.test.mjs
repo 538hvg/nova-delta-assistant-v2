@@ -13,12 +13,13 @@ assert.ok(match, 'the audit must report exact present and missing basemap counts
 const present = Number(match[1]);
 const total = Number(match[2]);
 const missing = Number(match[3]);
+const unhashed = Number(match[4]);
 assert.equal(total, 6, 'the release baseline must contain exactly six maps');
 assert.equal(present + missing, total, 'present and missing counts must account for every basemap');
 
 const strict = spawnSync(process.execPath, [auditScript, '--strict'], { encoding: 'utf8' });
-assert.equal(strict.status, missing > 0 ? 1 : 0, 'strict mode must fail exactly when a basemap is missing');
-if (missing > 0) {
+assert.equal(strict.status, missing > 0 || unhashed > 0 ? 1 : 0, 'strict mode must fail when a basemap is missing or lacks a pinned SHA-256');
+if (missing > 0 || unhashed > 0) {
   assert.match(strict.stderr, /STRICT AUDIT FAILED/, 'strict failure must explain the release requirement');
 }
-console.log('Basemap audit tests passed: ' + present + '/' + total + ' present, ' + missing + ' missing.');
+console.log('Basemap audit tests passed: ' + present + '/' + total + ' present, ' + missing + ' missing, ' + unhashed + ' without pinned SHA-256.');
