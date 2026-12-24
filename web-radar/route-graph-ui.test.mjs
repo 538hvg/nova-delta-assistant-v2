@@ -223,3 +223,9 @@ test('workspace validation accepts cross-floor routes only with a matching verif
  assert.match(html,/edge\.verified===true/);
  assert.match(html,/跨楼层路线缺少匹配的已核实路网路径/);
 });
+
+test('floor transition editor supports verified base-map to physical-floor connectors',()=>{
+ assert.match(html,/function transitionPoints\(mode=.*?\)\{return verifiedRoutePoints\(mode\)\}/);
+ assert.match(html,/const fromLayer=from\?\.layerId==null\?'':from\.layerId,toLayer=to\?\.layerId==null\?'':to\.layerId/);
+ assert.match(html,/const baseKey=currentBaseCoordinateImageKey\(\)/);
+});
