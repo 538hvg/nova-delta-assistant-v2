@@ -213,11 +213,17 @@ test('route graph sync includes verified points across every available floor and
  const start=html.indexOf("$('routeGraphSyncNodes').onclick=");
  const end=html.indexOf("$('routeGraphAddEdge').onclick=",start);
  const handler=html.slice(start,end);
+ assert.match(handler,/onclick=async\(\)=>/);
+ assert.match(handler,/await ensureBaseCoordinateImageKey\(state\.map\)/);
  assert.match(handler,/const points=verifiedRoutePoints\(mode\)/);
  assert.match(handler,/const baseKey=currentBaseCoordinateImageKey\(\)/);
  assert.match(handler,/imageKeys\[''\]=baseKey/);
 });
 
+test('route loading and cross-floor building await the independent base image identity',()=>{
+ assert.match(html,/\$\('routeGraphLoad'\)\.onclick=async\(\)=>\{[^}]*await ensureBaseCoordinateImageKey\(state\.map\)/);
+ assert.match(html,/\$\('layerRouteBuild'\)\.onclick=async\(\)=>\{[\s\S]*?await ensureBaseCoordinateImageKey\(state\.map\)/);
+});
 test('switching floors preserves a current verified cross-floor route path',()=>{
  const start=html.indexOf("$('layerSelect').onchange=");
  const end=html.indexOf("$('mapFile').onchange=",start);
