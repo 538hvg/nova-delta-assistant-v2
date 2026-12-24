@@ -234,7 +234,7 @@ function validWorkspace(state) {
         const graph = (map.routeGraphs || []).find(candidate => candidate.map === name && candidate.mode === item?.mode && candidate.season === item?.season);
         const edge = item?.edge;
         const key = item?.mode + '::' + item?.season + '::' + edge?.id;
-        if (!graph || typeof item.mode !== 'string' || typeof item.season !== 'string' ||
+        if (!item || typeof item !== 'object' || Array.isArray(item) || !graph || typeof item.mode !== 'string' || typeof item.season !== 'string' ||
             !edge || typeof edge.id !== 'string' || !edge.id || edge.id.length > 128 ||
             typeof edge.from !== 'string' || typeof edge.to !== 'string' || !edge.from || !edge.to || edge.from === edge.to ||
             !['walk','transition'].includes(edge.kind) || typeof edge.verified !== 'boolean' ||
