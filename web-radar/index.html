@@ -322,7 +322,7 @@ function refreshRaidExitEditor(){
  const checkBox=$('raidExitChecks');checkBox.innerHTML='';
  exits.forEach(p=>{const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:8px;margin:5px 0';const input=document.createElement('input');input.type='checkbox';input.value=p.id;input.style.width='auto';input.style.minHeight='0';input.checked=context?.map===identity.map&&context?.mode===identity.mode&&context?.season===identity.season&&context.availableExitIds?.includes(p.id)===true;label.append(input,document.createTextNode(p.name+'（'+routePointLocationLabel(p)+'）'));checkBox.append(label)});
  const status=$('raidContextStatus'),result=window.NovaRaidExitContext.availableExits(points,context,identity);
- status.textContent=result.status==='confirmed'?'已确认本局撤离清单：'+result.exits.map(p=>p.name).join('、')+'。仅这些撤离点可作为本局终点。':result.status==='stale'?'旧记录已失效：'+result.reason+'。请按本局游戏内撤离列表重新确认。':'尚未确认本局撤离清单；目前显示的是地图候选撤离点，不代表本局可用。';refreshRaidExitHistory();
+ status.textContent=result.status==='confirmed'?'已确认本局撤离清单：'+result.exits.map(p=>p.name+'（'+routePointLocationLabel(p)+'）').join('、')+'。仅这些撤离点可作为本局终点。':result.status==='stale'?'旧记录已失效：'+result.reason+'。请按本局游戏内撤离列表重新确认。':'尚未确认本局撤离清单；目前显示的是地图候选撤离点，不代表本局可用。';refreshRaidExitHistory();
 }
 function refreshRouteEndpointOptions(){
  const select=$('routeEndpoint'),previous=select.value,identity=raidExitIdentity(),modePoints=verifiedRoutePoints(identity.mode),allExits=modePoints.filter(p=>p.type==='extract'),contextResult=window.NovaRaidExitContext.availableExits(modePoints,current().raidContext,identity);
@@ -334,12 +334,12 @@ function refreshRouteEndpointOptions(){
   const counts=new Map(ranking.ranked.map(item=>[item.id,item.count]));
   exits=exits.slice().sort((a,b)=>(counts.get(b.id)||0)-(counts.get(a.id)||0)||a.name.localeCompare(b.name));
  }
- select.innerHTML='<option value="">先选择一个当前楼层撤离点</option>';
+ select.innerHTML='<option value="">选择本局撤离终点（支持跨楼层）</option>';
  exits.forEach(p=>{
   const option=document.createElement('option');option.value=p.id;
   const historyCount=ranking?.ranked.find(item=>item.id===p.id)?.count||0;
   const historyLabel=historyCount?'（同出生点历史 '+historyCount+'/'+ranking.sampleCount+' 局）':'';
-  option.textContent=p.name+(p.verification==='verified'?'（已实测）':'（待核验）')+historyLabel;
+  option.textContent=p.name+'（'+routePointLocationLabel(p)+'）'+(p.verification==='verified'?'（已实测）':'（待核验）')+historyLabel;
   select.append(option);
  });
  select.value=exits.some(p=>p.id===previous)?previous:'';
@@ -556,7 +556,7 @@ function rerouteFromLivePlayer(){
   const samePath=nextPath.length===(state.routePath||[]).length&&nextPath.every((id,index)=>id===state.routePath[index]);
   if(sameRoute&&samePath){if(wasPositionLost)$('routeText').textContent='PC定位已恢复；路线目标顺序与已核实导航线均未变化，继续执行原路线，撤离点仍为最终终点。';return false;}
   state.route=nextRoute;state.routePath=nextPath;saveCurrent();draw();scheduleSync();
-  $('routeText').textContent='实时 A* 改道：'+result.orderedPoints.map((point,index)=>(index+1)+'. '+point.name+(point.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。已从最近的已核实路网节点重新计算，位置吸附误差 '+snap.distance.toFixed(3)+'；实际接近该节点的短距离未作为已核实道路绘制。累计路网代价 '+result.totalCost.toFixed(3)+'。'+(result.warnings.some(w=>w.type==='danger')?'注意：路线含危险代价路段 '+result.warnings.filter(w=>w.type==='danger').length+' 段。':'')+(result.warnings.some(w=>w.type==='floor-transition')?'路线需经过 '+result.warnings.filter(w=>w.type==='floor-transition').length+' 段已核实跨楼层连接。':'');
+  $('routeText').textContent='实时 A* 改道：'+result.orderedPoints.map((point,index)=>(index+1)+'. '+point.name+'（'+routePointLocationLabel(point)+'）'+(point.id===endpoint.id?'（最终撤离点）':'')).join(' → ')+'。已从最近的已核实路网节点重新计算，位置吸附误差 '+snap.distance.toFixed(3)+'；实际接近该节点的短距离未作为已核实道路绘制。累计路网代价 '+result.totalCost.toFixed(3)+'。'+(result.warnings.some(w=>w.type==='danger')?'注意：路线含危险代价路段 '+result.warnings.filter(w=>w.type==='danger').length+' 段。':'')+(result.warnings.some(w=>w.type==='floor-transition')?'路线需经过 '+result.warnings.filter(w=>w.type==='floor-transition').length+' 段已核实跨楼层连接。':'');
   return true;
  }catch(error){clearLivePath();$('routeText').textContent='实时 A* 改道失败，目标顺序保留但旧导航线已隐藏：'+error.message;return false}
 }
@@ -592,7 +592,7 @@ $('routeBuild').onclick=()=>{
  if(!endpoint){refreshRouteEndpointOptions();$('routeText').textContent='所选撤离点已不在当前地图 / 可用底图图层，请重新选择。';return}
  const visited=new Set(current().visitedPointIds||[]),targets=layerPoints.filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract'&&p.id!==endpointId&&!visited.has(p.id));
  const activePlayer=playerOnCurrentImage(),origin=window.NovaRaidExitContext.resolveRaidOrigin({activePlayer,raidContext:current().raidContext,points:layerPoints,layerId:current().layerId||''});
- const ordered=window.NovaRoutePlanner.buildRoute([...targets,endpoint],origin,endpointId);
+ const ordered=[...targets,endpoint]; // Cross-floor coordinates belong to different images; graph costs, not raw UV distance, determine the order.
  if(!ordered.length){$('routeText').textContent='无法生成路线：撤离终点无效。';return}
  const graph=selectedRouteGraph();
  if(graph){
@@ -608,7 +608,7 @@ $('routeBuild').onclick=()=>{
    const roadOrdered=result.orderedPoints;state.route=roadOrdered.map(p=>p.id);state.routePath=result.pathNodes;saveCurrent();
    const unverified=roadOrdered.filter(p=>(p.verification||'unverified')!=='verified').length,random=roadOrdered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
    const startNote=result.needsStartConnection?'当前位置尚未接入路网，A* 从首个目标节点开始计算；当前位置到首目标的路段未计算。':'已从路网起点计算。';
-   $('routeText').textContent='A* 可通行路线：'+roadOrdered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。优先级：特产大红 > 刷卡点 / 钥匙 > 露天点 > 其他；高优先级仅在绕行合理时提前，避免为远处目标兜圈。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.some(w=>w.type==='danger')?'路线包含 '+result.warnings.filter(w=>w.type==='danger').length+' 段危险代价，请注意风险。':'')+(result.warnings.some(w=>w.type==='floor-transition')?'路线需经过 '+result.warnings.filter(w=>w.type==='floor-transition').length+' 段已核实跨楼层连接。':'');
+   $('routeText').textContent='A* 可通行路线：'+roadOrdered.map((p,i)=>(i+1)+'. '+p.name+'（'+routePointLocationLabel(p)+'）'+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+'。优先级：特产大红 > 刷卡点 / 钥匙 > 露天点 > 其他；高优先级仅在绕行合理时提前，避免为远处目标兜圈。路网经过 '+result.pathNodes.length+' 个节点，累计代价 '+result.totalCost.toFixed(3)+'。'+startNote+'待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。'+(result.warnings.some(w=>w.type==='danger')?'路线包含 '+result.warnings.filter(w=>w.type==='danger').length+' 段危险代价，请注意风险。':'')+(result.warnings.some(w=>w.type==='floor-transition')?'路线需经过 '+result.warnings.filter(w=>w.type==='floor-transition').length+' 段已核实跨楼层连接。':'');
    draw();scheduleSync();return;
   }catch(error){$('routeText').textContent='路网校验失败，已停止自动寻路：'+error.message;return}
  }
