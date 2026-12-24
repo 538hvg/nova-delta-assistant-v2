@@ -33,6 +33,10 @@ assert.equal(canUse({ imageLoaded: true, layerSelected: true, layerImageLoadStat
 const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const server = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
 const pointCatalog = fs.readFileSync(path.join(root, 'point-catalog.js'), 'utf8');
+const layerSwitchHandler = app.match(/\$\('layerSelect'\)\.onchange=\(\)=>\{([^\n]+)\};/);
+assert.ok(layerSwitchHandler, 'layer selection handler must remain present');
+assert.ok(!layerSwitchHandler[1].includes('invalidateCalibration('), 'switching floors must preserve each floor\'s saved calibration slot');
+assert.ok(layerSwitchHandler[1].includes('loadImage()'), 'switching floors must still load the selected floor image');
 assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
 assert.ok(app.includes('if(x<rx||y<ry||x>rx+iw||y>ry+ih)return null;'), 'clicks outside the displayed map image must be rejected instead of clamped to an edge');
 assert.ok(app.includes('const u=(x-oldX)/oldW,v=(y-oldY)/oldH,next=Math.max(.5,Math.min(5,scale*(e.deltaY<0?1.12:.89)))'), 'wheel zoom must preserve the map coordinate under the pointer');
