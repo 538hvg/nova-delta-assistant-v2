@@ -13,8 +13,8 @@ Branch: `feature/web-radar-pc-phone-sync`
 - The six overview basemaps are declared separately in `maps/manifest.json`; their binaries are not established by this audit.
 
 ### Point research and catalog
-- Research leads: 195 total, all `verification: unverified` and `coordinateStatus: not-mapped`.
-- Research-lead distribution: AZ3 50; Zero Dam 25; Longbow Valley 10; Baksh 14; Space City 18; Tide Prison 78.
+- Research leads: 200 total, all `verification: unverified` and `coordinateStatus: not-mapped` (recounted against `data/point-research-leads.json`).
+- Research-lead distribution: AZ3 50; Zero Dam 30; Longbow Valley 10; Baksh 14; Space City 18; Tide Prison 78.
 - Production/import catalog: 18 Zero Dam records, all `verification: community`. They remain community reference data, not verified route coordinates.
 - No point coordinates were promoted, invented, or changed in this audit.
 
