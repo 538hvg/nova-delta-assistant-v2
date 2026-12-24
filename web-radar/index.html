@@ -592,7 +592,7 @@ $('routeBuild').onclick=()=>{
  if(!endpoint){refreshRouteEndpointOptions();$('routeText').textContent='所选撤离点已不在当前地图 / 可用底图图层，请重新选择。';return}
  const visited=new Set(current().visitedPointIds||[]),targets=layerPoints.filter(p=>p.type!=='spawn'&&p.type!=='landmark'&&p.type!=='player'&&p.type!=='extract'&&p.id!==endpointId&&!visited.has(p.id));
  const activePlayer=playerOnCurrentImage(),origin=window.NovaRaidExitContext.resolveRaidOrigin({activePlayer,raidContext:current().raidContext,points:layerPoints,layerId:current().layerId||''});
- const ordered=[...targets,endpoint]; // Cross-floor coordinates belong to different images; graph costs, not raw UV distance, determine the order.
+ const ordered=targets.slice().sort((a,b)=>window.NovaRoutePathBuilder.defaultPriority(b)-window.NovaRoutePathBuilder.defaultPriority(a)).concat(endpoint); // Cross-floor coordinates belong to different images; graph costs, not raw UV distance, determine the order.
  if(!ordered.length){$('routeText').textContent='无法生成路线：撤离终点无效。';return}
  const graph=selectedRouteGraph();
  if(graph){
