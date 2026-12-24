@@ -32,6 +32,8 @@ test('persisted workspace snapshots strip transient PC telemetry but preserve ma
   assert.deepEqual(cleaned.maps['长弓溪谷'].player,workspace.maps['长弓溪谷'].player);
   assert.deepEqual(cleaned.maps['零号大坝'].routePath,[]);
   assert.deepEqual(cleaned.maps['长弓溪谷'].routePath,[]);
+  assert.equal(cleaned.maps['零号大坝'].routePathSuppressed,true,'stripping live PC position must suppress the stale route after reload');
+  assert.equal(cleaned.maps['长弓溪谷'].routePathSuppressed,true,'stripping transient A-star geometry must not restore a target-order line');
   assert.equal(workspace.maps['零号大坝'].player.source,'PC游戏画面');
   assert.notEqual(cleaned,workspace);
 });
