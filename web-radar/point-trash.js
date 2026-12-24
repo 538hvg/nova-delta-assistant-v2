@@ -23,7 +23,7 @@
   for(const relation of Array.isArray(relations.routeGraphs)?relations.routeGraphs:[]){
    const graph=findGraph(relation);
    if(!graph)continue;
-   if(relation.node){const layer=relation.node.layerId||'';if(graph.coordinateImageKeys?.[layer]===relation.node.coordinateImageKey){graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];if(!graph.nodes.some(node=>node.id===relation.node.id))graph.nodes.push(clone(relation.node));}}
+   if(relation.node){const layer=relation.node.layerId||'';if(graph.coordinateImageKeys?.[layer]!==relation.node.coordinateImageKey)continue;graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];if(!graph.nodes.some(node=>node.id===relation.node.id))graph.nodes.push(clone(relation.node));}
    for(const edge of Array.isArray(relation.edges)?relation.edges:[])pending.push({map:relation.map,mode:relation.mode,season:relation.season,edge:clone(edge)});
   }
   const unique=new Map();
