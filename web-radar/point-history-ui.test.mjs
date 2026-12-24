@@ -172,5 +172,5 @@ test('asynchronous map image imports remain bound to the map selected when readi
  assert.match(html,/mapImageImportGenerations\.set\(targetMap,generation\)/);
  assert.match(html,/if\(mapImageImportGenerations\.get\(targetMap\)!==generation\)return/);
  assert.match(html,/targetState\.image=reader\.result/);
- assert.match(html,/if\(state\.map!==targetMap\)return;syncCurrent\(\)/);
+ assert.match(html,/if\(state\.map!==targetMap\)\{scheduleSync\(targetMap\);return\}syncCurrent\(\)/);\n assert.match(html,/function scheduleSync\(mapName=state\.map\)\{if\(remoteApplying\)return;dirtyMapNames\.add\(mapName\)/);
 });
