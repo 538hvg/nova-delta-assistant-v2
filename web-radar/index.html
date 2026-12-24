@@ -498,8 +498,9 @@ function loadImage(){
   }
   image=im;
   if(!layer&&!validationLayer){baseCoordinateImageKeys.set(state.map,currentCoordinateImageKey());baseCoordinateImageSources.set(state.map,imageSourceIdentity(im.currentSrc||im.src||''));}
-  if(layer){layerImageLoadState='ready';$('layerStatus').textContent='底图已加载并通过尺寸核验：'+layer.building+' '+layer.floor+' · '+im.naturalWidth+'×'+im.naturalHeight+'。';refreshCalibrationStatus()}
+  if(layer){layerImageLoadState='ready';$('layerStatus').textContent='底图已加载并通过尺寸核验：'+layer.building+' '+layer.floor+' · '+im.naturalWidth+'×'+im.naturalHeight+'。'}
   else if(statusText)$('layerStatus').textContent=statusText;
+  refreshCalibrationStatus();
   draw();updateMapCoordinateStatus();list();updateCatalogCoverage();
  };
  const loadOverviewFallback=()=>{
