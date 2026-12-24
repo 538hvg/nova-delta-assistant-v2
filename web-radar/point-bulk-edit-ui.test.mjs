@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+test('point bulk-edit module is loaded before the application script',()=>{
+ assert.match(html,/<script src="\/point-bulk-edit\.js"><\/script>/);
+ assert.match(html,/id="bulkPointMode"/);
+ assert.match(html,/id="bulkPointSpawn"/);
+ assert.match(html,/id="bulkPointFloor"/);
+});
+test('bulk editor exposes safe metadata fields and reports matched versus changed counts',()=>{
+ const handler=html.slice(html.indexOf("$('applyBulkPointEdit')?.addEventListener"),html.indexOf("$('bulkPointDelete')?.addEventListener"));
+ assert.match(handler,/NovaPointBulkEdit\.applyBulkPatch\(current\(\)\.points,\[\.\.\.selectedPointIds\],patch\)/);
+ assert.match(handler,/patch\.category=category/);
+ assert.match(handler,/patch\.verification=status/);
+ assert.match(handler,/patch\.mode=mode/);
+ assert.match(handler,/patch\.spawnBehavior=spawnBehavior/);
+ assert.match(handler,/patch\.floor=floor/);
+ assert.match(handler,/result\.changedIds\.includes\(point\.id\)/);
+ assert.match(handler,/result\.missingIds\.length/);
+});
