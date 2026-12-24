@@ -61,3 +61,13 @@ test('remote replacement resets stale undo history only when the active map is c
  const handler=html.slice(html.indexOf('function applyRemote(v){'),html.indexOf("$('pairBtn').onclick="));
  assert.match(handler,/if\(pointHistory&&!dirtyMapNames\.has\(state\.map\)\)\{pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
 });
+
+
+test('resolving a sync conflict resets undo history to the selected workspace baseline',()=>{
+ const handler=html.slice(html.indexOf("$('resolveSyncConflict').onclick="),html.indexOf("async function restoreLocalDraft"));
+ const choose=handler.indexOf('dirtyMapNames.clear()');
+ const reset=handler.indexOf('pointHistory.reset(pointHistorySnapshot())');
+ const persist=handler.indexOf('saveCurrent()');
+ assert.ok(choose>=0&&reset>choose&&persist>reset,'reset history after selected local/remote maps are applied and before saving');
+ assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
+});
