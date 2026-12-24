@@ -150,3 +150,10 @@ test('coordinate image cache identity includes layer, source and dimensions',()=
  assert.match(fn,/cached\?\.map===mapName&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
  assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:mapName,layerId,source:loadedSource,width,height,key\}\)/);
 });
+
+
+test('pointer cancellation commits moved coordinates and schedules persistence',()=>{
+ const handler=html.slice(html.indexOf("canvas.addEventListener('pointercancel'"),html.indexOf("canvas.addEventListener('wheel'"));
+ assert.match(handler,/if\(drag\?\.moved\)\{recordPointHistory\('移动点位（指针中断）'\);scheduleSync\(\)\}/);
+ assert.match(handler,/drag=null/);
+});
