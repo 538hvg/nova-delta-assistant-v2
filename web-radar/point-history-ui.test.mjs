@@ -108,6 +108,12 @@ test('edits made during an in-flight sync remain dirty and trigger a follow-up s
  assert.match(sync,/else if\(localEditVersion!==version\)\{clearTimeout\(retryTimer\);retryTimer=null;clearTimeout\(saveTimer\);saveTimer=setTimeout\(pushState,0\)\}/);
 });
 
+test('recycle restore restores compatible route graph nodes and defers edges until both endpoints return',()=>{
+ assert.match(html,/current\(\)\.routeGraphs=restored\.routeGraphs;current\(\)\.pendingRouteGraphEdges=restored\.pendingRouteGraphEdges/);
+ assert.match(html,/pendingRouteGraphEdges:JSON\.parse\(JSON\.stringify\(m\.pendingRouteGraphEdges\|\|\[\]\)\)/);
+ assert.match(html,/m\.pendingRouteGraphEdges=JSON\.parse\(JSON\.stringify\(snapshot\.pendingRouteGraphEdges\|\|\[\]\)\)/);
+});
+
 test('deleting points invalidates route graph nodes and incident edges while history snapshots preserve graph undo',()=>{
  assert.match(html,/function removeDeletedPointsFromRouteGraphs\(ids\)/);
  assert.match(html,/graph\.nodes=graph\.nodes\.filter\(node=>!removed\.has\(node\.id\)\)/);
