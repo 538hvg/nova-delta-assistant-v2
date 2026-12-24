@@ -126,8 +126,8 @@ test('route graph editor rejects stale base and floor image identities before lo
  assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
  assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
  assert.match(html,/currentBaseCoordinateImageKey\(\)/);
- assert.match(html,/if\(!layer&&!validationLayer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
- assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
+ assert.match(html,/if\(!layer&&!validationLayer\)\{baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\);baseCoordinateImageSources\.set/);
+ assert.match(html,/if\(!layer\)\{baseCoordinateImageKeys\.delete\(state\.map\);baseCoordinateImageSources\.delete\(state\.map\);\}/);
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
@@ -140,7 +140,7 @@ test('base-map graph nodes retain their own image identity while a floor layer i
  assert.match(html,/baseCoordinateImageSources\.get\(mapName\)===source/);
  assert.match(html,/currentSource!==source\?'':coordinateImageKeyForImage/);
  assert.match(html,/baseCoordinateImageSources\.delete\(state\.map\)/);
- assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
+ assert.match(html,/if\(!layer\)\{baseCoordinateImageKeys\.delete\(state\.map\);baseCoordinateImageSources\.delete\(state\.map\);\}/);
 });
 
 test('coordinate image cache is invalidated when map image source or layer changes',()=>{
@@ -206,7 +206,8 @@ test('fallback route never compares normalized coordinates from different floors
 test('overview fallback images are not accepted as base-map coordinate identities',()=>{
  assert.match(html,/function currentBaseCoordinateImageKey\(\)/);
  assert.match(html,/item\.floor==='总览'\|\|item\.building==='全图总览'/);
- assert.match(html,/if\(!layer&&!validationLayer\)baseCoordinateImageKeys\.set/);
+ assert.match(html,/const overview=layerManifest\.find\(item=>item\.map===mapName&&\(item\.floor==='总览'\|\|item\.building==='全图总览'\)/);
+ assert.match(html,/key=overview\|\|loadedSource!==source\|\|currentSource!==source\?'':coordinateImageKeyForImage/);
 });
 test('route graph sync includes verified points across every available floor and the loaded base image',()=>{
  const start=html.indexOf("$('routeGraphSyncNodes').onclick=");
