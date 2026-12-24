@@ -127,3 +127,12 @@ test('route graph loading rejects nodes bound to stale or unavailable map images
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
+
+
+test('coordinate image cache identity includes layer, source and dimensions',()=>{
+ const start=html.indexOf('function currentCoordinateImageKey()');
+ const end=html.indexOf('function pointBelongsToCurrentImage',start);
+ const fn=html.slice(start,end);
+ assert.match(fn,/cached\?\.map===state\.map&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
+ assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:state\.map,layerId,source:loadedSource,width,height,key\}\)/);
+});
