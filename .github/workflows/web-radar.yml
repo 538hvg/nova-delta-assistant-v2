@@ -114,6 +114,12 @@ jobs:
         run: node --test web-radar/point-history.test.mjs
       - name: Test point editor history and recycle-bin UI wiring
         run: node --test web-radar/point-history-ui.test.mjs
+      - name: Check safe point bulk-edit module syntax
+        run: node --check web-radar/point-bulk-edit.js
+      - name: Test safe point bulk-edit behavior
+        run: node --test web-radar/point-bulk-edit.test.mjs
+      - name: Test point bulk-edit UI wiring
+        run: node --test web-radar/point-bulk-edit-ui.test.mjs
       - name: Check point trash relation helper syntax
         run: node --check web-radar/point-trash.js
       - name: Test point trash relation restoration
