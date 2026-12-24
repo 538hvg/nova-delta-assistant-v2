@@ -187,6 +187,8 @@ function validWorkspace(state) {
     if (map.routePath != null && (!Array.isArray(map.routePath) || map.routePath.length > 20000 || !map.routePath.every(id => typeof id === 'string' && pointIds.has(id)))) return false;
     if (map.visitedPointIds != null && (!Array.isArray(map.visitedPointIds) || map.visitedPointIds.length > 2000 || new Set(map.visitedPointIds).size !== map.visitedPointIds.length || !map.visitedPointIds.every(id => typeof id === 'string' && pointIds.has(id)))) return false;
     const routeLayers = new Set(map.route.map(id => map.points.find(point => point.id === id)?.layerId || ''));
+    const routePathLayers = new Set((map.routePath || []).map(id => map.points.find(point => point.id === id)?.layerId || ''));
+    const requiresVerifiedGraph = routeLayers.size > 1 || routePathLayers.size > 1;
     if (map.transitions != null) {
       if (!Array.isArray(map.transitions) || map.transitions.length > 1000) return false;
       const pointById = new Map(map.points.map(point => [point.id, point]));
@@ -225,7 +227,7 @@ function validWorkspace(state) {
         graphKeys.add(key);
       }
     }
-    if (routeLayers.size > 1) {
+    if (requiresVerifiedGraph) {
       if (!map.routePath?.length) return false;
       const routePathIds = map.routePath;
       const pathGraphs = (map.routeGraphs || []).filter(graph => graph.map === name &&
