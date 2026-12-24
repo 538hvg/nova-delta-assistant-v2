@@ -44,3 +44,8 @@ test('unchanged patches do not create replacement point objects',()=>{
  assert.equal(result.changedCount,0);
  assert.equal(result.points[0],point);
 });
+
+test('bulk editing cannot promote points to in-game verified status',()=>{
+ assert.throws(()=>applyBulkPatch([{id:'a',name:'A'}],['a'],{verification:'verified'}),/不能将点位标记为已实测/);
+ assert.equal(applyBulkPatch([{id:'a',name:'A',verification:'verified'}],['a'],{verification:'community'}).points[0].verification,'community','bulk downgrade remains available');
+});
