@@ -415,7 +415,7 @@ $('routeGraphSyncNodes').onclick=()=>{
  if(points.length<2){$('routeGraphStatus').textContent='至少需要两个已绑定当前底图或楼层图的点位；旧坐标不会加入路网';return}
  const imageKeys={};
  for(const layer of layerManifest.filter(item=>item.map===state.map&&window.NovaRoutePlanner?.isFloorNavigationLayer(item)===true&&layerAssetStatus.get(item.id)?.available)){const key=coordinateImageKeyForLayer(layer.id);if(key)imageKeys[layer.id]=key}
- const baseKey=currentBaseCoordinateImageKey()||(!activeLayer()?imageKey:'');if(baseKey)imageKeys['']=baseKey;
+ const baseKey=currentBaseCoordinateImageKey();if(baseKey)imageKeys['']=baseKey;
  imageKeys[layerId]=imageKey;
  const previous=selectedRouteGraph();
  try{
