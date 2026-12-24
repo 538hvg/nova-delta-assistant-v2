@@ -13,3 +13,19 @@ test('类型、分类和核验状态可组合筛选',()=>assert.deepEqual(filter
 test('搜索可命中备注和开启条件',()=>assert.deepEqual(filterPoints(points,{query:'需要房卡'}).map(p=>p.id),['3']));
 test('空查询保留所有匹配筛选的记录',()=>assert.equal(filterPoints(points).length,3));
 test('无效输入安全返回空数组',()=>assert.deepEqual(filterPoints(null),[]));
+
+test('search matches notes, location, and resource aliases shown by the editor placeholder',()=>{
+ const records=[
+  {id:'a',name:'仓库',notes:'二楼西侧有保险箱'},
+  {id:'b',name:'控制室',location:'航天基地核心区',aliases:['主控室','指挥室']}
+ ];
+ assert.deepEqual(filterPoints(records,{query:'保险箱'}).map(point=>point.id),['a']);
+ assert.deepEqual(filterPoints(records,{query:'核心区'}).map(point=>point.id),['b']);
+ assert.deepEqual(filterPoints(records,{query:'指挥室'}).map(point=>point.id),['b']);
+});
+test('search handles numeric and array metadata without coercing objects',()=>{
+ const records=[{id:'a',name:'资源点',room:204,aliases:['西楼','仓储区'],notes:{private:'not searchable'}}];
+ assert.deepEqual(filterPoints(records,{query:'204'}).map(point=>point.id),['a']);
+ assert.deepEqual(filterPoints(records,{query:'仓储区'}).map(point=>point.id),['a']);
+ assert.deepEqual(filterPoints(records,{query:'private'}),[]);
+});
