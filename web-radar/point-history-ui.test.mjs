@@ -157,3 +157,11 @@ test('pointer cancellation commits moved coordinates and schedules persistence',
  assert.match(handler,/if\(drag\?\.moved\)\{recordPointHistory\('移动点位（指针中断）'\);scheduleSync\(\)\}/);
  assert.match(handler,/drag=null/);
 });
+
+
+test('unchanged point property edits do not create history or trigger persistence work',()=>{
+ const start=html.indexOf("row.querySelector('.editPoint').onclick=");
+ const end=html.indexOf("row.querySelector('.deletePoint').onclick=",start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/if\(before!==JSON\.stringify\(p\)\)\{p\.updatedAt=Date\.now\(\);recordPointHistory\('修改点位属性'\);saveCurrent\(\);list\(\);updateCatalogCoverage\(\);draw\(\);scheduleSync\(\)\}/);
+});
