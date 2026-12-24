@@ -15,6 +15,7 @@
     const entries=Object.entries(patch).filter(([,value])=>value!==undefined);
     if(!entries.length)throw new Error('至少填写一个要批量修改的字段');
     const result={};
+  const allowed={category:new Set(['valuable','card','outdoor','other']),verification:new Set(['unverified','community','verified']),mode:new Set(['all','normal','confidential','classified','supercritical']),spawnBehavior:new Set(['fixed','random','chance','unknown'])};
     for(const [key,value] of entries){
       if(!EDITABLE_FIELDS.has(key))throw new Error('不允许批量修改字段：'+key);
       if(key==='autoVisitEligible'){
@@ -22,6 +23,7 @@
       }else if(typeof value!=='string'){
         throw new TypeError('字段 '+key+' 只能设置为文本');
       }
+      if(allowed[key]&&!allowed[key].has(value))throw new TypeError('字段 '+key+' 的取值无效');
       result[key]=value;
     }
     return result;
