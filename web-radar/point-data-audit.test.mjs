@@ -95,6 +95,7 @@ test('per-map research summary lead counts match the live categorized lead ledge
  assert.equal(researchLeads.researchSummary.otherMaps['零号大坝'].cardLeads,count('零号大坝','card'));
  assert.equal(researchLeads.researchSummary.otherMaps['零号大坝'].valuableLeads,count('零号大坝','valuable'));
  assert.equal(researchLeads.researchSummary.otherMaps['长弓溪谷'].cardLeads,count('长弓溪谷','card'));
+ assert.match(researchLeads.researchSummary.otherMaps['长弓溪谷'].note,/10条线索/);
  assert.equal(researchLeads.researchSummary.otherMaps['巴克什'].valuableRedLeads,count('巴克什','valuable'));
  assert.equal(researchLeads.researchSummary.otherMaps['航天基地'].cardLeads,count('航天基地','card'));
  assert.equal(researchLeads.researchSummary.otherMaps['航天基地'].valuableLeads,count('航天基地','valuable'));
