@@ -208,3 +208,18 @@ test('route graph sync includes verified points across every available floor and
  assert.match(handler,/const baseKey=currentBaseCoordinateImageKey\(\)/);
  assert.match(handler,/imageKeys\[''\]=baseKey/);
 });
+
+test('switching floors preserves a current verified cross-floor route path',()=>{
+ const start=html.indexOf("$('layerSelect').onchange=");
+ const end=html.indexOf("$('mapFile').onchange=",start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/keepCrossFloorPath=!!selectedGraph&&routeGraphMatchesCurrentImages\(selectedGraph\)/);
+ assert.match(handler,/if\(!keepCrossFloorPath\)state\.routePath=\[\]/);
+ assert.doesNotMatch(handler,/routeForLayer\(state\.route/);
+});
+test('workspace validation accepts cross-floor routes only with a matching verified graph path',()=>{
+ assert.doesNotMatch(html,/routeLayers\.size>1\)throw Error\('一条普通路线不能混合不同楼层/);
+ assert.match(html,/const pathGraphs=\(m\.routeGraphs\|\|\[\]\)\.filter/);
+ assert.match(html,/edge\.verified===true/);
+ assert.match(html,/跨楼层路线缺少匹配的已核实路网路径/);
+});
