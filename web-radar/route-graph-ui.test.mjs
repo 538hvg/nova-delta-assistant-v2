@@ -206,7 +206,7 @@ test('fallback route never compares normalized coordinates from different floors
 test('overview fallback images are not accepted as base-map coordinate identities',()=>{
  assert.match(html,/function currentBaseCoordinateImageKey\(\)/);
  assert.match(html,/item\.floor==='总览'\|\|item\.building==='全图总览'/);
- assert.match(html,/const overview=layerManifest\.find\(item=>item\.map===mapName&&\(item\.floor==='总览'\|\|item\.building==='全图总览'\)/);
+ assert.match(html,/overview=layerManifest\.find\(item=>item\.map===mapName&&\(item\.floor==='总览'\|\|item\.building==='全图总览'\)/);
  assert.match(html,/key=overview\|\|loadedSource!==source\|\|currentSource!==source\?'':coordinateImageKeyForImage/);
 });
 test('route graph sync includes verified points across every available floor and the loaded base image',()=>{
