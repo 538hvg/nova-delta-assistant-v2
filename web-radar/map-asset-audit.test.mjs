@@ -8,7 +8,7 @@ const auditScript = path.join(root, 'map-asset-audit.mjs');
 const normal = spawnSync(process.execPath, [auditScript], { encoding: 'utf8' });
 assert.equal(normal.status, 0, 'the default basemap audit should report missing files without blocking development');
 const report = normal.stdout + normal.stderr;
-const match = report.match(/Map asset audit: (\d+)\/(\d+) basemaps present; (\d+) missing\./);
+const match = report.match(/Map asset audit: (\d+)\/(\d+) basemaps present; (\d+) missing; (\d+) without pinned SHA-256\./);
 assert.ok(match, 'the audit must report exact present and missing basemap counts');
 const present = Number(match[1]);
 const total = Number(match[2]);
