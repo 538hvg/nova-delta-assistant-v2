@@ -23,6 +23,7 @@ function buildFloorTransitionGraph(input){
  const nodeIds=new Set(nodes.keys());
  const edges=(existingGraph?.edges||[]).filter(edge=>edge.kind==='walk'&&nodeIds.has(edge.from)&&nodeIds.has(edge.to));
  const seen=new Set(edges.map(edge=>edge.id));
+ const tombstoned=new Set((existingGraph?.edgeTombstones||[]).map(item=>item?.id).filter(id=>typeof id==='string'));
  const skipped=[];
  for(const transition of transitions){
   if(!transition||transition.verified!==true)continue;
@@ -30,7 +31,7 @@ function buildFloorTransitionGraph(input){
   if(!from||!to||(from.layerId||'')===(to.layerId||'')){skipped.push(transition.id||null);continue}
   if(!Number.isFinite(transition.cost)||transition.cost<=0){skipped.push(transition.id||null);continue}
   const id='floor-transition:'+transition.id;
-  if(seen.has(id))continue;
+  if(seen.has(id)||tombstoned.has(id))continue;
   edges.push({id,from:transition.from,to:transition.to,kind:'transition',verified:true,cost:transition.cost,oneWay:transition.oneWay===true,source:'verified-floor-transition:'+String(transition.kind||'other'),updatedAt:Number.isFinite(transition.updatedAt)?transition.updatedAt:0});
   seen.add(id);
  }
