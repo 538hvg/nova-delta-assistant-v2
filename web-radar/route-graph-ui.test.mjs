@@ -132,8 +132,8 @@ test('route graph editor rejects stale base and floor image identities before lo
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
 test('base-map graph nodes retain their own image identity while a floor layer is selected',()=>{
- assert.match(html,/baseCoordinateImageKeys\.get\(state\.map\)\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
- assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
+ assert.match(html,/currentBaseCoordinateImageKey\(\)/);
+ assert.match(html,/if\(!layer&&!validationLayer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
  assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
 });
 
@@ -180,7 +180,7 @@ test('route status separates dangerous edges from verified floor transitions',()
 
 test('main route selection includes only verified points bound to available map and floor images',()=>{
  assert.match(html,/function verifiedRoutePoints\(mode=/);
- assert.match(html,/baseCoordinateImageKeys\.get\(state\.map\)\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
+ assert.match(html,/currentBaseCoordinateImageKey\(\)/);
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/isVerifiedRoutePoint\(point,\{imageKey,layerId,mode\}\)===true/);
 });
