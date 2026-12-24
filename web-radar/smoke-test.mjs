@@ -563,6 +563,8 @@ const importFixture={map:'长弓溪谷',maps:{'长弓溪谷':{points:[
   {id:'import-floor-b',name:'2F楼梯口',type:'landmark',x:.8,y:.8,layerId:'longbow-radar-2f'}
 ],route:[],transitions:[{id:'import-stairs',from:'import-floor-a',to:'import-floor-b',kind:'stairs',cost:5,verified:true}]}}};
 assert.equal(validateWorkspace(importFixture),importFixture,'browser workspace import should accept a valid verified floor transition');
+const baseFloorImport=structuredClone(importFixture);baseFloorImport.maps['长弓溪谷'].points[0].layerId=null;
+assert.equal(validateWorkspace(baseFloorImport),baseFloorImport,'browser workspace import should accept a verified transition from the base map into a physical floor');
 const wrongMapPointImport=JSON.parse(JSON.stringify(importFixture));wrongMapPointImport.maps['长弓溪谷'].points[0].layerId='dam-admin-1f';
 assert.throws(()=>validateWorkspace(wrongMapPointImport),/点位数据无效/,'browser import must reject a point whose floor belongs to another map');
 const wrongMapSelectionImport=JSON.parse(JSON.stringify(importFixture));wrongMapSelectionImport.maps['长弓溪谷'].layerId='dam-admin-1f';
