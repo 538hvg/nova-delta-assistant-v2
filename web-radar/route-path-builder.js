@@ -43,9 +43,9 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
 function isVerifiedRoutePoint(point,expected={}){
  if(!point||point.verification!=='verified'||typeof point.coordinateImageKey!=='string'||!point.coordinateImageKey)return false;
  if(!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<0||point.x>1||point.y<0||point.y>1)return false;
- if(typeof point.layerId!=='string'||!point.layerId.trim())return false;
+ if(typeof point.layerId!=='string')return false;
  if(!expected||typeof expected.imageKey!=='string'||!expected.imageKey||point.coordinateImageKey!==expected.imageKey)return false;
- if(typeof expected.layerId!=='string'||!expected.layerId||point.layerId!==expected.layerId)return false;
+ if(typeof expected.layerId!=='string'||point.layerId!==expected.layerId)return false;
  if(typeof expected.mode!=='string'||!expected.mode)return false;
  if(point.mode!=null&&point.mode!=='all'&&point.mode!==expected.mode)return false;
  return true;
