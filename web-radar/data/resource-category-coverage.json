@@ -587,180 +587,202 @@
         {
           "categoryId": "safe",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：8（四种旧版分支均为8）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：8（四种旧版分支均为8）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，保险柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltagamehub-longbow-safes-2026-07-21",
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "small_safe",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：10（四种旧版分支均为10）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：10（四种旧版分支均为10）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，小保险箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltagamehub-longbow-safes-2026-07-21",
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "server",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：12（四种旧版分支均为12）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：12（四种旧版分支均为12）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，服务器类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "computer",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：16（四种旧版分支均为16）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：16（四种旧版分支均为16）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，电脑类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "pc_case",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：普通16/坠机17（普通/机密相同）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：普通16/坠机17（普通/机密相同）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，电脑机箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "weapon_crate",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：普通武器箱2；大武器箱17（渔村）/16（坠机），大武器箱尚未单列为独立审核类别。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：普通武器箱2；大武器箱17（渔村）/16（坠机），大武器箱尚未单列为独立审核类别。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，武器箱/大武器箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "ammo_crate",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：19（渔村）/16（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：19（渔村）/16（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，弹药箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "tool_cabinet",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：13（渔村）/12（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：13（渔村）/12（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，工具柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "large_toolbox",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：27（渔村）/28（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：27（渔村）/28（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，大工具盒类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "medical_supply_pile",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：普通8/9（渔村/坠机），机密11/12。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：普通8/9（渔村/坠机），机密11/12。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，医疗物资堆类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "medical_box",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：医疗包17（渔村）/18（坠机）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：医疗包17（渔村）/18（坠机）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，医疗包类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "storage_container",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：页面箱包分类另含高级储物箱；当前摘要未提供独立数量，需后续逐类提取。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：页面箱包分类另含高级储物箱；当前摘要未提供独立数量，需后续逐类提取。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，高级储物箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：页面箱包分类含抽屉柜，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：页面箱包分类含抽屉柜，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，抽屉柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "locker",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：页面箱包分类含储物柜，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：页面箱包分类含储物柜，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，储物柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "backpack",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：登山包8（渔村）/5（坠机）；旅行袋另有17/15。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：登山包8（渔村）/5（坠机）；旅行袋另有17/15。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，登山包类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "suitcase",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：高级旅行箱18/19；手提箱19/22（渔村/坠机）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：高级旅行箱18/19；手提箱19/22（渔村/坠机）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，旅行袋/高级旅行箱/手提箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "delivery_box",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：页面箱包分类含快递箱，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：页面箱包分类含快递箱，但当前摘录未提供数量。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，快递箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "aviation_storage",
           "status": "candidate_found",
-          "note": "Delta Game Hub第三方标记表列出普通/机密、渔村/坠机四分支均9个航空储物箱；但页面明确为长弓溪谷2.0前历史基线。仅确认旧版类别存在及标记数量口径，当前S12布局已调整，未逐点重定位，不可直接用于导航或当作每局刷新数。",
+          "note": "Delta Game Hub第三方标记表列出普通/机密、渔村/坠机四分支均9个航空储物箱；但页面明确为长弓溪谷2.0前历史基线。仅确认旧版类别存在及标记数量口径，当前S12布局已调整，未逐点重定位，不可直接用于导航或当作每局刷新数。 补充S11前、2.0改版前的28类地图容器统计，航空储物箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18"
+            "dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "outdoor_supply_box",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：19（渔村）/15（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：19（渔村）/15（坠机），普通/机密相同。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，野外物资箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "hidden_cache",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：藏匿物14（四种旧版分支均为14）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：藏匿物14（四种旧版分支均为14）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，藏匿物类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "map_specific_container",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：水泥车5（四种旧版分支均为5）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：水泥车5（四种旧版分支均为5）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，水泥车类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         },
         {
           "categoryId": "bird_nest",
           "status": "needs_current_verification",
-          "note": "S11前官方地图标记基线：46（四种旧版分支均为46）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。",
+          "note": "S11前官方地图标记基线：46（四种旧版分支均为46）。长弓溪谷2.0已调整出生点、河道、掩体与物资容器；该数量只用于查漏和版本对照，不能作为当前S12点位/路线，需重新定位。 补充S11前、2.0改版前的28类地图容器统计，鸟窝类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "ali213-longbow-s11-cards-2026-09-16",
-            "dgh-longbow-loot-route-s11-pre-2-0-baseline"
+            "dgh-longbow-loot-route-s11-pre-2-0-baseline",
+            "delta-game-hub-longbow-container-baseline-pre-s11"
           ]
         }
       ],
@@ -829,178 +851,198 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "社区地图目录列普通11个、机密19个大保险柜标记；属于地图标记数，需核对当前国服地图图层及固定/门卡/随机属性。",
+          "note": "社区地图目录列普通11个、机密19个大保险柜标记；属于地图标记数，需核对当前国服地图图层及固定/门卡/随机属性。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，保险柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "社区地图目录列普通13个、机密22个小保险箱标记；随机候选、门卡点和行动奖励必须分开，不能视作每局固定刷新。",
+          "note": "社区地图目录列普通13个、机密22个小保险箱标记；随机候选、门卡点和行动奖励必须分开，不能视作每局固定刷新。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，小保险箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "server",
           "status": "needs_current_verification",
-          "note": "Genesis赛季官方互动地图目录曾标4个服务器标记；巴别塔2.0和中控区改版后，旧位置需要逐层复核。",
+          "note": "Genesis赛季官方互动地图目录曾标4个服务器标记；巴别塔2.0和中控区改版后，旧位置需要逐层复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，服务器类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "computer",
           "status": "needs_current_verification",
-          "note": "Genesis赛季官方互动地图目录曾标7个电脑终端；后续地图改版和碰撞修复后需要重校。",
+          "note": "Genesis赛季官方互动地图目录曾标7个电脑终端；后续地图改版和碰撞修复后需要重校。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，电脑类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "pc_case",
           "status": "needs_current_verification",
-          "note": "Genesis赛季官方互动地图目录曾标11个电脑机箱；不是当前S12实测数量，须逐点复核。",
+          "note": "Genesis赛季官方互动地图目录曾标11个电脑机箱；不是当前S12实测数量，须逐点复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，电脑机箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "weapon_crate",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记5个普通武器箱、18个大型武器箱；仅作容器类别与旧版基线参考。",
+          "note": "Genesis赛季地图图层标记5个普通武器箱、18个大型武器箱；仅作容器类别与旧版基线参考。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，武器箱/大武器箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "ammo_crate",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记18个弹药箱；后续版本位置需复核。",
+          "note": "Genesis赛季地图图层标记18个弹药箱；后续版本位置需复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，弹药箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "tool_cabinet",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记15个工具柜；后续版本位置需复核。",
+          "note": "Genesis赛季地图图层标记15个工具柜；后续版本位置需复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，工具柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "large_toolbox",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记34个大型工具箱；仅旧版图层数量，不能作为当前2.0数量。",
+          "note": "Genesis赛季地图图层标记34个大型工具箱；仅旧版图层数量，不能作为当前2.0数量。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，大工具盒类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "medical_supply_pile",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记9至10个医疗物资堆（不同难度略有差异）；需当前客户端复核。",
+          "note": "Genesis赛季地图图层标记9至10个医疗物资堆（不同难度略有差异）；需当前客户端复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，医疗物资堆类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "medical_box",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记15个医疗箱；需复核S12后楼层/通路与标记。",
+          "note": "Genesis赛季地图图层标记15个医疗箱；需复核S12后楼层/通路与标记。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，医疗包类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "storage_container",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记高级储物箱等容器，后续版本位置待复核。",
+          "note": "Genesis赛季地图图层标记高级储物箱等容器，后续版本位置待复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，高级储物箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记抽屉柜，后续版本位置待复核。",
+          "note": "Genesis赛季地图图层标记抽屉柜，后续版本位置待复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，抽屉柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "locker",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记储物柜，后续版本位置待复核。",
+          "note": "Genesis赛季地图图层标记储物柜，后续版本位置待复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，储物柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "backpack",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层区分登山包、电脑包等容器；旧标记不能直接视为当前位置。",
+          "note": "Genesis赛季地图图层区分登山包、电脑包等容器；旧标记不能直接视为当前位置。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，登山包类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "suitcase",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层分别标记旅行包、手提箱和高级手提箱；三类保留独立，位置待2.0复核。",
+          "note": "Genesis赛季地图图层分别标记旅行包、手提箱和高级手提箱；三类保留独立，位置待2.0复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，旅行袋/高级旅行箱/手提箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "delivery_box",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层曾标43个快递箱；仅旧版标记数量，不是当前刷新保证。",
+          "note": "Genesis赛季地图图层曾标43个快递箱；仅旧版标记数量，不是当前刷新保证。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，快递箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "aviation_storage",
           "status": "candidate_found",
-          "note": "Delta Game Hub第三方地图标记表列出普通/机密均7个航空储物箱；数据为2026-07-21地图标记基线，巴克什2.0改版后未逐点复核。仅确认类别和历史数量口径，不代表当前S12逐局刷新数或已定位坐标，不可直接导航。",
+          "note": "Delta Game Hub第三方地图标记表列出普通/机密均7个航空储物箱；数据为2026-07-21地图标记基线，巴克什2.0改版后未逐点复核。仅确认类别和历史数量口径，不代表当前S12逐局刷新数或已定位坐标，不可直接导航。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，航空储物箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
-            "dgh-brakkesh-aviation-storage-2026-07-21"
+            "dgh-brakkesh-aviation-storage-2026-07-21",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "outdoor_supply_box",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层标记野外物资箱，后续版本位置待复核。",
+          "note": "Genesis赛季地图图层标记野外物资箱，后续版本位置待复核。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，野外物资箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
           "categoryId": "hidden_cache",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层有隐藏物资标记，但未证明巴克什2.0当前每个标记仍存在。",
+          "note": "Genesis赛季地图图层有隐藏物资标记，但未证明巴克什2.0当前每个标记仍存在。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，藏匿物类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         },
         {
@@ -1015,10 +1057,11 @@
         {
           "categoryId": "bird_nest",
           "status": "needs_current_verification",
-          "note": "Genesis赛季地图图层曾标12个普通鸟窝；仅保留普通容器候选，不含黄金鸟窝奖励链，需核对2.0布局。",
+          "note": "Genesis赛季地图图层曾标12个普通鸟窝；仅保留普通容器候选，不含黄金鸟窝奖励链，需核对2.0布局。 补充地图数据核对日2026-07-21、2.0后当前赛季未实测的28类地图容器统计，鸟窝类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "senseos-official-interactive-map-index-2026-11-05",
-            "dgh-brakkesh-safes-current-map"
+            "dgh-brakkesh-safes-current-map",
+            "delta-game-hub-brakkesh-container-baseline-2026"
           ]
         }
       ],
@@ -1085,195 +1128,215 @@
         {
           "categoryId": "safe",
           "status": "candidate_found",
-          "note": "航天基地容器图层包含保险箱；现有地图级攻略另有大保险箱数量线索，但仍需区分门卡后容器与可直接开启点。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "航天基地容器图层包含保险箱；现有地图级攻略另有大保险箱数量线索，但仍需区分门卡后容器与可直接开启点。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，保险柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "small_safe",
           "status": "candidate_found",
-          "note": "互动地图分类包含小保险箱标记；尚未完成当前国服逐点和难度数量核验。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "互动地图分类包含小保险箱标记；尚未完成当前国服逐点和难度数量核验。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，小保险箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "server",
           "status": "candidate_found",
-          "note": "蓝室、黑室等区域的门卡后容器目录包含服务器；需与普通电脑、机箱分开统计。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "蓝室、黑室等区域的门卡后容器目录包含服务器；需与普通电脑、机箱分开统计。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，服务器类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "computer",
           "status": "candidate_found",
-          "note": "互动地图分类包含电脑终端标记；航天基地区域目录亦有服务器和电子资源，但尚无当前逐点完整坐标表。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "互动地图分类包含电脑终端标记；航天基地区域目录亦有服务器和电子资源，但尚无当前逐点完整坐标表。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，电脑类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "pc_case",
           "status": "candidate_found",
-          "note": "工业区等门卡后容器目录包含电脑机箱；互动地图亦单独标记Computer Case。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "工业区等门卡后容器目录包含电脑机箱；互动地图亦单独标记Computer Case。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，电脑机箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "weapon_crate",
           "status": "candidate_found",
-          "note": "蓝室等门卡后容器目录包含大武器箱与普通武器箱；容器数量按区域统计，尚未转换成完整逐点坐标。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "蓝室等门卡后容器目录包含大武器箱与普通武器箱；容器数量按区域统计，尚未转换成完整逐点坐标。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，武器箱/大武器箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "ammo_crate",
           "status": "candidate_found",
-          "note": "互动地图包含弹药箱分类，航天基地容器路线图覆盖军用容器类别；尚未完成逐点核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "互动地图包含弹药箱分类，航天基地容器路线图覆盖军用容器类别；尚未完成逐点核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，弹药箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "tool_cabinet",
           "status": "candidate_found",
-          "note": "中控区门卡后容器目录含工具柜；当前仅确认类别/区域候选。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "中控区门卡后容器目录含工具柜；当前仅确认类别/区域候选。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，工具柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "large_toolbox",
           "status": "candidate_found",
-          "note": "蓝室门卡后容器目录含大工具盒；当前未完成逐个坐标和楼层清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "蓝室门卡后容器目录含大工具盒；当前未完成逐个坐标和楼层清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，大工具盒类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "medical_supply_pile",
           "status": "candidate_found",
-          "note": "互动地图包含医疗物资堆标记；尚未逐点核对当前楼层。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "互动地图包含医疗物资堆标记；尚未逐点核对当前楼层。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，医疗物资堆类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "medical_box",
           "status": "candidate_found",
-          "note": "浮力室门卡后容器目录含医疗包；互动地图另有医疗箱分类，需逐点复核。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "浮力室门卡后容器目录含医疗包；互动地图另有医疗箱分类，需逐点复核。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，医疗包类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "storage_container",
           "status": "candidate_found",
-          "note": "中控、工业区及黑室门卡后容器目录包含高级储物箱；需与普通储物箱区分。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "中控、工业区及黑室门卡后容器目录包含高级储物箱；需与普通储物箱区分。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，高级储物箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "drawer_cabinet",
           "status": "candidate_found",
-          "note": "工业区门卡后容器目录包含抽屉柜；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "工业区门卡后容器目录包含抽屉柜；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，抽屉柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "locker",
           "status": "candidate_found",
-          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。",
+          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，储物柜类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-loot-route-crosscheck-2026-07-21",
-            "17173-space-base-dock-containers-2026-02-13"
+            "17173-space-base-dock-containers-2026-02-13",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "backpack",
           "status": "candidate_found",
-          "note": "宿舍和浮力室门卡后容器目录包含登山包；需与电脑包和旅行包分开。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "宿舍和浮力室门卡后容器目录包含登山包；需与电脑包和旅行包分开。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，登山包类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "suitcase",
           "status": "candidate_found",
-          "note": "宿舍、浮力室门卡后容器目录含高级旅行箱；互动地图也区分旅行包、手提箱等容器。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "宿舍、浮力室门卡后容器目录含高级旅行箱；互动地图也区分旅行包、手提箱等容器。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，旅行袋/高级旅行箱/手提箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "delivery_box",
           "status": "candidate_found",
-          "note": "工业区门卡后容器目录含快递箱；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "工业区门卡后容器目录含快递箱；未完成逐点坐标清单。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，快递箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-keycards-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "aviation_storage",
           "status": "candidate_found",
-          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。",
+          "note": "已找到第三方地图分类标记与国内攻略的交叉证据，确认该容器类别存在；现有区域汇总数量不等于逐点坐标或每局刷新数，尚未导入坐标，当前S12国服仍待复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，航空储物箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-loot-route-crosscheck-2026-07-21",
-            "17173-space-base-dock-containers-2026-02-13"
+            "17173-space-base-dock-containers-2026-02-13",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "outdoor_supply_box",
           "status": "candidate_found",
-          "note": "航天基地地图路线工具按野外隐藏箱/军用物资分类；需要确认具体容器名与点位。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "航天基地地图路线工具按野外隐藏箱/军用物资分类；需要确认具体容器名与点位。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，野外物资箱类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "dgh-space-base-loot-route-current-map",
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
           "categoryId": "hidden_cache",
           "status": "candidate_found",
-          "note": "互动地图分类包含隐藏物资标记；当前未完成逐点位置核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "互动地图分类包含隐藏物资标记；当前未完成逐点位置核对。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，藏匿物类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         },
         {
@@ -1287,10 +1350,11 @@
         {
           "categoryId": "bird_nest",
           "status": "candidate_found",
-          "note": "互动地图分类包含普通Bird Nest容器；只保留普通鸟窝，不含黄金鸟窝收集/奖励链。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。",
+          "note": "互动地图分类包含普通Bird Nest容器；只保留普通鸟窝，不含黄金鸟窝收集/奖励链。 已关联航天基地28类容器交叉数量表；统计截至2026-07-21，存在机密/绝密差异且按13个区域锚点汇总，尚未导入逐点坐标，需S12国服复核。 补充地图数据核对日2026-07-21、当前国服S12未实测的28类地图容器统计，鸟窝类别已获得数量级参考；该证据仅证明地图标记分类/历史基线，不代表当前国服S12逐点坐标、楼层或每局刷新，禁止直接导入导航。",
           "evidenceSources": [
             "deltaforce-maps-space-city-marker-taxonomy-2026",
-            "dgh-space-base-loot-route-crosscheck-2026-07-21"
+            "dgh-space-base-loot-route-crosscheck-2026-07-21",
+            "delta-game-hub-space-base-container-baseline-2026"
           ]
         }
       ],
