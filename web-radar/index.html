@@ -533,6 +533,7 @@ function rerouteFromLivePlayer(){
  }
  const graph=selectedRouteGraph();
  if(!graph){clearLivePath();$('routeText').textContent=(wasPositionLost?'PC定位已恢复；':'实时位置已更新；')+'当前模式 / 赛季尚无可用路网，已隐藏旧导航线；保留目标顺序但不绘制未经核实的路线。';return false}
+ if(!routeGraphMatchesCurrentImages(graph)){clearLivePath();lastLiveReroutePosition=null;$('routeText').textContent='实时改道暂停：路网包含旧底图坐标或当前不可用楼层节点；请确认底图后重新同步路网。';return false}
  try{
   window.NovaRouteGraphStore.validateRouteGraph(graph,{map:identity.map,mode:identity.mode,season:identity.season});
   const snap=window.NovaRoutePathBuilder.findNearestGraphNode(graph,livePlayer,.025);
@@ -591,6 +592,7 @@ $('routeBuild').onclick=()=>{
  if(!ordered.length){$('routeText').textContent='无法生成路线：撤离终点无效。';return}
  const graph=selectedRouteGraph();
  if(graph){
+  if(!routeGraphMatchesCurrentImages(graph)){$('routeText').textContent='当前路网包含旧底图坐标或不可用楼层节点；请确认底图后重新同步路网，不能使用旧坐标规划。';state.routePath=[];saveCurrent();draw();return}
   try{
    window.NovaRouteGraphStore.validateRouteGraph(graph,{map:state.map,mode:$('routeGraphMode').value,season:$('routeGraphSeason').value.trim()});
    const result=window.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,ordered,window.NovaWalkableRouteGraph);
