@@ -18,4 +18,5 @@ test('bulk editor exposes safe metadata fields and reports matched versus change
  assert.match(handler,/patch\.floor=floor/);
  assert.match(handler,/result\.changedIds\.includes\(point\.id\)/);
  assert.match(handler,/result\.missingIds\.length/);
+ assert.ok(handler.indexOf('current().points=result.points')<handler.indexOf('syncCurrent()'), 'refresh state.points alias immediately after replacing the map point array');
 });
