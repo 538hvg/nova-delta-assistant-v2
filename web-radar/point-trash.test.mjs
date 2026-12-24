@@ -35,3 +35,5 @@ test('transition identity safely distinguishes delimiter-containing point IDs',(
  const r=restorePointRelations({map,point:{id:'a\\u0000b'},relations:{transitions:[{from:'a\\u0000b',to:'c'}]}});
  assert.deepEqual(r.transitions,[{from:'a\\u0000b',to:'c'}]);
 });
+
+test('capture includes pending incident edges so deletion and restore preserve unresolved links',()=>{const map={visitedPointIds:[],transitions:[{from:'a',to:'b'}],pendingPointTransitions:[{from:'a',to:'c'},{from:'x',to:'y'}]};const captured=capturePointRelations({map,pointId:'a'});assert.deepEqual(captured.transitions,[{from:'a',to:'b'},{from:'a',to:'c'}]);});
