@@ -112,3 +112,8 @@ console.log('Map coordinate guard tests passed.');
 assert.ok(app.includes('const mapImageReady=!!baseImage()&&!!baseImage().naturalWidth&&!!baseImage().naturalHeight'), 'automatic minimap telemetry must require a loaded base map');
 assert.ok(app.includes("const floorImageReady=mapImageReady&&(!activeLayer()||layerImageLoadState==='ready')"), 'selected floor image must also be ready');
 assert.ok(app.includes('probe?.detected&&cal.calibration&&floorImageReady&&motionAccepted'), 'telemetry mapping must be gated by image readiness');
+
+assert.ok(app.includes('trackingGeneration=0'), 'tracking reset must invalidate in-flight telemetry UI acknowledgements');
+assert.ok(app.includes('function resetTrackingState(){trackingGeneration++;'), 'every tracking reset must advance the telemetry generation');
+assert.ok(app.includes('const sentView={generation:trackingGeneration,map:state.map,layerId:current().layerId||\'\',coordinateImageKey:currentCoordinateImageKey(),sourceId:captureSourceId}'), 'telemetry requests must snapshot a single map/layer/image/source view');
+assert.ok(app.includes('sentView.generation===trackingGeneration&&sentView.map===state.map&&sentView.layerId===(current().layerId||\'\')&&sentView.coordinateImageKey===currentCoordinateImageKey()&&sentView.sourceId===captureSourceId'), 'late telemetry responses must not update the UI after the tracked view changes');
