@@ -89,7 +89,7 @@ function auditResearchLeads(dataset){
  for(const item of coverage)if(item.empty)warnings.push(item.map+'：没有研究线索');
  const duplicateUrls=[...urlSources.entries()].filter(([,refs])=>refs.length>1).map(([url,refs])=>({url,sourceIds:refs}));
  for(const item of duplicateUrls)warnings.push('同一 URL 登记了多个来源 ID（不构成独立来源）：'+item.sourceIds.join('、'));
- const normalizeReviewText=value=>String(value||'').trim().replace(/\\s+/g,' ').toLocaleLowerCase();
+ const normalizeReviewText=value=>String(value||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
  const collectGroups=(keyOf)=>{const groups=new Map();for(const lead of dataset.leads){const key=keyOf(lead);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(lead);}return [...groups.entries()].filter(([,items])=>items.length>1).map(([key,items])=>({key,leadIds:items.map(item=>item.id),maps:[...new Set(items.map(item=>item.map))]}));};
  const repeatedAreaFloorGroups=collectGroups(lead=>{const area=normalizeReviewText(lead.area),floor=normalizeReviewText(lead.floor);return area&&floor?[lead.map,area,floor].join('|'):'';});
  const repeatedDescriptionGroups=collectGroups(lead=>{const description=normalizeReviewText(lead.positionDescription);return description?[lead.map,description].join('|'):'';});
