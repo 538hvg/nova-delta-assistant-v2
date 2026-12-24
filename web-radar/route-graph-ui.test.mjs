@@ -132,17 +132,21 @@ test('route graph editor rejects stale base and floor image identities before lo
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
 test('base-map graph nodes retain their own image identity while a floor layer is selected',()=>{
- assert.match(html,/currentBaseCoordinateImageKey\(\)/);
- assert.match(html,/if\(!layer&&!validationLayer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
+ assert.match(html,/function ensureBaseCoordinateImageKey\(mapName=state\.map\)/);
+ assert.match(html,/if\(layer\)ensureBaseCoordinateImageKey\(state\.map\)/);
+ assert.match(html,/coordinateImageKeyForImage\(img,mapName,null\)/);
+ assert.match(html,/if\(activeLayer\(\)\)\{ensureBaseCoordinateImageKey\(state\.map\);return ''\}/);
+ assert.match(html,/baseCoordinateImageKeys\.set\(mapName,key\)/);
  assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
 });
 
 test('coordinate image cache is invalidated when map image source or layer changes',()=>{
- const start=html.indexOf('function currentCoordinateImageKey()');
- const end=html.indexOf('function pointBelongsToCurrentImage',start);
+ const start=html.indexOf('function coordinateImageKeyForImage(');
+ const end=html.indexOf('function currentCoordinateImageKey()',start);
  const fn=html.slice(start,end);
- assert.match(fn,/cached\?\.map===state\.map&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
- assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:state\.map,layerId,source:loadedSource,width,height,key\}\)/);
+ assert.match(fn,/cached\?\.map===mapName&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
+ assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:mapName,layerId,source:loadedSource,width,height,key\}\)/);
+ assert.match(html,/function currentCoordinateImageKey\(\)\{return coordinateImageKeyForImage\(baseImage\(\),state\.map,activeLayer\(\)\)\}/);
 });
 
 
