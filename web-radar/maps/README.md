@@ -15,7 +15,7 @@ The runtime manifest `manifest.json` registers six full-map JPEGs:
 
 A manifest entry does not mean the image exists. The current branch contains **0/6** required full-map JPEGs. The WebP floor/building/overview images below are separate assets and do not satisfy this gate.
 
-Run `node web-radar/map-asset-audit.mjs` for an inventory report, or `node web-radar/map-asset-audit.mjs --strict` for the release gate.
+Run `node web-radar/map-asset-audit.mjs` for an inventory report, or `node web-radar/map-asset-audit.mjs --strict` for the release gate. The strict audit requires each original JPEG to match its declared dimensions and a 64-character SHA-256 pinned in `manifest.json`; matching dimensions alone do not prove that a screenshot is the correct map/version.
 
 ## Current WebP layer package (27 records)
 
@@ -44,7 +44,7 @@ node web-radar/layer-asset-audit.mjs --strict
 
 Review `git status` and `git diff`, then commit and push the imported image binaries and updated manifest together. The script validates package completeness, current branch metadata, image dimensions declarations, safe paths, and every SHA-256 before copying. It refuses conflicting local files. The repository's current branch state still shows no imported layer directory; the Windows import, strict audit, review, commit, and push remain outstanding.
 
-The previously inventoried local 30-image JPG set (six full-map images plus 24 other images) is a separate input set, not this 27-record WebP deployment package. Do not rename JPG files to `.webp` or map them onto these layer IDs by filename alone. Reconcile each original file's map/building/floor identity, actual dimensions, and content hash before creating or changing any manifest entry.
+The previously inventoried local 30-image JPG set (six full-map images plus 24 other images) is a separate input set, not this 27-record WebP deployment package. Do not rename JPG files to `.webp` or map them onto these layer IDs by filename alone. Reconcile each original file's map/building/floor identity, actual dimensions, and content hash before creating or changing any manifest entry. For the six basemaps, record each original JPEG's SHA-256 in its `manifest.json` map entry; the strict audit rejects missing or changed hashes.
 
 All 27 records remain `PENDING` calibration. Image availability does not establish POI coordinates, spawn/extraction pins, world-coordinate transforms, walkable paths, or valid inter-floor transitions. Keep Baksh 2.0 geometry unverified until checked against the current game client.
 
