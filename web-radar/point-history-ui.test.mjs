@@ -107,3 +107,15 @@ test('edits made during an in-flight sync remain dirty and trigger a follow-up s
  assert.match(sync,/if\(localEditVersion===version\)\{const completedDraft=lastDraftSnapshot;dirtyMapNames\.clear\(\);queueLocalDraftClear\(session,version,completedDraft\)\}/);
  assert.match(sync,/else if\(localEditVersion!==version\)\{clearTimeout\(retryTimer\);retryTimer=null;clearTimeout\(saveTimer\);saveTimer=setTimeout\(pushState,0\)\}/);
 });
+
+test('deleting points invalidates route graph nodes and incident edges while history snapshots preserve graph undo',()=>{
+ assert.match(html,/function removeDeletedPointsFromRouteGraphs\(ids\)/);
+ assert.match(html,/graph\.nodes=graph\.nodes\.filter\(node=>!removed\.has\(node\.id\)\)/);
+ assert.match(html,/graph\.edges=graph\.edges\.filter\(edge=>!removed\.has\(edge\.from\)&&!removed\.has\(edge\.to\)\)/);
+ assert.match(html,/routeGraphs:JSON\.parse\(JSON\.stringify\(m\.routeGraphs\|\|\[\]\)\)/);
+ assert.match(html,/if\(Array\.isArray\(snapshot\.routeGraphs\)\)m\.routeGraphs=JSON\.parse\(JSON\.stringify\(snapshot\.routeGraphs\)\)/);
+ const single=html.slice(html.indexOf("row.querySelector('.deletePoint').onclick="),html.indexOf("row.onclick=e=>",html.indexOf("row.querySelector('.deletePoint').onclick=")));
+ assert.match(single,/removeDeletedPointsFromRouteGraphs\(\[p\.id\]\)/);
+ const bulk=html.slice(html.indexOf("$('bulkPointDelete').onclick="),html.indexOf("function renderPointTrash()",html.indexOf("$('bulkPointDelete').onclick=")));
+ assert.match(bulk,/removeDeletedPointsFromRouteGraphs\(ids\)/);
+});
