@@ -125,9 +125,16 @@ test('automatic route planning rejects stale base or unavailable floor images be
 test('route graph editor rejects stale base and floor image identities before loading',()=>{
  assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
  assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
+ assert.match(html,/current\(\)\.baseCoordinateImageKey\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
+ assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=currentCoordinateImageKey\(\)/);
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
+test('base-map graph nodes retain their own image identity while a floor layer is selected',()=>{
+ assert.match(html,/current\(\)\.baseCoordinateImageKey\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
+ assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=currentCoordinateImageKey\(\)/);
+});
+
 test('coordinate image cache is invalidated when map image source or layer changes',()=>{
  const start=html.indexOf('function currentCoordinateImageKey()');
  const end=html.indexOf('function pointBelongsToCurrentImage',start);
