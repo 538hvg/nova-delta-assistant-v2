@@ -38,7 +38,7 @@ test('legacy calibration without an exact image identity is not reused',()=>{
  assert.equal(floor.pairs.length,0);
 });
 
-test('calibration is invalidated when exact image identity is unavailable',()=>{
+test('missing image identity blocks calibration without erasing the saved image-bound slot',()=>{
  const state={};
  const slot=store.getCalibrationSlot(state,'floor-1','sha:known');
  slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1});
@@ -47,4 +47,7 @@ test('calibration is invalidated when exact image identity is unavailable',()=>{
  assert.equal(blocked.pairs.length,0);
  assert.equal(blocked.transform,null);
  assert.equal(blocked.signature,'');
+ const restored=store.getCalibrationSlot(state,'floor-1','sha:known');
+ assert.equal(restored.pairs.length,1);
+ assert.equal(restored.transform.rms,.001);
 });
