@@ -47,7 +47,7 @@ test('route origin prefers live same-floor player position, then only the confir
  assert.equal(resolveRaidOrigin({activePlayer:live,raidContext:confirmed,points:floorPoints,layerId:'ground'}),live);
  assert.equal(resolveRaidOrigin({activePlayer:{id:'player-upper',layerId:'upper'},raidContext:confirmed,points:floorPoints,layerId:'ground'}).id,'spawn-b');
  assert.equal(resolveRaidOrigin({raidContext:null,points:floorPoints,layerId:'ground'}),null,'must not guess the first spawn when this raid has no confirmed spawn');
- assert.equal(resolveRaidOrigin({raidContext:{spawnPointId:'spawn-upper'},points:floorPoints,layerId:'ground'}),null,'must not use a confirmed spawn from another floor');
+ assert.equal(resolveRaidOrigin({raidContext:{spawnPointId:'spawn-upper'},points:floorPoints,layerId:'ground'}).id,'spawn-upper','a confirmed spawn on another floor is a valid cross-floor route origin');
  assert.equal(resolveRaidOrigin({raidContext:{spawnPointId:'missing'},points:floorPoints,layerId:'ground'}),null,'must reject a missing confirmed spawn');
 });
 
