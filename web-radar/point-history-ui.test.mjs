@@ -175,3 +175,13 @@ test('asynchronous map image imports remain bound to the map selected when readi
  assert.match(html,/if\(state\.map!==targetMap\)\{scheduleSync\(targetMap\);return\}syncCurrent\(\)/);
  assert.match(html,/function scheduleSync\(mapName=state\.map\)\{if\(remoteApplying\)return;dirtyMapNames\.add\(mapName\)/);
 });
+
+test('remote apply always releases its mutation guard if a UI refresh throws',()=>{
+ const start=html.indexOf('function applyRemote(v)');
+ const end=html.indexOf("\n$('pairBtn').onclick",start);
+ assert.ok(start>=0&&end>start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/remoteApplying=true;try\{/);
+ assert.match(handler,/finally\{remoteApplying=false\}/);
+ assert.doesNotMatch(handler,/remoteApplying=false;mergeBundledCatalog\(\)\}/);
+});
