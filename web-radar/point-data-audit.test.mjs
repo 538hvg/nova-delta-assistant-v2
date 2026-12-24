@@ -170,7 +170,7 @@ test('missing publication dates are undated, while impossible calendar dates are
 test('six-map resource research coverage reports category gaps without promoting leads to POIs',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  const coverage=report.resourceResearchCoverage;
- assert.deepEqual(coverage.categories,['valuable','container','card']);
+ assert.equal(JSON.stringify(coverage.categories),JSON.stringify(['valuable','container','card']));
  assert.equal(coverage.maps['零号大坝'].total,30);
  assert.deepEqual(coverage.maps['零号大坝'].byCategory,{valuable:12,container:7,card:11,uncategorized:0});
  assert.deepEqual(coverage.maps['长弓溪谷'].byCategory,{valuable:0,container:0,card:10,uncategorized:0});
