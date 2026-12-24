@@ -109,8 +109,8 @@ test('new round reset clears per-raid exits, visited loot and stale route but ke
 test('per-raid spawn and extraction selectors exclude points belonging to other modes',()=>{
  const editor=html.slice(html.indexOf('function refreshRaidExitEditor(){'),html.indexOf('function refreshRouteEndpointOptions(){'));
  const endpoints=html.slice(html.indexOf('function refreshRouteEndpointOptions(){'),html.indexOf('function list(){'));
- assert.match(editor,/p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode/);
- assert.match(endpoints,/modePoints=visiblePoints\(\)\.filter\(p=>\(p\.mode==null\|\|p\.mode==='all'\|\|p\.mode===identity\.mode\).*isVerifiedRoutePoint/);
+ assert.match(editor,/points=verifiedRoutePoints\(identity\.mode\)/);
+ assert.match(endpoints,/modePoints=verifiedRoutePoints\(identity\.mode\)/);
  assert.match(endpoints,/availableExits\(modePoints,current\(\)\.raidContext,identity\)/);
 });
 
@@ -125,8 +125,8 @@ test('automatic route planning rejects stale base or unavailable floor images be
 test('route graph editor rejects stale base and floor image identities before loading',()=>{
  assert.match(html,/function routeGraphMatchesCurrentImages\(graph\)/);
  assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
- assert.match(html,/baseCoordinateImageKeys\.get\(state\.map\)\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
- assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
+ assert.match(html,/currentBaseCoordinateImageKey\(\)/);
+ assert.match(html,/if\(!layer&&!validationLayer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
  assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
@@ -193,4 +193,18 @@ test('main route builder accepts confirmed exits and objectives across floor lay
 test('fallback route never compares normalized coordinates from different floors',()=>{
  assert.match(html,/const sameLayer=ordered\.every\(point=>/);
  assert.match(html,/distance=origin&&sameLayer\?/);
+});
+
+test('overview fallback images are not accepted as base-map coordinate identities',()=>{
+ assert.match(html,/function currentBaseCoordinateImageKey\(\)/);
+ assert.match(html,/item\.floor==='总览'\|\|item\.building==='全图总览'/);
+ assert.match(html,/if\(!layer&&!validationLayer\)baseCoordinateImageKeys\.set/);
+});
+test('route graph sync includes verified points across every available floor and the loaded base image',()=>{
+ const start=html.indexOf("$('routeGraphSyncNodes').onclick=");
+ const end=html.indexOf("$('routeGraphAddEdge').onclick=",start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/const points=verifiedRoutePoints\(mode\)/);
+ assert.match(handler,/const baseKey=currentBaseCoordinateImageKey\(\)/);
+ assert.match(handler,/imageKeys\[''\]=baseKey/);
 });
