@@ -15,5 +15,6 @@ function getMapCoordinateMode(state){if(!state||state.imageLoaded!==true)return 
 function canUseMapCoordinates(state){const mode=getMapCoordinateMode(state);return mode==='map-local-uv'||mode==='layer-local-uv'}
 function getLayerImageKey(layer){if(!layer||typeof layer.map!=='string'||typeof layer.id!=='string'||typeof layer.image!=='string'||!Number.isFinite(layer.width)||!Number.isFinite(layer.height)||layer.width<=0||layer.height<=0)return '';return 'layer:'+JSON.stringify({map:layer.map,id:layer.id,image:layer.image,width:layer.width,height:layer.height,sha256:layer.sha256||null})}
 function pointBelongsToImage(point,imageKey){return !!point&&typeof imageKey==='string'&&imageKey.length>0&&point.coordinateImageKey===imageKey}
-root.NovaMapCoordinateGuard={canUseMapCoordinates,fingerprintBytes,fingerprintText,getMapCoordinateMode,getLayerImageKey,pointBelongsToImage};
+function isImageCoordinateCacheEntryCurrent(cached,expected){return !!cached&&!!expected&&cached.map===expected.map&&cached.layerId===expected.layerId&&cached.layerIdentity===expected.layerIdentity&&cached.source===expected.source&&cached.width===expected.width&&cached.height===expected.height}
+root.NovaMapCoordinateGuard={canUseMapCoordinates,fingerprintBytes,fingerprintText,getMapCoordinateMode,getLayerImageKey,isImageCoordinateCacheEntryCurrent,pointBelongsToImage};
 })(typeof globalThis!=='undefined'?globalThis:this);
