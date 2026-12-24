@@ -44,3 +44,9 @@ test('permanent purge applies cleaned tombstones as well as pending edges',()=>{
  assert.match(handler,/current\(\)\.pointTombstones=purged\.pointTombstones/);
  assert.match(handler,/current\(\)\.pendingPointTransitions=purged\.pendingPointTransitions/);
 });
+
+test('dragging a point records the post-drag snapshot so undo restores its prior position',()=>{
+ const handler=html.slice(html.indexOf("canvas.addEventListener('pointerup'"),html.indexOf("canvas.addEventListener('wheel'"));
+ assert.match(handler,/if\(drag\?\.moved\)\{recordPointHistory\('移动点位'\);scheduleSync\(\)\}/);
+ assert.doesNotMatch(handler,/pointHistory\.record\(drag\.historyBefore\)/);
+});
