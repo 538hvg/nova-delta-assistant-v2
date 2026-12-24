@@ -2,11 +2,47 @@
  'use strict';
  const clone=value=>value==null?value:JSON.parse(JSON.stringify(value));
  const edgeKey=edge=>JSON.stringify([edge?.from,edge?.to]);
+ const graphKey=graph=>[graph?.map,graph?.mode,graph?.season].join('::');
  function capturePointRelations({map={},pointId,route=[],routePath=[],player=null}={}){
   const transitions=Array.isArray(map.transitions)?map.transitions:[];
   const pending=Array.isArray(map.pendingPointTransitions)?map.pendingPointTransitions:[];
   const visited=Array.isArray(map.visitedPointIds)?map.visitedPointIds:[];
-  return {visited:visited.includes(pointId),transitions:clone([...transitions,...pending].filter(edge=>edge.from===pointId||edge.to===pointId)),routeIndex:route.indexOf(pointId),routePathIndex:routePath.indexOf(pointId),player:player?.id===pointId?clone(player):null};
+  const routeGraphs=(Array.isArray(map.routeGraphs)?map.routeGraphs:[]).flatMap(graph=>{
+   const node=graph?.nodes?.find(item=>item.id===pointId);
+   if(!node)return [];
+   return [{map:graph.map,mode:graph.mode,season:graph.season,node:clone(node),edges:clone((graph.edges||[]).filter(edge=>edge.from===pointId||edge.to===pointId))}];
+  });
+  return {visited:visited.includes(pointId),transitions:clone([...transitions,...pending].filter(edge=>edge.from===pointId||edge.to===pointId)),routeIndex:route.indexOf(pointId),routePathIndex:routePath.indexOf(pointId),player:player?.id===pointId?clone(player):null,routeGraphs};
+ }
+ function restoreRouteGraphRelations(map,relations){
+  const routeGraphs=Array.isArray(map.routeGraphs)?clone(map.routeGraphs):[];
+  let pending=Array.isArray(map.pendingRouteGraphEdges)?clone(map.pendingRouteGraphEdges):[];
+  const findGraph=identity=>routeGraphs.find(graph=>graphKey(graph)===graphKey(identity));
+  for(const relation of Array.isArray(relations.routeGraphs)?relations.routeGraphs:[]){
+   const graph=findGraph(relation);
+   if(!graph||!relation.node)continue;
+   const layer=relation.node.layerId||'';
+   if(graph.coordinateImageKeys?.[layer]!==relation.node.coordinateImageKey)continue;
+   graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];
+   if(!graph.nodes.some(node=>node.id===relation.node.id))graph.nodes.push(clone(relation.node));
+   for(const edge of Array.isArray(relation.edges)?relation.edges:[])pending.push({map:relation.map,mode:relation.mode,season:relation.season,edge:clone(edge)});
+  }
+  const unique=new Map();
+  for(const item of pending){if(!item?.edge?.id)continue;unique.set(graphKey(item)+':'+item.edge.id,item)}
+  const remaining=[];
+  for(const item of unique.values()){
+   const graph=findGraph(item);
+   if(!graph){remaining.push(item);continue}
+   const edge=item.edge;
+   graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];
+   const nodeIds=new Set(graph.nodes.map(node=>node.id));
+   if(!nodeIds.has(edge.from)||!nodeIds.has(edge.to)){remaining.push(item);continue}
+   graph.edges=Array.isArray(graph.edges)?graph.edges:[];
+   if(!graph.edges.some(existing=>existing.id===edge.id))graph.edges.push(clone(edge));
+   graph.edgeTombstones=(Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[]).filter(tombstone=>tombstone.id!==edge.id);
+   graph.updatedAt=Date.now();
+  }
+  return {routeGraphs,pendingRouteGraphEdges:remaining};
  }
  function restorePointRelations({map={},point,relations={},route=[],routePath=[],player=null}={}){
   const id=point?.id,visitedPointIds=Array.isArray(map.visitedPointIds)?map.visitedPointIds.slice():[];
@@ -20,8 +56,13 @@
   const seen=new Set(),pointIds=new Set((Array.isArray(map.points)?map.points:[]).map(p=>p.id));pointIds.add(id);
   const nextPending=[],activeKeys=new Set(transitions.map(edgeKey));
   for(const edge of candidates){if(!edge||edge.from==null||edge.to==null)continue;const key=edgeKey(edge);if(seen.has(key)||activeKeys.has(key))continue;seen.add(key);if(pointIds.has(edge.from)&&pointIds.has(edge.to)){transitions.push(clone(edge));activeKeys.add(key)}else nextPending.push(clone(edge))}
-  return {visitedPointIds,transitions,pendingPointTransitions:nextPending,route:nextRoute,routePath:nextRoutePath,player:relations.player?clone(relations.player):player};
+  const graphRelations=restoreRouteGraphRelations(map,relations);
+  return {visitedPointIds,transitions,pendingPointTransitions:nextPending,route:nextRoute,routePath:nextRoutePath,player:relations.player?clone(relations.player):player,...graphRelations};
  }
- function purgePointRelations(map={},pointId){const keep=edge=>edge.from!==pointId&&edge.to!==pointId;return {...map,pendingPointTransitions:(Array.isArray(map.pendingPointTransitions)?map.pendingPointTransitions:[]).filter(keep),pointTombstones:(Array.isArray(map.pointTombstones)?map.pointTombstones:[]).map(item=>({...item,relations:{...(item.relations||{}),transitions:(Array.isArray(item.relations?.transitions)?item.relations.transitions:[]).filter(keep)}}))}}
+ function purgePointRelations(map={},pointId){
+  const keep=edge=>edge.from!==pointId&&edge.to!==pointId;
+  const keepGraphEdge=item=>keep(item?.edge||{});
+  return {...map,pendingPointTransitions:(Array.isArray(map.pendingPointTransitions)?map.pendingPointTransitions:[]).filter(keep),pendingRouteGraphEdges:(Array.isArray(map.pendingRouteGraphEdges)?map.pendingRouteGraphEdges:[]).filter(keepGraphEdge),pointTombstones:(Array.isArray(map.pointTombstones)?map.pointTombstones:[]).map(item=>({...item,relations:{...(item.relations||{}),transitions:(Array.isArray(item.relations?.transitions)?item.relations.transitions:[]).filter(keep),routeGraphs:(Array.isArray(item.relations?.routeGraphs)?item.relations.routeGraphs:[]).map(graph=>({...graph,edges:(Array.isArray(graph.edges)?graph.edges:[]).filter(keep)}))}}))}
+ }
  return {capturePointRelations,restorePointRelations,purgePointRelations};
 });
