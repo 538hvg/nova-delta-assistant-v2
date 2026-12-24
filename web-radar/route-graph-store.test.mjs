@@ -13,6 +13,17 @@ test('validates and round-trips one map/mode/season graph',()=>{
  const g=graph(),encoded=store.exportRouteGraph(g),decoded=store.importRouteGraph(encoded,{map:'零号大坝',mode:'normal',season:'S12'});
  assert.deepEqual(decoded,g);
 });
+test('round-trips one-way direction metadata without converting it to bidirectional',()=>{
+ const g=graph();
+ g.nodes[1].layerId='1F';
+ g.coordinateImageKeys['1F']='upper:sha256-b';
+ g.nodes[1].coordinateImageKey='upper:sha256-b';
+ g.edges[0]={id:'stairs-up',from:'a',to:'b',kind:'transition',verified:true,cost:2,oneWay:true};
+ const decoded=store.importRouteGraph(store.exportRouteGraph(g));
+ assert.equal(decoded.edges[0].oneWay,true);
+ assert.deepEqual(decoded,g);
+});
+
 test('rejects cross-map, mode, season and stale image identities',()=>{
  const g=graph();
  assert.throws(()=>store.validateRouteGraph(g,{map:'AZ3核电站',mode:'normal',season:'S12'}),/不匹配/);
