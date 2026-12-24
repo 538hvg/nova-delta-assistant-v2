@@ -183,3 +183,18 @@ test('six-map resource research coverage reports category gaps without promoting
  assert.ok(coverage.maps['AZ3核电站'].unmapped===50);
  assert.match(coverage.disclaimer,/不是正式资源点数量/);
 });
+
+test('field verification queue keeps source trails and never assigns coordinates',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ const queue=report.fieldVerificationQueue;
+ assert.equal(queue.length,researchLeads.leads.length);
+ assert.equal(Object.values(report.verificationQueueCounts).reduce((sum,value)=>sum+value,0),queue.length);
+ const item=queue.find(entry=>entry.leadId==='zero-card-visitor-2f');
+ assert.ok(item);
+ assert.equal(item.map,'零号大坝');
+ assert.equal(item.coordinateStatus,'not-mapped');
+ assert.deepEqual(item.sourceIds,researchLeads.leads.find(lead=>lead.id===item.leadId).sourceIds);
+ assert.ok(item.verificationSteps.length>=5);
+ assert.ok(!Object.hasOwn(item,'x')&&!Object.hasOwn(item,'y'));
+ assert.ok(queue.every(entry=>entry.stage==='resolve_conflict_first'||entry.stage==='complete_location_details'||entry.stage==='candidate_for_current_client_check'||entry.stage==='refresh_historical_sources'));
+});
