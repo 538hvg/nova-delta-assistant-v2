@@ -8,7 +8,7 @@ test('point editor loads history module and exposes undo redo controls',()=>{
  assert.match(html,/id="pointRedo"/);
  assert.match(html,/查看最近编辑记录/);
  assert.match(html,/pointHistoryLog/);
- assert.match(html,/pushPointHistoryLog\('移动点位'\)/);
+ assert.match(html,/recordPointHistory\('移动点位'\)/);
  assert.match(html,/pointHistory\.record\(/);
  assert.match(html,/pointHistory\?\.undo\(/);
  assert.match(html,/pointHistory\?\.redo\(/);
