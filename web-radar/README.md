@@ -29,12 +29,12 @@ The browser UI adds **开始语音** and **重播** controls. Speech recognition
 
 The voice UI has passed the repository's JavaScript syntax and existing command-parser CI checks. Real microphone, speech output, and phone-browser behavior have not yet been tested on the target devices. Voice controls do not operate game controls.
 
-## Map assets — verified repository state (2026-12-19)
+## Map assets — verified repository state (2026-12-25)
 
 ### What is actually in this Git branch
 
 - `maps/layers.manifest.json` currently registers **24 floor/building layers** across five map families: AZ3 Nuclear Plant (7), Longbow Valley (7), Brakkesh (3), Tide Prison (4), and Zero Dam (3).
-- The branch tree currently contains the two map manifests and documentation, but **no `maps/layers/` image directory**. Therefore the registered 24 layer images are not yet committed to this branch.
+- The branch tree currently contains the two map manifests and documentation, but **no `maps/layers/` image directory**. The latest CI audit confirms **0/24** registered layer binaries are present in this branch.
 - All 24 existing layer records remain `PENDING` calibration. Their `assetStatus` is `available-in-integration-package-not-committed`.
 - A separately rebuilt **27-image integration archive** was validated in the working environment on 2026-12-24. It combines the 24 existing floor/building layers with three recovered overview images: Space City (`space-city-overview`), Tide Prison (`tide-prison-overview`), and Brakkesh (`bakhsh-overview`). Archive: `NOVA_Web_Radar_27_Layer_Import_20261224.zip` (3,709,487 bytes); SHA-256: `acab248687ee6160b2bf96e1d93fbbb1fd5406bf6de25005969e0c43ef6aa210`. ZIP CRC, all 27 WebP decodes, declared dimensions, and per-image SHA-256 checks passed.
 - The 27-image archive is **not committed to this Git branch and has not been imported on the user's Windows machine**. Do not describe the branch as having 27 committed layers until the import, strict audit, commit, and push have actually completed.
@@ -43,7 +43,7 @@ The voice UI has passed the repository's JavaScript syntax and existing command-
 ### Full-map basemaps
 
 - `maps/manifest.json` registers six full-map JPEG basemaps, one for each map tab.
-- The six JPEG image binaries are absent from this branch (**0/6**). The manifest entries alone do not make the six full-map images available at runtime.
+- The six JPEG image binaries are absent from this branch (**0/6**, confirmed by the latest CI audit). The manifest entries alone do not make the six full-map images available at runtime.
 - This missing JPEG set is a separate asset issue. Continue other engineering work without requesting the user to upload the same images again.
 
 ### Import and release gate
@@ -109,11 +109,11 @@ Stop the observer to release the capture tracks and audio context. It is disable
 - Combined exports preserve each session's original capture metadata, timestamps, labels, and per-session event numbering. Legacy `nova-audio-dataset-v1` exports without a dataset ID are assigned a local import ID.
 - Imported sessions remain in page memory only and are lost on refresh unless the user exports the combined JSON. Import/export never uploads audio or feature data.
 
-## Space City asset and point-catalog audit (2026-12-16)
+## Space City asset and point-catalog audit (2026-12-25)
 
-The repository currently has a Space City overview entry in `maps/manifest.json`, but the floor-layer manifest contains **24 layers across five maps and zero Space City floor layers**. The 24 layer entries are marked `available-in-integration-package-not-committed`; this is not proof that the image binaries are present in the repository. The overview manifest records the six map image paths, but each image must still pass the strict asset audit before being treated as a committed, usable asset.
+The repository currently has a Space City overview entry in `maps/manifest.json`, but the floor-layer manifest contains **24 layers across five maps and zero Space City floor layers**. The latest CI audit confirms **0/24 layer image binaries** in the branch. A separate 27-image package (24 existing layers plus three overview images) passed ZIP, decode, dimensions, and hash checks, but it has not been imported or committed. The six full-map JPEG basemaps also remain **0/6**. The overview manifest records paths only; it does not make those image files available at runtime.
 
-The committed `data/point-catalog.json` contains **18 positioned records, all for Zero Dam; it contains zero Space City records**. Its Space City reference counts (591 POIs / 589 active / 476 icons) are third-party directory statistics, not NOVA-imported points. The research-leads file contains 196 text-only leads, including 18 Space City leads; they remain unverified and unmapped. Some Space City leads refer to older-season high-value locations, so they must be season-reviewed before any future inclusion. Research leads are not map markers and must never be assigned guessed coordinates.
+The committed `data/point-catalog.json` contains **18 positioned records, all for Zero Dam; it contains zero Space City records**. These are community references, not independently verified NOVA points, and their coordinates depend on the documented 4096×3072 source-map image identity. The research-leads file contains **200 text-only leads, including 18 Space City leads**; all 200 remain `unverified` and `not-mapped`. Third-party reference counts (Space City: 591 POIs / 589 active / 476 icons) are not NOVA-imported points. Some Space City leads refer to older-season high-value locations, so they must be season-reviewed before any future inclusion. Research leads are not map markers and must never be assigned guessed coordinates.
 
 The map catalog and point-catalog validator both recognize the Chinese map label `航天基地`; the floor-layer manifest currently has no entry for that map. Do not create placeholder floors or route edges to make the counts appear complete. Next steps are to reconcile actual image binaries against the manifests, obtain/verify usable Space City floor imagery, then calibrate it independently before publishing any floor-scoped points or walkable transitions.
 
