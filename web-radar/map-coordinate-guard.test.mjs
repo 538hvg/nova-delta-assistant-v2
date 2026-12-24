@@ -47,6 +47,8 @@ assert.ok(app.includes('NovaWalkableRouteGraph.findPath(built.graph,from,to'), '
 assert.ok(app.includes('transitionPoints(mode)'), 'cross-floor endpoints must be filtered by selected difficulty mode');
 assert.ok(app.includes('手动标记仅保存为当前楼层图片的局部坐标'), 'floor-layer coordinates must be labelled as layer-local, not globally calibrated');
 assert.ok(app.includes('不代表已核实的游戏世界坐标'), 'overview coordinates must not be described as verified world coordinates');
+assert.ok(app.includes("overview?'总览参考图（非楼层）':x.building+' · '+x.floor"), 'overview sheets must be labelled as references rather than physical floors in the layer selector');
+assert.ok(app.includes("'；请选择楼层或总览图。'"), 'layer status must distinguish overview references from floor layers');
 assert.ok(app.includes('function currentCoordinateImageKey()'), 'each loaded map or layer image must have a stable coordinate identity');
 assert.ok(app.includes('coordinateImageKey:imageKey'), 'new manual points must be bound to the image they were placed on');
 assert.ok(app.includes("coordinateImageKey:currentCoordinateImageKey(),heading,confidence,sourceId:captureSourceId,capturedAt:filtered.timestamp"), 'PC telemetry must transmit its source map image identity and per-capture source identity');
