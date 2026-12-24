@@ -4,8 +4,9 @@
  const edgeKey=edge=>JSON.stringify([edge?.from,edge?.to]);
  function capturePointRelations({map={},pointId,route=[],routePath=[],player=null}={}){
   const transitions=Array.isArray(map.transitions)?map.transitions:[];
+  const pending=Array.isArray(map.pendingPointTransitions)?map.pendingPointTransitions:[];
   const visited=Array.isArray(map.visitedPointIds)?map.visitedPointIds:[];
-  return {visited:visited.includes(pointId),transitions:clone(transitions.filter(edge=>edge.from===pointId||edge.to===pointId)),routeIndex:route.indexOf(pointId),routePathIndex:routePath.indexOf(pointId),player:player?.id===pointId?clone(player):null};
+  return {visited:visited.includes(pointId),transitions:clone([...transitions,...pending].filter(edge=>edge.from===pointId||edge.to===pointId)),routeIndex:route.indexOf(pointId),routePathIndex:routePath.indexOf(pointId),player:player?.id===pointId?clone(player):null};
  }
  function restorePointRelations({map={},point,relations={},route=[],routePath=[],player=null}={}){
   const id=point?.id,visitedPointIds=Array.isArray(map.visitedPointIds)?map.visitedPointIds.slice():[];
