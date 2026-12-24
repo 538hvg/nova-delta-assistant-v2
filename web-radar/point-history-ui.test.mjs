@@ -83,3 +83,9 @@ test('restoring local drafts resets undo history after restored maps are applied
  assert.ok(apply>=0&&dirty>apply&&reset>dirty,'reset history after restored local maps and dirty flags are applied');
  assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
 });
+
+test('importing a workspace resets undo history even when the previous map was dirty',()=>{
+ const handler=html.slice(html.indexOf("$('dataFile').onchange="),html.indexOf("$('runPointDataAudit').onclick="));
+ assert.match(handler,/state=v;state\.map=state\.map\|\|'零号大坝';if\(pointHistory\)\{pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
+ assert.doesNotMatch(handler,/dirtyMapNames\.has\(state\.map\)/);
+});
