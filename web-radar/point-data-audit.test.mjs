@@ -68,6 +68,8 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('S12来源时效'));
  assert.ok(html.includes('来源时效：旧赛季'));
  assert.ok(html.includes('freshnessByLead'));
+ assert.ok(html.includes('resourceResearchCoverage'));
+ assert.ok(html.includes('当前线索缺口'));
 });
 
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
