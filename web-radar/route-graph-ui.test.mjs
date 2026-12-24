@@ -127,6 +127,7 @@ test('route graph editor rejects stale base and floor image identities before lo
  assert.match(html,/graph\.coordinateImageKeys\[layerId\]===key&&node\.coordinateImageKey===key/);
  assert.match(html,/current\(\)\.baseCoordinateImageKey\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
  assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=currentCoordinateImageKey\(\)/);
+ assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=''/);
  assert.match(html,/layerAssetStatus\.get\(layerId\)\?\.available!==true/);
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
