@@ -91,3 +91,16 @@ test('point visibility is isolated by active mode while all-mode points remain s
  assert.equal(match(supercritical,'supercritical','零号大坝'),false);
  assert.equal(match(normal,'unknown','零号大坝'),false);
 });
+
+test('research leads remain quarantined from the navigable point catalog',()=>{
+ const research=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
+ const catalog=JSON.parse(fs.readFileSync(new URL('./data/point-catalog.json',import.meta.url),'utf8'));
+ const catalogIds=new Set(catalog.records.map(point=>point.id));
+ assert.ok(research.leads.length>0,'research queue must remain independently populated');
+ assert.ok(research.leads.every(lead=>
+  lead.verification==='unverified'&&lead.coordinateStatus==='not-mapped'&&
+  !('x' in lead)&&!('y' in lead)&&!('coordinates' in lead)),
+  'research leads must not acquire navigable coordinates or verification status');
+ assert.ok(research.leads.every(lead=>!catalogIds.has(lead.id)),
+  'research lead IDs must never silently enter the point catalog');
+});
