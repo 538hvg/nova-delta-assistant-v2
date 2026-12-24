@@ -56,8 +56,9 @@ assert.ok(app.includes("isTelemetryForCurrentView(v,state.map,current().layerId|
 assert.ok(app.includes('coordinateImageKey:v.coordinateImageKey'), 'phone must retain the verified source image identity rather than relabel coordinates');
 assert.ok(app.includes('pointBelongsToImage(p,imageKey)'), 'points from another image version must be excluded from the visible point set');
 assert.ok(app.includes('function coordinateImageKeyForLayer(layerId)'), 'cross-floor endpoints must resolve their own layer image identity');
-assert.ok(app.includes('p.coordinateImageKey===coordinateImageKeyForLayer(p.layerId)'), 'cross-floor endpoints must match their own layer, not the selected layer');
-assert.ok(app.includes("!!layerAssetStatus.get(layer.id)?.available"), 'cross-floor endpoints must have their source image asset available');
+assert.ok(app.includes('imageKey=coordinateImageKeyForLayer(layerId)'), 'cross-floor endpoints must resolve their own layer image identity');
+assert.ok(app.includes('isVerifiedRoutePoint(point,{imageKey,layerId,mode})===true'), 'cross-floor endpoints must match their own layer identity, not the selected layer');
+assert.ok(app.includes("layerAssetStatus.get(layerId)?.available!==true"), 'cross-floor endpoints must have their source image asset available');
 assert.ok(app.includes('getLayerImageKey(layer)'), 'the app must use the shared layer image identity helper');
 assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
 assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点位"), 'legacy point warning must remain visible even when current-image points exist');
