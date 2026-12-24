@@ -205,3 +205,26 @@ test('objective path rejects moved points but remains compatible with id-only ro
  const unchanged=globalThis.NovaRoutePathBuilder.buildObjectivePath(g,[{id:'loot'}],null,api);
  assert.equal(unchanged.status,'ok');
 });
+
+test('road-aware objective routing connects a confirmed base spawn to objectives and extraction across floors',()=>{
+ const g={schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',
+  coordinateImageKeys:{'':'base-image','1F':'floor-one','2F':'floor-two'},
+  nodes:[
+   {id:'spawn',x:.1,y:.1,layerId:'',coordinateImageKey:'base-image',source:'verified'},
+   {id:'loot',x:.4,y:.4,layerId:'1F',coordinateImageKey:'floor-one',source:'verified'},
+   {id:'exit',x:.8,y:.8,layerId:'2F',coordinateImageKey:'floor-two',source:'verified'}
+  ],
+  edges:[
+   {id:'stairs',from:'spawn',to:'loot',kind:'transition',verified:true,cost:1},
+   {id:'lift',from:'loot',to:'exit',kind:'transition',verified:true,cost:1}
+  ]};
+ const spawn={id:'spawn',type:'spawn',x:.1,y:.1,layerId:'',coordinateImageKey:'base-image',mode:'normal'};
+ const loot={id:'loot',type:'loot',category:'valuable',x:.4,y:.4,layerId:'1F',coordinateImageKey:'floor-one',mode:'normal'};
+ const exit={id:'exit',type:'extract',x:.8,y:.8,layerId:'2F',coordinateImageKey:'floor-two',mode:'normal'};
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[loot],exit,spawn,[loot,exit],api);
+ assert.equal(result.status,'ok');
+ assert.deepEqual(result.orderedPoints.map(point=>point.id),['loot','exit']);
+ assert.deepEqual(result.pathNodes,['spawn','loot','exit']);
+ assert.deepEqual(result.warnings.map(warning=>warning.type),['floor-transition','floor-transition']);
+ assert.equal(result.startConnected,true);
+});
