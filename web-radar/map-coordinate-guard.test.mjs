@@ -51,7 +51,7 @@ assert.ok(app.includes("sample.width=64;sample.height=64"), 'base map identity m
 assert.ok(app.includes("fingerprintBytes(pixels)"), 'base map identity must use the stronger pixel fingerprint');
 assert.ok(app.includes("fingerprintText(value)"), 'uploaded data-image identity must use the stronger source fingerprint');
 assert.ok(app.includes("const generation=++imageLoadGeneration"), 'each image load must receive a new request generation');
-assert.ok((app.match(/if\\(generation!==imageLoadGeneration\\)return;/g)||[]).length>=3, 'stale image load and error callbacks must not mutate the current image');
+assert.ok((app.match(/if\(generation!==imageLoadGeneration\)return;/g)||[]).length>=3, 'stale image load and error callbacks must not mutate the current image');
 assert.ok(app.includes("fallback.onload=()=>finish(fallback,overview"), 'overview fallback must pass through the same generation-guarded image validation');
 assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
 assert.ok(app.includes('if(x<rx||y<ry||x>rx+iw||y>ry+ih)return null;'), 'clicks outside the displayed map image must be rejected instead of clamped to an edge');
