@@ -49,3 +49,8 @@ test('bulk editing cannot promote points to in-game verified status',()=>{
  assert.throws(()=>applyBulkPatch([{id:'a',name:'A'}],['a'],{verification:'verified'}),/不能将点位标记为已实测/);
  assert.equal(applyBulkPatch([{id:'a',name:'A',verification:'verified'}],['a'],{verification:'community'}).points[0].verification,'community','bulk downgrade remains available');
 });
+
+test('bulk edit validates enumerated metadata values',()=>{
+ for(const patch of [{verification:'trusted'},{category:'weapon'},{mode:'ranked'},{spawnBehavior:'always'}])assert.throws(()=>normalizePatch(patch),/取值无效/);
+ assert.deepEqual(normalizePatch({verification:'community',category:'valuable',mode:'normal',spawnBehavior:'random'}),{verification:'community',category:'valuable',mode:'normal',spawnBehavior:'random'});
+});
