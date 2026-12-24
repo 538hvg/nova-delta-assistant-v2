@@ -41,6 +41,7 @@ assert.equal((await draftSandbox.NovaWorkspaceDraftStore.load('room:12345678')).
 await draftSandbox.NovaWorkspaceDraftStore.clear('room:12345678');
 assert.equal(await draftSandbox.NovaWorkspaceDraftStore.load('room:12345678'),null,'successful sync should clear the saved local draft');
 const html=await readFile(path.join(root,'index.html'),'utf8');
+assert.match(html,/<select id="mapSelect">[\\s\\S]*?<option selected>零号大坝<\\/option>/,'initial map selector must match the default workspace map');
 assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
 assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
