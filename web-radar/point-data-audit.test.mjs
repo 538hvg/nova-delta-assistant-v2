@@ -70,6 +70,9 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('freshnessByLead'));
  assert.ok(html.includes('resourceResearchCoverage'));
  assert.ok(html.includes('当前线索缺口'));
+ assert.ok(html.includes('verificationByLead'));
+ assert.ok(html.includes('实测清单阶段：'));
+ assert.ok(html.includes('实测步骤：'));
 });
 
 const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
