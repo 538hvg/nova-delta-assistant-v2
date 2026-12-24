@@ -12,6 +12,7 @@ const canUse = context.NovaMapCoordinateGuard.canUseMapCoordinates;
 const getMode = context.NovaMapCoordinateGuard.getMapCoordinateMode;
 const belongsToImage = context.NovaMapCoordinateGuard.pointBelongsToImage;
 const getLayerImageKey = context.NovaMapCoordinateGuard.getLayerImageKey;
+const isImageCoordinateCacheEntryCurrent = context.NovaMapCoordinateGuard.isImageCoordinateCacheEntryCurrent;
 const fingerprintText = context.NovaMapCoordinateGuard.fingerprintText;
 const fingerprintBytes = context.NovaMapCoordinateGuard.fingerprintBytes;
 assert.equal(fingerprintText('NOVA map image').length, 32, 'base image text fingerprint must be 128-bit');
@@ -26,6 +27,9 @@ const floorIdentity = { map: '零号大坝', id: 'zero-dam-b1', image: '/maps/la
 assert.equal(getLayerImageKey(floorIdentity), 'layer:'+JSON.stringify({ ...floorIdentity }));
 assert.notEqual(getLayerImageKey(floorIdentity), getLayerImageKey({ ...floorIdentity, sha256: 'def456' }));
 assert.equal(getLayerImageKey({ ...floorIdentity, width: 0 }), '');
+const layerCacheEntry = { map: '零号大坝', layerId: floorIdentity.id, layerIdentity: getLayerImageKey(floorIdentity), source: floorIdentity.image, width: floorIdentity.width, height: floorIdentity.height, key: 'cached' };
+assert.equal(isImageCoordinateCacheEntryCurrent(layerCacheEntry, { map: '零号大坝', layerId: floorIdentity.id, layerIdentity: getLayerImageKey(floorIdentity), source: floorIdentity.image, width: floorIdentity.width, height: floorIdentity.height }), true);
+assert.equal(isImageCoordinateCacheEntryCurrent(layerCacheEntry, { map: '零号大坝', layerId: floorIdentity.id, layerIdentity: getLayerImageKey({ ...floorIdentity, sha256: 'new-hash' }), source: floorIdentity.image, width: floorIdentity.width, height: floorIdentity.height }), false, 'a manifest hash change must invalidate an existing image-object cache entry');
 assert.equal(belongsToImage({ coordinateImageKey: 'map:a' }, 'map:a'), true);
 assert.equal(belongsToImage({ coordinateImageKey: 'map:a' }, 'map:b'), false);
 assert.equal(belongsToImage({ coordinateImageKey: 'map:a' }, ''), false);
@@ -85,7 +89,7 @@ assert.ok(app.includes('imageKey=coordinateImageKeyForLayer(layerId)'), 'cross-f
 assert.ok(app.includes('isVerifiedRoutePoint(point,{imageKey,layerId,mode})===true'), 'cross-floor endpoints must match their own layer identity, not the selected layer');
 assert.ok(app.includes("layerAssetStatus.get(layerId)?.available!==true"), 'cross-floor endpoints must have their source image asset available');
 assert.ok(app.includes('getLayerImageKey(layer)'), 'the app must use the shared layer image identity helper');
-assert.ok(app.includes('cached.layerIdentity===layerIdentity'), 'cached layer coordinate identity must be invalidated when the manifest layer hash or dimensions change');
+assert.ok(app.includes('isImageCoordinateCacheEntryCurrent(cached,{map:mapName,layerId,layerIdentity,source:loadedSource,width,height})'), 'the image-object cache must compare the complete manifest identity before reuse');
 assert.ok(app.includes('layerIdentity=layer?(window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||\'\'):'''), 'layer cache entries must retain the complete manifest-derived identity');
 assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
 assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点位"), 'legacy point warning must remain visible even when current-image points exist');
