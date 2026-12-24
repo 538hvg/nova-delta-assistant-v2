@@ -56,3 +56,8 @@ test('point selection does not clone the full map snapshot before a drag actuall
  assert.match(handler,/drag=\{id:p\.id,startX:e\.clientX,startY:e\.clientY,moved:false\}/);
  assert.doesNotMatch(handler,/pointHistorySnapshot\(\)/);
 });
+
+test('remote replacement resets stale undo history only when the active map is clean',()=>{
+ const handler=html.slice(html.indexOf('function applyRemote(v){'),html.indexOf("$('pairBtn').onclick="));
+ assert.match(handler,/if\(pointHistory&&!dirtyMapNames\.has\(state\.map\)\)\{pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
+});
