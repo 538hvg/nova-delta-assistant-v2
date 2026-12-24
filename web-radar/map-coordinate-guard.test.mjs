@@ -109,12 +109,15 @@ assert.ok(pointCatalog.includes("...(typeof record.coordinateImageKey==='string'
 assert.ok(pointCatalog.includes("...(typeof point.coordinateImageKey==='string'?{coordinateImageKey:point.coordinateImageKey}:{})"), 'point catalog export must preserve image-bound coordinate identity');
 
 assert.ok(app.includes("let lastLiveReroutePosition=null,liveRoutePathSuppressed=false"), 'live navigation must track when a previously verified route line is suppressed');
-assert.ok(app.includes("if(!liveRoutePathSuppressed&&(state.routePath?.length||state.route.length))"), 'the renderer must not fall back to drawing target-order lines while live navigation is paused');
-assert.ok(app.includes("state.routePath=[];liveRoutePathSuppressed=true;lastLiveReroutePosition=null;saveCurrent();"), 'a current-view telemetry loss must suppress both verified and fallback route lines while preserving the target list');
-assert.ok(app.includes("const clearLivePath=()=>{liveRoutePathSuppressed=true;"), 'failed live reroutes must suppress stale route previews even when the stored path is already empty');
-assert.ok(app.includes("state.route=nextRoute;state.routePath=nextPath;liveRoutePathSuppressed=false;"), 'a successful live reroute must restore the verified route line');
-assert.ok(app.includes("state.route=roadOrdered.map(p=>p.id);state.routePath=result.pathNodes;liveRoutePathSuppressed=false;"), 'a newly generated verified A* route must clear the suppression flag');
-assert.ok(app.includes("function resetTrackingState(){trackingGeneration++;liveRoutePathSuppressed=false;"), 'changing the tracking view must not leave the next map or floor stuck with hidden route previews');
+assert.ok(app.includes("if(!liveRoutePathSuppressed&&current().routePathSuppressed!==true&&(state.routePath?.length||state.route.length))"), 'the renderer must not fall back to drawing target-order lines while live navigation is paused');
+assert.ok(app.includes("state.routePath=[];liveRoutePathSuppressed=true;current().routePathSuppressed=true;lastLiveReroutePosition=null;saveCurrent();"), 'a current-view telemetry loss must suppress both verified and fallback route lines while preserving the target list');
+assert.ok(app.includes("const clearLivePath=()=>{const wasSuppressed=current().routePathSuppressed===true;liveRoutePathSuppressed=true;current().routePathSuppressed=true;"), 'failed live reroutes must suppress stale route previews even when the stored path is already empty');
+assert.ok(app.includes("state.route=nextRoute;state.routePath=nextPath;liveRoutePathSuppressed=false;current().routePathSuppressed=false;"), 'a successful live reroute must restore the verified route line');
+assert.ok(app.includes("state.route=roadOrdered.map(p=>p.id);state.routePath=result.pathNodes;liveRoutePathSuppressed=false;current().routePathSuppressed=false;"), 'a newly generated verified A* route must clear the suppression flag');
+assert.ok(app.includes("function resetTrackingState(){trackingGeneration++;liveRoutePathSuppressed=current().routePathSuppressed===true;"), 'changing the tracking view must not leave the next map or floor stuck with hidden route previews');
+assert.ok(app.includes("m.routePathSuppressed=liveRoutePathSuppressed===true"), 'route suppression must persist with the selected map workspace');
+assert.ok(app.includes("liveRoutePathSuppressed=m.routePathSuppressed===true"), 'switching maps must restore that map\'s persisted suppression state');
+assert.ok(app.includes("current().routePathSuppressed!==true"), 'the renderer must honor persisted suppression after a page reload');
 
 console.log('Map coordinate guard tests passed.');
 
