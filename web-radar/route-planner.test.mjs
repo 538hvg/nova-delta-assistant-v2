@@ -57,6 +57,15 @@ test('buildLayerPath uses only verified cross-floor transitions and shortest cos
   assert.deepEqual(result.nodes.map(n=>n.viaTransition),[null,'lift-up','lift-down']);
 });
 
+test('buildLayerPath respects one-way cross-floor transitions',()=>{
+  const nodes=[{id:'lower',layerId:'1f'},{id:'upper',layerId:'2f'}];
+  const oneWay=[{id:'stairs-up',from:'lower',to:'upper',cost:1,verified:true,oneWay:true}];
+  assert.equal(api.buildLayerPath(nodes,oneWay,'lower','upper').totalCost,1);
+  assert.equal(api.buildLayerPath(nodes,oneWay,'upper','lower'),null);
+  const bidirectional=[{id:'stairs',from:'lower',to:'upper',cost:1,verified:true,oneWay:false}];
+  assert.equal(api.buildLayerPath(nodes,bidirectional,'upper','lower').totalCost,1);
+});
+
 test('buildLayerPath ignores missing, oversized, and duplicate transition IDs',()=>{
   const nodes=[{id:'a',layerId:'1f'},{id:'b',layerId:'2f'}];
   assert.equal(api.buildLayerPath(nodes,[{from:'a',to:'b',cost:1,verified:true}],'a','b'),null);
