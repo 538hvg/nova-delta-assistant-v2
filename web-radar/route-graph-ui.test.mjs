@@ -132,8 +132,9 @@ test('route graph editor rejects stale base and floor image identities before lo
  assert.match(html,/if\(!routeGraphMatchesCurrentImages\(graph\)\)throw Error\(/);
 });
 test('base-map graph nodes retain their own image identity while a floor layer is selected',()=>{
- assert.match(html,/current\(\)\.baseCoordinateImageKey\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
- assert.match(html,/if\(!layer\)current\(\)\.baseCoordinateImageKey=currentCoordinateImageKey\(\)/);
+ assert.match(html,/baseCoordinateImageKeys\.get\(state\.map\)\|\|\(!activeLayer\(\)\?currentCoordinateImageKey\(\):''\)/);
+ assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.set\(state\.map,currentCoordinateImageKey\(\)\)/);
+ assert.match(html,/if\(!layer\)baseCoordinateImageKeys\.delete\(state\.map\)/);
 });
 
 test('coordinate image cache is invalidated when map image source or layer changes',()=>{
