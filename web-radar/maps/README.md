@@ -19,7 +19,7 @@ Run `node web-radar/map-asset-audit.mjs` for an inventory report, or `node web-r
 
 ## Current WebP layer package (27 records)
 
-The current deployment candidate is `NOVA_Web_Radar_27_Layer_Import_20261224.zip` (3,709,487 bytes; SHA-256 `acab248687ee6160b2bf96e1d93fbbb1fd5406bf6de25005969e0c43ef6aa210`). It was rebuilt from the verified 24-layer integration archive plus the three recovered overview images. It contains 27 manifest records and all 27 referenced WebP binaries. ZIP CRC, image decoding, dimensions, and SHA-256 checks passed for all 27 images.
+The current deployment candidate is `NOVA_Web_Radar_27_Layer_Import_rebuilt.zip` (3,708,904 bytes; SHA-256 `5dbbc726b42c8a26ac990d52eea38c8c480bbb74616840031817243b73b24f7a`). This is the rebuilt archive currently supplied for import; older archives with similar names are superseded.. It was rebuilt from the verified 24-layer integration archive plus the three recovered overview images. It contains 27 manifest records and all 27 referenced WebP binaries. ZIP CRC, image decoding, dimensions, and SHA-256 checks passed for all 27 images.
 
 | Map | Records | Contents |
 |---|---:|---|
