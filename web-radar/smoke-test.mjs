@@ -492,7 +492,7 @@ const layerSwitchEnd=radarHtml.indexOf("$('mapFile').onchange=",layerSwitchStart
 const layerSwitchHandler=radarHtml.slice(layerSwitchStart,layerSwitchEnd);
 assert.ok(layerSwitchHandler.includes("current().layerId=$('layerSelect').value||''"),'layer switch must persist the selected layer in the current map');
 assert.ok(layerSwitchHandler.includes('state.routePath=[]'), 'switching floors must clear the previous floor A-star path before saving the new floor state');
-assert.ok(layerSwitchHandler.includes('if(!keepCrossFloorPath)state.routePath=[];autoVisitTracker?.reset();lastLiveReroutePosition=null;'),'floor switch must preserve a valid cross-floor path while resetting live position tracking');
+assert.ok(layerSwitchHandler.includes("if(!keepCrossFloorPath){state.routePath=[];liveRoutePathSuppressed=true;current().routePathSuppressed=true;}")&&layerSwitchHandler.includes('autoVisitTracker?.reset();lastLiveReroutePosition=null;'),'floor switch must preserve a valid cross-floor path, persist suppression when its graph is invalid, and reset live position tracking');
 assert.ok(layerSwitchHandler.includes('keepCrossFloorPath=!!selectedGraph&&routeGraphMatchesCurrentImages(selectedGraph)')&&!layerSwitchHandler.includes('routeForLayer(state.route'),'layer switch must retain route targets across verified floor layers');
 assert.ok(layerSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)')&&layerSwitchHandler.includes('refreshCalibrationStatus()')&&!layerSwitchHandler.includes('invalidateCalibration('),'layer switch must clear live telemetry while preserving the selected floor calibration');
  assert.ok(layerSwitchHandler.includes('autoVisitTracker?.reset()'),'layer switch must reset pending automatic visit confirmations');
