@@ -104,6 +104,12 @@ test('real six-map research leads retain source links and remain unpositioned',(
  assert.equal(baseline.maps['巴克什'].coordinateImportAllowed,false);
  assert.equal(baseline.maps['航天基地'].coordinateImportAllowed,false);
  assert.equal(baseline.maps['AZ3核电站'].coordinateImportAllowed,false);
+ const sumsFor=map=>Object.values(map.typeCounts).reduce((sums,values)=>values.map((value,index)=>sums[index]+value),Array(map.typeCounts[Object.keys(map.typeCounts)[0]].length).fill(0));
+ assert.deepEqual(sumsFor(baseline.maps['长弓溪谷']),Object.values(baseline.maps['长弓溪谷'].branchCounts));
+ assert.deepEqual(sumsFor(baseline.maps['巴克什']),Object.values(baseline.maps['巴克什'].branchCounts));
+ assert.deepEqual(sumsFor(baseline.maps['航天基地']),Object.values(baseline.maps['航天基地'].branchCounts));
+ assert.equal(baseline.maps['巴克什'].containerTypes.length,28);
+ assert.equal(baseline.maps['航天基地'].containerTypes.length,28);
 });
 test('research leads reject coordinate fields and invalid source references',()=>{
  const bad={...researchLeads,leads:[{...researchLeads.leads[0],x:0.4,sourceIds:['missing-source']}]};
