@@ -165,3 +165,10 @@ test('unchanged point property edits do not create history or trigger persistenc
  const handler=html.slice(start,end);
  assert.match(handler,/if\(before!==JSON\.stringify\(p\)\)\{p\.updatedAt=Date\.now\(\);recordPointHistory\('修改点位属性'\);saveCurrent\(\);list\(\);updateCatalogCoverage\(\);draw\(\);scheduleSync\(\)\}/);
 });
+
+
+test('asynchronous map image imports remain bound to the map selected when reading began',()=>{
+ assert.match(html,/const targetMap=state\.map,targetState=current\(\),reader=new FileReader\(\)/);
+ assert.match(html,/targetState\.image=reader\.result/);
+ assert.match(html,/if\(state\.map!==targetMap\)return;syncCurrent\(\)/);
+});
