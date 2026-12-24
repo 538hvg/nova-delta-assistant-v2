@@ -168,7 +168,8 @@ test('unchanged point property edits do not create history or trigger persistenc
 
 
 test('asynchronous map image imports remain bound to the map selected when reading began',()=>{
- assert.match(html,/const targetMap=state\.map,targetState=current\(\),reader=new FileReader\(\),generation=\(mapImageImportGenerations\.get\(targetMap\)\|\|0\)\+1/);\n assert.match(html,/mapImageImportGenerations\.set\(targetMap,generation\)/);\n assert.match(html,/if\(mapImageImportGenerations\.get\(targetMap\)!==generation\)return/);
+ assert.match(html,/const targetMap=state\.map,targetState=current\(\),reader=new FileReader\(\),generation=\(mapImageImportGenerations\.get\(targetMap\)\|\|0\)\+1/);
+ assert.match(html,/mapImageImportGenerations\.set\(targetMap,generation\)/);\n assert.match(html,/if\(mapImageImportGenerations\.get\(targetMap\)!==generation\)return/);
  assert.match(html,/targetState\.image=reader\.result/);
  assert.match(html,/if\(state\.map!==targetMap\)return;syncCurrent\(\)/);
 });
