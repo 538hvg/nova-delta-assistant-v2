@@ -163,7 +163,9 @@ test('map and floor switches clear stale navigation paths and reload the selecte
  assert.match(mapHandler,/state\.routePath=\[\]/);
  assert.match(mapHandler,/loadImage\(\)/);
  assert.match(layerHandler,/state\.routePath=\[\]/);
- assert.match(layerHandler,/invalidateCalibration\(/);
+ assert.doesNotMatch(layerHandler,/invalidateCalibration\(/, 'switching floors must preserve each floor\'s own calibration');
+ assert.match(layerHandler,/refreshCalibrationStatus\(\)/, 'floor switch must refresh the selected floor calibration status');
+ assert.match(layerHandler,/clearLivePlayerOnViewChange/, 'floor switch must clear live position from the previous image');
  assert.match(layerHandler,/loadImage\(\)/);
 });
 
