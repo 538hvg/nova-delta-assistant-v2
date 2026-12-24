@@ -509,8 +509,8 @@ assert.ok(radarHtml.includes('if(saveTimer||syncInFlight||dirtyMapNames.size)'),
 assert.ok(radarHtml.includes('if(localEditVersion!==version)'), 'edits made during an in-flight save must trigger a follow-up save');
 assert.ok(radarHtml.includes('id="roundReset"'), 'same-map new rounds should have an explicit tracking reset control');
 assert.ok(radarHtml.includes("['stairs','elevator','ladder','passage','other'].includes(t.kind)"), 'workspace import must reject unsupported transition kinds');
-assert.ok(radarHtml.includes('一条普通路线不能混合不同楼层的点位'), 'workspace import must reject ordinary routes that mix floor-local coordinates');
-assert.ok(radarHtml.includes('跨楼层连接的两端必须是当前地图中不同楼层的有效点位'), 'workspace import must validate transition endpoints against the selected map and distinct floors');
+assert.ok(radarHtml.includes('跨楼层路线必须附带已核实路网路径'), 'workspace import must require a verified graph path for saved cross-floor routes');
+assert.ok(radarHtml.includes('跨楼层连接的两端必须是当前地图中不同的全图 / 实体楼层点位'), 'workspace import must validate base-map and physical-floor transition endpoints');
 assert.ok(radarHtml.includes('新对局追踪状态已重置'), 'round reset should preserve calibration and report its new tracking state');
 assert.ok(radarHtml.includes('resetTrackingState();state.player=null;current().player=null;current().raidContext=null;current().raidSessionId=null;current().raidSessionKey=null;current().raidSessionUpdatedAt=Date.now();current().visitedPointIds=[];state.route=[];state.routePath=[];'), 'round reset must clear stale player coordinates as well as the previous raid context, visited objectives and route');
 const mapAssets = {
