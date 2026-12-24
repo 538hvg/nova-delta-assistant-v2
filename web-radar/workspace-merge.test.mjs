@@ -15,6 +15,29 @@ test('preserves unrelated remote maps while merging point IDs in a dirty map',()
   assert.equal(merged.revision,8);
 });
 
+
+test('dirty-map merge preserves missing local maps and never mutates either workspace',()=>{
+  const localGraph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:a'},
+    nodes:[{id:'a'},{id:'b'}],edges:[{id:'local-edge',from:'a',to:'b',updatedAt:20}],updatedAt:20};
+  const remoteGraph={...localGraph,nodes:[{id:'a'},{id:'b'}],edges:[{id:'remote-edge',from:'a',to:'b',updatedAt:10}],updatedAt:10};
+  const local={map:'零号大坝',maps:{
+    '零号大坝':{points:[{id:'a'},{id:'b'}],routeGraphs:[localGraph]},
+    '长弓溪谷':{points:[{id:'local-longbow'}]}
+  }};
+  const remote={map:'航天基地',revision:11,maps:{
+    '零号大坝':{points:[{id:'a'},{id:'b'}],routeGraphs:[remoteGraph]},
+    '航天基地':{points:[{id:'remote-space'}]}
+  }};
+  const beforeLocal=JSON.stringify(local),beforeRemote=JSON.stringify(remote);
+  const merged=mergeRemotePreservingLocalMaps(local,remote,new Set(['零号大坝','长弓溪谷']));
+  assert.deepEqual(merged.maps['零号大坝'].routeGraphs[0].edges.map(edge=>edge.id).sort(),['local-edge','remote-edge']);
+  assert.deepEqual(merged.maps['长弓溪谷'].points.map(point=>point.id),['local-longbow']);
+  assert.deepEqual(merged.maps['航天基地'].points.map(point=>point.id),['remote-space']);
+  assert.equal(merged.map,'航天基地','a clean remote-selected map remains selected');
+  assert.equal(JSON.stringify(local),beforeLocal,'local workspace must remain immutable');
+  assert.equal(JSON.stringify(remote),beforeRemote,'remote workspace must remain immutable');
+});
+
 test('does not keep a stale local map selection when no local map is dirty',()=>{
   const local={map:'零号大坝',maps:{'零号大坝':{points:[]}}};
   const remote={map:'航天基地',revision:9,maps:{'航天基地':{points:[]}}};
