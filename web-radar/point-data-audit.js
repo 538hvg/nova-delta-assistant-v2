@@ -111,7 +111,7 @@ function auditResearchLeads(dataset){
  const sourceFreshnessById=new Map(),sourceFreshnessCounts={preSeason:0,currentSeason:0,undated:0,invalidDate:0};
  const sourceFreshnessDetails=dataset.sources.map(source=>{
   const date=parsePublicationDate(source.publishedAt);
-  const status=!date?(source.publishedAt==='unknown'||source.publicationDateStatus==='not_registered'?'undated':'invalidDate'):(date<seasonCutoff?'preSeason':'currentSeason');
+  const status=!date?(source.publishedAt==null||source.publishedAt==='unknown'||source.publicationDateStatus==='not_registered'?'undated':'invalidDate'):(date<seasonCutoff?'preSeason':'currentSeason');
   sourceFreshnessCounts[status]++;
   const item={sourceId:source.id,publishedAt:date||null,status,recordedFreshness:source.sourceFreshness||null};
   sourceFreshnessById.set(source.id,item);
