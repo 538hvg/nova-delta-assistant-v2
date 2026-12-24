@@ -164,3 +164,42 @@ test('objective path rejects ordered points bound to stale floor image or mode',
   assert.equal(result.pointId,'loot');
  }
 });
+
+
+test('rejects objectives whose coordinates changed after the route graph was synchronized',()=>{
+ const g=graph();
+ const moved={id:'loot',type:'loot',x:.71,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'};
+ const endpoint={id:'exit',type:'extract',x:.9,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'};
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[moved],endpoint,{id:'spawn'},[],api);
+ assert.equal(result.status,'identity-mismatch');
+ assert.equal(result.pointId,'loot');
+});
+
+test('rejects a moved extraction endpoint instead of routing to its old graph coordinate',()=>{
+ const g=graph();
+ const target={id:'loot',type:'loot',x:.7,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'};
+ const movedExit={id:'exit',type:'extract',x:.91,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'};
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,[target],movedExit,{id:'spawn'},[],api);
+ assert.equal(result.status,'identity-mismatch');
+ assert.equal(result.pointId,'exit');
+});
+
+test('ignores a live origin carrying stale coordinates even when its id is unchanged',()=>{
+ const g=graph();
+ const targets=[{id:'loot',x:.7,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'}];
+ const endpoint={id:'exit',x:.9,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'};
+ const result=globalThis.NovaRoutePathBuilder.buildRoadAwareObjectiveRoute(g,targets,endpoint,
+  {id:'spawn',x:.15,y:.1,layerId:'',coordinateImageKey:'img',mode:'normal'},targets,api);
+ assert.equal(result.status,'ok');
+ assert.equal(result.startConnected,false);
+ assert.equal(result.needsStartConnection,true);
+});
+
+test('objective path rejects moved points but remains compatible with id-only route references',()=>{
+ const g=graph();
+ const moved=globalThis.NovaRoutePathBuilder.buildObjectivePath(g,[{id:'loot',x:.71,y:.1}],null,api);
+ assert.equal(moved.status,'identity-mismatch');
+ assert.equal(moved.pointId,'loot');
+ const unchanged=globalThis.NovaRoutePathBuilder.buildObjectivePath(g,[{id:'loot'}],null,api);
+ assert.equal(unchanged.status,'ok');
+});
