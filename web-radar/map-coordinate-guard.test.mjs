@@ -117,3 +117,5 @@ assert.ok(app.includes('trackingGeneration=0'), 'tracking reset must invalidate 
 assert.ok(app.includes('function resetTrackingState(){trackingGeneration++;'), 'every tracking reset must advance the telemetry generation');
 assert.ok(app.includes('const sentView={generation:trackingGeneration,map:state.map,layerId:current().layerId||\'\',coordinateImageKey:currentCoordinateImageKey(),sourceId:captureSourceId}'), 'telemetry requests must snapshot a single map/layer/image/source view');
 assert.ok(app.includes('sentView.generation===trackingGeneration&&sentView.map===state.map&&sentView.layerId===(current().layerId||\'\')&&sentView.coordinateImageKey===currentCoordinateImageKey()&&sentView.sourceId===captureSourceId'), 'late telemetry responses must not update the UI after the tracked view changes');
+
+assert.ok(app.includes("if(state.map!==targetMap){scheduleSync(targetMap);return}resetRemoteTracking();"), 'replacing the active base image must reset live tracking filters and invalidate old telemetry before the new image is loaded');
