@@ -172,9 +172,9 @@ test('importing a custom basemap exits the selected floor and clears stale route
  const start=html.indexOf("$('mapFile').onchange=");
  const end=html.indexOf("async function refreshMapAssetStatus",start);
  const handler=html.slice(start,end);
- assert.match(handler,/current\(\)\.image=reader\.result/);
- assert.match(handler,/current\(\)\.layerId=''/);
- assert.match(handler,/state\.route=\[\];state\.routePath=\[\]/);
+ assert.match(handler,/targetState\.image=reader\.result/);
+ assert.match(handler,/targetState\.layerId=''/);
+ assert.match(handler,/targetState\.route=\[\];targetState\.routePath=\[\]/);
  assert.match(handler,/refreshLayerOptions\(\);loadImage\(\)/);
  assert.match(handler,/scheduleSync\(\)/);
 });
