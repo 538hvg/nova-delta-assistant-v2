@@ -1,5 +1,10 @@
 (function(root){
 'use strict';
+function coordinatesMatch(point,node){
+ if(point?.x==null&&point?.y==null)return true;
+ return Number.isFinite(point.x)&&Number.isFinite(point.y)&&
+  Math.abs(point.x-node.x)<=1e-9&&Math.abs(point.y-node.y)<=1e-9;
+}
 function buildObjectivePath(graph,orderedPoints,origin,graphApi){
  if(!graph||!Array.isArray(orderedPoints)||!orderedPoints.length||!graphApi||typeof graphApi.findPath!=='function')return {status:'invalid',reason:'missing-graph-or-objectives'};
  const graphNodes=new Map((graph.nodes||[]).map(node=>[node.id,node]));
@@ -9,12 +14,14 @@ function buildObjectivePath(graph,orderedPoints,origin,graphApi){
   const node=graphNodes.get(point.id);
   if((point.layerId!=null&&(point.layerId||'')!==(node.layerId||''))||
      (point.coordinateImageKey!=null&&point.coordinateImageKey!==node.coordinateImageKey)||
+     !coordinatesMatch(point,node)||
      (point.mode!=null&&point.mode!=='all'&&point.mode!==graph.mode))return {status:'identity-mismatch',pointId:point.id};
  }
  const originNode=origin&&graphNodes.get(origin.id);
  const originMatches=originNode&&
   (origin.layerId==null||(origin.layerId||'')===(originNode.layerId||''))&&
   (origin.coordinateImageKey==null||origin.coordinateImageKey===originNode.coordinateImageKey)&&
+  coordinatesMatch(origin,originNode)&&
   (origin.mode==null||origin.mode==='all'||origin.mode===graph.mode);
  const start=originMatches?origin:null;
  const sequence=start&&start.id!==orderedPoints[0].id?[start,...orderedPoints]:orderedPoints.slice();
@@ -62,13 +69,14 @@ function buildRoadAwareObjectiveRoute(graph,targets,endpoint,origin,seedOrder,gr
  for(const point of [...objectives,endpoint]){
   const node=graphNodes.get(point.id);
   if(!node)return {status:'missing-node',pointId:point.id};
-  if((point.layerId!=null&&(point.layerId||'')!==(node.layerId||''))||(point.coordinateImageKey!=null&&point.coordinateImageKey!==node.coordinateImageKey))return {status:'identity-mismatch',pointId:point.id};
+  if((point.layerId!=null&&(point.layerId||'')!==(node.layerId||''))||(point.coordinateImageKey!=null&&point.coordinateImageKey!==node.coordinateImageKey)||!coordinatesMatch(point,node))return {status:'identity-mismatch',pointId:point.id};
   if(point.mode!=null&&point.mode!=='all'&&point.mode!==graph.mode)return {status:'identity-mismatch',pointId:point.id};
  }
  const originNode=origin&&graphNodes.get(origin.id);
  const originMatches=originNode&&
   (origin.layerId==null||(origin.layerId||'')===(originNode.layerId||''))&&
   (origin.coordinateImageKey==null||origin.coordinateImageKey===originNode.coordinateImageKey)&&
+  coordinatesMatch(origin,originNode)&&
   (origin.mode==null||origin.mode==='all'||origin.mode===graph.mode);
  const start=originMatches?origin:null;
  const remaining=new Map(objectives.map(point=>[point.id,point]));
