@@ -95,7 +95,7 @@ assert.ok(app.includes('pendingCalibrationViewKey!==calibrationCaptureViewKey()'
 assert.ok(app.includes("$('mapSelect').addEventListener('change',()=>cancelPendingCalibration('map'))"), 'map changes must cancel an unfinished calibration capture');
 assert.ok(app.includes("$('layerSelect').addEventListener('change',()=>cancelPendingCalibration('layer'))"), 'floor changes must cancel an unfinished calibration capture');
 assert.ok(app.includes("$('mapFile').addEventListener('change',()=>cancelPendingCalibration('image'))"), 'base image replacement must cancel an unfinished calibration capture');
-assert.ok(app.includes('layerIdentity=layer?(window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||\'\'):'''), 'layer cache entries must retain the complete manifest-derived identity');
+assert.ok(app.includes(`layerIdentity=layer?(window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||''):''`), 'layer cache entries must retain the complete manifest-derived identity');
 assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
 assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点位"), 'legacy point warning must remain visible even when current-image points exist');
 assert.ok(app.includes("p.coordinateImageKey.length>2048"), 'workspace imports must cap image identity field size');
