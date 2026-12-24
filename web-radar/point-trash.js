@@ -9,9 +9,11 @@
   const visited=Array.isArray(map.visitedPointIds)?map.visitedPointIds:[];
   const routeGraphs=(Array.isArray(map.routeGraphs)?map.routeGraphs:[]).flatMap(graph=>{
    const node=graph?.nodes?.find(item=>item.id===pointId);
-   if(!node)return [];
-   return [{map:graph.map,mode:graph.mode,season:graph.season,node:clone(node),edges:clone((graph.edges||[]).filter(edge=>edge.from===pointId||edge.to===pointId))}];
-  });
+   const pendingEdges=(Array.isArray(map.pendingRouteGraphEdges)?map.pendingRouteGraphEdges:[]).filter(item=>graphKey(item)===graphKey(graph)).map(item=>item.edge).filter(edge=>edge?.from===pointId||edge?.to===pointId);
+   if(!node&&!pendingEdges.length)return [];
+   const edges=[...(graph?.edges||[]).filter(edge=>edge.from===pointId||edge.to===pointId),...pendingEdges];
+   return [{map:graph.map,mode:graph.mode,season:graph.season,node:node?clone(node):null,edges:clone(edges)}];
+ });
   return {visited:visited.includes(pointId),transitions:clone([...transitions,...pending].filter(edge=>edge.from===pointId||edge.to===pointId)),routeIndex:route.indexOf(pointId),routePathIndex:routePath.indexOf(pointId),player:player?.id===pointId?clone(player):null,routeGraphs};
  }
  function restoreRouteGraphRelations(map,relations){
@@ -20,11 +22,8 @@
   const findGraph=identity=>routeGraphs.find(graph=>graphKey(graph)===graphKey(identity));
   for(const relation of Array.isArray(relations.routeGraphs)?relations.routeGraphs:[]){
    const graph=findGraph(relation);
-   if(!graph||!relation.node)continue;
-   const layer=relation.node.layerId||'';
-   if(graph.coordinateImageKeys?.[layer]!==relation.node.coordinateImageKey)continue;
-   graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];
-   if(!graph.nodes.some(node=>node.id===relation.node.id))graph.nodes.push(clone(relation.node));
+   if(!graph)continue;
+   if(relation.node){const layer=relation.node.layerId||'';if(graph.coordinateImageKeys?.[layer]===relation.node.coordinateImageKey){graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];if(!graph.nodes.some(node=>node.id===relation.node.id))graph.nodes.push(clone(relation.node));}}
    for(const edge of Array.isArray(relation.edges)?relation.edges:[])pending.push({map:relation.map,mode:relation.mode,season:relation.season,edge:clone(edge)});
   }
   const unique=new Map();
