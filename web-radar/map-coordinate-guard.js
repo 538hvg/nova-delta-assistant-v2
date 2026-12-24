@@ -11,7 +11,7 @@ function fingerprint(values){
 }
 function fingerprintText(value){return fingerprint(String(value||''));}
 function fingerprintBytes(values){if(!values||!Number.isSafeInteger(values.length)||values.length<0)throw new TypeError('pixel bytes are required');return fingerprint(values);}
-function getMapCoordinateMode(state){if(!state||state.imageLoaded!==true)return 'blocked-no-image';if(state.layerSelected&&state.layerImageLoadState!=='ready')return 'blocked-layer-image';return state.layerSelected?'layer-local-uv':'map-local-uv'}
+function getMapCoordinateMode(state){if(!state||state.imageLoaded!==true)return 'blocked-no-image';if(state.imageIdentityReady!==true)return 'blocked-image-identity';if(state.layerSelected&&state.layerImageLoadState!=='ready')return 'blocked-layer-image';return state.layerSelected?'layer-local-uv':'map-local-uv'}
 function canUseMapCoordinates(state){const mode=getMapCoordinateMode(state);return mode==='map-local-uv'||mode==='layer-local-uv'}
 function getLayerImageKey(layer){if(!layer||typeof layer.map!=='string'||typeof layer.id!=='string'||typeof layer.image!=='string'||!Number.isFinite(layer.width)||!Number.isFinite(layer.height)||layer.width<=0||layer.height<=0)return '';return 'layer:'+JSON.stringify({map:layer.map,id:layer.id,image:layer.image,width:layer.width,height:layer.height,sha256:layer.sha256||null})}
 function pointBelongsToImage(point,imageKey){return !!point&&typeof imageKey==='string'&&imageKey.length>0&&point.coordinateImageKey===imageKey}
