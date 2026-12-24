@@ -147,8 +147,8 @@ test('coordinate image cache is invalidated when map image source or layer chang
  const start=html.indexOf('function coordinateImageKeyForImage(');
  const end=html.indexOf('function currentCoordinateImageKey()',start);
  const fn=html.slice(start,end);
- assert.match(fn,/cached\?\.map===mapName&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
- assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:mapName,layerId,source:loadedSource,width,height,key\}\)/);
+ assert.match(fn,/isImageCoordinateCacheEntryCurrent\(cached,\{map:mapName,layerId,layerIdentity,source:loadedSource,width,height\}\)/);
+ assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:mapName,layerId,layerIdentity,source:loadedSource,width,height,key\}\)/);
  assert.match(html,/function currentCoordinateImageKey\(\)\{return coordinateImageKeyForImage\(baseImage\(\),state\.map,activeLayer\(\)\)\}/);
 });
 
