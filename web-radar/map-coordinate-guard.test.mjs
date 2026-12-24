@@ -90,6 +90,11 @@ assert.ok(app.includes('isVerifiedRoutePoint(point,{imageKey,layerId,mode})===tr
 assert.ok(app.includes("layerAssetStatus.get(layerId)?.available!==true"), 'cross-floor endpoints must have their source image asset available');
 assert.ok(app.includes('getLayerImageKey(layer)'), 'the app must use the shared layer image identity helper');
 assert.ok(app.includes('isImageCoordinateCacheEntryCurrent(cached,{map:mapName,layerId,layerIdentity,source:loadedSource,width,height})'), 'the image-object cache must compare the complete manifest identity before reuse');
+assert.ok(app.includes('function calibrationCaptureViewKey()'), 'calibration capture must bind both anchors to the exact map, layer and image identity');
+assert.ok(app.includes('pendingCalibrationViewKey!==calibrationCaptureViewKey()'), 'calibration must reject an anchor pair if the map or image changes between clicks');
+assert.ok(app.includes("$('mapSelect').addEventListener('change',()=>cancelPendingCalibration('map'))"), 'map changes must cancel an unfinished calibration capture');
+assert.ok(app.includes("$('layerSelect').addEventListener('change',()=>cancelPendingCalibration('layer'))"), 'floor changes must cancel an unfinished calibration capture');
+assert.ok(app.includes("$('mapFile').addEventListener('change',()=>cancelPendingCalibration('image'))"), 'base image replacement must cancel an unfinished calibration capture');
 assert.ok(app.includes('layerIdentity=layer?(window.NovaMapCoordinateGuard?.getLayerImageKey(layer)||\'\'):'''), 'layer cache entries must retain the complete manifest-derived identity');
 assert.ok(app.includes("另有 '+pending+' 个旧/社区点位"), 'legacy unbound coordinates must be disclosed to the user');
 assert.ok(app.includes("notice.textContent='另有 '+pending+' 个旧/社区点位"), 'legacy point warning must remain visible even when current-image points exist');
