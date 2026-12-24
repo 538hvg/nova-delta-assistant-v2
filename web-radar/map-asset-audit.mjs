@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,7 @@ function jpegDimensions(buffer) {
 
 let present = 0;
 const missing = [];
+const unhashed = [];
 for (const [name, entry] of entries) {
   if (typeof entry.image !== 'string' || !entry.image.startsWith('/maps/') ||
       path.basename(entry.image) !== entry.image.slice('/maps/'.length)) {
@@ -45,18 +47,26 @@ for (const [name, entry] of entries) {
     console.warn(`MISSING  ${name}: ${entry.image}`);
     continue;
   }
-  const actual = jpegDimensions(fs.readFileSync(file));
+  const data = fs.readFileSync(file);
+  const actual = jpegDimensions(data);
   if (actual.width !== entry.width || actual.height !== entry.height) {
     throw new Error(`${name}: manifest says ${entry.width}x${entry.height}, file is ${actual.width}x${actual.height}`);
+  }
+  if (typeof entry.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(entry.sha256)) {
+    unhashed.push(name);
+    console.warn(`NO HASH  ${name}: manifest has no valid SHA-256; image identity is not pinned`);
+  } else {
+    const digest = crypto.createHash('sha256').update(data).digest('hex');
+    if (digest !== entry.sha256) throw new Error(`${name}: SHA-256 mismatch; image identity changed`);
   }
   present++;
   console.log(`OK       ${name}: ${actual.width}x${actual.height}`);
 }
-console.log(`Map asset audit: ${present}/${entries.length} basemaps present; ${missing.length} missing.`);
-if (missing.length) {
-  console.warn('Add the original authorized basemap images before treating these maps as ready.');
+console.log(`Map asset audit: ${present}/${entries.length} basemaps present; ${missing.length} missing; ${unhashed.length} without pinned SHA-256.`);
+if (missing.length || unhashed.length) {
+  console.warn('Use the original authorized basemap images and pin each exact file SHA-256 in manifest.json.');
   if (process.argv.includes('--strict')) {
-    console.error('STRICT AUDIT FAILED: all six full-map JPEG basemaps must be present before release.');
+    console.error('STRICT AUDIT FAILED: all six full-map JPEGs must be present, dimension-matched, and SHA-256-pinned before release.');
     process.exitCode = 1;
   }
 }
