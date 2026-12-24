@@ -176,7 +176,7 @@ test('importing a custom basemap exits the selected floor and clears stale route
  assert.match(handler,/targetState\.layerId=''/);
  assert.match(handler,/targetState\.route=\[\];targetState\.routePath=\[\]/);
  assert.match(handler,/refreshLayerOptions\(\);loadImage\(\)/);
- assert.match(handler,/scheduleSync\(\)/);
+ assert.match(handler,/scheduleSync\(targetMap\)/);
 });
 
 test('route status separates dangerous edges from verified floor transitions',()=>{
