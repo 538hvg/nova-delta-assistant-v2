@@ -61,6 +61,13 @@ test('carries point and transition update timestamps into graph records',()=>{
 });
 
 
+test('does not recreate a deleted cross-floor edge when syncing the graph again',()=>{
+ const existingGraph={coordinateImageKeys:imageKeys,nodes:points.map(point=>({...point,source:'test'})),edges:[],edgeTombstones:[{id:'floor-transition:stairs',deletedAt:1760000000000}]};
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true}],existingGraph,imageKeys});
+ assert.equal(graph.edges.length,0);
+ assert.deepEqual(graph.edgeTombstones,existingGraph.edgeTombstones);
+});
+
 test('allows supercritical floor graphs only on AZ3',()=>{
  const az3=build({map:'AZ3核电站',mode:'supercritical',season:'S12',points,transitions:[],imageKeys});
  assert.equal(az3.graph.map,'AZ3核电站');
