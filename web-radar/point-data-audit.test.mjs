@@ -91,3 +91,16 @@ test('research leads cannot be promoted to verified or mapped POIs',()=>{
  assert.ok(report.errors.some(x=>x.includes('不得冒充已核验点位')));
  assert.ok(report.errors.some(x=>x.includes('不得标记为已定位坐标')));
 });
+
+test('research lead audit exposes source, location, description, and version-conflict review clusters',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ assert.ok(report.duplicateUrls.length>0,'duplicate source URLs must not count as independent sources');
+ assert.ok(report.repeatedAreaFloorGroups.length>0,'same-area/floor leads must be surfaced without merging records');
+ assert.ok(report.repeatedDescriptionGroups.length>0,'repeated generic descriptions must be surfaced for manual review');
+ assert.ok(report.conflictLeads.length>0,'source/version conflicts must remain visible');
+ assert.ok(Object.keys(report.seasonReviewStatuses).length>0,'season review states must be summarized');
+ assert.ok(Array.isArray(report.unresolvedLocationLeads),'incomplete location fields must be explicitly reported');
+ const tideGeneric=report.repeatedDescriptionGroups.find(group=>
+   group.leadIds.filter(id=>id.startsWith('tide-')).length===2);
+ assert.ok(tideGeneric,'the two generic Tide Prison desk descriptions must remain a separate review cluster');
+});
