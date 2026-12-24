@@ -28,7 +28,7 @@ function createRaidExitContext({map,mode,season,raidId=null,spawnPointId=null,av
 }
 function isAllowedExit(result,endpointId){return !!result&&result.status==='confirmed'&&typeof endpointId==='string'&&result.exits.some(point=>point.id===endpointId)}
 function resolveRaidOrigin({activePlayer=null,raidContext=null,points=[],layerId=''}={}){
- if(activePlayer&&(activePlayer.layerId||'')===(layerId||''))return activePlayer;
+ if(activePlayer&&typeof activePlayer.id==='string'&&activePlayer.id&&(activePlayer.layerId||'')===(layerId||''))return activePlayer;
  const spawnId=raidContext?.spawnPointId;
  if(typeof spawnId!=='string'||!spawnId)return null;
  return (points||[]).find(point=>point.id===spawnId&&point.type==='spawn')||null;
