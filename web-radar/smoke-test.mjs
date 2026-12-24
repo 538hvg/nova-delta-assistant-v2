@@ -1150,6 +1150,35 @@ try {
   const wrongMapSupercritical=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'wrong-map-supercritical-smoke-test',baseRevision:7,state:{map:'零号大坝',maps:{'零号大坝':{image:null,route:[],player:null,points:[{id:'wrong-sc-point',name:'错误地图超临界点',type:'loot',x:.2,y:.2,mode:'supercritical',source:'smoke-test'}]}}}})});
   assert.equal(wrongMapSupercritical.status,400,'server must reject Supercritical points outside AZ3');
 
+  const baseImageKey='longbow-base-image-sha256',floorImageKey='longbow-radar-1f-image-sha256';
+  const crossFloorPoints=[
+    {id:'outside-entry',name:'全图建筑入口',type:'landmark',x:.25,y:.3,layerId:null,coordinateImageKey:baseImageKey,verification:'verified'},
+    {id:'inside-entry',name:'雷达站一层入口',type:'landmark',x:.4,y:.5,layerId:'longbow-radar-1f',coordinateImageKey:floorImageKey,verification:'verified'}
+  ];
+  const crossFloorGraph={
+    schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'长弓溪谷',mode:'normal',season:'S12',
+    coordinateImageKeys:{'':baseImageKey,'longbow-radar-1f':floorImageKey},
+    nodes:[
+      {id:'outside-entry',x:.25,y:.3,layerId:'',coordinateImageKey:baseImageKey,source:'verified-smoke'},
+      {id:'inside-entry',x:.4,y:.5,layerId:'longbow-radar-1f',coordinateImageKey:floorImageKey,source:'verified-smoke'}
+    ],
+    edges:[{id:'base-to-floor',from:'outside-entry',to:'inside-entry',kind:'transition',verified:true,cost:1.5,source:'verified-smoke'}]
+  };
+  const crossFloorWorkspace={map:'长弓溪谷',maps:{'长弓溪谷':{
+    image:null,points:crossFloorPoints,route:['outside-entry','inside-entry'],routePath:['outside-entry','inside-entry'],player:null,
+    transitions:[{id:'base-to-floor',from:'outside-entry',to:'inside-entry',kind:'passage',cost:1.5,verified:true}],
+    routeGraphs:[crossFloorGraph]
+  }}};
+  const crossFloorSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'verified-cross-floor-route-test',baseRevision:7,state:crossFloorWorkspace})});
+  assert.equal(crossFloorSave.status,200,'server should accept a cross-floor route backed by matching verified points and graph edges');
+  const crossFloorLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
+  assert.deepEqual(crossFloorLoaded.state.maps['长弓溪谷'].routePath,['outside-entry','inside-entry'],'verified cross-floor path should survive synchronization');
+  const missingGraphWorkspace=JSON.parse(JSON.stringify(crossFloorWorkspace));
+  missingGraphWorkspace.maps['长弓溪谷'].routeGraphs=[];
+  const missingGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-cross-floor-graph-test',baseRevision:8,state:missingGraphWorkspace})});
+  assert.equal(missingGraphSave.status,400,'server must reject a cross-floor path without its verified graph');
+
+
   console.log('NOVA Web Radar smoke tests passed: route planner, route graph persistence, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
 
 } finally {
