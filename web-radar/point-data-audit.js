@@ -50,7 +50,8 @@ function auditPointCatalog(catalog,layersManifest){
  return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,byMap,coverage,total:catalog.records.length,layerCount:layers.length,disclaimer:'本审计只检查目录结构、坐标范围、重复项、模式/楼层关联和资料覆盖；不证明点位真实存在、坐标准确或资源点已收集完整。'};
 }
 
-function normalizeQueueText(value){return String(value||'').trim();}\nfunction auditResearchLeads(dataset){
+function normalizeQueueText(value){return String(value||'').trim();}
+function auditResearchLeads(dataset){
  if(!dataset||dataset.schemaVersion!==1||dataset.status!=='research-only'||!Array.isArray(dataset.sources)||!Array.isArray(dataset.leads))throw new Error('研究线索目录格式无效或未标记为 research-only');
  const errors=[],warnings=[],byMap={},sourceIds=new Set(),ids=new Set(),urlSources=new Map();
  for(const name of MAP_NAMES)byMap[name]={total:0,categories:{},sourceLinks:0,reviewFlags:0,conflicts:0};
