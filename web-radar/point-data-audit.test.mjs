@@ -115,3 +115,49 @@ test('source identity audit canonicalizes URLs and never treats same-cluster rep
  assert.equal(cluster.declaredIndependence,'not_established');
  assert.ok(report.warnings.some(message=>message.includes('独立性尚未建立')));
 });
+
+test('source freshness audit separates pre-S12, S12, undated, and malformed publication dates',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ const freshness=report.sourceFreshnessAudit;
+ assert.equal(freshness.cutoff,'2026-11-05');
+ assert.equal(freshness.season,'S12 微光');
+ assert.equal(freshness.total,researchLeads.sources.length);
+ assert.equal(Object.values(freshness.counts).reduce((sum,value)=>sum+value,0),freshness.total);
+ assert.ok(freshness.counts.preSeason>0,'pre-S12 references must remain identifiable');
+ assert.ok(freshness.counts.undated>0,'undated references must not be silently treated as current');
+ assert.equal(freshness.counts.invalidDate,0,'the live registry should not contain malformed publication dates');
+ assert.equal(freshness.byMap['零号大坝'].leads,30);
+ assert.ok(freshness.leadSourceFreshness.every(item=>item.requiresCurrentReview),
+   'fresh source dates alone must not override each lead\'s explicit review status');
+});
+test('publication date boundary is inclusive for S12 and mixed-age sources remain review-blocked',()=>{
+ const copy=structuredClone(researchLeads);
+ const [oldSource,currentSource,afterSource,unknownSource]=copy.sources;
+ oldSource.publishedAt='2026-11-04';
+ currentSource.publishedAt='2026-11-05';
+ afterSource.publishedAt='2026-11-06';
+ unknownSource.publishedAt='unknown';
+ unknownSource.publicationDateStatus='not_registered';
+ copy.leads[0].sourceIds=[oldSource.id,currentSource.id,afterSource.id,unknownSource.id];
+ const report=context.NovaPointDataAudit.auditResearchLeads(copy);
+ const freshness=report.sourceFreshnessAudit;
+ assert.equal(freshness.sources.find(x=>x.sourceId===oldSource.id).status,'preSeason');
+ assert.equal(freshness.sources.find(x=>x.sourceId===currentSource.id).status,'currentSeason');
+ assert.equal(freshness.sources.find(x=>x.sourceId===afterSource.id).status,'currentSeason');
+ assert.equal(freshness.sources.find(x=>x.sourceId===unknownSource.id).status,'undated');
+ const lead=freshness.leadSourceFreshness.find(x=>x.leadId===copy.leads[0].id);
+ assert.equal(lead.hasMixedSeasonSources,true);
+ assert.equal(lead.requiresCurrentReview,true);
+ assert.equal(lead.counts.preSeason,1);
+ assert.equal(lead.counts.currentSeason,2);
+ assert.equal(lead.counts.undated,1);
+});
+test('missing publication dates are undated, while impossible calendar dates are invalid',()=>{
+ const copy=structuredClone(researchLeads);
+ copy.sources[0].publishedAt=null;
+ copy.sources[1].publishedAt='2026-02-30';
+ const report=context.NovaPointDataAudit.auditResearchLeads(copy);
+ const sources=report.sourceFreshnessAudit.sources;
+ assert.equal(sources.find(x=>x.sourceId===copy.sources[0].id).status,'undated');
+ assert.equal(sources.find(x=>x.sourceId===copy.sources[1].id).status,'invalidDate');
+});
