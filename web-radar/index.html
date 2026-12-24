@@ -613,9 +613,9 @@ $('routeBuild').onclick=()=>{
   }catch(error){$('routeText').textContent='路网校验失败，已停止自动寻路：'+error.message;return}
  }
  state.route=ordered.map(p=>p.id);state.routePath=[];saveCurrent();
- const distance=origin?window.NovaRoutePlanner.routeLength(origin,ordered):null;
+ const sameLayer=ordered.every(point=>(point.layerId||'')===(ordered[0]?.layerId||''))&&(!origin||(origin.layerId||'')===(ordered[0]?.layerId||'')),distance=origin&&sameLayer?window.NovaRoutePlanner.routeLength(origin,ordered):null;
  const unverified=ordered.filter(p=>(p.verification||'unverified')!=='verified').length,random=ordered.filter(p=>(p.spawnBehavior||'unknown')!=='fixed').length;
- $('routeText').textContent='点位顺序参考（尚未建立当前模式 / 赛季的可通行路网）：'+ordered.map((p,i)=>(i+1)+'. '+p.name+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+(distance===null?'。':'。直线参考距离 '+distance.toFixed(3)+'（归一化地图单位）。')+'撤离终点已固定；待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。此结果不是实际道路导航。先在“可通行路网”中同步节点并添加已核实道路。';
+ $('routeText').textContent='点位顺序参考（尚未建立当前模式 / 赛季的可通行路网）：'+ordered.map((p,i)=>(i+1)+'. '+p.name+'（'+routePointLocationLabel(p)+'）'+(p.id===endpointId?'（最终撤离点）':'')).join(' → ')+(distance===null?'。':'。直线参考距离 '+distance.toFixed(3)+'（归一化地图单位）。')+'撤离终点已固定；待核验点位 '+unverified+' 个；非固定刷新或机制未知 '+random+' 个。此结果不是实际道路导航。先在“可通行路网”中同步节点并添加已核实道路。';
  draw();scheduleSync();
 };
 ['filterValuable','filterCard','filterOutdoor'].forEach(id=>$(id).addEventListener('change',()=>{if(!visiblePoints().some(p=>p.id===selected))selected=null;list();draw()}));
