@@ -95,3 +95,12 @@ test('purge removes pending graph edges and references from other recycle record
  assert.deepEqual(purged.pendingRouteGraphEdges.map(item=>item.edge.id),['xy']);
  assert.deepEqual(purged.pointTombstones[0].relations.routeGraphs[0].edges.map(edge=>edge.id),['bc']);
 });
+
+test('recaptures a deferred graph edge when a restored endpoint is deleted again',()=>{
+ const map={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',nodes:[{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base',source:'test'}],edges:[],edgeTombstones:[{id:'ab',deletedAt:1}]}],pendingRouteGraphEdges:[{map:'零号大坝',mode:'normal',season:'S12',edge:{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}}]};
+ const captured=capturePointRelations({map,pointId:'a'});
+ assert.equal(captured.routeGraphs.length,1);
+ assert.deepEqual(captured.routeGraphs[0].edges.map(edge=>edge.id),['ab']);
+ const purged=purgePointRelations(map,'a');
+ assert.deepEqual(purged.pendingRouteGraphEdges,[]);
+});
