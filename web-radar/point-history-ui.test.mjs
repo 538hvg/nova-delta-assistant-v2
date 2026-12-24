@@ -71,3 +71,15 @@ test('resolving a sync conflict resets undo history to the selected workspace ba
  assert.ok(choose>=0&&reset>choose&&persist>reset,'reset history after selected local/remote maps are applied and before saving');
  assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
 });
+
+
+test('restoring local drafts resets undo history after restored maps are applied',()=>{
+ const start=html.indexOf('async function restoreLocalDraft');
+ const end=html.indexOf('function scheduleSync()',start);
+ const handler=html.slice(start,end);
+ const apply=handler.indexOf('applyRemote(validated)');
+ const dirty=handler.indexOf('for(const name of names)dirtyMapNames.add(name)');
+ const reset=handler.indexOf('pointHistory.reset(pointHistorySnapshot())');
+ assert.ok(apply>=0&&dirty>apply&&reset>dirty,'reset history after restored local maps and dirty flags are applied');
+ assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
+});
