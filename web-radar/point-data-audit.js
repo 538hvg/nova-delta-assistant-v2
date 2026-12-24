@@ -89,6 +89,18 @@ function auditResearchLeads(dataset){
  for(const item of coverage)if(item.empty)warnings.push(item.map+'：没有研究线索');
  const duplicateUrls=[...urlSources.entries()].filter(([,refs])=>refs.length>1).map(([url,refs])=>({url,sourceIds:refs}));
  for(const item of duplicateUrls)warnings.push('同一 URL 登记了多个来源 ID（不构成独立来源）：'+item.sourceIds.join('、'));
+ const parseSourceUrl=value=>{const match=String(value||'').match(/^https:\/\/([^/?#]+)([^?#]*)(?:\?([^#]*))?(?:#.*)?$/i);if(!match)return null;const host=match[1].toLowerCase().replace(/^www\./,'');const path=(match[2]||'/').replace(/\/{2,}/g,'/').replace(/\/$/,'')||'/';return {host,path,canonical:'https://'+host+path};};
+ const canonicalUrlMap=new Map(),domainMap=new Map(),clusterMap=new Map();
+ for(const source of dataset.sources){const parsed=parseSourceUrl(source.url);if(!parsed)continue;
+  if(!canonicalUrlMap.has(parsed.canonical))canonicalUrlMap.set(parsed.canonical,[]);canonicalUrlMap.get(parsed.canonical).push(source.id);
+  if(!domainMap.has(parsed.host))domainMap.set(parsed.host,[]);domainMap.get(parsed.host).push(source.id);
+  if(source.sourceClusterId){if(!clusterMap.has(source.sourceClusterId))clusterMap.set(source.sourceClusterId,[]);clusterMap.get(source.sourceClusterId).push(source.id);}
+ }
+ const canonicalUrlGroups=[...canonicalUrlMap.entries()].filter(([,ids])=>ids.length>1).map(([url,sourceIds])=>({url,sourceIds}));
+ const sourceDomainGroups=[...domainMap.entries()].map(([domain,sourceIds])=>({domain,count:sourceIds.length,sourceIds})).sort((a,b)=>b.count-a.count);
+ const independenceClusters=[...clusterMap.entries()].map(([clusterId,sourceIds])=>({clusterId,sourceIds,declaredIndependence:dataset.sources.find(source=>source.sourceClusterId===clusterId)?.independenceStatus||'not_declared'}));
+ for(const group of canonicalUrlGroups)if(!duplicateUrls.some(item=>item.sourceIds.length===group.sourceIds.length&&item.sourceIds.every(id=>group.sourceIds.includes(id))))warnings.push('规范化 URL 后发现重复来源登记：'+group.sourceIds.join('、'));
+ for(const group of independenceClusters)if(group.sourceIds.length>1&&group.declaredIndependence!=='independent')warnings.push('来源簇 '+group.clusterId+' 包含 '+group.sourceIds.length+' 条资料，但独立性尚未建立；不得按独立来源数量累计。');
  const normalizeReviewText=value=>String(value||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
  const collectGroups=(keyOf)=>{const groups=new Map();for(const lead of dataset.leads){const key=keyOf(lead);if(!key)continue;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(lead);}return [...groups.entries()].filter(([,items])=>items.length>1).map(([key,items])=>({key,leadIds:items.map(item=>item.id),maps:[...new Set(items.map(item=>item.map))]}));};
  const repeatedAreaFloorGroups=collectGroups(lead=>{const area=normalizeReviewText(lead.area),floor=normalizeReviewText(lead.floor);return area&&floor?[lead.map,area,floor].join('|'):'';});
@@ -100,7 +112,7 @@ function auditResearchLeads(dataset){
  for(const group of repeatedDescriptionGroups)warnings.push('同地图位置描述重复，需核实是否为泛化描述：'+group.leadIds.join('、'));
  if(unresolvedLocationLeads.length)warnings.push('存在区域/楼层/位置描述字段不完整的线索：'+unresolvedLocationLeads.join('、'));
  if(dataset.purpose&& !/unverified|not coordinates|未核验|非坐标/i.test(dataset.purpose))warnings.push('研究线索用途说明建议明确标注为未核验、非坐标资料');
- return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,repeatedAreaFloorGroups,repeatedDescriptionGroups,conflictLeads,seasonReviewStatuses,unresolvedLocationLeads,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
+ return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,total:dataset.leads.length,sourceCount:dataset.sources.length,byMap,coverage,duplicateUrls,canonicalUrlGroups,sourceDomainGroups,independenceClusters,repeatedAreaFloorGroups,repeatedDescriptionGroups,conflictLeads,seasonReviewStatuses,unresolvedLocationLeads,disclaimer:'研究线索只用于查漏与后续人工核对；本审计不把攻略描述升级为正式点位，不证明刷新存在、楼层准确或每局出现。'};
 }
 root.NovaPointDataAudit={auditPointCatalog,auditResearchLeads,MAP_NAMES};
 })(typeof globalThis!=='undefined'?globalThis:this);
