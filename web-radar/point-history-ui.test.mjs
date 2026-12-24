@@ -98,3 +98,12 @@ test('workspace import marks every imported map dirty for realtime conflict pres
  const sync=handler.indexOf('scheduleSync()');
  assert.ok(clear>=0&&mark>clear&&history>mark&&sync>history,'replace stale dirty flags with all imported maps before scheduling sync');
 });
+
+test('edits made during an in-flight sync remain dirty and trigger a follow-up save',()=>{
+ const start=html.indexOf('function scheduleSync()');
+ const end=html.indexOf("window.addEventListener('online'",start);
+ const sync=html.slice(start,end);
+ assert.match(sync,/function scheduleSync\\(\\)\\{if\\(remoteApplying\\)return;dirtyMapNames\\.add\\(state\\.map\\);localEditVersion\\+\\+;queueLocalDraftSave\\(\\)/);
+ assert.match(sync,/if\\(localEditVersion===version\\)\\{const completedDraft=lastDraftSnapshot;dirtyMapNames\\.clear\\(\\);queueLocalDraftClear\\(session,version,completedDraft)\\}/);
+ assert.match(sync,/else if\\(localEditVersion!==version\\)\\{clearTimeout\\(saveTimer\\);saveTimer=setTimeout\\(pushState,0\\)\\}/);
+});
