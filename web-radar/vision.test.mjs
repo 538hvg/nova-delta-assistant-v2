@@ -18,8 +18,9 @@ test('rejects delayed telemetry samples captured before their source loss event'
   const api=globalThis.NovaMinimapVision;
   const lost={sourceId:'old-pc',capturedAt:2000};
   assert.equal(api.isTelemetryAfterSourceLoss({sourceId:'old-pc',capturedAt:1900},lost),false);
+  assert.equal(api.isTelemetryAfterSourceLoss({sourceId:'old-pc',capturedAt:2000},lost),false,'a sample captured at the loss boundary is not a recovery sample');
   assert.equal(api.isTelemetryAfterSourceLoss({sourceId:'old-pc',capturedAt:2001},lost),true);
-  assert.equal(api.isTelemetryAfterSourceLoss({sourceId:'new-pc',capturedAt:1900},lost),true);
+  assert.equal(api.isTelemetryAfterSourceLoss({sourceId:'new-pc',capturedAt:1900},lost),true,'a different source is not blocked by the old source loss');
 });
 test('persisted workspace snapshots strip transient PC telemetry but preserve manual player markers',()=>{
   const workspace={map:'零号大坝',maps:{
@@ -281,6 +282,8 @@ test('stale telemetry-lost events cannot erase a newer phone position',()=>{
   assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-b',capturedAt:8100},current),false);
   assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8000},current),true);
   assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8100},current),true);
+  assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8100,map:'长弓溪谷'},current,'零号大坝',''),false,'a loss from another map must not clear the current marker');
+  assert.equal(api.isCurrentTelemetryLoss({sourceId:'pc-a',capturedAt:8100,map:'零号大坝',layerId:'B1'},current,'零号大坝','1F'),false,'a loss from another floor must not clear the current marker');
 });
 
 test('position filter can require two consistent samples before the first live fix',()=>{
