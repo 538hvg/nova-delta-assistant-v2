@@ -147,8 +147,8 @@ test('coordinate image cache identity includes layer, source and dimensions',()=
  const start=html.indexOf('function coordinateImageKeyForImage(');
  const end=html.indexOf('function currentCoordinateImageKey()',start);
  const fn=html.slice(start,end);
- assert.match(fn,/cached\?\.map===mapName&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
- assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:mapName,layerId,source:loadedSource,width,height,key\}\)/);
+ assert.match(fn,/isImageCoordinateCacheEntryCurrent\(cached,\{map:mapName,layerId,layerIdentity,source:loadedSource,width,height\}\)/);
+ assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:mapName,layerId,layerIdentity,source:loadedSource,width,height,key\}\)/);
 });
 
 
@@ -172,7 +172,7 @@ test('asynchronous map image imports remain bound to the map selected when readi
  assert.match(html,/mapImageImportGenerations\.set\(targetMap,generation\)/);
  assert.match(html,/if\(mapImageImportGenerations\.get\(targetMap\)!==generation\)return/);
  assert.match(html,/targetState\.image=reader\.result/);
- assert.match(html,/if\(state\.map!==targetMap\)\{scheduleSync\(targetMap\);return\}syncCurrent\(\)/);
+ assert.match(html,/if\(state\.map!==targetMap\)\{scheduleSync\(targetMap\);return\}resetRemoteTracking\(\);syncCurrent\(\);refreshLayerOptions\(\);loadImage\(\);list\(\);draw\(\);refreshCalibrationStatus\(\);scheduleSync\(targetMap\)/);
  assert.match(html,/function scheduleSync\(mapName=state\.map\)\{if\(remoteApplying\)return;dirtyMapNames\.add\(mapName\)/);
 });
 
