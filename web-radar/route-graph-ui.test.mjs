@@ -187,7 +187,7 @@ test('main route selection includes only verified points bound to available map 
 test('main route builder accepts confirmed exits and objectives across floor layers',()=>{
  assert.match(html,/const layerPoints=verifiedRoutePoints\(raidExitIdentity\(\)\.mode\)/);
  assert.match(html,/validateRaidExitContext\(context,\{\.\.\.identity,points:verifiedRoutePoints\(identity\.mode\)\}\)/);
- assert.match(html,/const ordered=\[\.\.\.targets,endpoint\]/);
+ assert.match(html,/const ordered=targets\.slice\(\)\.sort\(\(a,b\)=>window\.NovaRoutePathBuilder\.defaultPriority\(b\)-window\.NovaRoutePathBuilder\.defaultPriority\(a\)\)\.concat\(endpoint\)/);
  assert.match(html,/路线需经过 .*?已核实跨楼层连接/);
 });
 test('fallback route never compares normalized coordinates from different floors',()=>{
