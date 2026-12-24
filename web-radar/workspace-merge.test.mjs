@@ -304,3 +304,40 @@ test('equal-time duplicate raid history observations merge deterministically acr
   assert.deepEqual(ab,ba);
   assert.equal(ab.length,1);
 });
+
+test('workspace merge preserves deferred route graph edges while one endpoint is recycled',()=>{
+  const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:hash'},nodes:[
+    {id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base:hash',source:'manual',updatedAt:10}
+  ],edges:[],edgeTombstones:[],updatedAt:10};
+  const deferred={map:'零号大坝',mode:'normal',season:'S12',edge:{id:'edge-ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4,updatedAt:20}};
+  const local={map:'零号大坝',maps:{'零号大坝':{points:[{id:'a',updatedAt:10}],routeGraphs:[graph],pendingRouteGraphEdges:[deferred]}}};
+  const remote={map:'零号大坝',maps:{'零号大坝':{points:[{id:'a',updatedAt:10}],routeGraphs:[graph],pendingRouteGraphEdges:[]}}};
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(merged.pendingRouteGraphEdges,[deferred]);
+  assert.deepEqual(merged.routeGraphs[0].edges,[]);
+});
+test('workspace merge activates a deferred route edge after both endpoints are restored',()=>{
+  const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:hash'},nodes:[
+    {id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base:hash',source:'manual',updatedAt:10},
+    {id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'base:hash',source:'manual',updatedAt:10}
+  ],edges:[],edgeTombstones:[],updatedAt:10};
+  const deferred={map:'零号大坝',mode:'normal',season:'S12',edge:{id:'edge-ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4,updatedAt:20}};
+  const local={map:'零号大坝',maps:{'零号大坝':{points:[{id:'a',updatedAt:10},{id:'b',updatedAt:10}],routeGraphs:[graph],pendingRouteGraphEdges:[deferred]}}};
+  const remote={map:'零号大坝',maps:{'零号大坝':{points:[{id:'a',updatedAt:10},{id:'b',updatedAt:10}],routeGraphs:[graph],pendingRouteGraphEdges:[]}}};
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(merged.pendingRouteGraphEdges,[]);
+  assert.deepEqual(merged.routeGraphs[0].edges.map(edge=>edge.id),['edge-ab']);
+});
+test('workspace merge does not resurrect a deferred edge covered by a newer edge tombstone',()=>{
+  const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:hash'},nodes:[
+    {id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base:hash',source:'manual',updatedAt:10},
+    {id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'base:hash',source:'manual',updatedAt:10}
+  ],edges:[],edgeTombstones:[{id:'edge-ab',deletedAt:30}],updatedAt:30};
+  const deferred={map:'零号大坝',mode:'normal',season:'S12',edge:{id:'edge-ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4,updatedAt:20}};
+  const local={map:'零号大坝',maps:{'零号大坝':{points:[{id:'a',updatedAt:10},{id:'b',updatedAt:10}],routeGraphs:[graph],pendingRouteGraphEdges:[deferred]}}};
+  const remote={map:'零号大坝',maps:{'零号大坝':{points:[{id:'a',updatedAt:10},{id:'b',updatedAt:10}],routeGraphs:[graph],pendingRouteGraphEdges:[]}}};
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(merged.pendingRouteGraphEdges,[]);
+  assert.deepEqual(merged.routeGraphs[0].edges,[]);
+  assert.deepEqual(merged.routeGraphs[0].edgeTombstones,[{id:'edge-ab',deletedAt:30}]);
+});
