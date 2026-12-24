@@ -38,11 +38,13 @@ The three additive overview records are `space-city-overview`, `tide-prison-over
 The package must be available on the Windows machine separately. Do not assume that the ZIP is stored in this repository or that a previous local download is still present. On a clean clone of `feature/web-radar-pc-phone-sync`, after locating the exact `20261215` archive, run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\NOVA_Web_Radar_27_Layer_Import_20261214.zip"
+powershell -ExecutionPolicy Bypass -File .\\web-radar\\import-layer-package.ps1 -ArchivePath "C:\\path\\to\\NOVA_Web_Radar_27_Layer_Import_20261215.zip"
 node web-radar/layer-asset-audit.mjs --strict
 ```
 
 Review `git status` and `git diff`, then commit and push the imported image binaries and updated manifest together. The script validates package completeness, current branch metadata, image dimensions declarations, safe paths, and every SHA-256 before copying. It refuses conflicting local files. The repository's current branch state still shows no imported layer directory; the Windows import, strict audit, review, commit, and push remain outstanding.
+
+The previously inventoried local 30-image JPG set (six full-map images plus 24 other images) is a separate input set, not this 27-record WebP deployment package. Do not rename JPG files to `.webp` or map them onto these layer IDs by filename alone. Reconcile each original file's map/building/floor identity, actual dimensions, and content hash before creating or changing any manifest entry.
 
 All 27 records remain `PENDING` calibration. Image availability does not establish POI coordinates, spawn/extraction pins, world-coordinate transforms, walkable paths, or valid inter-floor transitions. Keep Baksh 2.0 geometry unverified until checked against the current game client.
 
