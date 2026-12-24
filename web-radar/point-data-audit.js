@@ -103,7 +103,7 @@ function auditResearchLeads(dataset){
  for(const group of independenceClusters)if(group.sourceIds.length>1&&group.declaredIndependence!=='independent')warnings.push('来源簇 '+group.clusterId+' 包含 '+group.sourceIds.length+' 条资料，但独立性尚未建立；不得按独立来源数量累计。');
  const seasonCutoff=dataset.currentSeason&&dataset.currentSeason.effectiveDate||'2026-11-05';
  const parsePublicationDate=value=>{
-  if(typeof value!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return null;
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
   const time=Date.parse(value+'T00:00:00Z');
   if(!Number.isFinite(time)||new Date(time).toISOString().slice(0,10)!==value)return null;
   return value;
