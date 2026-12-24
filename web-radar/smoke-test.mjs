@@ -855,7 +855,7 @@ try {
   const mixedFloorRouteState=JSON.parse(JSON.stringify(validTransitionState));
   mixedFloorRouteState.maps['长弓溪谷'].route=['transition-a','transition-b'];
   const mixedFloorRouteSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'mixed-floor-route-test',baseRevision:2,state:mixedFloorRouteState})});
-  assert.equal(mixedFloorRouteSave.status,400,'server must reject ordinary routes that mix coordinates from different floors');
+  assert.equal(mixedFloorRouteSave.status,400,'server must reject saved cross-floor routes without a verified A-star path');
   const invalidLayerTransitionState=JSON.parse(JSON.stringify(validTransitionState));
   invalidLayerTransitionState.maps['长弓溪谷'].points[0].layerId='not-registered-layer';
   const invalidLayerTransitionSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'invalid-layer-transition-test',baseRevision:2,state:invalidLayerTransitionState})});
