@@ -50,3 +50,9 @@ test('dragging a point records the post-drag snapshot so undo restores its prior
  assert.match(handler,/if\(drag\?\.moved\)\{recordPointHistory\('移动点位'\);scheduleSync\(\)\}/);
  assert.doesNotMatch(handler,/pointHistory\.record\(drag\.historyBefore\)/);
 });
+
+test('point selection does not clone the full map snapshot before a drag actually happens',()=>{
+ const handler=html.slice(html.indexOf("canvas.addEventListener('pointerdown'"),html.indexOf("canvas.addEventListener('pointermove'"));
+ assert.match(handler,/drag=\{id:p\.id,startX:e\.clientX,startY:e\.clientY,moved:false\}/);
+ assert.doesNotMatch(handler,/pointHistorySnapshot\(\)/);
+});
