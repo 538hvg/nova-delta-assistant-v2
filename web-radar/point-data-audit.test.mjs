@@ -71,7 +71,7 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('resourceResearchCoverage'));
  assert.ok(html.includes('当前线索缺口'));
  assert.ok(html.includes('verificationByLead'));
- assert.ok(html.includes('实测清单阶段：'));
+ assert.ok(html.includes('tag.textContent=verification.stage'));
  assert.ok(html.includes('实测步骤：'));
  assert.ok(html.includes('id="researchLeadCategoryFilter"'));
  assert.ok(html.includes('id="researchLeadStageFilter"'));
