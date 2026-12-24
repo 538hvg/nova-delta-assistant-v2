@@ -108,6 +108,12 @@ test('edits made during an in-flight sync remain dirty and trigger a follow-up s
  assert.match(sync,/else if\(localEditVersion!==version\)\{clearTimeout\(retryTimer\);retryTimer=null;clearTimeout\(saveTimer\);saveTimer=setTimeout\(pushState,0\)\}/);
 });
 
+test('workspace import validates deferred route graph edge records',()=>{
+ assert.match(html,/if\(m\.pendingRouteGraphEdges!==undefined\)\{if\(!Array\.isArray\(m\.pendingRouteGraphEdges\)\|\|m\.pendingRouteGraphEdges\.length>60000\)/);
+ assert.match(html,/待恢复路网连接记录包含无效或重复数据/);
+ assert.match(html,/candidate\.map===name&&candidate\.mode===item\?\.mode&&candidate\.season===item\?\.season/);
+});
+
 test('recycle restore restores compatible route graph nodes and defers edges until both endpoints return',()=>{
  assert.match(html,/current\(\)\.routeGraphs=restored\.routeGraphs;current\(\)\.pendingRouteGraphEdges=restored\.pendingRouteGraphEdges/);
  assert.match(html,/pendingRouteGraphEdges:JSON\.parse\(JSON\.stringify\(m\.pendingRouteGraphEdges\|\|\[\]\)\)/);
