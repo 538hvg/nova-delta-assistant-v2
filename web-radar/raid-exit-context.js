@@ -31,7 +31,7 @@ function resolveRaidOrigin({activePlayer=null,raidContext=null,points=[],layerId
  if(activePlayer&&(activePlayer.layerId||'')===(layerId||''))return activePlayer;
  const spawnId=raidContext?.spawnPointId;
  if(typeof spawnId!=='string'||!spawnId)return null;
- return (points||[]).find(point=>point.id===spawnId&&point.type==='spawn'&&(point.layerId||'')===(layerId||''))||null;
+ return (points||[]).find(point=>point.id===spawnId&&point.type==='spawn')||null;
 }
 function resolveSpawnSelection({context=null,identity={},spawnPoints=[],previousSelection=''}={}){
  const matchesIdentity=!!context&&context.map===identity.map&&context.mode===identity.mode&&context.season===identity.season;
