@@ -1176,9 +1176,10 @@ try {
   const crossFloorLoaded=await (await fetch(base+'/api/state?pin='+pin)).json();
   assert.deepEqual(crossFloorLoaded.state.maps['长弓溪谷'].routePath,['outside-entry','inside-entry'],'verified cross-floor path should survive synchronization');
   const missingGraphWorkspace=JSON.parse(JSON.stringify(crossFloorWorkspace));
+  missingGraphWorkspace.maps['长弓溪谷'].route=['inside-entry'];
   missingGraphWorkspace.maps['长弓溪谷'].routeGraphs=[];
   const missingGraphSave=await fetch(base+'/api/state?pin='+pin,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceId:'missing-cross-floor-graph-test',baseRevision:8,state:missingGraphWorkspace})});
-  assert.equal(missingGraphSave.status,400,'server must reject a cross-floor path without its verified graph');
+  assert.equal(missingGraphSave.status,400,'server must reject a cross-floor path without its verified graph even when route targets share one floor');
 
 
   console.log('NOVA Web Radar smoke tests passed: route planner, route graph persistence, pairing, coordinate validation, POST/GET, SSE snapshot, lost telemetry, persistence.');
