@@ -45,6 +45,7 @@ test('route origin prefers live same-floor player position, then only the confir
  const confirmed={spawnPointId:'spawn-b'};
  const live={id:'player-live',type:'player',layerId:'ground'};
  assert.equal(resolveRaidOrigin({activePlayer:live,raidContext:confirmed,points:floorPoints,layerId:'ground'}),live);
+ assert.equal(resolveRaidOrigin({activePlayer:{x:.5,y:.5,layerId:'ground'},raidContext:confirmed,points:floorPoints,layerId:'ground'}).id,'spawn-b','an unsnapped live coordinate must not replace the confirmed graph-bound spawn');
  assert.equal(resolveRaidOrigin({activePlayer:{id:'player-upper',layerId:'upper'},raidContext:confirmed,points:floorPoints,layerId:'ground'}).id,'spawn-b');
  assert.equal(resolveRaidOrigin({raidContext:null,points:floorPoints,layerId:'ground'}),null,'must not guess the first spawn when this raid has no confirmed spawn');
  assert.equal(resolveRaidOrigin({raidContext:{spawnPointId:'spawn-upper'},points:floorPoints,layerId:'ground'}).id,'spawn-upper','a confirmed spawn on another floor is a valid cross-floor route origin');
