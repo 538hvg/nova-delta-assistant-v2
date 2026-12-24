@@ -127,3 +127,18 @@ test('coordinate image cache is invalidated when map image source or layer chang
  assert.match(fn,/cached\?\.map===state\.map&&cached\.layerId===layerId&&cached\.source===loadedSource&&cached\.width===width&&cached\.height===height/);
  assert.match(fn,/imageCoordinateKeyCache\.set\(img,\{map:state\.map,layerId,source:loadedSource,width,height,key\}\)/);
 });
+
+
+test('map and floor switches clear stale navigation paths and reload the selected image',()=>{
+ const mapStart=html.indexOf("$('mapSelect').onchange=");
+ const mapEnd=html.indexOf("$('layerSelect').onchange=",mapStart);
+ const mapHandler=html.slice(mapStart,mapEnd);
+ const layerStart=mapEnd;
+ const layerEnd=html.indexOf("$('mapFile').onchange=",layerStart);
+ const layerHandler=html.slice(layerStart,layerEnd);
+ assert.match(mapHandler,/state\.routePath=\[\]/);
+ assert.match(mapHandler,/loadImage\(\)/);
+ assert.match(layerHandler,/state\.routePath=\[\]/);
+ assert.match(layerHandler,/invalidateCalibration\(/);
+ assert.match(layerHandler,/loadImage\(\)/);
+});
