@@ -63,6 +63,7 @@ assert.ok(html.includes('shouldApplyReconnectedSnapshot(reconnectSession'),'SSE 
 assert.ok(html.includes("if(r.status===409)"),'revision conflicts must merge the latest server workspace before retrying');
 assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must advance the client revision even when their workspace echo is skipped');
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
+assert.ok(html.includes("if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})){retryRequested=false;"),'a stale request finishing after a room switch must clear its old retry request before scheduling the new room');
 assert.ok(html.includes('conflictBlocked=false'),'workspace sync must track unresolved revision conflicts');
 assert.ok(html.includes('if(!pin||syncInFlight||conflictBlocked)return'),'automatic workspace writes must stop while a conflict is unresolved');
 assert.ok(html.includes("':conflict',conflictSnapshot)"),'409 conflicts must persist a separate snapshot containing both local and remote versions');
