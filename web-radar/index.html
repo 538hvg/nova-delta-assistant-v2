@@ -576,7 +576,7 @@ $('raidContextConfirm').onclick=()=>{
  const identity=raidExitIdentity(),selected=[...$('raidExitChecks').querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value),spawnPointId=$('raidSpawn').value||null;
  try{
   const sessionKey=[identity.map,identity.mode,identity.season].join('::');
-  if(current().raidSessionKey!==sessionKey){current().raidSessionKey=sessionKey;current().raidSessionId=crypto.randomUUID?.()||('raid-'+Date.now()+'-'+Math.random().toString(36).slice(2))}
+  if(current().raidSessionKey!==sessionKey){current().raidSessionKey=sessionKey;current().raidSessionId=crypto.randomUUID?.()||('raid-'+Date.now()+'-'+Math.random().toString(36).slice(2));current().visitedPointIds=[];autoVisitTracker?.reset()}
   const raidId=current().raidSessionId;
   const context=window.NovaRaidExitContext.createRaidExitContext({...identity,raidId,spawnPointId,availableExitIds:selected,confirmed:true});
   window.NovaRaidExitContext.validateRaidExitContext(context,{...identity,points:verifiedRoutePoints(identity.mode)});
@@ -588,7 +588,7 @@ $('raidContextConfirm').onclick=()=>{
  }catch(error){$('raidContextStatus').textContent='无法确认：'+error.message}
 };
 $('raidContextClear').onclick=()=>{
- current().raidContext=null;current().raidSessionId=null;current().raidSessionKey=null;current().raidSessionUpdatedAt=Date.now();
+ current().raidContext=null;current().raidSessionId=null;current().raidSessionKey=null;current().raidSessionUpdatedAt=Date.now();current().visitedPointIds=[];autoVisitTracker?.reset();
  state.route=[];state.routePath=[];lastLiveReroutePosition=null;saveCurrent();draw();list();
  $('routeText').textContent='本局撤离记录已清除，旧路线和导航线也已清除；下次确认时将创建新的对局样本。请勿把地图候选撤离点当作本局可用点。';
  scheduleSync();
