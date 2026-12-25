@@ -694,7 +694,7 @@ async function pushState(){if(!pin||syncInFlight||conflictBlocked)return;clearTi
 window.addEventListener('online',()=>{if(!pin)return;if(!eventSource){connectRetryAttempt=0;connect();return}if(!dirtyMapNames.size)return;syncRetryAttempt=0;clearTimeout(retryTimer);retryTimer=null;if(syncInFlight){retryRequested=true;return}clearTimeout(saveTimer);saveTimer=setTimeout(pushState,0)});
 function applyRemotePreservingLocalEdits(remote,remoteRevision=syncRevision){
  saveCurrent();
- const collisions=window.NovaWorkspaceMerge?.findEqualTimeRecordConflicts?.(state,remote,dirtyMapNames)||[];
+ const collisions=window.NovaWorkspaceMerge?.findConcurrentRecordConflicts?.(state,remote,dirtyMapNames)||[];
  if(collisions.length){
   conflictBlocked=true;
   const names=[...dirtyMapNames],localMaps={};
@@ -710,7 +710,7 @@ function applyRemotePreservingLocalEdits(remote,remoteRevision=syncRevision){
   draftWriteQueue.then(saved=>{
    if(!isConflictSessionCurrent()||(activeConflictSnapshot&&activeConflictSnapshot!==snapshot))return;
    showSyncConflict(snapshot);
-   $('syncConflictBackupStatus').textContent=saved===true?'✓ 检测到同时间戳并发编辑；本机冲突快照已保存，自动覆盖暂停。':'⚠ 检测到同时间戳并发编辑，但本机备份未确认写入；请勿刷新或关闭页面。';
+   $('syncConflictBackupStatus').textContent=saved===true?'✓ 检测到并发编辑冲突；本机冲突快照已保存，自动覆盖暂停。':'⚠ 检测到并发编辑冲突，但本机备份未确认写入；请勿刷新或关闭页面。';
    $('syncStatus').textContent='● 检测到并发编辑冲突：请逐地图选择保留版本';
   }).catch(()=>{
    if(!isConflictSessionCurrent()||(activeConflictSnapshot&&activeConflictSnapshot!==snapshot))return;
