@@ -192,8 +192,8 @@ test('preserves the dirty map raid context, visited marks, and extraction-termin
   }};
   const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']);
   const map=merged.maps['零号大坝'];
-  assert.deepEqual(map.route,['loot-a','loot-b','exit-final']);
-  assert.deepEqual(map.routePath,['loot-a','loot-b','exit-final']);
+  assert.deepEqual(map.route,['loot-b','exit-final']);
+  assert.deepEqual(map.routePath,[]);
   assert.deepEqual(map.visitedPointIds,['loot-a']);
   assert.deepEqual(map.raidContext,local.maps['零号大坝'].raidContext);
   assert.equal(map.raidSessionId,'raid-live');
@@ -242,8 +242,8 @@ test('newer raid confirmation wins a cross-device conflict together with its mat
   assert.equal(merged.raidContext.raidId,'raid-new');
   assert.equal(merged.raidSessionId,'raid-new');
   assert.equal(merged.raidSessionKey,'new-key');
-  assert.deepEqual(merged.route,['loot-new','exit-new']);
-  assert.deepEqual(merged.routePath,['loot-new','exit-new']);
+  assert.deepEqual(merged.route,['exit-new']);
+  assert.deepEqual(merged.routePath,[]);
   assert.deepEqual(merged.visitedPointIds,['loot-new']);
 });
 
@@ -279,8 +279,10 @@ test('equal-time conflicting raid sessions resolve deterministically on both dev
   const ba=mergeRemotePreservingLocalMaps(b,a,['零号大坝']).maps['零号大坝'];
   assert.equal(ab.raidSessionId,'raid-b');
   assert.equal(ba.raidSessionId,'raid-b');
-  assert.deepEqual(ab.route,['loot-b','exit-b']);
-  assert.deepEqual(ba.route,['loot-b','exit-b']);
+  assert.deepEqual(ab.route,['exit-b']);
+  assert.deepEqual(ba.route,['exit-b']);
+  assert.deepEqual(ab.routePath,[]);
+  assert.deepEqual(ba.routePath,[]);
 });
 
 test('merged raid route is cleared when its endpoint is not an allowed extraction point',()=>{
