@@ -126,6 +126,7 @@ assert.ok(app.includes("current().routePathSuppressed!==true"), 'the renderer mu
 assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.splice(index,1);"), 'deleting any anchor must cancel an in-progress re-location before array indices shift');
 assert.ok(app.includes("if(editingCalibrationAnchorIndex!==null){const editIndex=editingCalibrationAnchorIndex;if(!Number.isInteger(editIndex)||editIndex<0||editIndex>=m.calibrationPairs.length){cancelPendingCalibration();calibrationStatus('重新定位目标已失效，本次操作已取消；没有新增锚点。请重新选择锚点。');return}"), 're-location must reject a stale target index instead of silently appending a new anchor');
 assert.ok(app.includes("m.calibrationPairs[editIndex]={...pendingMiniAnchor,tx:target.x,ty:target.y};editingCalibrationAnchorIndex=null;"), 'a valid re-location must replace the original anchor pair in place');
+assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.pop();m.calibration=null;"), 'undo must cancel a pending re-location before popping an anchor and shifting the target index');
 console.log('Map coordinate guard tests passed.');
 
 assert.ok(app.includes('const mapImageReady=!!baseImage()&&!!baseImage().naturalWidth&&!!baseImage().naturalHeight'), 'automatic minimap telemetry must require a loaded base map');
