@@ -51,3 +51,16 @@ test('missing image identity blocks calibration without erasing the saved image-
  assert.equal(restored.pairs.length,1);
  assert.equal(restored.transform.rms,.001);
 });
+
+
+test('invalid persisted anchors are discarded and invalidate their transform',()=>{
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[
+  {sx:.1,sy:.2,tx:.3,ty:.4},
+  {sx:NaN,sy:.2,tx:.3,ty:.4},
+  {sx:1.2,sy:.2,tx:.3,ty:.4},
+  null
+ ],transform:{rms:.001}}}};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(slot.pairs.length,1);
+ assert.equal(slot.transform,null);
+});
