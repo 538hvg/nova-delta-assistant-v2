@@ -123,10 +123,19 @@
     const selected=winner==='remote'?remoteMap:localMap;
     const context=selected?.raidContext||null;
     const route=(Array.isArray(selected?.route)?selected.route:[]).filter(id=>pointIds.has(id));
-    const routePath=(Array.isArray(selected?.routePath)?selected.routePath:[]).filter(id=>pointIds.has(id));
-    const visitedPointIds=(Array.isArray(selected?.visitedPointIds)?selected.visitedPointIds:[]).filter(id=>pointIds.has(id));
+    const selectedRoutePath=(Array.isArray(selected?.routePath)?selected.routePath:[]).filter(id=>pointIds.has(id));
+    const sameRaidSession=!!localId&&localId===remoteId&&
+      (localContext?.raidId||localMap?.raidSessionId)===(remoteContext?.raidId||remoteMap?.raidSessionId);
+    const visitedSource=sameRaidSession?
+      [...(Array.isArray(localMap?.visitedPointIds)?localMap.visitedPointIds:[]),...(Array.isArray(remoteMap?.visitedPointIds)?remoteMap.visitedPointIds:[])]:
+      (Array.isArray(selected?.visitedPointIds)?selected.visitedPointIds:[]);
+    const visitedPointIds=[...new Set(visitedSource.filter(id=>pointIds.has(id)))].sort();
     const endpointId=route[route.length-1];
     const endpoint=(Array.isArray(points)?points:[]).find(point=>point.id===endpointId);
+    const visited=new Set(visitedPointIds);
+    const filteredRoute=route.filter((id,index)=>index===route.length-1||!visited.has(id)||points?.find(point=>point.id===id)?.type==='extract');
+    const routeChanged=filteredRoute.length!==route.length;
+    const routePath=routeChanged?[]:selectedRoutePath;
     const legacyRoute=!context&&!localId&&!remoteId&&!localStamp&&!remoteStamp;
     const validRoute=route.length>0&&endpoint?.type==='extract'&&
       (legacyRoute||(!!context&&Array.isArray(context.availableExitIds)&&context.availableExitIds.includes(endpointId)));
@@ -135,7 +144,7 @@
       raidSessionId:context?.raidId??selected?.raidSessionId??null,
       raidSessionKey:selected?.raidSessionKey??null,
       raidSessionUpdatedAt:raidSessionStamp(selected),
-      route:validRoute?route:[],
+      route:validRoute?filteredRoute:[],
       routePath:validRoute?routePath:[],
       visitedPointIds
     };
