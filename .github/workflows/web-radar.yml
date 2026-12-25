@@ -72,6 +72,8 @@ jobs:
         run: node --check web-radar/calibration-store.js
       - name: Test calibration image identity invalidation
         run: node --test web-radar/calibration-store.test.mjs
+      - name: Test draggable calibration anchor editor wiring
+        run: node --test web-radar/calibration-anchor-drag-ui.test.mjs
       - name: Check local minimap vision syntax
         run: node --check web-radar/vision.js
       - name: Check voice command module syntax
