@@ -4,6 +4,16 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { webpDimensions } from './webp-container.js';
 
+function imageDimensions(data, file) {
+  if (data.length >= 24 && data[0] === 0x89 && data.toString('ascii', 1, 4) === 'PNG') {
+    return { width: data.readUInt32BE(16), height: data.readUInt32BE(20), format: 'PNG' };
+  }
+  if (data.length >= 12 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') {
+    return { ...webpDimensions(data), format: 'WebP' };
+  }
+  throw new Error(file + ': unsupported image encoding (expected PNG or WebP)');
+}
+
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const manifestPath = path.join(ROOT, 'maps', 'layers.manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
@@ -25,10 +35,10 @@ for(const layer of manifest.layers) {
   if(layer.calibration!=='PENDING') throw new Error(layer.id+': calibration must remain PENDING until verified');
   const file=path.join(ROOT,'maps','layers',path.basename(layer.image));
   if(!fs.existsSync(file)) { missing++; console.warn('MISSING  '+layer.id+' ('+layer.map+' / '+layer.building+' / '+layer.floor+')'); continue; }
-  const data=fs.readFileSync(file),actual=webpDimensions(data),hash=crypto.createHash('sha256').update(data).digest('hex');
+  const data=fs.readFileSync(file),actual=imageDimensions(data,file),hash=crypto.createHash('sha256').update(data).digest('hex');
   if(actual.width!==layer.width||actual.height!==layer.height) throw new Error(layer.id+': expected '+layer.width+'x'+layer.height+', got '+actual.width+'x'+actual.height);
   if(hash!==layer.sha256) throw new Error(layer.id+': SHA-256 mismatch; source image changed');
-  present++; console.log('OK       '+layer.id+' '+actual.width+'x'+actual.height);
+  present++; console.log('OK       '+layer.id+' '+actual.format+' '+actual.width+'x'+actual.height);
 }
 console.log('Layer audit: '+present+'/'+manifest.layers.length+' image files present; '+missing+' pending.');
 if(missing) console.warn('Missing image binaries are not bundled yet. Do not treat these layers as calibrated.');
