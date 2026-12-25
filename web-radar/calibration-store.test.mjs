@@ -11,7 +11,7 @@ test('calibration resets when exact image signature changes',()=>{
  const state={};
  let slot=store.getCalibrationSlot(state,'__base__','overview:image-A');
  slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1});
- slot.transform={rms:.001};
+ slot.transform={a:1,b:0,c:0,d:0,e:1,f:0,rms:.001,pairs:3};
  slot=store.getCalibrationSlot(state,'__base__','overview:image-B');
  assert.equal(slot.pairs.length,0);
  assert.equal(slot.transform,null);
