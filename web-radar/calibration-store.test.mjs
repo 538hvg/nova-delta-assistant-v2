@@ -21,7 +21,7 @@ test('calibration resets when exact image signature changes',()=>{
 test('calibration remains stable for the same image and is isolated per layer',()=>{
  const state={};
  const a=store.getCalibrationSlot(state,'layer-a','sha:A');
- a.pairs.push({sx:2,sy:2,tx:.2,ty:.2});
+ a.pairs.push({sx:.2,sy:.3,tx:.2,ty:.2});
  const same=store.getCalibrationSlot(state,'layer-a','sha:A');
  assert.equal(same.pairs.length,1);
  const b=store.getCalibrationSlot(state,'layer-b','sha:B');
