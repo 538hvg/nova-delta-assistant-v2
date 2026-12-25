@@ -74,3 +74,17 @@ test('inherited calibration slots cannot be reused',()=>{
  assert.equal(slot.transform,null);
  assert.equal(Object.getPrototypeOf(state.calibrationSets),null);
 });
+
+
+test('malformed persisted affine transforms are rejected without discarding valid anchors',()=>{
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[{sx:.1,sy:.2,tx:.3,ty:.4},{sx:.2,sy:.3,tx:.4,ty:.5},{sx:.3,sy:.4,tx:.5,ty:.6}],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:'bad',pairs:3}}}};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(slot.pairs.length,3);
+ assert.equal(slot.transform,null);
+});
+
+test('persisted transforms outside the accepted calibration error bound are rejected',()=>{
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:.2,pairs:4}}}};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(slot.transform,null);
+});
