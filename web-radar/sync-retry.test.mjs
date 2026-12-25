@@ -56,5 +56,5 @@ test('reconnect snapshots cannot roll back revisions or bypass a pending conflic
   assert.equal(accepts(session, session, { ...base, revision: 11 }), false);
   assert.equal(accepts(session, session, { ...base, revision: 13, conflictBlocked: true }), false);
   assert.equal(accepts(session, session, { ...base, revision: 13, state: null }), false);
-  assert.equal(accepts(session, session, { ...base, revision: 13, state: { maps: [] } }), true);
+  assert.equal(accepts(session, session, { ...base, revision: 13, state: { maps: {} } }), true);
 });
