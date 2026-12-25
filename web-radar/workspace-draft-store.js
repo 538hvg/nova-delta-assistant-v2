@@ -90,5 +90,45 @@
     try{const storageKey=FALLBACK_PREFIX+key,raw=root.localStorage?.getItem(storageKey);if(raw){const value=JSON.parse(raw);if(isAtOrBeforeExpectedDraft(value,expected)){root.localStorage.removeItem(storageKey);cleared=true;}}}catch{}
     return cleared;
   }
-  root.NovaWorkspaceDraftStore={save,load,clear,matchesExpectedDraft,isAtOrBeforeExpectedDraft};
+  async function exportAll(){
+    const entries=[];
+    try{
+      const db=await openDatabase();
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction(STORE_NAME,'readonly'),store=tx.objectStore(STORE_NAME),request=store.openCursor();
+        request.onsuccess=()=>{const cursor=request.result;if(cursor){entries.push({key:String(cursor.key),value:cursor.value});cursor.continue();}};
+        request.onerror=()=>reject(request.error||new Error('Draft export failed'));
+        tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Draft export transaction failed'));
+      });
+    }catch(error){if(!root.localStorage)throw error;}
+    if(root.localStorage){
+      for(let i=0;i<root.localStorage.length;i++){
+        const storageKey=root.localStorage.key(i);
+        if(!storageKey||!storageKey.startsWith(FALLBACK_PREFIX))continue;
+        const key=storageKey.slice(FALLBACK_PREFIX.length);
+        if(entries.some(item=>item.key===key))continue;
+        const raw=root.localStorage.getItem(storageKey);
+        if(raw)try{entries.push({key,value:JSON.parse(raw),fallback:true})}catch{}
+      }
+    }
+    return entries;
+  }
+  async function importAll(entries){
+    if(!Array.isArray(entries)||entries.length>5000)throw new TypeError('Invalid draft backup');
+    const clean=entries.filter(item=>item&&typeof item.key==='string'&&item.key.length>0&&item.key.length<=512&&Object.prototype.hasOwnProperty.call(item,'value'));
+    if(clean.length!==entries.length)throw new TypeError('Draft backup contains invalid entries');
+    try{
+      const db=await openDatabase();
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction(STORE_NAME,'readwrite'),store=tx.objectStore(STORE_NAME);
+        for(const item of clean)store.put(item.value,item.key);
+        tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Draft restore transaction failed'));tx.onabort=()=>reject(tx.error||new Error('Draft restore transaction aborted'));
+      });
+    }catch(error){
+      if(!root.localStorage)throw error;
+      for(const item of clean)root.localStorage.setItem(FALLBACK_PREFIX+item.key,JSON.stringify(item.value));
+    }
+    return clean.length;
+  }
+  root.NovaWorkspaceDraftStore={save,load,clear,exportAll,importAll,matchesExpectedDraft,isAtOrBeforeExpectedDraft};
 })(typeof globalThis!=='undefined'?globalThis:this);
