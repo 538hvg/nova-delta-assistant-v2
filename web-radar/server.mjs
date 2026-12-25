@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { validateLayerManifest } from './layer-manifest-validation.mjs';
+import { acceptTelemetryUpdate } from './telemetry-ordering.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
@@ -355,20 +356,14 @@ const server = http.createServer(async (req,res)=>{
       if (!Number.isFinite(capturedAt)) return send(res,400,{error:'Telemetry timestamp is required'});
       if (capturedAt > now + 1000) return send(res,400,{error:'Telemetry timestamp is in the future'});
       if (now - capturedAt > 1800) return send(res,400,{error:'Telemetry timestamp is stale'});
-      const sourceKey = value.map + '\\0' + value.sourceId;
-      const previous = latestTelemetryBySource.get(sourceKey);
-      // Async request bodies can finish out of order. Never let an older frame or
-      // delayed "lost" signal overwrite a newer position (or recovery frame).
-      if (previous && capturedAt <= previous.capturedAt) {
-        return send(res,200,{ok:true,ignored:true,receivedAt:now});
-      }
+      const sourceKey = JSON.stringify([value.map,value.sourceId]);
       const telemetry = isLost
         ? {type:'telemetry_lost',map:value.map,layerId:value.layerId||'',sourceId:value.sourceId,capturedAt,receivedAt:now}
         : {type:'telemetry',map:value.map,layerId:value.layerId||'',x:value.x,y:value.y,coordinateImageKey:value.coordinateImageKey,confidence:value.confidence,heading:value.heading ?? null,sourceId:value.sourceId,capturedAt,receivedAt:now};
-      latestTelemetryBySource.set(sourceKey,{capturedAt,receivedAt:now,type:telemetry.type,payload:telemetry});
-      if (latestTelemetryBySource.size > 256) {
-        const oldestKey = latestTelemetryBySource.keys().next().value;
-        latestTelemetryBySource.delete(oldestKey);
+      // Async request bodies can finish out of order. Apply one monotonic gate
+      // to both position and loss events before storing or broadcasting them.
+      if (!acceptTelemetryUpdate(latestTelemetryBySource,sourceKey,capturedAt,now,telemetry,256)) {
+        return send(res,200,{ok:true,ignored:true,receivedAt:now});
       }
       const line = 'id: telemetry-' + now + '\ndata: ' + JSON.stringify(telemetry) + '\n\n';
       for (const client of clients) {
