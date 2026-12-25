@@ -102,40 +102,40 @@ test('remote newer edit wins for the same point ID',()=>{
 test('detects equal-time point edits before an SSE merge can silently choose one',()=>{
   const local={maps:{'零号大坝':{points:[{id:'same-point',name:'本机修改',updatedAt:500}]}}};
   const remote={maps:{'零号大坝':{points:[{id:'same-point',name:'另一设备修改',updatedAt:500}]}}};
-  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findConcurrentRecordConflicts(local,remote,['零号大坝']),[
     {map:'零号大坝',collection:'points',id:'same-point',updatedAt:500}
   ]);
 });
 test('detects overlapping point edits even when device clocks produce different timestamps',()=>{
   const local={maps:{'零号大坝':{points:[{id:'same-point',name:'local edit',updatedAt:501}]}}};
   const remote={maps:{'零号大坝':{points:[{id:'same-point',name:'remote edit',updatedAt:900}]}}};
-  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findConcurrentRecordConflicts(local,remote,['零号大坝']),[
     {map:'零号大坝',collection:'points',id:'same-point',kind:'different-time',localUpdatedAt:501,remoteUpdatedAt:900}
   ]);
 });
 test('detects pending route-edge conflicts when device timestamps differ',()=>{
   const local={maps:{'零号大坝':{pendingRouteGraphEdges:[{map:'零号大坝',mode:'normal',season:'current',edge:{id:'edge-1',from:'A',to:'B',updatedAt:501}}]}}};
   const remote={maps:{'零号大坝':{pendingRouteGraphEdges:[{map:'零号大坝',mode:'normal',season:'current',edge:{id:'edge-1',from:'A',to:'C',updatedAt:900}}]}}};
-  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findConcurrentRecordConflicts(local,remote,['零号大坝']),[
     {map:'零号大坝',collection:'pendingRouteGraphEdges',id:'edge-1',kind:'different-time',localUpdatedAt:501,remoteUpdatedAt:900}
   ]);
 });
 test('does not flag timestamp-only changes when record content is unchanged',()=>{
   const local={maps:{'零号大坝':{points:[{id:'same-point',name:'unchanged',updatedAt:501}]}}};
   const remote={maps:{'零号大坝':{points:[{id:'same-point',name:'unchanged',updatedAt:900}]}}};
-  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[]);
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findConcurrentRecordConflicts(local,remote,['零号大坝']),[]);
 });
 test('detects equal-time point edit-versus-delete conflicts across devices',()=>{
   const local={maps:{'零号大坝':{points:[{id:'same-point',name:'edited locally',updatedAt:500}],pointTombstones:[]}}};
   const remote={maps:{'零号大坝':{points:[],pointTombstones:[{id:'same-point',deletedAt:500}]}}};
-  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findConcurrentRecordConflicts(local,remote,['零号大坝']),[
     {map:'零号大坝',collection:'points',id:'same-point',updatedAt:500,kind:'edit-vs-delete'}
   ]);
 });
 test('does not flag independent records or equal records as concurrent conflicts',()=>{
   const local={maps:{'零号大坝':{points:[{id:'local',name:'A',updatedAt:500},{id:'same',name:'same',updatedAt:500}]}}};
   const remote={maps:{'零号大坝':{points:[{id:'remote',name:'B',updatedAt:500},{id:'same',name:'same',updatedAt:500}]}}};
-  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[]);
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findConcurrentRecordConflicts(local,remote,['零号大坝']),[]);
 });
 test('equal-time floor transition conflicts resolve identically in either merge direction',()=>{
   const make=(label)=>({map:'零号大坝',maps:{'零号大坝':{
