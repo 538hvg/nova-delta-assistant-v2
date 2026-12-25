@@ -5,7 +5,7 @@
     if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+stableRecordKey(value[key])).join(',')+'}';
     return JSON.stringify(value);
   }
-  function findEqualTimeRecordConflicts(local,remote,dirtyMapNames){
+  function findConcurrentRecordConflicts(local,remote,dirtyMapNames){
     const conflicts=[];
     const compareEditDelete=(map,collection,localItems,remoteDeletes,editStamp='updatedAt')=>{
       const deleted=new Map((Array.isArray(remoteDeletes)?remoteDeletes:[]).filter(item=>item&&typeof item.id==='string'&&item.id).map(item=>[item.id,item]));
@@ -244,5 +244,5 @@
     const activeMapIsDirty=Array.from(dirtyMapNames||[]).includes(local.map);
     return {...remote,map:activeMapIsDirty?local.map:remote.map,maps};
   }
-  root.NovaWorkspaceMerge={findEqualTimeRecordConflicts,mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs,mergePendingRouteGraphEdges,chooseRaidSession};
+  root.NovaWorkspaceMerge={findConcurrentRecordConflicts,mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs,mergePendingRouteGraphEdges,chooseRaidSession};
 })(typeof globalThis!=='undefined'?globalThis:this);
