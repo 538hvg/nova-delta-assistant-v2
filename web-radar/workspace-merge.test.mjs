@@ -18,8 +18,8 @@ test('preserves unrelated remote maps while merging point IDs in a dirty map',()
 
 test('dirty-map merge preserves missing local maps and never mutates either workspace',()=>{
   const localGraph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:a'},
-    nodes:[{id:'a'},{id:'b'}],edges:[{id:'local-edge',from:'a',to:'b',updatedAt:20}],updatedAt:20};
-  const remoteGraph={...localGraph,nodes:[{id:'a'},{id:'b'}],edges:[{id:'remote-edge',from:'a',to:'b',updatedAt:10}],updatedAt:10};
+    nodes:[{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base:a'},{id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'base:a'}],edges:[{id:'local-edge',from:'a',to:'b',updatedAt:20}],updatedAt:20};
+  const remoteGraph={...localGraph,nodes:[{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base:a'},{id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'base:a'}],edges:[{id:'remote-edge',from:'a',to:'b',updatedAt:10}],updatedAt:10};
   const local={map:'零号大坝',maps:{
     '零号大坝':{points:[{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'base:a'},{id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'base:a'}],routeGraphs:[localGraph]},
     '长弓溪谷':{points:[{id:'local-longbow'}]}
