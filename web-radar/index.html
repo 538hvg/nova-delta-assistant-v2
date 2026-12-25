@@ -528,6 +528,11 @@ function rerouteFromLivePlayer(){
  const wasPositionLost=$('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失')||$('routeText').textContent.startsWith('PC定位暂不可用');
  const livePlayer=playerOnCurrentImage();
  if(!livePlayer)return false;
+ if(!window.NovaMinimapVision?.isFreshTelemetry(livePlayer,null,Date.now(),1800)){
+  autoVisitTracker?.reset();state.player=null;current().player=null;state.routePath=[];liveRoutePathSuppressed=true;current().routePathSuppressed=true;lastLiveReroutePosition=null;saveCurrent();draw();scheduleSync();
+  $('routeText').textContent='PC定位已过期；已清除旧位置并暂停实时改道，等待新定位恢复。';
+  return false;
+ }
  if(!state.route.length){if($('routeText').textContent.startsWith('PC定位信号已丢失')||$('routeText').textContent.startsWith('PC定位已丢失'))$('routeText').textContent='PC定位已恢复；当前没有待执行路线。';return false;}
  // Ignore tiny minimap jitter; only reconsider the route after meaningful movement.
  if(lastLiveReroutePosition&&window.NovaRoutePlanner.distance(lastLiveReroutePosition,livePlayer)<.012)return false;
