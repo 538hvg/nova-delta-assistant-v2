@@ -36,6 +36,8 @@ for(const layer of manifest.layers) {
   const file=path.join(ROOT,'maps','layers',path.basename(layer.image));
   if(!fs.existsSync(file)) { missing++; console.warn('MISSING  '+layer.id+' ('+layer.map+' / '+layer.building+' / '+layer.floor+')'); continue; }
   const data=fs.readFileSync(file),actual=imageDimensions(data,file),hash=crypto.createHash('sha256').update(data).digest('hex');
+  const expectedExtension=actual.format==='PNG'?'.png':'.webp';
+  if(path.extname(layer.image).toLowerCase()!==expectedExtension) throw new Error(layer.id+': image bytes are '+actual.format+' but manifest path uses '+path.extname(layer.image));
   if(actual.width!==layer.width||actual.height!==layer.height) throw new Error(layer.id+': expected '+layer.width+'x'+layer.height+', got '+actual.width+'x'+actual.height);
   if(hash!==layer.sha256) throw new Error(layer.id+': SHA-256 mismatch; source image changed');
   present++; console.log('OK       '+layer.id+' '+actual.format+' '+actual.width+'x'+actual.height);
