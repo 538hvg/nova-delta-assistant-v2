@@ -40,8 +40,14 @@ export function inspectImageAsset(data, filename, expected = {}) {
       throw new Error(filename + ': image bytes are JPEG but file extension is ' + (extension || '(none)') + ' (expected .jpg or .jpeg)');
     }
   } else {
-    dimensions = imageDimensions(data, filename);
-    assertImageExtensionMatchesFormat(filename, dimensions.format);
+    const looksLikePng = data.length >= 8 && data[0] === 0x89 && data.toString('ascii', 1, 4) === 'PNG';
+    const looksLikeWebp = data.length >= 12 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP';
+    if ((extension === '.jpg' || extension === '.jpeg') && !looksLikePng && !looksLikeWebp) {
+      dimensions = jpegDimensions(data, filename);
+    } else {
+      dimensions = imageDimensions(data, filename);
+      assertImageExtensionMatchesFormat(filename, dimensions.format);
+    }
   }
   const sizeMatches = Number.isSafeInteger(expected.width) && Number.isSafeInteger(expected.height) &&
     dimensions.width === expected.width && dimensions.height === expected.height;
