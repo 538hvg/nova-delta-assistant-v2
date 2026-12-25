@@ -64,3 +64,13 @@ test('invalid persisted anchors are discarded and invalidate their transform',()
  assert.equal(slot.pairs.length,1);
  assert.equal(slot.transform,null);
 });
+
+
+test('inherited calibration slots cannot be reused',()=>{
+ const inherited={signature:'sha:evil',pairs:[{sx:.1,sy:.2,tx:.3,ty:.4}],transform:{rms:0}};
+ const state={calibrationSets:Object.create({evil:inherited})};
+ const slot=store.getCalibrationSlot(state,'evil','sha:evil');
+ assert.equal(slot.pairs.length,0);
+ assert.equal(slot.transform,null);
+ assert.equal(Object.getPrototypeOf(state.calibrationSets),null);
+});
