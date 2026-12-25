@@ -42,12 +42,26 @@
   }
   async function load(key){
     if(typeof key!=='string'||!key)throw new TypeError('Draft key required');
+    let indexedDbError=null;
+    if(root.indexedDB){
+      try{
+        const value=await runTransaction('readonly',store=>store.get(key));
+        if(value!==undefined)return value;
+      }catch(error){indexedDbError=error}
+    }
+    if(!root.localStorage){
+      if(indexedDbError)throw indexedDbError;
+      return null;
+    }
     try{
-      const value=await runTransaction('readonly',store=>store.get(key));
-      if(value!==undefined)return value;
-    }catch{}
-    if(!root.localStorage)return null;
-    try{const raw=root.localStorage.getItem(FALLBACK_PREFIX+key);return raw?JSON.parse(raw):null}catch{return null}
+      const raw=root.localStorage.getItem(FALLBACK_PREFIX+key);
+      if(raw)return JSON.parse(raw);
+      if(indexedDbError)throw new Error('IndexedDB草稿读取失败，且本机备用存储中没有可确认的副本：'+(indexedDbError.message||'存储读取错误'));
+      return null;
+    }catch(error){
+      if(indexedDbError&&error?.message?.startsWith('IndexedDB草稿读取失败'))throw error;
+      throw new Error('本机备用草稿读取失败：'+(error?.message||'浏览器存储不可用'));
+    }
   }
   function matchesExpectedDraft(value,expected){
     return !!value&&!!expected&&typeof expected.pin==='string'&&value.pin===expected.pin&&Number.isFinite(expected.savedAt)&&value.savedAt===expected.savedAt&&(!Number.isSafeInteger(expected.editVersion)||value.editVersion===expected.editVersion);
