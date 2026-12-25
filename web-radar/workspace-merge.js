@@ -124,7 +124,16 @@
     return {...remoteGraph,...localGraph,nodes,edges,edgeTombstones:edgeResult.tombstones,
       updatedAt:Math.max(Number(localGraph.updatedAt)||0,Number(remoteGraph.updatedAt)||0)};
   }
-  function mergeRouteGraphs(localGraphs,remoteGraphs,pointIds,pointTombstones){
+  function mergeRouteGraphs(localGraphs,remoteGraphs,pointIds,pointTombstones,pointRecords){
+    const pointsById=Array.isArray(pointRecords)?new Map(pointRecords.filter(point=>point&&typeof point.id==='string').map(point=>[point.id,point])):null;
+    const nodeMatchesPoint=node=>{
+      if(!pointsById)return pointIds.has(node.id);
+      const point=pointsById.get(node.id);
+      if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)||!Number.isFinite(node.x)||!Number.isFinite(node.y))return false;
+      if(Math.abs(point.x-node.x)>1e-9||Math.abs(point.y-node.y)>1e-9)return false;
+      if((point.layerId||'')!==(node.layerId||''))return false;
+      return point.coordinateImageKey==null||point.coordinateImageKey===node.coordinateImageKey;
+    };
     const byKey=new Map();
     for(const graph of Array.isArray(remoteGraphs)?remoteGraphs:[])if(graph&&graph.map&&graph.mode&&graph.season)byKey.set(graphIdentity(graph),graph);
     for(const graph of Array.isArray(localGraphs)?localGraphs:[]){
@@ -132,12 +141,12 @@
       const key=graphIdentity(graph),previous=byKey.get(key);
       byKey.set(key,previous?mergeOneRouteGraph(graph,previous,pointIds,pointTombstones):{
         ...graph,
-        nodes:(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>pointIds.has(node.id)),
+        nodes:(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>nodeMatchesPoint(node)),
         edges:(Array.isArray(graph.edges)?graph.edges:[]).filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to))
       });
     }
     return [...byKey.values()].map(graph=>{
-      const nodes=(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>pointIds.has(node.id));
+      const nodes=(Array.isArray(graph.nodes)?graph.nodes:[]).filter(node=>nodeMatchesPoint(node));
       const ids=new Set(nodes.map(node=>node.id));
       const edgeTombstones=Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[];
       const tombstoneById=new Map(edgeTombstones.map(item=>[item.id,item.deletedAt]));
@@ -231,7 +240,7 @@
           const pointIds=new Set(mergedPoints.points.map(point=>point.id));
           const mergedTransitions=mergeIdentifiedRecords(localMap.transitions,remoteMap.transitions,localMap.transitionTombstones,remoteMap.transitionTombstones);
           const transitions=mergedTransitions.items.filter(edge=>pointIds.has(edge.from)&&pointIds.has(edge.to));
-          const routeGraphs=mergeRouteGraphs(localMap.routeGraphs,remoteMap.routeGraphs,pointIds,mergedPoints.pointTombstones);
+          const routeGraphs=mergeRouteGraphs(localMap.routeGraphs,remoteMap.routeGraphs,pointIds,mergedPoints.pointTombstones,mergedPoints.points);
           const pendingRouteGraphEdges=mergePendingRouteGraphEdges(localMap.pendingRouteGraphEdges,remoteMap.pendingRouteGraphEdges,routeGraphs);
           maps[name]={...remoteMap,...localMap,...mergedPoints,
             raidExitHistory:mergeRaidExitHistory(localMap.raidExitHistory,remoteMap.raidExitHistory),
