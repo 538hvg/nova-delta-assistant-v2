@@ -58,7 +58,7 @@ assert.ok(html.includes('spawnSelect.value=window.NovaRaidExitContext.resolveSpa
 assert.ok(html.includes('NovaRaidExitContext.resolveRaidOrigin({activePlayer,raidContext:current().raidContext,points:layerPoints,layerId:current().layerId||\'\'})'),'route origin must use the shared resolver for live position and this raid confirmed spawn');
 assert.ok(html.includes("draft.pin!==session.pin"),'a draft from another pairing room must never be restored');
 assert.ok(html.includes("problem.code==='BASE_REVISION_REQUIRED'"),'outdated clients must be told to refresh without clearing local drafts');
-assert.ok(html.includes("v.revision<=syncRevision"),'SSE reconnect snapshots must not overwrite a newer event already received');
+assert.ok(html.includes('shouldApplyReconnectedSnapshot(reconnectSession'),'SSE reconnect snapshots must be checked against the active room, generation, conflict state and revision');
 
 assert.ok(html.includes("if(r.status===409)"),'revision conflicts must merge the latest server workspace before retrying');
 assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must advance the client revision even when their workspace echo is skipped');
