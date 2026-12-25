@@ -40,10 +40,10 @@ function attach(api){
     calibrations[name]=clone(map.calibrationSets||{});
     routeGraphs[name]=clone(map.routeGraphs||[]);
    }
-   const payload={workspace,calibrations,routeGraphs,assets:{policy:'静态底图/楼层素材由服务器资源包管理；本备份保存素材清单与身份绑定，不复制服务器文件。',mapImages:Object.fromEntries(Object.entries(workspace.maps||{}).filter(([,m])=>typeof m.image==='string'&&m.image.startsWith('data:')).map(([name,m])=>[name,m.image]))},metadata:{app:'NOVA Web Radar',mapCount:Object.keys(workspace.maps||{}).length,pointCount:Object.values(workspace.maps||{}).reduce((n,m)=>n+(m.points?.length||0),0),localStorage:storageSnapshot(),createdAt:new Date().toISOString()}};
+   const drafts=await root.NovaWorkspaceDraftStore?.exportAll?.()||[];\n   const payload={workspace,calibrations,routeGraphs,drafts,assets:{policy:'静态底图/楼层素材由服务器资源包管理；本备份保存素材清单与身份绑定，不复制服务器文件。',mapImages:Object.fromEntries(Object.entries(workspace.maps||{}).filter(([,m])=>typeof m.image==='string'&&m.image.startsWith('data:')).map(([name,m])=>[name,m.image]))},metadata:{app:'NOVA Web Radar',mapCount:Object.keys(workspace.maps||{}).length,pointCount:Object.values(workspace.maps||{}).reduce((n,m)=>n+(m.points?.length||0),0),localStorage:storageSnapshot(),createdAt:new Date().toISOString()}};
    const backup=await root.NovaWorkspaceBackup.create(payload,{includeAssets:false});
    download(JSON.stringify(backup,null,2),'NOVA-Workspace-Backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json');
-   status('✓ 备份已生成并通过 SHA-256 校验。已包含六图工作区、点位、路线、楼层校准、路网及本机 NOVA 浏览器存储；服务器静态素材需随项目资源包单独保存。');
+   status('✓ 备份已生成并通过 SHA-256 校验。已包含六图工作区、点位、路线、楼层校准、路网及本机 NOVA 浏览器存储及离线冲突恢复草稿；服务器静态素材需随项目资源包单独保存。');
   }catch(error){status('备份失败：'+(error.message||error),true)}
   finally{exportButton.disabled=false}
  });
@@ -62,7 +62,7 @@ function attach(api){
    restoreButton.disabled=false;status('✓ 文件格式、数据结构与 SHA-256 均通过校验；尚未写入当前数据。');
   }catch(error){if(preview)preview.textContent='无法恢复：'+(error.message||error);status('备份检查失败；当前数据未更改。',true)}
  });
- restoreButton.addEventListener('click',()=>{
+ restoreButton.addEventListener('click',async()=>{
   if(!inspected)return;
   const payload=inspected.payload;
   try{
