@@ -1,5 +1,10 @@
 (function(root){
   'use strict';
+  function stableRecordKey(value){
+    if(Array.isArray(value))return '['+value.map(stableRecordKey).join(',')+']';
+    if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+stableRecordKey(value[key])).join(',')+'}';
+    return JSON.stringify(value);
+  }
   function mergeRaidExitHistory(localHistory,remoteHistory){
     const byRaidId=new Map();
     for(const item of [...(Array.isArray(remoteHistory)?remoteHistory:[]),...(Array.isArray(localHistory)?localHistory:[])]){
@@ -7,8 +12,7 @@
       const previous=byRaidId.get(item.raidId);
       const stamp=Number.isFinite(item.recordedAt)?item.recordedAt:0;
       const previousStamp=Number.isFinite(previous?.recordedAt)?previous.recordedAt:0;
-      const stableKey=value=>JSON.stringify(Object.entries(value||{}).sort(([a],[b])=>a.localeCompare(b)).map(([key,value])=>[key,Array.isArray(value)?value.slice().sort():value]));
-      if(!previous||stamp>previousStamp||(stamp===previousStamp&&stableKey(item)>stableKey(previous)))byRaidId.set(item.raidId,item);
+      if(!previous||stamp>previousStamp||(stamp===previousStamp&&stableRecordKey(item)>stableRecordKey(previous)))byRaidId.set(item.raidId,item);
     }
     return [...byRaidId.values()].sort((a,b)=>(a.recordedAt||0)-(b.recordedAt||0)||a.raidId.localeCompare(b.raidId)).slice(-1000);
   }
@@ -17,13 +21,13 @@
     for(const item of [...(Array.isArray(remoteItems)?remoteItems:[]),...(Array.isArray(localItems)?localItems:[])]){
       if(!item||typeof item.id!=='string'||!item.id)continue;
       const previous=records.get(item.id),stamp=Number.isFinite(item.updatedAt)?item.updatedAt:0,previousStamp=Number.isFinite(previous?.updatedAt)?previous.updatedAt:0;
-      if(!previous||stamp>=previousStamp)records.set(item.id,item);
+      if(!previous||stamp>previousStamp||(stamp===previousStamp&&stableRecordKey(item)>stableRecordKey(previous)))records.set(item.id,item);
     }
     const tombstones=new Map();
     for(const item of [...(Array.isArray(remoteTombstones)?remoteTombstones:[]),...(Array.isArray(localTombstones)?localTombstones:[])]){
       if(!item||typeof item.id!=='string'||!item.id||!Number.isFinite(item.deletedAt))continue;
       const previous=tombstones.get(item.id);
-      if(!previous||item.deletedAt>=previous.deletedAt)tombstones.set(item.id,item);
+      if(!previous||item.deletedAt>previous.deletedAt||(item.deletedAt===previous.deletedAt&&stableRecordKey(item)>stableRecordKey(previous)))tombstones.set(item.id,item);
     }
     const items=[...records.values()].filter(item=>{
       const tombstone=tombstones.get(item.id),updatedAt=Number.isFinite(item.updatedAt)?item.updatedAt:0;
@@ -44,7 +48,7 @@
     if(!sameCoordinateIdentity(localGraph,remoteGraph)){
       const localStamp=Number.isFinite(localGraph.updatedAt)?localGraph.updatedAt:0;
       const remoteStamp=Number.isFinite(remoteGraph.updatedAt)?remoteGraph.updatedAt:0;
-      return localStamp>=remoteStamp?localGraph:remoteGraph;
+      return localStamp>remoteStamp?localGraph:remoteStamp>localStamp?remoteGraph:(stableRecordKey(localGraph)>=stableRecordKey(remoteGraph)?localGraph:remoteGraph);
     }
     const nodeResult=mergeIdentifiedRecords(localGraph.nodes,remoteGraph.nodes,pointTombstones,[]);
     const nodes=nodeResult.items.filter(node=>pointIds.has(node.id));
@@ -84,7 +88,7 @@
       const key=graphIdentity(item)+'::'+item.edge.id,previous=records.get(key);
       const stamp=Number.isFinite(item.edge.updatedAt)?item.edge.updatedAt:0;
       const previousStamp=Number.isFinite(previous?.edge?.updatedAt)?previous.edge.updatedAt:0;
-      if(!previous||stamp>=previousStamp)records.set(key,item);
+      if(!previous||stamp>previousStamp||(stamp===previousStamp&&stableRecordKey(item)>stableRecordKey(previous)))records.set(key,item);
     }
     const pending=[];
     for(const item of records.values()){
