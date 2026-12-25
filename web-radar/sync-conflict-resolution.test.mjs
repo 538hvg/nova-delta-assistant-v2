@@ -48,3 +48,10 @@ test('choosing remote cannot clear a newer local draft created while cleanup awa
  assert.match(handler,/const pendingDraft=await window\.NovaWorkspaceDraftStore\?\.load\(draftKey\)/);
  assert.match(handler,/clear\(draftKey,\{pin:session\.pin,savedAt:pendingDraft\.savedAt,editVersion:pendingDraft\.editVersion\}\)/);
 });
+
+test('stale room draft loads are rejected before they can display or block a conflict',()=>{
+ const start=html.indexOf('async function restoreLocalDraft');
+ const conflict=html.indexOf('if(conflictDraft){',start);
+ const guard=html.indexOf('isCurrentSession(session,{pin,generation:connectGeneration})||pin!==session.pin',start);
+ assert.ok(start>=0&&conflict>start&&guard>start&&guard<conflict);
+});
