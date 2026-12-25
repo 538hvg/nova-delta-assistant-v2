@@ -142,3 +142,5 @@ assert.ok(app.includes('sentView.generation===trackingGeneration&&sentView.map==
 assert.ok(app.includes("if(state.map!==targetMap){scheduleSync(targetMap);return}resetRemoteTracking();"), 'replacing the active base image must reset live tracking filters and invalidate old telemetry before the new image is loaded');
 
 assert.match(app,/function stopCapture\(\)\{cancelPendingCalibration\('capture'\);captureGeneration\+\+;/,'stopping or losing a capture session must cancel unfinished minimap/world anchor pairs before a new session can reuse them');
+assert.ok(app.includes("catch(err){if(generation!==captureGeneration)return;previewLoopGeneration++;previewFramePending=false;resetTrackingState();captureSourceId=null;"), 'capture startup failures must invalidate tracking and release the failed session identity');
+assert.ok(app.includes("function stopCapture(){cancelPendingCalibration('capture');captureGeneration++;previewLoopGeneration++;previewFramePending=false;resetTrackingState();captureSourceId=null;"), 'stopping capture must clear the completed session identity after reporting telemetry loss');
