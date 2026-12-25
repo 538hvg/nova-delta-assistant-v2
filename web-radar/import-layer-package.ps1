@@ -9,23 +9,36 @@ function Get-WebpDimensions([string]$Path) {
   if ($bytes.Length -lt 30 -or [System.Text.Encoding]::ASCII.GetString($bytes,0,4) -ne 'RIFF' -or [System.Text.Encoding]::ASCII.GetString($bytes,8,4) -ne 'WEBP') {
     throw "Not a valid WebP RIFF container: $Path"
   }
+  $riffSize = [BitConverter]::ToUInt32($bytes,4)
+  $riffEnd = [long]$riffSize + 8
+  if ($riffSize -lt 4 -or $riffEnd -ne $bytes.Length) {
+    throw "WebP RIFF length does not match file length: $Path"
+  }
   $offset = 12
-  while ($offset + 8 -le $bytes.Length) {
+  while ($offset -lt $riffEnd) {
+    if ([long]$offset + 8 -gt $riffEnd) { throw "Incomplete WebP chunk header: $Path" }
     $kind = [System.Text.Encoding]::ASCII.GetString($bytes,$offset,4)
     $size = [BitConverter]::ToUInt32($bytes,$offset+4)
     $start = $offset + 8
-    if ([long]$start + [long]$size -gt $bytes.Length) { throw ("Truncated WebP chunk " + $kind + ": " + $Path) }
+    $nextOffset = [long]$start + [long]$size + ([long]$size -band 1)
+    if ($nextOffset -gt $riffEnd) { throw ("Truncated WebP chunk or missing padding " + $kind + ": " + $Path) }
     if ($kind -eq 'VP8X' -and $size -ge 10) {
-      return [pscustomobject]@{ Width=1 + [int]$bytes[$start+4] + ([int]$bytes[$start+5] -shl 8) + ([int]$bytes[$start+6] -shl 16); Height=1 + [int]$bytes[$start+7] + ([int]$bytes[$start+8] -shl 8) + ([int]$bytes[$start+9] -shl 16) }
+      $dimensions = [pscustomobject]@{ Width=1 + [int]$bytes[$start+4] + ([int]$bytes[$start+5] -shl 8) + ([int]$bytes[$start+6] -shl 16); Height=1 + [int]$bytes[$start+7] + ([int]$bytes[$start+8] -shl 8) + ([int]$bytes[$start+9] -shl 16) }
+      if ($dimensions.Width -lt 1 -or $dimensions.Height -lt 1) { throw "Invalid WebP dimensions: $Path" }
+      return $dimensions
     }
     if ($kind -eq 'VP8 ' -and $size -ge 10 -and $bytes[$start+3] -eq 0x9d -and $bytes[$start+4] -eq 0x01 -and $bytes[$start+5] -eq 0x2a) {
-      return [pscustomobject]@{ Width=([BitConverter]::ToUInt16($bytes,$start+6) -band 0x3fff); Height=([BitConverter]::ToUInt16($bytes,$start+8) -band 0x3fff) }
+      $dimensions = [pscustomobject]@{ Width=([BitConverter]::ToUInt16($bytes,$start+6) -band 0x3fff); Height=([BitConverter]::ToUInt16($bytes,$start+8) -band 0x3fff) }
+      if ($dimensions.Width -lt 1 -or $dimensions.Height -lt 1) { throw "Invalid WebP dimensions: $Path" }
+      return $dimensions
     }
     if ($kind -eq 'VP8L' -and $size -ge 5 -and $bytes[$start] -eq 0x2f) {
       $b1=[int]$bytes[$start+2]; $b2=[int]$bytes[$start+3]; $b3=[int]$bytes[$start+4]
-      return [pscustomobject]@{ Width=1 + [int]$bytes[$start+1] + (($b1 -band 0x3f) -shl 8); Height=1 + (($b1 -shr 6) -bor ($b2 -shl 2) -bor (($b3 -band 0x0f) -shl 10)) }
+      $dimensions = [pscustomobject]@{ Width=1 + [int]$bytes[$start+1] + (($b1 -band 0x3f) -shl 8); Height=1 + (($b1 -shr 6) -bor ($b2 -shl 2) -bor (($b3 -band 0x0f) -shl 10)) }
+      if ($dimensions.Width -lt 1 -or $dimensions.Height -lt 1) { throw "Invalid WebP dimensions: $Path" }
+      return $dimensions
     }
-    $offset = $start + [int]$size + ([int]$size -band 1)
+    $offset = [int]$nextOffset
   }
   throw "WebP dimensions not found: $Path"
 }
