@@ -56,6 +56,21 @@ test('refuses stale image identities for floor nodes',()=>{
  assert.ok(!graph.nodes.some(n=>n.id==='a'));
  assert.equal(graph.edges.length,0);
 });
+test('drops base-map nodes and walk edges when the base image identity changes',()=>{
+ const oldImage='img:base-old',newImage='img:base-new';
+ const existingGraph={coordinateImageKeys:{'':oldImage,L1:'img:L1'},nodes:[
+  {id:'outside-old',x:.1,y:.1,layerId:'',coordinateImageKey:oldImage,source:'old'},
+  {id:'inside',x:.2,y:.2,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}
+ ],edges:[{id:'old-base-walk',from:'outside-old',to:'inside',kind:'transition',verified:true,cost:1}]};
+ const currentPoints=[
+  {id:'outside-new',x:.3,y:.3,layerId:'',coordinateImageKey:newImage,source:'new'},
+  {id:'inside',x:.2,y:.2,layerId:'L1',coordinateImageKey:'img:L1',source:'new'}
+ ];
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:currentPoints,transitions:[],existingGraph,imageKeys:{'':newImage,L1:'img:L1'}});
+ assert.ok(!graph.nodes.some(node=>node.id==='outside-old'));
+ assert.ok(graph.nodes.some(node=>node.id==='outside-new'&&node.coordinateImageKey===newImage));
+ assert.equal(graph.edges.length,0,'edges referencing stale base-map coordinates must be discarded');
+});
 test('does not create transition edges between points on same floor',()=>{
  const same=[...points,{id:'c',x:.5,y:.5,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
  const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points:same,transitions:[{id:'bad',from:'a',to:'c',kind:'stairs',cost:1,verified:true}],imageKeys});
