@@ -364,3 +364,39 @@ test('workspace merge does not resurrect a deferred edge covered by a newer edge
   assert.deepEqual(merged.routeGraphs[0].edges,[]);
   assert.deepEqual(merged.routeGraphs[0].edgeTombstones,[{id:'edge-ab',deletedAt:30}]);
 });
+
+test('same active raid merges visited marks from both devices and preserves the selected extraction endpoint',()=>{
+  const make=(visited,route)=>({map:'零号大坝',maps:{'零号大坝':{
+    points:[
+      {id:'loot-a',type:'loot'},{id:'loot-b',type:'key'},{id:'loot-c',type:'loot'},
+      {id:'exit-final',type:'extract'}
+    ],
+    raidContext:{raidId:'shared-raid',availableExitIds:['exit-final'],confirmed:true,confirmedAt:500},
+    raidSessionId:'shared-raid',raidSessionKey:'shared-key',raidSessionUpdatedAt:500,
+    route,routePath:route.slice(),visitedPointIds:visited
+  }}});
+  const local=make(['loot-a'],['loot-a','loot-b','loot-c','exit-final']);
+  const remote=make(['loot-b'],['loot-a','loot-b','loot-c','exit-final']);
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(merged.visitedPointIds,['loot-a','loot-b']);
+  assert.deepEqual(merged.route,['loot-c','exit-final']);
+  assert.deepEqual(merged.routePath,[],
+    'the old navigation path must be invalidated when a visited objective is removed');
+  assert.equal(merged.route.at(-1),'exit-final');
+  assert.equal(merged.route.filter(id=>id==='exit-final').length,1);
+});
+
+test('visited marks are not carried across different raid sessions',()=>{
+  const make=(raidId,visited,loot,exit,stamp)=>({map:'零号大坝',maps:{'零号大坝':{
+    points:[{id:loot,type:'loot'},{id:exit,type:'extract'}],
+    raidContext:{raidId,availableExitIds:[exit],confirmed:true,confirmedAt:stamp},
+    raidSessionId:raidId,raidSessionKey:raidId,raidSessionUpdatedAt:stamp,
+    route:[loot,exit],routePath:[loot,exit],visitedPointIds:visited
+  }}});
+  const local=make('old-raid',['old-loot'],'old-loot','old-exit',100);
+  const remote=make('new-raid',[],'new-loot','new-exit',200);
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'];
+  assert.deepEqual(merged.visitedPointIds,[]);
+  assert.deepEqual(merged.route,['new-loot','new-exit']);
+  assert.deepEqual(merged.routePath,['new-loot','new-exit']);
+});
