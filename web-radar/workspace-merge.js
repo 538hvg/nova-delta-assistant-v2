@@ -7,6 +7,14 @@
   }
   function findEqualTimeRecordConflicts(local,remote,dirtyMapNames){
     const conflicts=[];
+    const compareEditDelete=(map,collection,localItems,remoteDeletes,editStamp='updatedAt')=>{
+      const deleted=new Map((Array.isArray(remoteDeletes)?remoteDeletes:[]).filter(item=>item&&typeof item.id==='string'&&item.id).map(item=>[item.id,item]));
+      for(const item of Array.isArray(localItems)?localItems:[]){
+        const tombstone=deleted.get(item?.id);
+        if(item&&tombstone&&Number.isFinite(item[editStamp])&&Number.isFinite(tombstone.deletedAt)&&item[editStamp]===tombstone.deletedAt)
+          conflicts.push({map,collection,id:item.id,updatedAt:item[editStamp],kind:'edit-vs-delete'});
+      }
+    };
     const compare=(map,collection,localItems,remoteItems,idKey='id',stampKey='updatedAt')=>{
       const right=new Map((Array.isArray(remoteItems)?remoteItems:[]).filter(item=>item&&typeof item[idKey]==='string'&&item[idKey]).map(item=>[item[idKey],item]));
       for(const item of Array.isArray(localItems)?localItems:[]){
@@ -21,8 +29,12 @@
       if(!a||!b)continue;
       compare(name,'points',a.points,b.points);
       compare(name,'pointTombstones',a.pointTombstones,b.pointTombstones,'id','deletedAt');
+      compareEditDelete(name,'points',a.points,b.pointTombstones);
+      compareEditDelete(name,'points',b.points,a.pointTombstones);
       compare(name,'transitions',a.transitions,b.transitions);
       compare(name,'transitionTombstones',a.transitionTombstones,b.transitionTombstones,'id','deletedAt');
+      compareEditDelete(name,'transitions',a.transitions,b.transitionTombstones);
+      compareEditDelete(name,'transitions',b.transitions,a.transitionTombstones);
       compare(name,'raidExitHistory',a.raidExitHistory,b.raidExitHistory,'raidId','recordedAt');
       const graphs=new Map((Array.isArray(b.routeGraphs)?b.routeGraphs:[]).map(graph=>[graphIdentity(graph),graph]));
       for(const graph of Array.isArray(a.routeGraphs)?a.routeGraphs:[]){
@@ -31,6 +43,8 @@
         compare(name,'routeGraph.nodes',graph.nodes,other.nodes);
         compare(name,'routeGraph.edges',graph.edges,other.edges);
         compare(name,'routeGraph.edgeTombstones',graph.edgeTombstones,other.edgeTombstones,'id','deletedAt');
+        compareEditDelete(name,'routeGraph.edges',graph.edges,other.edgeTombstones);
+        compareEditDelete(name,'routeGraph.edges',other.edges,graph.edgeTombstones);
       }
       const pendingKey=item=>item?.map+'::'+item?.mode+'::'+item?.season;
       const pendingMaps=new Map();
