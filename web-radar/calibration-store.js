@@ -29,6 +29,15 @@
       slot.pairs=[];slot.transform=null;slot.signature=signature;
     }
     if(!Object.prototype.hasOwnProperty.call(slot,'transform'))slot.transform=null;
+    // Persisted transforms are untrusted workspace data. Only accept the
+    // affine shape produced by estimateAffineRansac; malformed RMS values
+    // must never reach the UI's toFixed() status renderer or live projection.
+    const t=slot.transform;
+    if(t!==null&&(!t||typeof t!=='object'||
+      !['a','b','c','d','e','f','rms'].every(k=>Number.isFinite(t[k]))||
+      t.rms<0||t.rms>.025||!Number.isInteger(t.pairs)||t.pairs<3)){
+      slot.transform=null;
+    }
     return slot;
   }
   root.NovaCalibrationStore={getCalibrationSlot};
