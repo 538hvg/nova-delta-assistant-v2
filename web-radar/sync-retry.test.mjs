@@ -36,3 +36,25 @@ test('sync responses are accepted only by the same room and connection generatio
   assert.equal(globalThis.NovaSyncRetry.isCurrentSession(session, { pin: '12345678', generation: 8 }), false);
   assert.equal(globalThis.NovaSyncRetry.isCurrentSession({ pin: '', generation: 7 }, { pin: '', generation: 7 }), false);
 });
+
+test('reconnect snapshots require the current room, origin, and connection generation', () => {
+  const session = { pin: '12345678', generation: 7, origin: 'http://localhost:8787' };
+  const current = { ...session };
+  const options = { revision: 12, currentRevision: 10, state: { maps: {} } };
+  const accepts = globalThis.NovaSyncRetry.shouldApplyReconnectedSnapshot;
+  assert.equal(accepts(session, current, options), true);
+  assert.equal(accepts(session, { ...current, pin: '87654321' }, options), false);
+  assert.equal(accepts(session, { ...current, generation: 8 }, options), false);
+  assert.equal(accepts(session, { ...current, origin: 'https://other.example' }, options), false);
+});
+
+test('reconnect snapshots cannot roll back revisions or bypass a pending conflict', () => {
+  const session = { pin: '12345678', generation: 7, origin: 'http://localhost:8787' };
+  const accepts = globalThis.NovaSyncRetry.shouldApplyReconnectedSnapshot;
+  const base = { revision: 12, currentRevision: 12, state: { maps: {} } };
+  assert.equal(accepts(session, session, base), false);
+  assert.equal(accepts(session, session, { ...base, revision: 11 }), false);
+  assert.equal(accepts(session, session, { ...base, revision: 13, conflictBlocked: true }), false);
+  assert.equal(accepts(session, session, { ...base, revision: 13, state: null }), false);
+  assert.equal(accepts(session, session, { ...base, revision: 13, state: { maps: [] } }), true);
+});
