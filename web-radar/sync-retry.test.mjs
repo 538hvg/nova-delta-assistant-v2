@@ -94,3 +94,27 @@ test('reconnect retry delays are bounded and invalid attempts stop retrying', ()
   assert.equal(retry.delayForAttempt(6), null);
   assert.equal(retry.delayForAttempt(Number.NaN), null);
 });
+
+test('live telemetry is restricted to the active map, floor, and coordinate image', () => {
+  const start = html.indexOf("eventSource.onmessage=e=>");
+  const end = html.indexOf("eventSource.onopen=()=>", start);
+  assert.ok(start >= 0 && end > start);
+  const handler = html.slice(start, end);
+  assert.match(handler, /isTelemetryForCurrentView\(v,state\.map,current\(\)\.layerId\|\|'',currentCoordinateImageKey\(\)\)/);
+  assert.match(handler, /state\.player=\{x:v\.x,y:v\.y,layerId:v\.layerId\|\|null,coordinateImageKey:v\.coordinateImageKey/);
+});
+
+test('switching maps and floors clears live player markers and resets visit tracking', () => {
+  const mapStart = html.indexOf("$('mapSelect').onchange=");
+  const layerStart = html.indexOf("$('layerSelect').onchange=");
+  const mapEnd = html.indexOf("$('layerSelect').onchange=", mapStart);
+  const layerEnd = html.indexOf("$('mapFile').onchange=", layerStart);
+  assert.ok(mapStart >= 0 && mapEnd > mapStart && layerEnd > layerStart);
+  const mapHandler = html.slice(mapStart, mapEnd);
+  const layerHandler = html.slice(layerStart, layerEnd);
+  for (const handler of [mapHandler, layerHandler]) {
+    assert.match(handler, /clearLivePlayerOnViewChange/);
+    assert.match(handler, /autoVisitTracker\?\.reset\(\)/);
+    assert.match(handler, /lastLiveReroutePosition=null/);
+  }
+});
