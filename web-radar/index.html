@@ -38,6 +38,14 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <label>底图文件（导入地图截图）</label><input id="mapFile" type="file" accept="image/*">
 <div class="small full">内置整图底图尚未全部部署；若当前地图提示缺失，请导入对应原图。导入底图和点位会同步到配对设备。</div>
 <div class="small full" id="mapAssetStatus">正在检查六张内置底图…</div>
+<section class="panel full" id="workspaceBackupPanel" style="margin-top:10px">
+<h3>工作区备份 / WORKSPACE BACKUP</h3>
+<div class="small">一次性备份六张地图的点位、路线、访问记录、楼层校准、路网和本机草稿；导入前先校验文件，恢复前可预览。服务器 maps 目录中的原始底图/楼层图片仍需随项目资源包保管。</div>
+<div class="row" style="margin-top:9px"><button class="primary" id="workspaceBackupExport">导出完整工作区备份</button><button id="workspaceBackupRestore" disabled>确认恢复备份</button></div>
+<label for="workspaceBackupImport">选择 NOVA 备份 JSON</label><input id="workspaceBackupImport" type="file" accept=".json,application/json">
+<div class="small" id="workspaceBackupPreview" style="margin-top:8px">尚未选择备份文件。</div>
+<div class="small" id="workspaceBackupStatus" role="status" style="margin-top:8px">备份功能待初始化。</div>
+</section>
 <label>添加点位类型</label><select id="pointType"><option value="loot">特产大红</option><option value="key">房卡 / 门禁</option><option value="extract">撤离点</option><option value="spawn">出生点</option><option value="landmark">地标</option><option value="player">当前位置</option></select>
 <label>重点分类</label><select id="pointCategory"><option value="valuable">特产大红刷新点</option><option value="card">刷卡点 / 房卡房间</option><option value="outdoor">露天刷新点</option><option value="other">其他 / 辅助点位</option></select>
 <label>刷新机制</label><select id="spawnBehavior"><option value="unknown">未知 / 待核实</option><option value="fixed">固定刷新位置</option><option value="random">随机刷新范围</option><option value="chance">概率刷新</option></select>
@@ -164,7 +172,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <script src="/point-catalog.js"></script><script src="/point-data-audit.js"></script><script src="/point-manager.js"></script><script src="/point-bulk-edit.js"></script><script src="/point-history.js"></script><script src="/point-trash.js"></script><script src="/resource-coverage.js"></script>
 <script src="/workspace-merge.js"></script><script src="/sync-conflict-resolution.js"></script>
 <script src="/sync-retry.js"></script>
-<script src="/workspace-draft-store.js"></script>
+<script src="/workspace-draft-store.js"></script>\n<script src="/workspace-backup.js"></script><script src="/workspace-backup-ui.js"></script>
 <script src="/research-leads-ui.js"></script>
 <script src="/voice-ui.js"></script>
 <script src="/audio-analysis.js"></script><script src="/loot-observation.js"></script><script src="/loot-audit.js"></script><script src="/loot-split.js"></script><script src="/loot-observation-ui.js"></script>
@@ -843,6 +851,10 @@ if(pcHost){
  cropCanvas.addEventListener('pointerup',()=>{if(!cropDrag)return;cropDrag=null;if(cropRect.w<.01||cropRect.h<.01){cropRect=null;$('cropStatus').textContent='框选太小，请重新拖动';drawCrop();return}const sourceWidth=Math.max(1,Math.round(cropRect.w*video.videoWidth)),sourceHeight=Math.max(1,Math.round(cropRect.h*video.videoHeight)),previewSize=window.NovaMinimapVision?.fitPreviewDimensions(sourceWidth,sourceHeight);if(previewSize){preview.width=previewSize.width;preview.height=previewSize.height;preview.style.aspectRatio=previewSize.width+'/'+previewSize.height;previousMinimapFrame=null;positionFilter?.reset();headingFilter?.reset();motionGuard?.reset()}$('cropStatus').textContent='小地图区域已框选：左 '+(cropRect.x*100).toFixed(1)+'% · 上 '+(cropRect.y*100).toFixed(1)+'% · 宽 '+(cropRect.w*100).toFixed(1)+'% · 高 '+(cropRect.h*100).toFixed(1)+'%。预览保持原始宽高比；自动定位仍属实验功能，必须用真实对局验证准确性。'});
  window.addEventListener('resize',resizeCropCanvas);
 }
+window.NovaWorkspaceBackupUI?.attach({
+ getWorkspace:()=>{saveCurrent();return state},
+ replaceWorkspace:next=>{state=next;syncCurrent();saveCurrent();dirtyMapNames.clear();localEditVersion++;conflictBlocked=false;draftRestoreBlocked=false;activeConflictSnapshot=null;resetRemoteTracking?.();refreshLayerOptions();loadImage();list();draw();scheduleSync(state.map)}
+});
 async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';await loadBundledCatalog();if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if($('exportVerificationQueueJson'))$('exportVerificationQueueJson').onclick=()=>downloadVerificationQueue('json');if($('researchLeadCategoryFilter'))$('researchLeadCategoryFilter').onchange=renderResearchLeadReviewList;if($('researchLeadStageFilter'))$('researchLeadStageFilter').onchange=renderResearchLeadReviewList;if($('researchLeadSearch'))$('researchLeadSearch').oninput=renderResearchLeadReviewList;if($('exportVerificationQueueCsv'))$('exportVerificationQueueCsv').onclick=()=>downloadVerificationQueue('csv');window.addEventListener('resize',resize);state.map='零号大坝';syncCurrent();pointHistory?.reset(pointHistorySnapshot());refreshPointHistoryControls();resize();loadLayerManifest();loadImage();list();init();
