@@ -4,6 +4,31 @@ param(
   [string]$ArchivePath
 )
 $ErrorActionPreference = 'Stop'
+function Get-WebpDimensions([string]$Path) {
+  $bytes = [System.IO.File]::ReadAllBytes($Path)
+  if ($bytes.Length -lt 30 -or [System.Text.Encoding]::ASCII.GetString($bytes,0,4) -ne 'RIFF' -or [System.Text.Encoding]::ASCII.GetString($bytes,8,4) -ne 'WEBP') {
+    throw "Not a valid WebP RIFF container: $Path"
+  }
+  $offset = 12
+  while ($offset + 8 -le $bytes.Length) {
+    $kind = [System.Text.Encoding]::ASCII.GetString($bytes,$offset,4)
+    $size = [BitConverter]::ToUInt32($bytes,$offset+4)
+    $start = $offset + 8
+    if ([long]$start + [long]$size -gt $bytes.Length) { throw ("Truncated WebP chunk " + $kind + ": " + $Path) }
+    if ($kind -eq 'VP8X' -and $size -ge 10) {
+      return [pscustomobject]@{ Width=1 + [int]$bytes[$start+4] + ([int]$bytes[$start+5] -shl 8) + ([int]$bytes[$start+6] -shl 16); Height=1 + [int]$bytes[$start+7] + ([int]$bytes[$start+8] -shl 8) + ([int]$bytes[$start+9] -shl 16) }
+    }
+    if ($kind -eq 'VP8 ' -and $size -ge 10 -and $bytes[$start+3] -eq 0x9d -and $bytes[$start+4] -eq 0x01 -and $bytes[$start+5] -eq 0x2a) {
+      return [pscustomobject]@{ Width=([BitConverter]::ToUInt16($bytes,$start+6) -band 0x3fff); Height=([BitConverter]::ToUInt16($bytes,$start+8) -band 0x3fff) }
+    }
+    if ($kind -eq 'VP8L' -and $size -ge 5 -and $bytes[$start] -eq 0x2f) {
+      $b1=[int]$bytes[$start+2]; $b2=[int]$bytes[$start+3]; $b3=[int]$bytes[$start+4]
+      return [pscustomobject]@{ Width=1 + [int]$bytes[$start+1] + (($b1 -band 0x3f) -shl 8); Height=1 + (($b1 -shr 6) -bor ($b2 -shl 2) -bor (($b3 -band 0x0f) -shl 10)) }
+    }
+    $offset = $start + [int]$size + ([int]$size -band 1)
+  }
+  throw "WebP dimensions not found: $Path"
+}
 $webRoot = $PSScriptRoot
 $manifestPath = Join-Path $webRoot 'maps/layers.manifest.json'
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('nova-layer-import-' + [guid]::NewGuid().ToString('N'))
@@ -61,6 +86,10 @@ try {
     if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Missing package image: $fileName" }
     $actualHash = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant()
     if ($actualHash -ne $layer.sha256.ToLowerInvariant()) { throw "SHA-256 mismatch for $($layer.id)" }
+    $actualDimensions = Get-WebpDimensions -Path $source
+    if ($actualDimensions.Width -ne $width -or $actualDimensions.Height -ne $height) {
+      throw ("WebP dimensions mismatch for " + $layer.id + ": expected " + $width + "x" + $height + ", got " + $actualDimensions.Width + "x" + $actualDimensions.Height)
+    }
     $destination = Join-Path (Join-Path $webRoot 'maps/layers') $fileName
     if (Test-Path -LiteralPath $destination -PathType Leaf) {
       $existingHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash.ToLowerInvariant()
