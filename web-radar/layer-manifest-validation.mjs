@@ -23,7 +23,7 @@ export function validateLayerManifest(manifest, allowedMaps) {
         !Number.isSafeInteger(layer.height) || layer.height < 1 || layer.height > 20000) {
       fail('invalid image dimensions for ' + layer.id);
     }
-    if (typeof layer.image !== 'string' || !/^\/maps\/layers\/[a-z0-9][a-z0-9._-]{0,180}\.webp$/i.test(layer.image) ||
+    if (typeof layer.image !== 'string' || !/^\/maps\/layers\/[a-z0-9][a-z0-9._-]{0,180}\.(?:png|webp)$/i.test(layer.image) ||
         layer.image.includes('..') || images.has(layer.image)) {
       fail('unsafe or duplicate image path for ' + layer.id);
     }
