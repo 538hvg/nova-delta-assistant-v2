@@ -58,3 +58,16 @@ test('reconnect snapshots cannot roll back revisions or bypass a pending conflic
   assert.equal(accepts(session, session, { ...base, revision: 13, state: null }), false);
   assert.equal(accepts(session, session, { ...base, revision: 13, state: { maps: {} } }), true);
 });
+
+import { readFile } from 'node:fs/promises';
+const html = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+test('EventSource reconnect fetch uses the guarded snapshot path and preserves dirty maps', () => {
+  const start = html.indexOf('eventSource.onopen=()=>');
+  const end = html.indexOf('eventSource.onerror=', start);
+  assert.ok(start >= 0 && end > start);
+  const handler = html.slice(start, end);
+  assert.match(handler, /shouldApplyReconnectedSnapshot/);
+  assert.match(handler, /pin:sessionPin,generation,origin:location\.origin/);
+  assert.match(handler, /applyRemotePreservingLocalEdits\(v\.state,v\.revision\)/);
+  assert.match(handler, /conflictBlocked/);
+});
