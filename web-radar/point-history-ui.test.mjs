@@ -35,7 +35,7 @@ test('switching maps saves outgoing data and resets undo history to the new map 
  const handler=html.slice(html.indexOf("$('mapSelect').onchange="),html.indexOf("$('layerSelect').onchange="));
  assert.ok(handler.indexOf('saveCurrent()')<handler.indexOf('state.map=$('), 'save current map before switching');
  assert.match(handler,/pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\)/);
- assert.match(html,/function applyPointHistorySnapshot\(snapshot\)\{if\(!snapshot\|\|snapshot\.map!==state\.map\)return false/);
+ assert.match(html,/function applyPointHistorySnapshot\(snapshot\)\{if\(!snapshot\|\|snapshot\.map!==state\.map\|\|\(snapshot\.layerId\|\|''\)!==\(current\(\)\.layerId\|\|''\)\)return false/);
 });
 
 test('permanent purge applies cleaned tombstones as well as pending edges',()=>{
