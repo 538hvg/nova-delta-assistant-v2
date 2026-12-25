@@ -14,5 +14,5 @@ assert.deepEqual(webpDimensions(makeWebp(vp8l(640,480))),{width:640,height:480})
 const truncated=makeWebp(vp8l(1,1)); truncated.writeUInt32LE(0xffffffff,16);
 assert.throws(()=>webpDimensions(truncated),/truncated WebP chunk/);
 assert.throws(()=>webpDimensions(makeWebp(vp8l(1,1)).subarray(0,-1)),/RIFF length/);
-assert.throws(()=>webpDimensions(makeWebp(vp8l(1,1),false)),/RIFF length/);
+assert.throws(()=>webpDimensions(makeWebp(vp8l(1,1),false)),/truncated WebP chunk or missing padding/);
 console.log('WebP RIFF parser tests passed.');
