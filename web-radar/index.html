@@ -703,13 +703,15 @@ function applyRemotePreservingLocalEdits(remote,remoteRevision=syncRevision){
    remoteState:remote,remoteRevision:Number.isSafeInteger(remoteRevision)?remoteRevision:syncRevision,
    savedAt:Date.now(),editVersion:localEditVersion,detectedConflicts:collisions};
   const key='server:'+location.origin+':'+pin+':conflict';
+  const conflictSession={pin,generation:connectGeneration,origin:location.origin};
+  const isConflictSessionCurrent=()=>window.NovaSyncRetry?.isCurrentSession(conflictSession,{pin,generation:connectGeneration})&&location.origin===conflictSession.origin;
   Promise.resolve(window.NovaWorkspaceDraftStore?.save(key,snapshot)).then(saved=>{
-   if(activeConflictSnapshot&&activeConflictSnapshot!==snapshot)return;
+   if(!isConflictSessionCurrent()||(activeConflictSnapshot&&activeConflictSnapshot!==snapshot))return;
    showSyncConflict(snapshot);
    $('syncConflictBackupStatus').textContent=saved===true?'✓ 检测到同时间戳并发编辑；本机冲突快照已保存，自动覆盖暂停。':'⚠ 检测到同时间戳并发编辑，但本机备份未确认写入；请勿刷新或关闭页面。';
    $('syncStatus').textContent='● 检测到并发编辑冲突：请逐地图选择保留版本';
   }).catch(()=>{
-   if(activeConflictSnapshot&&activeConflictSnapshot!==snapshot)return;
+   if(!isConflictSessionCurrent()||(activeConflictSnapshot&&activeConflictSnapshot!==snapshot))return;
    showSyncConflict(snapshot);
    $('syncConflictBackupStatus').textContent='⚠ 冲突快照写入失败；双方版本暂存当前页面内存，请勿刷新或关闭页面。';
    $('syncStatus').textContent='● 并发编辑冲突：备份失败，自动覆盖仍已暂停';
