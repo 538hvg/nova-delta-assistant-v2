@@ -54,7 +54,7 @@ assert.match(draftSaveHandler,/localEditVersion===snapshot\.editVersion&&dirtyMa
 assert.match(draftSaveHandler,/draftSaveRetryAttempt<5/,'local draft retries must be bounded');
 assert.ok(html.includes('restoreLocalDraft(v.state,{pin,generation})'),'initial sync should restore unsynced edits only for the captured pairing session');
 const restoreStart=html.indexOf('async function restoreLocalDraft(');
-const restoreEnd=html.indexOf('\\nfunction ',restoreStart);
+const restoreEnd=html.indexOf('\nfunction ',restoreStart);
 assert.ok(restoreStart>=0,'local draft restore handler must exist');
 const restoreHandler=html.slice(restoreStart,restoreEnd>restoreStart?restoreEnd:restoreStart+12000);
 assert.match(restoreHandler,/catch\(error\)\{\$\('syncStatus'\)\.textContent=.*return true\}/,'local draft read failures must fail closed instead of allowing the remote snapshot to overwrite un-restored local edits');
