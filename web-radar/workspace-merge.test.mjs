@@ -507,7 +507,7 @@ test('drops route graph nodes whose merged point coordinates or image identity c
     ],edges:[
       {id:'stale-move',from:'moved',to:'valid',updatedAt:100},
       {id:'stale-image',from:'reimaged',to:'valid',updatedAt:100},
-      {id:'valid-edge',from:'valid',to:'valid',updatedAt:100}
+      {id:'valid-edge',from:'valid',to:'missing',updatedAt:100}
     ]};
   const points=[
     {id:'moved',x:.15,y:.1,layerId:'',coordinateImageKey:'base:new'},
