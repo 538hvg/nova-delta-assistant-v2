@@ -4,8 +4,10 @@
   const STORE_NAME='drafts';
   const FALLBACK_PREFIX='nova-web-radar-draft:';
   let databasePromise=null;
+  let databaseFactory=null;
   function openDatabase(){
     if(!root.indexedDB)return Promise.reject(new Error('IndexedDB unavailable'));
+    if(databaseFactory!==root.indexedDB){databaseFactory=root.indexedDB;databasePromise=null;}
     if(databasePromise)return databasePromise;
     databasePromise=new Promise((resolve,reject)=>{
       const request=root.indexedDB.open(DB_NAME,1);
