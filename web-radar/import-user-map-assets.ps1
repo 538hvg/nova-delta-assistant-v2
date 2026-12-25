@@ -7,8 +7,12 @@ $tmp=Join-Path ([IO.Path]::GetTempPath()) ('nova-assets-'+[guid]::NewGuid().ToSt
 function Hash([string]$p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
 function PngSize([string]$p){
  $b=[IO.File]::ReadAllBytes($p)
- if($b.Length -lt 24 -or $b[0] -ne 137 -or [Text.Encoding]::ASCII.GetString($b,1,3) -ne 'PNG'){throw "Not PNG: $p"}
- return @{width=[int][Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16));height=[int][Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))}
+ if($b.Length -lt 29 -or $b[0] -ne 137 -or [Text.Encoding]::ASCII.GetString($b,1,3) -ne 'PNG' -or
+    $b[4] -ne 13 -or $b[5] -ne 10 -or $b[6] -ne 26 -or $b[7] -ne 10 -or
+    [Text.Encoding]::ASCII.GetString($b,12,4) -ne 'IHDR'){throw "Invalid PNG signature or IHDR: $p"}
+ $w=[int][Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,16));$h=[int][Net.IPAddress]::NetworkToHostOrder([BitConverter]::ToInt32($b,20))
+ if($w -lt 1 -or $h -lt 1){throw "Invalid PNG dimensions: $p"}
+ return @{width=$w;height=$h}
 }
 function JpegSize([string]$p){
  $b=[IO.File]::ReadAllBytes($p); if($b.Length -lt 4 -or $b[0] -ne 255 -or $b[1] -ne 216){throw "Not JPEG: $p"}
@@ -38,6 +42,8 @@ try{
   $e=$maps.maps.$name;$e.width=$d.width;$e.height=$d.height;$e.sha256=Hash $p;$e.source='user-provided'
   $dest=Join-Path $mapsDir ([IO.Path]::GetFileName($e.image));$plan.Add(@{src=$p;dest=$dest;label=$name})
  }
+ $baseFiles=@(Get-ChildItem -LiteralPath $bd -File)
+ if($baseFiles.Count -ne 6){throw 'Basemap folder must contain exactly six JPEG files.'}
  $seen=@{}
  foreach($l in $lm.layers){
   if($l.map -eq 'AZ3核电站'){$n='AZ3核电站_'+$l.building+$l.floor+'_AI4x.jpg'}
