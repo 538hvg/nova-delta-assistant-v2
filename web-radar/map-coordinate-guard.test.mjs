@@ -48,6 +48,9 @@ assert.equal(canUse({ imageLoaded: true, imageIdentityReady: true, layerSelected
 assert.equal(canUse({ imageLoaded: true, imageIdentityReady: true, layerSelected: true, layerImageLoadState: 'ready' }), true);
 const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const server = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
+assert.ok(app.includes('id="calibrationUndo"'), 'calibration UI must expose undo for the most recent anchor pair');
+assert.ok(app.includes("$('calibrationUndo').onclick=()=>{const m=calibrationData();if(!m.calibrationPairs.length)"), 'undo must safely handle an empty anchor list');
+assert.ok(app.includes('m.calibrationPairs.pop();m.calibration=null;'), 'undo must remove only the latest anchor pair and invalidate the derived transform');
 const pointCatalog = fs.readFileSync(path.join(root, 'point-catalog.js'), 'utf8');
 const layerSwitchHandler = app.match(/\$\('layerSelect'\)\.onchange=\(\)=>\{([^\n]+)\};/);
 assert.ok(layerSwitchHandler, 'layer selection handler must remain present');
