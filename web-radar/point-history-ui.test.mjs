@@ -34,7 +34,7 @@ test('bulk delete confirms before moving points into recycle bin',()=>{
 test('switching maps saves outgoing data and resets undo history to the new map baseline',()=>{
  const handler=html.slice(html.indexOf("$('mapSelect').onchange="),html.indexOf("$('layerSelect').onchange="));
  assert.ok(handler.indexOf('saveCurrent()')<handler.indexOf('state.map=$('), 'save current map before switching');
- assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\)/);
+ assert.match(handler,/pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\)/);
  assert.match(html,/function applyPointHistorySnapshot\(snapshot\)\{if\(!snapshot\|\|snapshot\.map!==state\.map\)return false/);
 });
 
@@ -59,7 +59,7 @@ test('point selection does not clone the full map snapshot before a drag actuall
 
 test('remote replacement resets stale undo history only when the active map is clean',()=>{
  const handler=html.slice(html.indexOf('function applyRemote(v){'),html.indexOf("$('pairBtn').onclick="));
- assert.match(handler,/if\(pointHistory&&!dirtyMapNames\.has\(state\.map\)\)\{pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
+ assert.match(handler,/if\(pointHistory&&!dirtyMapNames\.has\(state\.map\)\)\{pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
 });
 
 
@@ -69,7 +69,7 @@ test('resolving a sync conflict resets undo history to the selected workspace ba
  const reset=handler.indexOf('pointHistory.reset(pointHistorySnapshot())');
  const persist=handler.indexOf('saveCurrent()');
  assert.ok(choose>=0&&reset>choose&&persist>reset,'reset history after selected local/remote maps are applied and before saving');
- assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
+ assert.match(handler,/pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
 });
 
 
@@ -81,12 +81,12 @@ test('restoring local drafts resets undo history after restored maps are applied
  const dirty=handler.indexOf('for(const name of names)dirtyMapNames.add(name)');
  const reset=handler.indexOf('pointHistory.reset(pointHistorySnapshot())');
  assert.ok(apply>=0&&dirty>apply&&reset>dirty,'reset history after restored local maps and dirty flags are applied');
- assert.match(handler,/pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
+ assert.match(handler,/pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)/);
 });
 
 test('importing a workspace resets undo history even when the previous map was dirty',()=>{
  const handler=html.slice(html.indexOf("$('dataFile').onchange="),html.indexOf("$('runPointDataAudit').onclick="));
- assert.match(handler,/state=v;state\.map=state\.map\|\|'零号大坝';dirtyMapNames\.clear\(\);for\(const name of Object\.keys\(state\.maps\|\|\{\}\)\)dirtyMapNames\.add\(name\);if\(pointHistory\)\{pointHistoryMap=state\.map;pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
+ assert.match(handler,/state=v;state\.map=state\.map\|\|'零号大坝';dirtyMapNames\.clear\(\);for\(const name of Object\.keys\(state\.maps\|\|\{\}\)\)dirtyMapNames\.add\(name\);if\(pointHistory\)\{pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}/);
  assert.doesNotMatch(handler,/dirtyMapNames\.has\(state\.map\)/);
 });
 
