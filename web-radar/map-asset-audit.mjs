@@ -41,6 +41,10 @@ for (const [name, entry] of entries) {
       path.basename(entry.image) !== entry.image.slice('/maps/'.length)) {
     throw new Error(name + ': unsafe or invalid manifest image path');
   }
+  const extension = path.extname(entry.image).toLowerCase();
+  if (!['.jpg', '.jpeg'].includes(extension)) {
+    throw new Error(`${name}: basemap path must use a JPEG extension`);
+  }
   const file = path.join(ROOT, 'maps', path.basename(entry.image));
   if (!fs.existsSync(file)) {
     missing.push(name);
