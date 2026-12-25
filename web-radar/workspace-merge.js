@@ -20,7 +20,7 @@
       for(const item of Array.isArray(localItems)?localItems:[]){
         if(!item||typeof item[idKey]!=='string'||!item[idKey])continue;
         const other=right.get(item[idKey]);
-        if(!other||!Number.isFinite(item[stampKey])||!Number.isFinite(other[stampKey])||item[stampKey]!==other[stampKey])continue;
+        if(!other||!Number.isFinite(item[stampKey])||!Number.isFinite(other[stampKey]))continue;
         const localContent={...item},remoteContent={...other};
         delete localContent[stampKey];delete remoteContent[stampKey];
         if(stableRecordKey(localContent)!==stableRecordKey(remoteContent)){
