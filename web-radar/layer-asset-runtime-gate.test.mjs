@@ -16,6 +16,9 @@ assert.match(loader, /asset\?\.integrity==='mismatch'/, 'integrity mismatch must
 assert.match(loader, /fail\(reason\+/,
   'unavailable floor assets must enter the existing failure path and disable calibration');
 
+assert.match(html, /async function loadLayerManifest\(\)\{layerAssetStatus=new Map\(\);try\{/,
+  'layer status must be cleared before a refresh so stale availability cannot authorize an image');
+
 const mapGate = loader.indexOf('if(bundledMap){');
 assert.ok(mapGate >= 0, 'bundled default basemaps must consult the server asset status');
 assert.ok(imageRequest > mapGate, 'bundled basemap integrity gate must run before requesting the image');
