@@ -85,7 +85,7 @@ assert.ok(html.includes("':conflict',conflictSnapshot)"),'409 conflicts must per
 const conflictRecoverySource=await readFile(path.join(root,'sync-conflict-resolution.js'),'utf8');
 assert.ok(conflictRecoverySource.includes('function buildRecoveryDraft(snapshot,draft,expected)')&&conflictRecoverySource.includes('validateSnapshot(snapshot,expected)'),'conflict recovery helper must validate the persisted two-sided snapshot');
 assert.ok(conflictRecoverySource.includes('maps[name]=clone(snapshot.localMaps[name])')&&html.includes('buildRecoveryDraft(conflictDraft,draft'),'conflict recovery must restore the local side even if the ordinary draft write had not completed');
-assert.ok(html.includes('if(conflictBlocked)return'),'incoming remote workspace events must not mutate an unresolved local conflict');
+assert.ok(html.includes('if(conflictBlocked||draftRestoreBlocked)return'),'incoming remote workspace events must not mutate an unresolved conflict or overwrite a workspace while local draft restoration is blocked');
 const reconnectGuardSource=await readFile(path.join(root,'sync-retry.js'),'utf8');
 assert.ok(reconnectGuardSource.includes('options.conflictBlocked===true'),'reconnect snapshot helper must reject snapshots while a conflict is unresolved');
 assert.ok(html.includes('id="syncConflictPanel"')&&html.includes('id="syncConflictChoices"'),'same-map conflicts must have a visible resolution panel');
