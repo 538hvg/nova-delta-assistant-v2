@@ -116,3 +116,21 @@ test('stale image identity blocks restoration of the point and all its captured 
  assert.deepEqual(restored.routeGraphs[0].edges,[]);
  assert.deepEqual(restored.pendingRouteGraphEdges,[],'stale graph edges must not be deferred for a future accidental match');
 });
+
+
+test('restore refuses pending graph edges when the captured node is missing',()=>{
+ const map={points:[{id:'a'},{id:'b'}],routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'new-image'},nodes:[{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'new-image'},{id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'new-image'}],edges:[],edgeTombstones:[]}]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:null,edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}]}]};
+ const restored=restorePointRelations({map,point:{id:'a'},relations});
+ assert.deepEqual(restored.routeGraphs[0].edges,[]);
+ assert.deepEqual(restored.pendingRouteGraphEdges,[],'unverifiable edges must not enter the deferred queue');
+});
+
+test('restore refuses graph relations when both captured and current image keys are missing',()=>{
+ const map={points:[{id:'a'},{id:'b'}],routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{},nodes:[{id:'b',x:.5,y:.5,layerId:''}],edges:[],edgeTombstones:[]}]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:''},edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}]}]};
+ const restored=restorePointRelations({map,point:{id:'a'},relations});
+ assert.deepEqual(restored.routeGraphs[0].nodes.map(node=>node.id),['b']);
+ assert.deepEqual(restored.routeGraphs[0].edges,[]);
+ assert.deepEqual(restored.pendingRouteGraphEdges,[]);
+});
