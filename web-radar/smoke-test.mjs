@@ -143,7 +143,7 @@ const imageA = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layer
 const imageB = JSON.stringify({map:'零号大坝',id:'dam-1f',image:'/maps/layers/dam-1f-v2.webp',width:1200,height:800,sha256:'def'});
 let floorCalibration = floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageA);
 floorCalibration.pairs=[{sx:.1,sy:.2,tx:.1,ty:.2}];
-floorCalibration.transform={a:1,b:0,c:0,d:1,e:0,f:0,rms:.001};
+floorCalibration.transform={a:1,b:0,c:0,d:0,e:1,f:0,rms:.001,pairs:3};
 const otherFloor = floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-2f',imageA);
 otherFloor.pairs=[{sx:.3,sy:.4,tx:.3,ty:.4}];
 assert.equal(floorCalibrationStore.getCalibrationSlot(calibrationState,'dam-1f',imageA).transform.rms,.001,'same floor image identity should retain its calibration');
