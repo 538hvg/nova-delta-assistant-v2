@@ -106,6 +106,13 @@ test('detects equal-time point edits before an SSE merge can silently choose one
     {map:'零号大坝',collection:'points',id:'same-point',updatedAt:500}
   ]);
 });
+test('detects equal-time point edit-versus-delete conflicts across devices',()=>{
+  const local={maps:{'零号大坝':{points:[{id:'same-point',name:'edited locally',updatedAt:500}],pointTombstones:[]}}};
+  const remote={maps:{'零号大坝':{points:[],pointTombstones:[{id:'same-point',deletedAt:500}]}}};
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+    {map:'零号大坝',collection:'points',id:'same-point',updatedAt:500,kind:'edit-vs-delete'}
+  ]);
+});
 test('does not flag independent records or equal records as concurrent conflicts',()=>{
   const local={maps:{'零号大坝':{points:[{id:'local',name:'A',updatedAt:500},{id:'same',name:'same',updatedAt:500}]}}};
   const remote={maps:{'零号大坝':{points:[{id:'remote',name:'B',updatedAt:500},{id:'same',name:'same',updatedAt:500}]}}};
