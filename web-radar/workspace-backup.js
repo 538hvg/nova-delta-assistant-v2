@@ -36,12 +36,12 @@
   }
   function validatePayload(payload){
     if(!payload||typeof payload!=='object'||Array.isArray(payload))throw new TypeError('备份数据主体无效');
-    const allowed=['workspace','calibrations','routeGraphs','assets','metadata'];
+    const allowed=['workspace','calibrations','routeGraphs','assets','metadata','drafts'];
     for(const key of Object.keys(payload))if(!allowed.includes(key))throw new TypeError('备份包含未知数据分区：'+key);
     if(!Object.prototype.hasOwnProperty.call(payload,'workspace'))throw new TypeError('备份缺少地图工作区数据');
     if(payload.calibrations!=null&&(typeof payload.calibrations!=='object'||Array.isArray(payload.calibrations)))throw new TypeError('校准数据分区无效');
     if(payload.routeGraphs!=null&&(typeof payload.routeGraphs!=='object'||Array.isArray(payload.routeGraphs)))throw new TypeError('路线图数据分区无效');
-    if(payload.assets!=null&&(typeof payload.assets!=='object'||Array.isArray(payload.assets)))throw new TypeError('素材数据分区无效');
+    if(payload.assets!=null&&(typeof payload.assets!=='object'||Array.isArray(payload.assets)))throw new TypeError('素材数据分区无效');\n    if(payload.drafts!=null&&(!Array.isArray(payload.drafts)||payload.drafts.length>5000))throw new TypeError('本机恢复草稿分区无效');
     return true;
   }
   async function create(payload,options){
