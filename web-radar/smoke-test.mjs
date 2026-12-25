@@ -80,7 +80,7 @@ assert.ok(html.includes('Math.max(syncRevision,v.revision)'),'SSE events must ad
 assert.ok(html.includes('dirtyMapNames.size)scheduleSyncRetry()'),'failed sync must retain dirty maps and schedule a retry');
 assert.ok(html.includes("if(!window.NovaSyncRetry?.isCurrentSession(session,{pin,generation:connectGeneration})){retryRequested=false;"),'a stale request finishing after a room switch must clear its old retry request before scheduling the new room');
 assert.ok(html.includes('conflictBlocked=false'),'workspace sync must track unresolved revision conflicts');
-assert.ok(html.includes('if(!pin||syncInFlight||conflictBlocked)return'),'automatic workspace writes must stop while a conflict is unresolved');
+assert.ok(html.includes('if(!pin||syncInFlight||conflictBlocked||draftRestoreBlocked)return'),'automatic workspace writes must stop while a conflict is unresolved or local draft restoration is blocked');
 assert.ok(html.includes("':conflict',conflictSnapshot)"),'409 conflicts must persist a separate snapshot containing both local and remote versions');
 const conflictRecoverySource=await readFile(path.join(root,'sync-conflict-resolution.js'),'utf8');
 assert.ok(conflictRecoverySource.includes('function buildRecoveryDraft(snapshot,draft,expected)')&&conflictRecoverySource.includes('validateSnapshot(snapshot,expected)'),'conflict recovery helper must validate the persisted two-sided snapshot');
