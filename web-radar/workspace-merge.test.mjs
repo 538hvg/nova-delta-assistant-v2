@@ -78,6 +78,18 @@ test('newer edit wins for the same point ID',()=>{
   assert.equal(result.points[0].name,'local edit');
 });
 
+test('equal-timestamp point edits and tombstones merge deterministically in either device order',()=>{
+  const local=[{id:'same-point',name:'local version',updatedAt:500,details:{label:'local'}}];
+  const remote=[{id:'same-point',name:'remote version',updatedAt:500,details:{label:'remote'}}];
+  const localTombstones=[{id:'deleted-point',deletedAt:700,reason:'local'}];
+  const remoteTombstones=[{id:'deleted-point',deletedAt:700,reason:'remote'}];
+  const lr=mergePointRecords(local,remote,localTombstones,remoteTombstones);
+  const rl=mergePointRecords(remote,local,remoteTombstones,localTombstones);
+  assert.deepEqual(lr,rl);
+  assert.equal(lr.points.length,1);
+  assert.equal(lr.pointTombstones.length,1);
+});
+
 test('remote newer edit wins for the same point ID',()=>{
   const result=mergePointRecords(
     [{id:'p1',name:'local edit',updatedAt:100}],
