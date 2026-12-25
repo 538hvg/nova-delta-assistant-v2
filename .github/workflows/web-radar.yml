@@ -160,6 +160,10 @@ jobs:
           grep -q 'PC CAPTURE' web-radar/index.html
       - name: Test WebP RIFF parser boundaries
         run: node --test web-radar/webp-container.test.mjs
+      - name: Check floor-layer image format validator syntax
+        run: node --check web-radar/layer-image-format.js
+      - name: Test PNG and WebP floor-layer format and extension validation
+        run: node --test web-radar/layer-image-format.test.mjs
       - name: Audit registered floor-layer assets and source hashes
         run: node web-radar/layer-asset-audit.mjs
       - name: Test floor asset audit strict release gate
