@@ -706,7 +706,8 @@ function applyRemotePreservingLocalEdits(remote,remoteRevision=syncRevision){
   activeConflictSnapshot=snapshot;showSyncConflict(snapshot);
   const conflictSession={pin,generation:connectGeneration,origin:location.origin};
   const isConflictSessionCurrent=()=>window.NovaSyncRetry?.isCurrentSession(conflictSession,{pin,generation:connectGeneration})&&location.origin===conflictSession.origin;
-  Promise.resolve(window.NovaWorkspaceDraftStore?.save(key,snapshot)).then(saved=>{
+  draftWriteQueue=draftWriteQueue.catch(()=>{}).then(()=>window.NovaWorkspaceDraftStore?.save(key,snapshot));
+  draftWriteQueue.then(saved=>{
    if(!isConflictSessionCurrent()||(activeConflictSnapshot&&activeConflictSnapshot!==snapshot))return;
    showSyncConflict(snapshot);
    $('syncConflictBackupStatus').textContent=saved===true?'✓ 检测到同时间戳并发编辑；本机冲突快照已保存，自动覆盖暂停。':'⚠ 检测到同时间戳并发编辑，但本机备份未确认写入；请勿刷新或关闭页面。';
