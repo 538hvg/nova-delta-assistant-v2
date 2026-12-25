@@ -2,17 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { webpDimensions } from './webp-container.js';
-
-function imageDimensions(data, file) {
-  if (data.length >= 24 && data[0] === 0x89 && data.toString('ascii', 1, 4) === 'PNG') {
-    return { width: data.readUInt32BE(16), height: data.readUInt32BE(20), format: 'PNG' };
-  }
-  if (data.length >= 12 && data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') {
-    return { ...webpDimensions(data), format: 'WebP' };
-  }
-  throw new Error(file + ': unsupported image encoding (expected PNG or WebP)');
-}
+import { imageDimensions, assertImageExtensionMatchesFormat } from './layer-image-format.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const manifestPath = path.join(ROOT, 'maps', 'layers.manifest.json');
@@ -36,8 +26,8 @@ for(const layer of manifest.layers) {
   const file=path.join(ROOT,'maps','layers',path.basename(layer.image));
   if(!fs.existsSync(file)) { missing++; console.warn('MISSING  '+layer.id+' ('+layer.map+' / '+layer.building+' / '+layer.floor+')'); continue; }
   const data=fs.readFileSync(file),actual=imageDimensions(data,file),hash=crypto.createHash('sha256').update(data).digest('hex');
-  const expectedExtension=actual.format==='PNG'?'.png':'.webp';
-  if(path.extname(layer.image).toLowerCase()!==expectedExtension) throw new Error(layer.id+': image bytes are '+actual.format+' but manifest path uses '+path.extname(layer.image));
+  try { assertImageExtensionMatchesFormat(file, actual.format); }
+  catch (error) { throw new Error(layer.id+': '+error.message); }
   if(actual.width!==layer.width||actual.height!==layer.height) throw new Error(layer.id+': expected '+layer.width+'x'+layer.height+', got '+actual.width+'x'+actual.height);
   if(hash!==layer.sha256) throw new Error(layer.id+': SHA-256 mismatch; source image changed');
   present++; console.log('OK       '+layer.id+' '+actual.format+' '+actual.width+'x'+actual.height);
