@@ -622,7 +622,7 @@ for (const layer of layerManifest.layers) {
   assert.ok(Object.hasOwn(mapManifest.maps, layer.map), 'floor layer must reference one of the six supported maps: ' + layer.id);
   assert.ok(typeof layer.building === 'string' && layer.building && typeof layer.floor === 'string' && layer.floor, 'floor layer needs building and floor labels: ' + layer.id);
   assert.ok(Number.isSafeInteger(layer.width) && layer.width > 0 && Number.isSafeInteger(layer.height) && layer.height > 0, 'floor image dimensions must be positive integers: ' + layer.id);
-  assert.ok(typeof layer.image === 'string' && layer.image.startsWith('/maps/layers/') && layer.image.endsWith('.webp'), 'floor image must use a safe local WebP path: ' + layer.id);
+  assert.ok(typeof layer.image === 'string' && layer.image.startsWith('/maps/layers/') && /\\.(?:png|webp)$/.test(layer.image), 'floor image must use a safe local PNG or WebP path: ' + layer.id);
   assert.ok(!layerImages.has(layer.image), 'floor image paths must be unique: ' + layer.image);
   layerImages.add(layer.image);
   const diskPath = path.join(root, layer.image.substring(1));
