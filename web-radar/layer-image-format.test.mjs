@@ -20,7 +20,7 @@ function webp(width, height) {
   const chunk = Buffer.alloc(8);
   chunk.write('VP8L', 0, 'ascii');
   chunk.writeUInt32LE(payload.length, 4);
-  const body = Buffer.concat([chunk, payload]);
+  const body = Buffer.concat([chunk, payload, Buffer.from([0])]);
   const header = Buffer.alloc(12);
   header.write('RIFF', 0, 'ascii');
   header.write('WEBP', 8, 'ascii');
