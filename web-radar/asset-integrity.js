@@ -33,8 +33,12 @@ export function inspectImageAsset(data, filename, expected = {}) {
   if (!Buffer.isBuffer(data)) throw new TypeError(filename + ': image data must be a Buffer');
   const extension = path.extname(filename).toLowerCase();
   let dimensions;
-  if (extension === '.jpg' || extension === '.jpeg') {
+  const isJpeg = data.length >= 2 && data[0] === 0xff && data[1] === 0xd8;
+  if (isJpeg) {
     dimensions = jpegDimensions(data, filename);
+    if (extension !== '.jpg' && extension !== '.jpeg') {
+      throw new Error(filename + ': image bytes are JPEG but file extension is ' + (extension || '(none)') + ' (expected .jpg or .jpeg)');
+    }
   } else {
     dimensions = imageDimensions(data, filename);
     assertImageExtensionMatchesFormat(filename, dimensions.format);
