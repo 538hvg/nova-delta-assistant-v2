@@ -60,8 +60,13 @@
       }
       for(const item of Array.isArray(a.pendingRouteGraphEdges)?a.pendingRouteGraphEdges:[]){
         const key=pendingKey(item)+'::'+item?.edge?.id,other=pendingMaps.get(key),edge=item?.edge;
-        if(edge&&other&&Number.isFinite(edge.updatedAt)&&edge.updatedAt===other.updatedAt&&stableRecordKey(edge)!==stableRecordKey(other))
-          conflicts.push({map:name,collection:'pendingRouteGraphEdges',id:edge.id,updatedAt:edge.updatedAt});
+        if(edge&&other&&Number.isFinite(edge.updatedAt)&&Number.isFinite(other.updatedAt)){
+          const localEdge={...edge},remoteEdge={...other};delete localEdge.updatedAt;delete remoteEdge.updatedAt;
+          if(stableRecordKey(localEdge)!==stableRecordKey(remoteEdge))
+            conflicts.push(edge.updatedAt===other.updatedAt
+              ?{map:name,collection:'pendingRouteGraphEdges',id:edge.id,updatedAt:edge.updatedAt}
+              :{map:name,collection:'pendingRouteGraphEdges',id:edge.id,kind:'different-time',localUpdatedAt:edge.updatedAt,remoteUpdatedAt:other.updatedAt});
+        }
       }
     }
     return conflicts;
