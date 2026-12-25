@@ -15,4 +15,13 @@ assert.match(loader, /asset\?\.available!==true/, 'unverified or unavailable ass
 assert.match(loader, /asset\?\.integrity==='mismatch'/, 'integrity mismatch must be reported');
 assert.match(loader, /fail\(reason\+/,
   'unavailable floor assets must enter the existing failure path and disable calibration');
-console.log('Floor-layer runtime gate tests passed.');
+
+const mapGate = loader.indexOf('if(bundledMap){');
+assert.ok(mapGate >= 0, 'bundled default basemaps must consult the server asset status');
+assert.ok(imageRequest > mapGate, 'bundled basemap integrity gate must run before requesting the image');
+assert.match(loader, /mapAssetStatus\.get\(state\.map\)/, 'bundled basemap status must be selected by map name');
+assert.match(loader, /asset\?\.available!==true/, 'bundled basemaps must fail closed when not verified');
+assert.match(loader, /fallbackAsset=layerAssetStatus\.get\(overview\.id\)/,
+  'overview fallback must consult the server layer asset status');
+
+console.log('Map and floor-layer runtime asset gate tests passed.');
