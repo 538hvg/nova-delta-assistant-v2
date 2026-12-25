@@ -45,6 +45,13 @@ assert.match(html,/<select id="mapSelect">[\s\S]*?<option selected>零号大坝<
 assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
 assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
+const draftSaveStart=html.indexOf('function queueLocalDraftSave(){');
+const draftSaveEnd=html.indexOf('\\nfunction queueLocalDraftClear',draftSaveStart);
+assert.ok(draftSaveStart>=0&&draftSaveEnd>draftSaveStart,'local draft save retry handler must remain isolated and testable');
+const draftSaveHandler=html.slice(draftSaveStart,draftSaveEnd);
+assert.match(draftSaveHandler,/draftSaveRetryTimer=setTimeout/,'failed local draft writes must schedule a retry');
+assert.match(draftSaveHandler,/localEditVersion===snapshot\.editVersion&&dirtyMapNames\.size/,'draft retries must only write the same still-dirty edit version');
+assert.match(draftSaveHandler,/draftSaveRetryAttempt<5/,'local draft retries must be bounded');
 assert.ok(html.includes('restoreLocalDraft(v.state,{pin,generation})'),'initial sync should restore unsynced edits only for the captured pairing session');
 assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
 assert.ok(html.includes('connectRetryTimer=setTimeout'),'failed initial state fetch should retry the first connection automatically');
