@@ -18,6 +18,8 @@ assert.match(loader, /fail\(reason\+/,
 
 assert.match(html, /async function loadLayerManifest\(\)\{layerAssetStatus=new Map\(\);try\{/,
   'layer status must be cleared before a refresh so stale availability cannot authorize an image');
+assert.match(html, /async function refreshMapAssetStatus\(\)\{mapAssetStatus=new Map\(\);try\{/,
+  'basemap status must be cleared before a refresh so stale availability cannot authorize an image');
 
 const mapGate = loader.indexOf('if(bundledMap){');
 assert.ok(mapGate >= 0, 'bundled default basemaps must consult the server asset status');
