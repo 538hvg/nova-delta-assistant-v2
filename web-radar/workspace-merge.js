@@ -21,7 +21,13 @@
         if(!item||typeof item[idKey]!=='string'||!item[idKey])continue;
         const other=right.get(item[idKey]);
         if(!other||!Number.isFinite(item[stampKey])||!Number.isFinite(other[stampKey])||item[stampKey]!==other[stampKey])continue;
-        if(stableRecordKey(item)!==stableRecordKey(other))conflicts.push({map,collection,id:item[idKey],updatedAt:item[stampKey]});
+        const localContent={...item},remoteContent={...other};
+        delete localContent[stampKey];delete remoteContent[stampKey];
+        if(stableRecordKey(localContent)!==stableRecordKey(remoteContent)){
+          conflicts.push(item[stampKey]===other[stampKey]
+            ?{map,collection,id:item[idKey],updatedAt:item[stampKey]}
+            :{map,collection,id:item[idKey],kind:'different-time',localUpdatedAt:item[stampKey],remoteUpdatedAt:other[stampKey]});
+        }
       }
     };
     for(const name of dirtyMapNames||[]){
