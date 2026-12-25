@@ -166,6 +166,8 @@ jobs:
         run: node --check web-radar/asset-integrity.js
       - name: Test runtime JPEG/PNG asset integrity and dimensions
         run: node --test web-radar/asset-integrity.test.mjs
+      - name: Test floor-layer runtime asset integrity gate
+        run: node --test web-radar/layer-asset-runtime-gate.test.mjs
       - name: Test PNG and WebP floor-layer format and extension validation
         run: node --test web-radar/layer-image-format.test.mjs
       - name: Audit registered floor-layer assets and source hashes
