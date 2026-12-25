@@ -23,3 +23,13 @@ test('bulk editor exposes safe metadata fields and reports matched versus change
  assert.match(handler,/result\.missingIds\.length/);
  assert.ok(handler.indexOf('current().points=result.points')<handler.indexOf('syncCurrent()'), 'refresh state.points alias immediately after replacing the map point array');
 });
+
+test('switching maps clears the previous map bulk selection before rendering the new map',()=>{
+ const start=html.indexOf("$('mapSelect').onchange=");
+ const end=html.indexOf("$('layerSelect').onchange=",start);
+ const handler=html.slice(start,end);
+ const clear=handler.indexOf('selectedPointIds.clear()');
+ const refresh=handler.indexOf('refreshBulkPointControls()');
+ const render=handler.indexOf('list()');
+ assert.ok(clear>=0&&refresh>clear&&render>refresh,'clear old-map selection and refresh bulk controls before rendering the destination map');
+});
