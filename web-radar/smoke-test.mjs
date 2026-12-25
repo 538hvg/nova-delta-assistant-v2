@@ -57,7 +57,7 @@ const restoreStart=html.indexOf('async function restoreLocalDraft(');
 const restoreEnd=html.indexOf('\nfunction ',restoreStart);
 assert.ok(restoreStart>=0,'local draft restore handler must exist');
 const restoreHandler=html.slice(restoreStart,restoreEnd>restoreStart?restoreEnd:restoreStart+12000);
-assert.match(restoreHandler,/catch\(error\)\{\$\('syncStatus'\)\.textContent=.*return true\}/,'local draft read failures must fail closed instead of allowing the remote snapshot to overwrite un-restored local edits');
+assert.match(restoreHandler,/catch\(error\)\{draftRestoreBlocked=true;\$\('syncStatus'\)\.textContent=.*return true\}/,'local draft read failures must fail closed instead of allowing the remote snapshot to overwrite un-restored local edits');
 assert.match(restoreHandler,/draftRestoreBlocked=true/,'uncertain local draft reads must keep later SSE and reconnect snapshots from overwriting the workspace');
 assert.ok(html.includes('conflictBlocked||draftRestoreBlocked'),'remote state events must be ignored while local draft restoration is blocked');
 assert.ok(html.includes('conflictBlocked:conflictBlocked||draftRestoreBlocked'),'reconnect snapshots must respect the local draft restore block');
