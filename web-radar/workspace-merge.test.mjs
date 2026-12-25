@@ -473,3 +473,26 @@ test('visited marks are not carried across different raid sessions',()=>{
   assert.deepEqual(merged.route,['new-loot','new-exit']);
   assert.deepEqual(merged.routePath,['new-loot','new-exit']);
 });
+
+
+test('remote workspace merge never combines route nodes or edges across replaced base-map identities',()=>{
+  const makeGraph=(imageKey,updatedAt,nodeIds,edgeId)=>{
+    const nodes=nodeIds.map((id,index)=>({id,x:index?0.6:0.1,y:0.2,layerId:'',
+      coordinateImageKey:imageKey,source:'manual-verified',updatedAt}));
+    return {schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',
+      coordinateImageKeys:{'':imageKey},nodes,
+      edges:[{id:edgeId,from:nodeIds[0],to:nodeIds[1],kind:'walk',verified:true,cost:0.5,updatedAt}],
+      updatedAt};
+  };
+  const oldGraph=makeGraph('base:old',[].length+100,['old-a','old-b'],'old-edge');
+  const newGraph=makeGraph('base:new',200,['new-a','new-b'],'new-edge');
+  const local={map:'零号大坝',maps:{'零号大坝':{points:[
+    ...oldGraph.nodes.map(node=>({id:node.id,updatedAt:100})),
+    ...newGraph.nodes.map(node=>({id:node.id,updatedAt:200}))
+  ],routeGraphs:[oldGraph]}}};
+  const remote={map:'零号大坝',maps:{'零号大坝':{points:local.maps['零号大坝'].points,routeGraphs:[newGraph]}}};
+  const merged=mergeRemotePreservingLocalMaps(local,remote,['零号大坝']).maps['零号大坝'].routeGraphs[0];
+  assert.deepEqual(merged.coordinateImageKeys,{'':'base:new'});
+  assert.deepEqual(merged.nodes.map(node=>node.id),['new-a','new-b']);
+  assert.deepEqual(merged.edges.map(edge=>edge.id),['new-edge']);
+});
