@@ -46,7 +46,7 @@ assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser works
 assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
 const draftSaveStart=html.indexOf('function queueLocalDraftSave(){');
-const draftSaveEnd=html.indexOf('\\nfunction queueLocalDraftClear',draftSaveStart);
+const draftSaveEnd=html.indexOf('\nfunction queueLocalDraftClear',draftSaveStart);
 assert.ok(draftSaveStart>=0&&draftSaveEnd>draftSaveStart,'local draft save retry handler must remain isolated and testable');
 const draftSaveHandler=html.slice(draftSaveStart,draftSaveEnd);
 assert.match(draftSaveHandler,/draftSaveRetryTimer=setTimeout/,'failed local draft writes must schedule a retry');
