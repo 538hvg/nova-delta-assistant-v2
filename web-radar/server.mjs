@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { validateLayerManifest } from './layer-manifest-validation.mjs';
 import { acceptTelemetryUpdate } from './telemetry-ordering.mjs';
+import { inspectImageAsset } from './asset-integrity.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8787);
@@ -298,14 +299,14 @@ const server = http.createServer(async (req,res)=>{
       try {
         const stat = fs.statSync(assetPath);
         if (!stat.isFile()) throw new Error('Basemap asset is not a regular file');
-        const digest = crypto.createHash('sha256').update(fs.readFileSync(assetPath)).digest('hex');
-        const hasExpectedHash = typeof entry?.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(entry.sha256);
-        const integrity = hasExpectedHash && digest === entry.sha256.toLowerCase();
+        const inspected = inspectImageAsset(fs.readFileSync(assetPath), filename, entry || {});
+        const integrity = inspected.integrity;
+        const hashPinned = typeof entry?.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(entry.sha256);
+        const integrityStatus = !hashPinned ? 'unverified' : (!inspected.sizeMatches || !inspected.hashMatches ? 'mismatch' : 'verified');
         return {
           name, path:'/maps/' + filename, available:integrity,
-          integrity:integrity?'verified':(hasExpectedHash?'mismatch':'unverified'),
-          bytes:stat.size, width:entry?.width ?? null, height:entry?.height ?? null,
-          sha256:digest
+          integrity:integrityStatus, bytes:stat.size,
+          width:inspected.width, height:inspected.height, sha256:inspected.sha256
         };
       } catch {
         return {name, path:'/maps/' + filename, available:false, integrity:'missing-or-invalid', bytes:0, width:entry?.width ?? null, height:entry?.height ?? null, sha256:null};
@@ -321,9 +322,11 @@ const server = http.createServer(async (req,res)=>{
       try {
         const stat = fs.statSync(assetPath);
         if (!safe || !stat.isFile()) throw new Error('Layer asset is not a regular file');
-        const digest = crypto.createHash('sha256').update(fs.readFileSync(assetPath)).digest('hex');
-        const integrity = typeof layer.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(layer.sha256) && digest === layer.sha256.toLowerCase();
-        return {id:layer.id,map:layer.map,path:layer.image,available:integrity,integrity:integrity?'verified':'mismatch',bytes:stat.size,width:layer.width,height:layer.height,sha256:digest,calibration:layer.calibration};
+        const inspected = inspectImageAsset(fs.readFileSync(assetPath), filename, layer);
+        const integrity = inspected.integrity;
+        const hashPinned = typeof layer.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(layer.sha256);
+        const integrityStatus = !hashPinned ? 'unverified' : (!inspected.sizeMatches || !inspected.hashMatches ? 'mismatch' : 'verified');
+        return {id:layer.id,map:layer.map,path:layer.image,available:integrity,integrity:integrityStatus,bytes:stat.size,width:inspected.width,height:inspected.height,sha256:inspected.sha256,calibration:layer.calibration};
       } catch {
         return {id:layer.id,map:layer.map,path:layer.image,available:false,integrity:'missing-or-invalid',bytes:0,width:layer.width,height:layer.height,sha256:null,calibration:layer.calibration};
       }
