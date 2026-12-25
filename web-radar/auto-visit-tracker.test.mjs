@@ -124,3 +124,12 @@ test('duplicate eligible point IDs cannot be auto-marked as one visit',()=>{
       'duplicate IDs make the target identity ambiguous even when one copy is nearer');
   }
 });
+
+test('an extraction can never be auto-marked visited, even if misconfigured as eligible',()=>{
+  const tracker=create();
+  const extraction={...points[2],autoVisitEligible:true};
+  for(const at of [1000,1200,1400,1600,1800,2000,2200]){
+    assert.deepEqual(tracker.observe(player(at),[extraction],[],at),[],
+      'the selected extraction must remain a route endpoint, never an auto-visited loot objective');
+  }
+});
