@@ -99,6 +99,27 @@ test('remote newer edit wins for the same point ID',()=>{
   assert.equal(result.points[0].name,'remote edit');
 });
 
+test('equal-time floor transition conflicts resolve identically in either merge direction',()=>{
+  const make=(label)=>({map:'零号大坝',maps:{'零号大坝':{
+    points:[{id:'a'},{id:'b'}],
+    transitions:[{id:'same-transition',from:'a',to:'b',updatedAt:500,label}]
+  }}});
+  const a=make('local'),b=make('remote');
+  const ab=mergeRemotePreservingLocalMaps(a,b,['零号大坝']).maps['零号大坝'].transitions;
+  const ba=mergeRemotePreservingLocalMaps(b,a,['零号大坝']).maps['零号大坝'].transitions;
+  assert.deepEqual(ab,ba);
+});
+
+test('equal-time route edge conflicts resolve identically in either merge direction',()=>{
+  const base={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:hash'},
+    nodes:[{id:'a'},{id:'b'}],updatedAt:500};
+  const a={...base,edges:[{id:'same-edge',from:'a',to:'b',kind:'walk',updatedAt:500,label:'local'}]};
+  const b={...base,edges:[{id:'same-edge',from:'a',to:'b',kind:'walk',updatedAt:500,label:'remote'}]};
+  const ab=globalThis.NovaWorkspaceMerge.mergeRouteGraphs([a],[b],new Set(['a','b']),[]);
+  const ba=globalThis.NovaWorkspaceMerge.mergeRouteGraphs([b],[a],new Set(['a','b']),[]);
+  assert.deepEqual(ab,ba);
+});
+
 test('deletion tombstone prevents an older point snapshot from resurrecting',()=>{
   const result=mergePointRecords(
     [],[{id:'deleted',name:'old snapshot',updatedAt:100}],
