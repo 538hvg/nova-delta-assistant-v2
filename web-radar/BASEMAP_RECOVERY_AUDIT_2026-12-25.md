@@ -29,7 +29,11 @@ These are the repository manifest's declared dimensions, not a claim that the co
 
 ## Recovery search
 
-A Library metadata scan for ZIP/JPG/JPEG files did not surface a six-basemap archive or the previously discussed `NOVA_ALL_MAPS.zip`. This is a search result, not proof that no copy exists elsewhere (for example, on the user's Windows desktop).
+- A recursive Library listing returned 86 items and no further page cursor.
+- Among those items, 11 files had a `.jpg` extension. All 11 were materialized and visually inspected; none is one of the six full-map game basemaps.
+- The same inventory contained no ZIP archive, including the previously discussed `NOVA_ALL_MAPS.zip`.
+- This only rules out the files visible in the current Library inventory. It does not establish that no copy exists on the user's Windows desktop, external storage, or another source folder.
+- The user's earlier local importer report had described six 4096×4096 JPG basemaps in a local `新建文件夹/底图/` folder. Those local files are not currently available to this workspace and cannot be hash-verified from that earlier report alone.
 
 ## Safe next steps
 
