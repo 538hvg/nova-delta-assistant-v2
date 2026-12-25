@@ -484,7 +484,7 @@ test('remote workspace merge never combines route nodes or edges across replaced
       edges:[{id:edgeId,from:nodeIds[0],to:nodeIds[1],kind:'walk',verified:true,cost:0.5,updatedAt}],
       updatedAt};
   };
-  const oldGraph=makeGraph('base:old',[].length+100,['old-a','old-b'],'old-edge');
+  const oldGraph=makeGraph('base:old',100,['old-a','old-b'],'old-edge');
   const newGraph=makeGraph('base:new',200,['new-a','new-b'],'new-edge');
   const local={map:'零号大坝',maps:{'零号大坝':{points:[
     ...oldGraph.nodes.map(node=>({id:node.id,updatedAt:100})),
