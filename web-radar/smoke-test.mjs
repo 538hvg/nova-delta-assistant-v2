@@ -70,7 +70,8 @@ const conflictRecoverySource=await readFile(path.join(root,'sync-conflict-resolu
 assert.ok(conflictRecoverySource.includes('function buildRecoveryDraft(snapshot,draft,expected)')&&conflictRecoverySource.includes('validateSnapshot(snapshot,expected)'),'conflict recovery helper must validate the persisted two-sided snapshot');
 assert.ok(conflictRecoverySource.includes('maps[name]=clone(snapshot.localMaps[name])')&&html.includes('buildRecoveryDraft(conflictDraft,draft'),'conflict recovery must restore the local side even if the ordinary draft write had not completed');
 assert.ok(html.includes('if(conflictBlocked)return'),'incoming remote workspace events must not mutate an unresolved local conflict');
-assert.ok(html.includes('if(generation!==connectGeneration||conflictBlocked||!Number.isSafeInteger(v.revision)'),'reconnect snapshots must not overwrite an unresolved conflict');
+const reconnectGuardSource=await readFile(path.join(root,'sync-retry.js'),'utf8');
+assert.ok(reconnectGuardSource.includes('options.conflictBlocked===true'),'reconnect snapshot helper must reject snapshots while a conflict is unresolved');
 assert.ok(html.includes('id="syncConflictPanel"')&&html.includes('id="syncConflictChoices"'),'same-map conflicts must have a visible resolution panel');
 assert.ok(html.includes('showSyncConflict(conflictSnapshot)')&&html.includes('NovaSyncConflictResolution.buildResolution'),'conflict UI must use the validated local/remote resolver');
 assert.ok(html.includes('findConcurrentRecordConflicts?.(state,remote,dirtyMapNames)')&&html.includes('detectedConflicts:collisions'),'equal-time concurrent edits received over SSE must be backed up and routed to explicit conflict resolution');
