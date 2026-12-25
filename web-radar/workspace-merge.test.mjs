@@ -113,6 +113,13 @@ test('detects overlapping point edits even when device clocks produce different 
     {map:'零号大坝',collection:'points',id:'same-point',kind:'different-time',localUpdatedAt:501,remoteUpdatedAt:900}
   ]);
 });
+test('detects pending route-edge conflicts when device timestamps differ',()=>{
+  const local={maps:{'零号大坝':{pendingRouteGraphEdges:[{map:'零号大坝',mode:'normal',season:'current',edge:{id:'edge-1',from:'A',to:'B',updatedAt:501}}]}}};
+  const remote={maps:{'零号大坝':{pendingRouteGraphEdges:[{map:'零号大坝',mode:'normal',season:'current',edge:{id:'edge-1',from:'A',to:'C',updatedAt:900}}]}}};
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+    {map:'零号大坝',collection:'pendingRouteGraphEdges',id:'edge-1',kind:'different-time',localUpdatedAt:501,remoteUpdatedAt:900}
+  ]);
+});
 test('does not flag timestamp-only changes when record content is unchanged',()=>{
   const local={maps:{'零号大坝':{points:[{id:'same-point',name:'unchanged',updatedAt:501}]}}};
   const remote={maps:{'零号大坝':{points:[{id:'same-point',name:'unchanged',updatedAt:900}]}}};
