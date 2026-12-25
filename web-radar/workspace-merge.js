@@ -5,6 +5,47 @@
     if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+stableRecordKey(value[key])).join(',')+'}';
     return JSON.stringify(value);
   }
+  function findEqualTimeRecordConflicts(local,remote,dirtyMapNames){
+    const conflicts=[];
+    const compare=(map,collection,localItems,remoteItems,idKey='id',stampKey='updatedAt')=>{
+      const right=new Map((Array.isArray(remoteItems)?remoteItems:[]).filter(item=>item&&typeof item[idKey]==='string'&&item[idKey]).map(item=>[item[idKey],item]));
+      for(const item of Array.isArray(localItems)?localItems:[]){
+        if(!item||typeof item[idKey]!=='string'||!item[idKey])continue;
+        const other=right.get(item[idKey]);
+        if(!other||!Number.isFinite(item[stampKey])||!Number.isFinite(other[stampKey])||item[stampKey]!==other[stampKey])continue;
+        if(stableRecordKey(item)!==stableRecordKey(other))conflicts.push({map,collection,id:item[idKey],updatedAt:item[stampKey]});
+      }
+    };
+    for(const name of dirtyMapNames||[]){
+      const a=local?.maps?.[name],b=remote?.maps?.[name];
+      if(!a||!b)continue;
+      compare(name,'points',a.points,b.points);
+      compare(name,'pointTombstones',a.pointTombstones,b.pointTombstones,'id','deletedAt');
+      compare(name,'transitions',a.transitions,b.transitions);
+      compare(name,'transitionTombstones',a.transitionTombstones,b.transitionTombstones,'id','deletedAt');
+      compare(name,'raidExitHistory',a.raidExitHistory,b.raidExitHistory,'raidId','recordedAt');
+      const graphs=new Map((Array.isArray(b.routeGraphs)?b.routeGraphs:[]).map(graph=>[graphIdentity(graph),graph]));
+      for(const graph of Array.isArray(a.routeGraphs)?a.routeGraphs:[]){
+        const other=graphs.get(graphIdentity(graph));
+        if(!other)continue;
+        compare(name,'routeGraph.nodes',graph.nodes,other.nodes);
+        compare(name,'routeGraph.edges',graph.edges,other.edges);
+        compare(name,'routeGraph.edgeTombstones',graph.edgeTombstones,other.edgeTombstones,'id','deletedAt');
+      }
+      const pendingKey=item=>item?.map+'::'+item?.mode+'::'+item?.season;
+      const pendingMaps=new Map();
+      for(const item of Array.isArray(b.pendingRouteGraphEdges)?b.pendingRouteGraphEdges:[]){
+        const key=pendingKey(item)+'::'+item?.edge?.id;
+        pendingMaps.set(key,item?.edge);
+      }
+      for(const item of Array.isArray(a.pendingRouteGraphEdges)?a.pendingRouteGraphEdges:[]){
+        const key=pendingKey(item)+'::'+item?.edge?.id,other=pendingMaps.get(key),edge=item?.edge;
+        if(edge&&other&&Number.isFinite(edge.updatedAt)&&edge.updatedAt===other.updatedAt&&stableRecordKey(edge)!==stableRecordKey(other))
+          conflicts.push({map:name,collection:'pendingRouteGraphEdges',id:edge.id,updatedAt:edge.updatedAt});
+      }
+    }
+    return conflicts;
+  }
   function mergeRaidExitHistory(localHistory,remoteHistory){
     const byRaidId=new Map();
     for(const item of [...(Array.isArray(remoteHistory)?remoteHistory:[]),...(Array.isArray(localHistory)?localHistory:[])]){
@@ -178,5 +219,5 @@
     const activeMapIsDirty=Array.from(dirtyMapNames||[]).includes(local.map);
     return {...remote,map:activeMapIsDirty?local.map:remote.map,maps};
   }
-  root.NovaWorkspaceMerge={mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs,mergePendingRouteGraphEdges,chooseRaidSession};
+  root.NovaWorkspaceMerge={findEqualTimeRecordConflicts,mergeRemotePreservingLocalMaps,mergeRaidExitHistory,mergePointRecords,mergeIdentifiedRecords,mergeRouteGraphs,mergePendingRouteGraphEdges,chooseRaidSession};
 })(typeof globalThis!=='undefined'?globalThis:this);
