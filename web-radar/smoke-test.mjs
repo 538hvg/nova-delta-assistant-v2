@@ -53,6 +53,11 @@ assert.match(draftSaveHandler,/draftSaveRetryTimer=setTimeout/,'failed local dra
 assert.match(draftSaveHandler,/localEditVersion===snapshot\.editVersion&&dirtyMapNames\.size/,'draft retries must only write the same still-dirty edit version');
 assert.match(draftSaveHandler,/draftSaveRetryAttempt<5/,'local draft retries must be bounded');
 assert.ok(html.includes('restoreLocalDraft(v.state,{pin,generation})'),'initial sync should restore unsynced edits only for the captured pairing session');
+const restoreStart=html.indexOf('async function restoreLocalDraft(');
+const restoreEnd=html.indexOf('\\nfunction ',restoreStart);
+assert.ok(restoreStart>=0,'local draft restore handler must exist');
+const restoreHandler=html.slice(restoreStart,restoreEnd>restoreStart?restoreEnd:restoreStart+12000);
+assert.match(restoreHandler,/catch\(error\)\{\$\('syncStatus'\)\.textContent=.*return true\}/,'local draft read failures must fail closed instead of allowing the remote snapshot to overwrite un-restored local edits');
 assert.ok(html.includes("window.addEventListener('online'"),'network recovery must trigger a pending workspace sync');
 assert.ok(html.includes('connectRetryTimer=setTimeout'),'failed initial state fetch should retry the first connection automatically');
 assert.ok(html.includes("if(!eventSource){connectRetryAttempt=0;connect();return}"),'network recovery should restart pairing when the initial state fetch failed before SSE opened');
