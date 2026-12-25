@@ -22,7 +22,7 @@ function JpegSize([string]$p){
   $m=[int]$b[$i];$i++;if($m -eq 217 -or $m -eq 218){break};if($m -eq 1 -or ($m -ge 208 -and $m -le 215)){continue}
   if($i+2 -gt $b.Length){break};$n=([int]$b[$i] -shl 8) -bor [int]$b[$i+1]
   if($n -lt 2 -or $i+$n -gt $b.Length){break}
-  if($m -in $sof){return @{width=([int]$b[$i+5] -shl 8) -bor [int]$b[$i+6];height=([int]$b[$i+3] -shl 8) -bor [int]$b[$i+4]}}
+  if($m -in $sof){if($n -lt 7){throw "Invalid JPEG frame header: $p"};return @{width=([int]$b[$i+5] -shl 8) -bor [int]$b[$i+6];height=([int]$b[$i+3] -shl 8) -bor [int]$b[$i+4]}}
   $i+=$n
  };throw "JPEG dimensions not found: $p"
 }
