@@ -99,6 +99,18 @@ test('remote newer edit wins for the same point ID',()=>{
   assert.equal(result.points[0].name,'remote edit');
 });
 
+test('detects equal-time point edits before an SSE merge can silently choose one',()=>{
+  const local={maps:{'零号大坝':{points:[{id:'same-point',name:'本机修改',updatedAt:500}]}}};
+  const remote={maps:{'零号大坝':{points:[{id:'same-point',name:'另一设备修改',updatedAt:500}]}}};
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[
+    {map:'零号大坝',collection:'points',id:'same-point',updatedAt:500}
+  ]);
+});
+test('does not flag independent records or equal records as concurrent conflicts',()=>{
+  const local={maps:{'零号大坝':{points:[{id:'local',name:'A',updatedAt:500},{id:'same',name:'same',updatedAt:500}]}}};
+  const remote={maps:{'零号大坝':{points:[{id:'remote',name:'B',updatedAt:500},{id:'same',name:'same',updatedAt:500}]}}};
+  assert.deepEqual(globalThis.NovaWorkspaceMerge.findEqualTimeRecordConflicts(local,remote,['零号大坝']),[]);
+});
 test('equal-time floor transition conflicts resolve identically in either merge direction',()=>{
   const make=(label)=>({map:'零号大坝',maps:{'零号大坝':{
     points:[{id:'a'},{id:'b'}],
