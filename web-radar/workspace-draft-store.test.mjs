@@ -63,6 +63,56 @@ test('conflict snapshot survives save and reload through the localStorage fallba
   }
 });
 
+test('load returns null when IndexedDB successfully confirms no draft exists', async () => {
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+  const database = {
+    objectStoreNames: { contains() { return true; } },
+    transaction() {
+      const tx = {
+        objectStore() {
+          return {
+            get() {
+              const request = {};
+              queueMicrotask(() => {
+                request.result = undefined;
+                request.onsuccess?.();
+                tx.oncomplete?.();
+              });
+              return request;
+            }
+          };
+        }
+      };
+      return tx;
+    }
+  };
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: {
+    open() {
+      const request = {};
+      queueMicrotask(() => {
+        request.result = database;
+        request.onsuccess?.();
+      });
+      return request;
+    }
+  }});
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem() { return null; }
+  }});
+  try {
+    assert.equal(
+      await globalThis.NovaWorkspaceDraftStore.load('server:http://localhost:8787:12345678'),
+      null
+    );
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'localStorage', previousStorage);
+    else delete globalThis.localStorage;
+    if (previousIndexedDB) Object.defineProperty(globalThis, 'indexedDB', previousIndexedDB);
+    else delete globalThis.indexedDB;
+  }
+});
+
 test('load fails closed when IndexedDB errors and fallback has no copy', async () => {
   const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
