@@ -73,7 +73,7 @@ assert.ok(html.includes('if(conflictBlocked)return'),'incoming remote workspace 
 assert.ok(html.includes('if(generation!==connectGeneration||conflictBlocked||!Number.isSafeInteger(v.revision)'),'reconnect snapshots must not overwrite an unresolved conflict');
 assert.ok(html.includes('id="syncConflictPanel"')&&html.includes('id="syncConflictChoices"'),'same-map conflicts must have a visible resolution panel');
 assert.ok(html.includes('showSyncConflict(conflictSnapshot)')&&html.includes('NovaSyncConflictResolution.buildResolution'),'conflict UI must use the validated local/remote resolver');
-assert.ok(html.includes('findEqualTimeRecordConflicts(state,remote,dirtyMapNames)')&&html.includes('detectedConflicts:collisions'),'equal-time concurrent edits received over SSE must be backed up and routed to explicit conflict resolution');
+assert.ok(html.includes('findEqualTimeRecordConflicts?.(state,remote,dirtyMapNames)')&&html.includes('detectedConflicts:collisions'),'equal-time concurrent edits received over SSE must be backed up and routed to explicit conflict resolution');
 assert.ok(html.includes('isConflictSessionCurrent()')&&html.includes('localEditVersion!==snapshot.editVersion'),'asynchronous conflict backup and resolution must be bound to the active room and unchanged local edit version');
 assert.ok(html.includes('id="resolveSyncConflict"')&&html.includes('id="keepSyncConflict"'),'conflict resolution and defer actions must both be available');
 assert.ok(html.includes('select.required=true')&&html.includes('placeholder.disabled=true'),'each conflicted map must require an explicit local/remote choice before confirmation');
