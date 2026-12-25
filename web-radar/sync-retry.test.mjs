@@ -71,3 +71,26 @@ test('EventSource reconnect fetch uses the guarded snapshot path and preserves d
   assert.match(handler, /applyRemotePreservingLocalEdits\(v\.state,v\.revision\)/);
   assert.match(handler, /conflictBlocked/);
 });
+
+test('reconnect replayed telemetry is gated by source-loss ordering and freshness', () => {
+  const start = html.indexOf('eventSource.onmessage=e=>');
+  const end = html.indexOf('eventSource.onopen=()=>', start);
+  assert.ok(start >= 0 && end > start);
+  const handler = html.slice(start, end);
+  assert.match(handler, /isTelemetryAfterSourceLoss\(v,telemetryLosses\.get\(v\.sourceId\)\)/);
+  assert.match(handler, /isFreshTelemetry\(v,/);
+  assert.match(handler, /shouldAcceptTelemetrySource\(v,state\.player,Date\.now\(\),1800\)/);
+  assert.match(handler, /v\.type==='telemetry_lost'/);
+  assert.match(handler, /telemetryLosses\.set\(v\.sourceId/);
+});
+
+test('reconnect retry delays are bounded and invalid attempts stop retrying', () => {
+  const retry = globalThis.NovaSyncRetry;
+  assert.deepEqual(
+    [1, 2, 3, 4, 5].map(attempt => retry.delayForAttempt(attempt)),
+    [1000, 2000, 4000, 8000, 16000]
+  );
+  assert.equal(retry.delayForAttempt(0), null);
+  assert.equal(retry.delayForAttempt(6), null);
+  assert.equal(retry.delayForAttempt(Number.NaN), null);
+});
