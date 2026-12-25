@@ -58,6 +58,19 @@ test('a tracking gap restarts the dwell window',()=>{
   assert.deepEqual(tracker.observe(player(3600),points,[],3600),['loot'],'the dwell timer restarts after the tracking gap');
 });
 
+test('stale telemetry interrupts auto-visit dwell and recovery starts a fresh window',()=>{
+  const tracker=create();
+  for(const at of [1000,1200,1400]) assert.deepEqual(tracker.observe(player(at),points,[],at),[]);
+  assert.deepEqual(tracker.observe(player(1600),points,[],4001),[],
+    'a stale frame must clear the in-progress candidate');
+  for(const at of [4200,4400,4600,4800,5000,5200]){
+    assert.deepEqual(tracker.observe(player(at),points,[],at),[],
+      'fresh recovery frames must not inherit the pre-loss dwell timer');
+  }
+  assert.deepEqual(tracker.observe(player(5400),points,[],5400),['loot'],
+    'only a complete new dwell window may confirm the visit');
+});
+
 test('auto visit only considers explicitly eligible individual points',()=>{
   const tracker=create();
   const ineligible=points.map(p=>({...p,autoVisitEligible:false}));
