@@ -20,6 +20,12 @@ assert.match(html, /async function loadLayerManifest\(\)\{layerAssetStatus=new M
   'layer status must be cleared before a refresh so stale availability cannot authorize an image');
 assert.match(html, /async function refreshMapAssetStatus\(\)\{mapAssetStatus=new Map\(\);try\{/,
   'basemap status must be cleared before a refresh so stale availability cannot authorize an image');
+assert.match(html, /async function refreshMapAssetStatus\(\)\{const generation=\+\+mapAssetRefreshGeneration;/,
+  'overlapping basemap refreshes must receive distinct generations');
+assert.match(html, /if\(generation!==mapAssetRefreshGeneration\)return;/,
+  'late basemap responses must not overwrite the newest integrity status');
+assert.match(html, /async function loadLayerManifest\(\)\{const generation=\+\+layerManifestRefreshGeneration;/,
+  'overlapping layer-manifest refreshes must receive distinct generations');
 
 const mapGate = loader.indexOf('if(bundledMap){');
 assert.ok(mapGate >= 0, 'bundled default basemaps must consult the server asset status');
