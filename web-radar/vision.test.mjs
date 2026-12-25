@@ -345,6 +345,21 @@ test('position filter requires a newer frame to confirm reacquisition after a ga
   assert.equal(confirmed.confirmed,true);
 });
 
+test('position filter discards a pending reacquisition candidate after invalid telemetry',()=>{
+  const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,maxGapMs:1000});
+  assert.equal(filter.update({x:.2,y:.2,timestamp:1000}).accepted,true);
+  const pending=filter.update({x:.8,y:.8,timestamp:2200});
+  assert.equal(pending.reason,'reacquire-pending');
+  assert.equal(filter.update({x:1.2,y:.8,timestamp:2300}),null,'out-of-range telemetry must be rejected');
+  const firstFresh=filter.update({x:.81,y:.8,timestamp:2380});
+  assert.equal(firstFresh.accepted,false,'a sample after invalid telemetry must not confirm the pre-error candidate');
+  assert.equal(firstFresh.reason,'reacquire-pending');
+  const confirmed=filter.update({x:.82,y:.8,timestamp:2560});
+  assert.equal(confirmed.accepted,true);
+  assert.equal(confirmed.confirmed,true);
+  assert.equal(confirmed.x,.82);
+});
+
 test('position filter confirms a sustained relocation and resets after signal loss',()=>{
   const filter=globalThis.NovaMinimapVision.createPositionFilter({maxStep:.12,confirmRadius:.05,alpha:.5});
   filter.update({x:.2,y:.2,timestamp:1000});
