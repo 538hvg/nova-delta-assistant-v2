@@ -106,3 +106,13 @@ test('recaptures a deferred graph edge when a restored endpoint is deleted again
  const purged=purgePointRelations(map,'a');
  assert.deepEqual(purged.pendingRouteGraphEdges,[]);
 });
+
+test('stale image identity blocks restoration of the point and all its captured graph edges',()=>{
+ const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'new-image'},nodes:[{id:'b',x:.5,y:.5,layerId:'',coordinateImageKey:'new-image'}],edges:[],edgeTombstones:[]};
+ const map={points:[{id:'a'},{id:'b'}],routeGraphs:[graph],pendingRouteGraphEdges:[]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'old-image'},edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}]}]};
+ const restored=restorePointRelations({map,point:{id:'a'},relations});
+ assert.deepEqual(restored.routeGraphs[0].nodes.map(node=>node.id),['b']);
+ assert.deepEqual(restored.routeGraphs[0].edges,[]);
+ assert.deepEqual(restored.pendingRouteGraphEdges,[],'stale graph edges must not be deferred for a future accidental match');
+});
