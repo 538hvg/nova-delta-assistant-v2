@@ -41,10 +41,10 @@ test('conflict resolution is bound to its original room and connection generatio
 
 test('choosing remote cannot clear a newer local draft created while cleanup awaits storage',()=>{
  const start=html.indexOf("$('resolveSyncConflict').onclick=async()=>{");
- const end=html.indexOf("\\nasync function restoreLocalDraft",start);
+ const end=html.indexOf("\nasync function restoreLocalDraft",start);
  const handler=html.slice(start,end);
  assert.match(handler,/const clearVersion=localEditVersion,draftKey=/);
- assert.ok((handler.match(/localEditVersion!==clearVersion\\|\\|dirtyMapNames\\.size\\|\\|activeConflictSnapshot!==null/g)||[]).length>=2);
- assert.match(handler,/const pendingDraft=await window\\.NovaWorkspaceDraftStore\\?\\.load\\(draftKey\\)/);
- assert.match(handler,/clear\\(draftKey,\\{pin:session\\.pin,savedAt:pendingDraft\\.savedAt,editVersion:pendingDraft\\.editVersion\\}\\)/);
+ assert.ok((handler.match(/localEditVersion!==clearVersion\|\|dirtyMapNames\.size\|\|activeConflictSnapshot!==null/g)||[]).length>=2);
+ assert.match(handler,/const pendingDraft=await window\.NovaWorkspaceDraftStore\?\.load\(draftKey\)/);
+ assert.match(handler,/clear\(draftKey,\{pin:session\.pin,savedAt:pendingDraft\.savedAt,editVersion:pendingDraft\.editVersion\}\)/);
 });
