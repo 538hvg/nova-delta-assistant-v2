@@ -514,6 +514,14 @@ function loadImage(){
   fallback.onerror=()=>fail('默认全图与总览图均无法加载');
   fallback.src=overview.image;
  };
+ if(layer){
+  const asset=layerAssetStatus.get(layer.id);
+  if(asset?.available!==true){
+   const reason=asset?.integrity==='mismatch'?'服务器检测到图片哈希、尺寸或真实编码不匹配':asset?.integrity==='unverified'?'服务器尚未完成图片完整性核验':'服务器未确认该楼层图片已部署且通过完整性核验';
+   fail(reason+'（'+layer.building+' '+layer.floor+'）');
+   return;
+  }
+ }
  if(src){
   const im=new Image();
   im.onload=()=>finish(im,layer,null);
