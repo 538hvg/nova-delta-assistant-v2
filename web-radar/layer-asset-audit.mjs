@@ -7,8 +7,8 @@ import { imageDimensions, assertImageExtensionMatchesFormat } from './layer-imag
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const manifestPath = path.join(ROOT, 'maps', 'layers.manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.layers) || !manifest.layers.length) {
-  throw new Error('Invalid layer manifest: expected schemaVersion 1 and a non-empty layers array');
+if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.layers) || manifest.layers.length !== 24) {
+  throw new Error(`Invalid layer manifest: expected schemaVersion 1 and exactly 24 layers, found ${Array.isArray(manifest.layers) ? manifest.layers.length : 'non-array'}`);
 }
 const maps = new Set(['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
 const ids = new Set(), images = new Set();
