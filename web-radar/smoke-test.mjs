@@ -74,6 +74,7 @@ assert.ok(html.includes('if(generation!==connectGeneration||conflictBlocked||!Nu
 assert.ok(html.includes('id="syncConflictPanel"')&&html.includes('id="syncConflictChoices"'),'same-map conflicts must have a visible resolution panel');
 assert.ok(html.includes('showSyncConflict(conflictSnapshot)')&&html.includes('NovaSyncConflictResolution.buildResolution'),'conflict UI must use the validated local/remote resolver');
 assert.ok(html.includes('findEqualTimeRecordConflicts(state,remote,dirtyMapNames)')&&html.includes('detectedConflicts:collisions'),'equal-time concurrent edits received over SSE must be backed up and routed to explicit conflict resolution');
+assert.ok(html.includes('isConflictSessionCurrent()')&&html.includes('localEditVersion!==snapshot.editVersion'),'asynchronous conflict backup and resolution must be bound to the active room and unchanged local edit version');
 assert.ok(html.includes('id="resolveSyncConflict"')&&html.includes('id="keepSyncConflict"'),'conflict resolution and defer actions must both be available');
 assert.ok(html.includes('select.required=true')&&html.includes('placeholder.disabled=true'),'each conflicted map must require an explicit local/remote choice before confirmation');
 assert.ok(html.includes('function updateConflictResolveButton()')&&html.includes('select.addEventListener(\'change\',updateConflictResolveButton)')&&html.includes('selects.some(select=>!select.value)'),'conflict confirmation must stay disabled until every map has a choice');
