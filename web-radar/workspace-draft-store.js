@@ -46,7 +46,7 @@
     if(root.indexedDB){
       try{
         const value=await runTransaction('readonly',store=>store.get(key));
-        if(value!==undefined)return value;
+        if(value!==undefined&&value!==null)return value;
       }catch(error){indexedDbError=error}
     }
     if(!root.localStorage){
