@@ -29,7 +29,7 @@ The supplied `NOVA_MAP_ASSETS.zip` was inspected directly before running the Win
 - ZIP contains exactly the expected `AI超清4x/底图/` and `AI超清4x/楼层图/` directories.
 - Six basemap files are JPEG-encoded and each is 4096×4096.
 - All 24 floor files have PNG signatures despite their `.jpg` filenames; all 24 names match the current 24-layer manifest's expected source-name mapping.
-- Floor source dimensions were read from PNG headers and range from 979×2407 to 2407×979 (individual dimensions are retained by the importer, not normalized).
+- Floor source dimensions were read from PNG headers and range from 1199×979 to 2407×1966 (individual dimensions are retained by the importer, not normalized).
 - The archive itself contains 30 image files and no additional unregistered images.
 
 This is an archive preflight only. The Windows PowerShell importer has not yet been executed on the user's machine, the 30 binaries are not yet committed to the repository, and all floor calibration remains PENDING.
