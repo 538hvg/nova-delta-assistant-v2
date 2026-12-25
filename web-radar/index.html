@@ -678,8 +678,17 @@ $('resolveSyncConflict').onclick=async()=>{
   refreshLayerOptions();refreshMapAssetStatus();refreshCalibrationStatus();loadImage();list();draw();
   if(dirtyMapNames.size){scheduleSync()}
   else{
-   await window.NovaWorkspaceDraftStore?.clear('server:'+session.origin+':'+session.pin);
-   if(!isSessionCurrent())return;
+   const clearVersion=localEditVersion,draftKey='server:'+session.origin+':'+session.pin;
+   draftWriteQueue=draftWriteQueue.catch(()=>{}).then(async()=>{
+    if(!isSessionCurrent()||localEditVersion!==clearVersion||dirtyMapNames.size||activeConflictSnapshot!==null)return false;
+    const pendingDraft=await window.NovaWorkspaceDraftStore?.load(draftKey);
+    if(!isSessionCurrent()||localEditVersion!==clearVersion||dirtyMapNames.size||activeConflictSnapshot!==null)return false;
+    if(!pendingDraft||pendingDraft.pin!==session.pin||pendingDraft.origin!==session.origin)return true;
+    return window.NovaWorkspaceDraftStore.clear(draftKey,{pin:session.pin,savedAt:pendingDraft.savedAt,editVersion:pendingDraft.editVersion});
+   });
+   const cleared=await draftWriteQueue;
+   if(!isSessionCurrent()||localEditVersion!==clearVersion||dirtyMapNames.size||activeConflictSnapshot!==null)return;
+   if(cleared===false){$('syncStatus').textContent='● 已采用服务器版本；新修改已保留，草稿清理已取消';return;}
    $('syncStatus').textContent='● 已采用服务器版本；冲突已解决';
   }
  }catch(error){
