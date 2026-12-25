@@ -63,6 +63,65 @@ test('conflict snapshot survives save and reload through the localStorage fallba
   }
 });
 
+test('load fails closed when IndexedDB errors and fallback has no copy', async () => {
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: {
+    open() {
+      const request = {};
+      queueMicrotask(() => {
+        request.error = new Error('IndexedDB read denied');
+        request.onerror?.();
+      });
+      return request;
+    }
+  }});
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem() { return null; }
+  }});
+  try {
+    await assert.rejects(
+      globalThis.NovaWorkspaceDraftStore.load('server:http://localhost:8787:12345678'),
+      /IndexedDB草稿读取失败/
+    );
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'localStorage', previousStorage);
+    else delete globalThis.localStorage;
+    if (previousIndexedDB) Object.defineProperty(globalThis, 'indexedDB', previousIndexedDB);
+    else delete globalThis.indexedDB;
+  }
+});
+
+test('load uses a readable fallback copy when IndexedDB errors', async () => {
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
+  const draft = { pin: '12345678', savedAt: 10, editVersion: 2 };
+  Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: {
+    open() {
+      const request = {};
+      queueMicrotask(() => {
+        request.error = new Error('IndexedDB read denied');
+        request.onerror?.();
+      });
+      return request;
+    }
+  }});
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem() { return JSON.stringify(draft); }
+  }});
+  try {
+    assert.deepEqual(
+      await globalThis.NovaWorkspaceDraftStore.load('server:http://localhost:8787:12345678'),
+      draft
+    );
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'localStorage', previousStorage);
+    else delete globalThis.localStorage;
+    if (previousIndexedDB) Object.defineProperty(globalThis, 'indexedDB', previousIndexedDB);
+    else delete globalThis.indexedDB;
+  }
+});
+
 test('conflict backup reports failure when IndexedDB and localStorage are unavailable', async () => {
   const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const previousIndexedDB = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB');
