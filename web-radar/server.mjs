@@ -294,10 +294,22 @@ const server = http.createServer(async (req,res)=>{
   if (url.pathname === '/api/map-assets' && req.method === 'GET') {
     const maps = Object.entries(bundledMapFiles).map(([name, filename]) => {
       const assetPath = path.join(ROOT, 'maps', filename);
+      const entry = mapManifest.maps?.[name];
       try {
         const stat = fs.statSync(assetPath);
-        return {name, path:'/maps/' + filename, available:stat.isFile(), bytes:stat.isFile()?stat.size:0};
-      } catch { return {name, path:'/maps/' + filename, available:false, bytes:0}; }
+        if (!stat.isFile()) throw new Error('Basemap asset is not a regular file');
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(assetPath)).digest('hex');
+        const hasExpectedHash = typeof entry?.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(entry.sha256);
+        const integrity = hasExpectedHash && digest === entry.sha256.toLowerCase();
+        return {
+          name, path:'/maps/' + filename, available:integrity,
+          integrity:integrity?'verified':(hasExpectedHash?'mismatch':'unverified'),
+          bytes:stat.size, width:entry?.width ?? null, height:entry?.height ?? null,
+          sha256:digest
+        };
+      } catch {
+        return {name, path:'/maps/' + filename, available:false, integrity:'missing-or-invalid', bytes:0, width:entry?.width ?? null, height:entry?.height ?? null, sha256:null};
+      }
     });
     return send(res,200,{maps,available:maps.filter(item=>item.available).length,total:maps.length});
   }
