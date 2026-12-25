@@ -120,6 +120,8 @@ jobs:
         run: node --test web-radar/point-bulk-edit.test.mjs
       - name: Test point bulk-edit UI wiring
         run: node --test web-radar/point-bulk-edit-ui.test.mjs
+      - name: Test point verification filter UI wiring
+        run: node --test web-radar/point-verification-filter-ui.test.mjs
       - name: Check point trash relation helper syntax
         run: node --check web-radar/point-trash.js
       - name: Test point trash relation restoration
