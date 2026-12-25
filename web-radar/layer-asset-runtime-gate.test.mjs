@@ -18,7 +18,7 @@ assert.match(loader, /fail\(reason\+/,
 
 assert.match(html, /async function loadLayerManifest\(\)\{layerAssetStatus=new Map\(\);try\{/,
   'layer status must be cleared before a refresh so stale availability cannot authorize an image');
-assert.match(html, /async function refreshMapAssetStatus\(\)\{mapAssetStatus=new Map\(\);try\{/,
+assert.match(html, /async function refreshMapAssetStatus\(\)\{const generation=\+\+mapAssetRefreshGeneration;mapAssetStatus=new Map\(\);try\{/,
   'basemap status must be cleared before a refresh so stale availability cannot authorize an image');
 assert.match(html, /async function refreshMapAssetStatus\(\)\{const generation=\+\+mapAssetRefreshGeneration;/,
   'overlapping basemap refreshes must receive distinct generations');
