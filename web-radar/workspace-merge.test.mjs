@@ -496,3 +496,25 @@ test('remote workspace merge never combines route nodes or edges across replaced
   assert.deepEqual(merged.nodes.map(node=>node.id),['new-a','new-b']);
   assert.deepEqual(merged.edges.map(edge=>edge.id),['new-edge']);
 });
+
+
+test('drops route graph nodes whose merged point coordinates or image identity changed',()=>{
+  const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'base:new'},
+    nodes:[
+      {id:'moved',x:.1,y:.1,layerId:'',coordinateImageKey:'base:new',updatedAt:100},
+      {id:'reimaged',x:.2,y:.2,layerId:'',coordinateImageKey:'base:old',updatedAt:100},
+      {id:'valid',x:.3,y:.3,layerId:'',coordinateImageKey:'base:new',updatedAt:100}
+    ],edges:[
+      {id:'stale-move',from:'moved',to:'valid',updatedAt:100},
+      {id:'stale-image',from:'reimaged',to:'valid',updatedAt:100},
+      {id:'valid-edge',from:'valid',to:'valid',updatedAt:100}
+    ]};
+  const points=[
+    {id:'moved',x:.15,y:.1,layerId:'',coordinateImageKey:'base:new'},
+    {id:'reimaged',x:.2,y:.2,layerId:'',coordinateImageKey:'base:new'},
+    {id:'valid',x:.3,y:.3,layerId:'',coordinateImageKey:'base:new'}
+  ];
+  const merged=globalThis.NovaWorkspaceMerge.mergeRouteGraphs([graph],[],new Set(points.map(point=>point.id)),[],points)[0];
+  assert.deepEqual(merged.nodes.map(node=>node.id),['valid']);
+  assert.deepEqual(merged.edges,[]);
+});
