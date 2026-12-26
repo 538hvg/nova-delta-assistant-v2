@@ -29,6 +29,18 @@ The browser UI adds **开始语音** and **重播** controls. Speech recognition
 
 The voice UI has passed the repository's JavaScript syntax and existing command-parser CI checks. Real microphone, speech output, and phone-browser behavior have not yet been tested on the target devices. Voice controls do not operate game controls.
 
+## Workspace backup and restore
+
+The editor includes a local **工作区备份 / WORKSPACE BACKUP** panel.
+
+- Export creates a versioned JSON backup with a canonical SHA-256 digest. It includes the six-map workspace, point records, route data, calibration sets, route graphs, local NOVA/radar localStorage entries, and offline conflict-recovery drafts exported from IndexedDB (with the localStorage fallback included).
+- Import validates the backup format, supported version, payload structure, forbidden object keys, size limits, and SHA-256 digest before enabling restore. Restore requires explicit confirmation, imports offline drafts first, then replaces the current workspace and reloads the editor.
+- The JSON backup **does not embed server-side static files** from `maps/` or `maps/layers/`. User-imported map images stored as data URLs inside the workspace are included, but bundled basemaps and registered floor-layer binaries must be backed up separately with the project asset package.
+- A successful JSON integrity check proves that the backup file has not changed relative to its digest; it does not prove that missing map image files are present or calibrated. After restore, check the basemap and floor-layer asset status panels before editing or using coordinates.
+- Keep backup files private: they may contain your locally authored point locations, route notes, and browser workspace state.
+
+CI runs syntax checks for the backup core and UI plus round-trip/tamper/payload-validation tests for the backup format. Browser IndexedDB restore and full server-side map-asset recovery still require a real browser/server test on the target PC.
+
 ## Map assets — verified repository state (2026-12-25)
 
 ### What is actually in this Git branch
