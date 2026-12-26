@@ -41,7 +41,8 @@
     if(!Object.prototype.hasOwnProperty.call(payload,'workspace'))throw new TypeError('备份缺少地图工作区数据');
     if(payload.calibrations!=null&&(typeof payload.calibrations!=='object'||Array.isArray(payload.calibrations)))throw new TypeError('校准数据分区无效');
     if(payload.routeGraphs!=null&&(typeof payload.routeGraphs!=='object'||Array.isArray(payload.routeGraphs)))throw new TypeError('路线图数据分区无效');
-    if(payload.assets!=null&&(typeof payload.assets!=='object'||Array.isArray(payload.assets)))throw new TypeError('素材数据分区无效');\n    if(payload.drafts!=null&&(!Array.isArray(payload.drafts)||payload.drafts.length>5000))throw new TypeError('本机恢复草稿分区无效');
+    if(payload.assets!=null&&(typeof payload.assets!=='object'||Array.isArray(payload.assets)))throw new TypeError('素材数据分区无效');
+    if(payload.drafts!=null&&(!Array.isArray(payload.drafts)||payload.drafts.length>5000))throw new TypeError('本机恢复草稿分区无效');
     return true;
   }
   async function create(payload,options){
