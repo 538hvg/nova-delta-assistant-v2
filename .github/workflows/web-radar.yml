@@ -198,3 +198,10 @@ jobs:
         run: node web-radar/map-asset-audit.mjs
       - name: Test basemap audit strict release gate
         run: node --test web-radar/map-asset-audit.test.mjs
+
+      - name: Check workspace backup core syntax
+        run: node --check web-radar/workspace-backup.js
+      - name: Test workspace backup integrity and payload validation
+        run: node --test web-radar/workspace-backup.test.mjs
+      - name: Check workspace backup UI syntax
+        run: node --check web-radar/workspace-backup-ui.js
