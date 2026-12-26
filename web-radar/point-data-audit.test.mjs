@@ -1,0 +1,259 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const context={};vm.runInNewContext(fs.readFileSync(new URL('./point-data-audit.js',import.meta.url),'utf8'),context);
+const audit=context.NovaPointDataAudit.auditPointCatalog;
+const catalog=JSON.parse(fs.readFileSync(new URL('./data/point-catalog.json',import.meta.url),'utf8'));
+const layers=JSON.parse(fs.readFileSync(new URL('./maps/layers.manifest.json',import.meta.url),'utf8'));
+test('real catalog audit reports six-map coverage without counting external references',()=>{
+ const report=audit(catalog,layers);
+ assert.equal(report.total,18);
+ assert.equal(report.byMap['零号大坝'].total,18);
+ assert.equal(report.byMap['零号大坝'].types.spawn,14);
+ assert.equal(report.byMap['零号大坝'].types.extract,4);
+ assert.deepEqual(Array.from(report.coverage.filter(x=>x.empty),x=>x.map),['长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
+ assert.ok(report.warnings.some(x=>x.includes('社区来源点位')));
+ assert.match(report.disclaimer,/不证明点位真实存在/);
+});
+test('duplicate IDs and out-of-range coordinates are errors',()=>{
+ const point={...catalog.records[0]};
+ const report=audit({...catalog,records:[point,{...point,x:1.1}]},layers);
+ assert.ok(report.errors.some(x=>x.includes('坐标超出')));
+ assert.ok(report.errors.some(x=>x.includes('重复 ID')));
+});
+test('layer references must exist and belong to the same map',()=>{
+ const point={...catalog.records[0],layerId:'not-a-real-layer'};
+ const report=audit({...catalog,records:[point]},layers);
+ assert.ok(report.errors.some(x=>x.includes('楼层 ID 不存在')));
+ const foreign=layers.layers.find(x=>x.map!=='零号大坝');
+ const report2=audit({...catalog,records:[{...catalog.records[0],layerId:foreign.id}]},layers);
+ assert.ok(report2.errors.some(x=>x.includes('楼层 ID 与地图不匹配')));
+});
+test('verified points require image identity; community points remain warnings',()=>{
+ const point={...catalog.records[0],verification:'verified'};
+ const report=audit({...catalog,records:[point]},layers);
+ assert.ok(report.errors.some(x=>x.includes('已实测点位缺少地图图片身份绑定')));
+ assert.ok(report.warnings.some(x=>x.includes('坐标未绑定地图图片身份')));
+});
+test('exact duplicate coordinates are warned, not automatically removed',()=>{
+ const a={...catalog.records[0]},b={...a,id:'another'};
+ const report=audit({...catalog,records:[a,b]},layers);
+ assert.ok(report.warnings.some(x=>x.includes('完全重合')));
+ assert.equal(report.total,2);
+});
+test('unknown maps and malformed records are reported without crashing',()=>{
+ const report=audit({...catalog,records:[null,{...catalog.records[0],map:'未知地图'}]},layers);
+ assert.ok(report.errors.some(x=>x.includes('记录不是对象')));
+ assert.ok(report.errors.some(x=>x.includes('未知地图')));
+});
+test('empty catalog returns coverage warnings for all six maps',()=>{
+ const report=audit({...catalog,records:[]},layers);
+ assert.equal(report.total,0);
+ assert.equal(report.coverage.length,6);
+ assert.equal(report.warningCount>=6,true);
+});
+
+test('editor loads and exposes the six-map point data audit',()=>{
+ const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ assert.ok(html.includes('<script src="/point-data-audit.js"></script>'));
+ assert.ok(html.includes('id="pointDataAudit"'));
+ assert.ok(html.includes('id="runPointDataAudit"'));
+ assert.ok(html.includes('runPointDataAudit();'));
+ assert.ok(html.includes("fetch('/data/point-research-leads.json')"));
+ assert.ok(html.includes('auditResearchLeads(researchLeadDataset)'));
+ assert.ok(html.includes('function renderResearchLeadReviewList()'));
+ assert.ok(html.includes("source.url.startsWith('https://')"));
+ assert.ok(html.includes("link.rel='noopener noreferrer'"));
+ assert.ok(html.includes('S12来源时效'));
+ assert.ok(html.includes('来源时效：旧赛季'));
+ assert.ok(html.includes('freshnessByLead'));
+ assert.ok(html.includes('resourceResearchCoverage'));
+ assert.ok(html.includes('当前线索缺口'));
+ assert.ok(html.includes('verificationByLead'));
+ assert.ok(html.includes('tag.textContent=verification.stage'));
+ assert.ok(html.includes('实测步骤：'));
+ assert.ok(html.includes('id="researchLeadCategoryFilter"'));
+ assert.ok(html.includes('id="researchLeadStageFilter"'));
+ assert.ok(html.includes('id="researchLeadSearch"'));
+ assert.ok(html.includes('id="researchLeadFilterStatus"'));
+ assert.ok(html.includes("$('researchLeadCategoryFilter').onchange=renderResearchLeadReviewList"));
+ assert.ok(html.includes("$('researchLeadStageFilter').onchange=renderResearchLeadReviewList"));
+ assert.ok(html.includes("$('researchLeadSearch').oninput=renderResearchLeadReviewList"));
+ assert.ok(html.includes("const all=state.map==='全部地图'"));
+ assert.ok(html.includes('没有符合筛选条件的研究线索。'));
+
+});
+
+const researchLeads=JSON.parse(fs.readFileSync(new URL('./data/point-research-leads.json',import.meta.url),'utf8'));
+
+const resourceCoverage=JSON.parse(fs.readFileSync(new URL('./data/resource-category-coverage.json',import.meta.url),'utf8'));
+
+test('per-map research summary lead counts match the live categorized lead ledger',()=>{
+ const count=(map,category)=>researchLeads.leads.filter(lead=>lead.map===map&&lead.category===category).length;
+ assert.equal(researchLeads.researchSummary.az3.cardLeads,count('AZ3核电站','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['零号大坝'].cardLeads,count('零号大坝','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['零号大坝'].valuableLeads,count('零号大坝','valuable'));
+ assert.equal(researchLeads.researchSummary.otherMaps['长弓溪谷'].cardLeads,count('长弓溪谷','card'));
+ assert.match(researchLeads.researchSummary.otherMaps['长弓溪谷'].note,/10条线索/);
+ assert.equal(researchLeads.researchSummary.otherMaps['巴克什'].valuableRedLeads,count('巴克什','valuable'));
+ assert.equal(researchLeads.researchSummary.otherMaps['航天基地'].cardLeads,count('航天基地','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['航天基地'].valuableLeads,count('航天基地','valuable'));
+ assert.equal(researchLeads.researchSummary.otherMaps['潮汐监狱'].cardLeads,count('潮汐监狱','card'));
+ assert.equal(researchLeads.researchSummary.otherMaps['潮汐监狱'].valuableLeads,count('潮汐监狱','valuable'));
+});
+test('current research snapshots stay synchronized with the source ledger and category totals',()=>{
+ const actualCategoryCounts=researchLeads.leads.reduce((counts,lead)=>{
+  counts[lead.category]=(counts[lead.category]||0)+1;
+  return counts;
+ },{});
+ assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
+ assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
+ assert.equal(researchLeads.snapshot.sourceCount,137);
+ assert.equal(researchLeads.snapshot.leadCount,200);
+ assert.deepEqual(actualCategoryCounts,{card:79,valuable:89,container:32});
+ assert.equal(resourceCoverage.snapshot.sourceCount,researchLeads.sources.length);
+ assert.equal(resourceCoverage.snapshot.leadCount,researchLeads.leads.length);
+ assert.equal(resourceCoverage.existingDatasetSnapshot.sourceCount,researchLeads.sources.length);
+ assert.equal(resourceCoverage.existingDatasetSnapshot.leadCount,researchLeads.leads.length);
+ assert.deepEqual(resourceCoverage.existingDatasetSnapshot.leadCategoryCounts,actualCategoryCounts);
+});
+test('real six-map research leads retain source links and remain unpositioned',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ assert.equal(report.total,200);
+ assert.equal(report.sourceCount,137);
+ assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
+ assert.equal(report.errors.length,0);
+ assert.ok(report.duplicateUrls.length>0);
+ assert.ok(report.warnings.some(x=>x.includes('不构成独立来源')));
+ assert.equal(report.byMap['零号大坝'].total,30);
+ assert.ok(researchLeads.leads.some(x=>x.id==='zero-card-admin-1f-unspecified-desk'&&x.coordinateStatus==='not-mapped'));
+ const baseline=researchLeads.containerBaselineAudit;
+ assert.equal(baseline.status,'reference-only-not-imported');
+ assert.equal(baseline.maps['长弓溪谷'].containerTypes.length,28);
+ assert.deepEqual(Object.values(baseline.maps['长弓溪谷'].branchCounts),[414,409,418,413]);
+ assert.equal(Object.keys(baseline.maps['长弓溪谷'].typeCounts).length,28);
+ assert.equal(baseline.maps['巴克什'].coordinateImportAllowed,false);
+ assert.equal(baseline.maps['航天基地'].coordinateImportAllowed,false);
+ assert.equal(baseline.maps['AZ3核电站'].coordinateImportAllowed,false);
+ const sumsFor=map=>Object.values(map.typeCounts).reduce((sums,values)=>values.map((value,index)=>sums[index]+value),Array(map.typeCounts[Object.keys(map.typeCounts)[0]].length).fill(0));
+ assert.deepEqual(sumsFor(baseline.maps['长弓溪谷']),Object.values(baseline.maps['长弓溪谷'].branchCounts));
+ assert.deepEqual(sumsFor(baseline.maps['巴克什']),Object.values(baseline.maps['巴克什'].branchCounts));
+ assert.deepEqual(sumsFor(baseline.maps['航天基地']),Object.values(baseline.maps['航天基地'].branchCounts));
+ assert.equal(baseline.maps['巴克什'].containerTypes.length,28);
+ assert.equal(baseline.maps['航天基地'].containerTypes.length,28);
+});
+test('research leads reject coordinate fields and invalid source references',()=>{
+ const bad={...researchLeads,leads:[{...researchLeads.leads[0],x:0.4,sourceIds:['missing-source']}]};
+ const report=context.NovaPointDataAudit.auditResearchLeads(bad);
+ assert.ok(report.errors.some(x=>x.includes('禁止写入坐标字段')));
+ assert.ok(report.errors.some(x=>x.includes('不存在的来源')));
+});
+test('research leads cannot be promoted to verified or mapped POIs',()=>{
+ const bad={...researchLeads,leads:[{...researchLeads.leads[0],verification:'verified',coordinateStatus:'mapped'}]};
+ const report=context.NovaPointDataAudit.auditResearchLeads(bad);
+ assert.ok(report.errors.some(x=>x.includes('不得冒充已核验点位')));
+ assert.ok(report.errors.some(x=>x.includes('不得标记为已定位坐标')));
+});
+
+test('research lead audit exposes source, location, description, and version-conflict review clusters',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ assert.ok(report.duplicateUrls.length>0,'duplicate source URLs must not count as independent sources');
+ assert.ok(report.repeatedAreaFloorGroups.length>0,'same-area/floor leads must be surfaced without merging records');
+ assert.ok(report.repeatedDescriptionGroups.length>0,'repeated generic descriptions must be surfaced for manual review');
+ assert.ok(report.conflictLeads.length>0,'source/version conflicts must remain visible');
+ assert.ok(Object.keys(report.seasonReviewStatuses).length>0,'season review states must be summarized');
+ assert.ok(Array.isArray(report.unresolvedLocationLeads),'incomplete location fields must be explicitly reported');
+ const tideGeneric=report.repeatedDescriptionGroups.find(group=>
+   group.leadIds.filter(id=>id.startsWith('tide-')).length===2);
+ assert.ok(tideGeneric,'the two generic Tide Prison desk descriptions must remain a separate review cluster');
+});
+
+test('source identity audit canonicalizes URLs and never treats same-cluster reports as independent',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ assert.ok(report.canonicalUrlGroups.some(group=>group.sourceIds.includes('cn-official-patch-2026-11-26')&&group.sourceIds.includes('cn-official-patch-2026-12-03')));
+ assert.ok(report.sourceDomainGroups.some(group=>group.domain==='steamcommunity.com'&&group.count>=3));
+ const cluster=report.independenceClusters.find(group=>group.clusterId==='zero-dam-plasma-four-location-reports');
+ assert.ok(cluster);
+ assert.equal(cluster.sourceIds.length,5);
+ assert.equal(cluster.declaredIndependence,'not_established');
+ assert.ok(report.warnings.some(message=>message.includes('独立性尚未建立')));
+});
+
+test('source freshness audit separates pre-S12, S12, undated, and malformed publication dates',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ const freshness=report.sourceFreshnessAudit;
+ assert.equal(freshness.cutoff,'2026-11-05');
+ assert.equal(freshness.season,'S12 微光');
+ assert.equal(freshness.total,researchLeads.sources.length);
+ assert.equal(Object.values(freshness.counts).reduce((sum,value)=>sum+value,0),freshness.total);
+ assert.ok(freshness.counts.preSeason>0,'pre-S12 references must remain identifiable');
+ assert.ok(freshness.counts.undated>0,'undated references must not be silently treated as current');
+ assert.equal(freshness.counts.invalidDate,0,'the live registry should not contain malformed publication dates');
+ assert.equal(freshness.byMap['零号大坝'].leads,30);
+ assert.ok(freshness.leadSourceFreshness.every(item=>item.requiresCurrentReview),
+   'fresh source dates alone must not override each lead\'s explicit review status');
+});
+test('publication date boundary is inclusive for S12 and mixed-age sources remain review-blocked',()=>{
+ const copy=structuredClone(researchLeads);
+ const [oldSource,currentSource,afterSource,unknownSource]=copy.sources;
+ oldSource.publishedAt='2026-11-04';
+ currentSource.publishedAt='2026-11-05';
+ afterSource.publishedAt='2026-11-06';
+ unknownSource.publishedAt='unknown';
+ unknownSource.publicationDateStatus='not_registered';
+ copy.leads[0].sourceIds=[oldSource.id,currentSource.id,afterSource.id,unknownSource.id];
+ const report=context.NovaPointDataAudit.auditResearchLeads(copy);
+ const freshness=report.sourceFreshnessAudit;
+ assert.equal(freshness.sources.find(x=>x.sourceId===oldSource.id).status,'preSeason');
+ assert.equal(freshness.sources.find(x=>x.sourceId===currentSource.id).status,'currentSeason');
+ assert.equal(freshness.sources.find(x=>x.sourceId===afterSource.id).status,'currentSeason');
+ assert.equal(freshness.sources.find(x=>x.sourceId===unknownSource.id).status,'undated');
+ const lead=freshness.leadSourceFreshness.find(x=>x.leadId===copy.leads[0].id);
+ assert.equal(lead.hasMixedSeasonSources,true);
+ assert.equal(lead.requiresCurrentReview,true);
+ assert.equal(lead.counts.preSeason,1);
+ assert.equal(lead.counts.currentSeason,2);
+ assert.equal(lead.counts.undated,1);
+});
+test('missing publication dates are undated, while impossible calendar dates are invalid',()=>{
+ const copy=structuredClone(researchLeads);
+ copy.sources[0].publishedAt=null;
+ copy.sources[1].publishedAt='2026-02-30';
+ const report=context.NovaPointDataAudit.auditResearchLeads(copy);
+ const sources=report.sourceFreshnessAudit.sources;
+ assert.equal(sources.find(x=>x.sourceId===copy.sources[0].id).status,'undated');
+ assert.equal(sources.find(x=>x.sourceId===copy.sources[1].id).status,'invalidDate');
+});
+
+test('six-map resource research coverage reports category gaps without promoting leads to POIs',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ const coverage=report.resourceResearchCoverage;
+ assert.equal(JSON.stringify(coverage.categories),JSON.stringify(['valuable','container','card']));
+ assert.equal(coverage.maps['零号大坝'].total,30);
+ assert.equal(JSON.stringify(coverage.maps['零号大坝'].byCategory),JSON.stringify({valuable:12,container:7,card:11,uncategorized:0}));
+ assert.equal(JSON.stringify(coverage.maps['长弓溪谷'].byCategory),JSON.stringify({valuable:0,container:0,card:10,uncategorized:0}));
+ assert.equal(JSON.stringify(coverage.maps['巴克什'].byCategory),JSON.stringify({valuable:13,container:0,card:1,uncategorized:0}));
+ assert.equal(JSON.stringify(coverage.maps['航天基地'].byCategory),JSON.stringify({valuable:10,container:0,card:8,uncategorized:0}));
+ assert.equal(JSON.stringify(coverage.maps['潮汐监狱'].byCategory),JSON.stringify({valuable:33,container:25,card:20,uncategorized:0}));
+ assert.equal(JSON.stringify(coverage.maps['AZ3核电站'].byCategory),JSON.stringify({valuable:21,container:0,card:29,uncategorized:0}));
+ assert.ok(coverage.gaps.some(gap=>gap.map==='长弓溪谷'&&gap.category==='valuable'));
+ assert.ok(coverage.gaps.some(gap=>gap.map==='AZ3核电站'&&gap.category==='container'));
+ assert.ok(coverage.maps['AZ3核电站'].unmapped===50);
+ assert.match(coverage.disclaimer,/不是正式资源点数量/);
+});
+
+test('field verification queue keeps source trails and never assigns coordinates',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ const queue=report.fieldVerificationQueue;
+ assert.equal(queue.length,researchLeads.leads.length);
+ assert.equal(Object.values(report.verificationQueueCounts).reduce((sum,value)=>sum+value,0),queue.length);
+ const item=queue.find(entry=>entry.leadId==='zero-card-visitor-2f');
+ assert.ok(item);
+ assert.equal(item.map,'零号大坝');
+ assert.equal(item.coordinateStatus,'not-mapped');
+ assert.deepEqual(item.sourceIds,researchLeads.leads.find(lead=>lead.id===item.leadId).sourceIds);
+ assert.ok(item.verificationSteps.length>=5);
+ assert.ok(!Object.hasOwn(item,'x')&&!Object.hasOwn(item,'y'));
+ assert.ok(queue.every(entry=>entry.stage==='resolve_conflict_first'||entry.stage==='complete_location_details'||entry.stage==='candidate_for_current_client_check'||entry.stage==='refresh_historical_sources'));
+});

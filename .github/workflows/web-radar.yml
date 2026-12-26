@@ -1,0 +1,207 @@
+name: Web Radar validation
+on:
+  push:
+    branches: [main, 'feature/**']
+    paths:
+      - 'web-radar/**'
+      - '.github/workflows/web-radar.yml'
+  pull_request:
+    paths:
+      - 'web-radar/**'
+      - '.github/workflows/web-radar.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check workspace merge syntax
+        run: node --check web-radar/workspace-merge.js
+      - name: Test workspace merge conflict-preservation behavior
+        run: node --test web-radar/workspace-merge.test.mjs
+      - name: Check seasonal activity expiry helper
+        run: node --check web-radar/activity-window.js
+      - name: Test seasonal activity start and expiry boundaries
+        run: node --test web-radar/activity-window.test.mjs
+      - name: Check server syntax
+        run: node --check web-radar/server.mjs
+      - name: Check shared route planner syntax
+        run: node --check web-radar/route-planner.js
+      - name: Check route execution progress syntax
+        run: node --check web-radar/route-progress.js
+      - name: Test route execution progress states
+        run: node --test web-radar/route-progress.test.mjs
+      - name: Check automatic visited-point tracker syntax
+        run: node --check web-radar/auto-visit-tracker.js
+      - name: Test confidence-gated automatic visited-point tracking
+        run: node --test web-radar/auto-visit-tracker.test.mjs
+      - name: Check per-raid exit context syntax
+        run: node --check web-radar/raid-exit-context.js
+      - name: Check per-raid spawn-exit history syntax
+        run: node --check web-radar/raid-exit-history.js
+      - name: Test historical spawn-to-exit observations and isolation
+        run: node --test web-radar/raid-exit-history.test.mjs
+      - name: Test per-raid spawn and extraction context
+        run: node --test web-radar/raid-exit-context.test.mjs
+      - name: Run route planner and floor transition tests
+        run: node --test web-radar/route-planner.test.mjs
+      - name: Check walkable route graph syntax
+        run: node --check web-radar/walkable-route-graph.js
+      - name: Test verified walkable graph A* routing
+        run: node --test web-radar/walkable-route-graph.test.mjs
+      - name: Check A* objective path builder syntax
+        run: node --check web-radar/route-path-builder.js
+      - name: Test A* objective path assembly
+        run: node --test web-radar/route-path-builder.test.mjs
+      - name: Check route graph store syntax
+        run: node --check web-radar/route-graph-store.js
+      - name: Test route graph persistence and map/mode/season isolation
+        run: node --test web-radar/route-graph-store.test.mjs
+      - name: Test route graph editor and A* UI wiring
+        run: node --test web-radar/route-graph-ui.test.mjs
+      - name: Check floor transition graph syntax
+        run: node --check web-radar/floor-transition-graph.js
+      - name: Test verified floor transition graph assembly
+        run: node --test web-radar/floor-transition-graph.test.mjs
+      - name: Check map/floor calibration store syntax
+        run: node --check web-radar/calibration-store.js
+      - name: Test calibration image identity invalidation
+        run: node --test web-radar/calibration-store.test.mjs
+      - name: Test draggable calibration anchor editor wiring
+        run: node --test web-radar/calibration-anchor-drag-ui.test.mjs
+      - name: Check local minimap vision syntax
+        run: node --check web-radar/vision.js
+      - name: Check voice command module syntax
+        run: node --check web-radar/voice-command.js
+      - name: Run voice command and speech queue tests
+        run: node --test web-radar/voice-command.test.mjs
+      - name: Check research lead browser UI syntax
+        run: node --check web-radar/research-leads-ui.js
+      - name: Check browser voice UI syntax
+        run: node --check web-radar/voice-ui.js
+      - name: Test browser voice UI commands
+        run: node --test web-radar/voice-ui.test.mjs
+      - name: Check browser audio observer syntax
+        run: node --check web-radar/audio-analysis.js
+      - name: Check local loot observation module syntax
+        run: node --check web-radar/loot-observation.js
+      - name: Test local loot sample dataset integrity
+        run: node --test web-radar/loot-observation.test.mjs
+      - name: Check local loot sample UI syntax
+        run: node --check web-radar/loot-observation-ui.js
+      - name: Test local loot sample UI wiring
+        run: node --test web-radar/loot-observation-ui.test.mjs
+      - name: Check local loot audit syntax
+        run: node --check web-radar/loot-audit.js
+      - name: Test local loot dataset audit
+        run: node --test web-radar/loot-audit.test.mjs
+      - name: Check group-aware loot split syntax
+        run: node --check web-radar/loot-split.js
+      - name: Test duplicate-safe train validation test split
+        run: node --test web-radar/loot-split.test.mjs
+      - name: Test browser audio feature extraction
+        run: node --test web-radar/audio-analysis.test.mjs
+      - name: Check resource coverage summary syntax
+        run: node --check web-radar/resource-coverage.js
+      - name: Test six-map resource coverage summaries
+        run: node --test web-radar/resource-coverage.test.mjs
+      - name: Check point history module syntax
+        run: node --check web-radar/point-history.js
+      - name: Test point edit undo and redo history
+        run: node --test web-radar/point-history.test.mjs
+      - name: Test point editor history and recycle-bin UI wiring
+        run: node --test web-radar/point-history-ui.test.mjs
+      - name: Check safe point bulk-edit module syntax
+        run: node --check web-radar/point-bulk-edit.js
+      - name: Test safe point bulk-edit behavior
+        run: node --test web-radar/point-bulk-edit.test.mjs
+      - name: Test point bulk-edit UI wiring
+        run: node --test web-radar/point-bulk-edit-ui.test.mjs
+      - name: Test point verification filter UI wiring
+        run: node --test web-radar/point-verification-filter-ui.test.mjs
+      - name: Check point trash relation helper syntax
+        run: node --check web-radar/point-trash.js
+      - name: Test point trash relation restoration
+        run: node --test web-radar/point-trash.test.mjs
+      - name: Check point catalog syntax
+        run: node --check web-radar/point-catalog.js
+      - name: Test point catalog import/export and image identity
+        run: node --test web-radar/point-catalog.test.mjs
+      - name: Check point data audit syntax
+        run: node --check web-radar/point-data-audit.js
+      - name: Test six-map point data audit and editor wiring
+        run: node --test web-radar/point-data-audit.test.mjs
+      - name: Check map coordinate guard syntax
+        run: node --check web-radar/map-coordinate-guard.js
+      - name: Test map coordinate readiness guard
+        run: node --test web-radar/map-coordinate-guard.test.mjs
+      - name: Check browser script syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('web-radar/index.html').read_text(encoding='utf-8')
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert len(scripts) == 1, f'Expected one inline application script, found {len(scripts)}'
+          Path('/tmp/nova-radar-app.js').write_text(scripts[0], encoding='utf-8')
+          PY
+          node --check /tmp/nova-radar-app.js
+      - name: Verify required UI and sync endpoints exist
+        run: |
+          grep -Eiq 'NOVA.*WEB RADAR|NOVA Web Radar' web-radar/index.html
+          grep -q 'route-planner.js' web-radar/index.html
+          grep -q "'/api/state'" web-radar/server.mjs
+          grep -q "'/events'" web-radar/server.mjs
+          grep -q 'getDisplayMedia' web-radar/index.html
+          grep -q 'captureCrop' web-radar/index.html
+          grep -q 'PC CAPTURE' web-radar/index.html
+      - name: Test WebP RIFF parser boundaries
+        run: node --test web-radar/webp-container.test.mjs
+      - name: Check floor-layer image format validator syntax
+        run: node --check web-radar/layer-image-format.js
+      - name: Check shared runtime asset integrity validator syntax
+        run: node --check web-radar/asset-integrity.js
+      - name: Test runtime JPEG/PNG asset integrity and dimensions
+        run: node --test web-radar/asset-integrity.test.mjs
+      - name: Test floor-layer runtime asset integrity gate
+        run: node --test web-radar/layer-asset-runtime-gate.test.mjs
+      - name: Test PNG and WebP floor-layer format and extension validation
+        run: node --test web-radar/layer-image-format.test.mjs
+      - name: Audit registered floor-layer assets and source hashes
+        run: node web-radar/layer-asset-audit.mjs
+      - name: Test floor asset audit strict release gate
+        run: node --test web-radar/layer-asset-audit.test.mjs
+      - name: Run local minimap vision tests
+        run: node --test web-radar/vision.test.mjs
+      - name: Run six-map research lead integrity tests
+        run: node --test web-radar/research-leads-validation.test.mjs
+      - name: Validate Zero Dam S12 research ledger safeguards
+        run: node --check web-radar/zero-dam-ledger-validation.mjs && node --test web-radar/zero-dam-ledger-validation.test.mjs
+      - name: Validate six-map resource category coverage checklist
+        run: node --test web-radar/resource-category-coverage.test.mjs
+      - name: Validate six-map raid spawn and extraction audit
+        run: node --test web-radar/raid-spawn-extract-audit.test.mjs
+      - name: Check sync conflict resolution syntax
+        run: node --check web-radar/sync-conflict-resolution.js
+      - name: Test per-map sync conflict resolution
+        run: node --test web-radar/sync-conflict-resolution.test.mjs
+      - name: Test version-safe local draft persistence
+        run: node --check web-radar/workspace-draft-store.js && node --test web-radar/workspace-draft-store.test.mjs
+      - name: Run radar sync and persistence smoke tests
+        run: node web-radar/smoke-test.mjs
+      - name: Audit available basemap assets and declared dimensions
+        run: node web-radar/map-asset-audit.mjs
+      - name: Test basemap audit strict release gate
+        run: node --test web-radar/map-asset-audit.test.mjs
+
+      - name: Check workspace backup core syntax
+        run: node --check web-radar/workspace-backup.js
+      - name: Test workspace backup integrity and payload validation
+        run: node --test web-radar/workspace-backup.test.mjs
+      - name: Check workspace backup UI syntax
+        run: node --check web-radar/workspace-backup-ui.js
