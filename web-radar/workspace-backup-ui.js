@@ -40,7 +40,8 @@ function attach(api){
     calibrations[name]=clone(map.calibrationSets||{});
     routeGraphs[name]=clone(map.routeGraphs||[]);
    }
-   const drafts=await root.NovaWorkspaceDraftStore?.exportAll?.()||[];\n   const payload={workspace,calibrations,routeGraphs,drafts,assets:{policy:'静态底图/楼层素材由服务器资源包管理；本备份保存素材清单与身份绑定，不复制服务器文件。',mapImages:Object.fromEntries(Object.entries(workspace.maps||{}).filter(([,m])=>typeof m.image==='string'&&m.image.startsWith('data:')).map(([name,m])=>[name,m.image]))},metadata:{app:'NOVA Web Radar',mapCount:Object.keys(workspace.maps||{}).length,pointCount:Object.values(workspace.maps||{}).reduce((n,m)=>n+(m.points?.length||0),0),localStorage:storageSnapshot(),createdAt:new Date().toISOString()}};
+   const drafts=await root.NovaWorkspaceDraftStore?.exportAll?.()||[];
+   const payload={workspace,calibrations,routeGraphs,drafts,assets:{policy:'静态底图/楼层素材由服务器资源包管理；本备份保存素材清单与身份绑定，不复制服务器文件。',mapImages:Object.fromEntries(Object.entries(workspace.maps||{}).filter(([,m])=>typeof m.image==='string'&&m.image.startsWith('data:')).map(([name,m])=>[name,m.image]))},metadata:{app:'NOVA Web Radar',mapCount:Object.keys(workspace.maps||{}).length,pointCount:Object.values(workspace.maps||{}).reduce((n,m)=>n+(m.points?.length||0),0),localStorage:storageSnapshot(),createdAt:new Date().toISOString()}};
    const backup=await root.NovaWorkspaceBackup.create(payload,{includeAssets:false});
    download(JSON.stringify(backup,null,2),'NOVA-Workspace-Backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json');
    status('✓ 备份已生成并通过 SHA-256 校验。已包含六图工作区、点位、路线、楼层校准、路网及本机 NOVA 浏览器存储及离线冲突恢复草稿；服务器静态素材需随项目资源包单独保存。');
@@ -68,11 +69,12 @@ function attach(api){
   try{
    validateWorkspace(payload.workspace);
    if(!root.confirm('确定恢复此备份吗？当前六张地图工作区将被备份内容整体替换。建议先导出当前备份。'))return;
+   const restoredDraftCount=await root.NovaWorkspaceDraftStore?.importAll?.(payload.drafts||[])||0;
    api.replaceWorkspace(clone(payload.workspace));
    for(const [key,value] of payload.metadata?.localStorage||[]){
     if(typeof key==='string'&&/^nova/i.test(key)&&typeof value==='string')try{localStorage.setItem(key,value)}catch{}
    }
-   status('✓ 工作区已恢复。页面正在重新载入地图和点位；请确认底图资源仍在项目 maps 目录。');
+   status('✓ 工作区已恢复，离线草稿 '+restoredDraftCount+' 条。页面正在重新载入地图和点位；静态地图素材仍需单独恢复。');
    setTimeout(()=>root.location.reload(),350);
   }catch(error){status('恢复失败：'+(error.message||error),true)}
  });
