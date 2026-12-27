@@ -664,7 +664,7 @@ const calibrationState = { calibrationPairs: [{ sx: 1, sy: 2, tx: .1, ty: .2 }],
 const baseCalibration = calibrationStore.getCalibrationSlot(calibrationState, '', 'sha:base-map');
 assert.equal(baseCalibration.pairs.length, 0, 'legacy calibration without image identity must not migrate');
 const floorOneCalibration = calibrationStore.getCalibrationSlot(calibrationState, 'building-1f', 'sha:floor-1');
-floorOneCalibration.pairs.push({ sx: .3, sy: .4, tx: .3, ty: .4 });
+floorOneCalibration.pairs.push({ sx: .3, sy: .4, tx: .3, ty: .4 }, { sx: .8, sy: .2, tx: .8, ty: .2 }, { sx: .2, sy: .8, tx: .2, ty: .8 });
 floorOneCalibration.transform = { a: 1, b: 0, c: 0, d: 0, e: 1, f: 0, rms: .02, pairs: 3 };
 const floorTwoCalibration = calibrationStore.getCalibrationSlot(calibrationState, 'building-2f', 'sha:floor-2');
 assert.equal(floorTwoCalibration.pairs.length, 0, 'a new floor must start with its own empty calibration');
@@ -673,7 +673,7 @@ assert.equal(calibrationStore.getCalibrationSlot(calibrationState, '', 'sha:base
 const signatureA = JSON.stringify({ image: 'layers/floor-a.webp', width: 1200, height: 800, sha256: 'a'.repeat(64) });
 const signatureB = JSON.stringify({ image: 'layers/floor-a.webp', width: 1200, height: 800, sha256: 'b'.repeat(64) });
 const signedSlot = calibrationStore.getCalibrationSlot(calibrationState, 'signed-floor', signatureA);
-signedSlot.pairs.push({ sx: .4, sy: .5, tx: .4, ty: .5 });
+signedSlot.pairs.push({ sx: .4, sy: .5, tx: .4, ty: .5 }, { sx: .8, sy: .2, tx: .8, ty: .2 }, { sx: .2, sy: .8, tx: .2, ty: .8 });
 signedSlot.transform = { a: 1, b: 0, c: 0, d: 0, e: 1, f: 0, rms: .005, pairs: 3 };
 assert.equal(calibrationStore.getCalibrationSlot(calibrationState, 'signed-floor', signatureA).transform.rms, .005, 'same floor image signature should restore its calibration');
 const changedImageSlot = calibrationStore.getCalibrationSlot(calibrationState, 'signed-floor', signatureB);
