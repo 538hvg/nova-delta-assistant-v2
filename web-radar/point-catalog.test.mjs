@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const context={};
+vm.runInNewContext(fs.readFileSync(new URL('./map-coordinate-guard.js',import.meta.url),'utf8'),context);
 vm.runInNewContext(fs.readFileSync(new URL('./point-catalog.js',import.meta.url),'utf8'),context);
 const api=context.NovaPointCatalog;
 const layer={id:'zero-dam-b1',map:'零号大坝'};
@@ -42,6 +43,17 @@ test('duplicate IDs are skipped without overwriting existing points',()=>{
 test('rejects oversized image identity and invalid layer ownership',()=>{
  assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,coordinateImageKey:'x'.repeat(2049)}]},[layer]),/图片身份字段无效/);
  assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,layerId:'other-map-layer'}]},[layer]),/楼层 ID 不存在/);
+});
+
+test('layer-bound catalog imports fail closed when the layer manifest is unavailable',()=>{
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,layerId:layer.id}]}),/楼层清单尚未加载/);
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...record,layerId:layer.id}]},[]),/楼层 ID 不存在/);
+});
+
+test('layer-bound image identities must be derivable and match the current manifest',()=>{
+ const wrong={...record,coordinateImageKey:'layer:stale-image'};
+ assert.throws(()=>api.validateCatalog({schemaVersion:1,records:[{...wrong,layerId:layer.id}]},[layer]),/图片身份无法确认或与当前清单不一致/);
+ assert.equal(api.validateCatalog({schemaVersion:1,records:[{...record,layerId:layer.id}]},[layer]).records.length,1);
 });
 
 test('rejects duplicate IDs and invalid coordinate bounds',()=>{
