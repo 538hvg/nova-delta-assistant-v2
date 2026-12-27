@@ -117,7 +117,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  },{});
  assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
- assert.equal(researchLeads.snapshot.sourceCount,146);
+ assert.equal(researchLeads.snapshot.sourceCount,149);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.areas.length,7);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist.length,3);
  assert.match(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist[1].containerEvidence,/大武器箱/);
@@ -208,6 +208,9 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('零号大坝 · 每日密码房区域参考（不含入口路线）'));
  assert.ok(html.includes('AZ3 · 每日密码房位置候选'));
  assert.ok(html.includes('spaceBaseSafeMarkerAudit'));
+ assert.ok(html.includes('s12SeasonalCollectibleContainerAudit'));
+ assert.ok(html.includes('queenPieceAcquisitionConflictAudit'));
+ assert.ok(html.includes('王后棋子获取机制冲突（未解决）'));
  assert.ok(html.includes('航天基地 · 保险柜与小保险箱模式标记'));
  assert.ok(html.includes('航天基地 · 28类容器历史基线'));
  assert.ok(html.includes('航天基地 · 每日密码房位置候选'));
@@ -236,7 +239,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
- assert.equal(report.sourceCount,146);
+ assert.equal(report.sourceCount,149);
  assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
