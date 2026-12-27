@@ -30,8 +30,8 @@ test('returns correct per-map counts without inventing coordinates',()=>{
 
 test('sorts room keys before valuable loot and containers',()=>{
  const input=[{category:'container',id:'c'},{category:'valuable',id:'v'},{category:'card',id:'k'}];
- assert.deepEqual(Array.from(api.sortLeads(input),item=>item.id),['k','v','c']);
- assert.deepEqual(input.map(item=>item.id),['c','v','k']);
+ assert.equal(JSON.stringify(api.sortLeads(input).map(item=>item.id)),JSON.stringify(['k','v','c']));
+ assert.equal(JSON.stringify(input.map(item=>item.id)),JSON.stringify(['c','v','k']));
 });
 
 test('rejects any record that claims to be mapped or verified',()=>{
