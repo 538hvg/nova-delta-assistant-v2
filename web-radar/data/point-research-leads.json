@@ -611,7 +611,7 @@
       "title": "17173官方攻略：航天基地码头新增物资点位",
       "url": "https://news.17173.com/content/02132026/095210775.shtml",
       "publishedAt": "2026-02-13",
-      "notes": "国内游戏门户发布的航天基地码头物资路线图文，逐项描述保安亭桌面散落物、码头一楼抽屉柜/手提箱/快递箱/高级储物箱、二楼电脑机箱/旅行包/工具柜/登山包/快递箱、核心区办公室高级储物箱/电脑/抽屉柜，以及击败哈德森后隔间保险箱和高级储物箱。文章为2026-02版本线索，具体刷新状态、模式适用范围和当前S12国服坐标未逐局实测；不能将散落物当固定容器，也不能据此自动导航。"
+      "notes": "国内游戏门户发布的航天基地码头物资路线图文。已逐段整理为西北保安亭、1F、2F、核心区、哈德森办公室五段文字地标；区分固定容器、概率散落物和击败首领后条件容器。2026-02版本线索，当前S12国服模式适用性和逐点坐标未实测；不导入坐标、不进入自动导航。"
     },
     {
       "id": "dgh-longbow-aviation-storage-s11-pre-2-0-2026-12-18",
@@ -9096,7 +9096,88 @@
             "coordinate_not_mapped"
           ]
         }
-      ]
+      ],
+      "routeAudit": {
+        "auditDate": "2026-12-27",
+        "sourceId": "17173-space-base-dock-containers-2026-02-13",
+        "sourcePublicationDate": "2026-02-13",
+        "status": "historical_text_route_recheck_current_S12",
+        "sections": [
+          {
+            "name": "码头西北保安亭",
+            "floor": "区域地标",
+            "items": [
+              "保安亭桌面概率散落物（非固定容器）"
+            ]
+          },
+          {
+            "name": "码头一楼",
+            "floor": "1F",
+            "items": [
+              "红色故障屏幕旁抽屉柜",
+              "通道尽头手提箱",
+              "服务器前快递箱",
+              "东北侧紧闭门前高级储物箱",
+              "通往二楼楼梯夹角概率散落物（非固定容器）"
+            ]
+          },
+          {
+            "name": "码头二楼",
+            "floor": "2F",
+            "items": [
+              "右手桌下电脑机箱",
+              "左侧旅行包",
+              "旅行包左侧梯子上小平台通道尽头工具柜",
+              "西南大窗下登山包",
+              "窗台概率散落物（非固定容器）",
+              "东南墙边桌上快递箱"
+            ]
+          },
+          {
+            "name": "码头核心区",
+            "floor": "核心区",
+            "items": [
+              "左侧沙发旅行包",
+              "箱子后旅行包",
+              "窗旁高级旅行箱",
+              "吧台前手提箱",
+              "茶几概率散落物（非固定容器）",
+              "右侧箱后弹药箱",
+              "吧台内登山包",
+              "吧台及地面概率散落物（非固定容器）",
+              "前台破洞内电脑机箱",
+              "西北门外小阳台鸟窝",
+              "黄色楼梯下方平台夹角第二个鸟窝（偏僻、无掩体）",
+              "破洞内茶几旁手提箱",
+              "沙发后快递箱",
+              "东北方向高级旅行箱",
+              "东北方向快递箱",
+              "室内茶几概率散落物（非固定容器）"
+            ]
+          },
+          {
+            "name": "哈德森办公室",
+            "floor": "办公室/隔间",
+            "items": [
+              "办公室东北方向高级储物箱",
+              "办公室办公桌电脑",
+              "玻璃旁抽屉柜",
+              "两侧黑色沙发及桌面概率散落物（非固定容器）",
+              "击败哈德森后隔间保险箱",
+              "击败哈德森后隔间高级储物箱"
+            ],
+            "accessCondition": "攻略称击败哈德森后可进入隔间；若办公室大门紧闭，攻略称代表哈德森出现，且可搜索容器会减少2个。此机制需当前国服本局确认。"
+          }
+        ],
+        "caveats": [
+          "来源为2026-02-13图文攻略，地图版本早于当前S12；只保留文字地标，不复制攻略图片坐标。",
+          "概率散落物与固定容器分开，不得把桌面/地面散落物误登记为固定容器。",
+          "首领办公室与隔间保险箱属于条件访问；未满足条件时不得规划为必达目标。",
+          "攻略没有说明当前国服普通/机密/绝密模式分别适用，模式字段保持未确认。",
+          "所有地标未在当前国服客户端逐点实测、未与本地4096底图校准，不进入自动导航。"
+        ],
+        "routingGuard": "历史路线核查清单；禁止生成坐标或将未核实地标加入自动寻路。"
+      }
     },
     "zeroDamQueenPiece": {
       "sourceId": "9game-queen-chess-zero-dam-outdoor-2026-12-16",
@@ -13884,9 +13965,9 @@
     "sourceCount": 143,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。",
+    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。",
     "lastCoverageAuditAt": "2026-12-27",
-    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped."
+    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 143,
