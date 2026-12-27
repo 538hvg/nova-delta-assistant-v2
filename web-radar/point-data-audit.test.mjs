@@ -138,6 +138,23 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.equal(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.find(item=>item.id==='space-card-blue-room-2f').confidence,'low');
  assert.equal(researchLeads.supplementalCandidates.spaceBaseKeycardTypeAudit.transitCards.length,3);
  assert.equal(researchLeads.supplementalCandidates.spaceBaseKeycardTypeAudit.lootRoomCards.length,9);
+ const spaceContainers=researchLeads.supplementalCandidates.spaceBaseS12ContainerTaxonomyAudit;
+ assert.equal(spaceContainers.containerCategoryCount,28);
+ assert.deepEqual(spaceContainers.modeMarkerCounts,{confidential:239,supercritical:294});
+ assert.deepEqual(spaceContainers.prerequisiteCounts.confidential,{direct:188,action:19,card:32});
+ assert.deepEqual(spaceContainers.prerequisiteCounts.supercritical,{direct:231,action:19,card:44});
+ assert.equal(spaceContainers.typeCounts.length,28);
+ assert.equal(spaceContainers.typeCounts.find(item=>item.name==='保险柜').confidential,8);
+ assert.equal(spaceContainers.typeCounts.find(item=>item.name==='保险柜').supercritical,8);
+ assert.equal(spaceContainers.routingGuard.includes('不进入自动导航'),true);
+ const passwordRoom=researchLeads.supplementalCandidates.spaceBaseDailyPasswordRoomAudit;
+ assert.equal(passwordRoom.status,'location_candidate_unverified_not_mapped');
+ assert.equal(passwordRoom.floor,'2F');
+ assert.equal(passwordRoom.currentPageCheck,'2026-12-27');
+ assert.match(passwordRoom.dailyCodePolicy,/不写入常驻JSON/);
+ assert.ok(!Object.hasOwn(passwordRoom,'password')&&!Object.hasOwn(passwordRoom,'code'));
+ assert.ok(researchLeads.leads.find(lead=>lead.id==='space-city-password-room').coordinateStatus==='not-mapped');
+
  assert.ok(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.every(item=>researchLeads.leads.find(lead=>lead.id===item.id)?.coordinateStatus==='not-mapped'));
  assert.equal(researchLeads.sources.find(source=>source.id==='51wan-space-cards-2026-10').publishedAt,'2026-12-16');
  assert.equal(researchLeads.supplementalCandidates.tidePrisonKeyRoomAudit.cardSpawnLeadCount,6);
@@ -152,6 +169,11 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('tidePrisonKeyRoomAudit'));
  assert.ok(html.includes('spaceBaseS12CardRefreshAudit'));
  assert.ok(html.includes('spaceBaseKeycardTypeAudit'));
+ assert.ok(html.includes('spaceBaseS12ContainerTaxonomyAudit'));
+ assert.ok(html.includes('spaceBaseDailyPasswordRoomAudit'));
+ assert.ok(html.includes('航天基地 · 28类容器历史基线'));
+ assert.ok(html.includes('航天基地 · 每日密码房位置候选'));
+
  assert.ok(html.includes('航天基地 · 通道卡与物资房卡分类'));
  assert.ok(html.includes('房卡刷新与门禁房复核'));
  assert.ok(html.includes('zeroDamS12CardRefreshReview'));
