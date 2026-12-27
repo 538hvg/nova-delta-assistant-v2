@@ -173,6 +173,15 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('spaceBaseDailyPasswordRoomAudit'));
  assert.ok(html.includes('航天基地 · 28类容器历史基线'));
  assert.ok(html.includes('航天基地 · 每日密码房位置候选'));
+ const dockAudit=researchLeads.supplementalCandidates.spaceBaseDock.routeAudit;
+ assert.equal(dockAudit.sections.length,5);
+ assert.ok(dockAudit.sections.some(section=>section.name==='码头二楼'&&section.items.some(item=>item.includes('电脑机箱'))));
+ assert.ok(dockAudit.sections.some(section=>section.name==='哈德森办公室'&&section.accessCondition.includes('击败哈德森')));
+ assert.ok(dockAudit.caveats.some(item=>item.includes('不进入自动导航')));
+ assert.ok(dockAudit.sections.flatMap(section=>section.items).some(item=>item.includes('概率散落物')));
+ assert.ok(dockAudit.sections.flatMap(section=>section.items).some(item=>item.includes('鸟窝')));
+ assert.ok(html.includes('航天基地 · 码头五段物资路线历史核查'));
+
 
  assert.ok(html.includes('航天基地 · 通道卡与物资房卡分类'));
  assert.ok(html.includes('房卡刷新与门禁房复核'));
