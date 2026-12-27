@@ -1052,6 +1052,13 @@
       "url": "https://dfloadout.gg/zh/ban-do/az3",
       "publishedAt": "2026-12-09",
       "notes": "互动地图页面显示普通模式60/60物资图层，列出普通容器及AZ3专属容器分类/标记数；页面需JavaScript显示点位。只用于类别存在性与地图覆盖查漏，不把聚合数量转成坐标或国服S12实测。"
+    },
+    {
+      "id": "taptap-zero-dam-outdoor-red-card-roundup-unknown-date",
+      "title": "零号大坝露天固定红金与房卡位置合集",
+      "url": "https://www.taptap.cn/moment/730841324894293028",
+      "publishedAt": "unknown",
+      "notes": "TapTap攻略页面显示修改于10月09日，未能确认年份；列出游客中心、主变电站技术室、西楼、集装箱、地下金库等露天高价值与房卡候选。属于社区视频/攻略摘要，模式和当前赛季适用性未确认；只用于与2026-12-24房卡清单对照，不能作为坐标证据。"
     }
   ],
   "leads": [
@@ -13342,7 +13349,7 @@
     }
   ],
   "snapshot": {
-    "sourceCount": 139,
+    "sourceCount": 140,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
     "note": "同步研究账本快照：139个来源、200条线索；所有线索仍未坐标映射。",
