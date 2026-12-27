@@ -31,6 +31,7 @@ data class LedgerRecord(
 data class ZeroDamLedger(
     val ledgerStatus: String,
     val gameVersion: String,
+    val canonicalMapAssetFile: String?,
     val canonicalMapSha256: String?,
     val regions: List<LedgerRegion>,
     val extractionReferences: List<LedgerRecord>,
@@ -84,6 +85,7 @@ class ZeroDamLedgerRepository(private val context: Context) {
         return ZeroDamLedger(
             ledgerStatus = root.optString("ledger_status", "UNKNOWN"),
             gameVersion = root.optString("game_version", "UNKNOWN"),
+            canonicalMapAssetFile = root.optJSONObject("canonical_map_asset")?.nullableString("file"),
             canonicalMapSha256 = root.optJSONObject("canonical_map_asset")?.nullableString("sha256"),
             regions = regions,
             extractionReferences = extractionReferences,
