@@ -55,3 +55,17 @@ test('stale room draft loads are rejected before they can display or block a con
  const guard=html.indexOf('isCurrentSession(session,{pin,generation:connectGeneration})||pin!==session.pin',start);
  assert.ok(start>=0&&conflict>start&&guard>start&&guard<conflict);
 });
+
+test('conflict resolution preserves per-floor pixel-space calibration slots without sharing mutable references',()=>{
+ const s=makeSnapshot();
+ const slot={signature:'base.jpg|4096x4096|sha256:test',pairs:[{sx:287,sy:193,tx:.42,ty:.61}],transform:{a:.001,b:0,c:0,d:.001,e:.1,f:.2,rms:.002,pairs:3}};
+ s.localMaps['零号大坝'].calibrationSets={'__base__':{...slot,pairs:slot.pairs.map(p=>({...p}))},'floor-2':{...slot,signature:'floor-2.png|1200x980|sha256:floor',pairs:slot.pairs.map(p=>({...p}))}};
+ s.remoteState.maps['零号大坝'].calibrationSets={'__base__':{signature:'remote-image',pairs:[],transform:null}};
+ const local=buildResolution(s,{'零号大坝':'local'});
+ const remote=buildResolution(s,{'零号大坝':'remote'});
+ assert.deepEqual(local.workspace.maps['零号大坝'].calibrationSets,s.localMaps['零号大坝'].calibrationSets);
+ assert.deepEqual(remote.workspace.maps['零号大坝'].calibrationSets,s.remoteState.maps['零号大坝'].calibrationSets);
+ local.workspace.maps['零号大坝'].calibrationSets['__base__'].pairs[0].sx=999;
+ assert.equal(s.localMaps['零号大坝'].calibrationSets['__base__'].pairs[0].sx,287);
+ assert.equal(s.remoteState.maps['零号大坝'].calibrationSets['__base__'].signature,'remote-image');
+});
