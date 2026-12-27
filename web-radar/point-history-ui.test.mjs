@@ -187,3 +187,29 @@ test('remote apply always releases its mutation guard if a UI refresh throws',()
  assert.match(handler,/refreshCalibrationStatus\(\);loadImage\(\);list\(\)\}catch\{\}throw error/,'failed remote application must best-effort restore the visible map before propagating the error');
  assert.doesNotMatch(handler,/remoteApplying=false;mergeBundledCatalog\(\)\}/);
 });
+
+
+test('bulk relocation assigns one map click to exactly one queued point and records one undo step',()=>{
+ const start=html.indexOf("canvas.addEventListener('pointerdown'");
+ const end=html.indexOf("canvas.addEventListener('pointermove'",start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/const id=bulkRelocationQueue\.shift\(\),target=state\.points\.find\(point=>point\.id===id\)/);
+ assert.match(handler,/target\.x=next\.x;target\.y=next\.y/);
+ assert.match(handler,/window\.NovaRouteGraphStore\.relocatePoint\(current\(\),id,target,Date\.now\(\)\)/);
+ assert.match(handler,/recordPointHistory\('逐个重新定位点位'\)/);
+ assert.ok(handler.indexOf('relocatePoint(current(),id,target')<handler.indexOf("recordPointHistory('逐个重新定位点位')"),'record history after the point and graph relation are updated');
+ assert.match(handler,/if\(!bulkRelocationQueue\.length\)\{bulkRelocationActive=false/);
+});
+test('bulk relocation fails closed without coordinate identity or route graph safety module',()=>{
+ const start=html.indexOf('function startBulkRelocation()');
+ const end=html.indexOf("$('bulkPointRelocate')?.addEventListener",start);
+ const handler=html.slice(start,end);
+ assert.match(handler,/if\(!mapCoordinatesReady\(\)\|\|!currentCoordinateImageKey\(\)\)/);
+ assert.match(handler,/typeof window\.NovaRouteGraphStore\?\.relocatePoint!=='function'/);
+ assert.match(handler,/return\}const targets=current\(\)\.points\.filter/);
+});
+test('map, floor, and image changes cancel the remaining relocation queue',()=>{
+ assert.match(html,/cancelBulkRelocation\('地图已切换；剩余点位未修改'\)/);
+ assert.match(html,/cancelBulkRelocation\('楼层已切换；剩余点位未修改'\)/);
+ assert.match(html,/cancelBulkRelocation\('地图图片已更换；剩余点位未修改'\)/);
+});
