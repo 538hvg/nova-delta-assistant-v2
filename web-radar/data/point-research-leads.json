@@ -1106,6 +1106,15 @@
       "notes": "2026-12-27同日动态页覆盖六张地图；AZ3区域锚点为海水处理区，最后定位提示为附近地面建筑。与同日IE123页面的“海水处理区西侧独栋玻璃房间”在区域层级相符，但该页未给出西侧玻璃房这一更细地标。只作为位置交叉参考，不记录当天密码数字。",
       "sourceFreshness": "same_day_dynamic_location_reference",
       "independenceStatus": "not_established"
+    },
+    {
+      "id": "ie123-daily-password-locations-2026-12-27",
+      "title": "三角洲行动每日密码 · 全地图位置说明（2026-12-27动态页）",
+      "url": "https://www.ie123.com/y/tool/sanjiaozhou.html",
+      "publishedAt": "2026-12-27",
+      "notes": "当日动态页提供六图每日密码及固定房间位置文字：零号大坝主变电站与游客中心之间的区域锚点；长弓右下角荒废村庄下方；巴克什老浴场区域；航天基地组装室二楼；潮汐监狱行政区一楼大厅楼梯拐角；AZ3海水处理区西侧独栋玻璃房。页面当天密码属于动态数据，绝不复制进常驻资料。只记录区域级文字参考；地下入口和通道不扩展、不测绘、不进入路线。",
+      "sourceFreshness": "same_day_dynamic_location_reference",
+      "independenceStatus": "not_established"
     }
   ],
   "leads": [
@@ -4381,7 +4390,8 @@
       "verification": "unverified",
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
+        "delta-code-password-room-locations",
+        "ie123-daily-password-locations-2026-12-27"
       ],
       "conflicts": [
         "入口与撤离点相对位置描述较粗，需当前底图和客户端复核。",
@@ -4391,7 +4401,7 @@
       "notes": "S12长弓地图调整及12月维护涉及部分卡死点；不得仅凭旧攻略路线导航。",
       "seasonReview": {
         "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; RECHECK_AFTER_S12_FIXES",
-        "note": "位置线索来自第三方页面，尚未坐标化。长弓S12地图调整且官方11月26日、12月10日公告修复过局部卡死点，入口与通路必须当前客户端复核。每日密码不存入永久数据库。"
+        "note": "位置线索来自第三方页面，尚未坐标化。长弓S12地图调整且官方11月26日、12月10日公告修复过局部卡死点，入口与通路必须当前客户端复核。每日密码不存入永久数据库。 2026-12-27 IE123当日动态页提供同日位置文字复核；仍为区域级未验证线索，不生成坐标。"
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
@@ -4414,7 +4424,8 @@
       "verification": "unverified",
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
+        "delta-code-password-room-locations",
+        "ie123-daily-password-locations-2026-12-27"
       ],
       "conflicts": [
         "来源对浴场名称、门外/后勤通道的表述不完全一致。",
@@ -4425,7 +4436,7 @@
       "notes": "本条仅为位置线索，不继承预改版图层、路线或模式数据。",
       "seasonReview": {
         "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; S12_LAYOUT_RECHECK_REQUIRED",
-        "note": "巴克什S12地图/玩法重做。第三方位置线索对浴场名称及门外、后勤通道描述有差异；必须对照S12当前客户端逐项确认，不能按旧图定位。每日密码不存入永久数据库。"
+        "note": "巴克什S12地图/玩法重做。第三方位置线索对浴场名称及门外、后勤通道描述有差异；必须对照S12当前客户端逐项确认，不能按旧图定位。每日密码不存入永久数据库。 2026-12-27 IE123当日动态页提供同日位置文字复核；仍为区域级未验证线索，不生成坐标。"
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
@@ -4481,7 +4492,8 @@
       "verification": "unverified",
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
+        "delta-code-password-room-locations",
+        "ie123-daily-password-locations-2026-12-27"
       ],
       "conflicts": [
         "位置尚未通过当前客户端实测。",
@@ -4491,7 +4503,7 @@
       "notes": "当前线索不证明房内具体物资刷新内容。",
       "seasonReview": {
         "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED",
-        "note": "位置线索来自第三方页面，尚未在国服S12客户端实测；官方11月26日公告提及潮汐监狱加载时间修复，但未宣称密码房坐标变化。每日密码不存入永久数据库。"
+        "note": "位置线索来自第三方页面，尚未在国服S12客户端实测；官方11月26日公告提及潮汐监狱加载时间修复，但未宣称密码房坐标变化。每日密码不存入永久数据库。 2026-12-27 IE123当日动态页提供同日位置文字复核；仍为区域级未验证线索，不生成坐标。"
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
@@ -4515,7 +4527,8 @@
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
         "delta-code-password-room-locations",
-        "deltagamehub-daily-passwords-2026-12-27"
+        "deltagamehub-daily-passwords-2026-12-27",
+        "ie123-daily-password-locations-2026-12-27"
       ],
       "conflicts": [
         "普通AZ3与AZ3-超临界模式兼容性未经验证，不能跨模式套用。",
@@ -4526,7 +4539,7 @@
       "notes": "不纳入超临界模式路线，除非单独实测确认。",
       "seasonReview": {
         "status": "S12_SAME_DAY_LOCATION_CROSSCHECK_NOT_MAPPED; SUPERCRITICAL_COMPATIBILITY_UNVERIFIED",
-        "note": "同日动态页把AZ3密码房定位在海水处理区附近地面建筑；IE123同日页面进一步指向海水处理区西侧独栋玻璃房。两者区域层级一致，但精确门位尚未实机确认。只作为普通AZ3候选，超临界模式不得自动继承。每日密码不存入常驻数据。"
+        "note": "同日动态页把AZ3密码房定位在海水处理区附近地面建筑；IE123同日页面进一步指向海水处理区西侧独栋玻璃房。两者区域层级一致，但精确门位尚未实机确认。只作为普通AZ3候选，超临界模式不得自动继承。每日密码不存入常驻数据。 2026-12-27 IE123当日动态页提供同日位置文字复核；仍为区域级未验证线索，不生成坐标。"
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
@@ -8219,7 +8232,8 @@
       "delta-code-password-room-locations",
       "delta-code-daily-password-2026-12-14",
       "dfloadout-daily-password-six-maps-2026-12-17",
-      "deltagamehub-daily-passwords-2026-12-27"
+      "deltagamehub-daily-passwords-2026-12-27",
+      "ie123-daily-password-locations-2026-12-27"
     ],
     "notes": "每日动态密码与地下通道位置不属于当前活动研究范围；本策略仅保留为禁止将动态数字写入常驻数据的安全规则。"
   },
@@ -9948,9 +9962,10 @@
       },
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
+        "delta-code-password-room-locations",
+        "ie123-daily-password-locations-2026-12-27"
       ],
-      "locationRule": "只保留区域级位置锚点；不扩展入口、通道或路线描述。",
+      "locationRule": "只保留主变电站与游客中心之间的区域级位置锚点；不扩展地下入口、通道或路线描述，不做地下通道测绘。",
       "dynamicCodePolicy": {
         "storage": "never-store-daily-code-in-static-data-or-commits",
         "lookup": "query-a-live-daily-source-at-use-time",
@@ -9967,7 +9982,7 @@
       "conflicts": [
         "不同第三方页面的入口描述精度不同；当前仅保留共同区域锚点，不合并未经校准的入口细节。"
       ],
-      "notes": "每日密码为动态值，位置说明与当天密码分离。此记录不包含任何当天密码数字，也不表示已完成地图坐标核验。"
+      "notes": "每日密码为动态值，位置说明与当天密码分离。此记录不包含任何当天密码数字，也不表示已完成地图坐标核验。 2026-12-27当日动态页仍仅作为区域文字复核，不展开地下入口或通道工作。"
     },
     "zeroDamContainerReview": {
       "status": "regional-search-leads-only-not-positioned-pois",
@@ -13950,21 +13965,23 @@
       "auditDate": "2026-12-27",
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
+        "delta-code-password-room-locations",
+        "ie123-daily-password-locations-2026-12-27"
       ],
       "status": "location_candidate_unverified_not_mapped",
       "map": "航天基地",
       "area": "工业区组装室",
       "floor": "2F",
       "positionDescription": "组装室二楼；另一份位置说明称从主楼入口进入后上铁质楼梯，控制台旁墙面区域为密码门候选位置。",
-      "sourceAgreement": "两份第三方资料都指向组装室二楼，但入口/复活点称呼与具体墙面关系仍需国服当前客户端确认。",
+      "sourceAgreement": "两份第三方资料及2026-12-27当日动态页均指向工业区组装室二楼；具体入口、复活点称呼与控制台旁墙面关系仍需国服当前客户端确认，来源独立性未确立。",
       "currentPageCheck": "2026-12-27",
       "dailyCodePolicy": "每日密码属于动态信息；不写入常驻JSON、地图标注、路线数据或Git提交。每局以国服客户端键盘/当日可靠动态页为准。",
       "caveats": [
         "位置描述是区域级线索，不是地图坐标。",
         "不得把第三方页面当天显示的密码固化到数据文件。",
         "航天基地曾有碰撞修复，需当前客户端确认楼层和通路。",
-        "动态出生点与撤离条件仍按本局面板确认。"
+        "动态出生点与撤离条件仍按本局面板确认。",
+        "当日动态页只增加同日位置文字复核，不代表独立实机验证。"
       ],
       "routingGuard": "保持unverified/not-mapped；未完成当前客户端核验前不得生成导航节点。"
     },
@@ -14004,14 +14021,15 @@
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
         "delta-code-password-room-locations",
-        "deltagamehub-daily-passwords-2026-12-27"
+        "deltagamehub-daily-passwords-2026-12-27",
+        "ie123-daily-password-locations-2026-12-27"
       ],
       "status": "location_candidate_unverified_not_mapped",
       "map": "AZ3核电站",
       "area": "海水处理区西侧",
       "floor": "地面层",
       "positionDescription": "同日动态页将密码房定位在海水处理区附近地面建筑；IE123同日页面进一步描述为海水处理区西侧独栋玻璃房间。",
-      "sourceAgreement": "两份2026-12-27动态页面在“海水处理区附近地面建筑”这一层级相符；西侧独栋玻璃房细节目前由IE123单页明确，尚无独立实机确认。",
+      "sourceAgreement": "2026-12-27 IE123当日动态页与另一当日动态页均把密码房指向海水处理区附近地面建筑；IE123进一步描述为西侧独栋玻璃房。两来源是否独立未确立，精确门位尚未实机确认。",
       "currentPageCheck": "2026-12-27",
       "dailyCodePolicy": "只保存固定房间位置线索；绝不保存当天四位密码。每局/每日查询时核对北京时间日期、地图名和完整四位格式；最终以国服客户端密码键盘为准。",
       "modeApplicability": "普通AZ3位置候选；机密适用性待确认；AZ3-超临界兼容性未确认，禁止自动继承。",
@@ -14019,9 +14037,9 @@
       "routingGuard": "保持unverified/not-mapped；未在国服当前客户端确认精确门位并绑定底图前，不生成点位或路线节点。",
       "caveats": [
         "当天密码为动态信息，不得写入静态JSON、点位库、地图标注、路线数据或Git提交。",
-        "同日第二来源只确认海水处理区附近地面建筑，未独立确认西侧玻璃房细节。",
         "不得将普通AZ3密码房规则直接套用到AZ3-超临界。",
-        "区域文字线索不等于坐标或可导航路径。"
+        "区域文字线索不等于坐标或可导航路径。",
+        "IE123与另一动态整理页的来源独立性未确立，不能视为两份完全独立实测证据。"
       ]
     }
   },
@@ -14039,12 +14057,12 @@
     }
   ],
   "snapshot": {
-    "sourceCount": 145,
+    "sourceCount": 146,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。；2026-12-27补入同日六图每日密码动态页，对AZ3海水处理区密码房位置作区域级交叉核对；当天密码不保存，仍未映射、未进入导航。",
+    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。；2026-12-27补入同日六图每日密码动态页，对AZ3海水处理区密码房位置作区域级交叉核对；当天密码不保存，仍未映射、未进入导航。；2026-12-27补入IE123六图每日密码房同日位置文字复核：只更新区域级证据引用，不保存每日密码；零号大坝地下入口与通道按范围排除，不测绘、不导航。",
     "lastCoverageAuditAt": "2026-12-27",
-    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified. Added same-day AZ3 daily password-room area cross-check; volatile code omitted, room remains unverified and unmapped."
+    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified. Added same-day AZ3 daily password-room area cross-check; volatile code omitted, room remains unverified and unmapped. Added 2026-12-27 same-day six-map password-room location text reference. Area-level only; source independence unestablished; no daily codes stored; zero-dam underground entrance/tunnel work explicitly excluded."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 144,
