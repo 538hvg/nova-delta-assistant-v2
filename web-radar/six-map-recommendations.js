@@ -12,6 +12,6 @@ function validate(data){
 }
 function categoryRank(category){const index=CATEGORY_ORDER.indexOf(category);return index<0?CATEGORY_ORDER.length:index}
 function sortLeads(leads){return [...leads].sort((a,b)=>categoryRank(a.category)-categoryRank(b.category))}
-function summary(data,map){const groups=map==='全部地图'?data.maps:data.maps.filter(item=>item.map===map);return {mapCount:groups.length,leadCount:groups.reduce((sum,item)=>sum+item.leadCount,0),categoryOrder:CATEGORY_ORDER}}
+function summary(data,map){const groups=map==='全部地图'?data.maps:data.maps.filter(item=>item.map===map);const leads=groups.flatMap(item=>item.leads||[]);const countsByCategory=Object.fromEntries(CATEGORY_ORDER.map(category=>[category,leads.filter(item=>item.category===category).length]));return {mapCount:groups.length,leadCount:leads.length,countsByCategory,mapBreakdown:groups.map(item=>({map:item.map,leadCount:item.leads.length})),categoryOrder:CATEGORY_ORDER}}
 window.NovaSixMapRecommendations={validate,sortLeads,summary};
 })();
