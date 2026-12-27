@@ -115,17 +115,66 @@ try {
 
   $destinationDir = Join-Path $webRoot 'maps/layers'
   New-Item -ItemType Directory -Force -Path $destinationDir | Out-Null
-  foreach ($item in $copyPlan) {
-    Copy-Item -LiteralPath $item.Source -Destination $item.Destination
-    Write-Host ("COPIED  " + $item.Id)
+
+  # Stage the new manifest beside the live one so the final rename stays on the same volume.
+  $manifestTemp = $manifestPath + '.tmp-' + [guid]::NewGuid().ToString('N')
+  $manifestBackup = $manifestPath + '.bak-' + [guid]::NewGuid().ToString('N')
+  $newlyCopied = New-Object 'System.Collections.Generic.List[string]'
+  try {
+    foreach ($item in $copyPlan) {
+      if (-not (Test-Path -LiteralPath $item.Destination -PathType Leaf)) {
+        # Record before copying so a partially-written file is also cleaned up on failure.
+        $newlyCopied.Add($item.Destination)
+        Copy-Item -LiteralPath $item.Source -Destination $item.Destination
+      }
+      Write-Host ("VERIFIED  " + $item.Id)
+    }
+
+    $current.layers = $mergedLayers
+    foreach ($layer in $current.layers) { $layer.assetStatus = 'bundled-locally-uncommitted' }
+    $json = $current | ConvertTo-Json -Depth 50
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($manifestTemp, $json + [Environment]::NewLine, $utf8NoBom)
+
+    # Commit the manifest only after every image has been verified and staged.
+    try {
+      [System.IO.File]::Replace($manifestTemp, $manifestPath, $manifestBackup, $true)
+    } catch {
+      # Fallback for filesystems that do not support File.Replace.
+      Move-Item -LiteralPath $manifestPath -Destination $manifestBackup
+      try {
+        Move-Item -LiteralPath $manifestTemp -Destination $manifestPath
+      } catch {
+        if (Test-Path -LiteralPath $manifestBackup) {
+          Move-Item -LiteralPath $manifestBackup -Destination $manifestPath
+        }
+        throw
+      }
+    }
+    if (Test-Path -LiteralPath $manifestBackup) {
+      Remove-Item -LiteralPath $manifestBackup -Force -ErrorAction SilentlyContinue
+    }
+  } catch {
+    foreach ($file in $newlyCopied) {
+      if (Test-Path -LiteralPath $file -PathType Leaf) {
+        Remove-Item -LiteralPath $file -Force -ErrorAction SilentlyContinue
+      }
+    }
+    if ((Test-Path -LiteralPath $manifestBackup) -and -not (Test-Path -LiteralPath $manifestPath)) {
+      Move-Item -LiteralPath $manifestBackup -Destination $manifestPath -ErrorAction SilentlyContinue
+    }
+    throw
+  } finally {
+    if (Test-Path -LiteralPath $manifestTemp) {
+      Remove-Item -LiteralPath $manifestTemp -Force -ErrorAction SilentlyContinue
+    }
+    if (Test-Path -LiteralPath $manifestBackup) {
+      Remove-Item -LiteralPath $manifestBackup -Force -ErrorAction SilentlyContinue
+    }
   }
-  $current.layers = $mergedLayers
-  foreach ($layer in $current.layers) { $layer.assetStatus = 'bundled-locally-uncommitted' }
-  $json = $current | ConvertTo-Json -Depth 50
-  $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-  [System.IO.File]::WriteAllText($manifestPath, $json + [Environment]::NewLine, $utf8NoBom)
-  Write-Host ("SUCCESS: " + $copyPlan.Count + " verified images copied; " + ($mergedLayers.Count - $currentLayers.Count) + " new overview layer(s) added.")
-  Write-Host 'Next: run node web-radar/layer-asset-audit.mjs --strict, review git diff, then commit and push.'
+
+  Write-Host ("SUCCESS: " + $copyPlan.Count + " verified WebP images staged; " + ($mergedLayers.Count - $currentLayers.Count) + " new layer(s) added.")
+  Write-Host 'The manifest was replaced only after all image hashes and dimensions passed.'
   Write-Host 'All imported layers remain PENDING calibration. Overview images are not floor plans; no POIs or routes were added.'
 }
 finally {
