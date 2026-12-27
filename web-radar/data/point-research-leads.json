@@ -558,7 +558,7 @@
       "title": "DFLoadout中文潮汐监狱互动地图：28类物资图层",
       "url": "https://dfloadout.gg/zh/ban-do/nguc-giam-thuy-trieu",
       "publishedAt": "2026-12-09",
-      "notes": "中文页面正文于2026-12-15复核：潮汐监狱绝密图层列出28类补给，其中三角蚌31、小保险箱25；与英文页面正文计数一致。页面支持1F至4F筛选并列出14个出生点、5个撤离标记。上述均为第三方地图图层标记，不等于每局刷新数量或国服实测；逐点位置仍需对照当前客户端。"
+      "notes": "中文页面于2026-12-27复核：绝密图层28类物资、1F至4F、14个出生标记、5个撤离标记。28类及标记数：保险柜15、藏匿物5、抽屉柜20、储物柜7、大工具盒21、电脑8、电脑包7、电脑机箱17、登山包23、大武器箱17、弹药箱16、服务器11、高级储物箱25、工具柜29、高级旅行箱26、航空储物箱10、快递箱47、旅行袋28、鸟窝10、手提箱22、三角蚌31、马桶20、武器箱5、小保险箱25、衣服26、医疗包11、医疗物资堆7、野外物资箱15。均为第三方地图标记数，不是每局刷新数；不能当作国服正式服已实测坐标。"
     },
     {
       "id": "redfinger-tide-prison-wild-loot-distribution-undated",
@@ -653,10 +653,10 @@
     },
     {
       "id": "51wan-zero-dam-keycards-2026-12-14",
-      "title": "零号大坝房卡刷新位置一览（国服近期攻略）",
+      "title": "零号大坝房卡刷新位置一览（12月24日更新）",
       "url": "https://www.51wan.com/gonglue/kxpg2736/",
-      "publishedAt": "2026-12-14",
-      "notes": "国服近期攻略列出军营二楼、水泥厂办公室、坝体内部、行政楼东楼一楼、变电站一楼/二楼技术室、变电站宿舍二楼等房卡概率刷新候选。正文明确属于房卡而非普通钥匙；坝体内部有任务/爆破前置条件，技术室与宿舍部分点位位于需钥匙卡进入的房间。未逐点实机复核，且各点模式适用性未完全拆分，只作房卡候选与地图查漏，不生成普通钥匙POI或直接导航坐标。"
+      "publishedAt": "2026-12-24",
+      "notes": "2026-12-24页面当前可见内容补充军营二楼电脑周边、水泥厂办公室、坝体内部（爆破动画+破壁任务前置）、行政楼东楼一楼、变电站一楼白大褂旁桌面、变电站二楼技术室（需卡）、变电站宿舍二楼（需卡）、游客中心三楼右侧房间茶几、游客中心一楼前台等房卡概率候选。网页抓取摘要未完整展示全文，故只记录可见条目，不宣称穷尽；与7月旧攻略游客中心楼层等描述存在冲突。未实测、未映射，坝体内部为任务条件，不是常驻可达点。"
     },
     {
       "id": "sohu-plasma-zero-dam-eight-2026-11-19",
@@ -13155,6 +13155,177 @@
       "coordinateStatus": "not-mapped",
       "modeApplicability": "普通模式索引；国服S12当前客户端逐点核验未完成。",
       "routingGuard": "只可用于容器类别查漏，不能将标记数导入正式POI、地图绘制或自动路线。"
+    },
+    "tidePrisonS12LayerAudit": {
+      "status": "third-party-absolute-difficulty-layer-audit-not-coordinate-verified",
+      "updatedAt": "2026-12-27",
+      "sourceIds": [
+        "dfloadout-tide-prison-map-zh-2026-12-09"
+      ],
+      "modeScope": "第三方页面当前展示绝密；不得推断普通/机密同样数量或点位。",
+      "floorScope": [
+        "1F",
+        "2F",
+        "3F",
+        "4F"
+      ],
+      "layerCount": 28,
+      "markerCounts": {
+        "保险柜": 15,
+        "藏匿物": 5,
+        "抽屉柜": 20,
+        "储物柜": 7,
+        "大工具盒": 21,
+        "电脑": 8,
+        "电脑包": 7,
+        "电脑机箱": 17,
+        "登山包": 23,
+        "大武器箱": 17,
+        "弹药箱": 16,
+        "服务器": 11,
+        "高级储物箱": 25,
+        "工具柜": 29,
+        "高级旅行箱": 26,
+        "航空储物箱": 10,
+        "快递箱": 47,
+        "旅行袋": 28,
+        "鸟窝": 10,
+        "手提箱": 22,
+        "三角蚌": 31,
+        "马桶": 20,
+        "武器箱": 5,
+        "小保险箱": 25,
+        "衣服": 26,
+        "医疗包": 11,
+        "医疗物资堆": 7,
+        "野外物资箱": 15
+      },
+      "spawnMarkerCount": 14,
+      "extractionMarkerCounts": {
+        "拉闸撤离点": 3,
+        "丢包撤离点": 1,
+        "延迟撤离点": 1
+      },
+      "regionalReview": [
+        {
+          "area": "卸货区",
+          "status": "map-region-indexed",
+          "note": "地图快速定位区域；逐容器位置仍需国服客户端核验。"
+        },
+        {
+          "area": "东侧上层入口 / 西侧上层入口",
+          "status": "map-region-indexed",
+          "note": "入口区域名称来自第三方地图导航目录，不等于已核实的楼层连通路径。"
+        },
+        {
+          "area": "电梯井",
+          "status": "map-region-indexed",
+          "note": "跨层移动点需以当前地图与局内可用通道确认。"
+        },
+        {
+          "area": "行政区 / 医疗实验区 / 禁闭区 / 牢房",
+          "status": "map-region-indexed",
+          "note": "建筑区域候选；房卡房内部不拆分为普通容器点。"
+        },
+        {
+          "area": "施工区 / 潮汐控制室 / 东侧小岛 / 东瞭望台区 / 西瞭望台区 / 蓄水区 / 囚犯活动区 / 水动力渠",
+          "status": "map-region-indexed",
+          "note": "室外与水下区域候选；水下物资类别与普通容器分开审计。"
+        }
+      ],
+      "caveats": [
+        "地图点位数量是第三方标记聚合，不等于每局刷新数量。",
+        "该页面当前是绝密版本，不能推断普通/机密模式。",
+        "14个出生标记与5个撤离标记不应直接成为固定导航点；出生/撤离按本局面板确认。",
+        "水下三角蚌单列为专属资源类别，不与普通容器合并。",
+        "楼层图可筛1F至4F，但未取得逐点坐标图像证据，不进入自动寻路。"
+      ],
+      "verification": "unverified-third-party-map-index",
+      "coordinateStatus": "not-mapped",
+      "routingGuard": "所有标记仅用于分类查漏；无当前国服坐标校准和实测前不得绘制为已验证POI或路网节点。"
+    },
+    "zeroDamS12CardRefreshReview": {
+      "status": "current-dec-24-community-card-leads-conflict-review-not-mapped",
+      "updatedAt": "2026-12-27",
+      "sourceIds": [
+        "51wan-zero-dam-keycards-2026-12-14",
+        "18183-zero-dam-cards-2026-07-24",
+        "taptap-zero-dam-card-and-red-item-roundup-2026-10-09"
+      ],
+      "visibleCandidates": [
+        {
+          "area": "军营",
+          "floor": "2F",
+          "position": "电脑周边",
+          "access": "公共区域候选",
+          "status": "unverified"
+        },
+        {
+          "area": "水泥厂办公室",
+          "floor": "楼层待核",
+          "position": "室内小型桌台；另有衣物物资",
+          "access": "房卡房内候选，进入条件待当前门锁确认",
+          "status": "unverified"
+        },
+        {
+          "area": "坝体内部",
+          "floor": "内部区域",
+          "position": "保险柜前桌面",
+          "access": "仅爆破动画与破壁行动任务条件满足时可进入",
+          "status": "conditional-unverified"
+        },
+        {
+          "area": "行政楼东楼",
+          "floor": "1F",
+          "position": "一楼区域",
+          "access": "公共区域候选",
+          "status": "unverified"
+        },
+        {
+          "area": "变电站",
+          "floor": "1F",
+          "position": "白色实验服旁桌面",
+          "access": "公共区域候选",
+          "status": "unverified"
+        },
+        {
+          "area": "主变电站技术室",
+          "floor": "2F",
+          "position": "技术室最内侧桌面",
+          "access": "需要对应房卡；建议先从外部观察",
+          "status": "unverified"
+        },
+        {
+          "area": "变电站宿舍",
+          "floor": "2F",
+          "position": "室内房卡刷新点",
+          "access": "需要对应房卡",
+          "status": "unverified"
+        },
+        {
+          "area": "游客中心",
+          "floor": "3F",
+          "position": "右侧房间茶几",
+          "access": "房间开放状态以本局为准",
+          "status": "unverified"
+        },
+        {
+          "area": "游客中心",
+          "floor": "1F",
+          "position": "前台台面",
+          "access": "公共区域候选",
+          "status": "unverified"
+        }
+      ],
+      "conflictReview": [
+        "2026-07旧攻略将游客中心候选描述在2F；2026-12-24页面摘要出现3F右侧房间，楼层描述冲突，不能合并成同一个已确认点。",
+        "TapTap 2026-10摘要与不同攻略的房卡区域列表不完全一致；来源之间可能存在转载或版本差异。",
+        "2026-12-24页面摘要未展示全文，当前清单只收录可见条目，不代表全图房卡点位穷尽。"
+      ],
+      "verification": "unverified-community-source-current-client-review-required",
+      "coordinateStatus": "not-mapped",
+      "modeApplicability": "普通/机密适用性未逐条确认；不得按来源标题推断模式。",
+      "routingGuard": "不生成地图点、不进入自动寻路；坝体内部必须标记为任务条件候选，不得作为常驻路线节点。"
     }
   },
   "excludedResearch": [
