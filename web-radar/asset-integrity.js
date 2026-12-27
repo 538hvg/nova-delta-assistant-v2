@@ -64,3 +64,10 @@ export function inspectImageAsset(data, filename, expected = {}) {
     integrity: sizeMatches && hashMatches
   };
 }
+
+export function classifyImageAssetIntegrity(inspected, expected = {}) {
+  if (!inspected || inspected.sizeMatches !== true) return 'mismatch';
+  const hashPinned = typeof expected.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(expected.sha256);
+  if (!hashPinned) return 'unverified';
+  return inspected.hashMatches === true ? 'verified' : 'mismatch';
+}
