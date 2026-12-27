@@ -13029,7 +13029,27 @@
       "coordinateStatus": "not-mapped",
       "modeApplicability": "S12国服攻略，但未逐项注明普通/机密模式；不自动继承模式。",
       "routingGuard": "以上是区域级搜索提示，不是资源容器POI，不画地图点、不进入自动寻路。坠机之地必须读取本局事件状态。",
-      "notes": "补充长弓S12高价值区域层级，解决原10条房卡线索未覆盖valuable类别的问题；不把区域描述伪装成逐点物资。"
+      "notes": "补充长弓S12高价值区域层级，解决原10条房卡线索未覆盖valuable类别的问题；不把区域描述伪装成逐点物资。",
+      "searchChecklist": [
+        {
+          "area": "哈夫克雷达站",
+          "priority": "高价值区域；先看主楼，再补实验楼、综合楼",
+          "containerEvidence": "攻略描述主楼高价值物资较多，实验楼与综合楼可作为后续补搜区域；未提供逐点容器坐标。",
+          "risk": "热门争夺区，需结合本局出生和敌情。"
+        },
+        {
+          "area": "超星车站",
+          "priority": "重点容器区",
+          "containerEvidence": "大武器箱、野外物资箱、藏匿物、大工具盒；拉闸后的列车车厢另有保险柜候选。",
+          "risk": "列车车厢依赖本局拉闸条件；不能当作无条件常驻点。"
+        },
+        {
+          "area": "坠机之地",
+          "priority": "事件条件区域",
+          "containerEvidence": "只在本局坠机事件实际出现时作为高价值搜索区。",
+          "risk": "未出现事件时不按固定资源区处理。"
+        }
+      ]
     },
     "brakkeshS12ContainerCoverageAudit": {
       "status": "historical-container-taxonomy-plus-s12-map-revision-recheck-required",
@@ -13068,7 +13088,20 @@
       "coordinateStatus": "not-mapped",
       "modeApplicability": "旧分类表区分普通/机密；S12改版后的逐点适用性未确认。",
       "routingGuard": "28类和445/471为2026-07-21历史聚合基线，不生成地图点或导航边；S12巴别塔必须重新核验。不要用已结束活动的纸箱/火箭鼠鼠等活动对象补常驻容器库。",
-      "notes": "类别覆盖有历史基线，但不能将其视为S12当前容器完整性。下一步优先补老城区、博物馆和改版巴别塔的S12实机逐点记录。"
+      "notes": "类别覆盖有历史基线，但不能将其视为S12当前容器完整性。下一步优先补老城区、博物馆和改版巴别塔的S12实机逐点记录。",
+      "s12MapRevisionCaveat": {
+        "sourceId": "18183-brakkesh-s12-rework-2026-11-26",
+        "sourceScope": "S12测试服改版说明，不是当前正式服物资点位表。",
+        "changes": [
+          "巴别塔室内环境整体重做",
+          "中控二楼防弹玻璃开口变化",
+          "海洋侦测厅新增破口",
+          "医疗-海洋滑索下方新增通路",
+          "门口区域标识与屏蔽区保险箱标记调整"
+        ],
+        "implication": "旧版巴别塔楼层、入口、路线与容器相对位置不能直接继承；这份资料只证明结构变化风险，不证明容器具体位置或刷新。",
+        "verification": "current_CN_S12_in_game_recheck_required"
+      }
     },
     "az3S12NormalContainerTaxonomyAudit": {
       "status": "current-season-normal-mode-category-index-not-coordinate-verified",
