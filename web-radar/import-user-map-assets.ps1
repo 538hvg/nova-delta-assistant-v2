@@ -42,7 +42,25 @@ try{
  if(!(Test-Path -LiteralPath $ArchivePath -PathType Leaf)){throw "Archive not found: $ArchivePath"}
  if(!(Test-Path -LiteralPath $mapManifestPath -PathType Leaf) -or !(Test-Path -LiteralPath $layerManifestPath -PathType Leaf)){throw 'Map manifests are missing.'}
  New-Item -ItemType Directory -Force -Path $tmp|Out-Null
- Expand-Archive -LiteralPath (Resolve-Path -LiteralPath $ArchivePath).Path -DestinationPath $tmp
+ # Validate every ZIP entry before extraction: reject traversal, rooted paths, duplicate
+ # destinations (Windows is case-insensitive), and Unix symlink entries.
+ Add-Type -AssemblyName System.IO.Compression.FileSystem
+ $archiveFullPath=(Resolve-Path -LiteralPath $ArchivePath).Path
+ $zip=[IO.Compression.ZipFile]::OpenRead($archiveFullPath)
+ try{
+  $entryNames=New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+  foreach($entry in $zip.Entries){
+   $entryPath=([string]$entry.FullName).Replace('\\','/')
+   if([string]::IsNullOrWhiteSpace($entryPath) -or $entryPath.StartsWith('/') -or $entryPath -match '^[A-Za-z]:' -or
+      @($entryPath.Split('/')|Where-Object{$_ -eq '..' -or $_ -eq '.'}).Count -gt 0){
+    throw "Unsafe ZIP entry path: $($entry.FullName)"
+   }
+   if(!$entryNames.Add($entryPath)){throw "Duplicate ZIP entry path: $($entry.FullName)"}
+   $unixType=([int]$entry.ExternalAttributes -shr 16) -band 0xF000
+   if($unixType -eq 0xA000){throw "ZIP symbolic links are not accepted: $($entry.FullName)"}
+  }
+ }finally{$zip.Dispose()}
+ Expand-Archive -LiteralPath $archiveFullPath -DestinationPath $tmp
  $src=Join-Path $tmp 'AI超清4x';$bd=Join-Path $src '底图';$fd=Join-Path $src '楼层图'
  if(!(Test-Path -LiteralPath $bd -PathType Container) -or !(Test-Path -LiteralPath $fd -PathType Container)){throw 'Expected AI超清4x/底图 and AI超清4x/楼层图.'}
  $maps=Get-Content -LiteralPath $mapManifestPath -Raw|ConvertFrom-Json
