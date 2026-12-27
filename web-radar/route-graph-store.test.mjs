@@ -62,6 +62,30 @@ test('remove only the selected mode and season graph',()=>{
  assert.equal(state.routeGraphs[0].season,'S11');
 });
 
+test('relocating a point updates its graph node and invalidates only connected edges',()=>{
+ const g=graph(),state={routeGraphs:[g],pendingRouteGraphEdges:[{edge:{id:'pending',from:'a',to:'c'}}]};
+ const result=store.relocatePoint(state,'a',{id:'a',x:0.2,y:0.3,layerId:null,coordinateImageKey:key},1760000000123);
+ assert.deepEqual(result,{graphsUpdated:1,nodesUpdated:1,nodesRemoved:0,edgesInvalidated:1});
+ assert.deepEqual(g.nodes.find(n=>n.id==='a'),{id:'a',x:0.2,y:0.3,layerId:'',coordinateImageKey:key,source:'manual-verified',updatedAt:1760000000123});
+ assert.equal(g.nodes.some(n=>n.id==='b'),true,'unrelated nodes remain');
+ assert.equal(g.edges.length,0,'old geometry edge is invalidated');
+ assert.deepEqual(g.edgeTombstones,[{id:'ab',deletedAt:1760000000123}]);
+ assert.equal(state.pendingRouteGraphEdges.length,0);
+});
+test('relocating a point onto a different image identity removes the stale graph node',()=>{
+ const g=graph(),state={routeGraphs:[g]};
+ const result=store.relocatePoint(state,'a',{id:'a',x:0.2,y:0.3,layerId:null,coordinateImageKey:'new-image'},1760000000456);
+ assert.equal(result.nodesRemoved,1);
+ assert.equal(result.edgesInvalidated,1);
+ assert.equal(g.nodes.some(n=>n.id==='a'),false);
+ assert.equal(g.nodes.some(n=>n.id==='b'),true);
+ assert.deepEqual(g.edgeTombstones,[{id:'ab',deletedAt:1760000000456}]);
+});
+test('rejects invalid point coordinates and image identity during graph relocation',()=>{
+ const state={routeGraphs:[graph()]};
+ assert.throws(()=>store.relocatePoint(state,'a',{id:'a',x:2,y:0.3,layerId:null,coordinateImageKey:key}),/无效/);
+ assert.throws(()=>store.relocatePoint(state,'a',{id:'a',x:0.2,y:0.3,layerId:null,coordinateImageKey:''}),/无效/);
+});
 test('supports supercritical graphs only for AZ3 and isolates them by mode',()=>{
  const g=graph();g.map='AZ3核电站';g.mode='supercritical';
  assert.equal(store.validateRouteGraph(g).mode,'supercritical');
