@@ -47,11 +47,28 @@ function removeRouteGraph(mapState,mode,season){
  mapState.routeGraphs=mapState.routeGraphs.filter(g=>!(g&&g.mode===mode&&g.season===season));
  return mapState.routeGraphs.length!==before;
 }
+function relocatePoint(mapState,pointId,point,now=Date.now()){
+ if(!mapState||typeof mapState!=='object'||Array.isArray(mapState))throw Error('地图数据不存在');
+ if(typeof pointId!=='string'||!pointId||!point||point.id!==pointId||!Number.isFinite(point.x)||point.x<0||point.x>1||!Number.isFinite(point.y)||point.y<0||point.y>1||typeof point.coordinateImageKey!=='string'||!point.coordinateImageKey||point.coordinateImageKey.length>2048||(point.layerId!=null&&(typeof point.layerId!=='string'||point.layerId.length>128))||!Number.isFinite(now)||now<0)throw Error('重新定位点位或图片身份无效');
+ const layerId=point.layerId||'',graphs=Array.isArray(mapState.routeGraphs)?mapState.routeGraphs:[],report={graphsUpdated:0,nodesUpdated:0,nodesRemoved:0,edgesInvalidated:0};
+ for(const graph of graphs){
+  if(!graph||!Array.isArray(graph.nodes)||!Array.isArray(graph.edges))continue;
+  const node=graph.nodes.find(item=>item&&item.id===pointId);if(!node)continue;
+  const sameIdentity=(node.layerId||'')===layerId&&node.coordinateImageKey===point.coordinateImageKey&&graph.coordinateImageKeys?.[layerId]===point.coordinateImageKey;
+  if(sameIdentity){node.x=point.x;node.y=point.y;node.updatedAt=now;report.nodesUpdated++}
+  else{graph.nodes=graph.nodes.filter(item=>item.id!==pointId);report.nodesRemoved++}
+  const removed=graph.edges.filter(edge=>edge.from===pointId||edge.to===pointId);
+  if(removed.length){graph.edgeTombstones=Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[];for(const edge of removed){const existing=graph.edgeTombstones.find(item=>item.id===edge.id);if(existing)existing.deletedAt=now;else graph.edgeTombstones.push({id:edge.id,deletedAt:now})}graph.edges=graph.edges.filter(edge=>edge.from!==pointId&&edge.to!==pointId);report.edgesInvalidated+=removed.length}
+  graph.updatedAt=now;report.graphsUpdated++;
+ }
+ if(Array.isArray(mapState.pendingRouteGraphEdges))mapState.pendingRouteGraphEdges=mapState.pendingRouteGraphEdges.filter(item=>item?.edge?.from!==pointId&&item?.edge?.to!==pointId);
+ return report;
+}
 function exportRouteGraph(graph){validateRouteGraph(graph);return JSON.stringify(graph,null,2)}
 function importRouteGraph(text,expected){
  const value=typeof text==='string'?JSON.parse(text):text;
  validateRouteGraph(value,expected);
  return JSON.parse(JSON.stringify(value));
 }
-root.NovaRouteGraphStore={validateRouteGraph,listRouteGraphs,putRouteGraph,getRouteGraph,removeRouteGraph,exportRouteGraph,importRouteGraph};
+root.NovaRouteGraphStore={validateRouteGraph,listRouteGraphs,putRouteGraph,getRouteGraph,removeRouteGraph,relocatePoint,exportRouteGraph,importRouteGraph};
 })(typeof globalThis!=='undefined'?globalThis:this);
