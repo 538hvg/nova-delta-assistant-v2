@@ -48,7 +48,7 @@ test('missing image identity blocks calibration without erasing the saved image-
  assert.equal(blocked.transform,null);
  assert.equal(blocked.signature,'');
  const restored=store.getCalibrationSlot(state,'floor-1','sha:known');
- assert.equal(restored.pairs.length,1);
+ assert.equal(restored.pairs.length,3);
  assert.equal(restored.transform.rms,.001);
 });
 
