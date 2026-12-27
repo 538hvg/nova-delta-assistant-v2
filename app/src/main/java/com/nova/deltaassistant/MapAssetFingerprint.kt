@@ -46,7 +46,7 @@ class MapAssetFingerprint(private val context: Context) {
                     if (count < 0) break
                     digest.update(buffer, 0, count)
                 }
-                digest.digest().joinToString("") { byte -> "%02x".format(byte) }
+                digest.digest().joinToString("") { byte -> "%02x".format(byte.toInt() and 0xff) }
             }
         } catch (_: IOException) {
             return result(MapAssetFingerprintStatus.ASSET_MISSING, assetFile, expectedSha256)
