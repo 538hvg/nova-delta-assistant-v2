@@ -139,7 +139,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
  assert.ok(html.includes('tidePrisonS12LayerAudit'));
  assert.ok(html.includes('zeroDamS12CardRefreshReview'));
- assert.ok(html.includes("['零号大坝','长弓溪谷','巴克什','潮汐监狱','AZ3核电站']'));
+ assert.ok(html.includes("const selected=state.map==='全部地图'?['零号大坝','长弓溪谷','巴克什','潮汐监狱','AZ3核电站']:[state.map];"));
  assert.equal(researchLeads.snapshot.leadCount,200);
  assert.deepEqual(actualCategoryCounts,{card:79,valuable:89,container:32});
  assert.equal(resourceCoverage.snapshot.sourceCount,researchLeads.sources.length);
