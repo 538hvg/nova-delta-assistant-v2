@@ -41,7 +41,7 @@ test('legacy calibration without an exact image identity is not reused',()=>{
 test('missing image identity blocks calibration without erasing the saved image-bound slot',()=>{
  const state={};
  const slot=store.getCalibrationSlot(state,'floor-1','sha:known');
- slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1});
+ slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1},{sx:2,sy:2,tx:.2,ty:.2},{sx:3,sy:3,tx:.3,ty:.3});
  slot.transform={a:1,b:0,c:0,d:0,e:1,f:0,rms:.001,pairs:3};
  const blocked=store.getCalibrationSlot(state,'floor-1','');
  assert.equal(blocked.pairs.length,0);
