@@ -199,9 +199,23 @@ class MainActivity : Activity() {
             return
         }
         val gradeCounts = ledger.allRecords.groupingBy { it.evidenceGrade }.eachCount()
+        val fingerprint = MapAssetFingerprint(this).verify(
+            ledger.canonicalMapAssetFile,
+            ledger.canonicalMapSha256
+        )
+        val fingerprintLabel = when (fingerprint.status) {
+            MapAssetFingerprintStatus.NOT_CONFIGURED -> "未配置（禁止坐标校准）"
+            MapAssetFingerprintStatus.INVALID_CONFIGURATION -> "配置无效（禁止坐标校准）"
+            MapAssetFingerprintStatus.ASSET_MISSING -> "底图文件缺失（禁止坐标校准）"
+            MapAssetFingerprintStatus.MATCH -> "匹配通过"
+            MapAssetFingerprintStatus.MISMATCH -> "哈希不匹配（禁止坐标校准）"
+        }
         val body = buildString {
             append("状态：${ledger.ledgerStatus}\n")
             append("游戏版本：${ledger.gameVersion}\n")
+            append("底图文件：${ledger.canonicalMapAssetFile ?: "未配置"}\n")
+            append("底图指纹：${fingerprintLabel}\n")
+            fingerprint.actualSha256?.let { append("实际 SHA-256：${it}\n") }
             append("区域索引：${ledger.regions.size}\n")
             append("撤离文字参考：${ledger.extractionReferences.size}\n")
             append("其他资源记录：${ledger.records.size}\n")
