@@ -64,7 +64,8 @@ assert.ok(app.includes("imageIdentityReady:!!currentCoordinateImageKey()"), 'coo
 assert.ok(app.includes("mode==='blocked-image-identity'"), 'the UI must explain why image-identity verification blocks coordinate edits');
 assert.ok(app.includes("const generation=++imageLoadGeneration"), 'each image load must receive a new request generation');
 assert.ok((app.match(/if\(generation!==imageLoadGeneration\)return;/g)||[]).length>=3, 'stale image load and error callbacks must not mutate the current image');
-assert.ok(app.includes("fallback.onload=()=>finish(fallback,overview"), 'overview fallback must pass through the same generation-guarded image validation');
+const overviewFallbackHandler=app.match(/fallback\.onload=\(\)=>\{([^}]+)\}/)?.[1]||'';
+assert.ok(overviewFallbackHandler.includes('if(generation!==imageLoadGeneration)return;')&&overviewFallbackHandler.includes('overviewFallbackActive=true;')&&overviewFallbackHandler.includes('finish(fallback,overview,'), 'overview fallback must be generation-guarded, marked view-only, and pass through the shared image validation');
 assert.ok(app.includes('function mapPoint(ev){if(!mapCoordinatesReady())return null;'), 'map clicks must not invent coordinates when no valid image is loaded');
 assert.ok(app.includes('if(x<rx||y<ry||x>rx+iw||y>ry+ih)return null;'), 'clicks outside the displayed map image must be rejected instead of clamped to an edge');
 assert.ok(app.includes('const u=(x-oldX)/oldW,v=(y-oldY)/oldH,next=Math.max(.5,Math.min(5,scale*(e.deltaY<0?1.12:.89)))'), 'wheel zoom must preserve the map coordinate under the pointer');
