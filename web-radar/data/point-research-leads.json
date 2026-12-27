@@ -1038,6 +1038,20 @@
       "datasetCheckedAt": "2026-10-13",
       "checkedAt": "2026-12-24",
       "notes": "第三方站点标明4096像素厂区底图、反应堆F1/F2/F3与1194个点位来自UnclePez/TrueMapper同一公开地图；其中122个来源点有楼层归属，未分层不代表地面。坐标一致性仅为公开源比对，不是国服实机核验；楼梯参考不等于通行验证，区服/赛季/模式须逐项核对。作为高价值外部查漏来源，尚未导入项目POI库。"
+    },
+    {
+      "id": "51wep-longbow-s12-high-value-areas-2026-12-02",
+      "title": "三角洲行动长弓溪谷怎么打 高价值区域攻略",
+      "url": "https://51wep.com/dmg/153/202612/176575.html",
+      "publishedAt": "2026-12-02",
+      "notes": "国服S12期间发布的区域级攻略；列出雷达站、超星车站、变电站、钻石皇后酒店、坠机之地、阿米娅小镇、蓝港码头等高价值区域，并提及超星车站容器类型。仅作区域查漏，不含可直接采用的逐点坐标。"
+    },
+    {
+      "id": "dfloadout-az3-normal-layer-taxonomy-2026-12",
+      "title": "AZ3（普通）三角洲行动地图：物资点、撤离点",
+      "url": "https://dfloadout.gg/zh/ban-do/az3",
+      "publishedAt": "2026-12-09",
+      "notes": "互动地图页面显示普通模式60/60物资图层，列出普通容器及AZ3专属容器分类/标记数；页面需JavaScript显示点位。只用于类别存在性与地图覆盖查漏，不把聚合数量转成坐标或国服S12实测。"
     }
   ],
   "leads": [
@@ -8032,7 +8046,7 @@
       "cardCrossCheck": "新增2026-07-04攻略交叉核对六处露天刷卡点；仍需注意其‘露天’定义与建筑内桌面位置并不完全一致。",
       "keyCountConflict": "AZ3局内专属密钥文件袋：游侠网、18183及W12Z均报告24处候选位置，但点位编号/分区描述存在差异；其中包含首领随机掉落，游侠网称每局约6个。该机制与普通钥匙、Key72房卡分开记录。旧VGO 23点攻略仅明确提取22条文本位置，不能与24点清单按编号合并。",
       "s12NeutronDetectorCandidates": 3,
-      "note": " 另有3条S12中子探测器露天概率刷新候选；原攻略未说明AZ3难度/模式，不能自动套用超临界。 另有3条S12等离子切割机露天概率刷新候选；原攻略未明确AZ3难度/模式，不得套用至超临界。",
+      "note": " 另有3条S12中子探测器露天概率刷新候选；原攻略未说明AZ3难度/模式，不能自动套用超临界。 另有3条S12等离子切割机露天概率刷新候选；原攻略未明确AZ3难度/模式，不得套用至超临界。 新增2026-12-09普通模式60图层分类审计，显示普通容器类别覆盖广泛；这是第三方聚合图层，不是逐点国服核验或坐标数据。",
       "s12PlasmaCutterCandidates": 3,
       "keyMechanicNote": "新增24处AZ3局内专属密钥文件袋候选机制记录（23处地图位置+首领随机掉落线索）；资料为S10历史攻略，坐标未映射、国服S12未实测，不进入当前自动导航。"
     },
@@ -8054,12 +8068,12 @@
       "长弓溪谷": {
         "cardLeads": 10,
         "coordinateMapped": 0,
-        "note": "10条线索；包含事件触发/未触发两种坠机状态，S11专用。"
+        "note": "10条线索；包含事件触发/未触发两种坠机状态，S11专用。 S12 2026-12-02区域级攻略补充7个高价值区域候选（雷达站、超星车站、变电站、钻石皇后酒店、坠机之地、阿米娅小镇、蓝港码头），均未细化为点位或坐标，不作为可导航POI。"
       },
       "巴克什": {
         "valuableRedLeads": 13,
         "coordinateMapped": 0,
-        "note": "13组测距仪专属大红位置描述，其中塔顶撤离点周围一组包含4个子点，后续需拆点和配图校准。"
+        "note": "13组测距仪专属大红位置描述，其中塔顶撤离点周围一组包含4个子点，后续需拆点和配图校准。 新增S12 2.0复核边界：2026-07-21第三方地图历史表列普通445/机密471个容器标记、28类；S12巴别塔大改，旧标记不得直接套用。"
       },
       "航天基地": {
         "cardLeads": 8,
@@ -12953,6 +12967,161 @@
         "verification": "third-party-keycard-database-cross-reference; current-CN-S12-door-position-unverified",
         "coordinateStatus": "not-mapped"
       }
+    },
+    "longbowS12HighValueAreaAudit": {
+      "status": "s12-area-level-high-value-leads-unmapped-not-routeable",
+      "updatedAt": "2026-12-27",
+      "sourceIds": [
+        "51wep-longbow-s12-high-value-areas-2026-12-02"
+      ],
+      "areas": [
+        {
+          "id": "longbow-radar-station-high-value-area-s12",
+          "area": "哈夫克雷达站",
+          "subareas": [
+            "主楼",
+            "实验楼",
+            "综合楼"
+          ],
+          "note": "攻略称高价值区域；需逐点确认容器对象与当前模式。"
+        },
+        {
+          "id": "longbow-superstar-station-high-value-area-s12",
+          "area": "超星车站",
+          "subareas": [
+            "站内",
+            "拉闸后列车车厢"
+          ],
+          "note": "攻略明确提及大武器箱、野外物资箱、藏匿物、大工具盒；列车车厢保险柜需拉闸/本局条件确认。"
+        },
+        {
+          "id": "longbow-substation-high-value-area-s12",
+          "area": "变电站",
+          "subareas": [],
+          "note": "小型资源区；只登记区域候选。"
+        },
+        {
+          "id": "longbow-diamond-queen-hotel-high-value-area-s12",
+          "area": "钻石皇后酒店",
+          "subareas": [],
+          "note": "核心资源区域级候选；不推断房间内具体容器。"
+        },
+        {
+          "id": "longbow-crash-site-high-value-area-s12",
+          "area": "坠机之地",
+          "subareas": [],
+          "note": "受本局坠机事件状态影响；事件未出现时不得按固定资源区处理。"
+        },
+        {
+          "id": "longbow-amia-town-high-value-area-s12",
+          "area": "阿米娅小镇",
+          "subareas": [],
+          "note": "区域级高价值候选；需当前模式实测。"
+        },
+        {
+          "id": "longbow-blueport-dock-high-value-area-s12",
+          "area": "蓝港码头",
+          "subareas": [],
+          "note": "区域级高价值候选；需当前模式实测。"
+        }
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "modeApplicability": "S12国服攻略，但未逐项注明普通/机密模式；不自动继承模式。",
+      "routingGuard": "以上是区域级搜索提示，不是资源容器POI，不画地图点、不进入自动寻路。坠机之地必须读取本局事件状态。",
+      "notes": "补充长弓S12高价值区域层级，解决原10条房卡线索未覆盖valuable类别的问题；不把区域描述伪装成逐点物资。"
+    },
+    "brakkeshS12ContainerCoverageAudit": {
+      "status": "historical-container-taxonomy-plus-s12-map-revision-recheck-required",
+      "updatedAt": "2026-12-27",
+      "sourceIds": [
+        "dgh-brakkesh-aviation-storage-2026-07-21",
+        "dfcarry-brakkesh-s12-2-0-map-revision-guide-2026-12"
+      ],
+      "historicalSnapshot": {
+        "date": "2026-07-21",
+        "mode": "普通/机密",
+        "containerTypeCount": 28,
+        "normalMarkerCount": 445,
+        "confidentialMarkerCount": 471,
+        "coordinateStatus": "source map coordinates not imported",
+        "countsAre": "第三方官方地图标记汇总，不是单局保证刷新数"
+      },
+      "s12AreaReview": [
+        {
+          "area": "老城区：大浴场、巴克什集市、樱桃小镇、蓝调山城",
+          "status": "upper-town-layout-reported-mostly-unchanged",
+          "note": "S12改版攻略称上半区古城区域大致未变；活动容器热点不作为常驻点。"
+        },
+        {
+          "area": "皇家博物馆",
+          "status": "regional-layout-reference",
+          "note": "中部区域，需逐点核实普通容器类型。"
+        },
+        {
+          "area": "巴别塔",
+          "status": "major-s12-rework-recheck-required",
+          "note": "楼层、闸门、入口与容器点必须按S12新图复核；旧版数量不得直接映射。"
+        }
+      ],
+      "verification": "unverified",
+      "coordinateStatus": "not-mapped",
+      "modeApplicability": "旧分类表区分普通/机密；S12改版后的逐点适用性未确认。",
+      "routingGuard": "28类和445/471为2026-07-21历史聚合基线，不生成地图点或导航边；S12巴别塔必须重新核验。不要用已结束活动的纸箱/火箭鼠鼠等活动对象补常驻容器库。",
+      "notes": "类别覆盖有历史基线，但不能将其视为S12当前容器完整性。下一步优先补老城区、博物馆和改版巴别塔的S12实机逐点记录。"
+    },
+    "az3S12NormalContainerTaxonomyAudit": {
+      "status": "current-season-normal-mode-category-index-not-coordinate-verified",
+      "updatedAt": "2026-12-27",
+      "sourceIds": [
+        "dfloadout-az3-normal-layer-taxonomy-2026-12"
+      ],
+      "mode": "普通",
+      "sourceSnapshotDate": "2026-12-09",
+      "layerCount": 60,
+      "categoryCounts": {
+        "鸟窝": 18,
+        "手提箱": 17,
+        "旅行袋": 46,
+        "高级旅行箱": 11,
+        "登山包": 5,
+        "储物柜": 31,
+        "抽屉柜": 20,
+        "快递箱": 82,
+        "垃圾箱": 21,
+        "电脑": 6,
+        "电脑包": 10,
+        "电脑机箱": 33,
+        "服务器": 19,
+        "工具柜": 51,
+        "大工具盒": 31,
+        "高级储物箱": 11,
+        "航空储物箱": 3,
+        "保险柜": 6,
+        "小保险箱": 4,
+        "大武器箱": 18,
+        "武器箱": 3,
+        "弹药箱": 19,
+        "医疗包": 3,
+        "医疗物资堆": 14,
+        "野外物资箱": 19,
+        "藏匿物": 35,
+        "水泥车": 8,
+        "工业金属储物箱": 29,
+        "放射性储物箱": 11,
+        "辐射废料箱": 10,
+        "屏蔽箱": 17
+      },
+      "notes": [
+        "该页面展示普通模式60个图层，明确普通容器类别覆盖；其中放射性储物箱等为AZ3专属类别。",
+        "污染区（泄露区）另有独立图层，不能与普通非污染区同类数量相加。",
+        "网页需要JavaScript加载交互地图；本次只能取得类别及聚合标记数，未取得逐点坐标/每个点的图像证据。",
+        "来源并非国服官方，模式标注为普通；不得推断机密/超临界数量或适用性。"
+      ],
+      "verification": "unverified-third-party-category-index",
+      "coordinateStatus": "not-mapped",
+      "modeApplicability": "普通模式索引；国服S12当前客户端逐点核验未完成。",
+      "routingGuard": "只可用于容器类别查漏，不能将标记数导入正式POI、地图绘制或自动路线。"
     }
   },
   "excludedResearch": [
@@ -12972,7 +13141,9 @@
     "sourceCount": 137,
     "leadCount": 200,
     "snapshotDate": "2026-12-24",
-    "note": "同步研究账本快照计数：137个来源、200条线索。计数仅表示资料登记量，不代表坐标已定位或当前赛季实测。"
+    "note": "同步研究账本快照计数：137个来源、200条线索。计数仅表示资料登记量，不代表坐标已定位或当前赛季实测。",
+    "lastCoverageAuditAt": "2026-12-27",
+    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, and AZ3 normal-mode 60-layer category audit. All additions remain unmapped and non-routeable."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 133,
