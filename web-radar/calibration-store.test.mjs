@@ -57,7 +57,7 @@ test('invalid persisted anchors are discarded and invalidate their transform',()
  const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[
   {sx:.1,sy:.2,tx:.3,ty:.4},
   {sx:NaN,sy:.2,tx:.3,ty:.4},
-  {sx:1.2,sy:.2,tx:.3,ty:.4},
+  {sx:5000,sy:.2,tx:.3,ty:.4},
   null
  ],transform:{rms:.001}}}};
  const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
@@ -65,6 +65,18 @@ test('invalid persisted anchors are discarded and invalidate their transform',()
  assert.equal(slot.transform,null);
 });
 
+
+
+test('pixel-space minimap anchors survive persistence while map UVs stay normalized',()=>{
+ const state={};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ slot.pairs.push({sx:287,sy:193,tx:.73,ty:.64},{sx:18,sy:12,tx:.12,ty:.09});
+ const restored=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(restored.pairs.length,2);
+ assert.equal(restored.pairs[0].sx,287);
+ assert.equal(restored.pairs[0].sy,193);
+ assert.equal(restored.pairs[0].tx,.73);
+});
 
 test('inherited calibration slots cannot be reused',()=>{
  const inherited={signature:'sha:evil',pairs:[{sx:.1,sy:.2,tx:.3,ty:.4}],transform:{rms:0}};
