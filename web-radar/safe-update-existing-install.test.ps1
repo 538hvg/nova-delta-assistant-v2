@@ -13,7 +13,8 @@ try {
     Set-Content -LiteralPath (Join-Path $target 'maps/manifest.json') -Value 'user-manifest'
     Set-Content -LiteralPath (Join-Path $target 'maps/zero-dam.jpg') -Value 'user-map-binary'
     Set-Content -LiteralPath (Join-Path $target 'data/radar-state.json') -Value 'user-workspace'
-    $updater = Join-Path $PSScriptRoot 'safe-update-existing-install.ps1'
+    $updater = Join-Path $source 'safe-update-existing-install.ps1'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'safe-update-existing-install.ps1') -Destination $updater
     & $updater -TargetPath $target
     if ((Get-Content (Join-Path $target 'server.mjs') -Raw).Trim() -ne 'new-server') { throw 'Application file was not updated.' }
     if ((Get-Content (Join-Path $target 'index.html') -Raw).Trim() -ne 'new-index') { throw 'UI file was not updated.' }
