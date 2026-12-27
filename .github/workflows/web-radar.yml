@@ -222,6 +222,14 @@ jobs:
       - name: Execute user map asset importer against synthetic 30-image archive
         shell: pwsh
         run: pwsh -NoProfile -File web-radar/import-user-map-assets.test.ps1
+      - name: Parse safe existing-install updater
+        shell: pwsh
+        run: |
+          $source = Get-Content -LiteralPath 'web-radar/safe-update-existing-install.ps1' -Raw
+          [scriptblock]::Create($source) | Out-Null
+      - name: Test safe updater preserves user maps and workspace
+        shell: pwsh
+        run: pwsh -NoProfile -File web-radar/safe-update-existing-install.test.ps1
 
   mvp-package:
     runs-on: ubuntu-latest
@@ -238,10 +246,12 @@ jobs:
           cat > dist/NOVA-Web-Radar/快速启动.txt <<'EOF'
           NOVA Web Radar 快速启动
           1. 安装 Node.js 18 或更新版本。
-          2. 双击 启动雷达.bat。
-          3. PC 浏览器打开 http://localhost:8787。
-          4. 手机与电脑连接同一 Wi-Fi，打开终端显示的局域网地址并输入配对 PIN。
-          注意：当前包不包含用户的地图图片；可在页面内导入地图截图。未校准点位不会参与导航。
+          2. 将本 ZIP 解压到一个临时文件夹，不要直接覆盖旧项目。
+          3. 在 PowerShell 执行：powershell -NoProfile -ExecutionPolicy Bypass -File .\\safe-update-existing-install.ps1 -TargetPath \"C:\\Users\\你的用户名\\Downloads\\NOVA-Web-Radar-PC-Phone-MVP-with-map-import\"
+          4. 双击旧项目文件夹内的 启动雷达.bat。
+          5. PC 浏览器打开 http://localhost:8787；手机与电脑连接同一 Wi-Fi，打开终端显示的局域网地址并输入配对 PIN。
+          安全更新脚本会保留目标项目的 maps 整个目录和 data/radar-state.json，不会覆盖地图图片、地图清单或本地工作区。
+          当前发行包不含地图图片；未校准点位不会参与导航。
           EOF
       - uses: actions/upload-artifact@v4
         with:
