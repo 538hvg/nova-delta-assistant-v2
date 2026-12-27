@@ -82,6 +82,10 @@ jobs:
         run: node --test web-radar/voice-command.test.mjs
       - name: Check research lead browser UI syntax
         run: node --check web-radar/research-leads-ui.js
+      - name: Check six-map recommendation module syntax
+        run: node --check web-radar/six-map-recommendations.js
+      - name: Test six-map recommendation counts, priority, and safety gate
+        run: node --test web-radar/tests/six-map-recommendations.test.mjs
       - name: Check browser voice UI syntax
         run: node --check web-radar/voice-ui.js
       - name: Test browser voice UI commands
