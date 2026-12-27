@@ -47,7 +47,8 @@ try{
  if(!(Test-Path -LiteralPath $bd -PathType Container) -or !(Test-Path -LiteralPath $fd -PathType Container)){throw 'Expected AI超清4x/底图 and AI超清4x/楼层图.'}
  $maps=Get-Content -LiteralPath $mapManifestPath -Raw|ConvertFrom-Json
  $lm=Get-Content -LiteralPath $layerManifestPath -Raw|ConvertFrom-Json
- if($maps.maps.PSObject.Properties.Count -ne 6 -or @($lm.layers).Count -ne 24){throw 'Expected six map entries and 24 layer entries.'}
+ $mapEntries=@($maps.maps.PSObject.Properties);$layerEntries=@($lm.layers)
+ if($mapEntries.Length -ne 6 -or $layerEntries.Length -ne 24){throw "Expected six map entries and 24 layer entries; found $($mapEntries.Length) maps and $($layerEntries.Length) layers."}
  $base=@{'零号大坝'='零号大坝';'长弓溪谷'='长弓溪谷';'巴克什'='巴克什';'航天基地'='航天基地';'潮汐监狱'='潮汐监狱';'AZ3核电站'='AZ3核电站'}
  $plan=New-Object 'System.Collections.Generic.List[object]'
  $baseFiles=@(Get-ChildItem -LiteralPath $bd -File)
