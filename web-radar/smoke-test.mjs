@@ -428,6 +428,7 @@ assert.equal(invalidClockGuard.update(null,Number.NaN).invalidate,false,'non-fin
 assert.equal(invalidClockGuard.update(null,2499).invalidate,false,'invalid timestamp should not trigger premature invalidation');
 assert.equal(invalidClockGuard.update(null,2500).invalidate,true,'timer should still invalidate at its elapsed-time threshold');
 const catalogSandbox = {};
+vm.runInNewContext(await readFile(path.join(root, 'map-coordinate-guard.js'), 'utf8'), catalogSandbox);
 vm.runInNewContext(await readFile(path.join(root, 'point-catalog.js'), 'utf8'), catalogSandbox);
 const pointCatalog = catalogSandbox.NovaPointCatalog;
 assert.ok(pointCatalog && typeof pointCatalog.mergeCatalog === 'function', 'point catalog module should expose mergeCatalog');
@@ -443,15 +444,14 @@ const catalogFixture = {
 const mergedCatalog = pointCatalog.mergeCatalog({ map: '零号大坝', maps: {} }, catalogFixture);
 assert.equal(mergedCatalog.added, 1, 'valid catalog record should import');
 assert.equal(mergedCatalog.workspace.maps['零号大坝'].points[0].verification, 'community', 'catalog provenance should be preserved');
-const floorCatalog={schemaVersion:1,records:[{...catalogFixture.records[0],id:'floor-scoped-point-001',floor:'1F',layerId:'longbow-radar-1f',source:'https://example.invalid/floor-reference'}]};
-const floorMerged=pointCatalog.mergeCatalog({map:'零号大坝',maps:{}},floorCatalog);
-assert.equal(floorMerged.workspace.maps['零号大坝'].points[0].layerId,'longbow-radar-1f','floor-scoped catalog point must retain its manifest layer ID');
+const knownLayers=[{id:'longbow-radar-1f',map:'长弓溪谷',image:'/maps/layers/longbow-radar-1f.webp',width:1536,height:1024,sha256:'a'.repeat(64)}];
+const floorCatalog={schemaVersion:1,records:[{...catalogFixture.records[0],id:'floor-scoped-point-001',map:'长弓溪谷',floor:'1F',layerId:'longbow-radar-1f',coordinateImageKey:catalogSandbox.NovaMapCoordinateGuard.getLayerImageKey(knownLayers[0]),source:'https://example.invalid/floor-reference'}]};
+const floorMerged=pointCatalog.mergeCatalog({map:'长弓溪谷',maps:{}},floorCatalog,knownLayers);
+assert.equal(floorMerged.workspace.maps['长弓溪谷'].points[0].layerId,'longbow-radar-1f','floor-scoped catalog point must retain its manifest layer ID');
 assert.equal(pointCatalog.exportCatalog(floorMerged.workspace).records[0].layerId,'longbow-radar-1f','catalog export must preserve floor layer identity');
 assert.throws(()=>pointCatalog.validateCatalog({schemaVersion:1,records:[{...floorCatalog.records[0],layerId:'x'.repeat(129)}]}),/layerId 字段无效/,'oversized layer IDs must be rejected');
-const knownLayers=[{id:'longbow-radar-1f',map:'长弓溪谷'}];
-assert.throws(()=>pointCatalog.validateCatalog(floorCatalog,knownLayers),/楼层 ID 不存在或不属于所选地图/,'catalog import must reject a layer ID belonging to a different map');
-const validFloorCatalog={...floorCatalog,records:[{...floorCatalog.records[0],map:'长弓溪谷'}]};
-assert.equal(pointCatalog.validateCatalog(validFloorCatalog,knownLayers).records.length,1,'catalog import should accept a layer ID registered to its map');
+assert.throws(()=>pointCatalog.validateCatalog(floorCatalog,[{...knownLayers[0],map:'零号大坝'}]),/楼层 ID 不存在或不属于所选地图/,'catalog import must reject a layer ID belonging to a different map');
+assert.equal(pointCatalog.validateCatalog(floorCatalog,knownLayers).records.length,1,'catalog import should accept a layer ID registered to its map');
 
 const duplicateCatalog = pointCatalog.mergeCatalog(mergedCatalog.workspace, catalogFixture);
 assert.equal(duplicateCatalog.added, 0, 'duplicate catalog record should not be imported twice');
