@@ -83,13 +83,7 @@ class MainActivity : Activity() {
                 textSize = 17f
             })
             item.addView(TextView(this).apply {
-                val assetBinding = if (map.canonicalMapAssetFile.isNullOrBlank() ||
-                    map.canonicalMapSha256.isNullOrBlank()) {
-                    "未绑定（坐标不可用）"
-                } else {
-                    "已登记，加载时校验 SHA-256"
-                }
-                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n底图指纹：${assetBinding}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
+                text = "版本：${map.variants.joinToString(" / ")}\n区域：${map.regions.size}  |  撤离参考：${map.extractionReferences.size}\n点位：${map.points.size}（出生 ${map.points.count { it.type == PointType.SPAWN }} / 特产大红 ${map.points.count { it.type == PointType.SPECIALTY_LOOT }} / 其他高价值 ${map.points.count { it.type == PointType.HIGH_VALUE_LOOT }} / 房卡 ${map.points.count { it.type == PointType.KEYCARD }} / 撤离 ${map.points.count { it.type == PointType.EXTRACTION }}）\n已核实：${map.points.count { it.verification == Verification.VERIFIED }} 点 / 路线：${map.connections.count { it.verification == Verification.VERIFIED }} 条\n状态：${if (map.points.isEmpty()) "坐标待导入" else map.dataStatus}"
                 textSize = 12f
             })
             item.addView(Button(this).apply {
@@ -205,23 +199,9 @@ class MainActivity : Activity() {
             return
         }
         val gradeCounts = ledger.allRecords.groupingBy { it.evidenceGrade }.eachCount()
-        val fingerprint = MapAssetFingerprint(this).verify(
-            ledger.canonicalMapAssetFile,
-            ledger.canonicalMapSha256
-        )
-        val fingerprintLabel = when (fingerprint.status) {
-            MapAssetFingerprintStatus.NOT_CONFIGURED -> "未配置（禁止坐标校准）"
-            MapAssetFingerprintStatus.INVALID_CONFIGURATION -> "配置无效（禁止坐标校准）"
-            MapAssetFingerprintStatus.ASSET_MISSING -> "底图文件缺失（禁止坐标校准）"
-            MapAssetFingerprintStatus.MATCH -> "匹配通过"
-            MapAssetFingerprintStatus.MISMATCH -> "哈希不匹配（禁止坐标校准）"
-        }
         val body = buildString {
             append("状态：${ledger.ledgerStatus}\n")
             append("游戏版本：${ledger.gameVersion}\n")
-            append("底图文件：${ledger.canonicalMapAssetFile ?: "未配置"}\n")
-            append("底图指纹：${fingerprintLabel}\n")
-            fingerprint.actualSha256?.let { append("实际 SHA-256：${it}\n") }
             append("区域索引：${ledger.regions.size}\n")
             append("撤离文字参考：${ledger.extractionReferences.size}\n")
             append("其他资源记录：${ledger.records.size}\n")
