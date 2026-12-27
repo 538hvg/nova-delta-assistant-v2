@@ -43,6 +43,7 @@ test('permanent purge applies cleaned tombstones as well as pending edges',()=>{
  assert.match(handler,/purgePointRelations\(current\(\),item\.point\.id\)/);
  assert.match(handler,/current\(\)\.pointTombstones=purged\.pointTombstones/);
  assert.match(handler,/current\(\)\.pendingPointTransitions=purged\.pendingPointTransitions/);
+ assert.match(handler,/current\(\)\.pendingRouteGraphEdges=purged\.pendingRouteGraphEdges/,'permanent purge must persist the cleaned deferred route graph edges');
 });
 
 test('dragging a point records the post-drag snapshot so undo restores its prior position',()=>{
