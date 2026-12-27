@@ -72,7 +72,7 @@ try {
       throw "Floor-layer file was not copied: $($layer.id)"
     }
   }
-  $basemapFiles = @(Get-ChildItem -LiteralPath (Join-Path $positive 'maps') -File)
+  $basemapFiles = @(Get-ChildItem -LiteralPath (Join-Path $positive 'maps') -File | Where-Object { $_.Extension -in @('.jpg','.jpeg') })
   $floorFiles = @(Get-ChildItem -LiteralPath (Join-Path $positive 'maps/layers') -File)
   if ($basemapFiles.Count -ne 6 -or $floorFiles.Count -ne 24) { throw 'Imported file counts are incorrect.' }
 
