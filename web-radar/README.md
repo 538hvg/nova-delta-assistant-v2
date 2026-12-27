@@ -153,3 +153,15 @@ The local sample audit also estimates screenshot sharpness using grayscale Lapla
 - The **导出质量报告** button exports audit statistics, per-sample sharpness results, warnings, and the sample-ID-to-split manifest as a local JSON file. It does not include original screenshot payloads; use **导出样本 JSON** separately to back up the actual images and human labels.
 - Small datasets, empty splits, groups with too few independent images, and missing label coverage are explicitly warned about. The split is a preparation aid only: it does not train a model, establish label correctness, or demonstrate recognition accuracy.
 - No capture-session identifier currently exists in the loot observation schema. Grouping therefore prevents exact-image duplication only; it cannot guarantee that nearby video frames or screenshots from the same raid/session are isolated across splits. Add real session metadata before claiming session-level independence.
+
+## Six-map research recommendation index
+
+The six-map recommendation index is a **research-only** view over the 200 text leads. It groups candidates by map and sorts them in this order: key/card rooms, valuable-loot candidates, then ordinary containers. It does not create map coordinates, verified points, or route edges. Every record must remain `unverified` and `not-mapped`; the browser loader rejects an index that violates this rule.
+
+Run the focused validation tests from this directory with:
+
+```powershell
+node --test .\\tests\\six-map-recommendations.test.mjs
+```
+
+A passing test checks the six-map/200-lead totals, per-map counts, category ordering, and rejection of records that claim verified or mapped status. It does not verify the accuracy of the underlying game research or test the browser UI.
