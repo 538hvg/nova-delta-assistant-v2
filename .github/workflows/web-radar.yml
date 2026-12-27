@@ -205,3 +205,13 @@ jobs:
         run: node --test web-radar/workspace-backup.test.mjs
       - name: Check workspace backup UI syntax
         run: node --check web-radar/workspace-backup-ui.js
+
+  powershell-importer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse user map asset importer with PowerShell
+        shell: pwsh
+        run: |
+          $source = Get-Content -LiteralPath 'web-radar/import-user-map-assets.ps1' -Raw
+          [scriptblock]::Create($source) | Out-Null
