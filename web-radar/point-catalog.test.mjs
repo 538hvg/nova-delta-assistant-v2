@@ -7,8 +7,8 @@ const context={};
 vm.runInNewContext(fs.readFileSync(new URL('./map-coordinate-guard.js',import.meta.url),'utf8'),context);
 vm.runInNewContext(fs.readFileSync(new URL('./point-catalog.js',import.meta.url),'utf8'),context);
 const api=context.NovaPointCatalog;
-const layer={id:'zero-dam-b1',map:'零号大坝'};
-const record={id:'p1',map:'零号大坝',type:'loot',name:'候选点',x:0.25,y:0.75,source:'manual:verified-in-game',coordinateImageKey:'layer:'+JSON.stringify({map:'零号大坝',id:'zero-dam-b1',image:'/maps/layers/zero-dam-b1.webp',width:1536,height:1370,sha256:'abc'})};
+const layer={id:'zero-dam-b1',map:'零号大坝',image:'/maps/layers/zero-dam-b1.webp',width:1536,height:1370,sha256:'a'.repeat(64)};
+const record={id:'p1',map:'零号大坝',type:'loot',name:'候选点',x:0.25,y:0.75,source:'manual:verified-in-game',coordinateImageKey:context.NovaMapCoordinateGuard.getLayerImageKey(layer)};
 
 test('catalog export/import preserves exact image identity',()=>{
  const workspace={map:'零号大坝',maps:{'零号大坝':{points:[{...record,layerId:layer.id,verification:'verified'}]}}};
