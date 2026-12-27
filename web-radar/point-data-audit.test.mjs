@@ -117,7 +117,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  },{});
  assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
- assert.equal(researchLeads.snapshot.sourceCount,145);
+ assert.equal(researchLeads.snapshot.sourceCount,146);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.areas.length,7);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist.length,3);
  assert.match(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist[1].containerEvidence,/大武器箱/);
@@ -174,6 +174,17 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(az3Password.sourceIds.includes('deltagamehub-daily-passwords-2026-12-27'));
  assert.ok(researchLeads.leads.find(lead=>lead.id==='az3-password-room').sourceIds.includes('deltagamehub-daily-passwords-2026-12-27'));
  assert.ok(researchLeads.sources.some(source=>source.id==='deltagamehub-daily-passwords-2026-12-27'));
+ assert.ok(researchLeads.sources.some(source=>source.id==='ie123-daily-password-locations-2026-12-27'));
+ const sameDayPasswordSource='ie123-daily-password-locations-2026-12-27';
+ for(const id of ['longbow-password-room','baksh-password-room','tide-password-room','az3-password-room']){
+  assert.ok(researchLeads.leads.find(lead=>lead.id===id)?.sourceIds.includes(sameDayPasswordSource),id+' should link the same-day location source');
+ }
+ for(const key of ['zeroDamPasswordRoomReference','spaceBaseDailyPasswordRoomAudit','az3DailyPasswordRoomAudit']){
+  assert.ok(researchLeads.supplementalCandidates[key].sourceIds.includes(sameDayPasswordSource),key+' should link the same-day location source');
+ }
+ assert.match(researchLeads.supplementalCandidates.zeroDamPasswordRoomReference.locationRule,/不做地下通道测绘/);
+ assert.match(researchLeads.supplementalCandidates.zeroDamPasswordRoomReference.routingGuard,/不得作为导航节点/);
+ assert.ok(!JSON.stringify(researchLeads).includes('9067')&&!JSON.stringify(researchLeads).includes('7114')&&!JSON.stringify(researchLeads).includes('6555')&&!JSON.stringify(researchLeads).includes('3564')&&!JSON.stringify(researchLeads).includes('6911')&&!JSON.stringify(researchLeads).includes('9051'),'daily codes must not be stored in the static research catalog');
  assert.ok(researchLeads.leads.find(lead=>lead.id==='space-city-password-room').coordinateStatus==='not-mapped');
 
  assert.ok(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.every(item=>researchLeads.leads.find(lead=>lead.id===item.id)?.coordinateStatus==='not-mapped'));
@@ -223,7 +234,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
- assert.equal(report.sourceCount,145);
+ assert.equal(report.sourceCount,146);
  assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
