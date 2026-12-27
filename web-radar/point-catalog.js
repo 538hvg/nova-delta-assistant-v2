@@ -17,12 +17,13 @@ function validateCatalog(value,layers){
   if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error(label+'：坐标必须是 0 到 1 的归一化地图坐标');
   if(p.mode!=null&&!MODES.includes(p.mode))throw new Error(label+'：行动难度无效');
   if(p.mode==='supercritical'&&p.map!=='AZ3核电站')throw new Error(label+'：超临界模式仅适用于 AZ3 核电站');
-  if(p.layerId&&Array.isArray(layers)){
+  if(p.layerId){
+   if(!Array.isArray(layers))throw new Error(label+'：楼层清单尚未加载，不能验证楼层点位；请稍后重试');
    const layer=layers.find(item=>item&&item.id===p.layerId&&item.map===p.map);
    if(!layer)throw new Error(label+'：楼层 ID 不存在或不属于所选地图；楼层清单为空或尚未加载时也不能跳过校验');
    if(typeof p.coordinateImageKey==='string'&&p.coordinateImageKey){
     const expectedKey=root.NovaMapCoordinateGuard?.getLayerImageKey(layer)||'';
-    if(expectedKey&&p.coordinateImageKey!==expectedKey)throw new Error(label+'：点位绑定的楼层图片身份与当前清单不一致；请在正确楼层重新定位，不能沿用旧坐标');
+    if(!expectedKey||p.coordinateImageKey!==expectedKey)throw new Error(label+'：点位绑定的楼层图片身份无法确认或与当前清单不一致；请在正确楼层重新定位，不能沿用旧坐标');
    }
   }
   for(const [key,max] of [['floor',80],['layerId',128],['subtype',120],['condition',240],['source',500]])if(p[key]!=null&&(typeof p[key]!=='string'||p[key].length>max))throw new Error(label+'：'+key+' 字段无效');
