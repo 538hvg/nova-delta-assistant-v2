@@ -74,6 +74,11 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('tag.textContent=researchStageLabel(verification.stage)'));
  assert.ok(html.includes('function researchCategoryLabel(value)'));
  assert.ok(html.includes('function researchStageLabel(value)'));
+ assert.ok(html.includes('id="researchSupplementalAudit"'));
+ assert.ok(html.includes('function renderSupplementalResearchAudit()'));
+ assert.ok(html.includes('longbowS12HighValueAreaAudit'));
+ assert.ok(html.includes('brakkeshS12ContainerCoverageAudit'));
+ assert.ok(html.includes('az3S12NormalContainerTaxonomyAudit'));
  assert.ok(html.includes('resourceResearchCoverage.gaps.map(gap=>gap.map+\'暂无\'+researchCategoryLabel(gap.category)+\'线索\')'));
  assert.ok(html.includes('实测步骤：'));
  assert.ok(html.includes('id="researchLeadCategoryFilter"'));
