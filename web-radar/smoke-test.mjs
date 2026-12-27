@@ -1245,3 +1245,5 @@ assert.ok(pointEditorHtml.includes('m.routeGraphs=JSON.parse(JSON.stringify(snap
 assert.ok(pointEditorHtml.includes("recordPointHistory('逐个重新定位点位')"),'each individually relocated point must create its own undo snapshot');
 assert.ok(pointEditorHtml.includes('m.pendingRouteGraphEdges=JSON.parse(JSON.stringify(snapshot.pendingRouteGraphEdges||[]))'),'undo and redo must restore deferred route graph edges');
 assert.ok(pointEditorHtml.includes('m.pendingPointTransitions=JSON.parse(JSON.stringify(snapshot.pendingPointTransitions||[]))'),'undo and redo must restore deferred floor transitions');
+assert.ok(pointEditorHtml.includes('routePathSuppressed:m.routePathSuppressed===true'),'undo snapshots must preserve whether the route overlay was suppressed');
+assert.ok(pointEditorHtml.includes('liveRoutePathSuppressed=m.routePathSuppressed'),'undo and redo must restore the live route overlay visibility flag');
