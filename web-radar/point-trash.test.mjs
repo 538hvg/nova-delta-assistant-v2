@@ -151,3 +151,31 @@ test('restore refuses a same-ID route edge with conflicting endpoints or kind',(
  assert.deepEqual(restored.routeGraphs[0].edgeTombstones,[{id:'ab',deletedAt:1}]);
  assert.deepEqual(restored.pendingRouteGraphEdges,[]);
 });
+
+
+test('restore rejects graph relations whose captured node is not the point being restored and ignores non-incident edges',()=>{
+ const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img:base'},nodes:[
+  {id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},
+  {id:'b',x:.5,y:.1,layerId:'',coordinateImageKey:'img:base'},
+  {id:'c',x:.7,y:.1,layerId:'',coordinateImageKey:'img:base'},
+  {id:'d',x:.9,y:.1,layerId:'',coordinateImageKey:'img:base'}
+ ],edges:[],edgeTombstones:[]};
+ const mismatched=restorePointRelations({map:{routeGraphs:[graph]},point:{id:'a'},relations:{routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'b',x:.5,y:.1,layerId:'',coordinateImageKey:'img:base'},edges:[{id:'bc',from:'b',to:'c',kind:'walk'}]}]}});
+ assert.deepEqual(mismatched.routeGraphs[0].edges,[]);
+ const incident=restorePointRelations({map:{routeGraphs:[graph]},point:{id:'a'},relations:{routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},edges:[{id:'ab',from:'a',to:'b',kind:'walk'},{id:'cd',from:'c',to:'d',kind:'walk'}]}]}});
+ assert.deepEqual(incident.routeGraphs[0].edges.map(edge=>edge.id),['ab']);
+});
+
+test('restore rejects conflicting duplicate pending edge IDs instead of choosing the last relation',()=>{
+ const graph={map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img:base'},nodes:[
+  {id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},
+  {id:'b',x:.5,y:.1,layerId:'',coordinateImageKey:'img:base'},
+  {id:'c',x:.8,y:.1,layerId:'',coordinateImageKey:'img:base'}
+ ],edges:[],edgeTombstones:[{id:'ab',deletedAt:1}]};
+ const map={routeGraphs:[graph],pendingRouteGraphEdges:[{map:'零号大坝',mode:'normal',season:'S12',edge:{id:'same',from:'a',to:'b',kind:'walk'}}]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},edges:[{id:'same',from:'a',to:'c',kind:'walk'}]}]};
+ const restored=restorePointRelations({map,point:{id:'a'},relations});
+ assert.deepEqual(restored.routeGraphs[0].edges,[]);
+ assert.deepEqual(restored.routeGraphs[0].edgeTombstones,[{id:'ab',deletedAt:1}]);
+ assert.deepEqual(restored.pendingRouteGraphEdges,[]);
+});
