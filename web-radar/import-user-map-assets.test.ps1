@@ -35,8 +35,20 @@ function New-FixtureArchive([string]$workspace, [bool]$duplicateLayer = $false) 
 function New-ImporterWorkspace([string]$path) {
   New-Item -ItemType Directory -Force -Path $path,(Join-Path $path 'maps') | Out-Null
   Copy-Item -LiteralPath $sourceImporter -Destination (Join-Path $path 'import-user-map-assets.ps1')
-  Copy-Item -LiteralPath (Join-Path $sourceMaps 'manifest.json') -Destination (Join-Path $path 'maps/manifest.json')
-  Copy-Item -LiteralPath (Join-Path $sourceMaps 'layers.manifest.json') -Destination (Join-Path $path 'maps/layers.manifest.json')
+  $mapPath = Join-Path $path 'maps/manifest.json'
+  $layerPath = Join-Path $path 'maps/layers.manifest.json'
+  Copy-Item -LiteralPath (Join-Path $sourceMaps 'manifest.json') -Destination $mapPath
+  Copy-Item -LiteralPath (Join-Path $sourceMaps 'layers.manifest.json') -Destination $layerPath
+  # Seed unknown/custom fields to prove import updates preserve user metadata.
+  $mapData = Get-Content -LiteralPath $mapPath -Raw | ConvertFrom-Json
+  $mapData | Add-Member -NotePropertyName 'customMetadata' -NotePropertyValue @{ ownerTag = 'keep-map-meta'; revision = 17 } -Force
+  $mapData.maps.'零号大坝' | Add-Member -NotePropertyName 'userNote' -NotePropertyValue 'keep-this-map-note' -Force
+  $layerData = Get-Content -LiteralPath $layerPath -Raw | ConvertFrom-Json
+  $layerData | Add-Member -NotePropertyName 'customMetadata' -NotePropertyValue @{ ownerTag = 'keep-layer-meta'; revision = 23 } -Force
+  $layerData.layers[0] | Add-Member -NotePropertyName 'userNote' -NotePropertyValue 'keep-this-layer-note' -Force
+  $utf8 = New-Object Text.UTF8Encoding($false)
+  [IO.File]::WriteAllText($mapPath, ($mapData | ConvertTo-Json -Depth 50), $utf8)
+  [IO.File]::WriteAllText($layerPath, ($layerData | ConvertTo-Json -Depth 50), $utf8)
 }
 
 $temp = Join-Path ([IO.Path]::GetTempPath()) ('nova-user-import-test-' + [guid]::NewGuid().ToString('N'))
@@ -50,6 +62,16 @@ try {
 
   $mapManifest = Get-Content -LiteralPath (Join-Path $positive 'maps/manifest.json') -Raw | ConvertFrom-Json
   $layerManifest = Get-Content -LiteralPath (Join-Path $positive 'maps/layers.manifest.json') -Raw | ConvertFrom-Json
+  if ($mapManifest.customMetadata.ownerTag -ne 'keep-map-meta' -or
+      $mapManifest.customMetadata.revision -ne 17 -or
+      $mapManifest.maps.'零号大坝'.userNote -ne 'keep-this-map-note') {
+    throw 'Basemap import discarded user-defined manifest fields.'
+  }
+  if ($layerManifest.customMetadata.ownerTag -ne 'keep-layer-meta' -or
+      $layerManifest.customMetadata.revision -ne 23 -or
+      $layerManifest.layers[0].userNote -ne 'keep-this-layer-note') {
+    throw 'Layer import discarded user-defined manifest fields.'
+  }
   foreach ($name in $mapNames) {
     if ($null -eq $mapManifest.maps.PSObject.Properties[$name]) { throw "Missing basemap manifest entry: $name" }
   }
@@ -142,7 +164,7 @@ try {
     throw 'Unsafe ZIP archive created imported map files before rejection.'
   }
 
-  Write-Host 'PASS: importer validates ZIP paths, rolls back partial imports, imports valid fixtures, and rejects duplicate or traversal inputs before copying.'
+  Write-Host 'PASS: importer preserves custom manifest fields, validates ZIP paths, rolls back partial imports, imports valid fixtures, and rejects duplicate or traversal inputs before copying.'
 } finally {
   if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
 }
