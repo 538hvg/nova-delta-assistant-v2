@@ -6,7 +6,7 @@ import java.io.InputStream
 import java.security.MessageDigest
 
 internal fun isSafeCanonicalMapAssetPath(path: String): Boolean {
-    if (!path.startsWith("maps/") || path.contains('\\\\')) return false
+    if (!path.startsWith("maps/") || path.contains('\\')) return false
     val segments = path.split('/')
     return segments.size >= 2 && segments.all { it.isNotBlank() && it != "." && it != ".." }
 }
