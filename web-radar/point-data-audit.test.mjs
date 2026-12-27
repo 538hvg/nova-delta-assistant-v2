@@ -119,6 +119,11 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
  assert.equal(researchLeads.snapshot.sourceCount,139);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.areas.length,7);
+ assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist.length,3);
+ assert.match(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist[1].containerEvidence,/大武器箱/);
+ assert.equal(researchLeads.supplementalCandidates.brakkeshS12ContainerCoverageAudit.s12MapRevisionCaveat.verification,'current_CN_S12_in_game_recheck_required');
+ assert.ok(html.includes('x.searchChecklist||[]'));
+ assert.ok(html.includes('x.s12MapRevisionCaveat?.changes?.join'));
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.coordinateStatus,'not-mapped');
  assert.equal(researchLeads.supplementalCandidates.brakkeshS12ContainerCoverageAudit.historicalSnapshot.containerTypeCount,28);
  assert.equal(researchLeads.supplementalCandidates.brakkeshS12ContainerCoverageAudit.coordinateStatus,'not-mapped');
