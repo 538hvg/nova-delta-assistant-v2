@@ -21,7 +21,11 @@
     if(value===null||typeof value==='string'||typeof value==='boolean')return;
     if(typeof value==='number'){if(!Number.isFinite(value))throw new TypeError('Backup contains a non-finite number');return;}
     if(Array.isArray(value)){if(value.length>250000)throw new TypeError('Backup array is too large');for(const item of value)assertPlainData(item,depth+1);return;}
-    if(typeof value!=='object'||Object.getPrototypeOf(value)!==Object.prototype)throw new TypeError('Backup contains unsupported data');
+    if(typeof value!=='object')throw new TypeError('Backup contains unsupported data');
+    const prototype=Object.getPrototypeOf(value);
+    const constructor=prototype&&Object.prototype.hasOwnProperty.call(prototype,'constructor')?prototype.constructor:null;
+    if(prototype!==null&&Object.getPrototypeOf(prototype)!==null)throw new TypeError('Backup contains unsupported data');
+    if(prototype!==null&&(typeof constructor!=='function'||constructor.name!=='Object'))throw new TypeError('Backup contains unsupported data');
     for(const key of Object.keys(value)){if(FORBIDDEN_KEYS.has(key))throw new TypeError('Backup contains a forbidden object key');assertPlainData(value[key],depth+1);}
   }
   function subtleCrypto(){
@@ -46,7 +50,7 @@
     return true;
   }
   async function create(payload,options){
-    validatePayload(payload);assertPlainData(payload,0);
+    assertPlainData(payload,0);validatePayload(payload);
     const body=canonical(payload);
     const size=byteLength(body);
     if(size>MAX_BYTES)throw new RangeError('备份超过 100 MiB 安全上限');
@@ -68,7 +72,7 @@
     }
     if(!backup||typeof backup!=='object'||Array.isArray(backup)||backup.format!==FORMAT||backup.version!==VERSION)throw new TypeError('不支持的 NOVA 备份格式或版本');
     if(!backup.integrity||backup.integrity.algorithm!=='SHA-256'||backup.integrity.canonicalization!=='sorted-json-keys-v1'||typeof backup.integrity.digest!=='string'||! /^[a-f0-9]{64}$/.test(backup.integrity.digest))throw new TypeError('备份完整性信息缺失或格式错误');
-    validatePayload(backup.payload);assertPlainData(backup.payload,0);
+    assertPlainData(backup.payload,0);validatePayload(backup.payload);
     const body=canonical(backup.payload);
     if(byteLength(body)>MAX_BYTES)throw new RangeError('备份超过 100 MiB 安全上限');
     const actual=await sha256(body);
