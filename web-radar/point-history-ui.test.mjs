@@ -124,7 +124,7 @@ test('recycle restore restores compatible route graph nodes and defers edges unt
 
 test('deleting points invalidates route graph nodes and incident edges while history snapshots preserve graph undo',()=>{
  assert.match(html,/function removeDeletedPointsFromRouteGraphs\(ids\)/);
- assert.match(html,/Array\.isArray\(graph\.nodes\)&&!Array\.isArray\(graph\.edges\)/);\n assert.match(html,/graph\.nodes=graph\.nodes\.filter\(node=>node&&!removed\.has\(node\.id\)\)/);
+ assert.match(html,/if\(!graph\|\|!Array\.isArray\(graph\.nodes\)\|\|!Array\.isArray\(graph\.edges\)\)continue/);\n assert.match(html,/graph\.nodes=graph\.nodes\.filter\(node=>node&&!removed\.has\(node\.id\)\)/);
  assert.match(html,/graph\.edges=graph\.edges\.filter\(edge=>edge&&!removed\.has\(edge\.from\)&&!removed\.has\(edge\.to\)\)/);
  assert.match(html,/const pending=Array\.isArray\(current\(\)\.pendingRouteGraphEdges\)\?current\(\)\.pendingRouteGraphEdges:\[\]/);\n assert.match(html,/current\(\)\.pendingRouteGraphEdges=pending\.filter\(item=>!removed\.has\(item\?\.edge\?\.from\)&&!removed\.has\(item\?\.edge\?\.to\)\)/);
  assert.match(html,/routeGraphs:JSON\.parse\(JSON\.stringify\(m\.routeGraphs\|\|\[\]\)\)/);
