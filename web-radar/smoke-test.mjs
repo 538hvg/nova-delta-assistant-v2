@@ -1240,3 +1240,8 @@ assert.ok(pointEditorHtml.includes('current().pendingPointTransitions=(current()
 assert.ok(pointEditorHtml.includes("recordPointHistory(wasVisited?'取消已访问标记':'标记已访问')"),'manual visit toggles must be recorded so undo/redo restores visited targets and route state');
 assert.ok(pointEditorHtml.includes('if(pointHistory)pointHistory.reset(pointHistorySnapshot())'),'point editor must seed undo history from the loaded workspace before the first edit');
 assert.ok(pointEditorHtml.includes('current().pendingPointTransitions=(current().pendingPointTransitions||[]).filter(edge=>!ids.has(edge.from)&&!ids.has(edge.to))'),'bulk point deletion must remove incident pending transitions after preserving them in tombstones');
+assert.match(pointEditorHtml,/function pointHistorySnapshot\(\)\{[\s\S]*?routeGraphs:JSON\.parse\(JSON\.stringify\(m\.routeGraphs\|\|\[\]\)\)/,'undo snapshots must include route graph nodes, edges and tombstones');
+assert.ok(pointEditorHtml.includes('m.routeGraphs=JSON.parse(JSON.stringify(snapshot.routeGraphs))'),'undo and redo must restore route graph state together with point coordinates');
+assert.ok(pointEditorHtml.includes("recordPointHistory('逐个重新定位点位')"),'each individually relocated point must create its own undo snapshot');
+assert.ok(pointEditorHtml.includes('m.pendingRouteGraphEdges=JSON.parse(JSON.stringify(snapshot.pendingRouteGraphEdges||[]))'),'undo and redo must restore deferred route graph edges');
+assert.ok(pointEditorHtml.includes('m.pendingPointTransitions=JSON.parse(JSON.stringify(snapshot.pendingPointTransitions||[]))'),'undo and redo must restore deferred floor transitions');
