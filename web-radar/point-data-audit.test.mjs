@@ -113,6 +113,12 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
  assert.equal(researchLeads.snapshot.sourceCount,139);
+ assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.areas.length,7);
+ assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.coordinateStatus,'not-mapped');
+ assert.equal(researchLeads.supplementalCandidates.brakkeshS12ContainerCoverageAudit.historicalSnapshot.containerTypeCount,28);
+ assert.equal(researchLeads.supplementalCandidates.brakkeshS12ContainerCoverageAudit.coordinateStatus,'not-mapped');
+ assert.equal(researchLeads.supplementalCandidates.az3S12NormalContainerTaxonomyAudit.layerCount,60);
+ assert.equal(researchLeads.supplementalCandidates.az3S12NormalContainerTaxonomyAudit.coordinateStatus,'not-mapped');
  assert.equal(researchLeads.snapshot.leadCount,200);
  assert.deepEqual(actualCategoryCounts,{card:79,valuable:89,container:32});
  assert.equal(resourceCoverage.snapshot.sourceCount,researchLeads.sources.length);
