@@ -134,3 +134,20 @@ test('restore refuses graph relations when both captured and current image keys 
  assert.deepEqual(restored.routeGraphs[0].edges,[]);
  assert.deepEqual(restored.pendingRouteGraphEdges,[]);
 });
+
+test('restore refuses a same-ID graph node whose coordinates or image identity differ',()=>{
+ const map={points:[{id:'a'}],routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img:base'},nodes:[{id:'a',x:.9,y:.9,layerId:'',coordinateImageKey:'img:base'}],edges:[],edgeTombstones:[]}]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}]}]};
+ const restored=restorePointRelations({map,point:{id:'a'},relations});
+ assert.deepEqual(restored.routeGraphs[0].nodes,[{id:'a',x:.9,y:.9,layerId:'',coordinateImageKey:'img:base'}]);
+ assert.deepEqual(restored.routeGraphs[0].edges,[]);
+ assert.deepEqual(restored.pendingRouteGraphEdges,[]);
+});
+test('restore refuses a same-ID route edge with conflicting endpoints or kind',()=>{
+ const map={points:[{id:'a'},{id:'b'},{id:'c'}],routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':'img:base'},nodes:[{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},{id:'b',x:.5,y:.1,layerId:'',coordinateImageKey:'img:base'},{id:'c',x:.8,y:.1,layerId:'',coordinateImageKey:'img:base'}],edges:[{id:'ab',from:'a',to:'c',kind:'walk',verified:true,cost:.8}],edgeTombstones:[{id:'ab',deletedAt:1}]}]};
+ const relations={routeGraphs:[{map:'零号大坝',mode:'normal',season:'S12',node:{id:'a',x:.1,y:.1,layerId:'',coordinateImageKey:'img:base'},edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:.4}]}]};
+ const restored=restorePointRelations({map,point:{id:'a'},relations});
+ assert.deepEqual(restored.routeGraphs[0].edges,[{id:'ab',from:'a',to:'c',kind:'walk',verified:true,cost:.8}]);
+ assert.deepEqual(restored.routeGraphs[0].edgeTombstones,[{id:'ab',deletedAt:1}]);
+ assert.deepEqual(restored.pendingRouteGraphEdges,[]);
+});
