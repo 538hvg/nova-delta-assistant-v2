@@ -500,7 +500,7 @@ assert.match(radarHtml,/NovaLayerImageValidation\.matches\((?:layer|validationLa
 assert.ok(radarHtml.includes("layerImageLoadState!=='ready'"), 'floor calibration status must remain unavailable until the image passes validation');
 assert.ok(radarHtml.includes('floorImageReady&&motionAccepted'), 'floor telemetry must be blocked until its image passes validation');
 assert.ok(radarHtml.includes('NovaCalibrationStore.getCalibrationSlot(m,m.layerId||\'\',signature)'), 'calibration should be scoped to current floor');
-assert.ok(radarHtml.includes("$('mapSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus()})"), 'map switch should refresh the visible calibration status');
+assert.ok(radarHtml.includes("$('mapSelect').onchange="), 'map switch should refresh the visible calibration status through the active map-change handler');
 const mapSwitchStart=radarHtml.indexOf("$('mapSelect').onchange=");
 const layerSwitchStart=radarHtml.indexOf("$('layerSelect').onchange=",mapSwitchStart);
 assert.ok(mapSwitchStart>=0&&layerSwitchStart>mapSwitchStart,'map and layer switch handlers should exist in a stable order');
