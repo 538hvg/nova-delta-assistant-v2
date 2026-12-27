@@ -13,7 +13,10 @@ class MapCatalogRepository(private val context: Context) {
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         if (!importedFile.isFile) return base
         val imported = runCatching {
-            parseCatalog(importedFile.readText()).also { MapDataValidator.validate(it, base) }
+            parseCatalog(importedFile.readText()).also {
+                MapDataValidator.validate(it, base)
+                validateCanonicalAssets(it)
+            }
         }.getOrElse { return base }
         val importedById = imported.associateBy { it.id }
         return base.map { original ->
@@ -33,6 +36,7 @@ class MapCatalogRepository(private val context: Context) {
         val base = parseCatalog(context.assets.open("maps/catalog.json").bufferedReader().use { it.readText() })
         val imported = parseCatalog(raw)
         MapDataValidator.validate(imported, base)
+        validateCanonicalAssets(imported)
         require(imported.isNotEmpty()) { "文件中没有地图数据" }
         val merged = JSONObject(raw).toString(2)
         importedFile.parentFile?.mkdirs()
@@ -51,6 +55,18 @@ class MapCatalogRepository(private val context: Context) {
         }
         backup.delete()
         return imported.sumOf { it.points.size }
+    }
+
+    private fun validateCanonicalAssets(maps: List<DeltaMap>) {
+        maps.filter { it.points.isNotEmpty() }.forEach { map ->
+            val result = MapAssetFingerprint(context).verify(
+                map.canonicalMapAssetFile,
+                map.canonicalMapSha256
+            )
+            require(result.isVerified) {
+                "${map.name} 底图指纹校验失败：${result.status}；拒绝导入坐标点位"
+            }
+        }
     }
 
     private fun parseCatalog(raw: String): List<DeltaMap> {
