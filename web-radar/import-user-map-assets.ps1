@@ -67,37 +67,10 @@ try{
  $seen=@{}
  foreach($l in $lm.layers){
   if([string]::IsNullOrWhiteSpace([string]$l.originalName)){throw "Layer $($l.id) has no original source filename."}
-  $stem=[IO.Path]::GetFileNameWithoutExtension([string]$l.originalName) -replace '\\(\\d+\\)
- foreach($x in $plan){
-  if(Test-Path -LiteralPath $x.dest){
-   if((Hash $x.dest) -ne (Hash $x.src)){throw "Refusing to overwrite different asset: $($x.dest)"}
-  }
- }
- New-Item -ItemType Directory -Force -Path $layersDir|Out-Null
- foreach($x in $plan){Copy-Item -LiteralPath $x.src -Destination $x.dest -Force}
- $enc=New-Object Text.UTF8Encoding($false)
- [IO.File]::WriteAllText($mapManifestPath,($maps|ConvertTo-Json -Depth 30)+[Environment]::NewLine,$enc)
- [IO.File]::WriteAllText($layerManifestPath,($lm|ConvertTo-Json -Depth 50)+[Environment]::NewLine,$enc)
- Write-Host 'SUCCESS: imported 6 JPEG basemaps and 24 PNG floor images. Calibration remains PENDING.'
- Write-Host 'Run both strict asset audits before committing the local image files.'
-}finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Recurse -Force}}
-,''
+  $stem=[IO.Path]::GetFileNameWithoutExtension([string]$l.originalName) -replace '\(\d+\)$',''
   $escaped=[regex]::Escape($stem)
-  $candidates=@(Get-ChildItem -LiteralPath $fd -File|Where-Object{$_.BaseName -match ('^(?i)'+$escaped+'(?:\\(\\d+\\))?
- foreach($x in $plan){
-  if(Test-Path -LiteralPath $x.dest){
-   if((Hash $x.dest) -ne (Hash $x.src)){throw "Refusing to overwrite different asset: $($x.dest)"}
-  }
- }
- New-Item -ItemType Directory -Force -Path $layersDir|Out-Null
- foreach($x in $plan){Copy-Item -LiteralPath $x.src -Destination $x.dest -Force}
- $enc=New-Object Text.UTF8Encoding($false)
- [IO.File]::WriteAllText($mapManifestPath,($maps|ConvertTo-Json -Depth 30)+[Environment]::NewLine,$enc)
- [IO.File]::WriteAllText($layerManifestPath,($lm|ConvertTo-Json -Depth 50)+[Environment]::NewLine,$enc)
- Write-Host 'SUCCESS: imported 6 JPEG basemaps and 24 PNG floor images. Calibration remains PENDING.'
- Write-Host 'Run both strict asset audits before committing the local image files.'
-}finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Recurse -Force}}
-) -and $_.Extension -in @('.jpg','.jpeg','.png')})
+  $pattern='(?i)^'+$escaped+'(?:\(\d+\))?$'
+  $candidates=@(Get-ChildItem -LiteralPath $fd -File|Where-Object{$_.BaseName -match $pattern -and $_.Extension -in @('.jpg','.jpeg','.png')})
   if($candidates.Count -ne 1){throw "Expected exactly one floor image matching '$stem' for $($l.id); found $($candidates.Count)."}
   $p=$candidates[0].FullName;$n=$candidates[0].Name
   if($seen.ContainsKey($n)){throw "Duplicate floor source: $n"}
