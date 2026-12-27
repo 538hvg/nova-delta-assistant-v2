@@ -200,21 +200,21 @@ class MainActivity : Activity() {
         }
         val gradeCounts = ledger.allRecords.groupingBy { it.evidenceGrade }.eachCount()
         val body = buildString {
-            append("状态：${ledger.ledgerStatus}\\n")
-            append("游戏版本：${ledger.gameVersion}\\n")
-            append("区域索引：${ledger.regions.size}\\n")
-            append("撤离文字参考：${ledger.extractionReferences.size}\\n")
-            append("其他资源记录：${ledger.records.size}\\n")
-            append("已校准坐标：${ledger.allRecords.count { it.hasCalibratedCoordinates }}\\n\\n")
-            append("证据统计：\\n")
-            append(gradeCounts.entries.joinToString("\\n") { "${it.key}：${it.value}" }.ifBlank { "暂无记录" })
-            append("\\n\\n区域列表：\\n")
-            append(ledger.regions.joinToString("\\n") { "• ${it.name}（${it.floor}）" })
-            append("\\n\\n撤离参考（仅区域级，不代表本局开放）：\\n")
-            append(ledger.extractionReferences.joinToString("\\n\\n") {
-                "${it.displayName}\\n区域：${it.region}\\n来源模式：${it.sourceModeLabel}\\n条件：${it.accessCondition}\\n证据：${it.evidenceGrade}"
+            append("状态：${ledger.ledgerStatus}\n")
+            append("游戏版本：${ledger.gameVersion}\n")
+            append("区域索引：${ledger.regions.size}\n")
+            append("撤离文字参考：${ledger.extractionReferences.size}\n")
+            append("其他资源记录：${ledger.records.size}\n")
+            append("已校准坐标：${ledger.allRecords.count { it.hasCalibratedCoordinates }}\n\n")
+            append("证据统计：\n")
+            append(gradeCounts.entries.joinToString("\n") { "${it.key}：${it.value}" }.ifBlank { "暂无记录" })
+            append("\n\n区域列表：\n")
+            append(ledger.regions.joinToString("\n") { "• ${it.name}（${it.floor}）" })
+            append("\n\n撤离参考（仅区域级，不代表本局开放）：\n")
+            append(ledger.extractionReferences.joinToString("\n\n") {
+                "${it.displayName}\n区域：${it.region}\n来源模式：${it.sourceModeLabel}\n条件：${it.accessCondition}\n证据：${it.evidenceGrade}"
             })
-            append("\\n\\n安全提示：未校准坐标不会进入路线规划；本页展示的是资料参考，不是实时出口状态。")
+            append("\n\n安全提示：未校准坐标不会进入路线规划；本页展示的是资料参考，不是实时出口状态。")
         }
         val view = TextView(this).apply {
             text = body
