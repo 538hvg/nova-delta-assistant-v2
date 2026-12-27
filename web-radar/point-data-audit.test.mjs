@@ -117,7 +117,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  },{});
  assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
- assert.equal(researchLeads.snapshot.sourceCount,144);
+ assert.equal(researchLeads.snapshot.sourceCount,145);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.areas.length,7);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist.length,3);
  assert.match(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist[1].containerEvidence,/大武器箱/);
@@ -159,6 +159,21 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.equal(passwordRoom.currentPageCheck,'2026-12-27');
  assert.match(passwordRoom.dailyCodePolicy,/不写入常驻JSON/);
  assert.ok(!Object.hasOwn(passwordRoom,'password')&&!Object.hasOwn(passwordRoom,'code'));
+
+ const az3Password=researchLeads.supplementalCandidates.az3DailyPasswordRoomAudit;
+ assert.ok(az3Password,'AZ3 same-day daily password-room location cross-check must be recorded');
+ assert.equal(az3Password.auditDate,'2026-12-27');
+ assert.equal(az3Password.status,'location_candidate_unverified_not_mapped');
+ assert.equal(az3Password.coordinateStatus,'not-mapped');
+ assert.match(az3Password.area,/海水处理区/);
+ assert.match(az3Password.positionDescription,/独栋玻璃房/);
+ assert.match(az3Password.modeApplicability,/超临界兼容性未确认/);
+ assert.match(az3Password.dailyCodePolicy,/绝不保存当天四位密码/);
+ assert.ok(!Object.hasOwn(az3Password,'password')&&!Object.hasOwn(az3Password,'code'));
+ assert.ok(!JSON.stringify(az3Password).includes('9051'),'daily code must not be committed to the research catalog');
+ assert.ok(az3Password.sourceIds.includes('deltagamehub-daily-passwords-2026-12-27'));
+ assert.ok(researchLeads.leads.find(lead=>lead.id==='az3-password-room').sourceIds.includes('deltagamehub-daily-passwords-2026-12-27'));
+ assert.ok(researchLeads.sources.some(source=>source.id==='deltagamehub-daily-passwords-2026-12-27'));
  assert.ok(researchLeads.leads.find(lead=>lead.id==='space-city-password-room').coordinateStatus==='not-mapped');
 
  assert.ok(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.every(item=>researchLeads.leads.find(lead=>lead.id===item.id)?.coordinateStatus==='not-mapped'));
@@ -177,6 +192,8 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('spaceBaseKeycardTypeAudit'));
  assert.ok(html.includes('spaceBaseS12ContainerTaxonomyAudit'));
  assert.ok(html.includes('spaceBaseDailyPasswordRoomAudit'));
+ assert.ok(html.includes('az3DailyPasswordRoomAudit'));
+ assert.ok(html.includes('AZ3 · 每日密码房位置候选'));
  assert.ok(html.includes('spaceBaseSafeMarkerAudit'));
  assert.ok(html.includes('航天基地 · 保险柜与小保险箱模式标记'));
  assert.ok(html.includes('航天基地 · 28类容器历史基线'));
@@ -206,7 +223,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
- assert.equal(report.sourceCount,144);
+ assert.equal(report.sourceCount,145);
  assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
