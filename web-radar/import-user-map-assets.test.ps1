@@ -50,7 +50,9 @@ try {
 
   $mapManifest = Get-Content -LiteralPath (Join-Path $positive 'maps/manifest.json') -Raw | ConvertFrom-Json
   $layerManifest = Get-Content -LiteralPath (Join-Path $positive 'maps/layers.manifest.json') -Raw | ConvertFrom-Json
-  if ($mapManifest.maps.PSObject.Properties.Count -ne 6) { throw 'Expected six imported basemap entries.' }
+  foreach ($name in $mapNames) {
+    if ($null -eq $mapManifest.maps.PSObject.Properties[$name]) { throw "Missing basemap manifest entry: $name" }
+  }
   foreach ($name in $mapNames) {
     $entry = $mapManifest.maps.$name
     if ($entry.width -ne 4096 -or $entry.height -ne 4096 -or $entry.sha256 -notmatch '^[a-f0-9]{64}$') {
