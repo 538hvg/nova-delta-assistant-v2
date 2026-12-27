@@ -124,9 +124,9 @@ test('recycle restore restores compatible route graph nodes and defers edges unt
 
 test('deleting points invalidates route graph nodes and incident edges while history snapshots preserve graph undo',()=>{
  assert.match(html,/function removeDeletedPointsFromRouteGraphs\(ids\)/);
- assert.match(html,/graph\.nodes=graph\.nodes\.filter\(node=>!removed\.has\(node\.id\)\)/);
- assert.match(html,/graph\.edges=graph\.edges\.filter\(edge=>!removed\.has\(edge\.from\)&&!removed\.has\(edge\.to\)\)/);
- assert.match(html,/current\(\)\.pendingRouteGraphEdges=\(current\(\)\.pendingRouteGraphEdges\|\|\[\]\)\.filter\(item=>!removed\.has\(item\?\.edge\?\.from\)&&!removed\.has\(item\?\.edge\?\.to\)\)/);
+ assert.match(html,/Array\.isArray\(graph\.nodes\)&&!Array\.isArray\(graph\.edges\)/);\n assert.match(html,/graph\.nodes=graph\.nodes\.filter\(node=>node&&!removed\.has\(node\.id\)\)/);
+ assert.match(html,/graph\.edges=graph\.edges\.filter\(edge=>edge&&!removed\.has\(edge\.from\)&&!removed\.has\(edge\.to\)\)/);
+ assert.match(html,/const pending=Array\.isArray\(current\(\)\.pendingRouteGraphEdges\)\?current\(\)\.pendingRouteGraphEdges:\[\]/);\n assert.match(html,/current\(\)\.pendingRouteGraphEdges=pending\.filter\(item=>!removed\.has\(item\?\.edge\?\.from\)&&!removed\.has\(item\?\.edge\?\.to\)\)/);
  assert.match(html,/routeGraphs:JSON\.parse\(JSON\.stringify\(m\.routeGraphs\|\|\[\]\)\)/);
  assert.match(html,/if\(Array\.isArray\(snapshot\.routeGraphs\)\)m\.routeGraphs=JSON\.parse\(JSON\.stringify\(snapshot\.routeGraphs\)\)/);
  const single=html.slice(html.indexOf("row.querySelector('.deletePoint').onclick="),html.indexOf("row.onclick=e=>",html.indexOf("row.querySelector('.deletePoint').onclick=")));
@@ -213,4 +213,14 @@ test('map, floor, and image changes cancel the remaining relocation queue',()=>{
  assert.match(html,/cancelBulkRelocation\('地图已切换；剩余点位未修改'\)/);
  assert.match(html,/cancelBulkRelocation\('楼层已切换；剩余点位未修改'\)/);
  assert.match(html,/cancelBulkRelocation\('地图图片已更换；剩余点位未修改'\)/);
+});
+
+
+test('route graph point deletion fails safely on malformed graph containers',()=>{
+ const start=html.indexOf('function removeDeletedPointsFromRouteGraphs(ids)');
+ const end=html.indexOf('function pointHistoryScopeKey()',start);
+ const helper=html.slice(start,end);
+ assert.match(helper,/Array\.isArray\(current\(\)\.routeGraphs\)\?current\(\)\.routeGraphs:\[\]/);
+ assert.match(helper,/if\(!graph\|\|!Array\.isArray\(graph\.nodes\)\|\|!Array\.isArray\(graph\.edges\)\)continue/);
+ assert.match(helper,/Array\.isArray\(current\(\)\.pendingRouteGraphEdges\)\?current\(\)\.pendingRouteGraphEdges:\[\]/);
 });
