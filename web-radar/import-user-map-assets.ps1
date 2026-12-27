@@ -45,11 +45,18 @@ $layerManifestOriginal=$null
 $layersDirExisted=Test-Path -LiteralPath $layersDir -PathType Container
 function WriteAtomicBytes([string]$destination,[byte[]]$bytes){
  $staged=$destination+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
+ $backup=$destination+'.'+[guid]::NewGuid().ToString('N')+'.bak'
  try{
   [IO.File]::WriteAllBytes($staged,$bytes)
-  if(Test-Path -LiteralPath $destination -PathType Leaf){[IO.File]::Replace($staged,$destination,$null)}
-  else{[IO.File]::Move($staged,$destination)}
- }finally{if(Test-Path -LiteralPath $staged){Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue}}
+  if(Test-Path -LiteralPath $destination -PathType Leaf){
+   # File.Replace requires a real backup path on Windows PowerShell/.NET;
+   # passing null can bind to an empty path and fail before replacement.
+   [IO.File]::Replace($staged,$destination,$backup)
+  }else{[IO.File]::Move($staged,$destination)}
+ }finally{
+  if(Test-Path -LiteralPath $staged){Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue}
+  if(Test-Path -LiteralPath $backup){Remove-Item -LiteralPath $backup -Force -ErrorAction SilentlyContinue}
+ }
 }
 try{
  if(!(Test-Path -LiteralPath $ArchivePath -PathType Leaf)){throw "Archive not found: $ArchivePath"}
