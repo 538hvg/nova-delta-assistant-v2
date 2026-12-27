@@ -112,7 +112,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  },{});
  assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
- assert.equal(researchLeads.snapshot.sourceCount,137);
+ assert.equal(researchLeads.snapshot.sourceCount,139);
  assert.equal(researchLeads.snapshot.leadCount,200);
  assert.deepEqual(actualCategoryCounts,{card:79,valuable:89,container:32});
  assert.equal(resourceCoverage.snapshot.sourceCount,researchLeads.sources.length);
@@ -124,7 +124,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
- assert.equal(report.sourceCount,137);
+ assert.equal(report.sourceCount,139);
  assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
