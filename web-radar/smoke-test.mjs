@@ -46,6 +46,8 @@ assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser works
 assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
 assert.ok(html.includes('来源备注与发布日期'),'research lead cards must expose source caveats and publication dates for manual evidence review');
+assert.ok(html.includes('同一规范化网址有重复登记，不算独立佐证'),'research lead source details must warn when repeated canonical URLs are not independent evidence');
+assert.ok(html.includes('独立性尚未判定，不能仅按来源条数累计'),'research lead source details must not imply independence when it has not been established');
 const draftSaveStart=html.indexOf('function queueLocalDraftSave(){');
 const draftSaveEnd=html.indexOf('\nfunction queueLocalDraftClear',draftSaveStart);
 assert.ok(draftSaveStart>=0&&draftSaveEnd>draftSaveStart,'local draft save retry handler must remain isolated and testable');
