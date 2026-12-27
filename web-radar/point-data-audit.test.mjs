@@ -117,7 +117,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  },{});
  assert.equal(researchLeads.snapshot.sourceCount,researchLeads.sources.length);
  assert.equal(researchLeads.snapshot.leadCount,researchLeads.leads.length);
- assert.equal(researchLeads.snapshot.sourceCount,143);
+ assert.equal(researchLeads.snapshot.sourceCount,144);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.areas.length,7);
  assert.equal(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist.length,3);
  assert.match(researchLeads.supplementalCandidates.longbowS12HighValueAreaAudit.searchChecklist[1].containerEvidence,/大武器箱/);
@@ -147,6 +147,12 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.equal(spaceContainers.typeCounts.find(item=>item.name==='保险柜').confidential,8);
  assert.equal(spaceContainers.typeCounts.find(item=>item.name==='保险柜').supercritical,8);
  assert.equal(spaceContainers.routingGuard.includes('不进入自动导航'),true);
+ const safeAudit=researchLeads.supplementalCandidates.spaceBaseSafeMarkerAudit;
+ assert.deepEqual(safeAudit.modeMarkerCounts,{confidential:12,supercritical:14});
+ assert.deepEqual(safeAudit.safeCounts,{confidential:8,supercritical:8});
+ assert.deepEqual(safeAudit.smallSafeCounts,{confidential:4,supercritical:6});
+ assert.equal(safeAudit.routingGuard.includes('不进入自动导航'),true);
+ assert.ok(researchLeads.sources.some(source=>source.id==='delta-game-hub-space-base-safes-2026'));
  const passwordRoom=researchLeads.supplementalCandidates.spaceBaseDailyPasswordRoomAudit;
  assert.equal(passwordRoom.status,'location_candidate_unverified_not_mapped');
  assert.equal(passwordRoom.floor,'2F');
@@ -171,6 +177,8 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('spaceBaseKeycardTypeAudit'));
  assert.ok(html.includes('spaceBaseS12ContainerTaxonomyAudit'));
  assert.ok(html.includes('spaceBaseDailyPasswordRoomAudit'));
+ assert.ok(html.includes('spaceBaseSafeMarkerAudit'));
+ assert.ok(html.includes('航天基地 · 保险柜与小保险箱模式标记'));
  assert.ok(html.includes('航天基地 · 28类容器历史基线'));
  assert.ok(html.includes('航天基地 · 每日密码房位置候选'));
  const dockAudit=researchLeads.supplementalCandidates.spaceBaseDock.routeAudit;
