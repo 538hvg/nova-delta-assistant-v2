@@ -21,7 +21,7 @@
     // influence a transform. If any anchor is discarded, invalidate the
     // transform too: it was fitted against a different point set.
     const originalPairs=slot.pairs;
-    const validPairs=originalPairs.filter(p=>p&&typeof p==='object'&&['sx','sy','tx','ty'].every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1));
+    const validPairs=originalPairs.filter(p=>p&&typeof p==='object'&&Number.isFinite(p.sx)&&Number.isFinite(p.sy)&&p.sx>=0&&p.sy>=0&&p.sx<=4096&&p.sy<=4096&&Number.isFinite(p.tx)&&Number.isFinite(p.ty)&&p.tx>=0&&p.tx<=1&&p.ty>=0&&p.ty<=1);
     if(validPairs.length!==originalPairs.length){slot.pairs=validPairs;slot.transform=null;}
     // A floor calibration belongs to one exact image identity. If its manifest
     // path, dimensions or content hash changes, old coordinates are unsafe.
