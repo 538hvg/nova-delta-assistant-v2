@@ -174,14 +174,16 @@
       "title": "三角洲行动每日密码（含六图位置说明）",
       "url": "https://www.ie123.com/y/tool/sanjiaozhou.html?is_preload=1",
       "publishedAt": "2026-12-13",
-      "notes": "第三方页面于2026-12-13 22:00更新，包含六图当日码及密码房位置描述。仅将位置文字作为交叉参考；当日密码值不复制到常驻数据库，位置仍须在国服当前客户端实测。"
+      "notes": "第三方页面于2026-12-13 22:00更新，包含六图当日码及密码房位置描述。仅将位置文字作为交叉参考；当日密码值不复制到常驻数据库，位置仍须在国服当前客户端实测。 页面于2026-12-27再次检索，动态展示当日六图密码；仅复核航天基地位置仍指向组装室二楼，不保存当天密码值。",
+      "lastRetrievedAt": "2026-12-27"
     },
     {
       "id": "delta-code-password-room-locations",
       "title": "三角洲行动密码房位置 - 六张地图密码门在哪",
       "url": "https://delta-code.cn/maps",
       "publishedAt": "2026-12-13",
-      "notes": "第三方六图密码房位置汇总；页面自述位置最后核对日期为2026-10-10，因此只作为第二来源。巴克什位置需特别对照S12地图改版。"
+      "notes": "第三方六图密码房位置汇总；页面自述位置最后核对日期为2026-10-10，因此只作为第二来源。巴克什位置需特别对照S12地图改版。 页面于2026-12-27再次检索；航天基地仍描述为工业区组装室二楼控制台旁墙面。页面自述点位最后核对2026-10-10，故仍只作位置交叉参考，不视为S12实测。",
+      "lastRetrievedAt": "2026-12-27"
     },
     {
       "id": "delta-code-daily-password-2026-12-14",
@@ -13668,6 +13670,201 @@
       "sourceCheckedAt": "2026-07-21",
       "caveat": "第三方页面按官方公开地图区域数据整理；S12 2.0后路径、楼层与门禁需当前国服客户端复核。",
       "routingGuard": "通道卡只用于通行/转线规划；物资房卡只用于门禁目标。不得混为同一类别，不得将卡名推断成已校准门位。"
+    },
+    "spaceBaseS12ContainerTaxonomyAudit": {
+      "auditDate": "2026-12-27",
+      "sourceId": "delta-game-hub-space-base-container-baseline-2026",
+      "sourceCheckedAt": "2026-07-21",
+      "status": "historical_category_baseline_unverified_for_current_S12",
+      "containerCategoryCount": 28,
+      "modeMarkerCounts": {
+        "confidential": 239,
+        "supercritical": 294
+      },
+      "prerequisiteCounts": {
+        "confidential": {
+          "direct": 188,
+          "action": 19,
+          "card": 32
+        },
+        "supercritical": {
+          "direct": 231,
+          "action": 19,
+          "card": 44
+        }
+      },
+      "typeCounts": [
+        {
+          "name": "保险柜",
+          "confidential": 8,
+          "supercritical": 8
+        },
+        {
+          "name": "小保险箱",
+          "confidential": 4,
+          "supercritical": 6
+        },
+        {
+          "name": "电脑",
+          "confidential": 3,
+          "supercritical": 3
+        },
+        {
+          "name": "电脑机箱",
+          "confidential": 10,
+          "supercritical": 16
+        },
+        {
+          "name": "服务器",
+          "confidential": 6,
+          "supercritical": 8
+        },
+        {
+          "name": "电脑包",
+          "confidential": 6,
+          "supercritical": 6
+        },
+        {
+          "name": "医疗包",
+          "confidential": 8,
+          "supercritical": 13
+        },
+        {
+          "name": "医疗物资堆",
+          "confidential": 7,
+          "supercritical": 8
+        },
+        {
+          "name": "实验服",
+          "confidential": 13,
+          "supercritical": 14
+        },
+        {
+          "name": "弹药箱",
+          "confidential": 13,
+          "supercritical": 15
+        },
+        {
+          "name": "武器箱",
+          "confidential": 4,
+          "supercritical": 4
+        },
+        {
+          "name": "大武器箱",
+          "confidential": 13,
+          "supercritical": 15
+        },
+        {
+          "name": "工具柜",
+          "confidential": 7,
+          "supercritical": 9
+        },
+        {
+          "name": "大工具盒",
+          "confidential": 17,
+          "supercritical": 24
+        },
+        {
+          "name": "鸟窝",
+          "confidential": 3,
+          "supercritical": 4
+        },
+        {
+          "name": "藏匿物",
+          "confidential": 4,
+          "supercritical": 6
+        },
+        {
+          "name": "野外物资箱",
+          "confidential": 8,
+          "supercritical": 8
+        },
+        {
+          "name": "衣服",
+          "confidential": 20,
+          "supercritical": 21
+        },
+        {
+          "name": "旅行袋",
+          "confidential": 10,
+          "supercritical": 10
+        },
+        {
+          "name": "高级旅行箱",
+          "confidential": 3,
+          "supercritical": 10
+        },
+        {
+          "name": "手提箱",
+          "confidential": 6,
+          "supercritical": 8
+        },
+        {
+          "name": "登山包",
+          "confidential": 4,
+          "supercritical": 7
+        },
+        {
+          "name": "储物柜",
+          "confidential": 8,
+          "supercritical": 8
+        },
+        {
+          "name": "高级储物箱",
+          "confidential": 10,
+          "supercritical": 12
+        },
+        {
+          "name": "航空储物箱",
+          "confidential": 8,
+          "supercritical": 11
+        },
+        {
+          "name": "快递箱",
+          "confidential": 17,
+          "supercritical": 17
+        },
+        {
+          "name": "抽屉柜",
+          "confidential": 14,
+          "supercritical": 18
+        },
+        {
+          "name": "垃圾箱",
+          "confidential": 5,
+          "supercritical": 5
+        }
+      ],
+      "caveats": [
+        "统计核对日为2026-07-21，早于国服S12；只作类别查漏和旧版基线。",
+        "239/294是地图数据库容器标记总数，不是每局实际刷新数量，也不是高价值物资数量。",
+        "区域锚点归类不等于具体楼层、入口、坐标或可通行路线。",
+        "门卡容器与行动开启容器必须保留前置条件；不能当作无需条件的普通容器。",
+        "当前S12逐点位置、模式差异和碰撞通路仍需国服客户端核验。"
+      ],
+      "routingGuard": "不生成坐标、不导入正式POI、不进入自动导航；只用于资源类别查漏。"
+    },
+    "spaceBaseDailyPasswordRoomAudit": {
+      "auditDate": "2026-12-27",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations"
+      ],
+      "status": "location_candidate_unverified_not_mapped",
+      "map": "航天基地",
+      "area": "工业区组装室",
+      "floor": "2F",
+      "positionDescription": "组装室二楼；另一份位置说明称从主楼入口进入后上铁质楼梯，控制台旁墙面区域为密码门候选位置。",
+      "sourceAgreement": "两份第三方资料都指向组装室二楼，但入口/复活点称呼与具体墙面关系仍需国服当前客户端确认。",
+      "currentPageCheck": "2026-12-27",
+      "dailyCodePolicy": "每日密码属于动态信息；不写入常驻JSON、地图标注、路线数据或Git提交。每局以国服客户端键盘/当日可靠动态页为准。",
+      "caveats": [
+        "位置描述是区域级线索，不是地图坐标。",
+        "不得把第三方页面当天显示的密码固化到数据文件。",
+        "航天基地曾有碰撞修复，需当前客户端确认楼层和通路。",
+        "动态出生点与撤离条件仍按本局面板确认。"
+      ],
+      "routingGuard": "保持unverified/not-mapped；未完成当前客户端核验前不得生成导航节点。"
     }
   },
   "excludedResearch": [
@@ -13687,9 +13884,9 @@
     "sourceCount": 143,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选与通道卡/物资房卡分类审计。200条研究线索仍未坐标映射，未提升为正式POI。",
+    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。",
     "lastCoverageAuditAt": "2026-12-27",
-    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, and AZ3 normal-mode 60-layer category audit. All additions remain unmapped and non-routeable."
+    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 143,
@@ -14276,4 +14473,4 @@
     },
     "note": "上述资料只用于资源类别查漏、版本风险审计和后续人工对照。所有坐标仍需图片配准与实机核验；不得把同源转载当作多源独立证据。"
   }
-}
+}\n
