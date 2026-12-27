@@ -1097,6 +1097,15 @@
       "publicationDateStatus": "not_registered",
       "sourceFreshness": "undated",
       "notes": "第三方地图工具页面于2026-12-27检索。页面分别列出机密12个、绝密14个保险柜/小保险箱相关标记，其中保险柜8个且两种难度位置一致；小保险箱机密4个、绝密6个。页面另将直接开启、门卡与局内行动奖励分开显示。属于第三方地图标记汇总，不是国服S12逐点实测；标记数量不代表每局均可开启，不能据此推算坐标或导航路线。"
+    },
+    {
+      "id": "deltagamehub-daily-passwords-2026-12-27",
+      "title": "三角洲行动今日密码 12月27日：6张地图四位密码与房间位置",
+      "url": "https://www.deltagamehub.com/maps/daily-passwords",
+      "publishedAt": "2026-12-27",
+      "notes": "2026-12-27同日动态页覆盖六张地图；AZ3区域锚点为海水处理区，最后定位提示为附近地面建筑。与同日IE123页面的“海水处理区西侧独栋玻璃房间”在区域层级相符，但该页未给出西侧玻璃房这一更细地标。只作为位置交叉参考，不记录当天密码数字。",
+      "sourceFreshness": "same_day_dynamic_location_reference",
+      "independenceStatus": "not_established"
     }
   ],
   "leads": [
@@ -4505,17 +4514,19 @@
       "verification": "unverified",
       "sourceIds": [
         "ie123-password-room-locations-2026-12-13",
-        "delta-code-password-room-locations"
+        "delta-code-password-room-locations",
+        "deltagamehub-daily-passwords-2026-12-27"
       ],
       "conflicts": [
         "普通AZ3与AZ3-超临界模式兼容性未经验证，不能跨模式套用。",
-        "密码值每日刷新，本条只记录位置不保存密码数字。"
+        "密码值每日刷新，本条只记录位置不保存密码数字。",
+        "2026-12-27同日动态页只确认海水处理区附近地面建筑，未独立确认西侧玻璃房细节；需实机复核。"
       ],
       "coordinateStatus": "not-mapped",
       "notes": "不纳入超临界模式路线，除非单独实测确认。",
       "seasonReview": {
-        "status": "PASSWORD_ROOM_LOCATION_HINT_NOT_MAPPED; SUPERCRITICAL_COMPATIBILITY_UNVERIFIED",
-        "note": "位置线索来自第三方页面，仅能视为普通AZ3的待核验候选。国服AZ3-超临界是独立限时模式，密码房位置和规则未独立确认，不能直接继承。每日密码不存入永久数据库。"
+        "status": "S12_SAME_DAY_LOCATION_CROSSCHECK_NOT_MAPPED; SUPERCRITICAL_COMPATIBILITY_UNVERIFIED",
+        "note": "同日动态页把AZ3密码房定位在海水处理区附近地面建筑；IE123同日页面进一步指向海水处理区西侧独栋玻璃房。两者区域层级一致，但精确门位尚未实机确认。只作为普通AZ3候选，超临界模式不得自动继承。每日密码不存入常驻数据。"
       },
       "candidateLocationPattern": "fixed_candidates",
       "perMatchSelection": "not_established",
@@ -8202,12 +8213,13 @@
   "passwordRoomPolicy": {
     "rule": "Daily four-digit passwords are volatile values and must never be stored as permanent POIs or committed to the static research catalog.",
     "refresh": "Fetch a same-day source before each session; check date and map name; preserve leading zeros; final truth is the in-game keypad.",
-    "lastResearchDate": "2026-12-17",
+    "lastResearchDate": "2026-12-27",
     "sources": [
       "ie123-password-room-locations-2026-12-13",
       "delta-code-password-room-locations",
       "delta-code-daily-password-2026-12-14",
-      "dfloadout-daily-password-six-maps-2026-12-17"
+      "dfloadout-daily-password-six-maps-2026-12-17",
+      "deltagamehub-daily-passwords-2026-12-27"
     ],
     "notes": "每日动态密码与地下通道位置不属于当前活动研究范围；本策略仅保留为禁止将动态数字写入常驻数据的安全规则。"
   },
@@ -13986,6 +13998,31 @@
         "资料没有提供可直接用于NOVA底图的校准坐标、入口路径或楼层连接。"
       ],
       "routingGuard": "仅作保险柜类别与模式数量查漏；不生成坐标、不导入正式POI、不进入自动导航。"
+    },
+    "az3DailyPasswordRoomAudit": {
+      "auditDate": "2026-12-27",
+      "sourceIds": [
+        "ie123-password-room-locations-2026-12-13",
+        "delta-code-password-room-locations",
+        "deltagamehub-daily-passwords-2026-12-27"
+      ],
+      "status": "location_candidate_unverified_not_mapped",
+      "map": "AZ3核电站",
+      "area": "海水处理区西侧",
+      "floor": "地面层",
+      "positionDescription": "同日动态页将密码房定位在海水处理区附近地面建筑；IE123同日页面进一步描述为海水处理区西侧独栋玻璃房间。",
+      "sourceAgreement": "两份2026-12-27动态页面在“海水处理区附近地面建筑”这一层级相符；西侧独栋玻璃房细节目前由IE123单页明确，尚无独立实机确认。",
+      "currentPageCheck": "2026-12-27",
+      "dailyCodePolicy": "只保存固定房间位置线索；绝不保存当天四位密码。每局/每日查询时核对北京时间日期、地图名和完整四位格式；最终以国服客户端密码键盘为准。",
+      "modeApplicability": "普通AZ3位置候选；机密适用性待确认；AZ3-超临界兼容性未确认，禁止自动继承。",
+      "coordinateStatus": "not-mapped",
+      "routingGuard": "保持unverified/not-mapped；未在国服当前客户端确认精确门位并绑定底图前，不生成点位或路线节点。",
+      "caveats": [
+        "当天密码为动态信息，不得写入静态JSON、点位库、地图标注、路线数据或Git提交。",
+        "同日第二来源只确认海水处理区附近地面建筑，未独立确认西侧玻璃房细节。",
+        "不得将普通AZ3密码房规则直接套用到AZ3-超临界。",
+        "区域文字线索不等于坐标或可导航路径。"
+      ]
     }
   },
   "excludedResearch": [
@@ -14002,10 +14039,10 @@
     }
   ],
   "snapshot": {
-    "sourceCount": 144,
+    "sourceCount": 145,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。",
+    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。；2026-12-27补入同日六图每日密码动态页，对AZ3海水处理区密码房位置作区域级交叉核对；当天密码不保存，仍未映射、未进入导航。",
     "lastCoverageAuditAt": "2026-12-27",
     "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified."
   },
