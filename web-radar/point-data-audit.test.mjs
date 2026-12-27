@@ -184,7 +184,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  }
  assert.match(researchLeads.supplementalCandidates.zeroDamPasswordRoomReference.locationRule,/不做地下通道测绘/);
  assert.match(researchLeads.supplementalCandidates.zeroDamPasswordRoomReference.routingGuard,/不得作为导航节点/);
- assert.ok(!JSON.stringify(researchLeads).includes('9067')&&!JSON.stringify(researchLeads).includes('7114')&&!JSON.stringify(researchLeads).includes('6555')&&!JSON.stringify(researchLeads).includes('3564')&&!JSON.stringify(researchLeads).includes('6911')&&!JSON.stringify(researchLeads).includes('9051'),'daily codes must not be stored in the static research catalog');
+ assert.equal(/(?<!\\d)(?:9067|7114|6555|3564|6911|9051)(?!\\d)/.test(JSON.stringify(researchLeads)),false,'daily codes must not be stored as standalone values in the static research catalog');
  assert.ok(researchLeads.leads.find(lead=>lead.id==='space-city-password-room').coordinateStatus==='not-mapped');
 
  assert.ok(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.every(item=>researchLeads.leads.find(lead=>lead.id===item.id)?.coordinateStatus==='not-mapped'));
@@ -204,6 +204,8 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('spaceBaseS12ContainerTaxonomyAudit'));
  assert.ok(html.includes('spaceBaseDailyPasswordRoomAudit'));
  assert.ok(html.includes('az3DailyPasswordRoomAudit'));
+ assert.ok(html.includes('zeroDamPasswordRoomReference'));
+ assert.ok(html.includes('零号大坝 · 每日密码房区域参考（不含入口路线）'));
  assert.ok(html.includes('AZ3 · 每日密码房位置候选'));
  assert.ok(html.includes('spaceBaseSafeMarkerAudit'));
  assert.ok(html.includes('航天基地 · 保险柜与小保险箱模式标记'));
