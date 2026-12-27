@@ -100,7 +100,11 @@ class MapCatalogRepository(private val context: Context) {
                     variants = readStrings(map.optJSONArray("variants")),
                     dataStatus = map.optString("status", "POINTS_PENDING"),
                     regions = readStrings(map.optJSONArray("regions")),
-                    extractionReferences = readStrings(map.optJSONArray("extraction_references"))
+                    extractionReferences = readStrings(map.optJSONArray("extraction_references")),
+                    canonicalMapAssetFile = map.optJSONObject("canonical_map_asset")?.optString("file")
+                        ?.takeIf { it.isNotBlank() && it != "UNKNOWN" },
+                    canonicalMapSha256 = map.optJSONObject("canonical_map_asset")?.optString("sha256")
+                        ?.takeIf { it.isNotBlank() && it != "UNKNOWN" && it != "null" }
                 ))
             }
         }
