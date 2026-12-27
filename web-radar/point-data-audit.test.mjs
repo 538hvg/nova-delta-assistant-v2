@@ -155,7 +155,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.ok(html.includes('航天基地 · 通道卡与物资房卡分类'));
  assert.ok(html.includes('房卡刷新与门禁房复核'));
  assert.ok(html.includes('zeroDamS12CardRefreshReview'));
- assert.ok(html.includes("const selected=state.map==='全部地图'?['零号大坝','长弓溪谷','巴克什','潮汐监狱','AZ3核电站']:[state.map];"));
+ assert.ok(html.includes("const selected=state.map==='全部地图'?['零号大坝','长弓溪谷','航天基地','巴克什','潮汐监狱','AZ3核电站']:[state.map];"));
  assert.equal(researchLeads.snapshot.leadCount,200);
  assert.deepEqual(actualCategoryCounts,{card:79,valuable:89,container:32});
  assert.equal(resourceCoverage.snapshot.sourceCount,researchLeads.sources.length);
