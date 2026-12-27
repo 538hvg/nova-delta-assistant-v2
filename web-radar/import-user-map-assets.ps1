@@ -38,9 +38,24 @@ function JpegSize([string]$p){
  }
  throw "JPEG dimensions not found: $p"
 }
+$createdAssets=New-Object 'System.Collections.Generic.List[string]'
+$manifestWriteStarted=$false
+$mapManifestOriginal=$null
+$layerManifestOriginal=$null
+$layersDirExisted=Test-Path -LiteralPath $layersDir -PathType Container
+function WriteAtomicBytes([string]$destination,[byte[]]$bytes){
+ $staged=$destination+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
+ try{
+  [IO.File]::WriteAllBytes($staged,$bytes)
+  if(Test-Path -LiteralPath $destination -PathType Leaf){[IO.File]::Replace($staged,$destination,$null)}
+  else{[IO.File]::Move($staged,$destination)}
+ }finally{if(Test-Path -LiteralPath $staged){Remove-Item -LiteralPath $staged -Force -ErrorAction SilentlyContinue}}
+}
 try{
  if(!(Test-Path -LiteralPath $ArchivePath -PathType Leaf)){throw "Archive not found: $ArchivePath"}
  if(!(Test-Path -LiteralPath $mapManifestPath -PathType Leaf) -or !(Test-Path -LiteralPath $layerManifestPath -PathType Leaf)){throw 'Map manifests are missing.'}
+ $mapManifestOriginal=[IO.File]::ReadAllBytes($mapManifestPath)
+ $layerManifestOriginal=[IO.File]::ReadAllBytes($layerManifestPath)
  New-Item -ItemType Directory -Force -Path $tmp|Out-Null
  # Validate every ZIP entry before extraction: reject traversal, rooted paths, duplicate
  # destinations (Windows is case-insensitive), and Unix symlink entries.
@@ -109,11 +124,50 @@ try{
    if((Hash $x.dest) -ne (Hash $x.src)){throw "Refusing to overwrite different asset: $($x.dest)"}
   }
  }
+ # Stage every new asset first. Existing byte-identical files are kept untouched.
+ $stageDir=Join-Path $tmp 'staged-assets'
+ New-Item -ItemType Directory -Force -Path $stageDir|Out-Null
+ foreach($x in $plan){
+  if(Test-Path -LiteralPath $x.dest -PathType Leaf){
+   if((Hash $x.dest) -ne (Hash $x.src)){throw "Refusing to overwrite different asset: $($x.dest)"}
+   continue
+  }
+  $staged=Join-Path $stageDir ([guid]::NewGuid().ToString('N')+[IO.Path]::GetExtension($x.dest))
+  Copy-Item -LiteralPath $x.src -Destination $staged
+  $x | Add-Member -NotePropertyName 'staged' -NotePropertyValue $staged -Force
+ }
  New-Item -ItemType Directory -Force -Path $layersDir|Out-Null
- foreach($x in $plan){Copy-Item -LiteralPath $x.src -Destination $x.dest -Force}
+ foreach($x in $plan){
+  if(!$x.ContainsKey('staged')){continue}
+  if(Test-Path -LiteralPath $x.dest){
+   if((Hash $x.dest) -ne (Hash $x.src)){throw "Refusing concurrent overwrite of different asset: $($x.dest)"}
+   continue
+  }
+  [IO.File]::Move([string]$x.staged,[string]$x.dest)
+  $createdAssets.Add([string]$x.dest)
+ }
+ if($env:NOVA_IMPORT_TEST_FAIL_AFTER_ASSET_COMMIT -eq '1'){throw 'TEST FAILURE: simulated failure after asset commit.'}
  $enc=New-Object Text.UTF8Encoding($false)
- [IO.File]::WriteAllText($mapManifestPath,($maps|ConvertTo-Json -Depth 30)+[Environment]::NewLine,$enc)
- [IO.File]::WriteAllText($layerManifestPath,($lm|ConvertTo-Json -Depth 50)+[Environment]::NewLine,$enc)
+ $manifestWriteStarted=$true
+ $mapJson=($maps|ConvertTo-Json -Depth 30)+[Environment]::NewLine
+ $layerJson=($lm|ConvertTo-Json -Depth 50)+[Environment]::NewLine
+ WriteAtomicBytes $mapManifestPath $enc.GetBytes($mapJson)
+ WriteAtomicBytes $layerManifestPath $enc.GetBytes($layerJson)
  Write-Host 'SUCCESS: imported 6 JPEG basemaps and 24 PNG floor images. Calibration remains PENDING.'
  Write-Host 'Run both strict asset audits before committing the local image files.'
-}finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Recurse -Force}}
+}catch{
+ $failure=$_.Exception.Message
+ $rollbackErrors=New-Object 'System.Collections.Generic.List[string]'
+ foreach($created in $createdAssets){
+  try{if(Test-Path -LiteralPath $created -PathType Leaf){Remove-Item -LiteralPath $created -Force}}catch{$rollbackErrors.Add("Could not remove $created : $($_.Exception.Message)")}
+ }
+ if($manifestWriteStarted){
+  try{WriteAtomicBytes $mapManifestPath $mapManifestOriginal}catch{$rollbackErrors.Add("Could not restore map manifest: $($_.Exception.Message)")}
+  try{WriteAtomicBytes $layerManifestPath $layerManifestOriginal}catch{$rollbackErrors.Add("Could not restore layer manifest: $($_.Exception.Message)")}
+ }
+ if(!$layersDirExisted -and (Test-Path -LiteralPath $layersDir -PathType Container)){
+  try{if(@(Get-ChildItem -LiteralPath $layersDir -Force).Count -eq 0){Remove-Item -LiteralPath $layersDir -Force}}catch{$rollbackErrors.Add("Could not remove empty layers directory: $($_.Exception.Message)")}
+ }
+ if($rollbackErrors.Count){throw ("Import failed: "+$failure+"; rollback warnings: "+($rollbackErrors -join '; '))}
+ throw "Import failed and was rolled back: $failure"
+}finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue}}
