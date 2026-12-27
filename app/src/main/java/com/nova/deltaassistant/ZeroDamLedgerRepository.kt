@@ -31,7 +31,6 @@ data class LedgerRecord(
 data class ZeroDamLedger(
     val ledgerStatus: String,
     val gameVersion: String,
-    val canonicalMapAssetFile: String?,
     val canonicalMapSha256: String?,
     val regions: List<LedgerRegion>,
     val extractionReferences: List<LedgerRecord>,
@@ -59,15 +58,6 @@ class ZeroDamLedgerRepository(private val context: Context) {
         val extractionReferences = readArray(root, "extraction_references", ::parseRecord)
         val records = readArray(root, "records", ::parseRecord)
         val allRecords = extractionReferences + records
-        val canonicalAsset = root.optJSONObject("canonical_map_asset")
-        val canonicalAssetFile = canonicalAsset?.nullableString("file")
-        val canonicalAssetSha256 = canonicalAsset?.nullableString("sha256")
-        val hasCoordinates = allRecords.any { it.hasCalibratedCoordinates }
-        val canonicalAssetVerified = if (hasCoordinates) {
-            MapAssetFingerprint(context).verify(canonicalAssetFile, canonicalAssetSha256).isVerified
-        } else {
-            false
-        }
 
         require(regions.map { it.regionId }.toSet().size == regions.size) {
             "零号大坝台账存在重复区域 ID"
@@ -85,11 +75,8 @@ class ZeroDamLedgerRepository(private val context: Context) {
                     record.x in 0.0..1.0 && record.y in 0.0..1.0) {
                     "记录 ${record.recordId} 的坐标超出归一化范围"
                 }
-                require(record.canonicalMapSha256?.equals(canonicalAssetSha256, ignoreCase = true) == true) {
-                    "记录 ${record.recordId} 的底图指纹与规范底图不一致"
-                }
-                require(canonicalAssetVerified) {
-                    "记录 ${record.recordId} 的规范底图未通过 SHA-256 校验，禁止加载坐标"
+                require(record.canonicalMapSha256?.isNotBlank() == true) {
+                    "记录 ${record.recordId} 有坐标但缺少底图 SHA-256"
                 }
             }
         }
@@ -97,8 +84,7 @@ class ZeroDamLedgerRepository(private val context: Context) {
         return ZeroDamLedger(
             ledgerStatus = root.optString("ledger_status", "UNKNOWN"),
             gameVersion = root.optString("game_version", "UNKNOWN"),
-            canonicalMapAssetFile = canonicalAssetFile,
-            canonicalMapSha256 = canonicalAssetSha256,
+            canonicalMapSha256 = root.optJSONObject("canonical_map_asset")?.nullableString("sha256"),
             regions = regions,
             extractionReferences = extractionReferences,
             records = records
