@@ -42,5 +42,8 @@ data class DeltaMap(
     val variants: List<String> = emptyList(),
     val dataStatus: String = "POINTS_PENDING",
     val regions: List<String> = emptyList(),
-    val extractionReferences: List<String> = emptyList()
+    val extractionReferences: List<String> = emptyList(),
+    /** Exact image used to calibrate coordinates; absent means coordinates are not eligible. */
+    val canonicalMapAssetFile: String? = null,
+    val canonicalMapSha256: String? = null
 )
