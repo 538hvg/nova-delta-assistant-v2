@@ -16,14 +16,14 @@
  });
   return {visited:visited.includes(pointId),transitions:clone([...transitions,...pending].filter(edge=>edge.from===pointId||edge.to===pointId)),routeIndex:route.indexOf(pointId),routePathIndex:routePath.indexOf(pointId),player:player?.id===pointId?clone(player):null,routeGraphs};
  }
- function restoreRouteGraphRelations(map,relations){
+ function restoreRouteGraphRelations(map,relations,restoredPointId){
   const routeGraphs=Array.isArray(map.routeGraphs)?clone(map.routeGraphs):[];
   let pending=Array.isArray(map.pendingRouteGraphEdges)?clone(map.pendingRouteGraphEdges):[];
   const findGraph=identity=>routeGraphs.find(graph=>graphKey(graph)===graphKey(identity));
   for(const relation of Array.isArray(relations.routeGraphs)?relations.routeGraphs:[]){
    const graph=findGraph(relation);
    if(!graph)continue;
-   if(!relation.node)continue;
+   if(!relation.node||relation.node.id!==restoredPointId)continue;
    const layer=relation.node.layerId||'';
    const capturedImageKey=relation.node.coordinateImageKey;
    const currentImageKey=graph.coordinateImageKeys?.[layer];
@@ -32,12 +32,12 @@
    const existingNode=graph.nodes.find(node=>node.id===relation.node.id);
    if(existingNode&&(existingNode.x!==relation.node.x||existingNode.y!==relation.node.y||(existingNode.layerId||'')!==(relation.node.layerId||'')||existingNode.coordinateImageKey!==relation.node.coordinateImageKey))continue;
    if(!existingNode)graph.nodes.push(clone(relation.node));
-   for(const edge of Array.isArray(relation.edges)?relation.edges:[])pending.push({map:relation.map,mode:relation.mode,season:relation.season,edge:clone(edge)});
+   for(const edge of Array.isArray(relation.edges)?relation.edges:[])if(edge&&(edge.from===restoredPointId||edge.to===restoredPointId))pending.push({map:relation.map,mode:relation.mode,season:relation.season,edge:clone(edge)});
   }
-  const unique=new Map();
-  for(const item of pending){if(!item?.edge?.id)continue;unique.set(graphKey(item)+':'+item.edge.id,item)}
+  const unique=new Map(),conflicts=new Set();
+  for(const item of pending){if(!item?.edge?.id)continue;const key=graphKey(item)+':'+item.edge.id,prior=unique.get(key);if(!prior){unique.set(key,item);continue}const a=prior.edge,b=item.edge;if(a.from!==b.from||a.to!==b.to||a.kind!==b.kind)conflicts.add(key)}
   const remaining=[];
-  for(const item of unique.values()){
+  for(const [key,item] of unique){if(conflicts.has(key))continue;
    const graph=findGraph(item);
    if(!graph){remaining.push(item);continue}
    const edge=item.edge;
@@ -65,7 +65,7 @@
   const seen=new Set(),pointIds=new Set((Array.isArray(map.points)?map.points:[]).map(p=>p.id));pointIds.add(id);
   const nextPending=[],activeKeys=new Set(transitions.map(edgeKey));
   for(const edge of candidates){if(!edge||edge.from==null||edge.to==null)continue;const key=edgeKey(edge);if(seen.has(key)||activeKeys.has(key))continue;seen.add(key);if(pointIds.has(edge.from)&&pointIds.has(edge.to)){transitions.push(clone(edge));activeKeys.add(key)}else nextPending.push(clone(edge))}
-  const graphRelations=restoreRouteGraphRelations(map,relations);
+  const graphRelations=restoreRouteGraphRelations(map,relations,id);
   return {visitedPointIds,transitions,pendingPointTransitions:nextPending,route:nextRoute,routePath:nextRoutePath,player:relations.player?clone(relations.player):player,...graphRelations};
  }
  function purgePointRelations(map={},pointId){
