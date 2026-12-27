@@ -90,6 +90,34 @@ try {
     throw 'Importer copied files before completing duplicate-source preflight.'
   }
 
+  $rollback = Join-Path $temp 'rollback'
+  New-ImporterWorkspace $rollback
+  $rollbackArchive = New-FixtureArchive $rollback
+  $mapBefore = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $rollback 'maps/manifest.json')))
+  $layersBefore = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $rollback 'maps/layers.manifest.json')))
+  $env:NOVA_IMPORT_TEST_FAIL_AFTER_ASSET_COMMIT = '1'
+  $rollbackFailed = $false
+  try {
+    & (Join-Path $rollback 'import-user-map-assets.ps1') -ArchivePath $rollbackArchive
+  } catch {
+    $rollbackFailed = $_.Exception.Message -match 'rolled back'
+  } finally {
+    Remove-Item Env:NOVA_IMPORT_TEST_FAIL_AFTER_ASSET_COMMIT -ErrorAction SilentlyContinue
+  }
+  if (!$rollbackFailed) { throw 'Simulated post-copy failure did not report a completed rollback.' }
+  if (([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $rollback 'maps/manifest.json')))) -ne $mapBefore) {
+    throw 'Rollback did not preserve the original basemap manifest bytes.'
+  }
+  if (([Convert]::ToBase64String([IO.File]::ReadAllBytes((Join-Path $rollback 'maps/layers.manifest.json')))) -ne $layersBefore) {
+    throw 'Rollback did not preserve the original floor-layer manifest bytes.'
+  }
+  if (Test-Path -LiteralPath (Join-Path $rollback 'maps/layers')) {
+    throw 'Rollback left newly imported floor assets behind.'
+  }
+  if (@(Get-ChildItem -LiteralPath (Join-Path $rollback 'maps') -File | Where-Object { $_.Extension -in @('.jpg','.jpeg') }).Count -ne 0) {
+    throw 'Rollback left newly imported basemap files behind.'
+  }
+
   $zipSafe = Join-Path $temp 'zip-safe'
   New-ImporterWorkspace $zipSafe
   Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -114,7 +142,7 @@ try {
     throw 'Unsafe ZIP archive created imported map files before rejection.'
   }
 
-  Write-Host 'PASS: importer validates ZIP paths, imports valid fixtures, and rejects duplicate or traversal inputs before copying.'
+  Write-Host 'PASS: importer validates ZIP paths, rolls back partial imports, imports valid fixtures, and rejects duplicate or traversal inputs before copying.'
 } finally {
   if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
 }
