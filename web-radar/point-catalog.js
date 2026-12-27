@@ -17,6 +17,7 @@ function validateCatalog(value,layers){
   if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error(label+'：坐标必须是 0 到 1 的归一化地图坐标');
   if(p.mode!=null&&!MODES.includes(p.mode))throw new Error(label+'：行动难度无效');
   if(p.mode==='supercritical'&&p.map!=='AZ3核电站')throw new Error(label+'：超临界模式仅适用于 AZ3 核电站');
+  if(p.layerId&&(typeof p.layerId!=='string'||p.layerId.length>128))throw new Error(label+'：layerId 字段无效');
   if(p.layerId){
    if(!Array.isArray(layers))throw new Error(label+'：楼层清单尚未加载，不能验证楼层点位；请稍后重试');
    const layer=layers.find(item=>item&&item.id===p.layerId&&item.map===p.map);
