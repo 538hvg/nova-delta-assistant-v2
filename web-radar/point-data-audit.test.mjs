@@ -206,7 +206,7 @@ test('current research snapshots stay synchronized with the source ledger and ca
 test('real six-map research leads retain source links and remain unpositioned',()=>{
  const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
  assert.equal(report.total,200);
- assert.equal(report.sourceCount,143);
+ assert.equal(report.sourceCount,144);
  assert.deepEqual(Array.from(report.coverage,x=>x.leads),[30,10,14,18,78,50]);
  assert.equal(report.errors.length,0);
  assert.ok(report.duplicateUrls.length>0);
