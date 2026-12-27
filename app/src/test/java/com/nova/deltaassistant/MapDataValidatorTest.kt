@@ -10,7 +10,11 @@ class MapDataValidatorTest {
     )
 
     private fun map(points: List<MapPoint> = emptyList(), edges: List<MapConnection> = emptyList()) =
-        DeltaMap("zero_dam", "零号大坝", null, points, edges)
+        DeltaMap(
+            "zero_dam", "零号大坝", null, points, edges,
+            canonicalMapAssetFile = if (points.isEmpty()) null else "maps/zero_dam.jpg",
+            canonicalMapSha256 = if (points.isEmpty()) null else "a".repeat(64)
+        )
 
     private fun point(id: String) = MapPoint(
         id, id, PointType.LANDMARK, 0.5, 0.5, Verification.VERIFIED
@@ -20,6 +24,25 @@ class MapDataValidatorTest {
     fun acceptsKnownMapWithValidReferences() {
         MapDataValidator.validate(listOf(map(listOf(point("A"), point("B")),
             listOf(MapConnection("A", "B", 1.0, Verification.VERIFIED)))), base)
+    }
+
+    @Test
+    fun rejectsCoordinatesWithoutCanonicalMapBinding() {
+        val unbound = map(listOf(point("A"))).copy(
+            canonicalMapAssetFile = null,
+            canonicalMapSha256 = null
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(unbound), base)
+        }
+    }
+
+    @Test
+    fun rejectsMalformedCanonicalMapFingerprint() {
+        val malformed = map(listOf(point("A"))).copy(canonicalMapSha256 = "not-a-sha256")
+        assertThrows(IllegalArgumentException::class.java) {
+            MapDataValidator.validate(listOf(malformed), base)
+        }
     }
 
     @Test
