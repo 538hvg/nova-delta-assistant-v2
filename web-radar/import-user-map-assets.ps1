@@ -50,7 +50,7 @@ try{
  try{
   $entryNames=New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
   foreach($entry in $zip.Entries){
-   $entryPath=([string]$entry.FullName).Replace('\\','/')
+   $entryPath=([string]$entry.FullName).Replace('\','/')
    if([string]::IsNullOrWhiteSpace($entryPath) -or $entryPath.StartsWith('/') -or $entryPath -match '^[A-Za-z]:' -or
       @($entryPath.Split('/')|Where-Object{$_ -eq '..' -or $_ -eq '.'}).Count -gt 0){
     throw "Unsafe ZIP entry path: $($entry.FullName)"
