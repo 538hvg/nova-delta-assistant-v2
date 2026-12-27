@@ -90,7 +90,31 @@ try {
     throw 'Importer copied files before completing duplicate-source preflight.'
   }
 
-  Write-Host 'PASS: Windows importer fixture imported 6 basemaps + 24 PNG floor layers; duplicate-source preflight rejected without copying.'
+  $zipSafe = Join-Path $temp 'zip-safe'
+  New-ImporterWorkspace $zipSafe
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $unsafeArchive = Join-Path $zipSafe 'unsafe.zip'
+  $stream = [IO.File]::Open($unsafeArchive, [IO.FileMode]::CreateNew)
+  try {
+    $zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+      $entry = $zip.CreateEntry('../escape.txt')
+      $writer = [IO.StreamWriter]::new($entry.Open())
+      try { $writer.Write('must-not-extract') } finally { $writer.Dispose() }
+    } finally { $zip.Dispose() }
+  } finally { $stream.Dispose() }
+  $zipRejected = $false
+  try {
+    & (Join-Path $zipSafe 'import-user-map-assets.ps1') -ArchivePath $unsafeArchive
+  } catch {
+    $zipRejected = $_.Exception.Message -match 'Unsafe ZIP entry path'
+  }
+  if (!$zipRejected) { throw 'ZIP path traversal entry was not rejected before extraction.' }
+  if (Test-Path -LiteralPath (Join-Path $zipSafe 'maps/layers')) {
+    throw 'Unsafe ZIP archive created imported map files before rejection.'
+  }
+
+  Write-Host 'PASS: importer validates ZIP paths, imports valid fixtures, and rejects duplicate or traversal inputs before copying.'
 } finally {
   if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
 }
