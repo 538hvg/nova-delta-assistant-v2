@@ -215,3 +215,6 @@ jobs:
         run: |
           $source = Get-Content -LiteralPath 'web-radar/import-user-map-assets.ps1' -Raw
           [scriptblock]::Create($source) | Out-Null
+      - name: Execute user map asset importer against synthetic 30-image archive
+        shell: pwsh
+        run: pwsh -NoProfile -File web-radar/import-user-map-assets.test.ps1
