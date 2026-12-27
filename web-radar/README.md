@@ -161,7 +161,7 @@ The six-map recommendation index is a **research-only** view over the 200 text l
 Run the focused validation tests from this directory with:
 
 ```powershell
-node --test .\\tests\\six-map-recommendations.test.mjs
+node --test .\tests\six-map-recommendations.test.mjs
 ```
 
 A passing test checks the six-map/200-lead totals, per-map counts, category ordering, and rejection of records that claim verified or mapped status. It does not verify the accuracy of the underlying game research or test the browser UI.
