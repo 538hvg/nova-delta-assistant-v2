@@ -525,6 +525,10 @@ assert.ok(layerSwitchHandler.includes("if(!keepCrossFloorPath){state.routePath=[
 assert.ok(layerSwitchHandler.includes('keepCrossFloorPath=!!selectedGraph&&routeGraphMatchesCurrentImages(selectedGraph)')&&!layerSwitchHandler.includes('routeForLayer(state.route'),'layer switch must retain route targets across verified floor layers');
 assert.ok(layerSwitchHandler.includes('clearLivePlayerOnViewChange(state.player)')&&layerSwitchHandler.includes('refreshCalibrationStatus()')&&!layerSwitchHandler.includes('invalidateCalibration('),'layer switch must clear live telemetry while preserving the selected floor calibration');
  assert.ok(layerSwitchHandler.includes('autoVisitTracker?.reset()'),'layer switch must reset pending automatic visit confirmations');
+const mapImageImportStart=radarHtml.indexOf("$('mapFile').onchange=");
+const mapImageImportEnd=radarHtml.indexOf('async function refreshMapAssetStatus',mapImageImportStart);
+const mapImageImportHandler=radarHtml.slice(mapImageImportStart,mapImageImportEnd);
+assert.ok(mapImageImportHandler.includes('pointHistory.reset(pointHistorySnapshot())'),'replacing a base map image must reset undo history so old-image coordinates cannot be restored');
 assert.ok(radarHtml.includes('remoteApplying=true;try{state=v;')&&radarHtml.includes('refreshCalibrationStatus();loadImage();list();mergeBundledCatalog()}catch(error){state=previousState;')&&radarHtml.includes('finally{remoteApplying=false}'), 'remote workspace load should refresh calibration, roll back failed application and always release the remote-apply guard');
 assert.ok(radarHtml.includes('resetRemoteTracking=resetTrackingState;'), 'remote map/floor changes must reset the PC capture tracking baseline');
 assert.ok(radarHtml.includes('previewLoopGeneration'), 'capture preview loop should have a per-session generation guard');
