@@ -134,6 +134,12 @@ test('current research snapshots stay synchronized with the source ledger and ca
  assert.equal(Object.keys(researchLeads.supplementalCandidates.tidePrisonS12LayerAudit.markerCounts).length,28);
  assert.equal(researchLeads.supplementalCandidates.tidePrisonS12LayerAudit.coordinateStatus,'not-mapped');
  assert.equal(researchLeads.supplementalCandidates.tidePrisonKeyRoomAudit.keyRoomLeadCount,13);
+ assert.equal(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.length,5);
+ assert.equal(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.find(item=>item.id==='space-card-blue-room-2f').confidence,'low');
+ assert.equal(researchLeads.supplementalCandidates.spaceBaseKeycardTypeAudit.transitCards.length,3);
+ assert.equal(researchLeads.supplementalCandidates.spaceBaseKeycardTypeAudit.lootRoomCards.length,9);
+ assert.ok(researchLeads.supplementalCandidates.spaceBaseS12CardRefreshAudit.candidates.every(item=>researchLeads.leads.find(lead=>lead.id===item.id)?.coordinateStatus==='not-mapped'));
+ assert.equal(researchLeads.sources.find(source=>source.id==='51wan-space-cards-2026-10').publishedAt,'2026-12-16');
  assert.equal(researchLeads.supplementalCandidates.tidePrisonKeyRoomAudit.cardSpawnLeadCount,6);
  assert.ok(researchLeads.supplementalCandidates.tidePrisonKeyRoomAudit.keyRoomLeads.every(item=>item.verification==='unverified'&&item.coordinateStatus==='not-mapped'));
  assert.ok(researchLeads.sources.some(source=>source.id==='ali213-tide-keyroom-use-2025-11-20'));
@@ -144,6 +150,9 @@ test('current research snapshots stay synchronized with the source ledger and ca
  const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
  assert.ok(html.includes('tidePrisonS12LayerAudit'));
  assert.ok(html.includes('tidePrisonKeyRoomAudit'));
+ assert.ok(html.includes('spaceBaseS12CardRefreshAudit'));
+ assert.ok(html.includes('spaceBaseKeycardTypeAudit'));
+ assert.ok(html.includes('航天基地 · 通道卡与物资房卡分类'));
  assert.ok(html.includes('房卡刷新与门禁房复核'));
  assert.ok(html.includes('zeroDamS12CardRefreshReview'));
  assert.ok(html.includes("const selected=state.map==='全部地图'?['零号大坝','长弓溪谷','巴克什','潮汐监狱','AZ3核电站']:[state.map];"));
