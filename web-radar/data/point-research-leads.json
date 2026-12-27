@@ -1059,6 +1059,31 @@
       "url": "https://www.taptap.cn/moment/730841324894293028",
       "publishedAt": "unknown",
       "notes": "TapTap攻略页面显示修改于10月09日，未能确认年份；列出游客中心、主变电站技术室、西楼、集装箱、地下金库等露天高价值与房卡候选。属于社区视频/攻略摘要，模式和当前赛季适用性未确认；只用于与2026-12-24房卡清单对照，不能作为坐标证据。"
+    },
+    {
+      "id": "ali213-tide-level1-card-spawns-2025-11-18",
+      "title": "《三角洲行动》潮汐监狱一级监狱权限卡位置",
+      "url": "https://3g.ali213.net/gl/html/1715927.html",
+      "publishedAt": "2025-11-18",
+      "notes": "国服中文攻略补充列出六处一级监狱权限卡候选刷新点：行政楼一楼、牢房一层、牢区南侧一楼/二楼、西侧放风区、图书馆。与2025-07 17173六点清单高度重合，属于旧赛季交叉核对，不视为S12实测或独立坐标证据。",
+      "sourceFreshness": "pre_s12_historical",
+      "independenceStatus": "not_established"
+    },
+    {
+      "id": "ali213-tide-keyroom-use-2025-11-20",
+      "title": "《三角洲行动》潮汐监狱全房卡使用位置一览",
+      "url": "https://gl.ali213.net/html/2025-11/1717505.html",
+      "publishedAt": "2025-11-20",
+      "notes": "国服中文房卡用途攻略列出监狱体检室、顶层办公间、仓库区监控房、监狱服务器房、食堂洗碗间、水位控制室、人偶影印室、监狱审讯室、生物样本室、典狱长收藏室等门禁房名称。仅用于门名/区域交叉核对；早于S12，不证明当前门禁状态、楼层坐标或房内容器。",
+      "sourceFreshness": "pre_s12_historical"
+    },
+    {
+      "id": "taptap-tide-keycards-2025-09-05",
+      "title": "〖潮汐监狱〗房卡全整理",
+      "url": "https://www.taptap.cn/moment/713022654180755695",
+      "publishedAt": "2025-09-05",
+      "notes": "国服玩家攻略称潮汐监狱共有13张房卡（3红、4金、6紫），列出典狱长收藏室、三级监狱权限卡、生物样本室、监狱审讯室、人偶影印室、水位控制室等。用于卡种/门名查漏；旧赛季攻略，不能证明S12当前价格、刷新、房内物资或门禁位置。",
+      "sourceFreshness": "pre_s12_historical"
     }
   ],
   "leads": [
@@ -3624,7 +3649,8 @@
       "floor": "室内",
       "positionDescription": "右上角放手提箱的桌面。",
       "sourceIds": [
-        "17173-tide-cards-2025-07"
+        "17173-tide-cards-2025-07",
+        "ali213-tide-level1-card-spawns-2025-11-18"
       ],
       "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
       "conflicts": [],
@@ -3653,7 +3679,8 @@
       "floor": "电梯井顶层",
       "positionDescription": "电梯井顶层机房旁桌面。",
       "sourceIds": [
-        "17173-tide-cards-2025-07"
+        "17173-tide-cards-2025-07",
+        "ali213-tide-level1-card-spawns-2025-11-18"
       ],
       "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
       "conflicts": [],
@@ -3682,7 +3709,8 @@
       "floor": "1F",
       "positionDescription": "小保险房间门口桌面，骇客电脑对面。",
       "sourceIds": [
-        "17173-tide-cards-2025-07"
+        "17173-tide-cards-2025-07",
+        "ali213-tide-level1-card-spawns-2025-11-18"
       ],
       "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
       "conflicts": [],
@@ -3711,7 +3739,8 @@
       "floor": "1F",
       "positionDescription": "东侧牢房柜子内。",
       "sourceIds": [
-        "17173-tide-cards-2025-07"
+        "17173-tide-cards-2025-07",
+        "ali213-tide-level1-card-spawns-2025-11-18"
       ],
       "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
       "conflicts": [],
@@ -3740,7 +3769,8 @@
       "floor": "2F",
       "positionDescription": "对应二楼牢房柜子内。",
       "sourceIds": [
-        "17173-tide-cards-2025-07"
+        "17173-tide-cards-2025-07",
+        "ali213-tide-level1-card-spawns-2025-11-18"
       ],
       "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
       "conflicts": [],
@@ -3769,7 +3799,8 @@
       "floor": "1F中间牢房",
       "positionDescription": "中间牢房门背后床垫下面。",
       "sourceIds": [
-        "17173-tide-cards-2025-07"
+        "17173-tide-cards-2025-07",
+        "ali213-tide-level1-card-spawns-2025-11-18"
       ],
       "notes": "2025旧攻略列出的六个位置；后续赛季地图改动可能影响位置，当前版本未实测。",
       "conflicts": [],
@@ -5605,7 +5636,9 @@
       "floor": "2F",
       "positionDescription": "仓库区域监视室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -5641,7 +5674,9 @@
       "floor": "1F",
       "positionDescription": "监狱服务器房；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -5677,7 +5712,9 @@
       "floor": "3F",
       "positionDescription": "顶层办公室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -5713,7 +5750,9 @@
       "floor": "1F",
       "positionDescription": "人偶复制室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、工具柜×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
@@ -5757,7 +5796,9 @@
       "floor": "2F",
       "positionDescription": "典狱长收藏室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×2、小保险箱×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
@@ -5801,7 +5842,9 @@
       "floor": "1F",
       "positionDescription": "监狱健康检查室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -5837,7 +5880,9 @@
       "floor": "2F",
       "positionDescription": "监狱审讯室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、电脑机箱×2、服务器×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
@@ -5882,7 +5927,9 @@
       "floor": "1F",
       "positionDescription": "生物样本室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、服务器×2、飞行箱（Flight Case）×1、白衣×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
@@ -5928,7 +5975,9 @@
       "floor": "1F",
       "positionDescription": "食堂洗碗间；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、高级储物箱×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
@@ -5972,7 +6021,9 @@
       "floor": "2F",
       "positionDescription": "水位控制室；卡钥匙使用点。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。 房间容器清单补充：GameWith 2026-11-26攻略报告 大保险箱×1、储物箱×1；该数量是攻略房间内容描述，不是每局必刷保证，国服当前模式/区服适用性及房内具体摆放位置未实测。",
       "conflicts": [
@@ -6016,7 +6067,9 @@
       "floor": "1F",
       "positionDescription": "格赫罗斯审判卡房；攻略称需击败典狱长取得对应卡钥匙。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -6052,7 +6105,9 @@
       "floor": "1F",
       "positionDescription": "格赫罗斯审判卡房；攻略称需击败典狱长取得对应卡钥匙。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -6088,7 +6143,9 @@
       "floor": "2F",
       "positionDescription": "格赫罗斯审判卡房；攻略称需击败典狱长取得对应卡钥匙。",
       "sourceIds": [
-        "gamewith-tide-prison-keyrooms-2026-11-26"
+        "gamewith-tide-prison-keyrooms-2026-11-26",
+        "ali213-tide-keyroom-use-2025-11-20",
+        "taptap-tide-keycards-2025-09-05"
       ],
       "notes": "来自2026-11-26更新的日文GameWith攻略，记录的是钥匙卡使用门/房间位置，不是钥匙物品刷新点。国服与日服/国际服版本、门锁条件和当前地图结构仍需核验；坐标未映射。",
       "conflicts": [
@@ -13333,6 +13390,197 @@
       "coordinateStatus": "not-mapped",
       "modeApplicability": "普通/机密适用性未逐条确认；不得按来源标题推断模式。",
       "routingGuard": "不生成地图点、不进入自动寻路；坝体内部必须标记为任务条件候选，不得作为常驻路线节点。"
+    },
+    "tidePrisonKeyRoomAudit": {
+      "auditDate": "2026-12-27",
+      "keyRoomLeadCount": 13,
+      "cardSpawnLeadCount": 6,
+      "keyRoomLeads": [
+        {
+          "leadId": "tide-keyroom-warehouse-surveillance",
+          "name": "钥匙房候选：卸货区监视室",
+          "area": "卸货区中央",
+          "floor": "2F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-prison-server",
+          "name": "钥匙房候选：监狱服务器房",
+          "area": "排水渠东南侧",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-top-floor-office",
+          "name": "钥匙房候选：顶层办公室",
+          "area": "办公区西侧",
+          "floor": "3F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-doll-replication",
+          "name": "钥匙房候选：人偶复制室",
+          "area": "办公区南侧",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-warden-collection",
+          "name": "钥匙房候选：典狱长收藏室",
+          "area": "办公区南侧",
+          "floor": "2F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-health-check",
+          "name": "钥匙房候选：监狱健康检查室",
+          "area": "医疗实验区南侧",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-interrogation",
+          "name": "钥匙房候选：监狱审讯室",
+          "area": "医疗实验区东侧",
+          "floor": "2F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-bio-sample",
+          "name": "钥匙房候选：生物样本室",
+          "area": "医疗实验区东北侧",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-canteen-wash",
+          "name": "钥匙房候选：食堂洗碗间",
+          "area": "食堂东侧",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-water-level-control",
+          "name": "钥匙房候选：水位控制室",
+          "area": "潮汐控制室东侧",
+          "floor": "2F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-gheros-elevator",
+          "name": "钥匙房候选：格赫罗斯审判卡房",
+          "area": "电梯井东北侧",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-gheros-cell",
+          "name": "钥匙房候选：格赫罗斯审判卡房",
+          "area": "牢区中央",
+          "floor": "1F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        },
+        {
+          "leadId": "tide-keyroom-gheros-medical",
+          "name": "钥匙房候选：格赫罗斯审判卡房",
+          "area": "医疗实验区东侧",
+          "floor": "2F",
+          "sourceIds": [
+            "gamewith-tide-prison-keyrooms-2026-11-26",
+            "ali213-tide-keyroom-use-2025-11-20",
+            "taptap-tide-keycards-2025-09-05"
+          ],
+          "verification": "unverified",
+          "coordinateStatus": "not-mapped"
+        }
+      ],
+      "cardSpawnLeadIds": [
+        "tide-card-library",
+        "tide-card-west-yard-elevator",
+        "tide-card-admin-vault-door",
+        "tide-card-cell-south-1f-cabinet",
+        "tide-card-cell-south-2f-cabinet",
+        "tide-card-cell-middle-mattress"
+      ],
+      "roomCountInterpretation": "13条门禁门位线索中，格赫罗斯审判卡房拆成3个不同门位记录；不能说成13种不同房卡。TapTap旧攻略称13张房卡（卡种），Ali213列出10个房名，GameWith提供门位/区域线索，统计口径不同。",
+      "conflicts": [
+        "13张房卡是卡种数量，不等于13个房间或13个门位。",
+        "Ali213（2025-11-20）列10个房名；现有GameWith（2026-11-26）拆出13条门位线索，其中格赫罗斯审判卡房有3个区域记录。",
+        "楼层与区域描述来自旧赛季/第三方攻略，不等于当前国服S12实测。"
+      ],
+      "routingGuard": "仅供房间名称、区域与门禁条件查漏；所有记录保持unverified/not-mapped，禁止导入正式POI、禁止自动导航。房间内部容器不展开。"
     }
   },
   "excludedResearch": [
@@ -13349,18 +13597,18 @@
     }
   ],
   "snapshot": {
-    "sourceCount": 140,
+    "sourceCount": 143,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": "同步研究账本快照：139个来源、200条线索；所有线索仍未坐标映射。",
+    "note": "同步研究账本快照：来源数已同步，200条线索仍全部未坐标映射。新增潮汐监狱国服中文房卡刷新与门禁房攻略交叉核对；仅更新来源关系与审计，不新增正式POI或坐标。",
     "lastCoverageAuditAt": "2026-12-27",
     "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, and AZ3 normal-mode 60-layer category audit. All additions remain unmapped and non-routeable."
   },
   "existingDatasetSnapshot": {
-    "sourceCount": 139,
+    "sourceCount": 143,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。 2026-12-20补充军营旧攻略容器类别核查：二楼电脑区域提示有近期索引支持；大保险、帐篷武器箱/医疗包和一楼随机电脑均标为S12未验证历史候选，不进入正式点位。 2026-12-20新增阿萨拉士兵箱特殊战利品机制候选：军营门口与废弃工地管道出口据单篇攻略称每局二选一，模式未注明；与信使战利品箱分开登记，不并入常驻普通容器或自动寻路。 2026-12-20北侧工地/集装箱区复核：BWIKI页面说明补充搜索点引用S5野外物资箱图文；4399的13个野外箱为2025破壁赛季体验服旧资料，行政楼周边5处不可转成S12常驻点，地下点排除。 2026-12-20再次复核行政辖区北侧集装箱区与停车场入口：近期地图索引只支持地表搜索路线，旧攻略的医疗物资/武器箱/停车场航空箱仍为历史类别候选；官方地图工具统计是行政楼+外围合计，不能拆分。未新增正式POI或坐标。 2026-12-20补充南侧工地与养护站近期地表查漏顺序：普通鸟窝/工地容器仅区域级候选，养护站只提示附近房间；无当前S12箱型、数量和坐标，不新增正式POI。 2026-12-20新增主变电站地图工具区域分类审计：19个区域标记、10类容器、5个门卡标记，数据读取日为2026-10-10；仅作S12前历史区域查漏，门卡内部排除，不拆点、不推坐标、不进入自动路线。 2026-12-20补充主变电站地图区域方位与撤离关系，并通过门卡数据库将主楼技术室红卡门和南侧小变电站宿舍蓝卡门分开核对；均不登记门内物资或推算坐标。 2026-12-20补充主变电站/备用电站/小变电站区域边界分离审计；仅区域级关系，不新增正式POI或坐标。"
+    "note": " 2026-12-20补充游客中心楼层与门禁边界审计：1F售票办公室门外、1F前台概率刷卡桌面、2F Central VIP Room门外、3F右侧茶几概率刷卡桌面分开登记；3F门禁属性未决，锁房内部排除，未生成坐标或导航POI。 2026-12-20补充游客中心外围小展厅与东侧吧台区域级候选；2026-10第三方16标记汇总仅作历史基线，活动物品与固定大红说法排除，不生成坐标。 2026-12-20新增军营证据交叉复核：当前地图索引支持指挥处桌面/电脑与帐篷散件区域提示；2024年约5个固定资源点只作历史总量，不转成当前S12点位。新增管道北段/南段地表路线锚点审计；无容器类别/坐标，地下内容排除。 2026-12-20补充军营旧攻略容器类别核查：二楼电脑区域提示有近期索引支持；大保险、帐篷武器箱/医疗包和一楼随机电脑均标为S12未验证历史候选，不进入正式点位。 2026-12-20新增阿萨拉士兵箱特殊战利品机制候选：军营门口与废弃工地管道出口据单篇攻略称每局二选一，模式未注明；与信使战利品箱分开登记，不并入常驻普通容器或自动寻路。 2026-12-20北侧工地/集装箱区复核：BWIKI页面说明补充搜索点引用S5野外物资箱图文；4399的13个野外箱为2025破壁赛季体验服旧资料，行政楼周边5处不可转成S12常驻点，地下点排除。 2026-12-20再次复核行政辖区北侧集装箱区与停车场入口：近期地图索引只支持地表搜索路线，旧攻略的医疗物资/武器箱/停车场航空箱仍为历史类别候选；官方地图工具统计是行政楼+外围合计，不能拆分。未新增正式POI或坐标。 2026-12-20补充南侧工地与养护站近期地表查漏顺序：普通鸟窝/工地容器仅区域级候选，养护站只提示附近房间；无当前S12箱型、数量和坐标，不新增正式POI。 2026-12-20新增主变电站地图工具区域分类审计：19个区域标记、10类容器、5个门卡标记，数据读取日为2026-10-10；仅作S12前历史区域查漏，门卡内部排除，不拆点、不推坐标、不进入自动路线。 2026-12-20补充主变电站地图区域方位与撤离关系，并通过门卡数据库将主楼技术室红卡门和南侧小变电站宿舍蓝卡门分开核对；均不登记门内物资或推算坐标。 2026-12-20补充主变电站/备用电站/小变电站区域边界分离审计；仅区域级关系，不新增正式POI或坐标。 2026-12-27新增潮汐监狱国服中文房卡刷新点与房卡使用位置来源；六处一级权限卡刷新线索和门禁房名仅作旧赛季交叉核对，门位口径冲突保留，未新增坐标。"
   },
   "containerBaselineAudit": {
     "status": "reference-only-not-imported",
