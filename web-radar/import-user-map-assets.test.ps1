@@ -80,8 +80,10 @@ try {
     if ($entry.width -ne 4096 -or $entry.height -ne 4096 -or $entry.sha256 -notmatch '^[a-f0-9]{64}$') {
       throw "Basemap manifest was not updated correctly: $name"
     }
-    if (!(Test-Path -LiteralPath (Join-Path $positive ('maps/' + [IO.Path]::GetFileName($entry.image))))) {
-      throw "Basemap file was not copied: $name"
+    $expectedBasemapPath = Join-Path $positive ('maps/' + [IO.Path]::GetFileName([string]$entry.image))
+    if (!(Test-Path -LiteralPath $expectedBasemapPath -PathType Leaf)) {
+      $actualFiles = @(Get-ChildItem -LiteralPath (Join-Path $positive 'maps') -File | ForEach-Object { $_.Name }) -join ','
+      throw "Basemap file was not copied: $name; manifest image='$($entry.image)'; expected='$expectedBasemapPath'; actual='$actualFiles'"
     }
   }
   if (@($layerManifest.layers).Count -ne 24) { throw 'Expected 24 imported floor layers.' }
