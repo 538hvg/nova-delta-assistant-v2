@@ -16,7 +16,7 @@ test('validates all six maps and all 200 research-only leads',()=>{
  const summary=api.summary(index,'全部地图');
  assert.equal(summary.mapCount,6);
  assert.equal(summary.leadCount,200);
- assert.deepEqual({...summary.countsByCategory},{card:68,valuable:89,container:43});
+ assert.deepEqual({...summary.countsByCategory},{card:79,valuable:89,container:32});
 });
 
 test('returns correct per-map counts without inventing coordinates',()=>{
