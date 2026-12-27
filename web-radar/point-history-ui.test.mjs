@@ -172,7 +172,7 @@ test('asynchronous map image imports remain bound to the map selected when readi
  assert.match(html,/mapImageImportGenerations\.set\(targetMap,generation\)/);
  assert.match(html,/if\(mapImageImportGenerations\.get\(targetMap\)!==generation\)return/);
  assert.match(html,/targetState\.image=reader\.result/);
- assert.match(html,/if\(state\.map!==targetMap\)\{scheduleSync\(targetMap\);return\}resetRemoteTracking\(\);syncCurrent\(\);refreshLayerOptions\(\);loadImage\(\);list\(\);draw\(\);refreshCalibrationStatus\(\);scheduleSync\(targetMap\)/);
+ assert.match(html,/if\(state\.map!==targetMap\)\{scheduleSync\(targetMap\);return\}resetRemoteTracking\(\);syncCurrent\(\);if\(pointHistory\)\{pointHistoryMap=pointHistoryScopeKey\(\);pointHistory\.reset\(pointHistorySnapshot\(\)\);refreshPointHistoryControls\(\)\}refreshLayerOptions\(\);loadImage\(\);list\(\);draw\(\);refreshCalibrationStatus\(\);scheduleSync\(targetMap\)/);
  assert.match(html,/function scheduleSync\(mapName=state\.map\)\{if\(remoteApplying\)return;dirtyMapNames\.add\(mapName\)/);
 });
 
