@@ -14,14 +14,6 @@ object MapDataValidator {
             require(map.points.all { it.id.isNotBlank() && it.name.isNotBlank() }) {
                 "${map.name} 存在空白点位 ID 或名称"
             }
-            if (map.points.isNotEmpty()) {
-                require(map.canonicalMapAssetFile?.startsWith("maps/") == true) {
-                    "${map.name} 含坐标点位但未绑定规范底图文件"
-                }
-                require(map.canonicalMapSha256?.matches(Regex("^[0-9a-fA-F]{64}$")) == true) {
-                    "${map.name} 含坐标点位但规范底图 SHA-256 无效"
-                }
-            }
             require(map.points.map { it.id }.toSet().size == map.points.size) {
                 "${map.name} 存在重复点位 ID"
             }
