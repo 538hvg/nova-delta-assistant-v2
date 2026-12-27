@@ -45,6 +45,7 @@ assert.match(html,/<select id="mapSelect">[\s\S]*?<option selected>零号大坝<
 assert.ok(html.includes('<script src="/sync-retry.js"></script>'),'browser workspace must load the retry policy helper');
 assert.ok(html.includes('<script src="/workspace-draft-store.js"></script>'),'browser workspace must load durable local draft storage');
 assert.ok(html.includes('queueLocalDraftSave()'),'local edits should be persisted before network sync');
+assert.ok(html.includes('来源备注与发布日期'),'research lead cards must expose source caveats and publication dates for manual evidence review');
 const draftSaveStart=html.indexOf('function queueLocalDraftSave(){');
 const draftSaveEnd=html.indexOf('\nfunction queueLocalDraftClear',draftSaveStart);
 assert.ok(draftSaveStart>=0&&draftSaveEnd>draftSaveStart,'local draft save retry handler must remain isolated and testable');
