@@ -20,7 +20,7 @@ function New-FixtureArchive([string]$workspace, [bool]$duplicateLayer = $false) 
   }
   $manifest = Get-Content -LiteralPath (Join-Path $sourceMaps 'layers.manifest.json') -Raw | ConvertFrom-Json
   foreach ($layer in $manifest.layers) {
-    $filename = [string]$layer.originalName
+    $filename = [IO.Path]::GetFileNameWithoutExtension([string]$layer.originalName) + '.jpg'
     [IO.File]::WriteAllBytes((Join-Path $floorDir $filename), (New-PngHeader))
   }
   if ($duplicateLayer) {
