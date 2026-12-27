@@ -1,0 +1,94 @@
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path -Parent $PSScriptRoot
+$sourceMaps = Join-Path $PSScriptRoot 'maps'
+$sourceImporter = Join-Path $PSScriptRoot 'import-user-map-assets.ps1'
+$mapNames = @('零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站')
+
+function New-JpegHeader {
+  [byte[]]@(255,216,255,192,0,11,8,16,0,16,0,1,1,17,0)
+}
+function New-PngHeader {
+  [byte[]]@(137,80,78,71,13,10,26,10,0,0,0,13,73,72,68,82,0,0,16,0,0,0,16,0,8,2,0,0,0,0,0,0,0)
+}
+function New-FixtureArchive([string]$workspace, [bool]$duplicateLayer = $false) {
+  $root = Join-Path $workspace 'fixture'
+  $baseDir = Join-Path $root 'AI超清4x/底图'
+  $floorDir = Join-Path $root 'AI超清4x/楼层图'
+  New-Item -ItemType Directory -Force -Path $baseDir,$floorDir | Out-Null
+  foreach ($name in $mapNames) {
+    [IO.File]::WriteAllBytes((Join-Path $baseDir ($name + '_烽火地带底图.jpg')), (New-JpegHeader))
+  }
+  $manifest = Get-Content -LiteralPath (Join-Path $sourceMaps 'layers.manifest.json') -Raw | ConvertFrom-Json
+  foreach ($layer in $manifest.layers) {
+    $filename = [string]$layer.originalName
+    [IO.File]::WriteAllBytes((Join-Path $floorDir $filename), (New-PngHeader))
+  }
+  if ($duplicateLayer) {
+    $first = [string]$manifest.layers[0].originalName
+    $stem = [IO.Path]::GetFileNameWithoutExtension($first)
+    [IO.File]::WriteAllBytes((Join-Path $floorDir ($stem + '.png')), (New-PngHeader))
+  }
+  $archive = Join-Path $workspace 'fixture.zip'
+  Compress-Archive -Path (Join-Path $root '*') -DestinationPath $archive -Force
+  return $archive
+}
+function New-ImporterWorkspace([string]$path) {
+  New-Item -ItemType Directory -Force -Path $path,(Join-Path $path 'maps') | Out-Null
+  Copy-Item -LiteralPath $sourceImporter -Destination (Join-Path $path 'import-user-map-assets.ps1')
+  Copy-Item -LiteralPath (Join-Path $sourceMaps 'manifest.json') -Destination (Join-Path $path 'maps/manifest.json')
+  Copy-Item -LiteralPath (Join-Path $sourceMaps 'layers.manifest.json') -Destination (Join-Path $path 'maps/layers.manifest.json')
+}
+
+$temp = Join-Path ([IO.Path]::GetTempPath()) ('nova-user-import-test-' + [guid]::NewGuid().ToString('N'))
+try {
+  New-Item -ItemType Directory -Path $temp | Out-Null
+
+  $positive = Join-Path $temp 'positive'
+  New-ImporterWorkspace $positive
+  $archive = New-FixtureArchive $positive
+  & (Join-Path $positive 'import-user-map-assets.ps1') -ArchivePath $archive
+
+  $mapManifest = Get-Content -LiteralPath (Join-Path $positive 'maps/manifest.json') -Raw | ConvertFrom-Json
+  $layerManifest = Get-Content -LiteralPath (Join-Path $positive 'maps/layers.manifest.json') -Raw | ConvertFrom-Json
+  if ($mapManifest.maps.PSObject.Properties.Count -ne 6) { throw 'Expected six imported basemap entries.' }
+  foreach ($name in $mapNames) {
+    $entry = $mapManifest.maps.$name
+    if ($entry.width -ne 4096 -or $entry.height -ne 4096 -or $entry.sha256 -notmatch '^[a-f0-9]{64}$') {
+      throw "Basemap manifest was not updated correctly: $name"
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $positive ('maps/' + [IO.Path]::GetFileName($entry.image))))) {
+      throw "Basemap file was not copied: $name"
+    }
+  }
+  if (@($layerManifest.layers).Count -ne 24) { throw 'Expected 24 imported floor layers.' }
+  foreach ($layer in $layerManifest.layers) {
+    if ($layer.calibration -ne 'PENDING' -or $layer.assetStatus -ne 'bundled-locally-uncommitted' -or
+        $layer.image -notmatch '^/maps/layers/.+\.png$' -or $layer.sha256 -notmatch '^[a-f0-9]{64}$') {
+      throw "Floor-layer manifest was not updated safely: $($layer.id)"
+    }
+    if (!(Test-Path -LiteralPath (Join-Path $positive ('maps/layers/' + $layer.id + '.png')))) {
+      throw "Floor-layer file was not copied: $($layer.id)"
+    }
+  }
+  $basemapFiles = @(Get-ChildItem -LiteralPath (Join-Path $positive 'maps') -File)
+  $floorFiles = @(Get-ChildItem -LiteralPath (Join-Path $positive 'maps/layers') -File)
+  if ($basemapFiles.Count -ne 6 -or $floorFiles.Count -ne 24) { throw 'Imported file counts are incorrect.' }
+
+  $negative = Join-Path $temp 'duplicate'
+  New-ImporterWorkspace $negative
+  $badArchive = New-FixtureArchive $negative $true
+  $failed = $false
+  try {
+    & (Join-Path $negative 'import-user-map-assets.ps1') -ArchivePath $badArchive
+  } catch {
+    $failed = $_.Exception.Message -match 'Expected exactly one floor image'
+  }
+  if (!$failed) { throw 'Duplicate floor source was not rejected.' }
+  if (Test-Path -LiteralPath (Join-Path $negative 'maps/layers')) {
+    throw 'Importer copied files before completing duplicate-source preflight.'
+  }
+
+  Write-Host 'PASS: Windows importer fixture imported 6 basemaps + 24 PNG floor layers; duplicate-source preflight rejected without copying.'
+} finally {
+  if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Recurse -Force }
+}
