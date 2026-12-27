@@ -141,7 +141,7 @@ try{
   }
   $staged=Join-Path $stageDir ([guid]::NewGuid().ToString('N')+[IO.Path]::GetExtension($x.dest))
   Copy-Item -LiteralPath $x.src -Destination $staged
-  $x | Add-Member -NotePropertyName 'staged' -NotePropertyValue $staged -Force
+  $x['staged']=[string]$staged
  }
  New-Item -ItemType Directory -Force -Path $layersDir|Out-Null
  foreach($x in $plan){
