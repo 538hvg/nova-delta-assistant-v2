@@ -34,16 +34,41 @@ try{
  if(!(Test-Path $bd -PathType Container) -or !(Test-Path $fd -PathType Container)){throw 'Expected AI超清4x/底图 and AI超清4x/楼层图.'}
  $maps=Get-Content $mapManifestPath -Raw|ConvertFrom-Json;$lm=Get-Content $layerManifestPath -Raw|ConvertFrom-Json
  if($maps.maps.PSObject.Properties.Count -ne 6 -or @($lm.layers).Count -ne 24){throw 'Expected six map entries and 24 layer entries.'}
- $base=@{'零号大坝'='零号大坝.jpg';'长弓溪谷'='长工溪谷.jpg';'巴克什'='巴克什.jpg';'航天基地'='航天基地.jpg';'潮汐监狱'='潮汐监狱.jpg';'AZ3核电站'='AZ3.jpg'}
+ $base=@{'零号大坝'='零号大坝';'长弓溪谷'='长弓溪谷';'巴克什'='巴克什';'航天基地'='航天基地';'潮汐监狱'='潮汐监狱';'AZ3核电站'='AZ3核电站'}
  $plan=New-Object 'System.Collections.Generic.List[object]'
+ $baseFiles=@(Get-ChildItem -LiteralPath $bd -File)
+ if($baseFiles.Count -ne 6){throw 'Basemap folder must contain exactly six files.'}
  foreach($name in $base.Keys){
-  $p=Join-Path $bd $base[$name];if(!(Test-Path $p -PathType Leaf)){throw "Missing basemap: "+$base[$name]}
+  $prefix=$base[$name]
+  $matches=@($baseFiles | Where-Object { $_.Name.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and $_.Extension -match '^\\.(jpg|jpeg)
+ $seen=@{}
+ foreach($l in $lm.layers){
+  if($l.map -eq 'AZ3核电站'){$n='AZ3核电站_'+$l.building+$l.floor+'_AI4x.jpg'}
+  elseif($l.map -eq '长弓溪谷' -and $l.building -eq '雷达站'){$n='长弓溪谷雷达站_'+$l.floor+'_AI4x.jpg'}
+  else{$n=$l.map+'_'+$l.floor+'_AI4x.jpg'}
+  if($seen.ContainsKey($n)){throw "Duplicate floor source: "+$n};$seen[$n]=$true
+  $p=Join-Path $fd $n;if(!(Test-Path $p -PathType Leaf)){throw "Missing floor image: "+$n}
+  $d=PngSize $p;$l.width=$d.width;$l.height=$d.height;$l.originalName=$n;$l.image='/maps/layers/'+$l.id+'.png';$l.sha256=Hash $p;$l.calibration='PENDING';$l.assetStatus='bundled-locally-uncommitted'
+  $plan.Add(@{src=$p;dest=(Join-Path $layersDir ($l.id+'.png'));label=$l.id})
+ }
+ $floorFiles=@(Get-ChildItem -LiteralPath $fd -File)
+ if($floorFiles.Count -ne 24 -or $seen.Count -ne 24 -or $plan.Count -ne 30){throw 'Archive must contain exactly six basemaps and 24 floor images.'}
+ New-Item -ItemType Directory -Force -Path $layersDir|Out-Null
+ foreach($x in $plan){if(Test-Path -LiteralPath $x.dest){if((Hash $x.dest) -ne (Hash $x.src)){throw "Refusing to overwrite different asset: "+$x.dest}}}
+ foreach($x in $plan){Copy-Item -LiteralPath $x.src -Destination $x.dest -Force}
+ $enc=New-Object Text.UTF8Encoding($false)
+ [IO.File]::WriteAllText($mapManifestPath,($maps|ConvertTo-Json -Depth 30)+[Environment]::NewLine,$enc)
+ [IO.File]::WriteAllText($layerManifestPath,($lm|ConvertTo-Json -Depth 50)+[Environment]::NewLine,$enc)
+ Write-Host 'SUCCESS: imported 6 JPEG basemaps and 24 PNG floor images. Calibration remains PENDING.'
+ Write-Host 'Run both strict asset audits before committing the local image files.'
+}finally{if(Test-Path $tmp){Remove-Item $tmp -Recurse -Force}}
+ })
+  if($matches.Count -ne 1){throw "Expected exactly one JPEG basemap beginning with '$prefix' for $name; found $($matches.Count)."}
+  $p=$matches[0].FullName
   $d=JpegSize $p;if($d.width -ne 4096 -or $d.height -ne 4096){throw "Basemap must be 4096x4096: "+$name}
   $e=$maps.maps.$name;$e.width=$d.width;$e.height=$d.height;$e.sha256=Hash $p;$e.source='user-provided'
   $dest=Join-Path $mapsDir ([IO.Path]::GetFileName($e.image));$plan.Add(@{src=$p;dest=$dest;label=$name})
  }
- $baseFiles=@(Get-ChildItem -LiteralPath $bd -File)
- if($baseFiles.Count -ne 6){throw 'Basemap folder must contain exactly six JPEG files.'}
  $seen=@{}
  foreach($l in $lm.layers){
   if($l.map -eq 'AZ3核电站'){$n='AZ3核电站_'+$l.building+$l.floor+'_AI4x.jpg'}
