@@ -1115,6 +1115,33 @@
       "notes": "当日动态页提供六图每日密码及固定房间位置文字：零号大坝主变电站与游客中心之间的区域锚点；长弓右下角荒废村庄下方；巴克什老浴场区域；航天基地组装室二楼；潮汐监狱行政区一楼大厅楼梯拐角；AZ3海水处理区西侧独栋玻璃房。页面当天密码属于动态数据，绝不复制进常驻资料。只记录区域级文字参考；地下入口和通道不扩展、不测绘、不进入路线。",
       "sourceFreshness": "same_day_dynamic_location_reference",
       "independenceStatus": "not_established"
+    },
+    {
+      "id": "duote-s12-collectible-containers-2026-12-11",
+      "title": "三角洲行动S12赛季限定藏品收集攻略：高爆率活动容器点位一览",
+      "url": "https://m.duote.com/tech/202611/884413.html",
+      "publishedAt": "2026-12-11",
+      "notes": "S12限定藏品容器类型与五图区域级活动搜索提示：魂-仗剑天涯→普通鸟窝；普通佐小娅→手提箱；炫彩佐小娅→任意容器低概率；荣耀手机小金→航空箱。区域线索：零号大坝丝绸之路/集装箱至坝顶方向；长弓下半区鸟窝、酒店及咖啡机露天点；航天核心区航空箱与码头；巴克什老城区停车场/集市；AZ3外围及放射性储物箱。文章没有覆盖潮汐监狱，未提供可直接导入的逐点坐标。活动/收藏品是否持续有效及结束日期未说明，暂不进入常驻导航。",
+      "sourceClusterId": "duote-republished-guides",
+      "independenceStatus": "not_established"
+    },
+    {
+      "id": "duote-s12-red-container-types-2026-11-26",
+      "title": "三角洲行动S12赛季五款新大红藏品详情与出货位置一览",
+      "url": "https://m.duote.com/tech/202610/883213.html",
+      "publishedAt": "2026-11-26",
+      "notes": "S12高价值物品的容器类别参考：中子探测器→电脑机箱/笔记本/服务器；等离子切割机→工具柜/航空箱/高级储物箱；外接数据卡→手提箱/电脑机箱/笔记本，旅行袋与收纳盒为概率候选；核电池→航空箱/高级储物箱/野外物资堆/水泥车及小兵掉落盒；王后棋子该文称通过纵横币兑换、非地图拾取。仅容器类型优先级，不代表刷新点、掉率或地图专属；王后棋子机制与2026-12-16九游文章冲突，必须保留冲突。",
+      "sourceClusterId": "duote-republished-guides",
+      "independenceStatus": "not_established"
+    },
+    {
+      "id": "9game-queen-piece-zero-dam-2026-12-16",
+      "title": "三角洲行动大坝王后棋子在哪里汇总",
+      "url": "https://www.9game.cn/sjzxd/12285934.html",
+      "publishedAt": "2026-12-16",
+      "notes": "与2026-11-26多特文章对王后棋子获取方式存在冲突：本文称S12王后棋子可在所有地图模式概率获取，零号大坝有7组露天摆放候选、13组免费保险箱容器候选及3个需刷卡保险箱候选；全部为概率刷新，不保证每局出现。仅保留区域/容器查漏，不将其拆成已验证POI；需当前国服实机核验。",
+      "sourceClusterId": "9game-reposted-guides",
+      "independenceStatus": "not_established"
     }
   ],
   "leads": [
@@ -14041,6 +14068,218 @@
         "区域文字线索不等于坐标或可导航路径。",
         "IE123与另一动态整理页的来源独立性未确立，不能视为两份完全独立实测证据。"
       ]
+    },
+    "s12SeasonalCollectibleContainerAudit": {
+      "auditDate": "2026-12-27",
+      "season": "S12 微光",
+      "status": "seasonal_research_only_expiry_unconfirmed",
+      "coordinateStatus": "not-mapped",
+      "sourceIds": [
+        "duote-s12-collectible-containers-2026-12-11",
+        "duote-s12-red-container-types-2026-11-26"
+      ],
+      "items": [
+        {
+          "name": "魂-仗剑天涯",
+          "rarity": "red",
+          "containerTypes": [
+            "普通鸟窝"
+          ],
+          "sourceId": "duote-s12-collectible-containers-2026-12-11",
+          "claim": "S12限定藏品容器线索"
+        },
+        {
+          "name": "普通版佐小娅",
+          "rarity": "seasonal_collectible",
+          "containerTypes": [
+            "手提箱"
+          ],
+          "sourceId": "duote-s12-collectible-containers-2026-12-11",
+          "claim": "指定容器线索"
+        },
+        {
+          "name": "炫彩佐小娅",
+          "rarity": "seasonal_collectible",
+          "containerTypes": [
+            "任意容器"
+          ],
+          "sourceId": "duote-s12-collectible-containers-2026-12-11",
+          "claim": "低概率候选；无可量化掉率"
+        },
+        {
+          "name": "荣耀手机小金",
+          "rarity": "gold",
+          "containerTypes": [
+            "航空箱"
+          ],
+          "sourceId": "duote-s12-collectible-containers-2026-12-11",
+          "claim": "指定容器线索"
+        },
+        {
+          "name": "中子探测器",
+          "rarity": "red",
+          "containerTypes": [
+            "电脑机箱",
+            "笔记本",
+            "服务器"
+          ],
+          "sourceId": "duote-s12-red-container-types-2026-11-26",
+          "claim": "容器类型优先级，不是固定刷新点"
+        },
+        {
+          "name": "等离子切割机",
+          "rarity": "red",
+          "containerTypes": [
+            "工具柜",
+            "航空箱",
+            "高级储物箱"
+          ],
+          "sourceId": "duote-s12-red-container-types-2026-11-26",
+          "claim": "容器类型优先级，不是固定刷新点"
+        },
+        {
+          "name": "外接数据卡",
+          "rarity": "red",
+          "containerTypes": [
+            "手提箱",
+            "电脑机箱",
+            "笔记本",
+            "旅行袋",
+            "收纳盒"
+          ],
+          "sourceId": "duote-s12-red-container-types-2026-11-26",
+          "claim": "后两类为概率候选"
+        },
+        {
+          "name": "核电池",
+          "rarity": "red",
+          "containerTypes": [
+            "航空箱",
+            "高级储物箱",
+            "野外物资堆",
+            "水泥车",
+            "小兵掉落盒"
+          ],
+          "sourceId": "duote-s12-red-container-types-2026-11-26",
+          "claim": "容器类型优先级，不是固定刷新点"
+        }
+      ],
+      "mapAreaLeads": [
+        {
+          "map": "零号大坝",
+          "areas": [
+            "丝绸之路",
+            "集装箱至坝顶方向"
+          ],
+          "note": "S12限定藏品活动区域提示；不含精确POI"
+        },
+        {
+          "map": "长弓溪谷",
+          "areas": [
+            "地图下半区鸟窝",
+            "酒店",
+            "咖啡机露天点"
+          ],
+          "note": "S12限定藏品活动区域提示；需与长弓2.0底图重新核对"
+        },
+        {
+          "map": "航天基地",
+          "areas": [
+            "核心区航空箱",
+            "码头"
+          ],
+          "note": "S12限定藏品活动区域提示；码头区域未拆成坐标"
+        },
+        {
+          "map": "巴克什",
+          "areas": [
+            "老城区停车场",
+            "老城区集市"
+          ],
+          "note": "S12限定藏品活动区域提示；巴克什2.0结构需复核"
+        },
+        {
+          "map": "AZ3核电站",
+          "areas": [
+            "外围区域",
+            "放射性储物箱"
+          ],
+          "note": "S12限定藏品活动区域提示；普通/机密/超临界适用性未区分"
+        }
+      ],
+      "excludedMaps": [
+        {
+          "map": "潮汐监狱",
+          "reason": "该篇S12限定藏品活动攻略未提供潮汐监狱区域线索；不代表该地图不存在相关物资。"
+        }
+      ],
+      "expiryPolicy": "来源未给出活动结束日期；未核实仍有效前，只放研究审计面板，不放实时雷达与自动路线。到期后隐藏实时提示但保留历史记录。",
+      "routingGuard": "不生成地图坐标、不增加正式POI、不作为路线节点；需确认活动仍有效、当前模式适用并完成实机定位后才能升级。",
+      "caveats": [
+        "活动容器与常驻资源分类分开，不得把限定收藏品刷取提示并入永久容器刷新规则。",
+        "S12活动是否仍开放、具体结束时间尚未从官方公告确认。",
+        "攻略页面的区域提示是文字级参考，不能从图片箭头或文字反推坐标。",
+        "不提供、不推断掉率；‘高爆率’为攻略标题措辞，不是统计结论。",
+        "来源来自同一攻略站点，不能视为独立实测来源。"
+      ]
+    },
+    "queenPieceAcquisitionConflictAudit": {
+      "auditDate": "2026-12-27",
+      "status": "source_conflict_unresolved",
+      "item": "王后棋子",
+      "sources": [
+        "duote-s12-red-container-types-2026-11-26",
+        "9game-queen-piece-zero-dam-2026-12-16"
+      ],
+      "conflict": [
+        {
+          "sourceId": "duote-s12-red-container-types-2026-11-26",
+          "claim": "2026-11-26文章称王后棋子通过纵横巅峰赛获得纵横币兑换，并非地图拾取。"
+        },
+        {
+          "sourceId": "9game-queen-piece-zero-dam-2026-12-16",
+          "claim": "2026-12-16文章称所有地图模式均有概率获取，包含露天摆放与保险箱容器。"
+        }
+      ],
+      "zeroDamCandidates": {
+        "outdoorGroups": [
+          "金库周边地面/桌面",
+          "二楼厕所第三隔间",
+          "二楼办公室桌面/床边凳子",
+          "小飞案件展柜台面",
+          "二楼贵宾室沙发（刷卡）",
+          "侧门展柜",
+          "售票办公室桌面/沙发"
+        ],
+        "freeSafeGroups": [
+          "金库尽头小保险",
+          "军营二楼上下床尽头大保险",
+          "军营帐篷大保险",
+          "阳台电脑房小/大保险",
+          "水泥厂一楼沙子旁大保险",
+          "水泥厂露天二楼大保险",
+          "连廊转角房间大保险",
+          "连廊对面房间大保险",
+          "办公室大/小保险",
+          "变电站二楼大保险",
+          "小电二楼小保险",
+          "二楼刷卡房旁大保险",
+          "售票办公室对面大保险"
+        ],
+        "cardLockedSafeGroups": [
+          "东楼经理室两个大保险",
+          "变电站技术室大保险",
+          "售票办公室小保险"
+        ]
+      },
+      "applicability": "来源称全地图模式，但国服当前客户端与S12热修后的实际机制未核实；不得据此断言每局刷新或推荐必跑路线。",
+      "coordinateStatus": "not-mapped",
+      "routingGuard": "王后棋子不加入正式POI、固定刷新点或自动路线；先核对游戏内物资说明/兑换入口及当前对局实测，解决来源冲突。",
+      "caveats": [
+        "两篇攻略发布时间不同，可能存在版本变化，也可能有误；不能自行判定哪篇正确。",
+        "露天/保险箱候选均为概率刷新，不保证每局出现。",
+        "以上区域分组不等于独立坐标点数量。"
+      ]
     }
   },
   "excludedResearch": [
@@ -14057,12 +14296,12 @@
     }
   ],
   "snapshot": {
-    "sourceCount": 146,
+    "sourceCount": 149,
     "leadCount": 200,
     "snapshotDate": "2026-12-27",
-    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。；2026-12-27补入同日六图每日密码动态页，对AZ3海水处理区密码房位置作区域级交叉核对；当天密码不保存，仍未映射、未进入导航。；2026-12-27补入IE123六图每日密码房同日位置文字复核：只更新区域级证据引用，不保存每日密码；零号大坝地下入口与通道按范围排除，不测绘、不导航。",
+    "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。；2026-12-27补入同日六图每日密码动态页，对AZ3海水处理区密码房位置作区域级交叉核对；当天密码不保存，仍未映射、未进入导航。；2026-12-27补入IE123六图每日密码房同日位置文字复核：只更新区域级证据引用，不保存每日密码；零号大坝地下入口与通道按范围排除，不测绘、不导航。；新增S12限定收藏品容器类型与五图活动区域级提示（活动结束日期未知，研究区保留，不进入实时导航）；新增王后棋子获取机制冲突审计，未解决前不生成点位。",
     "lastCoverageAuditAt": "2026-12-27",
-    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified. Added same-day AZ3 daily password-room area cross-check; volatile code omitted, room remains unverified and unmapped. Added 2026-12-27 same-day six-map password-room location text reference. Area-level only; source independence unestablished; no daily codes stored; zero-dam underground entrance/tunnel work explicitly excluded."
+    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified. Added same-day AZ3 daily password-room area cross-check; volatile code omitted, room remains unverified and unmapped. Added 2026-12-27 same-day six-map password-room location text reference. Area-level only; source independence unestablished; no daily codes stored; zero-dam underground entrance/tunnel work explicitly excluded. Added S12 seasonal collectible container-type audit (expiry unconfirmed, research-only) and unresolved Queen-piece acquisition conflict; no coordinates or live routing promotion."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 144,
