@@ -255,6 +255,19 @@ function renderResearchLeadReviewList(){
     else sourceLine.append(document.createTextNode(source?.title||id));
    }
    item.append(sourceLine);
+   const sourceNotes=(lead.sourceIds||[]).map(id=>sourceById.get(id)).filter(source=>source&&(source.notes||source.publishedAt));
+   if(sourceNotes.length){
+    const details=document.createElement('details');details.className='small';details.style.marginTop='5px';
+    const summary=document.createElement('summary');summary.textContent='来源备注与发布日期（'+sourceNotes.length+'）';details.append(summary);
+    for(const source of sourceNotes){
+     const note=document.createElement('div');note.style.marginTop='5px';
+     const heading=document.createElement('strong');heading.textContent=source.title||source.id;note.append(heading);
+     const meta=document.createElement('div');meta.className='small';meta.textContent='发布日期：'+(source.publishedAt||'未登记');note.append(meta);
+     if(source.notes){const body=document.createElement('div');body.textContent=source.notes;note.append(body)}
+     details.append(note);
+    }
+    item.append(details);
+   }
    const warnings=[];if(Array.isArray(lead.reviewFlags)&&lead.reviewFlags.length)warnings.push('待核查：'+lead.reviewFlags.join('、'));if(Array.isArray(lead.conflicts)&&lead.conflicts.length)warnings.push('来源冲突：'+lead.conflicts.join('；'));
    if(warnings.length){const note=document.createElement('div');note.className='research-lead-warning';note.textContent=warnings.join('｜');item.append(note)}
    box.append(item);
