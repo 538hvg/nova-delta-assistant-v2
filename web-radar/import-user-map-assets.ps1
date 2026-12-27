@@ -61,7 +61,9 @@ try{
   $d=JpegSize $p
   if($d.width -ne 4096 -or $d.height -ne 4096){throw "Basemap must be 4096x4096: $name"}
   $e=$maps.maps.$name
-  $e.width=$d.width;$e.height=$d.height;$e.sha256=Hash $p;$e.source='user-provided'
+  $e.width=$d.width;$e.height=$d.height
+  $e | Add-Member -NotePropertyName 'sha256' -NotePropertyValue (Hash $p) -Force
+  $e.source='user-provided'
   $dest=Join-Path $mapsDir ([IO.Path]::GetFileName($e.image))
   $plan.Add(@{src=$p;dest=$dest;label=$name})
  }
