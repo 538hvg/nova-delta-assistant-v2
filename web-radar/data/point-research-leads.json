@@ -8207,7 +8207,7 @@
     "region": "CN",
     "season": "S12 微光",
     "effectiveDate": "2026-11-05",
-    "auditedAt": "2026-12-14",
+    "auditedAt": "2026-12-27",
     "rule": "Research leads are not active map points. Season review status blocks promotion until current-client confirmation. Special modes remain separate and must not inherit ordinary-mode positions."
   },
   "passwordRoomPolicy": {
@@ -14044,7 +14044,7 @@
     "snapshotDate": "2026-12-27",
     "note": "研究账本来源快照同步；航天基地新增S12露天房卡候选、通道卡/物资房卡分类、28类容器历史基线与每日密码房位置复核。200条研究线索仍未坐标映射，未提升为正式POI。；补充航天基地码头五段路线文字核查表，固定容器/散落物/首领条件容器分开记录。；新增航天基地保险柜/小保险箱模式标记专项审计，第三方汇总未升级为当前S12实测或导航点。；2026-12-27补入同日六图每日密码动态页，对AZ3海水处理区密码房位置作区域级交叉核对；当天密码不保存，仍未映射、未进入导航。",
     "lastCoverageAuditAt": "2026-12-27",
-    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified."
+    "lastCoverageAuditNote": "Added S12 Longbow area-level high-value leads, Brakkesh 2.0 container taxonomy/recheck boundaries, AZ3 normal-mode 60-layer category audit, and Space Base container taxonomy plus password-room location review. All remain unverified and unmapped. Space Base dock route decomposed into five textual sections, separating fixed containers, loose loot and boss-gated containers; still historical, unverified and unmapped. Space Base safe/small-safe markers separated by difficulty; third-party aggregate only, not current in-game verified. Added same-day AZ3 daily password-room area cross-check; volatile code omitted, room remains unverified and unmapped."
   },
   "existingDatasetSnapshot": {
     "sourceCount": 144,
