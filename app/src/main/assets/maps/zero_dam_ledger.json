@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "ledger_id": "zero_dam",
+  "map_id": "zero_dam",
+  "map_name": "零号大坝",
+  "ledger_status": "REFERENCE_IMPORTED_COORDINATES_PENDING",
+  "game_version": "UNKNOWN",
+  "canonical_map_asset": {
+    "file": "UNKNOWN",
+    "width": null,
+    "height": null,
+    "sha256": null,
+    "crop_note": "待确认本项目实际使用的零号大坝规范底图；未绑定底图前不得写入坐标"
+  },
+  "source": {
+    "url": "https://cn.nbtesportsclub.online/games/Delta/maps",
+    "source_checked_at": "2026-12-27",
+    "note": "从仓库现有 catalog.json 迁移的区域与撤离文字参考；不代表已在当前游戏版本内复核"
+  },
+  "rules": {
+    "coordinates_normalized": true,
+    "coordinate_origin": "top_left",
+    "coordinate_range": [0, 1],
+    "empty_coordinates_mean_unlocated": true,
+    "route_eligible_evidence": ["VERIFIED"],
+    "zero_dam_red_item_policy": "仅记录普通红色物品随机候选区域，不建立地图专属固定刷新点",
+    "keycard_room_policy": "只记录门外入口、楼层、进入条件及到门路线；不记录室内容器或物资",
+    "excluded_work": ["地下通道拓扑与地下点位", "已结束活动当前点位"]
+  },
+  "region_index": [
+    {"region_id":"administrative_area","name":"行政辖区","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"},
+    {"region_id":"military_camp","name":"军营","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"},
+    {"region_id":"cement_plant","name":"水泥厂","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"},
+    {"region_id":"main_substation","name":"主变电站","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"},
+    {"region_id":"visitor_center","name":"游客中心","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"},
+    {"region_id":"pipeline_area","name":"管道区域","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"},
+    {"region_id":"dam_riverbank","name":"大坝河滩","floor":"UNKNOWN","evidence_grade":"PROVISIONAL"}
+  ],
+  "extraction_references": [
+    {"record_id":"zd-exref-001","category":"EXTRACTION_REFERENCE","display_name":"付费撤离点参考","region":"大坝河滩附近","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"付费；具体交互与开放状态待核对","spawn_semantics":"UNKNOWN","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"区域级文字参考，不是精确撤离终点坐标"},
+    {"record_id":"zd-exref-002","category":"EXTRACTION_REFERENCE","display_name":"常规撤离点参考","region":"游客中心附近","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"具体开放条件待核对","spawn_semantics":"UNKNOWN","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"区域级文字参考；不等于当局必定开放"},
+    {"record_id":"zd-exref-003","category":"EXTRACTION_REFERENCE","display_name":"概率撤离点参考","region":"游客中心附近","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"概率开放；当局状态待核对","spawn_semantics":"概率","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"区域级文字参考；不等于当局必定开放"},
+    {"record_id":"zd-exref-004","category":"EXTRACTION_REFERENCE","display_name":"负重限制撤离点参考","region":"主变电站附近","game_mode":"UNKNOWN","source_mode_label":"仅常规、机密、永夜（来源原文）","access_condition":"负重限制；具体阈值待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"模式适用性保留来源原文，尚未映射到规范 game_mode"},
+    {"record_id":"zd-exref-005","category":"EXTRACTION_REFERENCE","display_name":"常规撤离点参考","region":"水泥厂附近","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"具体开放条件待核对","spawn_semantics":"UNKNOWN","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"区域级文字参考；不等于当局必定开放"},
+    {"record_id":"zd-exref-006","category":"EXTRACTION_REFERENCE","display_name":"概率撤离点参考","region":"水泥厂附近","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"概率开放；当局状态待核对","spawn_semantics":"概率","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"区域级文字参考；不等于当局必定开放"},
+    {"record_id":"zd-exref-007","category":"EXTRACTION_REFERENCE","display_name":"丢弃背包条件撤离点参考","region":"管道区域附近","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"丢弃背包；具体开放状态待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"区域级文字参考；未记录精确交互位置"},
+    {"record_id":"zd-exref-008","category":"EXTRACTION_REFERENCE","display_name":"行政辖区二层电梯撤离参考","region":"行政辖区","game_mode":"UNKNOWN","source_mode_label":"仅常规、永夜（来源原文）","access_condition":"电梯撤离；启动交互点待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"2F","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"撤离终点与启动交互点尚未拆分定位；来源模式标签未规范化"},
+    {"record_id":"zd-exref-009","category":"EXTRACTION_REFERENCE","display_name":"主变电站工业电梯撤离参考","region":"主变电站","game_mode":"UNKNOWN","source_mode_label":"仅常规、永夜（来源原文）","access_condition":"工业电梯开关；启动交互点待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"撤离终点与启动交互点尚未拆分定位；来源模式标签未规范化"},
+    {"record_id":"zd-exref-010","category":"EXTRACTION_REFERENCE","display_name":"行政辖区工业电梯撤离参考","region":"行政辖区","game_mode":"UNKNOWN","source_mode_label":"UNKNOWN","access_condition":"开启工业电梯；来源另标注2F，具体交互待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"保留原始文字含义，终点/启动点/楼层关系待核对"},
+    {"record_id":"zd-exref-011","category":"EXTRACTION_REFERENCE","display_name":"行政辖区电梯撤离参考","region":"行政辖区","game_mode":"UNKNOWN","source_mode_label":"仅机密、终夜（来源原文）","access_condition":"电梯撤离；启动交互点待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"来源模式标签未规范化；不可直接用于模式过滤"},
+    {"record_id":"zd-exref-012","category":"EXTRACTION_REFERENCE","display_name":"主变电站工业电梯撤离参考","region":"主变电站","game_mode":"UNKNOWN","source_mode_label":"仅机密、终夜（来源原文）","access_condition":"开启工业电梯；启动交互点待核对","spawn_semantics":"条件开放","evidence_grade":"PROVISIONAL","x":null,"y":null,"floor":"UNKNOWN","source_url":"https://cn.nbtesportsclub.online/games/Delta/maps","source_checked_at":"2026-12-27","game_checked_at":null,"canonical_map_sha256":null,"notes":"来源模式标签未规范化；不可直接用于模式过滤"}
+  ],
+  "records": [],
+  "statistics": {
+    "region_reference_count": 7,
+    "extraction_reference_count": 12,
+    "resource_point_count": 0,
+    "verified_coordinate_count": 0,
+    "verified_connection_count": 0,
+    "route_ready_combinations": 0
+  }
+}
