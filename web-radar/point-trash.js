@@ -29,7 +29,9 @@
    const currentImageKey=graph.coordinateImageKeys?.[layer];
    if(typeof capturedImageKey!=='string'||!capturedImageKey||currentImageKey!==capturedImageKey)continue;
    graph.nodes=Array.isArray(graph.nodes)?graph.nodes:[];
-   if(!graph.nodes.some(node=>node.id===relation.node.id))graph.nodes.push(clone(relation.node));
+   const existingNode=graph.nodes.find(node=>node.id===relation.node.id);
+   if(existingNode&&(existingNode.x!==relation.node.x||existingNode.y!==relation.node.y||(existingNode.layerId||'')!==(relation.node.layerId||'')||existingNode.coordinateImageKey!==relation.node.coordinateImageKey))continue;
+   if(!existingNode)graph.nodes.push(clone(relation.node));
    for(const edge of Array.isArray(relation.edges)?relation.edges:[])pending.push({map:relation.map,mode:relation.mode,season:relation.season,edge:clone(edge)});
   }
   const unique=new Map();
@@ -43,7 +45,9 @@
    const nodeIds=new Set(graph.nodes.map(node=>node.id));
    if(!nodeIds.has(edge.from)||!nodeIds.has(edge.to)){remaining.push(item);continue}
    graph.edges=Array.isArray(graph.edges)?graph.edges:[];
-   if(!graph.edges.some(existing=>existing.id===edge.id))graph.edges.push(clone(edge));
+   const existingEdge=graph.edges.find(existing=>existing.id===edge.id);
+   if(existingEdge&&(existingEdge.from!==edge.from||existingEdge.to!==edge.to||existingEdge.kind!==edge.kind))continue;
+   if(!existingEdge)graph.edges.push(clone(edge));
    graph.edgeTombstones=(Array.isArray(graph.edgeTombstones)?graph.edgeTombstones:[]).filter(tombstone=>tombstone.id!==edge.id);
    graph.updatedAt=Date.now();
   }
