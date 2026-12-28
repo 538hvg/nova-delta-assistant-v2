@@ -214,6 +214,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Parse isolated six-basemap importer with PowerShell
+        shell: pwsh
+        run: |
+          $source = Get-Content -LiteralPath 'web-radar/import-user-basemaps.ps1' -Raw
+          [scriptblock]::Create($source) | Out-Null
       - name: Parse user map asset importer with PowerShell
         shell: pwsh
         run: |
