@@ -50,7 +50,7 @@ const app = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const server = fs.readFileSync(path.join(root, 'server.mjs'), 'utf8');
 assert.ok(app.includes('id="calibrationUndo"'), 'calibration UI must expose undo for the most recent anchor pair');
 assert.ok(app.includes("$('calibrationUndo').onclick=()=>{const m=calibrationData();if(!m.calibrationPairs.length)"), 'undo must safely handle an empty anchor list');
-assert.ok(app.includes('m.calibrationPairs.pop();m.calibration=null;'), 'undo must remove only the latest anchor pair and invalidate the derived transform');
+assert.ok(app.includes('m.calibrationPairs.pop();m.validationPairs=[];m.calibration=null;'), 'undo must remove only the latest anchor pair and invalidate the derived transform');
 const pointCatalog = fs.readFileSync(path.join(root, 'point-catalog.js'), 'utf8');
 const layerSwitchHandler = app.match(/\$\('layerSelect'\)\.onchange=\(\)=>\{([^\n]+)\};/);
 assert.ok(layerSwitchHandler, 'layer selection handler must remain present');
@@ -127,7 +127,7 @@ assert.ok(app.includes("current().routePathSuppressed!==true"), 'the renderer mu
 assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.splice(index,1);"), 'deleting any anchor must cancel an in-progress re-location before array indices shift');
 assert.ok(app.includes("if(editingCalibrationAnchorIndex!==null){const editIndex=editingCalibrationAnchorIndex;if(!Number.isInteger(editIndex)||editIndex<0||editIndex>=m.calibrationPairs.length){cancelPendingCalibration();calibrationStatus('重新定位目标已失效，本次操作已取消；没有新增锚点。请重新选择锚点。');return}"), 're-location must reject a stale target index instead of silently appending a new anchor');
 assert.ok(app.includes("m.calibrationPairs[editIndex]={...pendingMiniAnchor,tx:target.x,ty:target.y};editingCalibrationAnchorIndex=null;"), 'a valid re-location must replace the original anchor pair in place');
-assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.pop();m.calibration=null;"), 'undo must cancel a pending re-location before popping an anchor and shifting the target index');
+assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.pop();m.validationPairs=[];m.calibration=null;"), 'undo must cancel a pending re-location before popping an anchor and shifting the target index');
 console.log('Map coordinate guard tests passed.');
 
 assert.ok(app.includes('const mapImageReady=!!baseImage()&&!!baseImage().naturalWidth&&!!baseImage().naturalHeight'), 'automatic minimap telemetry must require a loaded base map');
