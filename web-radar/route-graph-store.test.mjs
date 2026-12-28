@@ -116,4 +116,6 @@ test('rejects verified roads without a traceable field record',()=>{
  assert.throws(()=>store.validateRouteGraph(g),/必须填写实测记录/);
  g.edges[0].source='本局实测：从A点沿通道步行到B点';
  assert.equal(store.validateRouteGraph(g),g);
+ g.edges[0].source='x'.repeat(501);
+ assert.throws(()=>store.validateRouteGraph(g),/必须填写实测记录/);
 });

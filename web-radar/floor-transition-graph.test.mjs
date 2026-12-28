@@ -25,6 +25,19 @@ test('unverified or zero-cost transitions never become automatic edges',()=>{
  assert.equal(graph.edges.length,0);
  assert.deepEqual(skipped,['zero']);
 });
+
+test('verified cross-floor transitions require a bounded non-empty field evidence note',()=>{
+ const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[
+  {id:'missing-source',from:'a',to:'b',kind:'stairs',cost:2,verified:true},
+  {id:'blank-source',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'   '},
+  {id:'oversized-source',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'x'.repeat(501)},
+  {id:'valid-source',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：记录完整'}
+ ],imageKeys});
+ assert.equal(graph.edges.length,1);
+ assert.equal(graph.edges[0].id,'floor-transition:valid-source');
+ assert.deepEqual(skipped,['missing-source','blank-source','oversized-source']);
+});
+
 test('preserves one-way direction and rejects malformed direction metadata',()=>{
  const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[
   {id:'up-only',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：测试通道可通行',oneWay:true},

@@ -42,6 +42,9 @@ test('cross-floor route test uses the shared A* graph with image-bound floor nod
  assert.match(html,/NovaWalkableRouteGraph\.findPath\(built\.graph,from,to/);
  assert.match(html,/不会用直线代替通道/);
  assert.match(html,/transitionVerified/);
+ assert.match(html,/id="transitionSource"/);
+ assert.match(html,/已核实通道必须填写实测记录/);
+ assert.match(html,/已核实道路必须填写实测记录/);
  assert.match(html,/id="transitionOneWay"/);
  assert.match(html,/oneWay=\$\('transitionOneWay'\)\.checked/);
  assert.match(html,/kind:\$\('transitionKind'\)\.value,cost,verified,source,oneWay,updatedAt:Date\.now\(\)/);
