@@ -39,9 +39,11 @@ function auditPointCatalog(catalog,layersManifest){
    const key=[p.map,p.layerId||'',p.mode||'all',p.x,p.y].join('|');
    if(coords.has(key)){
     const group=coords.get(key);
-    group.records.push({index:i+1,id:p.id||null,name:p.name||null});
+    group.records.push({index:i+1,id:p.id||null,name:p.name||null,type:p.type||null});
+    if(p.type)group.typeCounts[p.type]=(group.typeCounts[p.type]||0)+1;
+    group.mixedTypes=Object.keys(group.typeCounts).length>1;
     warnings.push(n+'：坐标与 '+group.records[0].index+' 条记录完全重合，请人工确认是否重复');
-   }else coords.set(key,{map:p.map,layerId:p.layerId||null,mode:p.mode||'all',x:p.x,y:p.y,records:[{index:i+1,id:p.id||null,name:p.name||null}]});
+   }else coords.set(key,{map:p.map,layerId:p.layerId||null,mode:p.mode||'all',x:p.x,y:p.y,typeCounts:p.type?{[p.type]:1}:{},mixedTypes:false,records:[{index:i+1,id:p.id||null,name:p.name||null,type:p.type||null}]});
   }
   if(p.verification==='community')warnings.push(n+'：社区来源点位，不能当作实测点位');
   if(!p.coordinateImageKey)warnings.push(n+'：坐标未绑定地图图片身份，不能作为已校准坐标');
