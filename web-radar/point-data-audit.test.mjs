@@ -404,3 +404,16 @@ test('exact-coordinate groups expose type composition without merging unlike poi
  assert.deepEqual(Array.from(group.records,item=>item.type),['loot','key']);
  assert.equal(report.total,2,'overlapping records must remain intact');
 });
+
+test('point sources require usable HTTPS links and verified points require linked evidence',()=>{
+ const base={...catalog.records[0]};
+ const missing=audit({...catalog,records:[{...base,source:'community note without link'}]},layers);
+ assert.ok(missing.warnings.some(item=>item.includes('未附 HTTPS 原始链接')));
+ const malformed=audit({...catalog,records:[{...base,source:'https://[broken'}]},layers);
+ assert.ok(malformed.errors.some(item=>item.includes('来源链接格式无效')));
+ const verified=audit({...catalog,records:[{...base,verification:'verified',source:'direct in-game confirmation'}]},layers);
+ assert.ok(verified.errors.some(item=>item.includes('已实测点位必须关联可访问的 HTTPS 证据来源')));
+ const valid=audit({...catalog,records:[{...base,source:'https://example.com/guide'}]},layers);
+ assert.equal(valid.errors.length,0);
+ assert.equal(valid.byMap['零号大坝'].sourceDomains['example.com'],1);
+});
