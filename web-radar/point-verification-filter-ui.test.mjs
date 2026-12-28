@@ -18,3 +18,10 @@ test('point list passes the selected verification filter to the shared filter fu
   assert.ok(html.includes("verification:$('pointFilterStatus')?.value||'all'"));
   assert.ok(html.includes("['pointSearch','pointFilterType','pointFilterCategory','pointFilterStatus'].forEach"));
 });
+
+
+test('point audit UI surfaces structured duplicate-coordinate review groups',()=>{
+  assert.ok(html.includes('report.duplicateCoordinateGroups.length'));
+  assert.ok(html.includes('重合坐标组：'));
+  assert.ok(html.includes('group.records.map'));
+});
