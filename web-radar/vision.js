@@ -590,12 +590,14 @@
     if(pairs.length<minimum)return {valid:false,reason:'insufficient-validation-points',count:pairs.length,required:minimum};
     if(!Number.isFinite(options.sourceWidth)||!Number.isFinite(options.sourceHeight)||options.sourceWidth<=0||options.sourceHeight<=0)
       return {valid:false,reason:'missing-source-dimensions',count:pairs.length};
+    for(const p of pairs){
+      if(p.sx<0||p.sx>options.sourceWidth||p.sy<0||p.sy>options.sourceHeight||p.tx<0||p.tx>1||p.ty<0||p.ty>1)
+        return {valid:false,reason:'point-out-of-bounds',count:pairs.length};
+    }
     if(!hasCalibrationCoverage(pairs,options.sourceWidth,options.sourceHeight,options.coverage||{}))
       return {valid:false,reason:'insufficient-spatial-coverage',count:pairs.length};
     const errors=[];
     for(const p of pairs){
-      if(p.sx<0||p.sx>options.sourceWidth||p.sy<0||p.sy>options.sourceHeight||p.tx<0||p.tx>1||p.ty<0||p.ty>1)
-        return {valid:false,reason:'point-out-of-bounds',count:pairs.length};
       const predicted=applyAffineTransform(transform,{x:p.sx,y:p.sy});
       if(!predicted)return {valid:false,reason:'non-finite-prediction',count:pairs.length};
       errors.push(Math.hypot(predicted.x-p.tx,predicted.y-p.ty));
