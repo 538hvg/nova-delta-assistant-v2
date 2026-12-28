@@ -585,6 +585,8 @@
       return {valid:false,reason:'invalid-transform',count:0};
     if(!Array.isArray(validationPairs))
       return {valid:false,reason:'missing-validation-points',count:0};
+    if(validationPairs.length>20)
+      return {valid:false,reason:'too-many-validation-points',count:validationPairs.length,maximum:20};
     const pairs=validationPairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
     const minimum=Math.max(3,Math.min(20,Math.floor(options.minPoints??4)));
     if(pairs.length<minimum)return {valid:false,reason:'insufficient-validation-points',count:pairs.length,required:minimum};
