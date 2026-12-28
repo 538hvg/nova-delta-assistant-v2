@@ -91,12 +91,14 @@ try{
   }
   $plan.Add(@{source=$source;destination=$destination;name=$name})
  }
- $stage=Join-Path $tmp 'staged';New-Item -ItemType Directory -Force -Path $stage|Out-Null
+ $pending=New-Object 'System.Collections.Generic.List[string]'
  foreach($item in $plan){
   if(Test-Path -LiteralPath $item.destination){continue}
-  $copy=Join-Path $stage ([guid]::NewGuid().ToString('N')+'.jpg')
+  $copy=[string]$item.destination+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
   Copy-Item -LiteralPath $item.source -Destination $copy
+  if((Hash $copy) -ne (Hash $item.source)){throw "Staged basemap hash mismatch: $($item.name)"}
   $item['staged']=$copy
+  $pending.Add($copy)
  }
  foreach($item in $plan){
   if(!$item.ContainsKey('staged')){continue}
@@ -104,6 +106,7 @@ try{
   [IO.File]::Move([string]$item.staged,[string]$item.destination)
   $created.Add([string]$item.destination)
  }
+ foreach($copy in $pending){if(Test-Path -LiteralPath $copy){Remove-Item -LiteralPath $copy -Force -ErrorAction SilentlyContinue}}
  $manifestWriteStarted=$true
  $json=($manifest|ConvertTo-Json -Depth 30)+[Environment]::NewLine
  $enc=New-Object Text.UTF8Encoding($false)
@@ -113,6 +116,7 @@ try{
 }catch{
  $failure=$_.Exception.Message
  foreach($file in $created){try{if(Test-Path -LiteralPath $file){Remove-Item -LiteralPath $file -Force}}catch{}}
+ foreach($item in $plan){if($item.ContainsKey('staged')){try{if(Test-Path -LiteralPath $item.staged){Remove-Item -LiteralPath $item.staged -Force}}catch{}}}
  if($manifestWriteStarted -and $manifestOriginal){try{WriteAtomic $manifestPath $manifestOriginal}catch{}}
  throw "Basemap import failed and was rolled back: $failure"
 }finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue}}
