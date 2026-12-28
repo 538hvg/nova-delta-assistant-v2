@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { validateLayerManifest } from './layer-manifest-validation.mjs';
-import { acceptTelemetryUpdate } from './telemetry-ordering.mjs';
+import { acceptTelemetryUpdate, classifyTelemetryTimestamp } from './telemetry-ordering.mjs';
 import { inspectImageAsset, classifyImageAssetIntegrity } from './asset-integrity.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -366,9 +366,10 @@ const server = http.createServer(async (req,res)=>{
       const capturedAt = value.capturedAt;
       // Require a real capture timestamp and reject frames older than the phone's
       // live-marker freshness window before they enter per-source ordering or SSE.
-      if (!Number.isFinite(capturedAt)) return send(res,400,{error:'Telemetry timestamp is required'});
-      if (capturedAt > now + 1000) return send(res,400,{error:'Telemetry timestamp is in the future'});
-      if (now - capturedAt > 1800) return send(res,400,{error:'Telemetry timestamp is stale'});
+      const timestampStatus = classifyTelemetryTimestamp(capturedAt,now,1800,1000);
+      if (timestampStatus === 'invalid') return send(res,400,{error:'Telemetry timestamp is required'});
+      if (timestampStatus === 'future') return send(res,400,{error:'Telemetry timestamp is in the future'});
+      if (timestampStatus === 'stale') return send(res,400,{error:'Telemetry timestamp is stale'});
       const sourceKey = JSON.stringify([value.map,value.sourceId]);
       const telemetry = isLost
         ? {type:'telemetry_lost',map:value.map,layerId:value.layerId||'',sourceId:value.sourceId,capturedAt,receivedAt:now}
