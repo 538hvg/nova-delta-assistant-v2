@@ -19,6 +19,12 @@ export function validateLayerManifest(manifest, allowedMaps) {
         typeof layer.floor !== 'string' || !layer.floor.trim() || layer.floor.length > 40) {
       fail('invalid map, building, or floor label for ' + layer.id);
     }
+    const logicalKey = JSON.stringify([
+      layer.map.trim().toLowerCase(),
+      layer.building.trim().toLowerCase(),
+      layer.floor.trim().toLowerCase()
+    ]);
+    if (logicalLayers.has(logicalKey)) fail('duplicate map/building/floor layer: ' + layer.id);
     if (!Number.isSafeInteger(layer.width) || layer.width < 1 || layer.width > 20000 ||
         !Number.isSafeInteger(layer.height) || layer.height < 1 || layer.height > 20000) {
       fail('invalid image dimensions for ' + layer.id);
