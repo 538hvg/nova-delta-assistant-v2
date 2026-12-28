@@ -375,3 +375,20 @@ test('field verification queue keeps source trails and never assigns coordinates
  assert.ok(!Object.hasOwn(item,'x')&&!Object.hasOwn(item,'y'));
  assert.ok(queue.every(entry=>entry.stage==='resolve_conflict_first'||entry.stage==='complete_location_details'||entry.stage==='candidate_for_current_client_check'||entry.stage==='refresh_historical_sources'));
 });
+
+
+test('point catalog audit exposes structured exact-coordinate duplicate groups',()=>{
+ const copy=structuredClone(catalog);
+ const original=copy.records[0];
+ copy.records.push({...original,id:original.id+'-duplicate',name:original.name+'（重复候选）'});
+ const report=audit(copy,layers);
+ assert.equal(report.errorCount,0);
+ assert.equal(report.duplicateCoordinateGroups.length,1);
+ const group=report.duplicateCoordinateGroups[0];
+ assert.equal(group.map,original.map);
+ assert.equal(group.layerId||null,original.layerId||null);
+ assert.equal(group.mode||'all',original.mode||'all');
+ assert.equal(group.records.length,2);
+ assert.ok(group.records.some(item=>item.id===original.id));
+ assert.ok(group.records.some(item=>item.id===original.id+'-duplicate'));
+});
