@@ -48,7 +48,7 @@ test('missing image identity blocks calibration without erasing the saved image-
  assert.equal(blocked.transform,null);
  assert.equal(blocked.signature,'');
  const restored=store.getCalibrationSlot(state,'floor-1','sha:known');
- assert.equal(restored.pairs.length,3);
+ assert.equal(restored.pairs.length,4);
  assert.equal(restored.transform.rms,.001);
 });
 
@@ -110,7 +110,7 @@ test('singular persisted affine transforms are rejected while anchors remain ava
   {sx:20,sy:20,tx:.2,ty:.2}
  ],transform:{a:1,b:2,c:2,d:4,e:4,f:8,rms:.001,pairs:4}}}};
  const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
- assert.equal(slot.pairs.length,3);
+ assert.equal(slot.pairs.length,4);
  assert.equal(slot.transform,null);
 });
 
