@@ -127,6 +127,8 @@ assert.ok(app.includes("current().routePathSuppressed!==true"), 'the renderer mu
 assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.splice(index,1);"), 'deleting any anchor must cancel an in-progress re-location before array indices shift');
 assert.ok(app.includes("if(editingCalibrationAnchorIndex!==null){const editIndex=editingCalibrationAnchorIndex;if(!Number.isInteger(editIndex)||editIndex<0||editIndex>=m.calibrationPairs.length){cancelPendingCalibration();calibrationStatus('重新定位目标已失效，本次操作已取消；没有新增锚点。请重新选择锚点。');return}"), 're-location must reject a stale target index instead of silently appending a new anchor');
 assert.ok(app.includes("m.calibrationPairs[editIndex]={...pendingMiniAnchor,tx:target.x,ty:target.y};m.validationPairs=[];editingCalibrationAnchorIndex=null;"), 'a valid re-location must replace the original anchor pair in place and invalidate holdout points tied to the old transform');
+assert.ok(app.includes("canvas.addEventListener('pointercancel',e=>{if(draggingCalibrationAnchorIndex===null||e.pointerId!==draggingCalibrationPointerId)return;"), 'interrupted calibration drags must clear pointer ownership and finalize the last valid anchor position');
+assert.ok(app.includes("cropCanvas.addEventListener('pointercancel',()=>{if(!cropDrag)return;cropDrag=null;"), 'interrupted minimap crop drags must release the crop gesture state');
 assert.ok(app.includes("cancelPendingCalibration();m.calibrationPairs.pop();m.validationPairs=[];m.calibration=null;"), 'undo must cancel a pending re-location before popping an anchor and shifting the target index');
 console.log('Map coordinate guard tests passed.');
 
