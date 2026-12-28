@@ -44,7 +44,7 @@ test('cross-floor route test uses the shared A* graph with image-bound floor nod
  assert.match(html,/transitionVerified/);
  assert.match(html,/id="transitionOneWay"/);
  assert.match(html,/oneWay=\$\('transitionOneWay'\)\.checked/);
- assert.match(html,/kind:\$\('transitionKind'\)\.value,cost,verified,oneWay,updatedAt:Date\.now\(\)/);
+ assert.match(html,/kind:\$\('transitionKind'\)\.value,cost,verified,source,oneWay,updatedAt:Date\.now\(\)/);
  assert.match(html,/t\.oneWay\?'→':'↔'/);
 });
 test('verified floor transitions are rebuilt per selected mode and season',()=>{
