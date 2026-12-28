@@ -18,6 +18,12 @@ test('independent validation anchors have separate controls and persistence',()=
   assert.match(html,/calibrationMode='validation'/);
   assert.match(html,/m\.validationPairs\.push/);
   assert.match(html,/validationPairs\.length>=20/,'validation UI must cap holdout anchors at twenty');
+  assert.match(html,/m\.calibrationPairs\.splice\(index,1\);m\.validationPairs=\[\];m\.calibration=null/,'deleting a fit anchor must invalidate holdout validation');
+  assert.match(html,/m\.calibrationPairs\.pop\(\);m\.validationPairs=\[\];m\.calibration=null/,'undoing a fit anchor must invalidate holdout validation');
+  assert.match(html,/m\.calibrationPairs\[editIndex\]=\{\.\.\.pendingMiniAnchor,tx:target\.x,ty:target\.y\};m\.validationPairs=\[\]/,'editing a fit anchor must invalidate holdout validation');
+  assert.match(html,/dragCalibration\.validationPairs=\[\];dragCalibration\.calibration=null/,'dragging a fit anchor must invalidate holdout validation');
+  assert.match(html,/m\.calibrationPairs\.push\(\{\.\.\.pendingMiniAnchor,tx:target\.x,ty:target\.y\}\);m\.validationPairs=\[\]/,'adding a fit anchor must invalidate holdout validation');
+
   assert.match(html,/addingValidation/);
 });
 
