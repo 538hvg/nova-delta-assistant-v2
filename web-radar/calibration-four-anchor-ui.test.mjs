@@ -17,6 +17,7 @@ test('independent validation anchors have separate controls and persistence',()=
   assert.match(html,/get validationPairs\(\)\{return slot\.validationPairs\}/);
   assert.match(html,/calibrationMode='validation'/);
   assert.match(html,/m\.validationPairs\.push/);
+  assert.match(html,/validationPairs\.length>=20/,'validation UI must cap holdout anchors at twenty');
   assert.match(html,/addingValidation/);
 });
 
