@@ -417,3 +417,12 @@ test('point sources require usable HTTPS links and verified points require linke
  assert.equal(valid.errors.length,0);
  assert.equal(valid.byMap['零号大坝'].sourceDomains['example.com'],1);
 });
+
+test('current point catalog reports linked source evidence separately from verified status',()=>{
+ const report=audit(catalog,layers);
+ assert.equal(report.byMap['零号大坝'].sourceUrlRecordsValid,18);
+ assert.equal(report.byMap['零号大坝'].sourceUrlMissing,0);
+ assert.equal(report.byMap['零号大坝'].sourceUrlInvalid,0);
+ assert.equal(report.byMap['零号大坝'].verification.community,18);
+ assert.equal(report.byMap['零号大坝'].verification.verified||0,0);
+});
