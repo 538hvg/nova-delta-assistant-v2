@@ -600,3 +600,15 @@ test('position filter restarts a pending relocation after a long confirmation ga
   assert.equal(confirmed.accepted,true);
   assert.equal(confirmed.confirmed,true);
 });
+
+test('holdout validation rejects more than twenty points before coverage analysis',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:1/320,b:0,c:0,d:0,e:1/180,f:0};
+  const corners=[[16,12,.05,.0667],[304,12,.95,.0667],[16,168,.05,.9333],[304,168,.95,.9333]]
+    .map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  const report=api.validateAffineHoldout(transform,[...corners,...corners,...corners,...corners,...corners,...corners],{sourceWidth:320,sourceHeight:180});
+  assert.equal(report.valid,false);
+  assert.equal(report.reason,'too-many-validation-points');
+  assert.equal(report.count,24);
+  assert.equal(report.maximum,20);
+});
