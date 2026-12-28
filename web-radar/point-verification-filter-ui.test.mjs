@@ -25,3 +25,9 @@ test('point audit UI surfaces structured duplicate-coordinate review groups',()=
   assert.ok(html.includes('重合坐标组：'));
   assert.ok(html.includes('group.records.map'));
 });
+
+test('point audit tooltip identifies mixed point types in exact-coordinate groups',()=>{
+  assert.ok(html.includes('group.mixedTypes'));
+  assert.ok(html.includes('group.typeCounts'));
+  assert.ok(html.includes("item.type||'未知类型'"));
+});
