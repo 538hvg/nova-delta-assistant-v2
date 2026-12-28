@@ -8,7 +8,7 @@ function auditPointCatalog(catalog,layersManifest){
  if(!catalog||catalog.schemaVersion!==1||!Array.isArray(catalog.records))throw new Error('点位目录格式无效');
  const layers=Array.isArray(layersManifest)?layersManifest:(layersManifest&&Array.isArray(layersManifest.layers)?layersManifest.layers:[]);
  const errors=[],warnings=[],byMap={},ids=new Set(),coords=new Map(),knownLayers=new Map(layers.filter(x=>x&&typeof x.id==='string').map(x=>[x.id,x]));
- for(const name of MAP_NAMES)byMap[name]={total:0,types:{},modes:{},verification:{},sourceMissing:0,layerUnbound:0};
+ for(const name of MAP_NAMES)byMap[name]={total:0,types:{},modes:{},verification:{},sourceMissing:0,sourceUrlMissing:0,sourceUrlRecordsValid:0,sourceUrlInvalid:0,layerUnbound:0};
  for(let i=0;i<catalog.records.length;i++){
   const p=catalog.records[i],n='第 '+(i+1)+' 条';
   if(!p||typeof p!=='object'){errors.push(n+'：记录不是对象');continue;}
@@ -30,12 +30,13 @@ function auditPointCatalog(catalog,layersManifest){
   let validSourceUrlCount=0;
   for(const sourceUrl of sourceUrls){
    const hostMatch=sourceUrl.match(/^https:\/\/([a-z0-9.-]+)(?::[0-9]+)?(?:[/?#]|$)/i);
-   if(!hostMatch||hostMatch[1].startsWith('.')||hostMatch[1].endsWith('.')||hostMatch[1].includes('..')){errors.push(n+'：来源链接格式无效：'+sourceUrl);continue;}
+   if(!hostMatch||hostMatch[1].startsWith('.')||hostMatch[1].endsWith('.')||hostMatch[1].includes('..')){errors.push(n+'：来源链接格式无效：'+sourceUrl);stats.sourceUrlInvalid++;continue;}
    validSourceUrlCount++;
    const domain=hostMatch[1].toLowerCase().replace(/^www\./,'');
    stats.sourceDomains=stats.sourceDomains||{};
    stats.sourceDomains[domain]=(stats.sourceDomains[domain]||0)+1;
   }
+  if(validSourceUrlCount)stats.sourceUrlRecordsValid++;
   if(sourceUrls.length&&!validSourceUrlCount)warnings.push(n+'：没有可用的 HTTPS 来源链接');
   if(p.verification==='verified'&&!validSourceUrlCount)errors.push(n+'：已实测点位必须关联可访问的 HTTPS 证据来源');
   if(p.verification==='verified'&&(!p.coordinateImageKey||typeof p.coordinateImageKey!=='string'))errors.push(n+'：已实测点位缺少地图图片身份绑定');
