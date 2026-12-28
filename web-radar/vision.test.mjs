@@ -502,6 +502,17 @@ test('holdout calibration validation checks independent distributed landmarks',(
   assert.equal(report.count,4);
   assert.ok(report.p95<.001);
 });
+test('holdout validation never permits fewer than four points, even if caller requests three',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:1/320,b:0,c:0,d:0,e:1/180,f:0};
+  const points=[[16,12,.05,.0667],[304,12,.95,.0667],[16,168,.05,.9333]]
+    .map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  const report=api.validateAffineHoldout(transform,points,{sourceWidth:320,sourceHeight:180,minPoints:3});
+  assert.equal(report.valid,false);
+  assert.equal(report.reason,'insufficient-validation-points');
+  assert.equal(report.required,4);
+});
+
 test('holdout validation rejects a calibration that fits training anchors but misses an independent point',()=>{
   const api=globalThis.NovaMinimapVision;
   const transform={a:1/320,b:0,c:0,d:0,e:1/180,f:0};
