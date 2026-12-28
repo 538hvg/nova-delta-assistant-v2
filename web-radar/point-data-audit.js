@@ -38,7 +38,7 @@ function auditPointCatalog(catalog,layersManifest){
   }
   if(validSourceUrlCount)stats.sourceUrlRecordsValid++;
   if(sourceUrls.length&&!validSourceUrlCount)warnings.push(n+'：没有可用的 HTTPS 来源链接');
-  if(p.verification==='verified'&&!validSourceUrlCount)errors.push(n+'：已实测点位必须关联可访问的 HTTPS 证据来源');
+  if(p.verification==='verified'&&!validSourceUrlCount)errors.push(n+'：已实测点位必须关联格式有效的 HTTPS 证据来源');
   if(p.verification==='verified'&&(!p.coordinateImageKey||typeof p.coordinateImageKey!=='string'))errors.push(n+'：已实测点位缺少地图图片身份绑定');
   if(p.coordinateImageKey!=null&&(typeof p.coordinateImageKey!=='string'||!p.coordinateImageKey.trim()))errors.push(n+'：地图图片身份字段无效');
   if(p.layerId){
