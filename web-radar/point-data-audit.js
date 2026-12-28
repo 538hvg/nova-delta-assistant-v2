@@ -25,7 +25,7 @@ function auditPointCatalog(catalog,layersManifest){
   else stats.verification[p.verification||'unverified']=(stats.verification[p.verification||'unverified']||0)+1;
   const sourceText=typeof p.source==='string'?p.source.trim():'';
   if(!sourceText){stats.sourceMissing++;warnings.push(n+'：缺少来源说明');}
-  const sourceUrls=[...sourceText.matchAll(/https:\/\/[^\\s|]+/gi)].map(match=>match[0].replace(/[),.;]+$/,''));
+  const sourceUrls=[...sourceText.matchAll(/https:\/\/[^\s|]+/gi)].map(match=>match[0].replace(/[),.;]+$/,''));
   if(sourceText&&!sourceUrls.length){stats.sourceUrlMissing=(stats.sourceUrlMissing||0)+1;warnings.push(n+'：来源说明未附 HTTPS 原始链接');}
   let validSourceUrlCount=0;
   for(const sourceUrl of sourceUrls){
@@ -33,7 +33,7 @@ function auditPointCatalog(catalog,layersManifest){
     const parsed=new URL(sourceUrl);
     if(parsed.protocol!=='https:')throw new Error('protocol');
     validSourceUrlCount++;
-    const domain=parsed.hostname.toLowerCase().replace(/^www\\./,'');
+    const domain=parsed.hostname.toLowerCase().replace(/^www\./,'');
     stats.sourceDomains=stats.sourceDomains||{};
     stats.sourceDomains[domain]=(stats.sourceDomains[domain]||0)+1;
    }catch(_){errors.push(n+'：来源链接格式无效：'+sourceUrl);}
