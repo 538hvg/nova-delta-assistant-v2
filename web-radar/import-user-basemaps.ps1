@@ -95,10 +95,12 @@ try{
  foreach($item in $plan){
   if(Test-Path -LiteralPath $item.destination){continue}
   $copy=[string]$item.destination+'.'+[guid]::NewGuid().ToString('N')+'.tmp'
-  Copy-Item -LiteralPath $item.source -Destination $copy
-  if((Hash $copy) -ne (Hash $item.source)){throw "Staged basemap hash mismatch: $($item.name)"}
+  # Register the temporary path before copying so rollback also removes a
+  # partially-written file if the copy itself fails.
   $item['staged']=$copy
   $pending.Add($copy)
+  Copy-Item -LiteralPath $item.source -Destination $copy
+  if((Hash $copy) -ne (Hash $item.source)){throw "Staged basemap hash mismatch: $($item.name)"}
  }
  foreach($item in $plan){
   if(!$item.ContainsKey('staged')){continue}
