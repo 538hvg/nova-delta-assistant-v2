@@ -122,3 +122,25 @@ test('persisted three-anchor affine transforms are rejected while four anchors r
  assert.equal(slot.pairs.length,3);
  assert.equal(slot.transform,null);
 });
+
+
+test('independent validation anchors persist separately and are cleared on image identity change',()=>{
+ const state={};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ slot.pairs.push({sx:10,sy:10,tx:.1,ty:.1},{sx:20,sy:10,tx:.2,ty:.1},{sx:10,sy:20,tx:.1,ty:.2},{sx:20,sy:20,tx:.2,ty:.2});
+ slot.validationPairs.push({sx:30,sy:30,tx:.3,ty:.3});
+ const restored=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(restored.pairs.length,4);
+ assert.equal(restored.validationPairs.length,1);
+ const changed=store.getCalibrationSlot(state,'layer-a','sha:B');
+ assert.equal(changed.pairs.length,0);
+ assert.equal(changed.validationPairs.length,0);
+ assert.equal(changed.transform,null);
+});
+test('invalid persisted independent validation anchors are discarded',()=>{
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[],validationPairs:[
+  {sx:10,sy:10,tx:.1,ty:.1},{sx:-1,sy:10,tx:.2,ty:.2},null
+ ],transform:null}}};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(slot.validationPairs.length,1);
+});
