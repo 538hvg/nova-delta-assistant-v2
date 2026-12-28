@@ -22,15 +22,16 @@ The package contains the 24 existing WebP layer records plus three overview reco
 
 After the import and strict audit pass, review `git status` and `git diff`, then commit and push the image binaries and updated manifest together on `feature/web-radar-pc-phone-sync`.
 
-## Six full-map basemaps remain a separate task
+## Six full-map basemaps: use the 30-image archive's basemap folder only
 
-The six full-map JPEGs are **not included in the 27-layer WebP package**. The current branch still reports 0/6 full-map JPEGs. They must be imported and SHA-256-pinned separately before the basemap audit can pass:
+The six full-map JPEGs are **not included in the 27-layer WebP package**. The 30-image archive can still supply these six JPEGs without touching the 24 PNG-encoded floor images. Run this separate importer from the repository root:
 
 ```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\web-radar\import-user-basemaps.ps1 -ArchivePath "$env:USERPROFILE\Downloads\NOVA_MAP_ASSETS.zip"
 node .\web-radar\map-asset-audit.mjs --strict
 ```
 
-Do not treat a manifest path as proof that a file exists.
+This importer reads only `AI超清4x/底图/`, requires exactly six named 4096×4096 JPEGs, calculates SHA-256, updates the six map manifest entries, and refuses to overwrite different existing files. It does not read or import the archive's 24 floor images. Do not treat a manifest path as proof that a file exists.
 
 ## Why the 30-image archive must not be substituted
 
