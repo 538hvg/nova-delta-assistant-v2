@@ -490,6 +490,40 @@ test('motion continuity guard rejects low confidence and implausible transforms'
 });
 
 
+
+test('holdout calibration validation checks independent distributed landmarks',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:1/320,b:0,c:0,d:0,e:1/180,f:0};
+  const holdout=[[16,12,.05,.0666667],[304,12,.95,.0666667],[16,168,.05,.9333333],[304,168,.95,.9333333]]
+    .map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  const report=api.validateAffineHoldout(transform,holdout,{sourceWidth:320,sourceHeight:180});
+  assert.equal(report.valid,true);
+  assert.equal(report.reason,'ok');
+  assert.equal(report.count,4);
+  assert.ok(report.p95<.001);
+});
+test('holdout validation rejects a calibration that fits training anchors but misses an independent point',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:1/320,b:0,c:0,d:0,e:1/180,f:0};
+  const holdout=[[16,12,.05,.0667],[304,12,.95,.0667],[16,168,.05,.9333],[304,168,.72,.30]]
+    .map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  const report=api.validateAffineHoldout(transform,holdout,{sourceWidth:320,sourceHeight:180});
+  assert.equal(report.valid,false);
+  assert.equal(report.reason,'holdout-error-exceeded');
+  assert.ok(report.maximum>.04);
+});
+test('holdout validation fails closed for too few points, narrow coverage, and out-of-bounds points',()=>{
+  const api=globalThis.NovaMinimapVision;
+  const transform={a:1/320,b:0,c:0,d:0,e:1/180,f:0};
+  const corners=[[16,12,.05,.0667],[304,12,.95,.0667],[16,168,.05,.9333],[304,168,.95,.9333]]
+    .map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
+  assert.equal(api.validateAffineHoldout(transform,corners.slice(0,3),{sourceWidth:320,sourceHeight:180}).reason,'insufficient-validation-points');
+  const narrow=[[140,80,.4,.4],[160,82,.5,.4],[150,100,.45,.5],[170,102,.55,.5]];
+  assert.equal(api.validateAffineHoldout(transform,narrow.map(([sx,sy,tx,ty])=>({sx,sy,tx,ty})),{sourceWidth:320,sourceHeight:180}).reason,'insufficient-spatial-coverage');
+  const outside=corners.slice();outside[0]={...outside[0],sx:-1};
+  assert.equal(api.validateAffineHoldout(transform,outside,{sourceWidth:320,sourceHeight:180}).reason,'point-out-of-bounds');
+});
+
 test('calibration requires distributed anchors across both minimap and world map',()=>{
   const api=globalThis.NovaMinimapVision;
   const spread=[[20,15,.08,.12],[290,18,.88,.16],[24,160,.12,.88],[285,155,.86,.84]].map(([sx,sy,tx,ty])=>({sx,sy,tx,ty}));
