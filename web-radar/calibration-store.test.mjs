@@ -100,3 +100,15 @@ test('persisted transforms outside the accepted calibration error bound are reje
  const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
  assert.equal(slot.transform,null);
 });
+
+
+test('singular persisted affine transforms are rejected while anchors remain available',()=>{
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[
+  {sx:10,sy:10,tx:.1,ty:.1},
+  {sx:20,sy:10,tx:.2,ty:.1},
+  {sx:10,sy:20,tx:.1,ty:.2}
+ ],transform:{a:1,b:2,c:2,d:4,e:4,f:8,rms:.001,pairs:3}}}};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(slot.pairs.length,3);
+ assert.equal(slot.transform,null);
+});
