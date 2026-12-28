@@ -392,3 +392,15 @@ test('point catalog audit exposes structured exact-coordinate duplicate groups',
  assert.ok(group.records.some(item=>item.id===original.id));
  assert.ok(group.records.some(item=>item.id===original.id+'-duplicate'));
 });
+
+test('exact-coordinate groups expose type composition without merging unlike points',()=>{
+ const first={...catalog.records[0],id:'same-location-loot',type:'loot'};
+ const second={...first,id:'same-location-key',type:'key'};
+ const report=audit({...catalog,records:[first,second]},layers);
+ assert.equal(report.duplicateCoordinateGroups.length,1);
+ const group=report.duplicateCoordinateGroups[0];
+ assert.deepEqual(JSON.parse(JSON.stringify(group.typeCounts)),{loot:1,key:1});
+ assert.equal(group.mixedTypes,true);
+ assert.deepEqual(Array.from(group.records,item=>item.type),['loot','key']);
+ assert.equal(report.total,2,'overlapping records must remain intact');
+});
