@@ -1,3 +1,13 @@
+// Classify client capture timestamps before they enter the ordering cache or SSE.
+export function classifyTelemetryTimestamp(capturedAt, now, maxAge = 1800, maxFutureSkew = 1000) {
+  if (!Number.isFinite(capturedAt) || !Number.isFinite(now) ||
+      !Number.isFinite(maxAge) || maxAge < 0 ||
+      !Number.isFinite(maxFutureSkew) || maxFutureSkew < 0) return 'invalid';
+  if (capturedAt > now + maxFutureSkew) return 'future';
+  if (now - capturedAt > maxAge) return 'stale';
+  return 'fresh';
+}
+
 // Keep the newest accepted telemetry event per capture source.
 // Request bodies can finish out of order, so both position and loss events
 // must pass through the same monotonic timestamp gate.
