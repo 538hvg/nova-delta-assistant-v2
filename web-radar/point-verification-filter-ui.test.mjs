@@ -31,3 +31,10 @@ test('point audit tooltip identifies mixed point types in exact-coordinate group
   assert.ok(html.includes('group.typeCounts'));
   assert.ok(html.includes("item.type||'未知类型'"));
 });
+
+test('point data audit summary exposes HTTPS source evidence coverage',()=>{
+  assert.ok(html.includes('sourceUrlRecordsValid'));
+  assert.ok(html.includes('sourceUrlMissing'));
+  assert.ok(html.includes('sourceUrlInvalid'));
+  assert.ok(html.includes('来源证据：有效 HTTPS 来源点位'));
+});
