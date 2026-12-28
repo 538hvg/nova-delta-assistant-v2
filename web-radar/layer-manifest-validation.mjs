@@ -9,7 +9,7 @@ export function validateLayerManifest(manifest, allowedMaps) {
       typeof manifest.policy.verification !== 'string' || !manifest.policy.verification.trim()) {
     fail('invalid schema or layer list');
   }
-  const ids = new Set(), images = new Set();
+  const ids = new Set(), images = new Set(), logicalLayers = new Set();
   for (const layer of manifest.layers) {
     if (!layer || typeof layer !== 'object' || Array.isArray(layer) ||
         typeof layer.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,127}$/.test(layer.id) ||
@@ -35,6 +35,7 @@ export function validateLayerManifest(manifest, allowedMaps) {
     }
     ids.add(layer.id);
     images.add(layer.image);
+    logicalLayers.add(logicalKey);
   }
   return manifest;
 }
