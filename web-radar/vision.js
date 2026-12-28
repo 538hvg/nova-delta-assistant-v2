@@ -576,5 +576,40 @@
     }
     return {update,reset};
   }
-  root.NovaMinimapVision={isTelemetryImageCompatible,isTelemetryForCurrentView,detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,isTelemetryAfterSourceLoss,shouldAcceptTelemetrySource,clearLivePlayerOnViewChange,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
+
+  // Validate a fitted calibration against landmarks that were NOT used to fit it.
+  // Holdout coordinates use the same source-pixel -> destination-UV convention
+  // as fitAffineTransform. A low training RMS alone must never certify a map.
+  function validateAffineHoldout(transform,validationPairs,options={}) {
+    if(!transform||![transform.a,transform.b,transform.c,transform.d,transform.e,transform.f].every(Number.isFinite))
+      return {valid:false,reason:'invalid-transform',count:0};
+    if(!Array.isArray(validationPairs))
+      return {valid:false,reason:'missing-validation-points',count:0};
+    const pairs=validationPairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
+    const minimum=Math.max(3,Math.min(20,Math.floor(options.minPoints??4)));
+    if(pairs.length<minimum)return {valid:false,reason:'insufficient-validation-points',count:pairs.length,required:minimum};
+    if(!Number.isFinite(options.sourceWidth)||!Number.isFinite(options.sourceHeight)||options.sourceWidth<=0||options.sourceHeight<=0)
+      return {valid:false,reason:'missing-source-dimensions',count:pairs.length};
+    if(!hasCalibrationCoverage(pairs,options.sourceWidth,options.sourceHeight,options.coverage||{}))
+      return {valid:false,reason:'insufficient-spatial-coverage',count:pairs.length};
+    const errors=[];
+    for(const p of pairs){
+      if(p.sx<0||p.sx>options.sourceWidth||p.sy<0||p.sy>options.sourceHeight||p.tx<0||p.tx>1||p.ty<0||p.ty>1)
+        return {valid:false,reason:'point-out-of-bounds',count:pairs.length};
+      const predicted=applyAffineTransform(transform,{x:p.sx,y:p.sy});
+      if(!predicted)return {valid:false,reason:'non-finite-prediction',count:pairs.length};
+      errors.push(Math.hypot(predicted.x-p.tx,predicted.y-p.ty));
+    }
+    errors.sort((a,b)=>a-b);
+    const median=errors.length%2?errors[(errors.length-1)/2]:(errors[errors.length/2-1]+errors[errors.length/2])/2;
+    const p95=errors[Math.max(0,Math.ceil(errors.length*.95)-1)];
+    const maximum=errors[errors.length-1];
+    const maxMedian=Number.isFinite(options.maxMedianError)?options.maxMedianError:.012;
+    const maxP95=Number.isFinite(options.maxP95Error)?options.maxP95Error:.025;
+    const maxPoint=Number.isFinite(options.maxPointError)?options.maxPointError:.04;
+    const valid=median<=maxMedian&&p95<=maxP95&&maximum<=maxPoint;
+    return {valid,reason:valid?'ok':'holdout-error-exceeded',count:pairs.length,median,p95,maximum,
+      thresholds:{median:maxMedian,p95:maxP95,point:maxPoint},errors};
+  }
+  root.NovaMinimapVision={isTelemetryImageCompatible,isTelemetryForCurrentView,detectGreenPlayerMarker,detectPlayerArrow,isReliableHeading,fitPreviewDimensions,hasSpatialCoverage,hasCalibrationCoverage,validateAffineHoldout,transformHeading,fitAffineTransform,estimateAffineRansac,fitSimilarityTransform,estimateSimilarityRansac,applyAffineTransform,trackMinimapMotion,trackMinimapSimilarity,rebaseAffineTransform,isFreshTelemetry,isCurrentTelemetryLoss,isTelemetryAfterSourceLoss,shouldAcceptTelemetrySource,clearLivePlayerOnViewChange,stripLiveTelemetryPlayers,createPositionFilter,createHeadingFilter,createMotionContinuityGuard};
 })(typeof window!=='undefined'?window:globalThis);
