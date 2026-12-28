@@ -29,14 +29,12 @@ function auditPointCatalog(catalog,layersManifest){
   if(sourceText&&!sourceUrls.length){stats.sourceUrlMissing=(stats.sourceUrlMissing||0)+1;warnings.push(n+'：来源说明未附 HTTPS 原始链接');}
   let validSourceUrlCount=0;
   for(const sourceUrl of sourceUrls){
-   try{
-    const parsed=new URL(sourceUrl);
-    if(parsed.protocol!=='https:')throw new Error('protocol');
-    validSourceUrlCount++;
-    const domain=parsed.hostname.toLowerCase().replace(/^www\./,'');
-    stats.sourceDomains=stats.sourceDomains||{};
-    stats.sourceDomains[domain]=(stats.sourceDomains[domain]||0)+1;
-   }catch(_){errors.push(n+'：来源链接格式无效：'+sourceUrl);}
+   const hostMatch=sourceUrl.match(/^https:\/\/([a-z0-9.-]+)(?::[0-9]+)?(?:[/?#]|$)/i);
+   if(!hostMatch||hostMatch[1].startsWith('.')||hostMatch[1].endsWith('.')||hostMatch[1].includes('..')){errors.push(n+'：来源链接格式无效：'+sourceUrl);continue;}
+   validSourceUrlCount++;
+   const domain=hostMatch[1].toLowerCase().replace(/^www\./,'');
+   stats.sourceDomains=stats.sourceDomains||{};
+   stats.sourceDomains[domain]=(stats.sourceDomains[domain]||0)+1;
   }
   if(sourceUrls.length&&!validSourceUrlCount)warnings.push(n+'：没有可用的 HTTPS 来源链接');
   if(p.verification==='verified'&&!validSourceUrlCount)errors.push(n+'：已实测点位必须关联可访问的 HTTPS 证据来源');
