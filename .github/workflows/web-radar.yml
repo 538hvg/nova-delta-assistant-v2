@@ -219,6 +219,9 @@ jobs:
         run: |
           $source = Get-Content -LiteralPath 'web-radar/import-user-basemaps.ps1' -Raw
           [scriptblock]::Create($source) | Out-Null
+      - name: Execute isolated six-basemap importer against synthetic archive
+        shell: pwsh
+        run: pwsh -NoProfile -File web-radar/import-user-basemaps.test.ps1
       - name: Parse user map asset importer with PowerShell
         shell: pwsh
         run: |
