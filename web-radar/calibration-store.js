@@ -17,16 +17,20 @@
     }
     const slot=mapState.calibrationSets[key];
     if(!Array.isArray(slot.pairs))slot.pairs=[];
+    if(!Array.isArray(slot.validationPairs))slot.validationPairs=[];
     // Ignore corrupted or out-of-range persisted anchors before they can
     // influence a transform. If any anchor is discarded, invalidate the
     // transform too: it was fitted against a different point set.
     const originalPairs=slot.pairs;
     const validPairs=originalPairs.filter(p=>p&&typeof p==='object'&&Number.isFinite(p.sx)&&Number.isFinite(p.sy)&&p.sx>=0&&p.sy>=0&&p.sx<=4096&&p.sy<=4096&&Number.isFinite(p.tx)&&Number.isFinite(p.ty)&&p.tx>=0&&p.tx<=1&&p.ty>=0&&p.ty<=1);
     if(validPairs.length!==originalPairs.length){slot.pairs=validPairs;slot.transform=null;}
+    const originalValidationPairs=slot.validationPairs;
+    const validValidationPairs=originalValidationPairs.filter(p=>p&&typeof p==='object'&&Number.isFinite(p.sx)&&Number.isFinite(p.sy)&&p.sx>=0&&p.sy>=0&&p.sx<=4096&&p.sy<=4096&&Number.isFinite(p.tx)&&Number.isFinite(p.ty)&&p.tx>=0&&p.tx<=1&&p.ty>=0&&p.ty<=1);
+    if(validValidationPairs.length!==originalValidationPairs.length)slot.validationPairs=validValidationPairs;
     // A floor calibration belongs to one exact image identity. If its manifest
     // path, dimensions or content hash changes, old coordinates are unsafe.
     if(slot.signature!==signature){
-      slot.pairs=[];slot.transform=null;slot.signature=signature;
+      slot.pairs=[];slot.validationPairs=[];slot.transform=null;slot.signature=signature;
     }
     if(!Object.prototype.hasOwnProperty.call(slot,'transform'))slot.transform=null;
     // Persisted transforms are untrusted workspace data. Only accept the
