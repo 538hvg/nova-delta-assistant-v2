@@ -1,35 +1,39 @@
-# Importing NOVA_MAP_ASSETS.zip
+# Historical 30-image archive: inventory only
 
-The user's archive layout is:
+**Do not use this archive as the current layer deployment package.**
+
+The previously inspected `NOVA_MAP_ASSETS.zip` contains:
 
 - `AI超清4x/底图/`: six 4096×4096 JPEG basemaps.
 - `AI超清4x/楼层图/`: 24 PNG-encoded floor/building images whose source filenames end in `.jpg`.
 
-The importer is intentionally strict. It checks the six expected map files, validates JPEG signatures and dimensions, matches all 24 floor images against the existing layer manifest, validates PNG signatures and dimensions, and pins SHA-256 hashes before copying. It does not infer POIs, spawn points, extraction points, route geometry, or calibration.
+Its archive preflight passed on 2026-12-26: exactly 30 images were present, the six basemaps were JPEG, and the 24 floor images were PNG with names matching the then-current 24-layer source mapping. **That was only an archive inspection. It did not import files into the Windows working copy or commit them to Git.**
 
-## Run on Windows
+## Current deployment workflow
 
-From the repository root in PowerShell:
+The active branch deployment candidate is the separate **27-record WebP package**, documented in [maps/README.md](./maps/README.md). Use only the matching `NOVA_Web_Radar_27_Layer_Import_rebuilt.zip` / verified 20261224 package and this importer:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\web-radar\import-user-map-assets.ps1 -ArchivePath "$env:USERPROFILE\Downloads\NOVA_MAP_ASSETS.zip"
-node .\web-radar\map-asset-audit.mjs --strict
+powershell -ExecutionPolicy Bypass -File .\web-radar\import-layer-package.ps1 -ArchivePath "C:\path\to\NOVA_Web_Radar_27_Layer_Import_20261224.zip"
 node .\web-radar\layer-asset-audit.mjs --strict
 ```
 
-The importer keeps basemaps as JPEG and stores floor images as PNG with a `.png` extension. This avoids pretending that PNG-encoded bytes are JPEG. All imported floor layers remain `PENDING` calibration.
+The package contains the 24 existing WebP layer records plus three overview records. The overview images are not calibrated floor plans. Space City has an overview only; no verified Space City floor/building plan is included.
 
-After both strict audits pass, review `git status` and `git diff`, then commit and push the image binaries and updated manifests on the feature branch. Do not mark the PR release-ready until the six basemaps and all 24 layers pass the strict audits and calibration is completed separately.
+After the import and strict audit pass, review `git status` and `git diff`, then commit and push the image binaries and updated manifest together on `feature/web-radar-pc-phone-sync`.
 
+## Six full-map basemaps remain a separate task
 
-## Archive preflight confirmed (2026-12-26)
+The six full-map JPEGs are **not included in the 27-layer WebP package**. The current branch still reports 0/6 full-map JPEGs. They must be imported and SHA-256-pinned separately before the basemap audit can pass:
 
-The supplied `NOVA_MAP_ASSETS.zip` was inspected directly before running the Windows importer:
+```powershell
+node .\web-radar\map-asset-audit.mjs --strict
+```
 
-- ZIP contains exactly the expected `AI超清4x/底图/` and `AI超清4x/楼层图/` directories.
-- Six basemap files are JPEG-encoded and each is 4096×4096.
-- All 24 floor files have PNG signatures despite their `.jpg` filenames; all 24 names match the current 24-layer manifest's expected source-name mapping.
-- Floor source dimensions were read from PNG headers and range from 1199×979 to 2407×1966 (individual dimensions are retained by the importer, not normalized).
-- The archive itself contains 30 image files and no additional unregistered images.
+Do not treat a manifest path as proof that a file exists.
 
-This is an archive preflight only. The Windows PowerShell importer has not yet been executed on the user's machine, the 30 binaries are not yet committed to the repository, and all floor calibration remains PENDING.
+## Why the 30-image archive must not be substituted
+
+The 30-image archive is a different input set and format from the active 27-record WebP package. Do not rename its PNG/JPEG files to `.webp`, map them onto current layer IDs by filename alone, or run the historical `import-user-map-assets.ps1` as the current deployment procedure. Any future reuse requires a deliberate per-image identity, dimensions, hash, manifest, and format reconciliation first.
+
+All current layer records remain `PENDING` calibration. Image import and hash verification do not verify POI coordinates, spawns, extraction points, walkable routes, or inter-floor transitions.
