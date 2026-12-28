@@ -7,7 +7,7 @@ const key='zero-dam:normal:S12:sha256-a';
 function graph(){
  return {schemaVersion:1,coordinateSystem:'normalized-image-uv',map:'零号大坝',mode:'normal',season:'S12',coordinateImageKeys:{'':key},
   nodes:[{id:'a',x:0.1,y:0.1,layerId:'',coordinateImageKey:key,source:'manual-verified'},{id:'b',x:0.5,y:0.1,layerId:'',coordinateImageKey:key,source:'manual-verified'}],
-  edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,cost:0.4}],updatedAt:1760000000000};
+  edges:[{id:'ab',from:'a',to:'b',kind:'walk',verified:true,source:'test-evidence',cost:0.4}],updatedAt:1760000000000};
 }
 test('validates and round-trips one map/mode/season graph',()=>{
  const g=graph(),encoded=store.exportRouteGraph(g),decoded=store.importRouteGraph(encoded,{map:'零号大坝',mode:'normal',season:'S12'});
@@ -18,7 +18,7 @@ test('round-trips one-way direction metadata without converting it to bidirectio
  g.nodes[1].layerId='1F';
  g.coordinateImageKeys['1F']='upper:sha256-b';
  g.nodes[1].coordinateImageKey='upper:sha256-b';
- g.edges[0]={id:'stairs-up',from:'a',to:'b',kind:'transition',verified:true,cost:2,oneWay:true};
+ g.edges[0]={id:'stairs-up',from:'a',to:'b',kind:'transition',verified:true,source:'test-evidence',cost:2,oneWay:true};
  const decoded=store.importRouteGraph(store.exportRouteGraph(g));
  assert.equal(decoded.edges[0].oneWay,true);
  assert.deepEqual(decoded,g);
@@ -44,7 +44,7 @@ test('stores separate graphs by mode and season without overwriting each other',
 test('rejects unverified cross-floor transitions and mismatched edge kinds',()=>{
  const g=graph();g.coordinateImageKeys['1F']='upper:sha256-b';
  g.nodes.push({id:'upper',x:0.2,y:0.2,layerId:'1F',coordinateImageKey:'upper:sha256-b',source:'manual'});
- g.edges.push({id:'stairs',from:'a',to:'upper',kind:'transition',verified:false,cost:2});
+ g.edges.push({id:'stairs',from:'a',to:'upper',kind:'transition',verified:false,source:'test-evidence',cost:2});
  assert.throws(()=>store.validateRouteGraph(g),/跨楼层/);
  g.edges[1].verified=true;g.edges[1].kind='walk';
  assert.throws(()=>store.validateRouteGraph(g),/楼层不匹配/);
@@ -106,4 +106,14 @@ test('validates route edge timestamps and deletion tombstones',()=>{
  assert.throws(()=>store.validateRouteGraph(invalid),/删除记录/);
  const invalidEdge=graph();invalidEdge.edges[0].updatedAt=NaN;
  assert.throws(()=>store.validateRouteGraph(invalidEdge),/路网边/);
+});
+
+test('rejects verified roads without a traceable field record',()=>{
+ const g=graph();
+ delete g.edges[0].source;
+ assert.throws(()=>store.validateRouteGraph(g),/必须填写实测记录/);
+ g.edges[0].source='  ';
+ assert.throws(()=>store.validateRouteGraph(g),/必须填写实测记录/);
+ g.edges[0].source='本局实测：从A点沿通道步行到B点';
+ assert.equal(store.validateRouteGraph(g),g);
 });

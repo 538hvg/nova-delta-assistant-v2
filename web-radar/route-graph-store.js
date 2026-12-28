@@ -19,6 +19,7 @@ function validateRouteGraph(graph,expected){
  const edgeIds=new Set();
  for(const e of graph.edges){
   if(!e||typeof e!=='object'||typeof e.id!=='string'||!e.id||e.id.length>128||edgeIds.has(e.id)||typeof e.from!=='string'||typeof e.to!=='string'||e.from===e.to||!nodes.has(e.from)||!nodes.has(e.to)||!['walk','transition'].includes(e.kind)||typeof e.verified!=='boolean'||!Number.isFinite(e.cost)||e.cost<=0||e.cost>100000||(e.terrainPenalty!=null&&(!Number.isFinite(e.terrainPenalty)||e.terrainPenalty<0||e.terrainPenalty>100000))||(e.dangerPenalty!=null&&(!Number.isFinite(e.dangerPenalty)||e.dangerPenalty<0||e.dangerPenalty>100000))||(e.oneWay!=null&&typeof e.oneWay!=='boolean')||(e.updatedAt!=null&&(!Number.isFinite(e.updatedAt)||e.updatedAt<0)))throw Error('路网边无效或重复');
+  if(e.verified===true&&(typeof e.source!=='string'||!e.source.trim()||e.source.length>500))throw Error('已核实道路必须填写实测记录');
   const a=nodes.get(e.from),b=nodes.get(e.to),same=(a.layerId||'')===(b.layerId||'');
   if((same&&e.kind!=='walk')||(!same&&e.kind!=='transition'))throw Error('路网边类型与楼层不匹配');
   if(!same&&e.verified!==true)throw Error('跨楼层连接必须先核实，未核实连接只能作为候选资料保存到研究记录');

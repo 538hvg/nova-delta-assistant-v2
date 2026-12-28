@@ -29,10 +29,10 @@ function buildFloorTransitionGraph(input){
   if(!transition||transition.verified!==true)continue;
   const from=nodes.get(transition.from),to=nodes.get(transition.to);
   if(!from||!to||(from.layerId||'')===(to.layerId||'')){skipped.push(transition.id||null);continue}
-  if(!Number.isFinite(transition.cost)||transition.cost<=0||(transition.oneWay!=null&&typeof transition.oneWay!=='boolean')){skipped.push(transition.id||null);continue}
+  if(!Number.isFinite(transition.cost)||transition.cost<=0||(transition.oneWay!=null&&typeof transition.oneWay!=='boolean')||typeof transition.source!=='string'||!transition.source.trim()||transition.source.length>500){skipped.push(transition.id||null);continue}
   const id='floor-transition:'+transition.id;
   if(seen.has(id)||tombstoned.has(id))continue;
-  edges.push({id,from:transition.from,to:transition.to,kind:'transition',verified:true,cost:transition.cost,oneWay:transition.oneWay===true,source:'verified-floor-transition:'+String(transition.kind||'other'),updatedAt:Number.isFinite(transition.updatedAt)?transition.updatedAt:0});
+  edges.push({id,from:transition.from,to:transition.to,kind:'transition',verified:true,cost:transition.cost,oneWay:transition.oneWay===true,source:transition.source.trim(),updatedAt:Number.isFinite(transition.updatedAt)?transition.updatedAt:0});
   seen.add(id);
  }
  return {graph:{schemaVersion:1,coordinateSystem:'normalized-image-uv',map,mode,season,coordinateImageKeys,nodes:[...nodes.values()],edges,edgeTombstones:Array.isArray(existingGraph?.edgeTombstones)?existingGraph.edgeTombstones:[],updatedAt:Date.now()},skipped};

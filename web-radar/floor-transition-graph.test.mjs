@@ -10,7 +10,7 @@ const points=[
 {id:'b',x:.2,y:.2,layerId:'L2',coordinateImageKey:'img:L2',source:'test'}
 ];
 test('builds explicit verified cross-floor edges with image identities',()=>{
- const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true}],imageKeys});
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：测试通道可通行'}],imageKeys});
  assert.equal(graph.edges.length,1);
  assert.equal(graph.edges[0].kind,'transition');
  assert.equal(graph.edges[0].verified,true);
@@ -21,14 +21,14 @@ test('builds explicit verified cross-floor edges with image identities',()=>{
 test('unverified or zero-cost transitions never become automatic edges',()=>{
  const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[
  {id:'pending',from:'a',to:'b',kind:'stairs',cost:1,verified:false},
- {id:'zero',from:'a',to:'b',kind:'elevator',cost:0,verified:true}],imageKeys});
+ {id:'zero',from:'a',to:'b',kind:'elevator',cost:0,verified:true,source:'本局实测：测试通道可通行'}],imageKeys});
  assert.equal(graph.edges.length,0);
  assert.deepEqual(skipped,['zero']);
 });
 test('preserves one-way direction and rejects malformed direction metadata',()=>{
  const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[
-  {id:'up-only',from:'a',to:'b',kind:'stairs',cost:2,verified:true,oneWay:true},
-  {id:'bad-direction',from:'a',to:'b',kind:'elevator',cost:2,verified:true,oneWay:'true'}
+  {id:'up-only',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：测试通道可通行',oneWay:true},
+  {id:'bad-direction',from:'a',to:'b',kind:'elevator',cost:2,verified:true,source:'本局实测：测试通道可通行',oneWay:'true'}
  ],imageKeys});
  assert.equal(graph.edges.length,1);
  assert.equal(graph.edges[0].oneWay,true);
@@ -40,19 +40,19 @@ test('preserves one-way direction and rejects malformed direction metadata',()=>
 });
 
 test('keeps valid same-floor walk edges from existing graph',()=>{
- const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-ac',from:'a',to:'c',kind:'walk',verified:true,cost:.4}]};
+ const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-ac',from:'a',to:'c',kind:'walk',verified:true,source:'本局实测：测试通道可通行',cost:.4}]};
  const withC=[...points,{id:'c',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
  const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:withC,transitions:[],existingGraph,imageKeys});
  assert.ok(graph.edges.some(e=>e.id==='walk-ac'));
  assert.ok(graph.nodes.some(n=>n.id==='b'));
 });
 test('drops walk edges whose endpoints are no longer present',()=>{
- const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'stale',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-stale',from:'a',to:'stale',kind:'walk',verified:true,cost:.4}]};
+ const existingGraph={coordinateImageKeys:{L1:'img:L1'},nodes:[{id:'a',x:.1,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'},{id:'stale',x:.4,y:.1,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}],edges:[{id:'walk-stale',from:'a',to:'stale',kind:'walk',verified:true,source:'本局实测：测试通道可通行',cost:.4}]};
  const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[],existingGraph,imageKeys});
  assert.equal(graph.edges.length,0);
 });
 test('refuses stale image identities for floor nodes',()=>{
- const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true}],imageKeys:{L1:'img:changed',L2:'img:L2'}});
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：测试通道可通行'}],imageKeys:{L1:'img:changed',L2:'img:L2'}});
  assert.ok(!graph.nodes.some(n=>n.id==='a'));
  assert.equal(graph.edges.length,0);
 });
@@ -61,7 +61,7 @@ test('drops base-map nodes and walk edges when the base image identity changes',
  const existingGraph={coordinateImageKeys:{'':oldImage,L1:'img:L1'},nodes:[
   {id:'outside-old',x:.1,y:.1,layerId:'',coordinateImageKey:oldImage,source:'old'},
   {id:'inside',x:.2,y:.2,layerId:'L1',coordinateImageKey:'img:L1',source:'old'}
- ],edges:[{id:'old-base-walk',from:'outside-old',to:'inside',kind:'transition',verified:true,cost:1}]};
+ ],edges:[{id:'old-base-walk',from:'outside-old',to:'inside',kind:'transition',verified:true,source:'本局实测：测试通道可通行',cost:1}]};
  const currentPoints=[
   {id:'outside-new',x:.3,y:.3,layerId:'',coordinateImageKey:newImage,source:'new'},
   {id:'inside',x:.2,y:.2,layerId:'L1',coordinateImageKey:'img:L1',source:'new'}
@@ -73,7 +73,7 @@ test('drops base-map nodes and walk edges when the base image identity changes',
 });
 test('does not create transition edges between points on same floor',()=>{
  const same=[...points,{id:'c',x:.5,y:.5,layerId:'L1',coordinateImageKey:'img:L1',source:'test'}];
- const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points:same,transitions:[{id:'bad',from:'a',to:'c',kind:'stairs',cost:1,verified:true}],imageKeys});
+ const {graph,skipped}=build({map:'零号大坝',mode:'normal',season:'S12',points:same,transitions:[{id:'bad',from:'a',to:'c',kind:'stairs',cost:1,verified:true,source:'本局实测：测试通道可通行'}],imageKeys});
  assert.equal(graph.edges.length,0);
  assert.deepEqual(skipped,['bad']);
 });
@@ -82,7 +82,7 @@ test('carries point and transition update timestamps into graph records',()=>{
  const timestamp=1760000000000;
  const versionedPoints=points.map(point=>({...point,updatedAt:timestamp}));
  const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:versionedPoints,
-   transitions:[{id:'stairs-versioned',from:'a',to:'b',kind:'stairs',cost:2,verified:true,updatedAt:timestamp+1}],
+   transitions:[{id:'stairs-versioned',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：测试通道可通行',updatedAt:timestamp+1}],
    imageKeys,existingGraph:{edgeTombstones:[{id:'removed-edge',deletedAt:timestamp+2}]}});
  assert.equal(graph.nodes.find(node=>node.id==='a').updatedAt,timestamp);
  assert.equal(graph.edges[0].updatedAt,timestamp+1);
@@ -92,7 +92,7 @@ test('carries point and transition update timestamps into graph records',()=>{
 
 test('does not recreate a deleted cross-floor edge when syncing the graph again',()=>{
  const existingGraph={coordinateImageKeys:imageKeys,nodes:points.map(point=>({...point,source:'test'})),edges:[],edgeTombstones:[{id:'floor-transition:stairs',deletedAt:1760000000000}]};
- const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true}],existingGraph,imageKeys});
+ const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points,transitions:[{id:'stairs',from:'a',to:'b',kind:'stairs',cost:2,verified:true,source:'本局实测：测试通道可通行'}],existingGraph,imageKeys});
  assert.equal(graph.edges.length,0);
  assert.deepEqual(graph.edgeTombstones,existingGraph.edgeTombstones);
 });
@@ -111,7 +111,7 @@ test('supports a verified connector between the full-map base layer and a physic
  ];
  const keys={'':'img:base',L1:'img:L1'};
  const {graph}=build({map:'零号大坝',mode:'normal',season:'S12',points:baseAndFloor,
-  transitions:[{id:'building-entry',from:'outside',to:'inside',kind:'passage',cost:1.5,verified:true}],
+  transitions:[{id:'building-entry',from:'outside',to:'inside',kind:'passage',cost:1.5,verified:true,source:'本局实测：测试通道可通行'}],
   imageKeys:keys});
  assert.equal(graph.nodes.length,2);
  assert.equal(graph.edges.length,1);
