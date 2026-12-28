@@ -21,8 +21,8 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo [1/3] 正在检查并导入六张底图、24张楼层图……
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0import-user-map-assets.ps1" -ArchivePath "%ARCHIVE%"
+echo [1/2] 正在安全导入六张全图底图（仅 JPEG）……
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0import-user-basemaps.ps1" -ArchivePath "%ARCHIVE%"
 if errorlevel 1 (
   echo.
   echo 导入失败。原始素材不会被删除，请检查压缩包目录和文件名。
@@ -30,16 +30,14 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo [2/3] 正在严格检查六张底图……
+echo [2/2] 正在严格检查六张底图……
 node "%~dp0map-asset-audit.mjs" --strict
 if errorlevel 1 goto :audit_failed
 echo.
-echo [3/3] 正在严格检查24张楼层图……
-node "%~dp0layer-asset-audit.mjs" --strict
-if errorlevel 1 goto :audit_failed
-echo.
-echo 导入和两项严格检查全部通过。
-echo 楼层图仍需后续人工校准；本工具不会自动生成点位或路线。
+echo 六张底图导入及严格检查通过。
+echo 本工具只导入六张 4096x4096 JPEG 底图，不读取或修改 ZIP 内的24张 PNG楼层图。
+echo 如需导入当前27张 WebP 图层/概览素材，请单独运行“导入27张图层素材.bat”。
+echo 所有楼层仍需至少4组分散锚点校准；概览图不能作为楼层导航图。
 echo 现在可以双击“启动雷达.bat”打开本地雷达。
 pause
 exit /b 0
