@@ -46,3 +46,16 @@ test('rejects unsupported image extensions and unsafe paths', () => {
     assert.throws(() => validateLayerManifest(manifest(image), allowedMaps), /unsafe or duplicate image path/);
   }
 });
+
+test('rejects duplicate logical map/building/floor even with different IDs and image paths', () => {
+  const value = manifest('/maps/layers/zero-dam-1f.png');
+  const duplicate = { ...value.layers[0], id: 'zero-dam-1f-copy', image: '/maps/layers/zero-dam-1f-copy.webp' };
+  value.layers.push(duplicate);
+  assert.throws(() => validateLayerManifest(value, allowedMaps), /duplicate map\/building\/floor layer/);
+});
+
+test('treats floor labels case-insensitively when detecting duplicate logical layers', () => {
+  const value = manifest('/maps/layers/zero-dam-1f.png');
+  value.layers.push({ ...value.layers[0], id: 'zero-dam-1f-copy', floor: '1f', image: '/maps/layers/zero-dam-1f-copy.webp' });
+  assert.throws(() => validateLayerManifest(value, allowedMaps), /duplicate map\/building\/floor layer/);
+});
