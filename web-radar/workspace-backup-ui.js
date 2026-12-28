@@ -16,6 +16,11 @@ function validateWorkspace(workspace){
  }
  return true;
 }
+function validateWorkspaceForRestore(workspace){
+ const candidate=clone(workspace);
+ if(typeof api.validateWorkspace==='function')return api.validateWorkspace(candidate)||candidate;
+ validateWorkspace(candidate);return candidate;
+}
 function download(content,name){
  const blob=new Blob([content],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -55,7 +60,7 @@ function attach(api){
    if(file.size>105*1024*1024)throw Error('备份文件超过 105 MiB');
    const raw=await file.text();
    const result=await root.NovaWorkspaceBackup.inspect(raw);
-   validateWorkspace(result.payload.workspace);
+   validateWorkspaceForRestore(result.payload.workspace);
    inspected=result;
    const maps=Object.keys(result.payload.workspace.maps||{}),points=maps.reduce((n,k)=>n+(result.payload.workspace.maps[k].points?.length||0),0);
    const summary='校验通过 · '+maps.length+' 张地图 · '+points+' 个点位 · '+(result.payload.metadata?.createdAt||result.createdAt||'创建时间未知')+'。恢复将替换当前工作区。';
@@ -67,10 +72,10 @@ function attach(api){
   if(!inspected)return;
   const payload=inspected.payload;
   try{
-   validateWorkspace(payload.workspace);
+   const validatedWorkspace=validateWorkspaceForRestore(payload.workspace);
    if(!root.confirm('确定恢复此备份吗？当前六张地图工作区将被备份内容整体替换。建议先导出当前备份。'))return;
    const restoredDraftCount=await root.NovaWorkspaceDraftStore?.importAll?.(payload.drafts||[])||0;
-   api.replaceWorkspace(clone(payload.workspace));
+   api.replaceWorkspace(clone(validatedWorkspace));
    for(const [key,value] of payload.metadata?.localStorage||[]){
     if(typeof key==='string'&&/^nova/i.test(key)&&typeof value==='string')try{localStorage.setItem(key,value)}catch{}
    }

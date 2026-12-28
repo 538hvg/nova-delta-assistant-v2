@@ -46,3 +46,14 @@ test('rejects prototype-pollution keys', async () => {
 test('rejects unsupported top-level partitions', async () => {
   await assert.rejects(() => backupApi.create({ workspace: {}, secrets: {} }), /未知数据分区/);
 });
+
+
+test('backup restore delegates to the full workspace validator before importing or replacing data', async () => {
+  const ui = await readFile(new URL('./workspace-backup-ui.js', import.meta.url), 'utf8');
+  const html = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+  assert.match(ui, /function validateWorkspaceForRestore\(workspace\)/);
+  assert.match(ui, /api\.validateWorkspace\(candidate\)/);
+  assert.match(ui, /const validatedWorkspace=validateWorkspaceForRestore\(payload\.workspace\)/);
+  assert.match(ui, /api\.replaceWorkspace\(clone\(validatedWorkspace\)\)/);
+  assert.match(html, /validateWorkspace:next=>validateWorkspace\(next\)/);
+});

@@ -905,6 +905,7 @@ if(pcHost){
 }
 window.NovaWorkspaceBackupUI?.attach({
  getWorkspace:()=>{saveCurrent();return state},
+ validateWorkspace:next=>validateWorkspace(next),
  replaceWorkspace:next=>{state=next;syncCurrent();saveCurrent();dirtyMapNames.clear();localEditVersion++;conflictBlocked=false;draftRestoreBlocked=false;activeConflictSnapshot=null;resetRemoteTracking?.();refreshLayerOptions();loadImage();list();draw();scheduleSync(state.map)}
 });
 async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';await loadBundledCatalog();if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
