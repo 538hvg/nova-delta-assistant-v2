@@ -57,6 +57,7 @@ assert.ok(layerSwitchHandler, 'layer selection handler must remain present');
 assert.ok(!layerSwitchHandler[1].includes('invalidateCalibration('), 'switching floors must preserve each floor\'s saved calibration slot');
 assert.ok(layerSwitchHandler[1].includes('loadImage()'), 'switching floors must still load the selected floor image');
 assert.ok(app.includes("sample.width=128;sample.height=128"), 'base map identity must sample the whole image at higher resolution');
+assert.ok(app.includes("sampleCtx.drawImage(img,0,0,128,128)")&&app.includes("sampleCtx.getImageData(0,0,128,128)"), 'base map identity must draw and read the full 128x128 sample, not only resize the canvas');
 assert.ok(app.includes("fingerprintBytes(pixels)"), 'base map identity must use the stronger pixel fingerprint');
 assert.ok(app.includes("fingerprintText(value)"), 'uploaded data-image identity must use the stronger source fingerprint');
 assert.ok(app.includes("if(!pixels||pixels==='unavailable')return ''"), 'base map identity must fail closed when pixel identity cannot be read');
