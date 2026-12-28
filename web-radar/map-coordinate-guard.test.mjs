@@ -161,3 +161,8 @@ assert.ok(app.includes("if(!window.NovaMinimapVision?.isFreshTelemetry(livePlaye
 assert.ok(app.includes("video.srcObject=captureStream;await video.play();assertCaptureSession(generation,track);cropRect=null;cropDrag=null;resetTrackingState();captureSourceId=crypto.randomUUID?.()||String(Math.random());"), 'each successfully started PC capture must retire the previous source before assigning a fresh source identity');
 assert.ok(app.includes("body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,layerId:lastGoodLayer,sourceId:captureSourceId,capturedAt:lossAt})"), 'capture reset must publish the loss event against the exact source identity being retired');
 assert.ok(app.includes("function stopCapture(){cancelPendingCalibration('capture');captureGeneration++;previewLoopGeneration++;previewFramePending=false;resetTrackingState();captureSourceId=null;"), 'stopping capture must publish the old source loss before clearing its identity, preventing a later session from inheriting it');
+
+assert.ok(app.includes("asset.integrity==='verified'") && app.includes('SHA-256校验通过'), 'floor selector must distinguish assets whose SHA-256 matches the manifest');
+assert.ok(app.includes("asset.integrity==='unverified'") && app.includes('SHA-256未固定'), 'floor selector must disclose assets without a pinned SHA-256');
+assert.ok(app.includes("asset.integrity==='mismatch'") && app.includes('图片完整性不匹配'), 'floor selector must distinguish hash or dimension mismatches from missing files');
+assert.ok(app.includes("asset.integrity==='missing-or-invalid'") && app.includes('图片缺失或格式无效'), 'floor selector must distinguish missing or malformed assets from integrity mismatches');
