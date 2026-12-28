@@ -10,6 +10,7 @@ try{
  Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'import-user-basemaps.ps1') -Destination $project
  $validZip=Join-Path $work 'valid.zip'
  Add-Type -AssemblyName System.IO.Compression
+ Add-Type -AssemblyName System.IO.Compression.FileSystem
  $jpeg=[byte[]]@(0xFF,0xD8,0xFF,0xC0,0x00,0x11,0x08,0x10,0x00,0x10,0x00,0x03,0x01,0x11,0x00,0x02,0x11,0x00,0x03,0x11,0x00,0xFF,0xD9)
  $archive=[IO.Compression.ZipFile]::Open($validZip,[IO.Compression.ZipArchiveMode]::Create)
  try{
