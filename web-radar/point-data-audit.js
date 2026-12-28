@@ -37,8 +37,11 @@ function auditPointCatalog(catalog,layersManifest){
   if(p.mode==='supercritical'&&p.map!=='AZ3核电站')errors.push(n+'：超临界模式仅适用于 AZ3 核电站');
   if(Number.isFinite(p.x)&&Number.isFinite(p.y)){
    const key=[p.map,p.layerId||'',p.mode||'all',p.x,p.y].join('|');
-   if(coords.has(key))warnings.push(n+'：坐标与 '+coords.get(key)+' 完全重合，请人工确认是否重复');
-   else coords.set(key,n);
+   if(coords.has(key)){
+    const group=coords.get(key);
+    group.records.push({index:i+1,id:p.id||null,name:p.name||null});
+    warnings.push(n+'：坐标与 '+group.records[0].index+' 条记录完全重合，请人工确认是否重复');
+   }else coords.set(key,{map:p.map,layerId:p.layerId||null,mode:p.mode||'all',x:p.x,y:p.y,records:[{index:i+1,id:p.id||null,name:p.name||null}]});
   }
   if(p.verification==='community')warnings.push(n+'：社区来源点位，不能当作实测点位');
   if(!p.coordinateImageKey)warnings.push(n+'：坐标未绑定地图图片身份，不能作为已校准坐标');
@@ -47,7 +50,8 @@ function auditPointCatalog(catalog,layersManifest){
  for(const item of coverage)if(item.empty)warnings.push(item.map+'：NOVA 尚无已导入点位；外部 POI 统计不计入 NOVA 覆盖量');
  const declared=new Set((catalog.maps||[]).map(m=>m&&m.name).filter(Boolean));
  for(const name of MAP_NAMES)if(!declared.has(name))warnings.push(name+'：缺少地图目录元数据');
- return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,byMap,coverage,total:catalog.records.length,layerCount:layers.length,disclaimer:'本审计只检查目录结构、坐标范围、重复项、模式/楼层关联和资料覆盖；不证明点位真实存在、坐标准确或资源点已收集完整。'};
+ const duplicateCoordinateGroups=[...coords.values()].filter(group=>group.records.length>1);
+ return {ok:errors.length===0,errorCount:errors.length,warningCount:warnings.length,errors,warnings,byMap,coverage,duplicateCoordinateGroups,total:catalog.records.length,layerCount:layers.length,disclaimer:'本审计只检查目录结构、坐标范围、重复项、模式/楼层关联和资料覆盖；不证明点位真实存在、坐标准确或资源点已收集完整。'};
 }
 
 function normalizeQueueText(value){return String(value||'').trim();}
