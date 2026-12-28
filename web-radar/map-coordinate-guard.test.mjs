@@ -132,7 +132,7 @@ console.log('Map coordinate guard tests passed.');
 
 assert.ok(app.includes('const mapImageReady=!!baseImage()&&!!baseImage().naturalWidth&&!!baseImage().naturalHeight'), 'automatic minimap telemetry must require a loaded base map');
 assert.ok(app.includes('const floorImageReady=mapImageReady&&mapCoordinatesReady()'), 'automatic minimap telemetry must use the same strict coordinate readiness gate as point editing and routing');
-assert.ok(app.includes('probe?.detected&&cal.calibration&&floorImageReady&&motionAccepted'), 'telemetry mapping must be gated by image readiness');
+assert.ok(app.includes('probe?.detected&&cal.calibration&&calibrationValidationReport().valid&&floorImageReady&&motionAccepted'), 'telemetry mapping must require independent calibration validation as well as image readiness');
 
 assert.ok(app.includes('trackingGeneration=0'), 'tracking reset must invalidate in-flight telemetry UI acknowledgements');
 assert.ok(app.includes('function resetTrackingState(){trackingGeneration++;'), 'every tracking reset must advance the telemetry generation');
