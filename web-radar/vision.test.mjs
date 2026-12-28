@@ -131,6 +131,16 @@ test('affine calibration rejects collapsed and near-singular map transforms',()=
   ];
   assert.equal(api.fitAffineTransform(nearlyCollapsed),null);
 });
+test('robust affine calibration requires four independent anchor pairs',()=>{
+  const three=[
+    {sx:0,sy:0,tx:.1,ty:.1},{sx:100,sy:0,tx:.8,ty:.1},
+    {sx:0,sy:100,tx:.1,ty:.8}
+  ];
+  assert.equal(globalThis.NovaMinimapVision.estimateAffineRansac(three),null);
+  const four=[...three,{sx:100,sy:100,tx:.8,ty:.8}];
+  const fit=globalThis.NovaMinimapVision.estimateAffineRansac(four);
+  assert.ok(fit);assert.equal(fit.inliers,4);
+});
 test('robust affine calibration rejects a mis-clicked landmark',()=>{
   const pairs=[
     {sx:0,sy:0,tx:.1,ty:.2},{sx:1,sy:0,tx:.8,ty:.2},

@@ -408,7 +408,7 @@
   function estimateAffineRansac(pairs,options={}) {
     if(!Array.isArray(pairs))return null;
     const clean=pairs.filter(p=>p&&[p.sx,p.sy,p.tx,p.ty].every(Number.isFinite));
-    if(clean.length<3)return null;
+    if(clean.length<4)return null;
     const threshold=Number.isFinite(options.threshold)?Math.max(.001,options.threshold):.018;
     const maxTrials=Math.max(1,Math.min(2000,Math.floor(options.maxTrials??500)));
     const error=(t,p)=>{const q=applyAffineTransform(t,{x:p.sx,y:p.sy});return q?Math.hypot(q.x-p.tx,q.y-p.ty):Infinity};
@@ -419,7 +419,7 @@
         if(inliers.length>=3&&(!best||inliers.length>best.inliers.length||(inliers.length===best.inliers.length&&sum<best.error)))best={inliers,error:sum};}
       if(++trials>=maxTrials)break outer;
     }
-    if(!best||best.inliers.length<Math.max(3,Math.ceil(clean.length*.6)))return null;
+    if(!best||best.inliers.length<Math.max(4,Math.ceil(clean.length*.6)))return null;
     const transform=fitAffineTransform(best.inliers);if(!transform)return null;
     const inlierSet=new Set(best.inliers);
     return {...transform,inliers:best.inliers.length,outliers:clean.length-best.inliers.length,

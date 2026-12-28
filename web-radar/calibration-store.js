@@ -35,7 +35,7 @@
     const t=slot.transform;
     if(t!==null&&(!t||typeof t!=='object'||
       !['a','b','c','d','e','f','rms'].every(k=>Number.isFinite(t[k]))||
-      t.rms<0||t.rms>.025||!Number.isInteger(t.pairs)||t.pairs<3||t.pairs>slot.pairs.length||
+      t.rms<0||t.rms>.025||!Number.isInteger(t.pairs)||t.pairs<4||t.pairs>slot.pairs.length||
       !Number.isFinite(t.a*t.e-t.b*t.c)||Math.abs(t.a*t.e-t.b*t.c)<1e-12)){
       slot.transform=null;
     }

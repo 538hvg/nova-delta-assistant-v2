@@ -41,8 +41,8 @@ test('legacy calibration without an exact image identity is not reused',()=>{
 test('missing image identity blocks calibration without erasing the saved image-bound slot',()=>{
  const state={};
  const slot=store.getCalibrationSlot(state,'floor-1','sha:known');
- slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1},{sx:2,sy:2,tx:.2,ty:.2},{sx:3,sy:3,tx:.3,ty:.3});
- slot.transform={a:1,b:0,c:0,d:0,e:1,f:0,rms:.001,pairs:3};
+ slot.pairs.push({sx:1,sy:1,tx:.1,ty:.1},{sx:2,sy:2,tx:.2,ty:.2},{sx:3,sy:3,tx:.3,ty:.3},{sx:4,sy:4,tx:.4,ty:.4});
+ slot.transform={a:1,b:0,c:0,d:0,e:1,f:0,rms:.001,pairs:4};
  const blocked=store.getCalibrationSlot(state,'floor-1','');
  assert.equal(blocked.pairs.length,0);
  assert.equal(blocked.transform,null);
@@ -89,14 +89,14 @@ test('inherited calibration slots cannot be reused',()=>{
 
 
 test('malformed persisted affine transforms are rejected without discarding valid anchors',()=>{
- const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[{sx:.1,sy:.2,tx:.3,ty:.4},{sx:.2,sy:.3,tx:.4,ty:.5},{sx:.3,sy:.4,tx:.5,ty:.6}],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:'bad',pairs:3}}}};
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[{sx:.1,sy:.2,tx:.3,ty:.4},{sx:.2,sy:.3,tx:.4,ty:.5},{sx:.3,sy:.4,tx:.5,ty:.6},{sx:.4,sy:.5,tx:.6,ty:.7}],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:'bad',pairs:4}}}};
  const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
  assert.equal(slot.pairs.length,3);
  assert.equal(slot.transform,null);
 });
 
 test('persisted transforms outside the accepted calibration error bound are rejected',()=>{
- const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:.2,pairs:4}}}};
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[{sx:1,sy:1,tx:.1,ty:.1},{sx:2,sy:2,tx:.2,ty:.2},{sx:3,sy:3,tx:.3,ty:.3},{sx:4,sy:4,tx:.4,ty:.4}],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:.2,pairs:4}}}};
  const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
  assert.equal(slot.transform,null);
 });
@@ -106,8 +106,18 @@ test('singular persisted affine transforms are rejected while anchors remain ava
  const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[
   {sx:10,sy:10,tx:.1,ty:.1},
   {sx:20,sy:10,tx:.2,ty:.1},
-  {sx:10,sy:20,tx:.1,ty:.2}
- ],transform:{a:1,b:2,c:2,d:4,e:4,f:8,rms:.001,pairs:3}}}};
+  {sx:10,sy:20,tx:.1,ty:.2},
+  {sx:20,sy:20,tx:.2,ty:.2}
+ ],transform:{a:1,b:2,c:2,d:4,e:4,f:8,rms:.001,pairs:4}}}};
+ const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
+ assert.equal(slot.pairs.length,3);
+ assert.equal(slot.transform,null);
+});
+
+test('persisted three-anchor affine transforms are rejected while four anchors remain available',()=>{
+ const state={calibrationSets:{'layer-a':{signature:'sha:A',pairs:[
+  {sx:10,sy:10,tx:.1,ty:.1},{sx:20,sy:10,tx:.2,ty:.1},{sx:10,sy:20,tx:.1,ty:.2}
+ ],transform:{a:1,b:0,c:0,d:0,e:1,f:0,rms:.001,pairs:3}}}};
  const slot=store.getCalibrationSlot(state,'layer-a','sha:A');
  assert.equal(slot.pairs.length,3);
  assert.equal(slot.transform,null);
