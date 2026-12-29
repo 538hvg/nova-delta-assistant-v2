@@ -1,9 +1,10 @@
 (function(root){
   'use strict';
-  function summarizeCalibrationCoverage(mapStates,layers){
+  function summarizeCalibrationCoverage(mapStates,layers,knownMaps){
     const states=mapStates&&typeof mapStates==='object'?mapStates:{};
     const layerRows=Array.isArray(layers)?layers:[];
     const mapNames=Array.from(new Set([
+      ...(Array.isArray(knownMaps)?knownMaps:[]),
       ...layerRows.map(item=>item&&item.map).filter(Boolean),
       ...Object.keys(states)
     ]));
