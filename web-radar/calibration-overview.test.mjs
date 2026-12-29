@@ -37,3 +37,11 @@ test('includes base-map calibration separately and tolerates absent workspace st
  assert.equal(rows[0].expectedLayers,1);
  assert.equal(rows[0].pendingLayers,1);
 });
+
+test('includes all six known maps even when a map has no registered floor layers yet',()=>{
+ const rows=summarize({},[],['零号大坝','长弓溪谷','巴克什','航天基地','潮汐监狱','AZ3核电站']);
+ assert.equal(rows.length,6);
+ const space=rows.find(x=>x.map==='航天基地');
+ assert.equal(space.expectedLayers,0);
+ assert.equal(space.fittedLayers,0);
+});
