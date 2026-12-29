@@ -35,6 +35,11 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <section class="panel">
 <h3>战区设置 / THEATER</h3>
 <label>地图</label><select id="mapSelect"><option value="全部地图">全部地图（六图并行）</option><option selected>零号大坝</option><option>长弓溪谷</option><option>巴克什</option><option>航天基地</option><option>潮汐监狱</option><option>AZ3核电站</option></select><label>楼层 / 建筑图层</label><select id="layerSelect"><option value="">全图 / 未选楼层</option></select><div class="small full" id="layerStatus">楼层资源清单加载中…</div>
+<section class="panel full" id="calibrationOverviewPanel" style="margin-top:8px">
+<h3>六地图校准总览 / CALIBRATION COVERAGE</h3>
+<div class="small" id="calibrationOverview" role="status">正在统计已保存的校准草稿…</div>
+<div class="small" style="margin-top:6px;color:#ffc857">提示：拟合完成或拥有 4 个独立验证点，不代表实地校准通过；最终仍需检查误差报告和游戏内定位。</div>
+</section>
 <label>底图文件（导入地图截图）</label><input id="mapFile" type="file" accept="image/*">
 <div class="small full">内置整图底图尚未全部部署；若当前地图提示缺失，请导入对应原图。导入底图和点位会同步到配对设备。</div>
 <div class="small full" id="mapAssetStatus">正在检查六张内置底图…</div>
@@ -168,6 +173,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}select,i
 <script src="/floor-transition-graph.js"></script>
 <script src="/route-path-builder.js"></script>
 <script src="/calibration-store.js"></script>
+<script src="/calibration-overview.js"></script>
 <script src="/layer-image-validation.js"></script>
 <script src="/vision.js"></script>
 <script src="/point-catalog.js"></script><script src="/point-data-audit.js"></script><script src="/point-manager.js"></script><script src="/point-bulk-edit.js"></script><script src="/point-history.js"></script><script src="/point-trash.js"></script><script src="/resource-coverage.js"></script>
@@ -832,6 +838,21 @@ if(pcHost){
   $('mapFile').addEventListener('change',()=>cancelPendingCalibration('image'));const positionFilter=window.NovaMinimapVision?.createPositionFilter({maxStep:.16,confirmRadius:.07,alpha:.65,requireInitialConfirmation:true});const headingFilter=window.NovaMinimapVision?.createHeadingFilter({alpha:.45});const motionGuard=window.NovaMinimapVision?.createMotionContinuityGuard({maxFailures:4,maxFailureMs:900});
  function resetTrackingState(){trackingGeneration++;liveRoutePathSuppressed=current().routePathSuppressed===true;autoVisitTracker?.reset();lastLiveReroutePosition=null;const lossAt=Date.now();if(captureSourceId){telemetryLosses.set(captureSourceId,{sourceId:captureSourceId,capturedAt:lossAt,map:lastGoodMap||state.map,layerId:lastGoodLayer});if(telemetryLosses.size>32)telemetryLosses.delete(telemetryLosses.keys().next().value);}if(lastGoodTelemetryAt&&!lostSent&&pin){fetch('/api/telemetry?pin='+encodeURIComponent(pin),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'telemetry_lost',map:lastGoodMap||state.map,layerId:lastGoodLayer,sourceId:captureSourceId,capturedAt:lossAt}),keepalive:true}).catch(()=>{});}lastGoodTelemetryAt=0;lastGoodMap=null;lastGoodLayer='';lastTelemetryAt=0;lostSent=true;previousMinimapFrame=null;pendingMiniAnchor=null;awaitingMiniAnchor=false;awaitingWorldAnchor=false;editingCalibrationAnchorIndex=null;pendingCalibrationViewKey='';positionFilter?.reset();headingFilter?.reset();motionGuard?.reset();} resetRemoteTracking=resetTrackingState; $('roundReset').addEventListener('click',()=>{resetTrackingState();state.player=null;current().player=null;current().raidContext=null;current().raidSessionId=null;current().raidSessionKey=null;current().raidSessionUpdatedAt=Date.now();current().visitedPointIds=[];state.route=[];state.routePath=[];saveCurrent();list();draw();scheduleSync();calibrationStatus('新对局追踪状态已重置；上一局出生 / 撤离清单和已访问物资已清除，地图校准已保留。');$('cropFrameStatus').textContent='已重置上一局位置；等待新对局定位';}); $('mapSelect').addEventListener('change',()=>{resetTrackingState();refreshCalibrationStatus();refreshCalibrationDiagnostics();refreshCalibrationAnchorList()});
  function calibrationData(){const m=current(),signature=currentCoordinateImageKey(),slot=window.NovaCalibrationStore.getCalibrationSlot(m,m.layerId||'',signature);return {get calibration(){return slot.transform},set calibration(v){slot.transform=v},get calibrationPairs(){return slot.pairs},set calibrationPairs(v){slot.pairs=Array.isArray(v)?v:[]},get validationPairs(){return slot.validationPairs},set validationPairs(v){slot.validationPairs=Array.isArray(v)?v:[]}}}
+ function refreshCalibrationOverview(){
+  const box=$('calibrationOverview');if(!box||!window.NovaCalibrationOverview)return;
+  const rows=window.NovaCalibrationOverview.summarizeCalibrationCoverage(state.maps,layerManifest);
+  box.textContent=rows.map(row=>{
+   const detail=row.layers.map(layer=>layer.floor+' '+(layer.building?layer.building+' ':'')+
+    (layer.hasFit?'已拟合':'未拟合')+' / 锚点 '+layer.fitAnchors+' / 独立验证 '+layer.validationAnchors+(layer.hasFourValidation?'（数量达标，待检查误差）':'')).join('；');
+   return row.map+'：楼层 '+row.fittedLayers+'/'+row.expectedLayers+' 已拟合；'+row.reviewableLayers+' 层有至少 4 个独立验证点；'+row.pendingLayers+' 层未拟合。'+(row.base.hasFit?'底图已拟合（锚点 '+row.base.fitAnchors+'）':'底图未拟合')+(detail?'。'+detail:'');
+  }).join('\n');
+ }
+ const calibrationStatusNode=$('calibrationStatus');
+ if(calibrationStatusNode&&typeof MutationObserver!=='undefined'){
+  new MutationObserver(refreshCalibrationOverview).observe(calibrationStatusNode,{childList:true,characterData:true,subtree:true});
+ }
+ $('mapSelect').addEventListener('change',refreshCalibrationOverview);
+ $('layerSelect').addEventListener('change',refreshCalibrationOverview);
  function calibrationStatus(message){$('calibrationStatus').textContent=message}
  function calibrationValidationReport(){const m=calibrationData();if(!m.calibration)return {valid:false,reason:'missing-transform',count:(m.validationPairs||[]).length};return window.NovaMinimapVision?.validateAffineHoldout(m.calibration,m.validationPairs||[],{sourceWidth:preview.width,sourceHeight:preview.height,minPoints:4,maxMedianError:.012,maxP95Error:.025,maxPointError:.04})||{valid:false,reason:'validator-unavailable',count:0}}
  function refreshCalibrationAnchorList(){const box=$('calibrationAnchorList');if(!box)return;box.replaceChildren();const pairs=calibrationData().calibrationPairs||[];if(!pairs.length){box.textContent='锚点列表：暂无对应点。';return}const heading=document.createElement('div');heading.textContent='对应锚点（小地图 → 完整地图）：';box.appendChild(heading);pairs.forEach((p,index)=>{const row=document.createElement('div');row.className='row';row.style.alignItems='center';row.style.marginTop='5px';const label=document.createElement('span');label.style.flex='1';label.textContent='#'+(index+1)+'  小地图 ('+[p.sx,p.sy].map(v=>Number(v).toFixed(1)).join(', ')+') → 地图 ('+[p.tx,p.ty].map(v=>Number(v).toFixed(3)).join(', ')+')';const remove=document.createElement('button');remove.type='button';remove.textContent='删除';remove.style.width='auto';remove.dataset.anchorIndex=String(index);const edit=document.createElement('button');edit.type='button';edit.textContent='重新定位';edit.style.width='auto';edit.dataset.editAnchor=String(index);row.append(label,edit,remove);box.appendChild(row)})}
@@ -915,6 +936,6 @@ window.NovaWorkspaceBackupUI?.attach({
 });
 async function init(){try{const r=await fetch('/api/info');const v=await r.json();$('pairCode').textContent=v.pin;$('addresses').innerHTML=(v.addresses||[]).map(x=>'<div>'+x+'</div>').join('')||'请使用电脑本机地址';await loadBundledCatalog();if(!pin)pin=v.pin;connect()}catch{$('pairCode').textContent='服务未连接';$('addresses').textContent='请先在电脑运行 node server.mjs'}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-if($('exportVerificationQueueJson'))$('exportVerificationQueueJson').onclick=()=>downloadVerificationQueue('json');if($('researchLeadCategoryFilter'))$('researchLeadCategoryFilter').onchange=renderResearchLeadReviewList;if($('researchLeadStageFilter'))$('researchLeadStageFilter').onchange=renderResearchLeadReviewList;if($('researchLeadSearch'))$('researchLeadSearch').oninput=renderResearchLeadReviewList;if($('exportVerificationQueueCsv'))$('exportVerificationQueueCsv').onclick=()=>downloadVerificationQueue('csv');window.addEventListener('resize',resize);state.map='零号大坝';syncCurrent();pointHistory?.reset(pointHistorySnapshot());refreshPointHistoryControls();resize();loadLayerManifest();loadImage();list();init();
+if($('exportVerificationQueueJson'))$('exportVerificationQueueJson').onclick=()=>downloadVerificationQueue('json');if($('researchLeadCategoryFilter'))$('researchLeadCategoryFilter').onchange=renderResearchLeadReviewList;if($('researchLeadStageFilter'))$('researchLeadStageFilter').onchange=renderResearchLeadReviewList;if($('researchLeadSearch'))$('researchLeadSearch').oninput=renderResearchLeadReviewList;if($('exportVerificationQueueCsv'))$('exportVerificationQueueCsv').onclick=()=>downloadVerificationQueue('csv');window.addEventListener('resize',resize);state.map='零号大坝';syncCurrent();pointHistory?.reset(pointHistorySnapshot());refreshPointHistoryControls();resize();loadLayerManifest();loadImage();list();init();refreshCalibrationOverview();
 })();
 </script><script src="/activity-window.js" defer></script><script src="/winter-activity-ui.js" defer></script></body></html>
