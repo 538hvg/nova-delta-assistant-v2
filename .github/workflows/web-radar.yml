@@ -268,6 +268,8 @@ jobs:
           安全更新脚本会保留目标项目的 maps 整个目录和 data/radar-state.json，不会覆盖地图图片、地图清单或本地工作区。
           当前发行包不含地图图片；未校准点位不会参与导航。
           EOF
+      - name: Audit source-only release package and local-data preservation
+        run: node web-radar/release-package-audit.mjs dist/NOVA-Web-Radar
       - uses: actions/upload-artifact@v4
         with:
           name: NOVA-Web-Radar-PC-Phone-MVP
