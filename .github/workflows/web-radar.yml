@@ -246,6 +246,14 @@ jobs:
       - name: Test safe updater preserves user maps and workspace
         shell: pwsh
         run: pwsh -NoProfile -File web-radar/safe-update-existing-install.test.ps1
+      - name: Parse local map release packager
+        shell: pwsh
+        run: |
+          $source = Get-Content -LiteralPath 'web-radar/build-local-map-release.ps1' -Raw
+          [scriptblock]::Create($source) | Out-Null
+      - name: Test verified local map release ZIP and workspace exclusion
+        shell: pwsh
+        run: pwsh -NoProfile -File web-radar/build-local-map-release.test.ps1
 
   mvp-package:
     runs-on: ubuntu-latest
