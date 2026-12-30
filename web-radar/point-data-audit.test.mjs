@@ -85,6 +85,7 @@ test('editor loads and exposes the six-map point data audit',()=>{
  assert.ok(html.includes('id="researchLeadStageFilter"'));
  assert.ok(html.includes('id="researchLeadSearch"'));
  assert.ok(html.includes('id="researchLeadFilterStatus"'));
+ assert.ok(html.includes("const text=/^[\\u0000-\\u0020]*[=+\\-@]/.test(raw)"),'CSV export must neutralize spreadsheet formula prefixes');
  assert.ok(html.includes("$('researchLeadCategoryFilter').onchange=renderResearchLeadReviewList"));
  assert.ok(html.includes("$('researchLeadStageFilter').onchange=renderResearchLeadReviewList"));
  assert.ok(html.includes("$('researchLeadSearch').oninput=renderResearchLeadReviewList"));
