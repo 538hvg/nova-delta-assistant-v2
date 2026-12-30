@@ -74,6 +74,7 @@ jobs:
         run: node --check web-radar/calibration-overview.js
       - name: Test six-map calibration coverage overview
         run: node --test web-radar/calibration-overview.test.mjs
+      - name: Test six-map and floor-layer manifest contract
         run: node --test web-radar/map-manifest-contract.test.mjs
       - name: Test calibration image identity invalidation
         run: node --test web-radar/calibration-store.test.mjs
