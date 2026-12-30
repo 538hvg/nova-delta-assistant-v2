@@ -4,7 +4,7 @@ import path from 'node:path';
 const root=path.resolve(process.argv[2]||'dist/NOVA-Web-Radar');
 const required=[
  'server.mjs','index.html','启动雷达.bat','safe-update-existing-install.ps1',
- 'maps/manifest.json','maps/layers.manifest.json','快速启动.txt'
+ 'maps/manifest.json','maps/layers.manifest.json','build-local-map-release.ps1','快速启动.txt'
 ];
 for(const relative of required){
  const full=path.join(root,relative);
@@ -29,4 +29,5 @@ walk(path.join(root,'maps'));
 const instructions=fs.readFileSync(path.join(root,'快速启动.txt'),'utf8');
 if(!instructions.includes('保留目标项目的 maps 整个目录和 data/radar-state.json'))throw new Error('Update instructions must preserve local maps and workspace data');
 if(!instructions.includes('当前发行包不含地图图片'))throw new Error('Package must disclose that map images are not bundled');
+if(!instructions.includes('build-local-map-release.ps1'))throw new Error('Package must document the local map bundle builder');
 console.log('Release package audit passed: six basemaps, 24 pending floor layers, no map binaries, no personal workspace data.');
