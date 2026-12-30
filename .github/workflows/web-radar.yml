@@ -276,6 +276,8 @@ jobs:
           5. PC 浏览器打开 http://localhost:8787；手机与电脑连接同一 Wi-Fi，打开终端显示的局域网地址并输入配对 PIN。
           安全更新脚本会保留目标项目的 maps 整个目录和 data/radar-state.json，不会覆盖地图图片、地图清单或本地工作区。
           当前发行包不含地图图片；未校准点位不会参与导航。
+          如目标项目已导入本机 6 张底图和 24 张楼层图，更新后在目标项目根目录运行：powershell -NoProfile -ExecutionPolicy Bypass -File .\\build-local-map-release.ps1
+          脚本会校验 30 张图片的尺寸与 SHA-256，并在项目上一级目录生成 NOVA-Web-Radar-with-local-maps.zip；个人 radar-state.json 不会打包。校准状态仍为 PENDING。
           EOF
       - name: Audit source-only release package and local-data preservation
         run: node web-radar/release-package-audit.mjs dist/NOVA-Web-Radar
