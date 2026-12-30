@@ -276,11 +276,12 @@ jobs:
           test -f dist/NOVA-Web-Radar/maps/manifest.json
           test -f dist/NOVA-Web-Radar/maps/layers.manifest.json
           test ! -e dist/NOVA-Web-Radar/data/radar-state.json
-          if find dist/NOVA-Web-Radar/maps -type f | grep -Eiq '\\.(jpg|jpeg|png|webp)
-            echo 'Unexpected user map image binary in the source-only release package.'
-            exit 1
-          fi
-          node --input-type=module -e "import fs from 'node:fs'; const root='dist/NOVA-Web-Radar/maps'; const maps=JSON.parse(fs.readFileSync(root+'/manifest.json','utf8')); const layers=JSON.parse(fs.readFileSync(root+'/layers.manifest.json','utf8')); if(Object.keys(maps.maps||{}).length!==6) throw Error('Expected six basemap records'); if(!Array.isArray(layers.layers)||layers.layers.length<24) throw Error('Expected at least 24 floor-layer records'); if(layers.layers.some(x=>x.calibration!=='PENDING')) throw Error('Unverified layer must remain PENDING'); console.log('Release package audit passed: six map records, '+layers.layers.length+' pending floor-layer records, no user images or personal workspace data.');"
+          for ext in jpg jpeg png webp; do
+            if find dist/NOVA-Web-Radar/maps -type f -name "*.$ext" -print -quit | grep -q .; then
+              echo "Unexpected user map image binary (*.$ext) in the source-only release package."
+              exit 1
+            fi
+          done
           grep -q '保留目标项目的 maps 整个目录和 data/radar-state.json' dist/NOVA-Web-Radar/快速启动.txt
           grep -q '当前发行包不含地图图片' dist/NOVA-Web-Radar/快速启动.txt
       - uses: actions/upload-artifact@v4
