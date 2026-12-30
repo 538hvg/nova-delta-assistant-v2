@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "normalized-image-uv",
+  "maps": {
+    "零号大坝": {"image": "/maps/zero-dam.jpg", "width": 1536, "height": 1536, "source": "user-provided"},
+    "长弓溪谷": {"image": "/maps/longbow-valley.jpg", "width": 4096, "height": 4096, "source": "user-provided"},
+    "巴克什": {"image": "/maps/bakhsh.jpg", "width": 1536, "height": 1536, "source": "user-provided"},
+    "航天基地": {"image": "/maps/space-city.jpg", "width": 1536, "height": 1536, "source": "user-provided"},
+    "潮汐监狱": {"image": "/maps/tide-prison.jpg", "width": 1536, "height": 1536, "source": "user-provided"},
+    "AZ3核电站": {"image": "/maps/az3-nuclear-plant.jpg", "width": 1536, "height": 1536, "source": "user-provided"}
+  },
+  "notes": [
+    "User-provided full-map screenshots; no cropping or coordinate calibration implied.",
+    "Per-map imported workspace images override bundled defaults.",
+    "One byte-identical duplicate upload was excluded."
+  ]
+}

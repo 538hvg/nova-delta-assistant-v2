@@ -1,0 +1,1 @@
+(function(root){'use strict';function matches(layer,width,height){return !!layer&&Number.isInteger(layer.width)&&Number.isInteger(layer.height)&&layer.width>0&&layer.height>0&&Number.isFinite(width)&&Number.isFinite(height)&&width===layer.width&&height===layer.height;}root.NovaLayerImageValidation={matches};})(typeof globalThis!=='undefined'?globalThis:this);
