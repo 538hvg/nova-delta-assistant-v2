@@ -426,3 +426,26 @@ test('current point catalog reports linked source evidence separately from verif
  assert.equal(report.byMap['零号大坝'].verification.community,18);
  assert.equal(report.byMap['零号大坝'].verification.verified||0,0);
 });
+
+
+test('research leads stay isolated from coordinate catalog and route planning',()=>{
+ const report=context.NovaPointDataAudit.auditResearchLeads(researchLeads);
+ assert.equal(researchLeads.status,'research-only');
+ assert.ok(researchLeads.leads.every(lead=>lead.verification==='unverified'&&lead.coordinateStatus==='not-mapped'));
+ assert.ok(report.fieldVerificationQueue.every(item=>item.coordinateStatus==='not-mapped'));
+ const forbiddenCoordinateKeys=new Set(['x','y','coords','coordinates','normalizedX','normalizedY','mapX','mapY']);
+ const scan=(value,path='queue')=>{
+  if(!value||typeof value!=='object')return;
+  for(const [key,child] of Object.entries(value)){
+   assert.ok(!forbiddenCoordinateKeys.has(key),path+'.'+key+' must never be generated from a research lead');
+   scan(child,path+'.'+key);
+  }
+ };
+ scan(report.fieldVerificationQueue);
+ const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ assert.ok(html.includes('mergeCatalog(state,bundledPointCatalog,layerManifest)'),'only the formal point catalog may be imported into the workspace');
+ assert.ok(!html.includes('mergeCatalog(state,researchLeadDataset'),'research leads must never be imported as map coordinates');
+ const planner=fs.readFileSync(new URL('./route-planner.js',import.meta.url),'utf8');
+ assert.ok(!planner.includes('researchLeadDataset'),'route planning must not consume research-only records');
+ assert.ok(!planner.includes('point-research-leads.json'),'route planning must not load research-only records');
+});
