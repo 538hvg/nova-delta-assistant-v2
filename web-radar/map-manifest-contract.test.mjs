@@ -28,7 +28,8 @@ test('floor manifest contains unique, map-scoped, pending image records',()=>{
   assert.ok(layer.id&&!ids.has(layer.id),'layer IDs must be present and unique');
   ids.add(layer.id);
   assert.ok(names.has(layer.map),'layer must belong to a supported map: '+layer.id);
-  assert.match(layer.image,/^\/maps\/layers\/[a-z0-9-]+\.webp$/i,'layer image path must be safe and root-relative');
+  assert.match(layer.image,/^\/maps\/layers\/[a-z0-9-]+\.(?:webp|png)$/i,'layer image path must be safe, root-relative, and use a supported source format');
+  assert.ok(['available-in-integration-package-not-committed','bundled-locally-uncommitted'].includes(layer.assetStatus),'layer asset status must describe whether the binary is bundled or local-only');
   assert.ok(Number.isInteger(layer.width)&&layer.width>0,'layer width must be positive: '+layer.id);
   assert.ok(Number.isInteger(layer.height)&&layer.height>0,'layer height must be positive: '+layer.id);
   assert.equal(layer.calibration,'PENDING','image registration must never imply coordinate calibration');
